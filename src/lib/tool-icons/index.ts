@@ -26,6 +26,7 @@ import p_social from "./social";
 import p_text from "./text";
 import p_utilities from "./utilities";
 import p_utilities_2 from "./utilities-2";
+import p_focus from "./focus";
 import p_eng_reference from "./eng-reference";
 import p_eng_control_signals from "./eng-control-signals";
 import p_eng_computer from "./eng-computer";
@@ -34,4 +35,4 @@ import p_eng_thermofluids from "./eng-thermofluids";
 import p_eng_structures from "./eng-structures";
 import p_eng_electrical from "./eng-electrical";
 
-export const TOOL_ICONS: ToolIconMap = { ...p_business, ...p_creator, ...p_devdocs, ...p_data, ...p_design, ...p_developer, ...p_developer_2, ...p_developer_3, ...p_editors, ...p_files, ...p_image, ...p_image_2, ...p_ocr, ...p_compilers, ...p_islamic, ...p_media, ...p_pdf, ...p_pdf_2, ...p_pdf_3, ...p_security, ...p_social, ...p_text, ...p_study, ...p_typing, ...p_utilities, ...p_utilities_2, ...p_eng_electrical, ...p_eng_structures, ...p_eng_thermofluids, ...p_eng_math, ...p_eng_computer, ...p_eng_reference, ...p_eng_control_signals };
+export const TOOL_ICONS: ToolIconMap = { ...p_business, ...p_creator, ...p_devdocs, ...p_data, ...p_design, ...p_developer, ...p_developer_2, ...p_developer_3, ...p_editors, ...p_files, ...p_image, ...p_image_2, ...p_ocr, ...p_compilers, ...p_islamic, ...p_media, ...p_pdf, ...p_pdf_2, ...p_pdf_3, ...p_security, ...p_social, ...p_text, ...p_study, ...p_typing, ...p_utilities, ...p_utilities_2, ...p_focus, ...p_eng_electrical, ...p_eng_structures, ...p_eng_thermofluids, ...p_eng_math, ...p_eng_computer, ...p_eng_reference, ...p_eng_control_signals };

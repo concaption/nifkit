@@ -3,6 +3,7 @@ import type { ToolIconMap } from "./types";
 
 const icons: ToolIconMap = {
   "gpa-calculator": "ToolGpaCalculator",
+  "graphing-calculator": "ToolGraphingCalculator",
 };
 
 export default icons;

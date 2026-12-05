@@ -4,7 +4,7 @@
 // from the same key, so keep those names and values stable.
 import { useSyncExternalStore } from "react";
 
-export type WidgetId = "clock" | "search" | "shortcuts" | "favourites" | "recent" | "note" | "todo";
+export type WidgetId = "clock" | "search" | "onething" | "pomodoro" | "sounds" | "stats" | "worldclocks" | "countdowns" | "shortcuts" | "favourites" | "recent" | "note" | "todo";
 export type Engine = "duckduckgo" | "google" | "bing" | "brave" | "startpage";
 export type Target = "home" | "start" | "bookmarks" | "favourites" | "last" | "tool";
 
@@ -24,7 +24,9 @@ export type StartPrefs = {
   newtabTool: string;
 };
 
-export const WIDGETS: WidgetId[] = ["clock", "search", "shortcuts", "favourites", "recent", "note", "todo"];
+export const WIDGETS: WidgetId[] = ["clock", "search", "onething", "pomodoro", "sounds", "stats", "worldclocks", "countdowns", "shortcuts", "favourites", "recent", "note", "todo"];
+/** Widgets the original (pre-modes) Start page showed by default. */
+export const CLASSIC_ON: WidgetId[] = ["clock", "search", "shortcuts", "favourites", "recent"];
 export const ENGINES: { id: Engine; name: string; url: string }[] = [
   { id: "duckduckgo", name: "DuckDuckGo", url: "https://duckduckgo.com/?q=" },
   { id: "google", name: "Google", url: "https://www.google.com/search?q=" },
@@ -35,7 +37,7 @@ export const ENGINES: { id: Engine; name: string; url: string }[] = [
 export const TARGETS: Target[] = ["home", "start", "bookmarks", "favourites", "last", "tool"];
 
 export const DEFAULT_START: StartPrefs = {
-  widgets: WIDGETS.map((id) => ({ id, on: id !== "note" && id !== "todo" })),
+  widgets: WIDGETS.map((id) => ({ id, on: CLASSIC_ON.includes(id) })),
   engine: "duckduckgo",
   clock: "auto",
   icons: false,
@@ -55,9 +57,21 @@ export const NOTE_KEY = "nifkit:start-note";
 export const TODO_KEY = "nifkit:start-todo";
 export const LAST_KEY = "nifkit:last";
 export const LANG_KEY = "nifkit:lang";
+export const MODES_KEY = "nifkit:start-modes";
+export const CLOCKS_KEY = "nifkit:start-clocks";
+export const COUNTDOWNS_KEY = "nifkit:start-countdowns";
+export const ONETHING_KEY = "nifkit:start-onething";
+/** Has this browser ever saved Start settings? (Used to migrate an existing layout into a mode.) */
+export function hasSavedStart() {
+  try {
+    return localStorage.getItem(KEY) != null;
+  } catch {
+    return false;
+  }
+}
 
 /** Keep only known widgets, each once, and append any new ones (so an old saved order keeps working). */
-function cleanWidgets(v: unknown): StartPrefs["widgets"] {
+export function cleanWidgets(v: unknown): StartPrefs["widgets"] {
   const out: StartPrefs["widgets"] = [];
   if (Array.isArray(v))
     for (const w of v) if (w && WIDGETS.includes(w.id) && !out.some((x) => x.id === w.id)) out.push({ id: w.id, on: !!w.on });

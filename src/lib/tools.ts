@@ -13,6 +13,7 @@ import text from "./registry/text";
 import security from "./registry/security";
 import utilities from "./registry/utilities";
 import utilities_2 from "./registry/utilities-2";
+import focus from "./registry/focus";
 import design from "./registry/design";
 import business from "./registry/business";
 import files from "./registry/files";
@@ -88,6 +89,7 @@ export const PACKS: { pack: string; category: Category; tools: string[] }[] = [
   { pack: "text", category: "text", tools: text },
   { pack: "security", category: "security", tools: security },
   { pack: "utilities", category: "utilities", tools: utilities },
+  { pack: "focus", category: "utilities", tools: focus },
   { pack: "islamic", category: "utilities", tools: islamic },
   { pack: "study", category: "utilities", tools: study },
   { pack: "typing", category: "utilities", tools: typing },

@@ -91,15 +91,11 @@ function sampleFn(f: (u: number) => number, a: number, b: number, n: number, spa
           }
         }
       } else if (Math.abs(v - pv) > span) {
-        // big jump: asymptote if the midpoint is not between the two values
+        // big jump: an asymptote if the midpoint blows up or the sign flips (tan, 1/x); else just steep
         const mid = f((u + pu) / 2);
-        const lo = Math.min(v, pv),
-          hi = Math.max(v, pv);
-        if (!Number.isFinite(mid) || mid < lo - span * 0.1 || mid > hi + span * 0.1 || Math.sign(v) !== Math.sign(pv)) {
-          if (!Number.isFinite(mid) || Math.abs(mid) > Math.abs(v) + Math.abs(pv)) {
-            cur = { xs: [], ys: [] };
-            segs.push(cur);
-          }
+        if (!Number.isFinite(mid) || Math.abs(mid) >= Math.max(Math.abs(v), Math.abs(pv)) || Math.sign(v) !== Math.sign(pv)) {
+          cur = { xs: [], ys: [] };
+          segs.push(cur);
         }
       }
       cur.xs.push(u);

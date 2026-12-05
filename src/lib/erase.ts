@@ -10,7 +10,7 @@ export async function eraseAllLocalData() {
     sessionStorage.clear();
   } catch {}
   try {
-    const dbs = (await indexedDB.databases?.()) ?? [{ name: "nifkit" }, { name: "nifkit-start" }];
+    const dbs = (await indexedDB.databases?.()) ?? [{ name: "nifkit" }, { name: "nifkit-start" }, { name: "nifkit-focus" }];
     await Promise.all(
       dbs.map(
         (d) =>

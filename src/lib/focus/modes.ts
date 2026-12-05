@@ -1,0 +1,237 @@
+"use client";
+// Start page modes ("nifkit:start-modes"). A mode is a preset of layout + look + sound + timer + behaviours.
+// Six built-ins (editable, resettable, not deletable) plus any number of custom modes (clone/rename/delete).
+// An optional schedule switches modes by time of day and weekday; a manual switch lasts until the next slot.
+import { useSyncExternalStore } from "react";
+import { CLASSIC_ON, MODES_KEY, WIDGETS, cleanWidgets, getStart, hasSavedStart, type WidgetId } from "@/lib/start";
+import { cleanLevels, type Levels } from "./sounds";
+import { PROFILES, cleanProfile, type Profile } from "./pomodoro";
+
+export type Bg = "plain" | "gradient" | "image" | "aurora" | "night";
+export type ClockStyle = "digital" | "analog" | "flip";
+export type BuiltinId = "minimal" | "focus" | "study" | "relax" | "night" | "dashboard";
+export const BUILTINS: BuiltinId[] = ["minimal", "focus", "study", "relax", "night", "dashboard"];
+
+export type ModeData = {
+  widgets: { id: WidgetId; on: boolean }[];
+  bg: Bg;
+  dim: number;
+  density: "comfortable" | "compact";
+  clockStyle: ClockStyle;
+  /** Default ambient mix when switching to this mode (never autoplays). */
+  sound: Levels;
+  timer: Profile;
+  /** Dark, warm, dimmed, no animation. */
+  night: boolean;
+  /** Countdown in the tab title while the timer runs. */
+  titleCountdown: boolean;
+};
+export type Mode = ModeData & { id: string; builtin?: BuiltinId; name?: string };
+export type Rule = { id: string; mode: string; days: number[]; at: string };
+export type ModesState = { v: 1; active: string; modes: Mode[]; schedule: { on: boolean; rules: Rule[] }; slot?: string };
+
+const order = (on: WidgetId[], first: WidgetId[] = on) => {
+  const seen = [...first, ...WIDGETS.filter((w) => !first.includes(w))];
+  return seen.map((id) => ({ id, on: on.includes(id) }));
+};
+
+const base: Omit<ModeData, "widgets"> = { bg: "plain", dim: 35, density: "comfortable", clockStyle: "digital", sound: {}, timer: PROFILES.focus, night: false, titleCountdown: true };
+
+export const PRESET: Record<BuiltinId, ModeData> = {
+  minimal: { ...base, widgets: order(["clock", "search"]) },
+  focus: {
+    ...base,
+    widgets: order(["clock", "onething", "pomodoro", "sounds", "todo", "shortcuts", "stats"]),
+    bg: "gradient",
+    density: "compact",
+    sound: { brown: 30, rain: 15 },
+  },
+  study: {
+    ...base,
+    widgets: order(["clock", "pomodoro", "countdowns", "onething", "sounds", "note", "todo", "stats"]),
+    bg: "gradient",
+    density: "compact",
+    sound: { rain: 40, brown: 20 },
+    timer: PROFILES.study,
+  },
+  relax: { ...base, widgets: order(["clock", "sounds", "search"]), bg: "aurora", clockStyle: "flip", sound: { stream: 35, wind: 25 } },
+  night: { ...base, widgets: order(["clock", "sounds"]), bg: "night", clockStyle: "analog", sound: { brown: 35, ocean: 20 }, night: true, titleCountdown: false },
+  dashboard: { ...base, widgets: order(["clock", "search", "worldclocks", "countdowns", "shortcuts", "favourites", "recent", "todo"]) },
+};
+
+const BGS: Bg[] = ["plain", "gradient", "image", "aurora", "night"];
+const CLOCKS: ClockStyle[] = ["digital", "analog", "flip"];
+
+function cleanData(v: Partial<ModeData> | undefined, fallback: ModeData): ModeData {
+  return {
+    widgets: v?.widgets ? cleanWidgets(v.widgets).map((w) => (v.widgets!.some((x) => x.id === w.id) ? w : { ...w, on: false })) : fallback.widgets,
+    bg: BGS.includes(v?.bg as Bg) ? (v!.bg as Bg) : fallback.bg,
+    dim: Number.isFinite(v?.dim) ? Math.max(0, Math.min(80, Number(v!.dim))) : fallback.dim,
+    density: v?.density === "compact" || v?.density === "comfortable" ? v.density : fallback.density,
+    clockStyle: CLOCKS.includes(v?.clockStyle as ClockStyle) ? (v!.clockStyle as ClockStyle) : fallback.clockStyle,
+    sound: v?.sound ? cleanLevels(v.sound) : fallback.sound,
+    timer: v?.timer ? cleanProfile(v.timer) : fallback.timer,
+    night: typeof v?.night === "boolean" ? v.night : fallback.night,
+    titleCountdown: typeof v?.titleCountdown === "boolean" ? v.titleCountdown : fallback.titleCountdown,
+  };
+}
+
+export const newModeId = () => "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+
+/** First run: the six built-ins, plus the existing Start layout as "My layout" (no data loss). */
+function initial(): ModesState {
+  const modes: Mode[] = BUILTINS.map((b) => ({ id: b, builtin: b, ...PRESET[b] }));
+  let active: string = "dashboard";
+  if (hasSavedStart()) {
+    const p = getStart();
+    const legacyBg = p.bg === "gradient" || p.bg === "image" ? p.bg : "plain";
+    modes.unshift({ id: "mine", ...base, widgets: cleanWidgets(p.widgets).map((w) => (p.widgets.some((x) => x.id === w.id) || CLASSIC_ON.includes(w.id) ? w : { ...w, on: false })), bg: legacyBg, dim: p.dim, density: p.density });
+    active = "mine";
+  }
+  return { v: 1, active, modes, schedule: { on: false, rules: [] } };
+}
+
+function parse(raw: unknown): ModesState {
+  const r = raw as Partial<ModesState>;
+  const modes: Mode[] = [];
+  if (Array.isArray(r.modes))
+    for (const m of r.modes.slice(0, 40)) {
+      if (!m || typeof m.id !== "string" || modes.some((x) => x.id === m.id)) continue;
+      const b = BUILTINS.includes(m.builtin as BuiltinId) ? (m.builtin as BuiltinId) : undefined;
+      modes.push({ id: m.id, ...(b ? { builtin: b } : {}), ...(typeof m.name === "string" ? { name: m.name.slice(0, 40) } : {}), ...cleanData(m, b ? PRESET[b] : PRESET.dashboard) });
+    }
+  // A built-in added in a later version shows up without disturbing the user's modes.
+  for (const b of BUILTINS) if (!modes.some((m) => m.builtin === b)) modes.push({ id: b, builtin: b, ...PRESET[b] });
+  const rules = Array.isArray(r.schedule?.rules)
+    ? r.schedule.rules
+        .filter((x) => x && typeof x.mode === "string" && /^\d\d:\d\d$/.test(x.at) && Array.isArray(x.days))
+        .slice(0, 30)
+        .map((x) => ({ id: String(x.id), mode: x.mode, at: x.at, days: x.days.filter((d) => Number.isInteger(d) && d >= 0 && d <= 6) }))
+    : [];
+  const active = typeof r.active === "string" && modes.some((m) => m.id === r.active) ? r.active : modes[0].id;
+  return { v: 1, active, modes, schedule: { on: !!r.schedule?.on, rules }, slot: typeof r.slot === "string" ? r.slot : undefined };
+}
+
+const EVENT = "nifkit:start-modes";
+let cache: ModesState | null = null;
+const SERVER: ModesState = { v: 1, active: "dashboard", modes: BUILTINS.map((b) => ({ id: b, builtin: b, ...PRESET[b] })), schedule: { on: false, rules: [] } };
+
+export function getModes(): ModesState {
+  if (cache) return cache;
+  try {
+    const raw = localStorage.getItem(MODES_KEY);
+    if (raw) cache = parse(JSON.parse(raw));
+    else {
+      cache = initial();
+      localStorage.setItem(MODES_KEY, JSON.stringify(cache));
+    }
+  } catch {
+    cache ??= initial();
+  }
+  return cache!;
+}
+function save(next: ModesState) {
+  try {
+    localStorage.setItem(MODES_KEY, JSON.stringify(next));
+  } catch {}
+  cache = next;
+  window.dispatchEvent(new Event(EVENT));
+}
+function subscribe(cb: () => void) {
+  const on = (e: Event) => {
+    if (e instanceof StorageEvent && e.key !== MODES_KEY) return;
+    cache = null;
+    cb();
+  };
+  window.addEventListener(EVENT, on);
+  window.addEventListener("storage", on);
+  return () => {
+    window.removeEventListener(EVENT, on);
+    window.removeEventListener("storage", on);
+  };
+}
+export function useModes(): ModesState {
+  return useSyncExternalStore(subscribe, getModes, () => SERVER);
+}
+export const activeMode = (s: ModesState) => s.modes.find((m) => m.id === s.active) ?? s.modes[0];
+
+export function setActive(id: string) {
+  const s = getModes();
+  if (s.modes.some((m) => m.id === id) && s.active !== id) save({ ...s, active: id });
+}
+export function updateMode(id: string, patch: Partial<ModeData>) {
+  const s = getModes();
+  save({ ...s, modes: s.modes.map((m) => (m.id === id ? { ...m, ...patch } : m)) });
+}
+export function renameMode(id: string, name: string) {
+  const s = getModes();
+  save({ ...s, modes: s.modes.map((m) => (m.id === id && !m.builtin ? { ...m, name: name.slice(0, 40) } : m)) });
+}
+/** Copy a mode into a new custom mode and switch to it. */
+export function cloneMode(id: string, name: string): string {
+  const s = getModes();
+  const src = s.modes.find((m) => m.id === id);
+  if (!src) return s.active;
+  const { builtin: _b, ...data } = src;
+  void _b;
+  const copy: Mode = { ...data, id: newModeId(), name: name.slice(0, 40), widgets: src.widgets.map((w) => ({ ...w })), sound: { ...src.sound }, timer: { ...src.timer } };
+  const i = s.modes.indexOf(src);
+  const modes = [...s.modes.slice(0, i + 1), copy, ...s.modes.slice(i + 1)];
+  save({ ...s, modes, active: copy.id });
+  return copy.id;
+}
+export function deleteMode(id: string) {
+  const s = getModes();
+  const m = s.modes.find((x) => x.id === id);
+  if (!m || m.builtin) return;
+  const modes = s.modes.filter((x) => x.id !== id);
+  save({ ...s, modes, active: s.active === id ? (modes.find((x) => x.builtin === "dashboard")?.id ?? modes[0].id) : s.active, schedule: { ...s.schedule, rules: s.schedule.rules.filter((r) => r.mode !== id) } });
+}
+export function resetMode(id: string) {
+  const s = getModes();
+  save({ ...s, modes: s.modes.map((m) => (m.id === id && m.builtin ? { id: m.id, builtin: m.builtin, ...PRESET[m.builtin] } : m)) });
+}
+export function moveMode(id: string, dir: -1 | 1) {
+  const s = getModes();
+  const i = s.modes.findIndex((m) => m.id === id);
+  const j = i + dir;
+  if (i < 0 || j < 0 || j >= s.modes.length) return;
+  const modes = [...s.modes];
+  [modes[i], modes[j]] = [modes[j], modes[i]];
+  save({ ...s, modes });
+}
+
+export function setSchedule(patch: Partial<ModesState["schedule"]>) {
+  const s = getModes();
+  save({ ...s, schedule: { ...s.schedule, ...patch }, slot: undefined });
+}
+
+/** The rule in force at `now`: the latest start time today at or before now; else the latest from earlier days (up to a week back). */
+export function currentRule(rules: Rule[], now = new Date()): { rule: Rule; slot: string } | null {
+  const mins = now.getHours() * 60 + now.getMinutes();
+  for (let back = 0; back < 7; back++) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back);
+    const day = d.getDay();
+    let best: Rule | null = null;
+    let bestAt = -1;
+    for (const r of rules) {
+      if (!r.days.includes(day)) continue;
+      const [h, m] = r.at.split(":").map(Number);
+      const at = h * 60 + m;
+      if (back === 0 && at > mins) continue;
+      if (at > bestAt) (best = r), (bestAt = at);
+    }
+    if (best) return { rule: best, slot: `${best.id}@${d.getFullYear()}-${d.getMonth()}-${d.getDate()}` };
+  }
+  return null;
+}
+
+/** Apply the schedule once: switches only when a new slot begins, so manual changes stick until then. */
+export function applySchedule(now = new Date()) {
+  const s = getModes();
+  if (!s.schedule.on || !s.schedule.rules.length) return;
+  const cur = currentRule(s.schedule.rules, now);
+  if (!cur || cur.slot === s.slot) return;
+  const ok = s.modes.some((m) => m.id === cur.rule.mode);
+  save({ ...s, slot: cur.slot, active: ok ? cur.rule.mode : s.active });
+}

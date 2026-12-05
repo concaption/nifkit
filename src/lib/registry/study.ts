@@ -2,6 +2,7 @@
 // After editing, run: node scripts/gen-loader.mjs
 const tools: string[] = [
   "gpa-calculator",
+  "graphing-calculator",
 ];
 
 export default tools;
