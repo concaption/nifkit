@@ -1,0 +1,407 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { Bluesky, Globe, Heart, Linkedin, MessageCircle, MessageSquare, MoreHorizontal, Repeat, Send, Share, ThumbsUp, Threads, XLogo, BarChart, Bookmark } from "@/components/icons";
+import { Input } from "@/components/ui/Input";
+import { NumberField } from "@/components/ui/NumberField";
+import { Check, Controls, Field, fmt, type ToolProps, MoreOptions } from "./kit";
+import { CanvasView, ImagePick, LSeg, PngActions, canvasBlob, iconImages, Swatches, gradCss } from "./_creator/ui";
+import { GRADS, SANS, avatar, canvas, compact, cover, gradient, rr, slugify, wrap } from "./_creator/draw";
+
+type Platform = "x" | "linkedin" | "bluesky" | "threads";
+type Mode = "light" | "dark";
+type Pal = { bg: string; fg: string; sub: string; line: string; accent: string; brand: string };
+const PAL: Record<Platform, Record<Mode, Pal>> = {
+  x: { light: { bg: "#ffffff", fg: "#0f1419", sub: "#536471", line: "#eff3f4", accent: "#1d9bf0", brand: "#0f1419" }, dark: { bg: "#000000", fg: "#e7e9ea", sub: "#71767b", line: "#2f3336", accent: "#1d9bf0", brand: "#e7e9ea" } },
+  linkedin: { light: { bg: "#ffffff", fg: "#191919", sub: "#666666", line: "#e8e8e8", accent: "#0a66c2", brand: "#0a66c2" }, dark: { bg: "#1b1f23", fg: "#e9e9e9", sub: "#a0a0a0", line: "#38434f", accent: "#71b7fb", brand: "#71b7fb" } },
+  bluesky: { light: { bg: "#ffffff", fg: "#0b0f14", sub: "#6f869f", line: "#e0e6ed", accent: "#1185fe", brand: "#1185fe" }, dark: { bg: "#161e27", fg: "#f1f3f5", sub: "#8d9fb4", line: "#2e4052", accent: "#208bfe", brand: "#208bfe" } },
+  threads: { light: { bg: "#ffffff", fg: "#000000", sub: "#999999", line: "#e5e5e5", accent: "#0095f6", brand: "#000000" }, dark: { bg: "#101010", fg: "#f3f5f7", sub: "#777777", line: "#333333", accent: "#0095f6", brand: "#f3f5f7" } },
+};
+
+type Post = {
+  platform: Platform;
+  mode: Mode;
+  name: string;
+  handle: string;
+  headline: string;
+  verified: boolean;
+  text: string;
+  time: string;
+  replies: number;
+  reposts: number;
+  likes: number;
+  views: number;
+  avatar: HTMLImageElement | null;
+  image: HTMLImageElement | null;
+  bg: string;
+  width: number;
+};
+type Icons = Record<string, Record<string, HTMLImageElement>>;
+type Op = (ctx: CanvasRenderingContext2D) => void;
+
+function ellipsize(ctx: CanvasRenderingContext2D, s: string, w: number) {
+  if (ctx.measureText(s).width <= w) return s;
+  const ch = Array.from(s);
+  while (ch.length && ctx.measureText(ch.join("") + "…").width > w) ch.pop();
+  return ch.join("") + "…";
+}
+
+function badge(ctx: CanvasRenderingContext2D, x: number, cy: number, d: number, color: string) {
+  ctx.beginPath();
+  ctx.arc(x + d / 2, cy, d / 2, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(x + d * 0.28, cy);
+  ctx.lineTo(x + d * 0.45, cy + d * 0.17);
+  ctx.lineTo(x + d * 0.74, cy - d * 0.16);
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = d * 0.13;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.stroke();
+}
+
+/** Draw text lines, colouring #tags, @mentions and links. */
+function richLines(ctx: CanvasRenderingContext2D, lines: string[], x: number, y: number, lh: number, fg: string, accent: string) {
+  lines.forEach((line, i) => {
+    let cx = x;
+    for (const part of line.split(/(\s+)/)) {
+      if (!part) continue;
+      ctx.fillStyle = /^([#@][\p{L}\p{N}_]|https?:\/\/|www\.)/u.test(part) ? accent : fg;
+      ctx.fillText(part, cx, y + i * lh);
+      cx += ctx.measureText(part).width;
+    }
+  });
+}
+
+function render(p: Post, icons: Icons, t: Record<string, string>, scale: number) {
+  const pal = PAL[p.platform][p.mode];
+  const ic = (k: string, col: "sub" | "fg" | "brand" | "accent") => icons[pal[col]]?.[k];
+  const W = p.width;
+  const pad = p.platform === "linkedin" ? 16 : 18;
+  const ops: Op[] = [];
+  const meas = canvas(1, 1).ctx;
+  let y = pad;
+  const inner = W - pad * 2;
+  const font = (w: number, s: number) => `${w} ${s}px ${SANS}`;
+  const drawIcon = (ctx: CanvasRenderingContext2D, img: HTMLImageElement | undefined, x: number, y0: number, s: number) => img && ctx.drawImage(img, x, y0, s, s);
+
+  // Header: avatar + name block, brand mark at the end.
+  const av = p.platform === "threads" ? 40 : p.platform === "bluesky" ? 44 : 48;
+  const nameX = pad + av + 12;
+  const brandS = 20;
+  const nameMax = W - nameX - pad - brandS - 12;
+  const nameSize = p.platform === "linkedin" ? 14 : 15;
+  const hy = y;
+  ops.push((ctx) => {
+    const y = hy;
+    avatar(ctx, p.avatar, p.name, pad, y, av, pal.accent);
+    drawIcon(ctx, ic(p.platform, "brand"), W - pad - brandS, y + 2, brandS);
+    ctx.textBaseline = "alphabetic";
+    ctx.font = font(700, nameSize);
+    const nm = ellipsize(ctx, p.name || " ", nameMax - (p.verified ? 22 : 0));
+    const compactRow = p.platform === "bluesky" || p.platform === "threads";
+    const ny = compactRow ? y + av / 2 - (p.platform === "bluesky" ? 2 : 0) : y + (p.platform === "linkedin" ? 16 : 20);
+    ctx.fillStyle = pal.fg;
+    ctx.fillText(nm, nameX, ny);
+    let nx = nameX + ctx.measureText(nm).width + 4;
+    if (p.verified) {
+      badge(ctx, nx, ny - nameSize * 0.36, 16, p.platform === "linkedin" ? pal.sub : pal.accent);
+      nx += 20;
+    }
+    ctx.font = font(400, p.platform === "linkedin" ? 12 : 15);
+    ctx.fillStyle = pal.sub;
+    const handle = p.handle.replace(/^@/, "");
+    if (p.platform === "x") ctx.fillText(ellipsize(ctx, "@" + handle, nameMax), nameX, ny + 22);
+    else if (p.platform === "bluesky") {
+      ctx.fillText(ellipsize(ctx, "@" + handle + (handle.includes(".") ? "" : ".bsky.social"), nameMax), nameX, ny + 20);
+    } else if (p.platform === "threads") {
+      ctx.textAlign = "right";
+      ctx.fillText(p.time, W - pad - brandS - 12, ny);
+      ctx.textAlign = "left";
+    } else {
+      ctx.fillText(ellipsize(ctx, p.headline, nameMax), nameX, ny + 18);
+      const tl = p.time + " · ";
+      ctx.fillText(tl, nameX, ny + 35);
+      drawIcon(ctx, ic("globe", "sub"), nameX + ctx.measureText(tl).width, ny + 25, 12);
+    }
+  });
+  y += av + (p.platform === "x" ? 12 : 10);
+  if (p.platform === "bluesky") y -= 8;
+
+  // Body text.
+  const indent = p.platform === "bluesky" || p.platform === "threads" ? nameX : pad;
+  const textW = W - indent - pad;
+  const ts = p.platform === "x" ? 17 : p.platform === "linkedin" ? 14 : 15;
+  const lh = Math.round(ts * (p.platform === "linkedin" ? 1.45 : 1.35));
+  meas.font = font(400, ts);
+  const lines = p.text.trim() ? wrap(meas, p.text.replace(/\s+$/, ""), textW) : [];
+  if (p.platform === "threads") y = pad + 24;
+  if (lines.length) {
+    const ty = y;
+    ops.push((ctx) => {
+      ctx.font = font(400, ts);
+      ctx.textBaseline = "top";
+      richLines(ctx, lines, indent, ty + (lh - ts) / 2, lh, pal.fg, pal.accent);
+    });
+    y += lines.length * lh + 12;
+  }
+
+  // Attached image.
+  if (p.image) {
+    const bleed = p.platform === "linkedin";
+    const ix = bleed ? 0 : indent;
+    const iw = bleed ? W : W - indent - pad;
+    const nat = p.image.naturalHeight / p.image.naturalWidth || 0.5625;
+    const ih = Math.round(iw * Math.min(1.25, Math.max(0.4, nat)));
+    const iy = y;
+    const img = p.image;
+    ops.push((ctx) => {
+      ctx.save();
+      rr(ctx, ix, iy, iw, ih, bleed ? 0 : 14);
+      ctx.clip();
+      cover(ctx, img, ix, iy, iw, ih);
+      ctx.restore();
+      if (!bleed) {
+        rr(ctx, ix + 0.5, iy + 0.5, iw - 1, ih - 1, 14);
+        ctx.strokeStyle = pal.line;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    });
+    y += ih + 12;
+  }
+
+  // Footer.
+  const rule = (yy: number, x0 = pad, x1 = W - pad) =>
+    ops.push((ctx) => {
+      ctx.fillStyle = pal.line;
+      ctx.fillRect(x0, yy, x1 - x0, 1);
+    });
+  const metricRow = (yy: number, x0: number, x1: number, items: { k: string; n?: number; label?: string }[], iconS = 18, color: "sub" = "sub") => {
+    const step = (x1 - x0) / items.length;
+    ops.push((ctx) => {
+      ctx.font = font(p.platform === "linkedin" ? 600 : 400, 13);
+      ctx.textBaseline = "middle";
+      items.forEach((it, i) => {
+        const x = x0 + step * i;
+        drawIcon(ctx, ic(it.k, color), x, yy - iconS / 2, iconS);
+        const s = it.label ?? (it.n != null && it.n > 0 ? compact(it.n) : "");
+        if (s) {
+          ctx.fillStyle = pal.sub;
+          ctx.fillText(s, x + iconS + 6, yy + 1);
+        }
+      });
+    });
+  };
+
+  if (p.platform === "x") {
+    const ty = y + 4;
+    ops.push((ctx) => {
+      ctx.font = font(400, 15);
+      ctx.textBaseline = "top";
+      ctx.fillStyle = pal.sub;
+      const a = p.time + " · ";
+      ctx.fillText(a, pad, ty);
+      let x = pad + ctx.measureText(a).width;
+      if (p.views > 0) {
+        ctx.font = font(700, 15);
+        ctx.fillStyle = pal.fg;
+        const v = compact(p.views);
+        ctx.fillText(v, x, ty);
+        x += ctx.measureText(v + " ").width;
+        ctx.font = font(400, 15);
+        ctx.fillStyle = pal.sub;
+        ctx.fillText(t.views, x, ty);
+      }
+    });
+    y += 32;
+    rule(y);
+    y += 26;
+    metricRow(y, pad, W - pad, [{ k: "msg", n: p.replies }, { k: "repeat", n: p.reposts }, { k: "heart", n: p.likes }, { k: "bookmark" }, { k: "share" }], 19);
+    y += 26;
+  } else if (p.platform === "linkedin") {
+    const ry = y + 8;
+    ops.push((ctx) => {
+      ctx.textBaseline = "middle";
+      if (p.likes > 0) {
+        ctx.beginPath();
+        ctx.arc(pad + 8, ry, 9, 0, Math.PI * 2);
+        ctx.fillStyle = "#378fe9";
+        ctx.fill();
+        drawIcon(ctx, icons["#ffffff"]?.thumb, pad + 2, ry - 6, 12);
+        ctx.font = font(400, 12);
+        ctx.fillStyle = pal.sub;
+        ctx.fillText(compact(p.likes), pad + 22, ry + 1);
+      }
+      const r = [p.replies > 0 ? fmt(t.liComments, { n: compact(p.replies) }) : "", p.reposts > 0 ? fmt(t.liReposts, { n: compact(p.reposts) }) : ""].filter(Boolean).join(" · ");
+      ctx.font = font(400, 12);
+      ctx.textAlign = "right";
+      ctx.fillStyle = pal.sub;
+      ctx.fillText(r, W - pad, ry + 1);
+      ctx.textAlign = "left";
+    });
+    y += 22;
+    rule(y);
+    y += 24;
+    metricRow(y, pad, W - pad, [{ k: "thumb", label: t.liLike }, { k: "comment", label: t.liComment }, { k: "repeat", label: t.liRepost }, { k: "send", label: t.liSend }], 18);
+    y += 22;
+  } else if (p.platform === "bluesky") {
+    y += 6;
+    metricRow(y, indent, W - pad, [{ k: "msg", n: p.replies }, { k: "repeat", n: p.reposts }, { k: "heart", n: p.likes }, { k: "more" }], 18);
+    y += 18;
+  } else {
+    y += 8;
+    metricRow(y, indent, Math.min(W - pad, indent + 300), [{ k: "heart", n: p.likes }, { k: "msg", n: p.replies }, { k: "repeat", n: p.reposts }, { k: "send" }], 19);
+    y += 18;
+  }
+  const H = y + pad;
+
+  const margin = GRADS[p.bg] ? 56 : 0;
+  const { cv, ctx } = canvas(W + margin * 2, H + margin * 2, scale);
+  const g = GRADS[p.bg];
+  if (g) {
+    ctx.fillStyle = gradient(ctx, W + margin * 2, H + margin * 2, g[0], g[1]);
+    ctx.fillRect(0, 0, W + margin * 2, H + margin * 2);
+  }
+  ctx.translate(margin, margin);
+  ctx.save();
+  if (margin) {
+    ctx.shadowColor = "rgba(0,0,0,0.25)";
+    ctx.shadowBlur = 40;
+    ctx.shadowOffsetY = 16;
+  }
+  rr(ctx, 0, 0, W, H, margin ? 16 : 0);
+  ctx.fillStyle = pal.bg;
+  ctx.fill();
+  ctx.restore();
+  if (margin) {
+    ctx.save();
+    rr(ctx, 0, 0, W, H, 16);
+    ctx.clip();
+  }
+  ops.forEach((op) => {
+    ctx.save();
+    op(ctx);
+    ctx.restore();
+  });
+  if (margin) ctx.restore();
+  return cv;
+}
+
+export default function SocialPostMockup({ t, c }: ToolProps) {
+  const [p, setP] = useState<Post>(() => ({
+    platform: "x",
+    mode: "light",
+    name: t.sampleName,
+    handle: "mayabuilds",
+    headline: t.sampleHeadline,
+    verified: true,
+    text: t.sampleText,
+    time: t.sampleTime,
+    replies: 128,
+    reposts: 342,
+    likes: 2870,
+    views: 184000,
+    avatar: null,
+    image: null,
+    bg: "violet",
+    width: 560,
+  }));
+  const set = <K extends keyof Post>(k: K, v: Post[K]) => setP((o) => ({ ...o, [k]: v }));
+  const [icons, setIcons] = useState<Icons>({});
+  const sprites = useRef<HTMLDivElement>(null);
+  const pal = PAL[p.platform][p.mode];
+
+  useEffect(() => {
+    let live = true;
+    const cols = [pal.sub, pal.fg, pal.brand, pal.accent, "#ffffff"];
+    Promise.all(cols.map((col) => iconImages(sprites.current, col))).then((sets) => {
+      if (!live) return;
+      const m: Icons = {};
+      cols.forEach((col, i) => (m[col] = sets[i]));
+      setIcons(m);
+    });
+    return () => {
+      live = false;
+    };
+  }, [pal.sub, pal.fg, pal.brand, pal.accent]);
+
+  const fileName = `${p.platform}-post-${slugify(p.handle, "post")}.png`;
+  const plat = [
+    { value: "x" as const, label: "X" },
+    { value: "linkedin" as const, label: "LinkedIn" },
+    { value: "bluesky" as const, label: "Bluesky" },
+    { value: "threads" as const, label: "Threads" },
+  ];
+  return (
+    <div className="space-y-4">
+      <div ref={sprites} hidden aria-hidden="true">
+        <XLogo data-k="x" />
+        <Linkedin data-k="linkedin" />
+        <Bluesky data-k="bluesky" />
+        <Threads data-k="threads" />
+        <Heart data-k="heart" strokeWidth={1.8} />
+        <MessageCircle data-k="msg" strokeWidth={1.8} />
+        <MessageSquare data-k="comment" strokeWidth={1.8} />
+        <Repeat data-k="repeat" strokeWidth={1.8} />
+        <Share data-k="share" strokeWidth={1.8} />
+        <Bookmark data-k="bookmark" strokeWidth={1.8} />
+        <BarChart data-k="bar" strokeWidth={1.8} />
+        <ThumbsUp data-k="thumb" strokeWidth={1.8} />
+        <Send data-k="send" strokeWidth={1.8} />
+        <MoreHorizontal data-k="more" strokeWidth={1.8} />
+        <Globe data-k="globe" strokeWidth={2} />
+      </div>
+      <Controls>
+        <LSeg label={t.platform} value={p.platform} options={plat} onChange={(v) => set("platform", v)} />
+        <LSeg
+          label={t.appearance}
+          value={p.mode}
+          options={[
+            { value: "light", label: t.light },
+            { value: "dark", label: t.dark },
+          ]}
+          onChange={(v) => set("mode", v)}
+        />
+        <Swatches label={t.background} value={p.bg} onChange={(v) => set("bg", v)} options={Object.keys(GRADS).map((k) => ({ value: k, label: t["bg_" + k] ?? k, css: gradCss(GRADS[k]) }))} />
+      </Controls>
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="min-w-0 space-y-3 lg:sticky lg:top-20">
+          <CanvasView label={t.previewAlt} deps={[p, icons, t]} draw={() => render(p, icons, t, Math.min(2, window.devicePixelRatio || 1))} checker={p.bg === "none"} />
+          <PngActions make={() => canvasBlob(render(p, icons, t, 2))} filename={fileName} t={t} c={c} />
+        </div>
+        <div className="space-y-4">
+          <div className="panel space-y-3">
+            <ImagePick label={t.avatar} img={p.avatar} onPick={(i) => set("avatar", i)} onClear={() => set("avatar", null)} change={t.upload} remove={c.remove} error={t.badImage} round />
+            <Input label={t.name} value={p.name} onChange={(e) => set("name", e.target.value)} dir="auto" />
+            {p.platform === "linkedin" ? (
+              <Input label={t.headline} value={p.headline} onChange={(e) => set("headline", e.target.value)} dir="auto" />
+            ) : (
+              <Input label={t.handle} value={p.handle} onChange={(e) => set("handle", e.target.value)} dir="ltr" />
+            )}
+            <Check label={t.verified} v={p.verified} set={(v) => set("verified", v)} />
+          </div>
+          <div className="panel space-y-3">
+            <Field label={t.text} htmlFor="spm-text" hint={fmt(t.chars, { n: Array.from(p.text).length })}>
+              <textarea id="spm-text" className="field min-h-40 resize-y" dir="auto" value={p.text} onChange={(e) => set("text", e.target.value)} />
+            </Field>
+            <ImagePick label={t.image} img={p.image} onPick={(i) => set("image", i)} onClear={() => set("image", null)} change={t.upload} remove={c.remove} error={t.badImage} />
+            <Input label={t.time} value={p.time} onChange={(e) => set("time", e.target.value)} dir="auto" />
+          </div>
+          <div className="panel space-y-3">
+            <div className="grid grid-cols-2 gap-3">
+              <NumberField label={t.replies} value={p.replies} onChange={(v) => set("replies", v ?? 0)} min={0} />
+              <NumberField label={t.reposts} value={p.reposts} onChange={(v) => set("reposts", v ?? 0)} min={0} />
+              <NumberField label={t.likes} value={p.likes} onChange={(v) => set("likes", v ?? 0)} min={0} />
+              {p.platform === "x" && <NumberField label={t.viewsLabel} value={p.views} onChange={(v) => set("views", v ?? 0)} min={0} />}
+            </div>
+            <MoreOptions c={c}>
+              <div className="w-full space-y-3"><NumberField label={t.cardWidth} value={p.width} onChange={(v) => set("width", v ?? 560)} min={360} max={900} step={10} suffix="px" /></div>
+            </MoreOptions>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

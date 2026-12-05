@@ -1,0 +1,819 @@
+{
+  "hue-shift": {
+    "name": "色相変更",
+    "desc": "写真のすべての色を色相環に沿って回転させたり、1つの色相で色付けしたりします。",
+    "t": {
+      "format": "形式",
+      "quality": "画質",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "copyImage": "画像をコピー",
+      "noClipboard": "ブラウザが画像のコピーをブロックしました。代わりにダウンロードしてください。",
+      "preview": "プレビュー",
+      "hue": "色相シフト",
+      "tint": "色付けの色相",
+      "saturation": "彩度",
+      "lightness": "明度",
+      "colorize": "単色化（1つの色相）",
+      "reset": "リセット",
+      "sample": "サンプル画像で試す",
+      "compare": "長押しで比較"
+    }
+  },
+  "solarize-image": {
+    "name": "ソラリゼーション",
+    "desc": "写真の明るい部分または暗い部分の階調を反転し、一部がネガのような幻想的な見た目にします。",
+    "t": {
+      "format": "形式",
+      "quality": "画質",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "copyImage": "画像をコピー",
+      "noClipboard": "ブラウザが画像のコピーをブロックしました。代わりにダウンロードしてください。",
+      "preview": "プレビュー",
+      "threshold": "しきい値",
+      "strength": "強さ",
+      "invert": "反転",
+      "brightTones": "明るい階調",
+      "darkTones": "暗い階調",
+      "red": "赤",
+      "green": "緑",
+      "blue": "青",
+      "sample": "サンプル画像で試す",
+      "compare": "長押しで比較"
+    }
+  },
+  "image-color-blindness": {
+    "name": "スクリーンショット色覚チェック",
+    "desc": "スクリーンショット、グラフ、デザインが代表的な4種類の色覚特性でどう見えるかを確認できます。",
+    "t": {
+      "severity": "程度",
+      "severityHint": "100% は2色覚（色覚の完全な欠損）を表示します。値を下げると、より軽い異常3色覚（1型、2型、3型）を表示します。",
+      "downloadView": "この表示をダウンロード",
+      "normal": "一般的な色覚",
+      "normalDesc": "元の画像",
+      "protanopia": "1型2色覚（P型）",
+      "protanopiaDesc": "赤の錐体がない。男性の約1%",
+      "deuteranopia": "2型2色覚（D型）",
+      "deuteranopiaDesc": "緑の錐体がない。最も多いタイプ",
+      "tritanopia": "3型2色覚（T型）",
+      "tritanopiaDesc": "青の錐体がない。まれ",
+      "achromatopsia": "1色覚（全色盲）",
+      "achromatopsiaDesc": "色の識別がまったくできない",
+      "sample": "サンプル画像で試す"
+    }
+  },
+  "image-viewer": {
+    "name": "画像ビューア",
+    "desc": "フォルダー内の画像を開き、キーボードで拡大・移動・回転・反転しながら閲覧できます。",
+    "t": {
+      "dropHint": "1枚または複数の画像を開きます。画像は端末の外に出ません",
+      "addMore": "画像を追加",
+      "prev": "前の画像",
+      "next": "次の画像",
+      "zoomIn": "拡大",
+      "zoomOut": "縮小",
+      "fitToggle": "画面に合わせる／実際のサイズを切り替え",
+      "rotate": "回転",
+      "flipH": "左右反転",
+      "flipV": "上下反転",
+      "fullscreen": "全画面表示",
+      "exitFullscreen": "全画面表示を終了",
+      "showImage": "画像{n}を表示",
+      "keyNav": "前へ／次へ",
+      "keyZoom": "ズーム",
+      "keyFit": "画面に合わせる",
+      "keyFlip": "反転",
+      "sample": "サンプル画像で試す"
+    }
+  },
+  "image-transform": {
+    "name": "画像の回転・反転・切り抜き・枠付け",
+    "desc": "1枚または数百枚の画像をまとめて回転、反転、アスペクト比での切り抜き、枠の追加ができます。",
+    "t": {
+      "format": "形式",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "ratio": "アスペクト比",
+      "keep": "残す部分",
+      "startEdge": "先頭",
+      "centerPart": "中央",
+      "endEdge": "末尾",
+      "outWidth": "出力幅",
+      "original": "元の画像",
+      "rotation": "回転",
+      "flipH": "左右反転",
+      "flipV": "上下反転",
+      "noCrop": "切り抜きなし",
+      "frame": "枠",
+      "frameColor": "枠の色",
+      "transparentFrame": "透明な枠"
+    }
+  },
+  "image-flip": {
+    "name": "画像反転",
+    "desc": "写真を左右、上下、または両方に反転します。",
+    "t": {
+      "format": "形式",
+      "quality": "画質",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "copyImage": "画像をコピー",
+      "noClipboard": "ブラウザが画像のコピーをブロックしました。代わりにダウンロードしてください。",
+      "preview": "プレビュー",
+      "direction": "反転",
+      "horizontal": "左右",
+      "vertical": "上下",
+      "both": "両方",
+      "sample": "サンプル画像で試す",
+      "compare": "長押しで比較"
+    }
+  },
+  "batch-rotate": {
+    "name": "画像一括回転",
+    "desc": "複数の画像を90°単位または任意の角度でまとめて回転・反転します。",
+    "t": {
+      "format": "形式",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "rotation": "回転",
+      "custom": "カスタム",
+      "angle": "角度",
+      "flipH": "左右反転",
+      "flipV": "上下反転",
+      "fillCorners": "角を塗りつぶす",
+      "background": "角の色"
+    }
+  },
+  "batch-crop": {
+    "name": "画像一括トリミング（比率指定）",
+    "desc": "複数の画像を 1:1、4:5、16:9 など任意のアスペクト比でまとめて切り抜きます。",
+    "t": {
+      "format": "形式",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "ratio": "アスペクト比",
+      "keep": "残す部分",
+      "startEdge": "先頭",
+      "centerPart": "中央",
+      "endEdge": "末尾",
+      "outWidth": "出力幅",
+      "original": "元の画像",
+      "custom": "カスタム",
+      "customRatio": "比率（幅:高さ）",
+      "badRatio": "7:5 のように比率を入力してください。",
+      "gravityHint": "「残す部分」で残す位置を選びます。先頭は左または上、末尾は右または下を残します。"
+    }
+  },
+  "image-border": {
+    "name": "画像に枠を付ける",
+    "desc": "写真の周りに枠線、マット、角丸、影、背景を追加します。",
+    "t": {
+      "format": "形式",
+      "quality": "画質",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "copyImage": "画像をコピー",
+      "noClipboard": "ブラウザが画像のコピーをブロックしました。代わりにダウンロードしてください。",
+      "preview": "プレビュー",
+      "presetThin": "細い線",
+      "presetPolaroid": "ポラロイド",
+      "presetCard": "浮いたカード",
+      "presetGallery": "ギャラリーマット",
+      "border": "枠線",
+      "borderColor": "枠線の色",
+      "padding": "マット",
+      "paddingColor": "マットの色",
+      "radius": "角の丸み",
+      "margin": "余白",
+      "shadow": "影",
+      "shadowSize": "影のサイズ",
+      "background": "背景",
+      "backgroundColor": "背景色",
+      "sample": "サンプル画像で試す"
+    }
+  },
+  "rounded-corners": {
+    "name": "画像の角を丸くする",
+    "desc": "画像の角を丸くして、透過 PNG として保存します。",
+    "t": {
+      "format": "形式",
+      "quality": "画質",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "copyImage": "画像をコピー",
+      "noClipboard": "ブラウザが画像のコピーをブロックしました。代わりにダウンロードしてください。",
+      "preview": "プレビュー",
+      "unit": "単位",
+      "radius": "半径",
+      "corners": "角",
+      "topStart": "左上",
+      "topEnd": "右上",
+      "bottomEnd": "右下",
+      "bottomStart": "左下",
+      "fillCorners": "角を色で塗りつぶす",
+      "background": "角の色",
+      "sample": "サンプル画像で試す",
+      "compare": "長押しで比較"
+    }
+  },
+  "circle-crop": {
+    "name": "画像を円形に切り抜き",
+    "desc": "アイコンやプロフィール画像用に、写真を円形に切り抜きます。拡大率と位置も調整できます。",
+    "t": {
+      "format": "形式",
+      "quality": "画質",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "copyImage": "画像をコピー",
+      "noClipboard": "ブラウザが画像のコピーをブロックしました。代わりにダウンロードしてください。",
+      "preview": "プレビュー",
+      "zoom": "ズーム",
+      "size": "サイズ",
+      "original": "元の画像",
+      "ring": "リング",
+      "ringColor": "リングの色",
+      "fillBehind": "背後を塗りつぶす",
+      "background": "塗りつぶしの色",
+      "center": "中央に戻す",
+      "dragHint": "プレビュー上をドラッグして、円の中の写真の位置を動かします。",
+      "sample": "サンプル画像で試す"
+    }
+  },
+  "screenshot-stitch-vertical": {
+    "name": "スクリーンショットを縦に結合",
+    "desc": "スクリーンショットや写真を上から下に重ねて、1枚の縦長画像にします。",
+    "t": {
+      "matchWidth": "幅",
+      "matchHeight": "高さ",
+      "align": "配置",
+      "alignTop": "上",
+      "alignBottom": "下",
+      "alignLeft": "左",
+      "alignRight": "右",
+      "alignCenter": "中央",
+      "background": "背景",
+      "backgroundColor": "背景色",
+      "format": "形式",
+      "gap": "間隔",
+      "matchLargest": "最大の画像に合わせて拡大",
+      "matchSmallest": "最小の画像に合わせて縮小",
+      "matchNone": "元のサイズのまま",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "preview": "プレビュー",
+      "tooBig": "結合した画像がブラウザのキャンバスの上限（1辺あたり最大 16,384 px）を超えています。画像を減らすか、最小の画像に合わせて縮小してください。",
+      "sample": "サンプル画像で試す"
+    }
+  },
+  "screenshot-stitch-horizontal": {
+    "name": "画像を横に結合",
+    "desc": "画像を左から右につなげて、1枚の横長画像にします。",
+    "t": {
+      "matchWidth": "幅",
+      "matchHeight": "高さ",
+      "align": "配置",
+      "alignTop": "上",
+      "alignBottom": "下",
+      "alignLeft": "左",
+      "alignRight": "右",
+      "alignCenter": "中央",
+      "background": "背景",
+      "backgroundColor": "背景色",
+      "format": "形式",
+      "gap": "間隔",
+      "matchLargest": "最大の画像に合わせて拡大",
+      "matchSmallest": "最小の画像に合わせて縮小",
+      "matchNone": "元のサイズのまま",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "preview": "プレビュー",
+      "tooBig": "結合した画像がブラウザのキャンバスの上限（1辺あたり最大 16,384 px）を超えています。画像を減らすか、最小の画像に合わせて縮小してください。",
+      "sample": "サンプル画像で試す"
+    }
+  },
+  "browser-mockup": {
+    "name": "ブラウザのモックアップ",
+    "desc": "スクリーンショットを、アドレスバー付きのシンプルなブラウザウィンドウに入れます。",
+    "t": {
+      "format": "形式",
+      "quality": "画質",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "copyImage": "画像をコピー",
+      "noClipboard": "ブラウザが画像のコピーをブロックしました。代わりにダウンロードしてください。",
+      "preview": "プレビュー",
+      "backdrop": "背景",
+      "bgNone": "なし",
+      "padding": "余白",
+      "shadow": "影",
+      "theme": "テーマ",
+      "light": "ライト",
+      "dark": "ダーク",
+      "url": "アドレス",
+      "showUrl": "アドレスバーを表示",
+      "colorDots": "色付きボタン",
+      "sample": "サンプル画像で試す"
+    }
+  },
+  "macos-window-frame": {
+    "name": "macOS ウィンドウ枠",
+    "desc": "スクリーンショットを、信号機ボタン付きの macOS 風ウィンドウで囲みます。",
+    "t": {
+      "format": "形式",
+      "quality": "画質",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "copyImage": "画像をコピー",
+      "noClipboard": "ブラウザが画像のコピーをブロックしました。代わりにダウンロードしてください。",
+      "preview": "プレビュー",
+      "backdrop": "背景",
+      "bgNone": "なし",
+      "padding": "余白",
+      "shadow": "影",
+      "theme": "テーマ",
+      "light": "ライト",
+      "dark": "ダーク",
+      "windowTitle": "ウィンドウのタイトル",
+      "titleBar": "タイトルバー",
+      "sample": "サンプル画像で試す"
+    }
+  },
+  "windows-window-frame": {
+    "name": "Windows ウィンドウ枠",
+    "desc": "スクリーンショットを、最小化・最大化・閉じるボタン付きの Windows 風タイトルバーで囲みます。",
+    "t": {
+      "format": "形式",
+      "quality": "画質",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "copyImage": "画像をコピー",
+      "noClipboard": "ブラウザが画像のコピーをブロックしました。代わりにダウンロードしてください。",
+      "preview": "プレビュー",
+      "backdrop": "背景",
+      "bgNone": "なし",
+      "padding": "余白",
+      "shadow": "影",
+      "theme": "テーマ",
+      "light": "ライト",
+      "dark": "ダーク",
+      "windowTitle": "ウィンドウのタイトル",
+      "untitled": "無題",
+      "sample": "サンプル画像で試す"
+    }
+  },
+  "phone-mockup": {
+    "name": "スマホのモックアップ",
+    "desc": "モバイルのスクリーンショットを最新のスマートフォンの枠に入れます。",
+    "t": {
+      "format": "形式",
+      "quality": "画質",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "copyImage": "画像をコピー",
+      "noClipboard": "ブラウザが画像のコピーをブロックしました。代わりにダウンロードしてください。",
+      "preview": "プレビュー",
+      "backdrop": "背景",
+      "bgNone": "なし",
+      "padding": "余白",
+      "shadow": "影",
+      "frameColor": "枠",
+      "black": "ブラック",
+      "silver": "シルバー",
+      "gold": "ゴールド",
+      "blueColor": "青",
+      "cutout": "カメラの切り欠き",
+      "island": "ピル型",
+      "notch": "ノッチ",
+      "noCutout": "なし",
+      "sideButtons": "側面ボタン",
+      "phoneHint": "枠はスクリーンショットの実際のサイズに合わせて付くため、リアルに仕上げるにはスマホの形（縦長）のスクリーンショットを使ってください。",
+      "sample": "サンプル画像で試す"
+    }
+  },
+  "laptop-mockup": {
+    "name": "ノートパソコンのモックアップ",
+    "desc": "スクリーンショットをノートパソコンの画面に表示します。スライドやランディングページにそのまま使えます。",
+    "t": {
+      "format": "形式",
+      "quality": "画質",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "copyImage": "画像をコピー",
+      "noClipboard": "ブラウザが画像のコピーをブロックしました。代わりにダウンロードしてください。",
+      "preview": "プレビュー",
+      "backdrop": "背景",
+      "bgNone": "なし",
+      "padding": "余白",
+      "shadow": "影",
+      "finish": "本体の色",
+      "silver": "シルバー",
+      "spaceGray": "スペースグレイ",
+      "fit": "収め方",
+      "fill": "画面いっぱいに表示",
+      "fitWhole": "全体を表示",
+      "screenColor": "画面の色",
+      "laptopHint": "画面の比率は 16:10 です。「画面いっぱいに表示」は下を切り取り、「全体を表示」は帯を追加します。",
+      "sample": "サンプル画像で試す"
+    }
+  },
+  "jpg-to-png": {
+    "name": "JPGをPNGに変換",
+    "desc": "JPG 写真を可逆圧縮の PNG に変換します。複数枚をまとめて変換できます。",
+    "t": {
+      "quality": "画質",
+      "background": "透明部分の背景",
+      "maxWidth": "最大幅",
+      "original": "元の画像",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "note": "JPG ファイルをドロップしてください（どの画像でも使えます）。PNG は可逆圧縮のため、通常はファイルサイズが大きくなります。"
+    }
+  },
+  "png-to-jpg": {
+    "name": "PNGをJPGに変換",
+    "desc": "PNG 画像を軽い JPG ファイルに変換します。複数枚をまとめて変換できます。",
+    "t": {
+      "quality": "画質",
+      "background": "透明部分の背景",
+      "maxWidth": "最大幅",
+      "original": "元の画像",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "note": "JPG は透過に対応していないため、透明部分は背景色で塗りつぶされます。"
+    }
+  },
+  "jpg-to-webp": {
+    "name": "JPGをWebPに変換",
+    "desc": "JPG 写真を Web 向けの軽い WebP に変換します。複数枚をまとめて変換できます。",
+    "t": {
+      "quality": "画質",
+      "background": "透明部分の背景",
+      "maxWidth": "最大幅",
+      "original": "元の画像",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "note": "WebP は同じ画質で JPG より通常 25〜35% 小さくなります。"
+    }
+  },
+  "png-to-webp": {
+    "name": "PNGをWebPに変換",
+    "desc": "PNG 画像を透過を保ったまま WebP に変換します。複数枚をまとめて変換できます。",
+    "t": {
+      "quality": "画質",
+      "background": "透明部分の背景",
+      "maxWidth": "最大幅",
+      "original": "元の画像",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "note": "WebP は透過を保持でき、PNG よりかなり小さくなることがよくあります。"
+    }
+  },
+  "webp-to-jpg": {
+    "name": "WebPをJPGに変換",
+    "desc": "WebP 画像を幅広く対応している JPG に変換します。複数枚をまとめて変換できます。",
+    "t": {
+      "quality": "画質",
+      "background": "透明部分の背景",
+      "maxWidth": "最大幅",
+      "original": "元の画像",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "note": "透明部分は背景色で塗りつぶされます。"
+    }
+  },
+  "webp-to-png": {
+    "name": "WebPをPNGに変換",
+    "desc": "WebP 画像を透過付きの PNG に変換します。複数枚をまとめて変換できます。",
+    "t": {
+      "quality": "画質",
+      "background": "透明部分の背景",
+      "maxWidth": "最大幅",
+      "original": "元の画像",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "note": "アニメーション WebP は最初のフレームが保存されます。"
+    }
+  },
+  "avif-to-jpg": {
+    "name": "AVIFをJPGに変換",
+    "desc": "AVIF 画像を JPG に変換します。複数枚をまとめて変換できます。",
+    "t": {
+      "quality": "画質",
+      "background": "透明部分の背景",
+      "maxWidth": "最大幅",
+      "original": "元の画像",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "note": "AVIF のデコードには最新のブラウザ（Chrome、Edge、Firefox、Safari 16.4 以降）が必要です。"
+    }
+  },
+  "avif-to-png": {
+    "name": "AVIFをPNGに変換",
+    "desc": "AVIF 画像を透過付きの PNG に変換します。複数枚をまとめて変換できます。",
+    "t": {
+      "quality": "画質",
+      "background": "透明部分の背景",
+      "maxWidth": "最大幅",
+      "original": "元の画像",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "note": "AVIF のデコードには最新のブラウザ（Chrome、Edge、Firefox、Safari 16.4 以降）が必要です。"
+    }
+  },
+  "bmp-to-png": {
+    "name": "BMPをPNGに変換",
+    "desc": "BMP ビットマップを軽い PNG ファイルに変換します。複数枚をまとめて変換できます。",
+    "t": {
+      "quality": "画質",
+      "background": "透明部分の背景",
+      "maxWidth": "最大幅",
+      "original": "元の画像",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "note": "PNG は可逆圧縮なので画質は劣化せず、通常は BMP よりはるかに小さくなります。"
+    }
+  },
+  "gif-to-png": {
+    "name": "GIFをPNGに変換",
+    "desc": "GIF 画像を PNG に変換します。複数枚をまとめて変換できます。",
+    "t": {
+      "quality": "画質",
+      "background": "透明部分の背景",
+      "maxWidth": "最大幅",
+      "original": "元の画像",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "note": "アニメーション GIF は最初のフレームが保存されます。すべてのフレームを取り出すには GIF フレーム抽出ツールを使ってください。"
+    }
+  },
+  "gif-maker": {
+    "name": "GIFアニメ作成",
+    "desc": "連続した画像から、タイミングやサイズを指定してアニメーション GIF を作成します。",
+    "t": {
+      "width": "幅",
+      "firstImage": "最初の画像と同じ",
+      "fit": "収め方",
+      "fitWhole": "全体を表示",
+      "fill": "埋める",
+      "background": "背景",
+      "delay": "フレームの間隔",
+      "loop": "ループ",
+      "loopForever": "無限",
+      "loopOnce": "1回だけ再生",
+      "loopCount": "回数を指定",
+      "repeats": "繰り返し回数",
+      "colors": "色数",
+      "boomerang": "ブーメラン（往復再生）",
+      "make": "GIF を作成",
+      "frames": "{n}フレーム",
+      "result": "作成したアニメーション GIF",
+      "sample": "サンプル画像で試す"
+    }
+  },
+  "image-to-ico": {
+    "name": "ICO変換（ファビコン作成）",
+    "desc": "PNG、JPG、SVG を、ファビコンや Windows アイコン用の複数サイズ入り .ico ファイルに変換します。",
+    "t": {
+      "sizes": ".ico に含めるサイズ",
+      "fit": "収め方",
+      "fitWhole": "全体を表示",
+      "fill": "正方形を埋める",
+      "padding": "小さな余白",
+      "rounded": "角を丸くする",
+      "background": "背景",
+      "backgroundColor": "背景色",
+      "downloadIco": ".ico をダウンロード",
+      "sample": "サンプル画像で試す"
+    }
+  },
+  "remove-background": {
+    "name": "単色背景の削除（背景透過）",
+    "desc": "ロゴ、商品写真、署名などの無地や白い背景を透明にします。",
+    "t": {
+      "format": "形式",
+      "quality": "画質",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "copyImage": "画像をコピー",
+      "noClipboard": "ブラウザが画像のコピーをブロックしました。代わりにダウンロードしてください。",
+      "preview": "プレビュー",
+      "bgColor": "削除する背景",
+      "tolerance": "許容値",
+      "softness": "エッジの柔らかさ",
+      "area": "削除範囲",
+      "connected": "端につながる部分",
+      "everywhere": "画像全体",
+      "cleanEdges": "色のにじみを除去",
+      "newBackground": "色で置き換える",
+      "backgroundColor": "新しい背景",
+      "pickHint": "画像をクリックして背景色を選びます。「端につながる部分」を選ぶと、被写体の内側にある同じ色は残ります。",
+      "sample": "サンプル画像で試す",
+      "compare": "長押しで比較"
+    }
+  },
+  "remove-white-background": {
+    "name": "白背景の削除",
+    "desc": "文字や線画の内側も含め、白いピクセルをすべて透明にします。",
+    "t": {
+      "format": "形式",
+      "quality": "画質",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "copyImage": "画像をコピー",
+      "noClipboard": "ブラウザが画像のコピーをブロックしました。代わりにダウンロードしてください。",
+      "preview": "プレビュー",
+      "method": "方式",
+      "smooth": "なめらか（色をアルファに変換）",
+      "cut": "白に近い色を切り取る",
+      "threshold": "白とみなす範囲",
+      "softness": "エッジの柔らかさ",
+      "newBackground": "色で置き換える",
+      "backgroundColor": "新しい背景",
+      "smoothHint": "「なめらか」は柔らかいエッジやインクの濃さを保ちます。署名、スキャン画像、ロゴに最適です。",
+      "cutHint": "「切り取る」は白に近いピクセルだけを削除し、ほかの色はそのまま残します。",
+      "sample": "サンプル画像で試す",
+      "compare": "長押しで比較"
+    }
+  },
+  "green-screen-remover": {
+    "name": "グリーンバック除去（クロマキー）",
+    "desc": "写真の緑や青の背景をクロマキーで抜き、色かぶりも抑えます。",
+    "t": {
+      "format": "形式",
+      "quality": "画質",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "copyImage": "画像をコピー",
+      "noClipboard": "ブラウザが画像のコピーをブロックしました。代わりにダウンロードしてください。",
+      "preview": "プレビュー",
+      "keyColor": "キーカラー",
+      "green": "緑",
+      "blue": "青",
+      "custom": "選択した色",
+      "color": "色",
+      "tolerance": "許容値",
+      "softness": "エッジの柔らかさ",
+      "spill": "色かぶりの抑制",
+      "newBackground": "色で置き換える",
+      "backgroundColor": "新しい背景",
+      "pickHint": "画像内のスクリーン部分をクリックして、正確な色を選びます。",
+      "sample": "サンプル画像で試す",
+      "compare": "長押しで比較"
+    }
+  },
+  "meme-generator": {
+    "name": "ミーム画像作成",
+    "desc": "画像の上下に定番のミーム風テキストを入れます。",
+    "t": {
+      "format": "形式",
+      "quality": "画質",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "copyImage": "画像をコピー",
+      "noClipboard": "ブラウザが画像のコピーをブロックしました。代わりにダウンロードしてください。",
+      "preview": "プレビュー",
+      "topText": "上のテキスト",
+      "bottomText": "下のテキスト",
+      "sampleTop": "ツールがブラウザで動くとき",
+      "sampleBottom": "何もアップロードされない",
+      "font": "フォント",
+      "textSize": "文字サイズ",
+      "outline": "縁取り",
+      "margin": "余白",
+      "textColor": "文字色",
+      "outlineColor": "縁取りの色",
+      "uppercase": "大文字にする",
+      "sample": "サンプル画像で試す"
+    }
+  },
+  "add-caption": {
+    "name": "画像にキャプションを追加",
+    "desc": "画像の上または下に、すっきりしたキャプションバーを追加します。",
+    "t": {
+      "format": "形式",
+      "quality": "画質",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "copyImage": "画像をコピー",
+      "noClipboard": "ブラウザが画像のコピーをブロックしました。代わりにダウンロードしてください。",
+      "preview": "プレビュー",
+      "caption": "キャプション",
+      "sample": "サンプル画像で試す",
+      "position": "位置",
+      "top": "上",
+      "bottom": "下",
+      "align": "配置",
+      "alignStart": "左揃え",
+      "alignCenter": "中央",
+      "alignEnd": "右揃え",
+      "font": "フォント",
+      "bold": "太字",
+      "textSize": "文字サイズ",
+      "padding": "余白",
+      "barColor": "バーの色",
+      "textColor": "文字色",
+      "overlay": "画像に重ねる",
+      "sampleText": "ここにキャプションを入力"
+    }
+  },
+  "add-text-to-image": {
+    "name": "画像に文字入れ",
+    "desc": "写真に1つ以上のテキストレイヤーを配置し、フォント、縁取り、回転、位置を設定できます。",
+    "t": {
+      "format": "形式",
+      "quality": "画質",
+      "keepFormat": "元と同じ",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "copyImage": "画像をコピー",
+      "noClipboard": "ブラウザが画像のコピーをブロックしました。代わりにダウンロードしてください。",
+      "preview": "プレビュー",
+      "layers": "テキストレイヤー",
+      "addText": "テキストを追加",
+      "newText": "新しいテキスト",
+      "sample": "サンプル画像で試す",
+      "text": "テキスト",
+      "font": "フォント",
+      "bold": "太字",
+      "italic": "斜体",
+      "shadow": "影",
+      "textColor": "文字色",
+      "outlineColor": "縁取りの色",
+      "textSize": "文字サイズ",
+      "outline": "縁取り",
+      "rotate": "回転",
+      "opacity": "不透明度",
+      "posX": "横の位置",
+      "posY": "縦の位置",
+      "dragHint": "プレビューをクリックまたはドラッグして、選択したテキストを移動します。",
+      "sampleText": "テキストを入力"
+    }
+  },
+  "image-to-ascii": {
+    "name": "画像をアスキーアートに変換",
+    "desc": "画像をテキストアートに変換します。通常の ASCII、Unicode ブロック、カラー HTML に対応しています。",
+    "t": {
+      "columns": "幅（文字数）",
+      "charset": "使用する文字",
+      "setStandard": "標準",
+      "setDetailed": "詳細",
+      "setBlocks": "ブロック",
+      "setDots": "点字",
+      "setBinary": "2進数",
+      "custom": "カスタム",
+      "customChars": "明るい順から暗い順",
+      "contrast": "コントラスト",
+      "brightness": "明るさ",
+      "page": "背景",
+      "light": "明",
+      "dark": "暗",
+      "invert": "反転",
+      "color": "色",
+      "preview": "アスキーアートのプレビュー",
+      "text": "テキスト",
+      "sample": "サンプル画像で試す"
+    }
+  },
+  "pdf-images": {
+    "name": "PDFから画像を抽出",
+    "desc": "PDF に埋め込まれた画像を PNG、JPG、WebP ファイルとして保存します。",
+    "t": {
+      "scanning": "{n}ページ中{p}ページ目をスキャン中…",
+      "pages": "ページ",
+      "imagesFound": "見つかった画像",
+      "shown": "表示中",
+      "minSize": "次より小さい画像をスキップ",
+      "format": "形式",
+      "none": "該当する埋め込み画像はありません。テキストやベクター図形は画像ではありません。ページ全体を画像にするには「PDFをJPGに変換」を使ってください。",
+      "pageN": "{p}ページ",
+      "limit": "画像はデコードしたピクセルから再エンコードされるため、ファイルのバイト列は元と異なります。画像マスクやベクター図形は抽出されません。",
+      "encrypted": "この PDF はパスワードで保護されています。先にロックを解除してください。",
+      "badPdf": "このファイルを PDF として読み込めませんでした。"
+    }
+  },
+  "gif-frames": {
+    "name": "GIFフレーム抽出",
+    "desc": "アニメーション GIF を1枚ずつのフレームに分割し、画像としてダウンロードします。",
+    "t": {
+      "notGif": "このファイルを GIF として読み込めませんでした。",
+      "frameCount": "フレーム数",
+      "dimensions": "サイズ",
+      "duration": "再生時間",
+      "fps": "フレームレート（fps）",
+      "format": "形式",
+      "everyNth": "N フレームごと",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。",
+      "manyFrames": "最初の600フレームを表示しています。「すべてダウンロード」にはすべてのフレームが含まれます。",
+      "sample": "サンプル GIF で試す"
+    }
+  },
+  "webcam-photo": {
+    "name": "Webカメラで写真撮影",
+    "desc": "カメラで写真を撮影します。カウントダウンタイマー、連写、左右反転に対応しています。",
+    "t": {
+      "camera": "カメラ",
+      "resolution": "解像度",
+      "auto": "自動",
+      "timer": "タイマー",
+      "off": "オフ",
+      "burst": "1回の撮影枚数",
+      "format": "形式",
+      "mirror": "左右反転",
+      "start": "カメラを起動",
+      "take": "写真を撮る",
+      "stop": "カメラを停止",
+      "privacy": "カメラの映像はこのページ内にとどまります。録画や送信は一切行われません。",
+      "noCamera": "カメラが見つからないか、このブラウザではここでカメラを使用できません。",
+      "denied": "カメラへのアクセスがブロックされました。ブラウザのサイト設定で許可してから、もう一度お試しください。",
+      "noEncode": "お使いのブラウザはこの形式で保存できません。PNG か JPG を選ぶか、WebP の場合は Chrome または Firefox を使用してください。"
+    }
+  }
+}

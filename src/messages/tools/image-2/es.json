@@ -1,0 +1,819 @@
+{
+  "hue-shift": {
+    "name": "Cambiar tono de color",
+    "desc": "Gira todos los colores de una foto en la rueda de color o tíñela de un solo tono.",
+    "t": {
+      "format": "Formato",
+      "quality": "Calidad",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "copyImage": "Copiar imagen",
+      "noClipboard": "Tu navegador bloqueó la copia de imágenes. Usa Descargar en su lugar.",
+      "preview": "Vista previa",
+      "hue": "Cambio de tono",
+      "tint": "Tono del tinte",
+      "saturation": "Saturación",
+      "lightness": "Luminosidad",
+      "colorize": "Colorear (un solo tono)",
+      "reset": "Restablecer",
+      "sample": "Probar con una imagen de ejemplo",
+      "compare": "Mantén para comparar"
+    }
+  },
+  "solarize-image": {
+    "name": "Solarizar imagen",
+    "desc": "Invierte los tonos claros u oscuros de una foto para lograr un aspecto surrealista, parcialmente en negativo.",
+    "t": {
+      "format": "Formato",
+      "quality": "Calidad",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "copyImage": "Copiar imagen",
+      "noClipboard": "Tu navegador bloqueó la copia de imágenes. Usa Descargar en su lugar.",
+      "preview": "Vista previa",
+      "threshold": "Umbral",
+      "strength": "Intensidad",
+      "invert": "Invertir",
+      "brightTones": "Tonos claros",
+      "darkTones": "Tonos oscuros",
+      "red": "Rojo",
+      "green": "Verde",
+      "blue": "Azul",
+      "sample": "Probar con una imagen de ejemplo",
+      "compare": "Mantén para comparar"
+    }
+  },
+  "image-color-blindness": {
+    "name": "Revisión de daltonismo para capturas",
+    "desc": "Mira cómo se ve una captura de pantalla, un gráfico o un diseño con cuatro tipos comunes de deficiencia en la visión del color.",
+    "t": {
+      "severity": "Gravedad",
+      "severityHint": "El 100% muestra el daltonismo completo; los valores más bajos muestran las formas más leves (protanomalía, deuteranomalía, tritanomalía).",
+      "downloadView": "Descargar esta vista",
+      "normal": "Visión normal",
+      "normalDesc": "La imagen original",
+      "protanopia": "Protanopía",
+      "protanopiaDesc": "Sin conos rojos, alrededor del 1% de los hombres",
+      "deuteranopia": "Deuteranopía",
+      "deuteranopiaDesc": "Sin conos verdes, el tipo más común",
+      "tritanopia": "Tritanopía",
+      "tritanopiaDesc": "Sin conos azules, poco frecuente",
+      "achromatopsia": "Acromatopsia",
+      "achromatopsiaDesc": "Sin ninguna visión del color",
+      "sample": "Probar con una imagen de ejemplo"
+    }
+  },
+  "image-viewer": {
+    "name": "Visor de imágenes",
+    "desc": "Abre una carpeta de imágenes y amplía, desplaza, gira y voltea con el teclado.",
+    "t": {
+      "dropHint": "Abre una o varias imágenes; se quedan en tu dispositivo",
+      "addMore": "Añadir más imágenes",
+      "prev": "Imagen anterior",
+      "next": "Imagen siguiente",
+      "zoomIn": "Acercar",
+      "zoomOut": "Alejar",
+      "fitToggle": "Cambiar entre ajustar y tamaño real",
+      "rotate": "Girar",
+      "flipH": "Voltear horizontal",
+      "flipV": "Voltear vertical",
+      "fullscreen": "Pantalla completa",
+      "exitFullscreen": "Salir de pantalla completa",
+      "showImage": "Mostrar imagen {n}",
+      "keyNav": "anterior / siguiente",
+      "keyZoom": "zoom",
+      "keyFit": "ajustar",
+      "keyFlip": "voltear",
+      "sample": "Probar con imágenes de ejemplo"
+    }
+  },
+  "image-transform": {
+    "name": "Girar, voltear, recortar y enmarcar",
+    "desc": "Gira, voltea, recorta a una relación de aspecto y añade un marco a una imagen o a cientos a la vez.",
+    "t": {
+      "format": "Formato",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "ratio": "Relación de aspecto",
+      "keep": "Conservar",
+      "startEdge": "Inicio",
+      "centerPart": "Centro",
+      "endEdge": "Final",
+      "outWidth": "Ancho de salida",
+      "original": "Original",
+      "rotation": "Girar",
+      "flipH": "Voltear horizontal",
+      "flipV": "Voltear vertical",
+      "noCrop": "Sin recorte",
+      "frame": "Marco",
+      "frameColor": "Color del marco",
+      "transparentFrame": "Marco transparente"
+    }
+  },
+  "image-flip": {
+    "name": "Voltear imagen",
+    "desc": "Refleja una foto en horizontal, en vertical o en ambos sentidos.",
+    "t": {
+      "format": "Formato",
+      "quality": "Calidad",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "copyImage": "Copiar imagen",
+      "noClipboard": "Tu navegador bloqueó la copia de imágenes. Usa Descargar en su lugar.",
+      "preview": "Vista previa",
+      "direction": "Voltear",
+      "horizontal": "Horizontal",
+      "vertical": "Vertical",
+      "both": "Ambos",
+      "sample": "Probar con una imagen de ejemplo",
+      "compare": "Mantén para comparar"
+    }
+  },
+  "batch-rotate": {
+    "name": "Girar imágenes por lotes",
+    "desc": "Gira o voltea muchas imágenes a la vez, en pasos de 90 grados o con cualquier ángulo.",
+    "t": {
+      "format": "Formato",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "rotation": "Girar",
+      "custom": "Personalizado",
+      "angle": "Ángulo",
+      "flipH": "Voltear horizontal",
+      "flipV": "Voltear vertical",
+      "fillCorners": "Rellenar esquinas",
+      "background": "Color de las esquinas"
+    }
+  },
+  "batch-crop": {
+    "name": "Recortar imágenes por lotes a una proporción",
+    "desc": "Recorta muchas imágenes a 1:1, 4:5, 16:9 o cualquier relación de aspecto de una vez.",
+    "t": {
+      "format": "Formato",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "ratio": "Relación de aspecto",
+      "keep": "Conservar",
+      "startEdge": "Inicio",
+      "centerPart": "Centro",
+      "endEdge": "Final",
+      "outWidth": "Ancho de salida",
+      "original": "Original",
+      "custom": "Personalizado",
+      "customRatio": "Proporción (An:Al)",
+      "badRatio": "Introduce una proporción como 7:5.",
+      "gravityHint": "Conservar elige qué parte se mantiene: Inicio conserva la izquierda o la parte superior, Final conserva la derecha o la parte inferior."
+    }
+  },
+  "image-border": {
+    "name": "Añadir borde y marco a una imagen",
+    "desc": "Pon un borde, un paspartú, esquinas redondeadas, sombra y fondo alrededor de una foto.",
+    "t": {
+      "format": "Formato",
+      "quality": "Calidad",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "copyImage": "Copiar imagen",
+      "noClipboard": "Tu navegador bloqueó la copia de imágenes. Usa Descargar en su lugar.",
+      "preview": "Vista previa",
+      "presetThin": "Línea fina",
+      "presetPolaroid": "Polaroid",
+      "presetCard": "Tarjeta flotante",
+      "presetGallery": "Paspartú de galería",
+      "border": "Borde",
+      "borderColor": "Color del borde",
+      "padding": "Paspartú",
+      "paddingColor": "Color del paspartú",
+      "radius": "Radio de las esquinas",
+      "margin": "Margen",
+      "shadow": "Sombra",
+      "shadowSize": "Tamaño de la sombra",
+      "background": "Fondo",
+      "backgroundColor": "Color de fondo",
+      "sample": "Probar con una imagen de ejemplo"
+    }
+  },
+  "rounded-corners": {
+    "name": "Esquinas redondeadas",
+    "desc": "Redondea las esquinas de cualquier imagen y guárdala como PNG transparente.",
+    "t": {
+      "format": "Formato",
+      "quality": "Calidad",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "copyImage": "Copiar imagen",
+      "noClipboard": "Tu navegador bloqueó la copia de imágenes. Usa Descargar en su lugar.",
+      "preview": "Vista previa",
+      "unit": "Unidad",
+      "radius": "Radio",
+      "corners": "Esquinas",
+      "topStart": "Arriba a la izquierda",
+      "topEnd": "Arriba a la derecha",
+      "bottomEnd": "Abajo a la derecha",
+      "bottomStart": "Abajo a la izquierda",
+      "fillCorners": "Rellenar las esquinas con un color",
+      "background": "Color de las esquinas",
+      "sample": "Probar con una imagen de ejemplo",
+      "compare": "Mantén para comparar"
+    }
+  },
+  "circle-crop": {
+    "name": "Recortar imagen en círculo",
+    "desc": "Recorta una foto en círculo para avatares y fotos de perfil, con zoom y posición.",
+    "t": {
+      "format": "Formato",
+      "quality": "Calidad",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "copyImage": "Copiar imagen",
+      "noClipboard": "Tu navegador bloqueó la copia de imágenes. Usa Descargar en su lugar.",
+      "preview": "Vista previa",
+      "zoom": "Zoom",
+      "size": "Tamaño",
+      "original": "Original",
+      "ring": "Anillo",
+      "ringColor": "Color del anillo",
+      "fillBehind": "Rellenar detrás",
+      "background": "Color de relleno",
+      "center": "Volver a centrar",
+      "dragHint": "Arrastra sobre la vista previa para mover la foto dentro del círculo.",
+      "sample": "Probar con una imagen de ejemplo"
+    }
+  },
+  "screenshot-stitch-vertical": {
+    "name": "Unir capturas de pantalla en vertical",
+    "desc": "Apila capturas de pantalla o fotos de arriba abajo en una sola imagen larga.",
+    "t": {
+      "matchWidth": "Ancho",
+      "matchHeight": "Alto",
+      "align": "Alinear",
+      "alignTop": "Arriba",
+      "alignBottom": "Abajo",
+      "alignLeft": "Izquierda",
+      "alignRight": "Derecha",
+      "alignCenter": "Centro",
+      "background": "Fondo",
+      "backgroundColor": "Color de fondo",
+      "format": "Formato",
+      "gap": "Separación",
+      "matchLargest": "Ampliar a la más grande",
+      "matchSmallest": "Reducir a la más pequeña",
+      "matchNone": "Mantener los tamaños originales",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "preview": "Vista previa",
+      "tooBig": "La imagen combinada es demasiado grande para el lienzo del navegador (máximo 16.384 px por lado). Quita algunas imágenes o redúcelas a la más pequeña.",
+      "sample": "Probar con imágenes de ejemplo"
+    }
+  },
+  "screenshot-stitch-horizontal": {
+    "name": "Unir imágenes una al lado de otra",
+    "desc": "Une imágenes de izquierda a derecha en una sola imagen ancha.",
+    "t": {
+      "matchWidth": "Ancho",
+      "matchHeight": "Alto",
+      "align": "Alinear",
+      "alignTop": "Arriba",
+      "alignBottom": "Abajo",
+      "alignLeft": "Izquierda",
+      "alignRight": "Derecha",
+      "alignCenter": "Centro",
+      "background": "Fondo",
+      "backgroundColor": "Color de fondo",
+      "format": "Formato",
+      "gap": "Separación",
+      "matchLargest": "Ampliar a la más grande",
+      "matchSmallest": "Reducir a la más pequeña",
+      "matchNone": "Mantener los tamaños originales",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "preview": "Vista previa",
+      "tooBig": "La imagen combinada es demasiado grande para el lienzo del navegador (máximo 16.384 px por lado). Quita algunas imágenes o redúcelas a la más pequeña.",
+      "sample": "Probar con imágenes de ejemplo"
+    }
+  },
+  "browser-mockup": {
+    "name": "Mockup de navegador",
+    "desc": "Coloca una captura de pantalla dentro de una ventana de navegador limpia con barra de direcciones.",
+    "t": {
+      "format": "Formato",
+      "quality": "Calidad",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "copyImage": "Copiar imagen",
+      "noClipboard": "Tu navegador bloqueó la copia de imágenes. Usa Descargar en su lugar.",
+      "preview": "Vista previa",
+      "backdrop": "Fondo",
+      "bgNone": "Ninguno",
+      "padding": "Relleno",
+      "shadow": "Sombra",
+      "theme": "Tema",
+      "light": "Claro",
+      "dark": "Oscuro",
+      "url": "Dirección",
+      "showUrl": "Mostrar barra de direcciones",
+      "colorDots": "Botones de colores",
+      "sample": "Probar con una imagen de ejemplo"
+    }
+  },
+  "macos-window-frame": {
+    "name": "Marco de ventana de macOS",
+    "desc": "Envuelve una captura de pantalla en una ventana de estilo macOS con botones de semáforo.",
+    "t": {
+      "format": "Formato",
+      "quality": "Calidad",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "copyImage": "Copiar imagen",
+      "noClipboard": "Tu navegador bloqueó la copia de imágenes. Usa Descargar en su lugar.",
+      "preview": "Vista previa",
+      "backdrop": "Fondo",
+      "bgNone": "Ninguno",
+      "padding": "Relleno",
+      "shadow": "Sombra",
+      "theme": "Tema",
+      "light": "Claro",
+      "dark": "Oscuro",
+      "windowTitle": "Título de la ventana",
+      "titleBar": "Barra de título",
+      "sample": "Probar con una imagen de ejemplo"
+    }
+  },
+  "windows-window-frame": {
+    "name": "Marco de ventana de Windows",
+    "desc": "Envuelve una captura de pantalla en una barra de título de estilo Windows con minimizar, maximizar y cerrar.",
+    "t": {
+      "format": "Formato",
+      "quality": "Calidad",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "copyImage": "Copiar imagen",
+      "noClipboard": "Tu navegador bloqueó la copia de imágenes. Usa Descargar en su lugar.",
+      "preview": "Vista previa",
+      "backdrop": "Fondo",
+      "bgNone": "Ninguno",
+      "padding": "Relleno",
+      "shadow": "Sombra",
+      "theme": "Tema",
+      "light": "Claro",
+      "dark": "Oscuro",
+      "windowTitle": "Título de la ventana",
+      "untitled": "Sin título",
+      "sample": "Probar con una imagen de ejemplo"
+    }
+  },
+  "phone-mockup": {
+    "name": "Mockup de teléfono",
+    "desc": "Coloca una captura de pantalla de móvil dentro del marco de un teléfono moderno.",
+    "t": {
+      "format": "Formato",
+      "quality": "Calidad",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "copyImage": "Copiar imagen",
+      "noClipboard": "Tu navegador bloqueó la copia de imágenes. Usa Descargar en su lugar.",
+      "preview": "Vista previa",
+      "backdrop": "Fondo",
+      "bgNone": "Ninguno",
+      "padding": "Relleno",
+      "shadow": "Sombra",
+      "frameColor": "Marco",
+      "black": "Negro",
+      "silver": "Plata",
+      "gold": "Dorado",
+      "blueColor": "Azul",
+      "cutout": "Recorte de la cámara",
+      "island": "Píldora",
+      "notch": "Notch",
+      "noCutout": "Ninguno",
+      "sideButtons": "Botones laterales",
+      "phoneHint": "El marco envuelve tu captura de pantalla a su propio tamaño, así que usa una captura con forma de teléfono (vertical) para un resultado realista.",
+      "sample": "Probar con una imagen de ejemplo"
+    }
+  },
+  "laptop-mockup": {
+    "name": "Mockup de portátil",
+    "desc": "Muestra una captura de pantalla en la pantalla de un portátil, lista para presentaciones y páginas de destino.",
+    "t": {
+      "format": "Formato",
+      "quality": "Calidad",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "copyImage": "Copiar imagen",
+      "noClipboard": "Tu navegador bloqueó la copia de imágenes. Usa Descargar en su lugar.",
+      "preview": "Vista previa",
+      "backdrop": "Fondo",
+      "bgNone": "Ninguno",
+      "padding": "Relleno",
+      "shadow": "Sombra",
+      "finish": "Acabado",
+      "silver": "Plata",
+      "spaceGray": "Gris espacial",
+      "fit": "Ajuste",
+      "fill": "Llenar la pantalla",
+      "fitWhole": "Mostrar completa",
+      "screenColor": "Color de la pantalla",
+      "laptopHint": "La pantalla es 16:10. Llenar recorta por abajo; Mostrar completa añade barras.",
+      "sample": "Probar con una imagen de ejemplo"
+    }
+  },
+  "jpg-to-png": {
+    "name": "JPG a PNG",
+    "desc": "Convierte fotos JPG a PNG sin pérdida, una o varias a la vez.",
+    "t": {
+      "quality": "Calidad",
+      "background": "Fondo para las zonas transparentes",
+      "maxWidth": "Ancho máximo",
+      "original": "Original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "note": "Suelta archivos JPG (sirve cualquier imagen). PNG no tiene pérdida, así que los archivos suelen ser más grandes."
+    }
+  },
+  "png-to-jpg": {
+    "name": "PNG a JPG",
+    "desc": "Convierte imágenes PNG en archivos JPG más pequeños, una o varias a la vez.",
+    "t": {
+      "quality": "Calidad",
+      "background": "Fondo para las zonas transparentes",
+      "maxWidth": "Ancho máximo",
+      "original": "Original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "note": "Las zonas transparentes se rellenan con el color de fondo, ya que JPG no admite transparencia."
+    }
+  },
+  "jpg-to-webp": {
+    "name": "JPG a WebP",
+    "desc": "Convierte fotos JPG a WebP para tener imágenes web más ligeras, una o varias a la vez.",
+    "t": {
+      "quality": "Calidad",
+      "background": "Fondo para las zonas transparentes",
+      "maxWidth": "Ancho máximo",
+      "original": "Original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "note": "WebP suele ser entre un 25 y un 35% más pequeño que JPG con la misma calidad."
+    }
+  },
+  "png-to-webp": {
+    "name": "PNG a WebP",
+    "desc": "Convierte imágenes PNG a WebP conservando la transparencia, una o varias a la vez.",
+    "t": {
+      "quality": "Calidad",
+      "background": "Fondo para las zonas transparentes",
+      "maxWidth": "Ancho máximo",
+      "original": "Original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "note": "WebP conserva la transparencia y suele ser mucho más pequeño que PNG."
+    }
+  },
+  "webp-to-jpg": {
+    "name": "WebP a JPG",
+    "desc": "Convierte imágenes WebP a JPG, compatible en todas partes, una o varias a la vez.",
+    "t": {
+      "quality": "Calidad",
+      "background": "Fondo para las zonas transparentes",
+      "maxWidth": "Ancho máximo",
+      "original": "Original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "note": "Las zonas transparentes se rellenan con el color de fondo."
+    }
+  },
+  "webp-to-png": {
+    "name": "WebP a PNG",
+    "desc": "Convierte imágenes WebP a PNG con transparencia, una o varias a la vez.",
+    "t": {
+      "quality": "Calidad",
+      "background": "Fondo para las zonas transparentes",
+      "maxWidth": "Ancho máximo",
+      "original": "Original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "note": "Los archivos WebP animados se guardan con su primer fotograma."
+    }
+  },
+  "avif-to-jpg": {
+    "name": "AVIF a JPG",
+    "desc": "Convierte imágenes AVIF a JPG, una o varias a la vez.",
+    "t": {
+      "quality": "Calidad",
+      "background": "Fondo para las zonas transparentes",
+      "maxWidth": "Ancho máximo",
+      "original": "Original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "note": "Para decodificar AVIF necesitas un navegador actual (Chrome, Edge, Firefox, Safari 16.4 o posterior)."
+    }
+  },
+  "avif-to-png": {
+    "name": "AVIF a PNG",
+    "desc": "Convierte imágenes AVIF a PNG con transparencia, una o varias a la vez.",
+    "t": {
+      "quality": "Calidad",
+      "background": "Fondo para las zonas transparentes",
+      "maxWidth": "Ancho máximo",
+      "original": "Original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "note": "Para decodificar AVIF necesitas un navegador actual (Chrome, Edge, Firefox, Safari 16.4 o posterior)."
+    }
+  },
+  "bmp-to-png": {
+    "name": "BMP a PNG",
+    "desc": "Convierte mapas de bits BMP en archivos PNG compactos, uno o varios a la vez.",
+    "t": {
+      "quality": "Calidad",
+      "background": "Fondo para las zonas transparentes",
+      "maxWidth": "Ancho máximo",
+      "original": "Original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "note": "PNG no tiene pérdida, así que no se pierde nada, y los archivos suelen ser mucho más pequeños que BMP."
+    }
+  },
+  "gif-to-png": {
+    "name": "GIF a PNG",
+    "desc": "Convierte imágenes GIF a PNG, una o varias a la vez.",
+    "t": {
+      "quality": "Calidad",
+      "background": "Fondo para las zonas transparentes",
+      "maxWidth": "Ancho máximo",
+      "original": "Original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "note": "Los GIF animados se guardan con su primer fotograma. Para obtener todos los fotogramas, usa el Extractor de fotogramas de GIF."
+    }
+  },
+  "gif-maker": {
+    "name": "Creador de GIF",
+    "desc": "Convierte una secuencia de imágenes en un GIF animado con tus propios tiempos y tamaño.",
+    "t": {
+      "width": "Ancho",
+      "firstImage": "Igual que la primera imagen",
+      "fit": "Ajuste",
+      "fitWhole": "Mostrar completa",
+      "fill": "Rellenar",
+      "background": "Fondo",
+      "delay": "Retardo entre fotogramas",
+      "loop": "Bucle",
+      "loopForever": "Infinito",
+      "loopOnce": "Reproducir una vez",
+      "loopCount": "Número de veces",
+      "repeats": "Repeticiones",
+      "colors": "Colores",
+      "boomerang": "Bumerán (ida y vuelta)",
+      "make": "Crear GIF",
+      "frames": "{n} fotogramas",
+      "result": "GIF animado resultante",
+      "sample": "Probar con imágenes de ejemplo"
+    }
+  },
+  "image-to-ico": {
+    "name": "Imagen a ICO",
+    "desc": "Convierte un PNG, JPG o SVG en un archivo .ico de varios tamaños para favicons e iconos de Windows.",
+    "t": {
+      "sizes": "Tamaños en el .ico",
+      "fit": "Ajuste",
+      "fitWhole": "Mostrar completa",
+      "fill": "Rellenar el cuadrado",
+      "padding": "Margen pequeño",
+      "rounded": "Esquinas redondeadas",
+      "background": "Fondo",
+      "backgroundColor": "Color de fondo",
+      "downloadIco": "Descargar .ico",
+      "sample": "Probar con una imagen de ejemplo"
+    }
+  },
+  "remove-background": {
+    "name": "Quitar fondo de color sólido",
+    "desc": "Haz transparente un fondo liso o blanco, para logotipos, fotos de producto y firmas.",
+    "t": {
+      "format": "Formato",
+      "quality": "Calidad",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "copyImage": "Copiar imagen",
+      "noClipboard": "Tu navegador bloqueó la copia de imágenes. Usa Descargar en su lugar.",
+      "preview": "Vista previa",
+      "bgColor": "Fondo que quitar",
+      "tolerance": "Tolerancia",
+      "softness": "Suavidad del borde",
+      "area": "Quitar",
+      "connected": "Que toque los bordes",
+      "everywhere": "En todas partes",
+      "cleanEdges": "Limpiar halos de color",
+      "newBackground": "Reemplazar con un color",
+      "backgroundColor": "Fondo nuevo",
+      "pickHint": "Haz clic en la imagen para elegir el color de fondo. Con Que toque los bordes se conservan los colores coincidentes dentro de tu sujeto.",
+      "sample": "Probar con una imagen de ejemplo",
+      "compare": "Mantén para comparar"
+    }
+  },
+  "remove-white-background": {
+    "name": "Quitar fondo blanco",
+    "desc": "Vuelve transparentes los píxeles blancos en toda la imagen, incluso dentro de letras y dibujos lineales.",
+    "t": {
+      "format": "Formato",
+      "quality": "Calidad",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "copyImage": "Copiar imagen",
+      "noClipboard": "Tu navegador bloqueó la copia de imágenes. Usa Descargar en su lugar.",
+      "preview": "Vista previa",
+      "method": "Método",
+      "smooth": "Suave (color a alfa)",
+      "cut": "Cortar casi blancos",
+      "threshold": "Tratar como blanco",
+      "softness": "Suavidad del borde",
+      "newBackground": "Reemplazar con un color",
+      "backgroundColor": "Fondo nuevo",
+      "smoothHint": "Suave conserva los bordes suaves y la densidad de la tinta; es lo mejor para firmas, escaneos y logotipos.",
+      "cutHint": "Cortar quita solo los píxeles casi blancos y deja todos los demás colores sin cambios.",
+      "sample": "Probar con una imagen de ejemplo",
+      "compare": "Mantén para comparar"
+    }
+  },
+  "green-screen-remover": {
+    "name": "Quitar pantalla verde",
+    "desc": "Elimina un fondo verde o azul de una foto con croma y supresión de derrame de color.",
+    "t": {
+      "format": "Formato",
+      "quality": "Calidad",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "copyImage": "Copiar imagen",
+      "noClipboard": "Tu navegador bloqueó la copia de imágenes. Usa Descargar en su lugar.",
+      "preview": "Vista previa",
+      "keyColor": "Color clave",
+      "green": "Verde",
+      "blue": "Azul",
+      "custom": "Elegido",
+      "color": "Color",
+      "tolerance": "Tolerancia",
+      "softness": "Suavidad del borde",
+      "spill": "Supresión de derrame",
+      "newBackground": "Reemplazar con un color",
+      "backgroundColor": "Fondo nuevo",
+      "pickHint": "Haz clic en la pantalla dentro de la imagen para elegir su color exacto.",
+      "sample": "Probar con una imagen de ejemplo",
+      "compare": "Mantén para comparar"
+    }
+  },
+  "meme-generator": {
+    "name": "Generador de memes",
+    "desc": "Añade el clásico texto de meme arriba y abajo a cualquier imagen.",
+    "t": {
+      "format": "Formato",
+      "quality": "Calidad",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "copyImage": "Copiar imagen",
+      "noClipboard": "Tu navegador bloqueó la copia de imágenes. Usa Descargar en su lugar.",
+      "preview": "Vista previa",
+      "topText": "Texto superior",
+      "bottomText": "Texto inferior",
+      "sampleTop": "Cuando la herramienta funciona en tu navegador",
+      "sampleBottom": "No se sube nada",
+      "font": "Fuente",
+      "textSize": "Tamaño del texto",
+      "outline": "Contorno",
+      "margin": "Margen",
+      "textColor": "Color del texto",
+      "outlineColor": "Color del contorno",
+      "uppercase": "Mayúsculas",
+      "sample": "Probar con una imagen de ejemplo"
+    }
+  },
+  "add-caption": {
+    "name": "Añadir pie de foto a una imagen",
+    "desc": "Añade una barra de pie de foto limpia encima o debajo de una imagen.",
+    "t": {
+      "format": "Formato",
+      "quality": "Calidad",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "copyImage": "Copiar imagen",
+      "noClipboard": "Tu navegador bloqueó la copia de imágenes. Usa Descargar en su lugar.",
+      "preview": "Vista previa",
+      "caption": "Pie de foto",
+      "sample": "Probar con una imagen de ejemplo",
+      "position": "Posición",
+      "top": "Encima",
+      "bottom": "Debajo",
+      "align": "Alinear",
+      "alignStart": "Inicio",
+      "alignCenter": "Centro",
+      "alignEnd": "Final",
+      "font": "Fuente",
+      "bold": "Negrita",
+      "textSize": "Tamaño del texto",
+      "padding": "Relleno",
+      "barColor": "Color de la barra",
+      "textColor": "Color del texto",
+      "overlay": "Superponer sobre la imagen",
+      "sampleText": "Escribe tu pie de foto aquí"
+    }
+  },
+  "add-text-to-image": {
+    "name": "Añadir texto a una imagen",
+    "desc": "Coloca una o varias capas de texto sobre una foto con fuente, contorno, rotación y posición.",
+    "t": {
+      "format": "Formato",
+      "quality": "Calidad",
+      "keepFormat": "Igual que el original",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "copyImage": "Copiar imagen",
+      "noClipboard": "Tu navegador bloqueó la copia de imágenes. Usa Descargar en su lugar.",
+      "preview": "Vista previa",
+      "layers": "Capas de texto",
+      "addText": "Añadir texto",
+      "newText": "Texto nuevo",
+      "sample": "Probar con una imagen de ejemplo",
+      "text": "Texto",
+      "font": "Fuente",
+      "bold": "Negrita",
+      "italic": "Cursiva",
+      "shadow": "Sombra",
+      "textColor": "Color del texto",
+      "outlineColor": "Color del contorno",
+      "textSize": "Tamaño del texto",
+      "outline": "Contorno",
+      "rotate": "Girar",
+      "opacity": "Opacidad",
+      "posX": "Posición horizontal",
+      "posY": "Posición vertical",
+      "dragHint": "Haz clic o arrastra sobre la vista previa para mover el texto seleccionado.",
+      "sampleText": "Tu texto"
+    }
+  },
+  "image-to-ascii": {
+    "name": "Imagen a arte ASCII",
+    "desc": "Convierte una imagen en arte de texto: ASCII simple, bloques Unicode o HTML en color.",
+    "t": {
+      "columns": "Ancho (caracteres)",
+      "charset": "Caracteres",
+      "setStandard": "Estándar",
+      "setDetailed": "Detallado",
+      "setBlocks": "Bloques",
+      "setDots": "Puntos braille",
+      "setBinary": "Binario",
+      "custom": "Personalizado",
+      "customChars": "De claro a oscuro",
+      "contrast": "Contraste",
+      "brightness": "Brillo",
+      "page": "Fondo",
+      "light": "Claro",
+      "dark": "Oscuro",
+      "invert": "Invertir",
+      "color": "Color",
+      "preview": "Vista previa del arte ASCII",
+      "text": "Texto",
+      "sample": "Probar con una imagen de ejemplo"
+    }
+  },
+  "pdf-images": {
+    "name": "Extraer imágenes de un PDF",
+    "desc": "Guarda las imágenes incrustadas en un PDF como archivos PNG, JPG o WebP.",
+    "t": {
+      "scanning": "Analizando la página {p} de {n}…",
+      "pages": "Páginas",
+      "imagesFound": "Imágenes encontradas",
+      "shown": "Mostradas",
+      "minSize": "Omitir imágenes más pequeñas que",
+      "format": "Formato",
+      "none": "Ninguna imagen incrustada coincide. El texto y los dibujos vectoriales no son imágenes; usa PDF a JPG para capturar páginas completas.",
+      "pageN": "Página {p}",
+      "limit": "Las imágenes se vuelven a codificar a partir de los píxeles decodificados, así que los bytes del archivo difieren del original. No se extraen las máscaras de imagen ni el arte vectorial.",
+      "encrypted": "Este PDF está protegido con contraseña. Desbloquéalo primero.",
+      "badPdf": "No se pudo leer este archivo como PDF."
+    }
+  },
+  "gif-frames": {
+    "name": "Extractor de fotogramas de GIF",
+    "desc": "Divide un GIF animado en sus fotogramas y descárgalos como imágenes.",
+    "t": {
+      "notGif": "No se pudo leer este archivo como GIF.",
+      "frameCount": "Fotogramas",
+      "dimensions": "Tamaño",
+      "duration": "Duración",
+      "fps": "Fotogramas por segundo",
+      "format": "Formato",
+      "everyNth": "Cada N fotogramas",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
+      "manyFrames": "Se muestran los primeros 600 fotogramas. Descargar todo incluye todos los fotogramas.",
+      "sample": "Probar con un GIF de ejemplo"
+    }
+  },
+  "webcam-photo": {
+    "name": "Foto con webcam",
+    "desc": "Toma fotos con tu cámara, con temporizador de cuenta atrás, modo ráfaga y espejo.",
+    "t": {
+      "camera": "Cámara",
+      "resolution": "Resolución",
+      "auto": "Auto",
+      "timer": "Temporizador",
+      "off": "Desactivado",
+      "burst": "Fotos por disparo",
+      "format": "Formato",
+      "mirror": "Espejo",
+      "start": "Iniciar cámara",
+      "take": "Tomar foto",
+      "stop": "Detener cámara",
+      "privacy": "La imagen de la cámara se queda en esta página. No se graba ni se envía nada a ningún sitio.",
+      "noCamera": "No se encontró ninguna cámara o este navegador no puede usarla aquí.",
+      "denied": "Se bloqueó el acceso a la cámara. Permítelo en los ajustes del sitio del navegador y vuelve a intentarlo.",
+      "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP."
+    }
+  }
+}

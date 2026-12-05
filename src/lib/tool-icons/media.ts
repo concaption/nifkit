@@ -1,0 +1,46 @@
+// Icon per tool in the "media" pack. Owned by whoever owns the pack. Names: grep "^export const" src/components/icons/icons.generated.ts
+// Brand logos (Instagram, XLogo, Youtube, ...) only for tools that target that platform.
+import type { ToolIconMap } from "./types";
+
+const icons: ToolIconMap = {
+  "screen-recorder": "ToolMediaScreenRecord",
+  "video-compress": "Minimize2",
+  "video-to-gif": "ToolMediaVideoToGif",
+  "extract-audio": "ToolMediaExtractAudio",
+  "video-trim": "Cut",
+  "audio-converter": "ToolMediaAudioConvert",
+  "voice-recorder": "Mic",
+  "video-converter": "ToolMediaVideoConvert",
+  "audio-trimmer": "ToolMediaAudioTrim",
+  "mute-video": "VolumeX",
+  "video-crop": "ToolMediaCrop",
+  "video-resize": "Maximize2",
+  "webcam-recorder": "Video",
+  "audio-joiner": "Merge",
+  "video-rotate": "RotateCw",
+  "video-speed": "SkipForward",
+  "audio-volume": "Volume2",
+  "video-frames": "ToolMediaFilmFrames",
+  "tone-generator": "ToolMediaSineWave",
+  metronome: "ToolMediaMetronome",
+  "noise-generator": "ToolMediaNoise",
+  "audio-speed": "Gauge",
+  "audio-pitch": "ToolMediaPitch",
+  "audio-tempo": "Stopwatch",
+  "reverse-audio": "ToolMediaReverseAudio",
+  "normalize-audio": "ToolMediaNormalize",
+  "remove-silence": "ToolMediaRemoveSilence",
+  "stereo-to-mono": "ToolMediaStereoMono",
+  "audio-fade": "ToolMediaFade",
+  "gif-maker-media": "Layers",
+  "video-thumbnails": "LayoutGrid",
+  "audio-waveform": "ToolMediaWaveform",
+  "audio-spectrogram": "Heatmap",
+  "frequency-sweep": "ToolMediaSweep",
+  "binaural-beats": "Headphones",
+  "dtmf-generator": "ToolMediaKeypad",
+  "video-inspector": "ToolMediaVideoInfo",
+  "audio-inspector": "ToolMediaAudioInspect",
+};
+
+export default icons;

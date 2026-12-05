@@ -1,0 +1,32 @@
+// Tools in pack "pdf-2" (category "pdf"), in display order. Owned by one builder.
+// After editing, run: node scripts/gen-loader.mjs
+const tools: string[] = [
+  "docx-to-pdf",
+  "pdf-protect",
+  "pptx-to-pdf",
+  "pdf-to-png",
+  "pdf-crop",
+  "pdf-resize",
+  "pdf-flatten",
+  "pdf-page-counter",
+  "markdown-to-pdf",
+  "text-to-pdf",
+  "pdf-to-webp",
+  "pdf-change-password",
+  "pdf-restrict",
+  "pdf-extract-odd-even",
+  "pdf-n-up",
+  "pdf-booklet",
+  "pdf-margins",
+  "pdf-interleave",
+  "pdf-to-html",
+  "pdf-word-counter",
+  "pdf-presentation",
+  "pdf-page-dimensions",
+  "pdf-version",
+  "pdf-fonts",
+  "pdf-attachments",
+  "pdf-color-space",
+  "pdf-structure",
+];
+export default tools;

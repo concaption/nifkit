@@ -1,0 +1,8 @@
+// Hand-drawn icons added after the generated set (same 24-unit grid and stroke style).
+// Themes without their own drawing fall back to these paths.
+import { createIcon } from './create-icon'
+
+/** Four corners pointing out: enter full screen. */
+export const Fullscreen = /*#__PURE__*/ createIcon("fullscreen", ["M3.5 8.5V6.5C3.5 4.84 4.84 3.5 6.5 3.5H8.5", "M15.5 3.5H17.5C19.16 3.5 20.5 4.84 20.5 6.5V8.5", "M20.5 15.5V17.5C20.5 19.16 19.16 20.5 17.5 20.5H15.5", "M8.5 20.5H6.5C4.84 20.5 3.5 19.16 3.5 17.5V15.5"])
+/** Four corners pointing in: leave full screen. */
+export const FullscreenExit = /*#__PURE__*/ createIcon("fullscreen-exit", ["M8.5 3.5V6.5C8.5 7.6 7.6 8.5 6.5 8.5H3.5", "M15.5 3.5V6.5C15.5 7.6 16.4 8.5 17.5 8.5H20.5", "M20.5 15.5H17.5C16.4 15.5 15.5 16.4 15.5 17.5V20.5", "M3.5 15.5H6.5C7.6 15.5 8.5 16.4 8.5 17.5V20.5"])

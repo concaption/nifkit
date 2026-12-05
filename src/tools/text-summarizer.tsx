@@ -1,0 +1,158 @@
+"use client";
+import { useDeferredValue, useMemo, useRef, useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
+import { Sparkles, Square } from "@/components/icons";
+import { Controls, ErrorText, Field, fmt, Output, Segmented, type ToolProps } from "./kit";
+import { chunkText, classifyError, isReady, pageLang, readStream, useAiModel } from "./_ai-writing/ai";
+import { AiStatus, JobProgress } from "./_ai-writing/AiStatus";
+import { MiniStats } from "./_ai-writing/MiniStats";
+import { ARTICLE } from "./_ai-writing/samples";
+import { words } from "./_ai-writing/text";
+import { extractiveSummary, type SumLength, type SumType } from "./_ai-writing/textrank";
+import { TextInput } from "./_ai-writing/TextInput";
+
+type Engine = "auto" | "ai" | "offline";
+
+export default function TextSummarizer({ t, c }: ToolProps) {
+  const [text, setText] = useState(ARTICLE);
+  const [type, setType] = useState<SumType>("key-points");
+  const [length, setLength] = useState<SumLength>("medium");
+  const [context, setContext] = useState("");
+  const [engine, setEngine] = useState<Engine>("auto");
+  const [out, setOut] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [job, setJob] = useState<number | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const abort = useRef<AbortController | null>(null);
+
+  const opts = useMemo(() => ({ type, length, format: "plain-text", outputLanguage: pageLang() }), [type, length]);
+  const ai = useAiModel("Summarizer", opts);
+  const aiOk = isReady(ai.state);
+  const eff: "ai" | "offline" = engine === "auto" ? (aiOk ? "ai" : "offline") : engine === "ai" && aiOk ? "ai" : "offline";
+
+  async function run() {
+    setErr(null);
+    if (!text.trim()) return;
+    if (eff === "offline") return;
+    const ac = new AbortController();
+    abort.current = ac;
+    setBusy(true);
+    setOut("");
+    try {
+      const s = await ai.get();
+      const ctx = context.trim() || undefined;
+      try {
+        await readStream(s.summarizeStreaming(text, { context: ctx, signal: ac.signal }), setOut);
+      } catch (e) {
+        if (classifyError(e).kind !== "quota") throw e;
+        // Too long for one pass: summarise pieces, then summarise the summaries.
+        const quota: number = s.inputQuota && isFinite(s.inputQuota) ? s.inputQuota : 4000;
+        const pieces = chunkText(text, Math.max(1500, Math.floor(quota * 2.5)));
+        const parts: string[] = [];
+        for (let i = 0; i < pieces.length; i++) {
+          setJob(i / (pieces.length + 1));
+          parts.push(await s.summarize(pieces[i], { context: ctx, signal: ac.signal }));
+        }
+        setJob(pieces.length / (pieces.length + 1));
+        await readStream(s.summarizeStreaming(parts.join("\n\n"), { context: ctx, signal: ac.signal }), setOut);
+      }
+    } catch (e) {
+      const k = classifyError(e);
+      if (k.kind === "aborted") return;
+      setErr(k.kind === "activation" ? t.aiNeedsClick : k.kind === "quota" ? t.aiTooLong : fmt(t.aiFailed, { msg: k.message }));
+    } finally {
+      setBusy(false);
+      setJob(null);
+      abort.current = null;
+    }
+  }
+
+  // Offline summaries are cheap: recompute live.
+  const deferred = useDeferredValue(text);
+  const offlineOut = useMemo(() => (eff === "offline" && deferred.trim() ? extractiveSummary(deferred, type, length) : ""), [eff, deferred, type, length]);
+  const shown = eff === "offline" ? offlineOut : out;
+  const inWords = useMemo(() => words(deferred).length, [deferred]);
+  const outWords = useMemo(() => words(shown).length, [shown]);
+
+  return (
+    <div className="space-y-4">
+      <Controls>
+        <Select
+          label={t.type}
+          value={type}
+          onChange={(v) => setType(v as SumType)}
+          containerClassName="w-44"
+          options={[
+            { value: "key-points", label: t.keyPoints },
+            { value: "tldr", label: t.tldr },
+            { value: "teaser", label: t.teaser },
+            { value: "headline", label: t.headline },
+          ]}
+        />
+        <Segmented
+          label={t.length}
+          showLabel
+          value={length}
+          onChange={setLength}
+          options={[
+            { value: "short", label: t.short },
+            { value: "medium", label: t.medium },
+            { value: "long", label: t.long },
+          ]}
+        />
+        <Segmented
+          label={t.engine}
+          showLabel
+          value={eff}
+          onChange={(v) => setEngine(v)}
+          options={[
+            { value: "ai", label: t.engineAi },
+            { value: "offline", label: t.engineOffline },
+          ]}
+        />
+        {eff === "ai" && (
+          <Field label={t.context} className="min-w-52 flex-1" hint={t.contextHint}>
+            <Input value={context} onChange={(e) => setContext(e.target.value)} placeholder={t.contextPh} dir="auto" aria-label={t.context} />
+          </Field>
+        )}
+      </Controls>
+
+      {(engine !== "offline" || eff === "ai") && <AiStatus t={t} apis={["Summarizer"]} state={ai.state} progress={ai.progress} onDownload={() => ai.get().catch(() => {})} fallback />}
+      {eff === "offline" && <p className="text-[13px] text-text-secondary">{t.offlineNote}</p>}
+
+      <TextInput value={text} set={setText} c={c} openLabel={t.openFile} placeholder={t.placeholder} example={ARTICLE} exampleLabel={t.example} />
+
+      {eff === "ai" && (
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="button" variant="primary" className="gap-1.5" isLoading={busy} disabled={!text.trim() || busy} onClick={run}>
+          <Sparkles size={16} aria-hidden="true" />
+          {t.summarize}
+        </Button>
+        {busy && (
+          <Button type="button" variant="secondary" className="gap-1.5" onClick={() => abort.current?.abort()}>
+            <Square size={14} aria-hidden="true" />
+            {t.stop}
+          </Button>
+        )}
+      </div>
+      )}
+      {job !== null && <JobProgress label={t.longText} value={job} />}
+      <ErrorText msg={err} />
+
+      {shown && (
+        <>
+          <MiniStats
+            items={[
+              [t.originalWords, inWords.toLocaleString()],
+              [t.summaryWords, outWords.toLocaleString()],
+              [t.reduction, inWords ? `${Math.max(0, Math.round((1 - outWords / inWords) * 100))}%` : "0%"],
+            ]}
+          />
+          <Output value={shown} c={c} label={t.summary} filename="summary.txt" rows={10} mono={false} />
+        </>
+      )}
+    </div>
+  );
+}

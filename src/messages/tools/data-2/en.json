@@ -1,0 +1,327 @@
+{
+  "json-to-yaml": {
+    "name": "JSON to YAML",
+    "desc": "Convert JSON into clean, readable YAML with your choice of indentation and quoting.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "invalidJson": "Invalid JSON at line {line}, column {col}",
+      "indent": "Indentation",
+      "spaces": "spaces",
+      "quotes": "String quotes",
+      "quotesAuto": "Only when needed",
+      "quotesSingle": "Always 'single'",
+      "quotesDouble": "Always \"double\"",
+      "sortKeys": "Sort keys",
+      "flow": "Collections",
+      "flowBlock": "Block style everywhere",
+      "flowDeep": "Inline below 2 levels",
+      "flowNested": "Inline below 1 level",
+      "wrap": "Wrap long strings at 80 columns",
+      "docs": "Top-level array as separate documents (---)"
+    }
+  },
+  "json-to-xml": {
+    "name": "JSON to XML",
+    "desc": "Turn JSON into well-formed XML, with attributes, a custom root element and array handling you control.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "invalidJson": "Invalid JSON at line {line}, column {col}",
+      "root": "Root element",
+      "rootAuto": "Automatic",
+      "arrays": "Arrays",
+      "arraysRepeat": "Repeat the element",
+      "arraysWrap": "Wrap items in the element",
+      "indent": "Indentation",
+      "spaces": "spaces",
+      "tab": "Tab",
+      "minify": "Minify",
+      "declaration": "XML declaration",
+      "itemName": "Array item name",
+      "attrPrefix": "Attribute prefix",
+      "attrPrefixNone": "None (no attributes)",
+      "textKey": "Text key",
+      "cdata": "Use CDATA for text with < > &"
+    }
+  },
+  "xml-to-json": {
+    "name": "XML to JSON",
+    "desc": "Convert XML into JSON, keeping attributes, repeated elements and text exactly the way you choose.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "indent": "Indentation",
+      "spaces": "spaces",
+      "tab": "Tab",
+      "minify": "Minify",
+      "attrPrefix": "Attribute prefix",
+      "attrPrefixNone": "None (merge)",
+      "textKey": "Text key",
+      "keepAttrs": "Keep attributes",
+      "detectTypes": "Detect numbers and booleans",
+      "alwaysArray": "Always use arrays",
+      "stripNs": "Strip namespaces",
+      "trimText": "Trim text",
+      "keepComments": "Keep comments",
+      "invalidXml": "Invalid XML",
+      "invalidXmlAt": "Invalid XML at line {line}, column {col}"
+    }
+  },
+  "json-to-toml": {
+    "name": "JSON to TOML",
+    "desc": "Convert JSON into a TOML config file with proper tables and arrays of tables.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "invalidJson": "Invalid JSON at line {line}, column {col}",
+      "sortKeys": "Sort keys",
+      "nulls": "Null values",
+      "nullsDrop": "Leave out (TOML has no null)",
+      "nullsEmpty": "Write as empty string",
+      "rootKey": "Key for a top-level array",
+      "invalidYaml": "Could not parse the YAML",
+      "invalidToml": "Could not parse the TOML",
+      "wrappedRoot": "TOML needs a table at the top, so the value was put under \"{key}\".",
+      "nullsDropped": "{n} null values were left out.",
+      "nullsEmptied": "{n} null values were written as empty strings."
+    }
+  },
+  "toml-to-json": {
+    "name": "TOML to JSON",
+    "desc": "Parse a TOML file (Cargo.toml, pyproject.toml, config files) and get the same data as JSON.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "indent": "Indentation",
+      "spaces": "spaces",
+      "tab": "Tab",
+      "minify": "Minify",
+      "sortKeys": "Sort keys",
+      "invalidToml": "Could not parse the TOML"
+    }
+  },
+  "yaml-to-toml": {
+    "name": "YAML to TOML",
+    "desc": "Convert YAML configuration into TOML, with nulls handled the way TOML needs.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "sortKeys": "Sort keys",
+      "nulls": "Null values",
+      "nullsDrop": "Leave out (TOML has no null)",
+      "nullsEmpty": "Write as empty string",
+      "rootKey": "Key for a top-level array",
+      "invalidYaml": "Could not parse the YAML",
+      "invalidToml": "Could not parse the TOML",
+      "wrappedRoot": "TOML needs a table at the top, so the value was put under \"{key}\".",
+      "nullsDropped": "{n} null values were left out.",
+      "nullsEmptied": "{n} null values were written as empty strings."
+    }
+  },
+  "toml-to-yaml": {
+    "name": "TOML to YAML",
+    "desc": "Convert a TOML file into YAML, keeping tables, arrays and dates.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "indent": "Indentation",
+      "spaces": "spaces",
+      "sortKeys": "Sort keys",
+      "invalidToml": "Could not parse the TOML"
+    }
+  },
+  "xml-to-yaml": {
+    "name": "XML to YAML",
+    "desc": "Convert XML documents into readable YAML, with control over attributes and repeated elements.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "indent": "Indentation",
+      "spaces": "spaces",
+      "attrPrefix": "Attribute prefix",
+      "attrPrefixNone": "None (merge)",
+      "textKey": "Text key",
+      "keepAttrs": "Keep attributes",
+      "detectTypes": "Detect numbers and booleans",
+      "alwaysArray": "Always use arrays",
+      "stripNs": "Strip namespaces",
+      "trimText": "Trim text",
+      "keepComments": "Keep comments",
+      "invalidXml": "Invalid XML",
+      "invalidXmlAt": "Invalid XML at line {line}, column {col}"
+    }
+  },
+  "json-to-excel": {
+    "name": "JSON to Excel",
+    "desc": "Turn a JSON array into an Excel spreadsheet, with nested fields as columns and one sheet per array.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "invalidJson": "Invalid JSON at line {line}, column {col}",
+      "format": "File format",
+      "autoWidth": "Fit column widths",
+      "preview": "Preview",
+      "sheetsCount": "{n} sheets",
+      "rowsCols": "{rows} rows, {cols} columns",
+      "downloadFile": "Download {ext}",
+      "rowsShown": "Showing {shown} of {total} rows",
+      "sheetName": "Sheet name",
+      "nested": "Nested values",
+      "nestedFlatten": "Flatten to dotted columns",
+      "nestedJson": "Keep as JSON text",
+      "sheetPerKey": "Made one sheet for each of the {n} arrays in the object.",
+      "needArray": "Paste a JSON array of objects, or an object whose values are arrays."
+    }
+  },
+  "excel-to-json": {
+    "name": "Excel to JSON",
+    "desc": "Convert Excel, ODS or Numbers sheets into JSON, one array of rows per sheet.",
+    "t": {
+      "dropHint": "Excel .xlsx, .xls, OpenDocument .ods or Numbers files",
+      "readError": "Could not read this workbook",
+      "formatted": "Use displayed values (formatting)",
+      "hiddenSheets": "Include hidden sheets",
+      "indent": "Indentation",
+      "spaces": "spaces",
+      "tab": "Tab",
+      "minify": "Minify",
+      "sheet": "Sheet",
+      "allSheets": "All sheets (keyed by name)",
+      "shape": "Rows as",
+      "shapeObjects": "Objects (first row = keys)",
+      "shapeArrays": "Arrays of cells",
+      "emptyCells": "Empty cells",
+      "emptyNull": "null",
+      "emptyOmit": "Leave the key out",
+      "sheets": "Sheets",
+      "rows": "Rows",
+      "jsonSize": "JSON size"
+    }
+  },
+  "csv-to-excel": {
+    "name": "CSV to Excel",
+    "desc": "Convert a CSV file into an Excel spreadsheet with real numbers, dates and a filter on the header row.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "format": "File format",
+      "autoWidth": "Fit column widths",
+      "preview": "Preview",
+      "sheetsCount": "{n} sheets",
+      "rowsCols": "{rows} rows, {cols} columns",
+      "downloadFile": "Download {ext}",
+      "rowsShown": "Showing {shown} of {total} rows",
+      "sheetName": "Sheet name",
+      "delimiter": "Delimiter",
+      "auto": "Auto-detect",
+      "tab": "Tab",
+      "hasHeader": "First row is the header",
+      "detectTypes": "Detect numbers and booleans",
+      "detectDates": "Detect ISO dates"
+    }
+  },
+  "excel-to-csv": {
+    "name": "Excel to CSV",
+    "desc": "Export every sheet of an Excel workbook as its own CSV file, or all of them in one zip.",
+    "t": {
+      "dropHint": "Excel .xlsx, .xls, OpenDocument .ods or Numbers files",
+      "readError": "Could not read this workbook",
+      "formatted": "Use displayed values (formatting)",
+      "hiddenSheets": "Include hidden sheets",
+      "delimiter": "Delimiter",
+      "tab": "Tab",
+      "lineEndings": "Line endings",
+      "bom": "Add BOM (for Excel on Windows)",
+      "sheetsCount": "{n} sheets",
+      "rowsCount": "{n} rows",
+      "emptySheet": "This sheet is empty.",
+      "rowsShown": "Showing {shown} of {total} rows"
+    }
+  },
+  "csv-to-markdown": {
+    "name": "CSV to Markdown Table",
+    "desc": "Turn CSV into a neatly aligned Markdown table for READMEs, docs and GitHub comments.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "align": "Alignment",
+      "alignAuto": "Auto (numbers right)",
+      "alignNone": "Default",
+      "alignLeft": "Left",
+      "alignCenter": "Center",
+      "alignRight": "Right",
+      "pretty": "Pad columns",
+      "boldHeader": "Bold header",
+      "preview": "Preview",
+      "rowsShown": "Showing {shown} of {total} rows",
+      "rowsCols": "{rows} rows, {cols} columns",
+      "delimiter": "Delimiter",
+      "auto": "Auto-detect",
+      "tab": "Tab",
+      "hasHeader": "First row is the header",
+      "column": "Column"
+    }
+  },
+  "json-to-markdown-table": {
+    "name": "JSON to Markdown Table",
+    "desc": "Turn a JSON array of objects into a Markdown table, with nested fields as columns.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "invalidJson": "Invalid JSON at line {line}, column {col}",
+      "align": "Alignment",
+      "alignAuto": "Auto (numbers right)",
+      "alignNone": "Default",
+      "alignLeft": "Left",
+      "alignCenter": "Center",
+      "alignRight": "Right",
+      "pretty": "Pad columns",
+      "boldHeader": "Bold header",
+      "preview": "Preview",
+      "rowsShown": "Showing {shown} of {total} rows",
+      "rowsCols": "{rows} rows, {cols} columns",
+      "nested": "Nested values",
+      "nestedFlatten": "Flatten to dotted columns",
+      "nestedJson": "Keep as JSON text",
+      "key": "Key",
+      "value": "Value",
+      "needArray": "Paste a JSON array of objects, an array of arrays, or an object."
+    }
+  },
+  "jsonl-to-json": {
+    "name": "JSON Lines to JSON",
+    "desc": "Convert NDJSON or JSON Lines into one JSON array, and see exactly which lines are broken.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "indent": "Indentation",
+      "spaces": "spaces",
+      "tab": "Tab",
+      "minify": "Minify",
+      "wrap": "Output",
+      "wrapNone": "Plain array [...]",
+      "skipBad": "Skip broken lines",
+      "badLine": "Line {line}: {msg}",
+      "records": "Records",
+      "invalid": "Broken lines",
+      "blank": "Blank lines"
+    }
+  },
+  "json-to-jsonl": {
+    "name": "JSON to JSON Lines",
+    "desc": "Split a JSON array into NDJSON / JSON Lines, one compact record per line.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "invalidJson": "Invalid JSON at line {line}, column {col}",
+      "arrayKey": "Array to split",
+      "sortKeys": "Sort keys",
+      "ascii": "Escape non-ASCII",
+      "crlf": "Windows line endings (CRLF)",
+      "usedKey": "Split the \"{key}\" array ({n} records).",
+      "lines": "Lines",
+      "longest": "Longest line (characters)"
+    }
+  }
+}

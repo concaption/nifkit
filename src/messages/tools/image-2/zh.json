@@ -1,0 +1,819 @@
+{
+  "hue-shift": {
+    "name": "图片色相调整",
+    "desc": "沿色轮旋转照片中的所有颜色，或将其着色为单一色相。",
+    "t": {
+      "format": "格式",
+      "quality": "质量",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "copyImage": "复制图片",
+      "noClipboard": "你的浏览器阻止了复制图片，请改用下载。",
+      "preview": "预览",
+      "hue": "色相偏移",
+      "tint": "着色色相",
+      "saturation": "饱和度",
+      "lightness": "明度",
+      "colorize": "着色（单一色相）",
+      "reset": "重置",
+      "sample": "试用示例图片",
+      "compare": "按住对比"
+    }
+  },
+  "solarize-image": {
+    "name": "图片曝光过度效果",
+    "desc": "反转照片的亮部或暗部色调，呈现超现实的局部负片效果。",
+    "t": {
+      "format": "格式",
+      "quality": "质量",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "copyImage": "复制图片",
+      "noClipboard": "你的浏览器阻止了复制图片，请改用下载。",
+      "preview": "预览",
+      "threshold": "阈值",
+      "strength": "强度",
+      "invert": "反转",
+      "brightTones": "亮部色调",
+      "darkTones": "暗部色调",
+      "red": "红色",
+      "green": "绿色",
+      "blue": "蓝色",
+      "sample": "试用示例图片",
+      "compare": "按住对比"
+    }
+  },
+  "image-color-blindness": {
+    "name": "截图色盲检查",
+    "desc": "查看截图、图表或设计在四种常见色觉缺陷下的样子。",
+    "t": {
+      "severity": "严重程度",
+      "severityHint": "100% 显示完全色盲；较低的值显示较轻的类型（红色弱、绿色弱、蓝色弱）。",
+      "downloadView": "下载此视图",
+      "normal": "正常视觉",
+      "normalDesc": "原始图片",
+      "protanopia": "红色盲",
+      "protanopiaDesc": "缺少红色视锥细胞，约占男性的 1%",
+      "deuteranopia": "绿色盲",
+      "deuteranopiaDesc": "缺少绿色视锥细胞，最常见的类型",
+      "tritanopia": "蓝色盲",
+      "tritanopiaDesc": "缺少蓝色视锥细胞，罕见",
+      "achromatopsia": "全色盲",
+      "achromatopsiaDesc": "完全没有色觉",
+      "sample": "试用示例图片"
+    }
+  },
+  "image-viewer": {
+    "name": "在线图片查看器",
+    "desc": "打开一个文件夹的图片，用键盘缩放、平移、旋转和翻转浏览。",
+    "t": {
+      "dropHint": "打开一张或多张图片；它们会保留在你的设备上",
+      "addMore": "添加更多图片",
+      "prev": "上一张图片",
+      "next": "下一张图片",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "fitToggle": "在适应窗口和实际大小之间切换",
+      "rotate": "旋转",
+      "flipH": "水平翻转",
+      "flipV": "垂直翻转",
+      "fullscreen": "全屏",
+      "exitFullscreen": "退出全屏",
+      "showImage": "显示第 {n} 张图片",
+      "keyNav": "上一张 / 下一张",
+      "keyZoom": "缩放",
+      "keyFit": "适应窗口",
+      "keyFlip": "翻转",
+      "sample": "试用示例图片"
+    }
+  },
+  "image-transform": {
+    "name": "图片旋转翻转裁剪加框",
+    "desc": "旋转、翻转、按宽高比裁剪并添加边框，支持单张或数百张图片一次处理。",
+    "t": {
+      "format": "格式",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "ratio": "宽高比",
+      "keep": "保留",
+      "startEdge": "起始",
+      "centerPart": "居中",
+      "endEdge": "末尾",
+      "outWidth": "输出宽度",
+      "original": "原图",
+      "rotation": "旋转",
+      "flipH": "水平翻转",
+      "flipV": "垂直翻转",
+      "noCrop": "不裁剪",
+      "frame": "边框",
+      "frameColor": "边框颜色",
+      "transparentFrame": "透明边框"
+    }
+  },
+  "image-flip": {
+    "name": "图片翻转",
+    "desc": "将照片水平、垂直或同时双向镜像翻转。",
+    "t": {
+      "format": "格式",
+      "quality": "质量",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "copyImage": "复制图片",
+      "noClipboard": "你的浏览器阻止了复制图片，请改用下载。",
+      "preview": "预览",
+      "direction": "翻转",
+      "horizontal": "水平",
+      "vertical": "垂直",
+      "both": "双向",
+      "sample": "试用示例图片",
+      "compare": "按住对比"
+    }
+  },
+  "batch-rotate": {
+    "name": "批量旋转图片",
+    "desc": "一次旋转或翻转多张图片，可按 90 度或任意角度旋转。",
+    "t": {
+      "format": "格式",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "rotation": "旋转",
+      "custom": "自定义",
+      "angle": "角度",
+      "flipH": "水平翻转",
+      "flipV": "垂直翻转",
+      "fillCorners": "填充角落",
+      "background": "角落颜色"
+    }
+  },
+  "batch-crop": {
+    "name": "批量按比例裁剪",
+    "desc": "一次将多张图片裁剪为 1:1、4:5、16:9 或任意宽高比。",
+    "t": {
+      "format": "格式",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "ratio": "宽高比",
+      "keep": "保留",
+      "startEdge": "起始",
+      "centerPart": "居中",
+      "endEdge": "末尾",
+      "outWidth": "输出宽度",
+      "original": "原图",
+      "custom": "自定义",
+      "customRatio": "比例（宽:高）",
+      "badRatio": "请输入类似 7:5 的比例。",
+      "gravityHint": "“保留”决定保留哪一部分：起始保留左侧或顶部，末尾保留右侧或底部。"
+    }
+  },
+  "image-border": {
+    "name": "图片加边框",
+    "desc": "为照片添加边框、衬边、圆角、阴影和背景。",
+    "t": {
+      "format": "格式",
+      "quality": "质量",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "copyImage": "复制图片",
+      "noClipboard": "你的浏览器阻止了复制图片，请改用下载。",
+      "preview": "预览",
+      "presetThin": "细线",
+      "presetPolaroid": "拍立得",
+      "presetCard": "悬浮卡片",
+      "presetGallery": "画廊衬边",
+      "border": "边框",
+      "borderColor": "边框颜色",
+      "padding": "衬边",
+      "paddingColor": "衬边颜色",
+      "radius": "圆角",
+      "margin": "外边距",
+      "shadow": "阴影",
+      "shadowSize": "阴影大小",
+      "background": "背景",
+      "backgroundColor": "背景颜色",
+      "sample": "试用示例图片"
+    }
+  },
+  "rounded-corners": {
+    "name": "图片圆角",
+    "desc": "为任意图片添加圆角，并保存为透明 PNG。",
+    "t": {
+      "format": "格式",
+      "quality": "质量",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "copyImage": "复制图片",
+      "noClipboard": "你的浏览器阻止了复制图片，请改用下载。",
+      "preview": "预览",
+      "unit": "单位",
+      "radius": "圆角",
+      "corners": "角",
+      "topStart": "左上",
+      "topEnd": "右上",
+      "bottomEnd": "右下",
+      "bottomStart": "左下",
+      "fillCorners": "用颜色填充角落",
+      "background": "角落颜色",
+      "sample": "试用示例图片",
+      "compare": "按住对比"
+    }
+  },
+  "circle-crop": {
+    "name": "圆形裁剪",
+    "desc": "将照片裁剪为圆形，用作头像，可调整缩放和位置。",
+    "t": {
+      "format": "格式",
+      "quality": "质量",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "copyImage": "复制图片",
+      "noClipboard": "你的浏览器阻止了复制图片，请改用下载。",
+      "preview": "预览",
+      "zoom": "缩放",
+      "size": "尺寸",
+      "original": "原图",
+      "ring": "圆环",
+      "ringColor": "圆环颜色",
+      "fillBehind": "填充背景",
+      "background": "填充颜色",
+      "center": "重新居中",
+      "dragHint": "在预览上拖动可移动圆形内的照片。",
+      "sample": "试用示例图片"
+    }
+  },
+  "screenshot-stitch-vertical": {
+    "name": "截图竖向拼接",
+    "desc": "将截图或照片从上到下拼接成一张长图。",
+    "t": {
+      "matchWidth": "宽度",
+      "matchHeight": "高度",
+      "align": "对齐",
+      "alignTop": "顶部",
+      "alignBottom": "底部",
+      "alignLeft": "左侧",
+      "alignRight": "右侧",
+      "alignCenter": "居中",
+      "background": "背景",
+      "backgroundColor": "背景颜色",
+      "format": "格式",
+      "gap": "间距",
+      "matchLargest": "放大到最大的尺寸",
+      "matchSmallest": "缩小到最小的尺寸",
+      "matchNone": "保持原始尺寸",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "preview": "预览",
+      "tooBig": "合并后的图片超出了浏览器画布限制（每边最大 16,384 px）。请移除部分图片或缩小到最小的尺寸。",
+      "sample": "试用示例图片"
+    }
+  },
+  "screenshot-stitch-horizontal": {
+    "name": "图片横向拼接",
+    "desc": "将图片从左到右拼接成一张宽图。",
+    "t": {
+      "matchWidth": "宽度",
+      "matchHeight": "高度",
+      "align": "对齐",
+      "alignTop": "顶部",
+      "alignBottom": "底部",
+      "alignLeft": "左侧",
+      "alignRight": "右侧",
+      "alignCenter": "居中",
+      "background": "背景",
+      "backgroundColor": "背景颜色",
+      "format": "格式",
+      "gap": "间距",
+      "matchLargest": "放大到最大的尺寸",
+      "matchSmallest": "缩小到最小的尺寸",
+      "matchNone": "保持原始尺寸",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "preview": "预览",
+      "tooBig": "合并后的图片超出了浏览器画布限制（每边最大 16,384 px）。请移除部分图片或缩小到最小的尺寸。",
+      "sample": "试用示例图片"
+    }
+  },
+  "browser-mockup": {
+    "name": "浏览器样机",
+    "desc": "将截图放入带地址栏的简洁浏览器窗口中。",
+    "t": {
+      "format": "格式",
+      "quality": "质量",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "copyImage": "复制图片",
+      "noClipboard": "你的浏览器阻止了复制图片，请改用下载。",
+      "preview": "预览",
+      "backdrop": "背景",
+      "bgNone": "无",
+      "padding": "内边距",
+      "shadow": "阴影",
+      "theme": "主题",
+      "light": "浅色",
+      "dark": "深色",
+      "url": "地址",
+      "showUrl": "显示地址栏",
+      "colorDots": "彩色按钮",
+      "sample": "试用示例图片"
+    }
+  },
+  "macos-window-frame": {
+    "name": "macOS窗口边框",
+    "desc": "为截图套上带红绿灯按钮的 macOS 风格窗口。",
+    "t": {
+      "format": "格式",
+      "quality": "质量",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "copyImage": "复制图片",
+      "noClipboard": "你的浏览器阻止了复制图片，请改用下载。",
+      "preview": "预览",
+      "backdrop": "背景",
+      "bgNone": "无",
+      "padding": "内边距",
+      "shadow": "阴影",
+      "theme": "主题",
+      "light": "浅色",
+      "dark": "深色",
+      "windowTitle": "窗口标题",
+      "titleBar": "标题栏",
+      "sample": "试用示例图片"
+    }
+  },
+  "windows-window-frame": {
+    "name": "Windows窗口边框",
+    "desc": "为截图添加带最小化、最大化和关闭按钮的 Windows 风格标题栏。",
+    "t": {
+      "format": "格式",
+      "quality": "质量",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "copyImage": "复制图片",
+      "noClipboard": "你的浏览器阻止了复制图片，请改用下载。",
+      "preview": "预览",
+      "backdrop": "背景",
+      "bgNone": "无",
+      "padding": "内边距",
+      "shadow": "阴影",
+      "theme": "主题",
+      "light": "浅色",
+      "dark": "深色",
+      "windowTitle": "窗口标题",
+      "untitled": "无标题",
+      "sample": "试用示例图片"
+    }
+  },
+  "phone-mockup": {
+    "name": "手机样机",
+    "desc": "将手机截图放入现代手机边框中。",
+    "t": {
+      "format": "格式",
+      "quality": "质量",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "copyImage": "复制图片",
+      "noClipboard": "你的浏览器阻止了复制图片，请改用下载。",
+      "preview": "预览",
+      "backdrop": "背景",
+      "bgNone": "无",
+      "padding": "内边距",
+      "shadow": "阴影",
+      "frameColor": "边框",
+      "black": "黑色",
+      "silver": "银色",
+      "gold": "金色",
+      "blueColor": "蓝色",
+      "cutout": "摄像头开孔",
+      "island": "药丸形",
+      "notch": "刘海",
+      "noCutout": "无",
+      "sideButtons": "侧边按钮",
+      "phoneHint": "边框会按截图本身的尺寸包裹，因此请使用手机形状的竖版截图，效果更逼真。",
+      "sample": "试用示例图片"
+    }
+  },
+  "laptop-mockup": {
+    "name": "笔记本电脑样机",
+    "desc": "将截图显示在笔记本电脑屏幕上，可直接用于幻灯片和落地页。",
+    "t": {
+      "format": "格式",
+      "quality": "质量",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "copyImage": "复制图片",
+      "noClipboard": "你的浏览器阻止了复制图片，请改用下载。",
+      "preview": "预览",
+      "backdrop": "背景",
+      "bgNone": "无",
+      "padding": "内边距",
+      "shadow": "阴影",
+      "finish": "外观",
+      "silver": "银色",
+      "spaceGray": "深空灰",
+      "fit": "适应方式",
+      "fill": "填满屏幕",
+      "fitWhole": "完整显示",
+      "screenColor": "屏幕颜色",
+      "laptopHint": "屏幕比例为 16:10。“填满屏幕”会从底部裁剪；“完整显示”会添加边条。",
+      "sample": "试用示例图片"
+    }
+  },
+  "jpg-to-png": {
+    "name": "JPG转PNG",
+    "desc": "将 JPG 照片转换为无损 PNG，支持单张或批量转换。",
+    "t": {
+      "quality": "质量",
+      "background": "透明区域背景",
+      "maxWidth": "最大宽度",
+      "original": "原图",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "note": "拖入 JPG 文件（任何图片都可以）。PNG 是无损格式，所以文件通常会变大。"
+    }
+  },
+  "png-to-jpg": {
+    "name": "PNG转JPG",
+    "desc": "将 PNG 图片转换为更小的 JPG 文件，支持单张或批量转换。",
+    "t": {
+      "quality": "质量",
+      "background": "透明区域背景",
+      "maxWidth": "最大宽度",
+      "original": "原图",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "note": "由于 JPG 不支持透明，透明区域会用背景颜色填充。"
+    }
+  },
+  "jpg-to-webp": {
+    "name": "JPG转WebP",
+    "desc": "将 JPG 照片转换为 WebP，让网页图片更小，支持单张或批量转换。",
+    "t": {
+      "quality": "质量",
+      "background": "透明区域背景",
+      "maxWidth": "最大宽度",
+      "original": "原图",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "note": "在相同质量下，WebP 通常比 JPG 小 25-35%。"
+    }
+  },
+  "png-to-webp": {
+    "name": "PNG转WebP",
+    "desc": "将 PNG 图片转换为 WebP 并保留透明度，支持单张或批量转换。",
+    "t": {
+      "quality": "质量",
+      "background": "透明区域背景",
+      "maxWidth": "最大宽度",
+      "original": "原图",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "note": "WebP 会保留透明度，而且通常比 PNG 小得多。"
+    }
+  },
+  "webp-to-jpg": {
+    "name": "WebP转JPG",
+    "desc": "将 WebP 图片转换为兼容性广泛的 JPG，支持单张或批量转换。",
+    "t": {
+      "quality": "质量",
+      "background": "透明区域背景",
+      "maxWidth": "最大宽度",
+      "original": "原图",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "note": "透明区域会用背景颜色填充。"
+    }
+  },
+  "webp-to-png": {
+    "name": "WebP转PNG",
+    "desc": "将 WebP 图片转换为带透明度的 PNG，支持单张或批量转换。",
+    "t": {
+      "quality": "质量",
+      "background": "透明区域背景",
+      "maxWidth": "最大宽度",
+      "original": "原图",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "note": "动态 WebP 文件会保存为第一帧。"
+    }
+  },
+  "avif-to-jpg": {
+    "name": "AVIF转JPG",
+    "desc": "将 AVIF 图片转换为 JPG，支持单张或批量转换。",
+    "t": {
+      "quality": "质量",
+      "background": "透明区域背景",
+      "maxWidth": "最大宽度",
+      "original": "原图",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "note": "解码 AVIF 需要较新的浏览器（Chrome、Edge、Firefox、Safari 16.4 或更高版本）。"
+    }
+  },
+  "avif-to-png": {
+    "name": "AVIF转PNG",
+    "desc": "将 AVIF 图片转换为带透明度的 PNG，支持单张或批量转换。",
+    "t": {
+      "quality": "质量",
+      "background": "透明区域背景",
+      "maxWidth": "最大宽度",
+      "original": "原图",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "note": "解码 AVIF 需要较新的浏览器（Chrome、Edge、Firefox、Safari 16.4 或更高版本）。"
+    }
+  },
+  "bmp-to-png": {
+    "name": "BMP转PNG",
+    "desc": "将 BMP 位图转换为更紧凑的 PNG 文件，支持单张或批量转换。",
+    "t": {
+      "quality": "质量",
+      "background": "透明区域背景",
+      "maxWidth": "最大宽度",
+      "original": "原图",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "note": "PNG 是无损格式，不会丢失任何内容，而且文件通常比 BMP 小得多。"
+    }
+  },
+  "gif-to-png": {
+    "name": "GIF转PNG",
+    "desc": "将 GIF 图片转换为 PNG，支持单张或批量转换。",
+    "t": {
+      "quality": "质量",
+      "background": "透明区域背景",
+      "maxWidth": "最大宽度",
+      "original": "原图",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "note": "动态 GIF 会保存为第一帧。如需获取每一帧，请使用 GIF 帧提取工具。"
+    }
+  },
+  "gif-maker": {
+    "name": "GIF制作",
+    "desc": "将一组图片制作成动态 GIF，可自定义时间和尺寸。",
+    "t": {
+      "width": "宽度",
+      "firstImage": "与第一张图片相同",
+      "fit": "适应方式",
+      "fitWhole": "完整显示",
+      "fill": "填满",
+      "background": "背景",
+      "delay": "帧延迟",
+      "loop": "循环",
+      "loopForever": "无限循环",
+      "loopOnce": "播放一次",
+      "loopCount": "设置次数",
+      "repeats": "重复次数",
+      "colors": "颜色数",
+      "boomerang": "回旋（来回播放）",
+      "make": "生成 GIF",
+      "frames": "{n} 帧",
+      "result": "动态 GIF 结果",
+      "sample": "试用示例图片"
+    }
+  },
+  "image-to-ico": {
+    "name": "图片转ICO",
+    "desc": "将 PNG、JPG 或 SVG 转换为多尺寸 .ico 文件，用于网站图标和 Windows 图标。",
+    "t": {
+      "sizes": ".ico 中包含的尺寸",
+      "fit": "适应方式",
+      "fitWhole": "完整显示",
+      "fill": "填满正方形",
+      "padding": "小边距",
+      "rounded": "圆角",
+      "background": "背景",
+      "backgroundColor": "背景颜色",
+      "downloadIco": "下载 .ico",
+      "sample": "试用示例图片"
+    }
+  },
+  "remove-background": {
+    "name": "去除纯色背景",
+    "desc": "将纯色或白色背景变为透明，适用于 Logo、产品图和签名。",
+    "t": {
+      "format": "格式",
+      "quality": "质量",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "copyImage": "复制图片",
+      "noClipboard": "你的浏览器阻止了复制图片，请改用下载。",
+      "preview": "预览",
+      "bgColor": "要去除的背景",
+      "tolerance": "容差",
+      "softness": "边缘柔和度",
+      "area": "去除范围",
+      "connected": "与边缘相连的部分",
+      "everywhere": "所有位置",
+      "cleanEdges": "清除颜色杂边",
+      "newBackground": "替换为颜色",
+      "backgroundColor": "新背景",
+      "pickHint": "点击图片选取背景颜色。选择“与边缘相连的部分”可保留主体内部的相同颜色。",
+      "sample": "试用示例图片",
+      "compare": "按住对比"
+    }
+  },
+  "remove-white-background": {
+    "name": "去除白色背景",
+    "desc": "将所有白色像素变为透明，包括文字和线稿内部。",
+    "t": {
+      "format": "格式",
+      "quality": "质量",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "copyImage": "复制图片",
+      "noClipboard": "你的浏览器阻止了复制图片，请改用下载。",
+      "preview": "预览",
+      "method": "方法",
+      "smooth": "平滑（颜色转透明度）",
+      "cut": "剪除近白色",
+      "threshold": "视为白色的阈值",
+      "softness": "边缘柔和度",
+      "newBackground": "替换为颜色",
+      "backgroundColor": "新背景",
+      "smoothHint": "平滑模式保留柔和边缘和墨迹浓度，最适合签名、扫描件和 Logo。",
+      "cutHint": "剪除模式只去除近白色像素，其他颜色保持不变。",
+      "sample": "试用示例图片",
+      "compare": "按住对比"
+    }
+  },
+  "green-screen-remover": {
+    "name": "绿幕抠图",
+    "desc": "对照片进行色度抠像，去除绿色或蓝色背景，并抑制溢色。",
+    "t": {
+      "format": "格式",
+      "quality": "质量",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "copyImage": "复制图片",
+      "noClipboard": "你的浏览器阻止了复制图片，请改用下载。",
+      "preview": "预览",
+      "keyColor": "抠像颜色",
+      "green": "绿色",
+      "blue": "蓝色",
+      "custom": "已选取",
+      "color": "颜色",
+      "tolerance": "容差",
+      "softness": "边缘柔和度",
+      "spill": "溢色抑制",
+      "newBackground": "替换为颜色",
+      "backgroundColor": "新背景",
+      "pickHint": "点击图片中的幕布选取其精确颜色。",
+      "sample": "试用示例图片",
+      "compare": "按住对比"
+    }
+  },
+  "meme-generator": {
+    "name": "表情包生成器",
+    "desc": "为任意图片添加经典的上下两行表情包文字。",
+    "t": {
+      "format": "格式",
+      "quality": "质量",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "copyImage": "复制图片",
+      "noClipboard": "你的浏览器阻止了复制图片，请改用下载。",
+      "preview": "预览",
+      "topText": "顶部文本",
+      "bottomText": "底部文本",
+      "sampleTop": "当工具在你的浏览器中运行",
+      "sampleBottom": "什么都不会被上传",
+      "font": "字体",
+      "textSize": "文字大小",
+      "outline": "描边",
+      "margin": "边距",
+      "textColor": "文字颜色",
+      "outlineColor": "描边颜色",
+      "uppercase": "大写",
+      "sample": "试用示例图片"
+    }
+  },
+  "add-caption": {
+    "name": "图片添加说明文字",
+    "desc": "在图片上方或下方添加简洁的说明文字栏。",
+    "t": {
+      "format": "格式",
+      "quality": "质量",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "copyImage": "复制图片",
+      "noClipboard": "你的浏览器阻止了复制图片，请改用下载。",
+      "preview": "预览",
+      "caption": "说明文字",
+      "sample": "试用示例图片",
+      "position": "位置",
+      "top": "上方",
+      "bottom": "下方",
+      "align": "对齐",
+      "alignStart": "起始",
+      "alignCenter": "居中",
+      "alignEnd": "末尾",
+      "font": "字体",
+      "bold": "粗体",
+      "textSize": "文字大小",
+      "padding": "内边距",
+      "barColor": "文字栏颜色",
+      "textColor": "文字颜色",
+      "overlay": "叠加在图片上",
+      "sampleText": "在这里输入说明文字"
+    }
+  },
+  "add-text-to-image": {
+    "name": "图片加文字",
+    "desc": "在照片上放置一个或多个文字图层，可设置字体、描边、旋转和位置。",
+    "t": {
+      "format": "格式",
+      "quality": "质量",
+      "keepFormat": "与原图相同",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "copyImage": "复制图片",
+      "noClipboard": "你的浏览器阻止了复制图片，请改用下载。",
+      "preview": "预览",
+      "layers": "文字图层",
+      "addText": "添加文本",
+      "newText": "新文本",
+      "sample": "试用示例图片",
+      "text": "文本",
+      "font": "字体",
+      "bold": "粗体",
+      "italic": "斜体",
+      "shadow": "阴影",
+      "textColor": "文字颜色",
+      "outlineColor": "描边颜色",
+      "textSize": "文字大小",
+      "outline": "描边",
+      "rotate": "旋转",
+      "opacity": "不透明度",
+      "posX": "水平位置",
+      "posY": "垂直位置",
+      "dragHint": "在预览上点击或拖动可移动选中的文字。",
+      "sampleText": "你的文本"
+    }
+  },
+  "image-to-ascii": {
+    "name": "图片转ASCII字符画",
+    "desc": "将图片转换为文字画：纯 ASCII、Unicode 方块或彩色 HTML。",
+    "t": {
+      "columns": "宽度（字符数）",
+      "charset": "字符集",
+      "setStandard": "标准",
+      "setDetailed": "精细",
+      "setBlocks": "方块",
+      "setDots": "盲文点",
+      "setBinary": "二进制",
+      "custom": "自定义",
+      "customChars": "从浅到深",
+      "contrast": "对比度",
+      "brightness": "亮度",
+      "page": "背景",
+      "light": "浅色",
+      "dark": "深色",
+      "invert": "反转",
+      "color": "颜色",
+      "preview": "ASCII 字符画预览",
+      "text": "文本",
+      "sample": "试用示例图片"
+    }
+  },
+  "pdf-images": {
+    "name": "提取PDF中的图片",
+    "desc": "将 PDF 中嵌入的图片保存为 PNG、JPG 或 WebP 文件。",
+    "t": {
+      "scanning": "正在扫描第 {p} 页，共 {n} 页…",
+      "pages": "页数",
+      "imagesFound": "找到的图片",
+      "shown": "已显示",
+      "minSize": "跳过小于此尺寸的图片",
+      "format": "格式",
+      "none": "没有匹配的嵌入图片。文字和矢量图形不属于图片；如需截取整个页面，请使用 PDF 转 JPG。",
+      "pageN": "第 {p} 页",
+      "limit": "图片会根据解码后的像素重新编码，因此文件字节与原始文件不同。不会提取图片蒙版和矢量图形。",
+      "encrypted": "此 PDF 受密码保护，请先解锁。",
+      "badPdf": "无法将此文件作为 PDF 读取。"
+    }
+  },
+  "gif-frames": {
+    "name": "GIF帧提取",
+    "desc": "将动态 GIF 拆分为单独的帧，并下载为图片。",
+    "t": {
+      "notGif": "无法将此文件作为 GIF 读取。",
+      "frameCount": "帧数",
+      "dimensions": "尺寸",
+      "duration": "时长",
+      "fps": "每秒帧数",
+      "format": "格式",
+      "everyNth": "每隔 N 帧",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。",
+      "manyFrames": "显示前 600 帧。全部下载会包含每一帧。",
+      "sample": "试用示例 GIF"
+    }
+  },
+  "webcam-photo": {
+    "name": "在线摄像头拍照",
+    "desc": "用你的摄像头拍照，支持倒计时、连拍和镜像。",
+    "t": {
+      "camera": "摄像头",
+      "resolution": "分辨率",
+      "auto": "自动",
+      "timer": "定时",
+      "off": "关闭",
+      "burst": "每次拍摄张数",
+      "format": "格式",
+      "mirror": "镜像",
+      "start": "打开摄像头",
+      "take": "拍照",
+      "stop": "关闭摄像头",
+      "privacy": "摄像头画面只保留在此页面上，不会录制或发送到任何地方。",
+      "noCamera": "未找到摄像头，或此浏览器无法在这里使用摄像头。",
+      "denied": "摄像头访问被阻止。请在浏览器的网站设置中允许访问，然后重试。",
+      "noEncode": "你的浏览器无法保存此格式。请选择 PNG 或 JPG，或使用 Chrome 或 Firefox 保存 WebP。"
+    }
+  }
+}

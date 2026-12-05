@@ -1,0 +1,48 @@
+// Icon per tool in the "image-2" pack. Owned by whoever owns the pack. Names: grep "^export const" src/components/icons/icons.generated.ts
+// Brand logos (Instagram, XLogo, Youtube, ...) only for tools that target that platform.
+import type { ToolIconMap } from "./types";
+
+const icons: ToolIconMap = {
+  "png-to-jpg": "ToolImg2ToJpg",
+  "jpg-to-png": "ToolImg2ToPng",
+  "webp-to-jpg": "ToolImg2ToJpg",
+  "webp-to-png": "ToolImg2ToPng",
+  "jpg-to-webp": "ToolImg2ToWebp",
+  "png-to-webp": "ToolImg2ToWebp",
+  "avif-to-jpg": "ToolImg2ToJpg",
+  "avif-to-png": "ToolImg2ToPng",
+  "gif-to-png": "ToolImg2ToPng",
+  "bmp-to-png": "ToolImg2ToPng",
+  "remove-background": "ToolImg2RemoveBg",
+  "remove-white-background": "Wand",
+  "meme-generator": "ToolImg2Meme",
+  "add-text-to-image": "Type",
+  "circle-crop": "ToolImg2CircleCrop",
+  "rounded-corners": "ToolImg2Rounded",
+  "image-to-ico": "ToolImg2Ico",
+  "gif-maker": "ToolImg2GifMaker",
+  "gif-frames": "ToolImg2GifFrames",
+  "image-flip": "ArrowLeftRight",
+  "batch-crop": "ToolImg2BatchCrop",
+  "batch-rotate": "RotateCcw",
+  "image-transform": "Resize",
+  "image-border": "ToolImg2Border",
+  "add-caption": "ToolImg2Caption",
+  "screenshot-stitch-vertical": "Rows",
+  "screenshot-stitch-horizontal": "Columns2",
+  "browser-mockup": "ToolImg2Browser",
+  "macos-window-frame": "ToolImg2MacWindow",
+  "windows-window-frame": "ToolImg2WinWindow",
+  "phone-mockup": "Smartphone",
+  "laptop-mockup": "ToolImg2Laptop",
+  "pdf-images": "ToolImg2PdfImages",
+  "image-viewer": "ZoomIn",
+  "webcam-photo": "Camera",
+  "green-screen-remover": "ToolImg2GreenScreen",
+  "image-to-ascii": "ToolImg2Ascii",
+  "hue-shift": "ToolImg2Hue",
+  "solarize-image": "ToolImg2Solarize",
+  "image-color-blindness": "Eye",
+};
+
+export default icons;

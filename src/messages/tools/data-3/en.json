@@ -1,0 +1,265 @@
+{
+  "env-to-json": {
+    "name": ".env to JSON",
+    "desc": "Convert a .env file into JSON, with comments, quotes, export lines and multi-line values handled.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "indent": "Indentation",
+      "spaces": "spaces",
+      "tab": "Tab",
+      "minify": "Minify",
+      "nest": "Nested keys",
+      "nestNone": "Keep keys flat",
+      "nestDouble": "Split on __ (DB__HOST)",
+      "nestSingle": "Split on _ (DB_HOST)",
+      "nestDot": "Split on . (db.host)",
+      "types": "Detect numbers and booleans",
+      "expand": "Expand ${VAR} references",
+      "sortKeys": "Sort keys",
+      "badLine": "Line {line} skipped: {text}",
+      "dupe": "{key} is set more than once; the last value wins.",
+      "conflict": "{key} clashes with another key and was skipped.",
+      "vars": "Variables",
+      "dupes": "Duplicates",
+      "skipped": "Skipped lines"
+    }
+  },
+  "json-to-env": {
+    "name": "JSON to .env",
+    "desc": "Turn a JSON object into .env lines, flattening nested keys into names like DB__HOST.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "invalidJson": "Invalid JSON at line {line}, column {col}",
+      "needObject": "Paste a JSON object.",
+      "sep": "Nested key separator",
+      "quote": "Quoting",
+      "quoteAuto": "Only when needed",
+      "quoteDouble": "Always \"double\"",
+      "quoteSingle": "Always 'single'",
+      "quoteNone": "Never",
+      "upper": "UPPER_SNAKE_CASE names",
+      "arrays": "Arrays",
+      "arraysIndex": "One variable per item (_0, _1)",
+      "arraysComma": "Comma-separated",
+      "arraysJson": "JSON text",
+      "prefix": "Name prefix",
+      "exportPrefix": "Add \"export\"",
+      "collision": "Two keys produce the same name:"
+    }
+  },
+  "properties-to-yaml": {
+    "name": "Properties to YAML",
+    "desc": "Convert Java or Spring Boot .properties files into nested application.yml YAML.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "indent": "Indentation",
+      "spaces": "spaces",
+      "types": "Detect numbers and booleans",
+      "sortKeys": "Sort keys",
+      "badLine": "Line {line} skipped: {text}",
+      "conflict": "{key} clashes with a parent key and was skipped (YAML cannot hold both)."
+    }
+  },
+  "yaml-to-properties": {
+    "name": "YAML to Properties",
+    "desc": "Flatten YAML (like Spring Boot application.yml) into a .properties file with dotted keys.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "invalidYaml": "Could not parse the YAML",
+      "needMap": "Each YAML document must be a map of keys.",
+      "arrays": "Lists",
+      "arraysBracket": "Indexed: key[0]=a (Spring)",
+      "arraysDot": "Dotted: key.0=a",
+      "arraysComma": "Comma-separated: key=a,b",
+      "sep": "Separator",
+      "ascii": "Escape non-ASCII (\\uXXXX)",
+      "spaces": "Spaces around the separator",
+      "sortKeys": "Sort keys"
+    }
+  },
+  "ini-to-json": {
+    "name": "INI to JSON",
+    "desc": "Parse INI and .cfg config files into JSON, with sections, nested sections, arrays and comments.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "indent": "Indentation",
+      "spaces": "spaces",
+      "tab": "Tab",
+      "minify": "Minify",
+      "types": "Detect numbers and booleans",
+      "nested": "Dotted sections as nested objects",
+      "dupes": "Repeated keys",
+      "dupesLast": "Last value wins",
+      "dupesArray": "Collect into an array",
+      "badLine": "Line {line} skipped: {text}"
+    }
+  },
+  "json-to-ini": {
+    "name": "JSON to INI",
+    "desc": "Turn a JSON object into an INI file, with objects as [sections] and arrays as repeated keys.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "invalidJson": "Invalid JSON at line {line}, column {col}",
+      "needObject": "Paste a JSON object.",
+      "nested": "Nested objects",
+      "nestedDotted": "Dotted sections [a.b]",
+      "nestedFlatten": "Dotted keys inside the section",
+      "arrays": "Arrays",
+      "arraysRepeat": "Repeat the key",
+      "arraysComma": "Comma-separated",
+      "spaces": "Spaces around =",
+      "quote": "Quote strings that need it"
+    }
+  },
+  "plist-to-json": {
+    "name": "Plist to JSON",
+    "desc": "Convert Apple property lists to JSON: XML plists and binary bplist files such as Info.plist.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "indent": "Indentation",
+      "spaces": "spaces",
+      "tab": "Tab",
+      "minify": "Minify",
+      "plist": "Property list",
+      "dataAs": "Data values as",
+      "sortKeys": "Sort keys",
+      "invalid": "Could not read this plist",
+      "binary": "Binary plist",
+      "placeholder": "Paste an XML plist, or open or drop a .plist file (XML or binary)",
+      "tryBinary": "Try a binary plist sample"
+    }
+  },
+  "sql-to-json": {
+    "name": "SQL to JSON",
+    "desc": "Pull the rows out of SQL INSERT statements and dumps as JSON, one array per table.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "indent": "Indentation",
+      "spaces": "spaces",
+      "tab": "Tab",
+      "minify": "Minify",
+      "shape": "Output",
+      "shapeAuto": "Rows (grouped when several tables)",
+      "shapeGrouped": "Always grouped by table",
+      "shapeArrays": "Arrays (header row first)",
+      "backslash": "Backslash escapes in strings (MySQL)",
+      "noInserts": "No INSERT ... VALUES statements found.",
+      "skippedStmt": "Skipped (only INSERT ... VALUES is read): {sql}",
+      "mismatch": "{table}: a row has {got} values but there are {want} columns.",
+      "tables": "Tables",
+      "rows": "Rows",
+      "skipped": "Skipped statements"
+    }
+  },
+  "sql-to-mongodb": {
+    "name": "SQL to MongoDB",
+    "desc": "Translate SQL SELECT, INSERT, UPDATE and DELETE queries into MongoDB find, aggregate and update calls.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "style": "Syntax",
+      "styleShell": "mongosh",
+      "styleNode": "Node.js driver",
+      "pretty": "Pretty print",
+      "cannot": "Could not translate this query",
+      "supported": "Supports WHERE (=, <>, <, >, IN, BETWEEN, LIKE, IS NULL, AND, OR, NOT), GROUP BY with COUNT, SUM, AVG, MIN and MAX, HAVING, ORDER BY, LIMIT and OFFSET. JOINs and subqueries are not translated."
+    }
+  },
+  "docker-run-to-compose": {
+    "name": "Docker Run to Compose",
+    "desc": "Turn docker run commands into a docker compose file with ports, volumes, env vars and health checks.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "noRun": "No docker run command found.",
+      "env": "Environment",
+      "keepName": "Keep container_name",
+      "external": "Mark volumes and networks as external",
+      "version": "Add the old version: field"
+    }
+  },
+  "compose-to-kubernetes": {
+    "name": "Compose to Kubernetes",
+    "desc": "Convert a docker compose file into Kubernetes Deployments, Services and PersistentVolumeClaims.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "invalidYaml": "Could not parse the YAML",
+      "noServices": "No services: section found in this compose file.",
+      "serviceType": "Service type",
+      "namespace": "Namespace",
+      "configMap": "Environment as ConfigMap",
+      "storage": "Volume size",
+      "probes": "Health checks as probes"
+    }
+  },
+  "postman-to-openapi": {
+    "name": "Postman to OpenAPI",
+    "desc": "Convert a Postman collection (v2.0 or v2.1) into an OpenAPI 3.0 spec in YAML or JSON.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "invalidJson": "Invalid JSON at line {line}, column {col}",
+      "collection": "Postman collection",
+      "notCollection": "This is not a Postman collection (no \"item\" list found).",
+      "converted": "Converted {n} requests.",
+      "format": "Format",
+      "examples": "Include examples",
+      "tags": "Folders as tags"
+    }
+  },
+  "json-to-graphql": {
+    "name": "JSON to GraphQL Schema",
+    "desc": "Generate GraphQL type definitions from a sample JSON payload, with nested types and non-null fields.",
+    "t": {
+      "openFile": "Open file",
+      "example": "Try an example",
+      "invalidJson": "Invalid JSON at line {line}, column {col}",
+      "needObject": "Paste a JSON object or an array of objects.",
+      "root": "Root type name",
+      "required": "Mark always-present fields as non-null (!)",
+      "ids": "Use ID for id fields",
+      "dateTime": "DateTime scalar for ISO dates",
+      "inputs": "Also generate input types",
+      "query": "Add a Query type"
+    }
+  },
+  "protobuf-to-json": {
+    "name": "Protobuf to JSON",
+    "desc": "Decode a binary Protocol Buffers message into JSON using your .proto schema, or inspect it without one.",
+    "t": {
+      "mode": "Decode",
+      "withSchema": "With .proto schema",
+      "withoutSchema": "Without schema",
+      "messageType": "Message type",
+      "stream": "Length-delimited stream",
+      "enumNames": "Enum names",
+      "longs": "64-bit integers",
+      "longsString": "As strings",
+      "longsNumber": "As numbers",
+      "bytesAs": "Bytes as",
+      "bytesArray": "Number arrays",
+      "defaults": "Include default values",
+      "schema": ".proto schema",
+      "openProto": "Open .proto",
+      "message": "Message (hex or base64)",
+      "messagePlaceholder": "0a 03 41 64 61 ... or CgNBZGE=",
+      "dropHint": "Or drop the binary message file (.bin, .pb)",
+      "binaryFile": "Binary file",
+      "byteCount": "{n} bytes",
+      "badSchema": "Schema error",
+      "badBytes": "Enter the message as hex or base64, or drop a binary file.",
+      "decodeFailed": "Could not decode",
+      "messagesDecoded": "{n} messages decoded.",
+      "rawNote": "Without a schema, keys are field numbers. Text-like values are shown as strings and nested messages are guessed, so check the result against your schema."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+// Tools in the "social" category, in display order. Owned by whoever builds this category.
+// After editing, run: node scripts/gen-loader.mjs
+const tools: string[] = [
+  "fancy-text-generator",
+  "youtube-thumbnail-image",
+  "social-character-counter",
+  "bold-text-generator",
+  "social-image-resizer",
+  "instagram-post-image",
+  "profile-picture-maker",
+  "line-break-formatter",
+  "social-image-maker",
+  "instagram-story-image",
+  "linkedin-banner-image",
+  "x-header-image",
+  "youtube-banner-image",
+  "linkedin-post-image",
+  "x-post-image",
+  "italic-text-generator",
+  "cursive-text-generator",
+  "upside-down-text",
+  "strikethrough-text",
+  "small-caps-text",
+  "bubble-text",
+  "caption-formatter",
+  "hashtag-formatter",
+  "thread-splitter",
+  "extract-hashtags",
+  "extract-mentions",
+];
+export default tools;

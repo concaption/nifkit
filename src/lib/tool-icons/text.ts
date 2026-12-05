@@ -1,0 +1,47 @@
+// Icon per tool in the "text" pack. Owned by whoever owns the pack. Names: grep "^export const" src/components/icons/icons.generated.ts
+// Brand logos (Instagram, XLogo, Youtube, ...) only for tools that target that platform.
+import type { ToolIconMap } from "./types";
+
+const icons: ToolIconMap = {
+  notepad: "StickyNote",
+  "word-counter": "FileText",
+  "character-counter": "Hash",
+  "case-converter": "Type",
+  "text-diff": "SplitView",
+  "markdown-editor": "ToolTextMarkdown",
+  "markdown-preview": "Eye",
+  "markdown-to-html": "Code",
+  "html-to-markdown": "ToolTextHtmlToMd",
+  "find-replace": "ScanSearch",
+  "remove-duplicate-lines": "Duplicate",
+  "sort-lines": "SortAsc",
+  "text-cleaner": "Sparkles",
+  "remove-extra-spaces": "RemoveFormatting",
+  "remove-empty-lines": "ToolTextCollapseLines",
+  "trim-whitespace": "ToolTextTrimEdges",
+  "lorem-ipsum": "ToolTextLorem",
+  "slug-generator": "ToolTextSlug",
+  "text-analyzer": "BarChart",
+  "reading-time": "Clock",
+  "sentence-counter": "MessageSquareText",
+  "paragraph-counter": "ToolTextPilcrow",
+  "line-counter": "Rows",
+  "extract-emails": "AtSign",
+  "extract-urls": "Link2",
+  "extract-phone-numbers": "Phone",
+  "extract-numbers": "Calculator",
+  "strip-html-tags": "Braces",
+  "smart-quotes": "Quote",
+  "fancy-to-plain-text": "Italic",
+  "line-numbers": "List",
+  "reverse-lines": "ArrowUpDown",
+  "shuffle-lines": "Shuffle",
+  "markdown-toc": "LayoutList",
+  "markdown-formatter": "ToolTextFormatMarkdown",
+  "markdown-link-extractor": "ExternalLink",
+  "markdown-diff": "Columns2",
+  "duplicate-word-finder": "CopyCheck",
+  "repeated-phrase-finder": "Repeat",
+};
+
+export default icons;

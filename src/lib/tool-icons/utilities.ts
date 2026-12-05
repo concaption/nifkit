@@ -1,0 +1,45 @@
+// Icon per tool in the "utilities" pack. Owned by whoever owns the pack. Names: grep "^export const" src/components/icons/icons.generated.ts
+// Brand logos (Instagram, XLogo, Youtube, ...) only for tools that target that platform.
+import type { ToolIconMap } from "./types";
+
+const icons: ToolIconMap = {
+  "qr-code-generator": "Grid3X3",
+  "unit-converter": "ArrowLeftRight",
+  "percentage-calculator": "Percent",
+  "scientific-calculator": "Calculator",
+  "loan-calculator": "Landmark",
+  "compound-interest": "TrendingUp",
+  "age-calculator": "Gift",
+  "date-difference": "CalendarDays",
+  "timezone-converter": "Timezone",
+  "length-converter": "Resize",
+  "weight-converter": "Scale",
+  "temperature-converter": "Snowflake",
+  "emi-calculator": "CreditCard",
+  "discount-calculator": "Coupon",
+  "tip-calculator": "Receipt",
+  "percentage-change": "ArrowUpDown",
+  "average-calculator": "BarChart",
+  "time-calculator": "Clock",
+  "random-number": "Shuffle",
+  "speed-converter": "Gauge",
+  "area-converter": "Square",
+  "volume-converter": "Box",
+  "bytes-converter": "Database",
+  "sip-calculator": "Coins",
+  "cagr-calculator": "LineChart",
+  "inflation-calculator": "Banknote",
+  "savings-goal": "Target",
+  "rule-of-72": "Hourglass",
+  "ratio-calculator": "Split",
+  "unit-price": "Tag",
+  "resolution-calculator": "Monitor",
+  "weighted-average": "SlidersHorizontal",
+  "prime-checker": "Hash",
+  "gcd-lcm": "Layers",
+  "factorial-calculator": "ListOrdered",
+  "exponent-calculator": "ArrowUpRight",
+  "logarithm-calculator": "AreaChart",
+};
+
+export default icons;

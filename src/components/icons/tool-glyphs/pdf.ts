@@ -1,0 +1,14 @@
+// Custom tool glyphs for the pdf packs. Same grid and style as the drawn set: 24x24, stroked, round caps,
+// corners of about 1.5. One line per glyph in exactly this form (scripts/gen-og.mjs parses it):
+//   export const ToolName = /*#__PURE__*/ createIcon("tool-name", ["path", "path"])
+import { createIcon } from "../create-icon";
+
+export const ToolMergePdf = /*#__PURE__*/ createIcon("tool-merge-pdf", ["M4.5 3.5h3A1.5 1.5 0 0 1 9 5v4a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 3 9V5a1.5 1.5 0 0 1 1.5-1.5Z","M4.5 13.5h3A1.5 1.5 0 0 1 9 15v4a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 3 19v-4a1.5 1.5 0 0 1 1.5-1.5Z","M16.5 6.5h3A1.5 1.5 0 0 1 21 8v8a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 15 16V8a1.5 1.5 0 0 1 1.5-1.5Z","M9 7h1a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 10 17H9","M11.5 12h2","M12.25 10.5 13.75 12l-1.5 1.5"])
+export const ToolSplitPdf = /*#__PURE__*/ createIcon("tool-split-pdf", ["M4.5 6.5h3A1.5 1.5 0 0 1 9 8v8a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 3 16V8a1.5 1.5 0 0 1 1.5-1.5Z","M16.5 3.5h3A1.5 1.5 0 0 1 21 5v4a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 15 9V5a1.5 1.5 0 0 1 1.5-1.5Z","M16.5 13.5h3A1.5 1.5 0 0 1 21 15v4a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 15 19v-4a1.5 1.5 0 0 1 1.5-1.5Z","M9 12h2.5","M15 7h-.5A1.5 1.5 0 0 0 13 8.5v7a1.5 1.5 0 0 0 1.5 1.5h.5"])
+export const ToolPdfImagesToPdf = /*#__PURE__*/ createIcon("tool-pdf-images-to-pdf", ["M4.5 7.5h11A1.5 1.5 0 0 1 17 9v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 18V9a1.5 1.5 0 0 1 1.5-1.5Z","M3 16.5l4-4 5 5","M12.5 11.5h.01","M7 4.5h12.5A1.5 1.5 0 0 1 21 6v9.5"])
+export const ToolPdfWatermark = /*#__PURE__*/ createIcon("tool-pdf-watermark", ["M12 3.5c3.1 3.7 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.4-6.3 5.5-10Z","M9.5 14a2.5 2.5 0 0 0 2.5 2.5"])
+export const ToolPdfHeaderFooter = /*#__PURE__*/ createIcon("tool-pdf-header-footer", ["M6.5 3h11A1.5 1.5 0 0 1 19 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3Z","M8 6.5h8","M8 17.5h8","M8 10.5h5","M8 13.5h7"])
+export const ToolPdfDeleteBlank = /*#__PURE__*/ createIcon("tool-pdf-delete-blank", ["M6.5 3h11A1.5 1.5 0 0 1 19 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3Z","M9.5 9.5l5 5","M14.5 9.5l-5 5"])
+export const ToolPdfExtractPages = /*#__PURE__*/ createIcon("tool-pdf-extract-pages", ["M12 3.5H5.5A1.5 1.5 0 0 0 4 5v14.5A1.5 1.5 0 0 0 5.5 21h11a1.5 1.5 0 0 0 1.5-1.5V14","M11 13l9-9","M14.5 4H20v5.5"])
+export const ToolPdfEraser = /*#__PURE__*/ createIcon("tool-pdf-eraser", ["M8.5 20.5 4.2 16.2a1.5 1.5 0 0 1 0-2.1l9.4-9.4a1.5 1.5 0 0 1 2.1 0l4.6 4.6a1.5 1.5 0 0 1 0 2.1l-8.8 8.8","M8.5 20.5H20","M7.5 10.5l6.5 6.5"])
+export const ToolPdfHighlighter = /*#__PURE__*/ createIcon("tool-pdf-highlighter", ["M9.5 11.5 4 17v3h7l2.5-2.5","M20.5 11.5l-5 5a1.5 1.5 0 0 1-2.1 0l-4.9-4.9a1.5 1.5 0 0 1 0-2.1l5-5"])

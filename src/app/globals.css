@@ -1,0 +1,522 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant touch (@media (pointer: coarse));
+
+/* Design tokens copied from FoxReach (frontend/app/globals.css), renamed
+   --color-* to --fx-* so they don't collide with Tailwind v4's theme names.
+   Components in src/components/ui are FoxReach's, with the same renaming. */
+:root {
+  --fx-brand-black: 0 0 0;
+  --fx-brand-white: 255 255 255;
+  --fx-brand-primary: 234 88 12;
+  --fx-brand-primary-hover: 238 121 61;
+  --fx-brand-primary-light: 251 222 206;
+  --fx-brand-primary-strong: 194 65 12;
+  --fx-brand-on-primary: 255 255 255;
+  --fx-brand-primary-ink: 154 52 18;
+  --fx-surface-page: 255 255 255;
+  --fx-surface-section: 247 247 247;
+  --fx-surface-card: 255 255 255;
+  --fx-surface-elevated: 235 235 235;
+  --fx-surface-muted: 235 235 235;
+  --fx-text-primary: 51 51 51;
+  --fx-text-secondary: 102 102 102;
+  --fx-text-tertiary: 107 107 107;
+  --fx-text-muted: 112 112 112;
+  --fx-success: 74 124 89;
+  --fx-success-foreground: 255 255 255;
+  --fx-success-muted: 232 240 234;
+  --fx-success-muted-foreground: 44 74 53;
+  --fx-warning: 196 136 58;
+  --fx-warning-foreground: 41 26 5;
+  --fx-warning-muted: 253 243 231;
+  --fx-warning-muted-foreground: 146 64 14;
+  --fx-error: 181 74 74;
+  --fx-error-foreground: 255 255 255;
+  --fx-error-muted: 250 234 234;
+  --fx-error-muted-foreground: 122 46 46;
+  --fx-info: 91 123 148;
+  --fx-info-foreground: 14 27 36;
+  --fx-info-muted: 233 239 243;
+  --fx-info-muted-foreground: 42 62 78;
+  --fx-border-hover: 204 204 204;
+  --fx-border-strong: 153 153 153;
+  /* Style tokens (overridden per [data-style] / [data-font] at the end of this file). */
+  --fx-script-fonts: "Noto Sans Arabic", "Noto Nastaliq Urdu", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Kannada", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "PingFang SC", "Hiragino Sans", "Microsoft YaHei";
+  --fx-stack-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans", var(--fx-script-fonts), sans-serif;
+  --fx-stack-serif: "Iowan Old Style", "Charter", "Bitstream Charter", "Source Serif 4", Georgia, Cambria, "Noto Serif", "Noto Naskh Arabic", "Noto Nastaliq Urdu", "Noto Serif Devanagari", "Noto Serif Telugu", "Noto Serif Tamil", "Noto Serif Kannada", "Noto Serif KR", "Songti SC", "Hiragino Mincho ProN", serif;
+  --fx-stack-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace, var(--fx-script-fonts);
+  --fx-stack-rounded: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Arial Rounded MT Bold", var(--fx-stack-sans);
+  --fx-font-sans: var(--fx-stack-sans);
+  --fx-font-serif: var(--fx-stack-serif);
+  --fx-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fx-border-alpha: 0.12;
+  --fx-gloss: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0) 60%);
+  --fx-radius-sm: 0.25rem;
+  --fx-radius-md: 0.375rem;
+  --fx-radius-lg: 0.5rem;
+  --fx-radius-xl: 0.75rem;
+  --fx-radius-2xl: 1rem;
+  --fx-radius-3xl: 1.5rem;
+  --fx-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.05);
+  --fx-shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 1px 3px rgb(0 0 0 / 0.06);
+  --fx-shadow-md: 0 2px 4px -1px rgb(0 0 0 / 0.06), 0 6px 10px -3px rgb(0 0 0 / 0.08);
+  --fx-shadow-elevated: 0 0 0 1px rgb(0 0 0 / 0.06), 0 4px 12px -2px rgb(0 0 0 / 0.10), 0 12px 24px -8px rgb(0 0 0 / 0.08);
+  --fx-shadow-overlay: 0 0 0 1px rgb(0 0 0 / 0.06), 0 8px 24px -4px rgb(0 0 0 / 0.12), 0 28px 56px -14px rgb(0 0 0 / 0.20);
+  --fx-shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 0 0 1px rgb(var(--fx-brand-primary-strong) / 0.9), 0 1px 2px rgb(var(--fx-brand-primary-strong) / 0.30), 0 3px 8px -2px rgb(var(--fx-brand-primary) / 0.30);
+  --fx-shadow-focus: 0 0 0 3px rgb(var(--fx-brand-primary) / 0.18);
+  color-scheme: light;
+}
+.dark {
+  --fx-brand-black: 250 250 249;
+  --fx-brand-white: 26 23 22;
+  --fx-brand-primary: 238 121 61;
+  --fx-brand-primary-hover: 242 155 109;
+  --fx-brand-primary-light: 64 30 10;
+  --fx-brand-primary-strong: 242 155 109;
+  --fx-brand-on-primary: 26 23 22;
+  --fx-brand-primary-ink: 253 186 140;
+  --fx-surface-page: 10 10 10;
+  --fx-surface-section: 20 18 17;
+  --fx-surface-card: 26 23 22;
+  --fx-surface-elevated: 42 38 36;
+  --fx-surface-muted: 34 31 29;
+  --fx-text-primary: 242 240 238;
+  --fx-text-secondary: 190 186 182;
+  --fx-text-tertiary: 160 156 152;
+  --fx-text-muted: 146 142 138;
+  --fx-success-muted: 20 44 28;
+  --fx-success-muted-foreground: 134 239 172;
+  --fx-warning-muted: 56 39 9;
+  --fx-warning-muted-foreground: 252 211 77;
+  --fx-error-muted: 58 22 22;
+  --fx-error-muted-foreground: 252 165 165;
+  --fx-info-muted: 14 43 58;
+  --fx-info-muted-foreground: 125 211 252;
+  --fx-border-hover: 58 54 52;
+  --fx-border-strong: 94 89 86;
+  --fx-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.30);
+  --fx-shadow-card: 0 0 0 1px rgb(255 255 255 / 0.04), 0 1px 3px rgb(0 0 0 / 0.40);
+  --fx-shadow-md: 0 0 0 1px rgb(255 255 255 / 0.05), 0 6px 12px -3px rgb(0 0 0 / 0.50);
+  --fx-shadow-elevated: 0 0 0 1px rgb(255 255 255 / 0.07), 0 6px 16px -2px rgb(0 0 0 / 0.55), 0 14px 28px -8px rgb(0 0 0 / 0.45);
+  --fx-shadow-overlay: 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 28px -4px rgb(0 0 0 / 0.60), 0 30px 60px -14px rgb(0 0 0 / 0.70);
+  --fx-shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 0 0 1px rgb(194 65 12 / 0.9), 0 1px 2px rgb(0 0 0 / 0.40), 0 3px 10px -2px rgb(var(--fx-brand-primary) / 0.35);
+  --fx-shadow-focus: 0 0 0 3px rgb(var(--fx-brand-primary) / 0.30);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-border-hover: rgb(var(--fx-border-hover));
+  --color-border-strong: rgb(var(--fx-border-strong));
+  --color-brand-black: rgb(var(--fx-brand-black));
+  --color-brand-on-primary: rgb(var(--fx-brand-on-primary));
+  --color-brand-primary: rgb(var(--fx-brand-primary));
+  --color-brand-primary-hover: rgb(var(--fx-brand-primary-hover));
+  --color-brand-primary-ink: rgb(var(--fx-brand-primary-ink));
+  --color-brand-primary-light: rgb(var(--fx-brand-primary-light));
+  --color-brand-primary-strong: rgb(var(--fx-brand-primary-strong));
+  --color-brand-white: rgb(var(--fx-brand-white));
+  --color-semantic-error: rgb(var(--fx-error));
+  --color-semantic-error-foreground: rgb(var(--fx-error-foreground));
+  --color-semantic-error-muted: rgb(var(--fx-error-muted));
+  --color-semantic-error-muted-foreground: rgb(var(--fx-error-muted-foreground));
+  --color-semantic-info: rgb(var(--fx-info));
+  --color-semantic-info-foreground: rgb(var(--fx-info-foreground));
+  --color-semantic-info-muted: rgb(var(--fx-info-muted));
+  --color-semantic-info-muted-foreground: rgb(var(--fx-info-muted-foreground));
+  --color-semantic-success: rgb(var(--fx-success));
+  --color-semantic-success-foreground: rgb(var(--fx-success-foreground));
+  --color-semantic-success-muted: rgb(var(--fx-success-muted));
+  --color-semantic-success-muted-foreground: rgb(var(--fx-success-muted-foreground));
+  --color-surface-card: rgb(var(--fx-surface-card));
+  --color-surface-elevated: rgb(var(--fx-surface-elevated));
+  --color-surface-muted: rgb(var(--fx-surface-muted));
+  --color-surface-page: rgb(var(--fx-surface-page));
+  --color-surface-section: rgb(var(--fx-surface-section));
+  --color-text-muted: rgb(var(--fx-text-muted));
+  --color-text-primary: rgb(var(--fx-text-primary));
+  --color-text-secondary: rgb(var(--fx-text-secondary));
+  --color-text-tertiary: rgb(var(--fx-text-tertiary));
+  --color-semantic-warning: rgb(var(--fx-warning));
+  --color-semantic-warning-foreground: rgb(var(--fx-warning-foreground));
+  --color-semantic-warning-muted: rgb(var(--fx-warning-muted));
+  --color-semantic-warning-muted-foreground: rgb(var(--fx-warning-muted-foreground));
+  --color-brand-accent: rgb(var(--fx-brand-primary));
+  --color-border: rgb(var(--fx-brand-black) / var(--fx-border-alpha));
+  --shadow-xs: var(--fx-shadow-xs);
+  --shadow-card: var(--fx-shadow-card);
+  --shadow-md: var(--fx-shadow-md);
+  --shadow-elevated: var(--fx-shadow-elevated);
+  --shadow-overlay: var(--fx-shadow-overlay);
+  --shadow-button: var(--fx-shadow-button);
+  --shadow-focus: var(--fx-shadow-focus);
+  --radius-lg: var(--fx-radius-lg);
+  --radius-xl: var(--fx-radius-xl);
+  --radius-2xl: var(--fx-radius-2xl);
+  --radius-3xl: var(--fx-radius-3xl);
+  --font-sans: var(--fx-font-sans);
+  --font-mono: var(--fx-font-mono);
+  --font-serif: var(--fx-font-serif);
+  --radius-sm: var(--fx-radius-sm);
+  --radius-md: var(--fx-radius-md);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html { background: rgb(var(--fx-surface-page)); }
+body {
+  background: rgb(var(--fx-surface-page));
+  color: rgb(var(--fx-text-primary));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Animations FoxReach components use. */
+@keyframes dropdown-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes check-draw { to { stroke-dashoffset: 0; } }
+@keyframes check-pop { from { transform: scale(0.85); } to { transform: scale(1); } }
+@keyframes number-in { from { opacity: 0.35; transform: translateY(2px); } }
+.animate-dropdown-in { transform-origin: top; animation: dropdown-in 0.14s cubic-bezier(0.23, 1, 0.32, 1); }
+.animate-check-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: check-draw 0.22s cubic-bezier(0.65, 0, 0.35, 1) 0.04s forwards; }
+.animate-check-pop { animation: check-pop 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+.animate-number-in { animation: number-in 0.3s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-check-draw { animation: none; stroke-dashoffset: 0; }
+  .animate-check-pop, .animate-number-in, .animate-dropdown-in { animation: none; }
+}
+
+/* Plain-element styles matching FoxReach's Input/Textarea/Card, for places
+   where a native element is simpler than a component. */
+@utility field {
+  @apply w-full rounded-xl border border-border bg-surface-card px-4 py-2.5 text-sm text-text-primary shadow-xs transition-[border-color,box-shadow] duration-150 placeholder:text-text-muted hover:border-border-hover focus:border-brand-primary focus:shadow-focus focus:outline-none disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility code-field {
+  @apply field min-h-44 max-h-[70vh] resize-y font-mono text-[13px] leading-5;
+  /* Grow with the content (Chromium; others keep the min height and scroll). */
+  field-sizing: content;
+}
+@utility panel {
+  @apply rounded-2xl border border-border bg-surface-card p-4 shadow-card;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-text-primary;
+}
+@utility color-input {
+  @apply h-10 cursor-pointer rounded-xl border border-border bg-surface-card p-1 shadow-xs hover:border-border-hover;
+  &::-webkit-color-swatch-wrapper { padding: 0; }
+  &::-webkit-color-swatch { border: 0; border-radius: 8px; }
+  &::-moz-color-swatch { border: 0; border-radius: 8px; }
+}
+
+/* Colour themes. Orange (FoxReach) is the default; [data-palette] swaps only
+   the brand ramp, so every component follows. Picked in ThemePicker. */
+[data-palette="blue"] { --fx-brand-primary: 37 99 235; --fx-brand-primary-hover: 59 130 246; --fx-brand-primary-light: 219 234 254; --fx-brand-primary-strong: 29 78 216; --fx-brand-primary-ink: 30 64 175; --fx-brand-on-primary: 255 255 255; }
+.dark[data-palette="blue"] { --fx-brand-primary: 96 165 250; --fx-brand-primary-hover: 147 197 253; --fx-brand-primary-light: 23 37 84; --fx-brand-primary-strong: 147 197 253; --fx-brand-primary-ink: 147 197 253; --fx-brand-on-primary: 26 23 22; }
+[data-palette="indigo"] { --fx-brand-primary: 79 70 229; --fx-brand-primary-hover: 99 102 241; --fx-brand-primary-light: 224 231 255; --fx-brand-primary-strong: 67 56 202; --fx-brand-primary-ink: 55 48 163; --fx-brand-on-primary: 255 255 255; }
+.dark[data-palette="indigo"] { --fx-brand-primary: 129 140 248; --fx-brand-primary-hover: 165 180 252; --fx-brand-primary-light: 30 27 75; --fx-brand-primary-strong: 165 180 252; --fx-brand-primary-ink: 165 180 252; --fx-brand-on-primary: 26 23 22; }
+[data-palette="violet"] { --fx-brand-primary: 124 58 237; --fx-brand-primary-hover: 139 92 246; --fx-brand-primary-light: 237 233 254; --fx-brand-primary-strong: 109 40 217; --fx-brand-primary-ink: 91 33 182; --fx-brand-on-primary: 255 255 255; }
+.dark[data-palette="violet"] { --fx-brand-primary: 167 139 250; --fx-brand-primary-hover: 196 181 253; --fx-brand-primary-light: 46 16 101; --fx-brand-primary-strong: 196 181 253; --fx-brand-primary-ink: 196 181 253; --fx-brand-on-primary: 26 23 22; }
+[data-palette="fuchsia"] { --fx-brand-primary: 192 38 211; --fx-brand-primary-hover: 217 70 239; --fx-brand-primary-light: 250 232 255; --fx-brand-primary-strong: 162 28 175; --fx-brand-primary-ink: 134 25 143; --fx-brand-on-primary: 255 255 255; }
+.dark[data-palette="fuchsia"] { --fx-brand-primary: 232 121 249; --fx-brand-primary-hover: 240 171 252; --fx-brand-primary-light: 74 4 78; --fx-brand-primary-strong: 240 171 252; --fx-brand-primary-ink: 240 171 252; --fx-brand-on-primary: 26 23 22; }
+[data-palette="rose"] { --fx-brand-primary: 225 29 72; --fx-brand-primary-hover: 244 63 94; --fx-brand-primary-light: 255 228 230; --fx-brand-primary-strong: 190 18 60; --fx-brand-primary-ink: 159 18 57; --fx-brand-on-primary: 255 255 255; }
+.dark[data-palette="rose"] { --fx-brand-primary: 251 113 133; --fx-brand-primary-hover: 253 164 175; --fx-brand-primary-light: 76 5 25; --fx-brand-primary-strong: 253 164 175; --fx-brand-primary-ink: 253 164 175; --fx-brand-on-primary: 26 23 22; }
+[data-palette="amber"] { --fx-brand-primary: 180 83 9; --fx-brand-primary-hover: 217 119 6; --fx-brand-primary-light: 254 243 199; --fx-brand-primary-strong: 146 64 14; --fx-brand-primary-ink: 146 64 14; --fx-brand-on-primary: 255 255 255; }
+.dark[data-palette="amber"] { --fx-brand-primary: 251 191 36; --fx-brand-primary-hover: 252 211 77; --fx-brand-primary-light: 69 26 3; --fx-brand-primary-strong: 252 211 77; --fx-brand-primary-ink: 252 211 77; --fx-brand-on-primary: 26 23 22; }
+[data-palette="emerald"] { --fx-brand-primary: 5 150 105; --fx-brand-primary-hover: 16 185 129; --fx-brand-primary-light: 209 250 229; --fx-brand-primary-strong: 4 120 87; --fx-brand-primary-ink: 6 95 70; --fx-brand-on-primary: 255 255 255; }
+.dark[data-palette="emerald"] { --fx-brand-primary: 52 211 153; --fx-brand-primary-hover: 110 231 183; --fx-brand-primary-light: 2 44 34; --fx-brand-primary-strong: 110 231 183; --fx-brand-primary-ink: 110 231 183; --fx-brand-on-primary: 26 23 22; }
+[data-palette="teal"] { --fx-brand-primary: 13 148 136; --fx-brand-primary-hover: 20 184 166; --fx-brand-primary-light: 204 251 241; --fx-brand-primary-strong: 15 118 110; --fx-brand-primary-ink: 17 94 89; --fx-brand-on-primary: 255 255 255; }
+.dark[data-palette="teal"] { --fx-brand-primary: 45 212 191; --fx-brand-primary-hover: 94 234 212; --fx-brand-primary-light: 4 47 46; --fx-brand-primary-strong: 94 234 212; --fx-brand-primary-ink: 94 234 212; --fx-brand-on-primary: 26 23 22; }
+[data-palette="graphite"] { --fx-brand-primary: 23 23 23; --fx-brand-primary-hover: 64 64 64; --fx-brand-primary-light: 229 229 229; --fx-brand-primary-strong: 0 0 0; --fx-brand-primary-ink: 23 23 23; --fx-brand-on-primary: 255 255 255; }
+.dark[data-palette="graphite"] { --fx-brand-primary: 245 245 245; --fx-brand-primary-hover: 212 212 212; --fx-brand-primary-light: 38 38 38; --fx-brand-primary-strong: 229 229 229; --fx-brand-primary-ink: 229 229 229; --fx-brand-on-primary: 10 10 10; }
+
+/* Grid children may shrink below their content width, so one wide control
+   (a long number, a segmented switch) cannot push a 390 px page sideways.
+   Utilities (min-w-*) still win because they sit in a later layer. */
+@layer base {
+  .grid > * {
+    min-width: 0;
+  }
+}
+
+
+/* ---- Skeletons, entrance and hover motion (2026-12-04). All off under prefers-reduced-motion. ---- */
+@keyframes shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+.skeleton {
+  background-color: rgb(var(--fx-surface-section));
+  background-image: linear-gradient(90deg, transparent 0%, color-mix(in oklab, rgb(var(--fx-surface-card)) 85%, transparent) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+.animate-rise { animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-fade-in { animation: fade-in 0.15s ease-out both; }
+.animate-pop-in { animation: pop-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes sheet-in { from { transform: translateY(100%); } }
+.animate-sheet-in { animation: sheet-in 0.26s cubic-bezier(0.32, 0.72, 0, 1) both; }
+/* Children rise one after another (first 12 staggered, the rest together). */
+.stagger > * { animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 360ms; }
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 30ms; }
+.stagger > *:nth-child(3) { animation-delay: 60ms; }
+.stagger > *:nth-child(4) { animation-delay: 90ms; }
+.stagger > *:nth-child(5) { animation-delay: 120ms; }
+.stagger > *:nth-child(6) { animation-delay: 150ms; }
+.stagger > *:nth-child(7) { animation-delay: 180ms; }
+.stagger > *:nth-child(8) { animation-delay: 210ms; }
+.stagger > *:nth-child(9) { animation-delay: 240ms; }
+.stagger > *:nth-child(10) { animation-delay: 270ms; }
+.stagger > *:nth-child(11) { animation-delay: 300ms; }
+.stagger > *:nth-child(12) { animation-delay: 330ms; }
+
+/* Tool cards: border and glow take the category colour (--accent), the icon tile tilts. */
+.tool-card:hover { border-color: color-mix(in oklab, var(--accent) 45%, var(--color-border)); box-shadow: 0 10px 28px -14px color-mix(in oklab, var(--accent) 55%, transparent), 0 1px 2px rgb(0 0 0 / 0.04); }
+.tool-card .tool-card-icon { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.tool-card:hover .tool-card-icon { transform: rotate(-6deg) scale(1.08); }
+.tool-card:hover .tool-card-arrow { transform: translate(2px, -2px); }
+[dir="rtl"] .tool-card:hover .tool-card-arrow { transform: translate(-2px, -2px) scaleX(-1); }
+.tool-card .tool-card-arrow { transition: opacity 0.15s, transform 0.2s ease-out; }
+
+/* Category art: satellites drift outwards on hover. */
+.cat-sat { transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.group:hover .cat-sat { translate: var(--dx, 0) var(--dy, -4px); }
+.cat-badge { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.group:hover .cat-badge { transform: scale(1.06) rotate(-3deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+  .animate-rise, .animate-fade-in, .animate-pop-in, .animate-sheet-in, .stagger > * { animation: none; }
+  .tool-card:hover .tool-card-icon, .group:hover .cat-badge { transform: none; }
+  .group:hover .cat-sat { translate: none; }
+}
+
+/* FAQ: smooth open where supported (interpolate-size), instant elsewhere. */
+.faq::details-content { block-size: 0; overflow: hidden; transition: block-size 0.25s ease, content-visibility 0.25s allow-discrete; }
+.faq[open]::details-content { block-size: auto; }
+:root { interpolate-size: allow-keywords; }
+@media (prefers-reduced-motion: reduce) { .faq::details-content { transition: none; } }
+
+/* Home hero backdrop: soft brand glow over a faded dot grid. */
+.home-hero-bg {
+  background:
+    radial-gradient(60% 70% at 50% 0%, rgb(var(--fx-brand-primary) / 0.12), transparent 70%),
+    radial-gradient(40% 50% at 85% 20%, rgb(56 189 248 / 0.08), transparent 70%),
+    radial-gradient(40% 50% at 15% 30%, rgb(236 72 153 / 0.06), transparent 70%);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, #000 70%, transparent);
+  mask-composite: intersect;
+}
+.home-hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(var(--fx-text-primary) / 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(70% 80% at 50% 0%, #000 30%, transparent 75%);
+}
+
+/* Zen mode (lib/zen.ts): only the tool. data-zen is set on <html> before paint for tools the user left in zen mode. */
+[data-zen] .zen-hide {
+  display: none !important;
+}
+[data-zen] .zen-main {
+  max-width: 88rem;
+  /* Room for the corner buttons (ZenBar), so they never sit on the tool's own top-row controls. */
+  padding-top: 3.25rem;
+}
+@media (pointer: coarse) {
+  /* The corner buttons are 40px on touch screens. */
+  [data-zen] .zen-main {
+    padding-top: 4rem;
+  }
+}
+[data-zen] .zen-main .code-field {
+  min-height: max(16rem, calc(100dvh - 15rem));
+  max-height: none;
+}
+[data-zen] .zen-main .notepad-area {
+  min-height: calc(100dvh - 13rem);
+}
+
+/* Editor workspace ([tool]/page.tsx, data-workspace): editors always open focused. Site chrome, the title block,
+   related tools and FAQ stay in the HTML but are hidden; the page uses the full width. Overrides zen mode's padding. */
+body:has([data-workspace]) .zen-hide {
+  display: none !important;
+}
+body:has([data-workspace]) .zen-main {
+  max-width: none;
+  padding-top: 0;
+  padding-bottom: 1rem;
+}
+
+/* ---- Notepad (src/tools/notepad.tsx, _notepad/) ----------------------------------------------------
+   The paper ([data-np-theme]) sets its own colours so a theme looks the same in light and dark mode; "default"
+   follows the site. .np-doc styles the rich text the editor engine writes (h1-h3, lists, checklists, quote, pre). */
+.np-paper {
+  --np-bg: var(--color-surface-card);
+  --np-fg: var(--color-text-primary);
+  --np-muted: var(--color-text-tertiary);
+  --np-accent: var(--color-brand-primary);
+  --np-line: var(--color-border);
+  --np-code: var(--color-surface-section);
+  background: var(--np-bg);
+  color: var(--np-fg);
+}
+.np-paper[data-np-theme="paper"] { --np-bg: #ffffff; --np-fg: #1f2328; --np-muted: #6b7280; --np-accent: #2563eb; --np-line: rgb(0 0 0 / 0.1); --np-code: #f3f4f6; }
+.np-paper[data-np-theme="sepia"] { --np-bg: #f5ecd9; --np-fg: #433422; --np-muted: #8a7458; --np-accent: #a0522d; --np-line: rgb(67 52 34 / 0.16); --np-code: #ebdfc6; }
+.np-paper[data-np-theme="mint"] { --np-bg: #eaf5ee; --np-fg: #1f3a2c; --np-muted: #5b7a69; --np-accent: #2f855a; --np-line: rgb(31 58 44 / 0.14); --np-code: #d9ece0; }
+.np-paper[data-np-theme="night"] { --np-bg: #1d2230; --np-fg: #d6dbe6; --np-muted: #8b93a7; --np-accent: #7aa2f7; --np-line: rgb(255 255 255 / 0.1); --np-code: #272d3d; color-scheme: dark; }
+.np-paper[data-np-theme="ink"] { --np-bg: #0b0b0c; --np-fg: #e7e7e7; --np-muted: #8a8a8a; --np-accent: #fb923c; --np-line: rgb(255 255 255 / 0.1); --np-code: #1a1a1c; color-scheme: dark; }
+.np-paper ::selection { background: color-mix(in oklab, var(--np-accent) 28%, transparent); }
+
+.np-doc { caret-color: var(--np-accent); overflow-wrap: anywhere; }
+.np-doc > * + * { margin-top: 0.35em; }
+.np-doc h1 { font-size: 1.85em; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin-top: 0.9em; }
+.np-doc h2 { font-size: 1.45em; line-height: 1.25; font-weight: 650; letter-spacing: -0.015em; margin-top: 0.8em; }
+.np-doc h3 { font-size: 1.2em; line-height: 1.3; font-weight: 600; margin-top: 0.7em; }
+.np-doc > :first-child { margin-top: 0; }
+.np-doc ul, .np-doc ol { padding-inline-start: 1.5em; }
+.np-doc ul { list-style: disc; }
+.np-doc ol { list-style: decimal; }
+.np-doc ul ul { list-style: circle; }
+.np-doc li + li { margin-top: 0.15em; }
+.np-doc li::marker { color: var(--np-muted); }
+.np-doc ul[data-type="check"] { list-style: none; padding-inline-start: 0.1em; }
+.np-doc ul[data-type="check"] > li { position: relative; padding-inline-start: 1.75em; }
+.np-doc ul[data-type="check"] > li::before {
+  content: ""; position: absolute; inset-inline-start: 0.1em; top: 0.22em; width: 1.05em; height: 1.05em; cursor: pointer;
+  border: 1.5px solid var(--np-muted); border-radius: 0.28em; box-sizing: border-box; transition: background-color 0.15s, border-color 0.15s;
+}
+.np-doc ul[data-type="check"] > li[data-checked="true"] { color: var(--np-muted); text-decoration: line-through; }
+.np-doc ul[data-type="check"] > li[data-checked="true"]::before {
+  background: var(--np-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+  border-color: var(--np-accent);
+}
+.np-doc blockquote { border-inline-start: 3px solid var(--np-fg); padding-inline-start: 0.9em; opacity: 0.85; }
+.np-doc pre { background: var(--np-code); border-radius: 0.5em; padding: 0.75em 1em; font-family: var(--font-mono); font-size: 0.88em; white-space: pre-wrap; tab-size: 2; }
+.np-doc code { background: var(--np-code); border-radius: 0.3em; padding: 0.1em 0.3em; font-family: var(--font-mono); font-size: 0.88em; }
+.np-doc pre code { background: none; padding: 0; }
+.np-doc hr { border: 0; border-top: 1px solid var(--np-line); margin: 1.1em 0; }
+.np-doc a { color: var(--np-accent); text-decoration: underline; text-underline-offset: 2px; }
+.np-doc[data-empty] > p:first-child::before,
+.np-doc p[data-hint]::before { content: var(--np-ph); color: var(--np-muted); pointer-events: none; float: inline-start; height: 0; }
+.np-doc p[data-hint]::before { content: var(--np-hint); }
+
+/* ---- Style themes ------------------------------------------------------------------------------------
+   data-style changes the look beyond colour: typeface, corners, shadows, gradients and surfaces.
+   data-font overrides just the typeface. Light rules use :root[...] so they beat .dark's surfaces;
+   dark variants use :root.dark[...]. Tool tiles read --c1/--c2 set inline by ToolIcon. */
+.tool-tile {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 55%), linear-gradient(135deg, var(--c1), var(--c2));
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px color-mix(in oklab, var(--c1) 30%, transparent), 0 4px 12px -4px color-mix(in oklab, var(--c1) 45%, transparent);
+}
+
+/* Paper: warm cream pages, serif type, small corners, flat ink-like shadows. */
+:root[data-style="paper"] {
+  --fx-font-sans: var(--fx-stack-serif);
+  --fx-surface-page: 250 246 238; --fx-surface-section: 244 238 226; --fx-surface-card: 255 252 246;
+  --fx-surface-elevated: 233 226 212; --fx-surface-muted: 238 231 218;
+  --fx-text-primary: 41 36 31; --fx-text-secondary: 88 80 70; --fx-text-tertiary: 104 96 86; --fx-text-muted: 110 102 91;
+  --fx-border-hover: 212 201 183; --fx-border-strong: 160 148 130; --fx-border-alpha: 0.13;
+  --fx-radius-sm: 0.125rem; --fx-radius-md: 0.1875rem; --fx-radius-lg: 0.25rem; --fx-radius-xl: 0.375rem; --fx-radius-2xl: 0.5rem; --fx-radius-3xl: 0.75rem;
+  --fx-shadow-xs: 0 1px 0 rgb(80 60 30 / 0.06);
+  --fx-shadow-card: 0 1px 0 rgb(80 60 30 / 0.07);
+  --fx-shadow-md: 0 1px 0 rgb(80 60 30 / 0.08), 0 4px 10px -6px rgb(80 60 30 / 0.18);
+  --fx-shadow-elevated: 0 0 0 1px rgb(80 60 30 / 0.10), 0 8px 20px -10px rgb(80 60 30 / 0.25);
+  --fx-shadow-overlay: 0 0 0 1px rgb(80 60 30 / 0.12), 0 18px 40px -14px rgb(80 60 30 / 0.35);
+  --fx-shadow-button: 0 0 0 1px rgb(var(--fx-brand-primary-strong) / 0.9), 0 1px 0 rgb(80 60 30 / 0.15);
+  --fx-gloss: none;
+}
+:root.dark[data-style="paper"] {
+  --fx-surface-page: 24 22 19; --fx-surface-section: 31 28 24; --fx-surface-card: 37 34 29;
+  --fx-surface-elevated: 54 50 43; --fx-surface-muted: 45 41 35;
+  --fx-text-primary: 238 230 216; --fx-text-secondary: 192 183 168; --fx-text-tertiary: 162 154 141; --fx-text-muted: 148 140 128;
+  --fx-border-hover: 68 62 54; --fx-border-strong: 108 100 88;
+  --fx-shadow-xs: 0 1px 0 rgb(0 0 0 / 0.30); --fx-shadow-card: 0 1px 0 rgb(0 0 0 / 0.35);
+  --fx-shadow-md: 0 1px 0 rgb(0 0 0 / 0.35), 0 6px 14px -6px rgb(0 0 0 / 0.5);
+  --fx-shadow-elevated: 0 0 0 1px rgb(255 240 220 / 0.07), 0 10px 24px -10px rgb(0 0 0 / 0.6);
+  --fx-shadow-overlay: 0 0 0 1px rgb(255 240 220 / 0.08), 0 20px 44px -14px rgb(0 0 0 / 0.7);
+}
+:root[data-style="paper"] .tool-tile { background-image: linear-gradient(135deg, var(--c1), color-mix(in oklab, var(--c1) 80%, var(--c2))); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08); }
+
+/* Mono: monochrome, monospaced, hairline borders instead of shadows. Overrides the colour palette. */
+:root[data-style="mono"] {
+  --fx-font-sans: var(--fx-stack-mono);
+  --fx-brand-primary: 23 23 23; --fx-brand-primary-hover: 64 64 64; --fx-brand-primary-light: 229 229 229;
+  --fx-brand-primary-strong: 0 0 0; --fx-brand-primary-ink: 23 23 23; --fx-brand-on-primary: 255 255 255;
+  --fx-surface-page: 255 255 255; --fx-surface-section: 246 246 246; --fx-surface-card: 255 255 255;
+  --fx-surface-elevated: 232 232 232; --fx-surface-muted: 236 236 236;
+  --fx-text-primary: 17 17 17; --fx-text-secondary: 82 82 82; --fx-text-tertiary: 100 100 100; --fx-text-muted: 108 108 108;
+  --fx-border-alpha: 0.16;
+  --fx-radius-sm: 0.125rem; --fx-radius-md: 0.125rem; --fx-radius-lg: 0.1875rem; --fx-radius-xl: 0.25rem; --fx-radius-2xl: 0.3125rem; --fx-radius-3xl: 0.5rem;
+  --fx-shadow-xs: none; --fx-shadow-card: none; --fx-shadow-md: 0 0 0 1px rgb(var(--fx-brand-black) / 0.10);
+  --fx-shadow-elevated: 0 0 0 1px rgb(var(--fx-brand-black) / 0.18), 0 10px 24px -14px rgb(0 0 0 / 0.25);
+  --fx-shadow-overlay: 0 0 0 1px rgb(var(--fx-brand-black) / 0.22), 0 20px 44px -16px rgb(0 0 0 / 0.35);
+  --fx-shadow-button: 0 0 0 1px rgb(var(--fx-brand-primary-strong));
+  --fx-shadow-focus: 0 0 0 2px rgb(var(--fx-surface-page)), 0 0 0 4px rgb(var(--fx-brand-primary) / 0.55);
+  --fx-gloss: none;
+}
+:root.dark[data-style="mono"] {
+  --fx-brand-primary: 245 245 245; --fx-brand-primary-hover: 212 212 212; --fx-brand-primary-light: 38 38 38;
+  --fx-brand-primary-strong: 229 229 229; --fx-brand-primary-ink: 229 229 229; --fx-brand-on-primary: 10 10 10;
+  --fx-surface-page: 8 8 8; --fx-surface-section: 17 17 17; --fx-surface-card: 20 20 20;
+  --fx-surface-elevated: 38 38 38; --fx-surface-muted: 30 30 30;
+  --fx-text-primary: 240 240 240; --fx-text-secondary: 180 180 180; --fx-text-tertiary: 160 160 160; --fx-text-muted: 146 146 146;
+  --fx-border-hover: 60 60 60; --fx-border-strong: 100 100 100;
+}
+:root[data-style="mono"] .tool-tile { background-image: none; background-color: rgb(var(--fx-brand-black)); color: rgb(var(--fx-brand-white)); box-shadow: none; }
+:root[data-style="mono"] .tool-card:hover { border-color: rgb(var(--fx-brand-black) / 0.5); box-shadow: none; }
+
+/* Soft: rounded type, big corners, airy diffuse shadows tinted with the accent. */
+:root[data-style="soft"] {
+  --fx-font-sans: var(--fx-stack-rounded);
+  --fx-surface-page: 250 250 252; --fx-surface-section: 243 244 247; --fx-surface-elevated: 232 234 238; --fx-surface-muted: 236 237 241;
+  --fx-border-alpha: 0.08;
+  --fx-radius-sm: 0.5rem; --fx-radius-md: 0.625rem; --fx-radius-lg: 0.75rem; --fx-radius-xl: 1.125rem; --fx-radius-2xl: 1.5rem; --fx-radius-3xl: 2rem;
+  --fx-shadow-xs: 0 1px 3px rgb(30 30 60 / 0.06);
+  --fx-shadow-card: 0 1px 2px rgb(30 30 60 / 0.04), 0 6px 20px -8px rgb(var(--fx-brand-primary) / 0.14);
+  --fx-shadow-md: 0 2px 6px rgb(30 30 60 / 0.05), 0 12px 28px -10px rgb(var(--fx-brand-primary) / 0.18);
+  --fx-shadow-elevated: 0 4px 12px rgb(30 30 60 / 0.06), 0 22px 44px -14px rgb(var(--fx-brand-primary) / 0.22);
+  --fx-shadow-overlay: 0 8px 24px rgb(30 30 60 / 0.08), 0 32px 64px -18px rgb(var(--fx-brand-primary) / 0.28);
+  --fx-shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 4px 14px -4px rgb(var(--fx-brand-primary) / 0.55);
+  --fx-shadow-focus: 0 0 0 4px rgb(var(--fx-brand-primary) / 0.20);
+  --fx-gloss: linear-gradient(180deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0) 70%);
+}
+:root.dark[data-style="soft"] {
+  --fx-surface-page: 14 14 18; --fx-surface-section: 22 22 28; --fx-surface-card: 28 28 35; --fx-surface-elevated: 44 44 54; --fx-surface-muted: 36 36 44;
+  --fx-border-alpha: 0.08;
+  --fx-shadow-xs: 0 1px 3px rgb(0 0 0 / 0.35);
+  --fx-shadow-card: 0 0 0 1px rgb(255 255 255 / 0.04), 0 8px 24px -10px rgb(0 0 0 / 0.6);
+  --fx-shadow-md: 0 0 0 1px rgb(255 255 255 / 0.05), 0 14px 30px -10px rgb(0 0 0 / 0.65);
+  --fx-shadow-elevated: 0 0 0 1px rgb(255 255 255 / 0.06), 0 24px 48px -14px rgb(0 0 0 / 0.7);
+  --fx-shadow-overlay: 0 0 0 1px rgb(255 255 255 / 0.07), 0 34px 68px -18px rgb(0 0 0 / 0.8);
+}
+:root[data-style="soft"] .tool-tile { box-shadow: 0 6px 16px -6px color-mix(in oklab, var(--c1) 55%, transparent); }
+
+/* Sharp: square corners, strong borders and hard offset shadows. */
+:root[data-style="sharp"] {
+  --fx-border-alpha: 0.85;
+  --fx-radius-sm: 0; --fx-radius-md: 0; --fx-radius-lg: 0; --fx-radius-xl: 0; --fx-radius-2xl: 0; --fx-radius-3xl: 0;
+  --fx-shadow-xs: none;
+  --fx-shadow-card: 3px 3px 0 rgb(var(--fx-brand-black) / 0.9);
+  --fx-shadow-md: 4px 4px 0 rgb(var(--fx-brand-black) / 0.9);
+  --fx-shadow-elevated: 5px 5px 0 rgb(var(--fx-brand-black) / 0.9);
+  --fx-shadow-overlay: 0 0 0 1px rgb(var(--fx-brand-black)), 8px 8px 0 rgb(var(--fx-brand-black) / 0.9);
+  --fx-shadow-button: 0 0 0 1px rgb(var(--fx-brand-black)), 2px 2px 0 rgb(var(--fx-brand-black));
+  --fx-shadow-focus: 0 0 0 2px rgb(var(--fx-brand-black)), 0 0 0 4px rgb(var(--fx-brand-primary) / 0.6);
+  --fx-gloss: none;
+}
+:root[data-style="sharp"] .tool-tile { background-image: none; background-color: var(--c1); box-shadow: inset 0 0 0 1.5px rgb(0 0 0 / 0.55); }
+:root[data-style="sharp"] .tool-card:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 rgb(var(--fx-brand-black) / 0.9); }
+
+/* Font override, on top of any style. */
+:root[data-font="sans"] { --fx-font-sans: var(--fx-stack-sans); }
+:root[data-font="serif"] { --fx-font-sans: var(--fx-stack-serif); }
+:root[data-font="mono"] { --fx-font-sans: var(--fx-stack-mono); }
+:root[data-font="rounded"] { --fx-font-sans: var(--fx-stack-rounded); }
+
+/* Flat styles drop the coloured hero glows; Paper keeps a faint warm wash, Mono and Sharp keep only the dot grid. */
+:root[data-style="paper"] .home-hero-bg { background: radial-gradient(60% 70% at 50% 0%, rgb(var(--fx-brand-primary) / 0.08), transparent 70%); }
+:root[data-style="mono"] .home-hero-bg,
+:root[data-style="sharp"] .home-hero-bg { background: none; }

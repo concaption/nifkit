@@ -1,0 +1,819 @@
+{
+  "hue-shift": {
+    "name": "색조 변경",
+    "desc": "사진의 모든 색을 색상환에서 회전하거나 하나의 색조로 물들입니다.",
+    "t": {
+      "format": "형식",
+      "quality": "품질",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "copyImage": "이미지 복사",
+      "noClipboard": "브라우저에서 이미지 복사가 차단되었습니다. 대신 다운로드를 이용하세요.",
+      "preview": "미리보기",
+      "hue": "색조 변경",
+      "tint": "틴트 색조",
+      "saturation": "채도",
+      "lightness": "밝기",
+      "colorize": "단색화(단일 색조)",
+      "reset": "초기화",
+      "sample": "샘플 이미지로 해보기",
+      "compare": "길게 눌러 비교"
+    }
+  },
+  "solarize-image": {
+    "name": "이미지 솔라리제이션",
+    "desc": "사진의 밝은 톤이나 어두운 톤을 반전해 부분 네거티브 같은 초현실적인 느낌을 냅니다.",
+    "t": {
+      "format": "형식",
+      "quality": "품질",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "copyImage": "이미지 복사",
+      "noClipboard": "브라우저에서 이미지 복사가 차단되었습니다. 대신 다운로드를 이용하세요.",
+      "preview": "미리보기",
+      "threshold": "임계값",
+      "strength": "강도",
+      "invert": "반전",
+      "brightTones": "밝은 톤",
+      "darkTones": "어두운 톤",
+      "red": "빨강",
+      "green": "초록",
+      "blue": "파랑",
+      "sample": "샘플 이미지로 해보기",
+      "compare": "길게 눌러 비교"
+    }
+  },
+  "image-color-blindness": {
+    "name": "스크린샷 색각 이상 확인",
+    "desc": "스크린샷, 차트, 디자인이 흔한 네 가지 색각 이상 유형에서 어떻게 보이는지 확인합니다.",
+    "t": {
+      "severity": "심각도",
+      "severityHint": "100%는 완전 색맹을, 낮은 값은 가벼운 형태(제1색약, 제2색약, 제3색약)를 보여줍니다.",
+      "downloadView": "이 화면 다운로드",
+      "normal": "정상 색각",
+      "normalDesc": "원본 이미지",
+      "protanopia": "제1색맹(적색맹)",
+      "protanopiaDesc": "적색 원추세포 없음, 남성의 약 1%",
+      "deuteranopia": "제2색맹(녹색맹)",
+      "deuteranopiaDesc": "녹색 원추세포 없음, 가장 흔한 유형",
+      "tritanopia": "제3색맹(청색맹)",
+      "tritanopiaDesc": "청색 원추세포 없음, 드묾",
+      "achromatopsia": "전색맹",
+      "achromatopsiaDesc": "색을 전혀 구분하지 못함",
+      "sample": "샘플 이미지로 해보기"
+    }
+  },
+  "image-viewer": {
+    "name": "이미지 뷰어",
+    "desc": "이미지 폴더를 열고 키보드로 확대, 이동, 회전, 반전하며 넘겨 봅니다.",
+    "t": {
+      "dropHint": "이미지를 하나 또는 여러 개 여세요. 파일은 기기에만 남습니다",
+      "addMore": "이미지 더 추가",
+      "prev": "이전 이미지",
+      "next": "다음 이미지",
+      "zoomIn": "확대",
+      "zoomOut": "축소",
+      "fitToggle": "화면 맞춤/실제 크기 전환",
+      "rotate": "회전",
+      "flipH": "좌우 반전",
+      "flipV": "상하 반전",
+      "fullscreen": "전체 화면",
+      "exitFullscreen": "전체 화면 종료",
+      "showImage": "{n}번 이미지 보기",
+      "keyNav": "이전 / 다음",
+      "keyZoom": "확대/축소",
+      "keyFit": "맞춤",
+      "keyFlip": "반전",
+      "sample": "샘플 이미지로 해보기"
+    }
+  },
+  "image-transform": {
+    "name": "회전, 반전, 자르기, 프레임",
+    "desc": "이미지 한 장 또는 수백 장을 한 번에 회전, 반전하고 비율에 맞게 자르고 프레임을 추가합니다.",
+    "t": {
+      "format": "형식",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "ratio": "화면 비율",
+      "keep": "남길 부분",
+      "startEdge": "시작",
+      "centerPart": "가운데",
+      "endEdge": "끝",
+      "outWidth": "출력 너비",
+      "original": "원본",
+      "rotation": "회전",
+      "flipH": "좌우 반전",
+      "flipV": "상하 반전",
+      "noCrop": "자르지 않음",
+      "frame": "프레임",
+      "frameColor": "프레임 색상",
+      "transparentFrame": "투명 프레임"
+    }
+  },
+  "image-flip": {
+    "name": "이미지 반전",
+    "desc": "사진을 좌우, 상하 또는 양방향으로 뒤집습니다.",
+    "t": {
+      "format": "형식",
+      "quality": "품질",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "copyImage": "이미지 복사",
+      "noClipboard": "브라우저에서 이미지 복사가 차단되었습니다. 대신 다운로드를 이용하세요.",
+      "preview": "미리보기",
+      "direction": "반전",
+      "horizontal": "좌우",
+      "vertical": "상하",
+      "both": "양방향",
+      "sample": "샘플 이미지로 해보기",
+      "compare": "길게 눌러 비교"
+    }
+  },
+  "batch-rotate": {
+    "name": "이미지 일괄 회전",
+    "desc": "여러 이미지를 90도 단위나 원하는 각도로 한 번에 회전하거나 반전합니다.",
+    "t": {
+      "format": "형식",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "rotation": "회전",
+      "custom": "직접 입력",
+      "angle": "각도",
+      "flipH": "좌우 반전",
+      "flipV": "상하 반전",
+      "fillCorners": "모서리 채우기",
+      "background": "모서리 색상"
+    }
+  },
+  "batch-crop": {
+    "name": "비율로 일괄 자르기",
+    "desc": "여러 이미지를 1:1, 4:5, 16:9 등 원하는 비율로 한 번에 자릅니다.",
+    "t": {
+      "format": "형식",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "ratio": "화면 비율",
+      "keep": "남길 부분",
+      "startEdge": "시작",
+      "centerPart": "가운데",
+      "endEdge": "끝",
+      "outWidth": "출력 너비",
+      "original": "원본",
+      "custom": "직접 입력",
+      "customRatio": "비율(W:H)",
+      "badRatio": "7:5와 같은 비율을 입력하세요.",
+      "gravityHint": "'남길 부분'에서 보존할 영역을 선택합니다. '시작'은 왼쪽 또는 위쪽, '끝'은 오른쪽 또는 아래쪽을 남깁니다."
+    }
+  },
+  "image-border": {
+    "name": "테두리 및 프레임 추가",
+    "desc": "사진에 테두리, 매트, 둥근 모서리, 그림자, 배경을 추가합니다.",
+    "t": {
+      "format": "형식",
+      "quality": "품질",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "copyImage": "이미지 복사",
+      "noClipboard": "브라우저에서 이미지 복사가 차단되었습니다. 대신 다운로드를 이용하세요.",
+      "preview": "미리보기",
+      "presetThin": "얇은 선",
+      "presetPolaroid": "폴라로이드",
+      "presetCard": "떠 있는 카드",
+      "presetGallery": "갤러리 매트",
+      "border": "테두리",
+      "borderColor": "테두리 색상",
+      "padding": "매트",
+      "paddingColor": "매트 색상",
+      "radius": "모서리 둥글기",
+      "margin": "바깥 여백",
+      "shadow": "그림자",
+      "shadowSize": "그림자 크기",
+      "background": "배경",
+      "backgroundColor": "배경색",
+      "sample": "샘플 이미지로 해보기"
+    }
+  },
+  "rounded-corners": {
+    "name": "둥근 모서리",
+    "desc": "이미지의 모서리를 둥글게 만들어 투명 PNG로 저장합니다.",
+    "t": {
+      "format": "형식",
+      "quality": "품질",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "copyImage": "이미지 복사",
+      "noClipboard": "브라우저에서 이미지 복사가 차단되었습니다. 대신 다운로드를 이용하세요.",
+      "preview": "미리보기",
+      "unit": "단위",
+      "radius": "반경",
+      "corners": "모서리",
+      "topStart": "왼쪽 위",
+      "topEnd": "오른쪽 위",
+      "bottomEnd": "오른쪽 아래",
+      "bottomStart": "왼쪽 아래",
+      "fillCorners": "모서리를 색으로 채우기",
+      "background": "모서리 색상",
+      "sample": "샘플 이미지로 해보기",
+      "compare": "길게 눌러 비교"
+    }
+  },
+  "circle-crop": {
+    "name": "원형 자르기",
+    "desc": "확대와 위치를 조절해 아바타와 프로필 사진용으로 사진을 원형으로 자릅니다.",
+    "t": {
+      "format": "형식",
+      "quality": "품질",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "copyImage": "이미지 복사",
+      "noClipboard": "브라우저에서 이미지 복사가 차단되었습니다. 대신 다운로드를 이용하세요.",
+      "preview": "미리보기",
+      "zoom": "확대/축소",
+      "size": "크기",
+      "original": "원본",
+      "ring": "링",
+      "ringColor": "링 색상",
+      "fillBehind": "배경 채우기",
+      "background": "채우기 색상",
+      "center": "가운데로 맞추기",
+      "dragHint": "미리보기를 드래그해 원 안에서 사진 위치를 옮기세요.",
+      "sample": "샘플 이미지로 해보기"
+    }
+  },
+  "screenshot-stitch-vertical": {
+    "name": "스크린샷 세로로 이어 붙이기",
+    "desc": "스크린샷이나 사진을 위에서 아래로 쌓아 하나의 긴 이미지로 만듭니다.",
+    "t": {
+      "matchWidth": "너비",
+      "matchHeight": "높이",
+      "align": "정렬",
+      "alignTop": "위",
+      "alignBottom": "아래",
+      "alignLeft": "왼쪽",
+      "alignRight": "오른쪽",
+      "alignCenter": "가운데",
+      "background": "배경",
+      "backgroundColor": "배경색",
+      "format": "형식",
+      "gap": "간격",
+      "matchLargest": "가장 큰 이미지에 맞춰 확대",
+      "matchSmallest": "가장 작은 이미지에 맞춰 축소",
+      "matchNone": "원본 크기 유지",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "preview": "미리보기",
+      "tooBig": "합친 이미지가 브라우저 캔버스에 비해 너무 큽니다(한 변 최대 16,384 px). 이미지를 일부 삭제하거나 가장 작은 이미지에 맞춰 축소하세요.",
+      "sample": "샘플 이미지로 해보기"
+    }
+  },
+  "screenshot-stitch-horizontal": {
+    "name": "이미지 가로로 이어 붙이기",
+    "desc": "이미지를 왼쪽에서 오른쪽으로 연결해 하나의 넓은 이미지로 만듭니다.",
+    "t": {
+      "matchWidth": "너비",
+      "matchHeight": "높이",
+      "align": "정렬",
+      "alignTop": "위",
+      "alignBottom": "아래",
+      "alignLeft": "왼쪽",
+      "alignRight": "오른쪽",
+      "alignCenter": "가운데",
+      "background": "배경",
+      "backgroundColor": "배경색",
+      "format": "형식",
+      "gap": "간격",
+      "matchLargest": "가장 큰 이미지에 맞춰 확대",
+      "matchSmallest": "가장 작은 이미지에 맞춰 축소",
+      "matchNone": "원본 크기 유지",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "preview": "미리보기",
+      "tooBig": "합친 이미지가 브라우저 캔버스에 비해 너무 큽니다(한 변 최대 16,384 px). 이미지를 일부 삭제하거나 가장 작은 이미지에 맞춰 축소하세요.",
+      "sample": "샘플 이미지로 해보기"
+    }
+  },
+  "browser-mockup": {
+    "name": "브라우저 목업",
+    "desc": "스크린샷을 주소창이 있는 깔끔한 브라우저 창에 넣어 보세요.",
+    "t": {
+      "format": "형식",
+      "quality": "품질",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG 또는 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "copyImage": "이미지 복사",
+      "noClipboard": "브라우저에서 이미지 복사를 차단했습니다. 대신 다운로드를 사용하세요.",
+      "preview": "미리보기",
+      "backdrop": "배경",
+      "bgNone": "없음",
+      "padding": "여백",
+      "shadow": "그림자",
+      "theme": "테마",
+      "light": "라이트",
+      "dark": "다크",
+      "url": "주소",
+      "showUrl": "주소창 표시",
+      "colorDots": "색상 버튼",
+      "sample": "샘플 이미지로 해보기"
+    }
+  },
+  "macos-window-frame": {
+    "name": "macOS 창 프레임",
+    "desc": "스크린샷을 신호등 버튼이 있는 macOS 스타일 창으로 감싸 보세요.",
+    "t": {
+      "format": "형식",
+      "quality": "품질",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG 또는 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "copyImage": "이미지 복사",
+      "noClipboard": "브라우저에서 이미지 복사를 차단했습니다. 대신 다운로드를 사용하세요.",
+      "preview": "미리보기",
+      "backdrop": "배경",
+      "bgNone": "없음",
+      "padding": "여백",
+      "shadow": "그림자",
+      "theme": "테마",
+      "light": "라이트",
+      "dark": "다크",
+      "windowTitle": "창 제목",
+      "titleBar": "제목 표시줄",
+      "sample": "샘플 이미지로 해보기"
+    }
+  },
+  "windows-window-frame": {
+    "name": "Windows 창 프레임",
+    "desc": "스크린샷을 최소화, 최대화, 닫기 버튼이 있는 Windows 스타일 제목 표시줄로 감싸 보세요.",
+    "t": {
+      "format": "형식",
+      "quality": "품질",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG 또는 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "copyImage": "이미지 복사",
+      "noClipboard": "브라우저에서 이미지 복사를 차단했습니다. 대신 다운로드를 사용하세요.",
+      "preview": "미리보기",
+      "backdrop": "배경",
+      "bgNone": "없음",
+      "padding": "여백",
+      "shadow": "그림자",
+      "theme": "테마",
+      "light": "라이트",
+      "dark": "다크",
+      "windowTitle": "창 제목",
+      "untitled": "제목 없음",
+      "sample": "샘플 이미지로 해보기"
+    }
+  },
+  "phone-mockup": {
+    "name": "휴대폰 목업",
+    "desc": "모바일 스크린샷을 최신 휴대폰 프레임에 넣어 보세요.",
+    "t": {
+      "format": "형식",
+      "quality": "품질",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG 또는 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "copyImage": "이미지 복사",
+      "noClipboard": "브라우저에서 이미지 복사를 차단했습니다. 대신 다운로드를 사용하세요.",
+      "preview": "미리보기",
+      "backdrop": "배경",
+      "bgNone": "없음",
+      "padding": "여백",
+      "shadow": "그림자",
+      "frameColor": "프레임",
+      "black": "블랙",
+      "silver": "실버",
+      "gold": "골드",
+      "blueColor": "블루",
+      "cutout": "카메라 컷아웃",
+      "island": "알약형",
+      "notch": "노치",
+      "noCutout": "없음",
+      "sideButtons": "측면 버튼",
+      "phoneHint": "프레임은 스크린샷 크기에 맞춰 감싸므로, 실감 나는 결과를 원하면 휴대폰 비율(세로)의 스크린샷을 사용하세요.",
+      "sample": "샘플 이미지로 해보기"
+    }
+  },
+  "laptop-mockup": {
+    "name": "노트북 목업",
+    "desc": "스크린샷을 노트북 화면에 담아 슬라이드와 랜딩 페이지에 바로 사용하세요.",
+    "t": {
+      "format": "형식",
+      "quality": "품질",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG 또는 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "copyImage": "이미지 복사",
+      "noClipboard": "브라우저에서 이미지 복사를 차단했습니다. 대신 다운로드를 사용하세요.",
+      "preview": "미리보기",
+      "backdrop": "배경",
+      "bgNone": "없음",
+      "padding": "여백",
+      "shadow": "그림자",
+      "finish": "마감",
+      "silver": "실버",
+      "spaceGray": "스페이스 그레이",
+      "fit": "맞춤",
+      "fill": "화면 채우기",
+      "fitWhole": "전체 표시",
+      "screenColor": "화면 색상",
+      "laptopHint": "화면 비율은 16:10입니다. 화면 채우기는 아래쪽을 자르고, 전체 표시는 여백 띠를 추가합니다.",
+      "sample": "샘플 이미지로 해보기"
+    }
+  },
+  "jpg-to-png": {
+    "name": "JPG를 PNG로",
+    "desc": "JPG 사진을 한 장 또는 여러 장 한 번에 무손실 PNG로 변환하세요.",
+    "t": {
+      "quality": "품질",
+      "background": "투명 영역의 배경색",
+      "maxWidth": "최대 너비",
+      "original": "원본",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG 또는 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "note": "JPG 파일을 끌어다 놓으세요(다른 이미지도 가능). PNG는 무손실이라 보통 파일이 커집니다."
+    }
+  },
+  "png-to-jpg": {
+    "name": "PNG를 JPG로",
+    "desc": "PNG 이미지를 한 장 또는 여러 장 한 번에 더 작은 JPG 파일로 변환하세요.",
+    "t": {
+      "quality": "품질",
+      "background": "투명 영역의 배경색",
+      "maxWidth": "최대 너비",
+      "original": "원본",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG 또는 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "note": "JPG는 투명도를 지원하지 않으므로 투명 영역은 배경색으로 채워집니다."
+    }
+  },
+  "jpg-to-webp": {
+    "name": "JPG를 WebP로",
+    "desc": "JPG 사진을 한 장 또는 여러 장 한 번에 WebP로 변환해 웹 이미지 용량을 줄이세요.",
+    "t": {
+      "quality": "품질",
+      "background": "투명 영역의 배경색",
+      "maxWidth": "최대 너비",
+      "original": "원본",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG 또는 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "note": "같은 품질에서 WebP는 보통 JPG보다 25-35% 작습니다."
+    }
+  },
+  "png-to-webp": {
+    "name": "PNG를 WebP로",
+    "desc": "PNG 이미지를 투명도를 유지한 채 한 장 또는 여러 장 한 번에 WebP로 변환하세요.",
+    "t": {
+      "quality": "품질",
+      "background": "투명 영역의 배경색",
+      "maxWidth": "최대 너비",
+      "original": "원본",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG 또는 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "note": "WebP는 투명도를 유지하며 PNG보다 훨씬 작은 경우가 많습니다."
+    }
+  },
+  "webp-to-jpg": {
+    "name": "WebP를 JPG로",
+    "desc": "WebP 이미지를 한 장 또는 여러 장 한 번에 호환성 높은 JPG로 변환하세요.",
+    "t": {
+      "quality": "품질",
+      "background": "투명 영역의 배경색",
+      "maxWidth": "최대 너비",
+      "original": "원본",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG 또는 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "note": "투명 영역은 배경색으로 채워집니다."
+    }
+  },
+  "webp-to-png": {
+    "name": "WebP를 PNG로",
+    "desc": "WebP 이미지를 한 장 또는 여러 장 한 번에 투명도를 지원하는 PNG로 변환하세요.",
+    "t": {
+      "quality": "품질",
+      "background": "투명 영역의 배경색",
+      "maxWidth": "최대 너비",
+      "original": "원본",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG 또는 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "note": "움직이는 WebP 파일은 첫 번째 프레임만 저장됩니다."
+    }
+  },
+  "avif-to-jpg": {
+    "name": "AVIF를 JPG로",
+    "desc": "AVIF 이미지를 한 장 또는 여러 장 한 번에 JPG로 변환하세요.",
+    "t": {
+      "quality": "품질",
+      "background": "투명 영역의 배경색",
+      "maxWidth": "최대 너비",
+      "original": "원본",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG 또는 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "note": "AVIF를 디코딩하려면 최신 브라우저(Chrome, Edge, Firefox, Safari 16.4 이상)가 필요합니다."
+    }
+  },
+  "avif-to-png": {
+    "name": "AVIF를 PNG로",
+    "desc": "AVIF 이미지를 한 장 또는 여러 장 한 번에 투명도를 지원하는 PNG로 변환하세요.",
+    "t": {
+      "quality": "품질",
+      "background": "투명 영역의 배경색",
+      "maxWidth": "최대 너비",
+      "original": "원본",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG 또는 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "note": "AVIF를 디코딩하려면 최신 브라우저(Chrome, Edge, Firefox, Safari 16.4 이상)가 필요합니다."
+    }
+  },
+  "bmp-to-png": {
+    "name": "BMP를 PNG로",
+    "desc": "BMP 비트맵을 한 장 또는 여러 장 한 번에 용량이 작은 PNG 파일로 변환하세요.",
+    "t": {
+      "quality": "품질",
+      "background": "투명 영역의 배경색",
+      "maxWidth": "최대 너비",
+      "original": "원본",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG 또는 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "note": "PNG는 무손실이라 화질 손실이 없으며, 보통 BMP보다 파일이 훨씬 작습니다."
+    }
+  },
+  "gif-to-png": {
+    "name": "GIF를 PNG로",
+    "desc": "GIF 이미지를 한 장 또는 여러 장 한 번에 PNG로 변환하세요.",
+    "t": {
+      "quality": "품질",
+      "background": "투명 영역의 배경색",
+      "maxWidth": "최대 너비",
+      "original": "원본",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG 또는 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "note": "움직이는 GIF는 첫 번째 프레임만 저장됩니다. 모든 프레임을 얻으려면 GIF 프레임 추출기를 사용하세요."
+    }
+  },
+  "gif-maker": {
+    "name": "GIF 만들기",
+    "desc": "여러 이미지를 원하는 속도와 크기의 움직이는 GIF로 만드세요.",
+    "t": {
+      "width": "너비",
+      "firstImage": "첫 번째 이미지와 동일",
+      "fit": "맞춤",
+      "fitWhole": "전체 표시",
+      "fill": "채우기",
+      "background": "배경",
+      "delay": "프레임 지연 시간",
+      "loop": "반복",
+      "loopForever": "무한",
+      "loopOnce": "한 번 재생",
+      "loopCount": "횟수 지정",
+      "repeats": "반복 횟수",
+      "colors": "색상 수",
+      "boomerang": "부메랑(앞뒤로 재생)",
+      "make": "GIF 만들기",
+      "frames": "프레임 {n}개",
+      "result": "움직이는 GIF 결과",
+      "sample": "샘플 이미지로 해보기"
+    }
+  },
+  "image-to-ico": {
+    "name": "이미지를 ICO로",
+    "desc": "PNG, JPG, SVG를 파비콘과 Windows 아이콘용 멀티 사이즈 .ico 파일로 만드세요.",
+    "t": {
+      "sizes": ".ico에 포함할 크기",
+      "fit": "맞춤",
+      "fitWhole": "전체 표시",
+      "fill": "정사각형 채우기",
+      "padding": "작은 여백",
+      "rounded": "둥근 모서리",
+      "background": "배경",
+      "backgroundColor": "배경색",
+      "downloadIco": ".ico 다운로드",
+      "sample": "샘플 이미지로 해보기"
+    }
+  },
+  "remove-background": {
+    "name": "단색 배경 제거",
+    "desc": "흰색이나 단색 배경을 투명하게 만듭니다. 로고, 제품 사진, 서명에 적합합니다.",
+    "t": {
+      "format": "형식",
+      "quality": "품질",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "copyImage": "이미지 복사",
+      "noClipboard": "브라우저에서 이미지 복사를 차단했습니다. 대신 다운로드를 이용하세요.",
+      "preview": "미리보기",
+      "bgColor": "제거할 배경색",
+      "tolerance": "허용 범위",
+      "softness": "가장자리 부드럽게",
+      "area": "제거 영역",
+      "connected": "가장자리에 닿은 부분",
+      "everywhere": "전체",
+      "cleanEdges": "가장자리 색 번짐 정리",
+      "newBackground": "다른 색으로 바꾸기",
+      "backgroundColor": "새 배경색",
+      "pickHint": "이미지를 클릭해 배경색을 선택하세요. '가장자리에 닿은 부분'을 선택하면 피사체 안의 같은 색은 유지됩니다.",
+      "sample": "샘플 이미지 사용해 보기",
+      "compare": "길게 눌러 비교"
+    }
+  },
+  "remove-white-background": {
+    "name": "흰색 배경 제거",
+    "desc": "글자 안쪽과 선화를 포함해 모든 흰색 픽셀을 투명하게 만듭니다.",
+    "t": {
+      "format": "형식",
+      "quality": "품질",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "copyImage": "이미지 복사",
+      "noClipboard": "브라우저에서 이미지 복사를 차단했습니다. 대신 다운로드를 이용하세요.",
+      "preview": "미리보기",
+      "method": "방식",
+      "smooth": "부드럽게 (색상을 알파로)",
+      "cut": "흰색에 가까운 부분 잘라내기",
+      "threshold": "흰색으로 간주할 기준",
+      "softness": "가장자리 부드럽게",
+      "newBackground": "다른 색으로 바꾸기",
+      "backgroundColor": "새 배경색",
+      "smoothHint": "'부드럽게'는 부드러운 가장자리와 잉크 농도를 유지합니다. 서명, 스캔본, 로고에 가장 적합합니다.",
+      "cutHint": "'잘라내기'는 흰색에 가까운 픽셀만 제거하고 나머지 색은 그대로 둡니다.",
+      "sample": "샘플 이미지 사용해 보기",
+      "compare": "길게 눌러 비교"
+    }
+  },
+  "green-screen-remover": {
+    "name": "그린 스크린 제거",
+    "desc": "사진의 녹색 또는 파란색 배경을 크로마키로 제거하고 색 번짐을 억제합니다.",
+    "t": {
+      "format": "형식",
+      "quality": "품질",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "copyImage": "이미지 복사",
+      "noClipboard": "브라우저에서 이미지 복사를 차단했습니다. 대신 다운로드를 이용하세요.",
+      "preview": "미리보기",
+      "keyColor": "키 색상",
+      "green": "녹색",
+      "blue": "파란색",
+      "custom": "직접 선택",
+      "color": "색상",
+      "tolerance": "허용 범위",
+      "softness": "가장자리 부드럽게",
+      "spill": "색 번짐 억제",
+      "newBackground": "다른 색으로 바꾸기",
+      "backgroundColor": "새 배경색",
+      "pickHint": "이미지에서 스크린 부분을 클릭해 정확한 색상을 선택하세요.",
+      "sample": "샘플 이미지 사용해 보기",
+      "compare": "길게 눌러 비교"
+    }
+  },
+  "meme-generator": {
+    "name": "밈 생성기",
+    "desc": "원하는 이미지의 위아래에 클래식한 밈 문구를 넣습니다.",
+    "t": {
+      "format": "형식",
+      "quality": "품질",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "copyImage": "이미지 복사",
+      "noClipboard": "브라우저에서 이미지 복사를 차단했습니다. 대신 다운로드를 이용하세요.",
+      "preview": "미리보기",
+      "topText": "상단 문구",
+      "bottomText": "하단 문구",
+      "sampleTop": "도구가 브라우저에서 실행되면",
+      "sampleBottom": "아무것도 업로드되지 않음",
+      "font": "글꼴",
+      "textSize": "글자 크기",
+      "outline": "외곽선",
+      "margin": "여백",
+      "textColor": "글자색",
+      "outlineColor": "외곽선 색",
+      "uppercase": "대문자",
+      "sample": "샘플 이미지 사용해 보기"
+    }
+  },
+  "add-caption": {
+    "name": "이미지에 캡션 추가",
+    "desc": "이미지 위나 아래에 깔끔한 캡션 바를 추가합니다.",
+    "t": {
+      "format": "형식",
+      "quality": "품질",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "copyImage": "이미지 복사",
+      "noClipboard": "브라우저에서 이미지 복사를 차단했습니다. 대신 다운로드를 이용하세요.",
+      "preview": "미리보기",
+      "caption": "캡션",
+      "sample": "샘플 이미지 사용해 보기",
+      "position": "위치",
+      "top": "위",
+      "bottom": "아래",
+      "align": "정렬",
+      "alignStart": "시작",
+      "alignCenter": "가운데",
+      "alignEnd": "끝",
+      "font": "글꼴",
+      "bold": "굵게",
+      "textSize": "글자 크기",
+      "padding": "안쪽 여백",
+      "barColor": "바 색상",
+      "textColor": "글자색",
+      "overlay": "이미지 위에 겹치기",
+      "sampleText": "여기에 캡션을 입력하세요"
+    }
+  },
+  "add-text-to-image": {
+    "name": "이미지에 텍스트 추가",
+    "desc": "사진에 텍스트 레이어를 하나 이상 넣고 글꼴, 외곽선, 회전, 위치를 설정합니다.",
+    "t": {
+      "format": "형식",
+      "quality": "품질",
+      "keepFormat": "원본과 동일",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "copyImage": "이미지 복사",
+      "noClipboard": "브라우저에서 이미지 복사를 차단했습니다. 대신 다운로드를 이용하세요.",
+      "preview": "미리보기",
+      "layers": "텍스트 레이어",
+      "addText": "텍스트 추가",
+      "newText": "새 텍스트",
+      "sample": "샘플 이미지 사용해 보기",
+      "text": "텍스트",
+      "font": "글꼴",
+      "bold": "굵게",
+      "italic": "기울임꼴",
+      "shadow": "그림자",
+      "textColor": "글자색",
+      "outlineColor": "외곽선 색",
+      "textSize": "글자 크기",
+      "outline": "외곽선",
+      "rotate": "회전",
+      "opacity": "불투명도",
+      "posX": "가로 위치",
+      "posY": "세로 위치",
+      "dragHint": "미리보기를 클릭하거나 드래그해 선택한 텍스트를 옮기세요.",
+      "sampleText": "텍스트 입력"
+    }
+  },
+  "image-to-ascii": {
+    "name": "이미지를 ASCII 아트로",
+    "desc": "이미지를 텍스트 아트로 변환합니다: 일반 ASCII, Unicode 블록 또는 컬러 HTML.",
+    "t": {
+      "columns": "너비 (글자 수)",
+      "charset": "문자 세트",
+      "setStandard": "표준",
+      "setDetailed": "정밀",
+      "setBlocks": "블록",
+      "setDots": "점자",
+      "setBinary": "이진수",
+      "custom": "사용자 지정",
+      "customChars": "밝은 문자부터 어두운 문자 순",
+      "contrast": "대비",
+      "brightness": "밝기",
+      "page": "배경",
+      "light": "밝게",
+      "dark": "어둡게",
+      "invert": "반전",
+      "color": "컬러",
+      "preview": "ASCII 아트 미리보기",
+      "text": "텍스트",
+      "sample": "샘플 이미지 사용해 보기"
+    }
+  },
+  "pdf-images": {
+    "name": "PDF에서 이미지 추출",
+    "desc": "PDF에 포함된 그림을 PNG, JPG 또는 WebP 파일로 저장합니다.",
+    "t": {
+      "scanning": "{n}페이지 중 {p}페이지 스캔 중…",
+      "pages": "페이지 수",
+      "imagesFound": "찾은 이미지",
+      "shown": "표시됨",
+      "minSize": "이보다 작은 이미지 건너뛰기",
+      "format": "형식",
+      "none": "조건에 맞는 포함 이미지가 없습니다. 텍스트와 벡터 그림은 이미지가 아닙니다. 페이지 전체를 저장하려면 'PDF to JPG'를 사용하세요.",
+      "pageN": "{p}페이지",
+      "limit": "이미지는 디코딩된 픽셀에서 다시 인코딩되므로 파일 데이터가 원본과 다릅니다. 이미지 마스크와 벡터 아트는 추출되지 않습니다.",
+      "encrypted": "암호로 보호된 PDF입니다. 먼저 잠금을 해제하세요.",
+      "badPdf": "이 파일을 PDF로 읽을 수 없습니다."
+    }
+  },
+  "gif-frames": {
+    "name": "GIF 프레임 추출기",
+    "desc": "움직이는 GIF를 개별 프레임으로 나눠 이미지로 다운로드합니다.",
+    "t": {
+      "notGif": "이 파일을 GIF로 읽을 수 없습니다.",
+      "frameCount": "프레임 수",
+      "dimensions": "크기",
+      "duration": "재생 시간",
+      "fps": "초당 프레임 수",
+      "format": "형식",
+      "everyNth": "N번째 프레임마다",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요.",
+      "manyFrames": "처음 600개 프레임만 표시합니다. 전체 다운로드에는 모든 프레임이 포함됩니다.",
+      "sample": "샘플 GIF 사용해 보기"
+    }
+  },
+  "webcam-photo": {
+    "name": "웹캠 사진",
+    "desc": "카운트다운 타이머, 연속 촬영, 좌우 반전 기능으로 카메라 사진을 찍습니다.",
+    "t": {
+      "camera": "카메라",
+      "resolution": "해상도",
+      "auto": "자동",
+      "timer": "타이머",
+      "off": "끄기",
+      "burst": "한 번에 찍을 사진 수",
+      "format": "형식",
+      "mirror": "좌우 반전",
+      "start": "카메라 시작",
+      "take": "사진 찍기",
+      "stop": "카메라 끄기",
+      "privacy": "카메라 영상은 이 페이지를 벗어나지 않습니다. 어떤 것도 녹화되거나 전송되지 않습니다.",
+      "noCamera": "카메라를 찾을 수 없거나, 이 브라우저에서는 여기서 카메라를 사용할 수 없습니다.",
+      "denied": "카메라 접근이 차단되었습니다. 브라우저의 사이트 설정에서 허용한 후 다시 시도하세요.",
+      "noEncode": "브라우저에서 이 형식으로 저장할 수 없습니다. PNG나 JPG를 선택하거나, WebP는 Chrome 또는 Firefox를 사용하세요."
+    }
+  }
+}

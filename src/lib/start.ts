@@ -1,0 +1,139 @@
+"use client";
+// Start page and launch settings, stored only in this browser ("nifkit:start").
+// The root page's inline script (src/app/(root)/page.tsx) reads `open`, `openTool`, `newtab` and `newtabTool`
+// from the same key, so keep those names and values stable.
+import { useSyncExternalStore } from "react";
+
+export type WidgetId = "clock" | "search" | "shortcuts" | "favourites" | "recent" | "note" | "todo";
+export type Engine = "duckduckgo" | "google" | "bing" | "brave" | "startpage";
+export type Target = "home" | "start" | "bookmarks" | "favourites" | "last" | "tool";
+
+export type StartPrefs = {
+  widgets: { id: WidgetId; on: boolean }[];
+  engine: Engine;
+  clock: "auto" | "12" | "24";
+  icons: boolean;
+  bg: "plain" | "gradient" | "image";
+  dim: number;
+  density: "comfortable" | "compact";
+  /** Optional name for the greeting. */
+  name: string;
+  open: Target;
+  openTool: string;
+  newtab: Target;
+  newtabTool: string;
+};
+
+export const WIDGETS: WidgetId[] = ["clock", "search", "shortcuts", "favourites", "recent", "note", "todo"];
+export const ENGINES: { id: Engine; name: string; url: string }[] = [
+  { id: "duckduckgo", name: "DuckDuckGo", url: "https://duckduckgo.com/?q=" },
+  { id: "google", name: "Google", url: "https://www.google.com/search?q=" },
+  { id: "bing", name: "Bing", url: "https://www.bing.com/search?q=" },
+  { id: "brave", name: "Brave Search", url: "https://search.brave.com/search?q=" },
+  { id: "startpage", name: "Startpage", url: "https://www.startpage.com/sp/search?query=" },
+];
+export const TARGETS: Target[] = ["home", "start", "bookmarks", "favourites", "last", "tool"];
+
+export const DEFAULT_START: StartPrefs = {
+  widgets: WIDGETS.map((id) => ({ id, on: id !== "note" && id !== "todo" })),
+  engine: "duckduckgo",
+  clock: "auto",
+  icons: false,
+  bg: "plain",
+  dim: 35,
+  density: "comfortable",
+  name: "",
+  open: "home",
+  openTool: "",
+  newtab: "start",
+  newtabTool: "",
+};
+
+const KEY = "nifkit:start";
+const EVENT = "nifkit:start";
+export const NOTE_KEY = "nifkit:start-note";
+export const TODO_KEY = "nifkit:start-todo";
+export const LAST_KEY = "nifkit:last";
+export const LANG_KEY = "nifkit:lang";
+
+/** Keep only known widgets, each once, and append any new ones (so an old saved order keeps working). */
+function cleanWidgets(v: unknown): StartPrefs["widgets"] {
+  const out: StartPrefs["widgets"] = [];
+  if (Array.isArray(v))
+    for (const w of v) if (w && WIDGETS.includes(w.id) && !out.some((x) => x.id === w.id)) out.push({ id: w.id, on: !!w.on });
+  for (const d of DEFAULT_START.widgets) if (!out.some((x) => x.id === d.id)) out.push(d);
+  return out;
+}
+
+let cache: StartPrefs | null = null;
+export function getStart(): StartPrefs {
+  if (cache) return cache;
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || "{}");
+    cache = { ...DEFAULT_START, ...raw, widgets: cleanWidgets(raw.widgets) };
+  } catch {
+    cache = { ...DEFAULT_START };
+  }
+  return cache!;
+}
+
+export function setStart(patch: Partial<StartPrefs>) {
+  const next = { ...getStart(), ...patch };
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {}
+  cache = next;
+  window.dispatchEvent(new Event(EVENT));
+}
+export function resetStartLook() {
+  const { open, openTool, newtab, newtabTool } = getStart();
+  setStart({ ...DEFAULT_START, open, openTool, newtab, newtabTool });
+}
+
+function subscribe(cb: () => void) {
+  const on = () => {
+    cache = null;
+    cb();
+  };
+  window.addEventListener(EVENT, on);
+  window.addEventListener("storage", on);
+  return () => {
+    window.removeEventListener(EVENT, on);
+    window.removeEventListener("storage", on);
+  };
+}
+export function useStart(): StartPrefs {
+  return useSyncExternalStore(subscribe, getStart, () => DEFAULT_START);
+}
+
+/** Does any launch setting need the last visited page? (Only then is it recorded.) */
+export function needsLastPage(p: StartPrefs = getStart()) {
+  return p.open === "last" || p.newtab === "last";
+}
+
+export function webSearchUrl(engine: Engine, q: string) {
+  const e = ENGINES.find((x) => x.id === engine) ?? ENGINES[0];
+  return e.url + encodeURIComponent(q);
+}
+
+// Background image: a Blob in IndexedDB ("nifkit-start" / "bg"), never uploaded.
+const DB = "nifkit-start";
+function db(): Promise<IDBDatabase> {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("bg");
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+async function tx<T>(mode: IDBTransactionMode, run: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
+  const d = await db();
+  return new Promise((res, rej) => {
+    const r = run(d.transaction("bg", mode).objectStore("bg"));
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+export const saveBgImage = (b: Blob) => tx("readwrite", (s) => s.put(b, "image"));
+export const loadBgImage = () => tx<Blob | undefined>("readonly", (s) => s.get("image")).catch(() => undefined);
+export const deleteBgImage = () => tx("readwrite", (s) => s.delete("image")).catch(() => undefined);

@@ -1,0 +1,46 @@
+// Icon per tool in the "data" pack. Owned by whoever owns the pack. Names: grep "^export const" src/components/icons/icons.generated.ts
+// Brand logos (Instagram, XLogo, Youtube, ...) only for tools that target that platform.
+import type { ToolIconMap } from "./types";
+
+const icons: ToolIconMap = {
+  "json-formatter": "Braces",
+  "json-studio": "Code2",
+  "csv-to-json": "FileImport",
+  "json-to-csv": "FileSpreadsheet",
+  "csv-studio": "Table2",
+  "json-validator": "CheckCircle",
+  "json-viewer": "Network",
+  "yaml-to-json": "ArrowLeftRight",
+  "csv-analyzer": "BarChart3",
+  "csv-cleaner": "Wand",
+  "csv-chart": "LineChart",
+  "mock-data-generator": "Sparkles",
+  "json-minifier": "Minimize2",
+  "json-diff": "SplitView",
+  "json-to-typescript": "Code",
+  "json-schema": "ListChecks",
+  "json-path": "ScanSearch",
+  "csv-to-sql": "Database",
+  "json-to-sql": "Server",
+  "csv-sort-filter": "ListFilter",
+  "csv-duplicates": "Duplicate",
+  "csv-missing": "CircleDashed",
+  "csv-split-column": "Split",
+  "csv-merge-columns": "Merge",
+  "csv-validator": "BadgeCheck",
+  "csv-formatter": "Columns3",
+  "csv-delimiter-converter": "Repeat",
+  "tsv-to-csv": "Table",
+  "csv-to-tsv": "Columns2",
+  "json-sort-keys": "SortAsc",
+  "json-flatten": "Layers",
+  "json-unflatten": "Boxes",
+  "json-escape": "Quote",
+  "json-unescape": "RemoveFormatting",
+  "statistics-calculator": "Calculator",
+  "standard-deviation": "Activity",
+  "percentile-calculator": "Percent",
+  "mock-csv": "Rows",
+};
+
+export default icons;

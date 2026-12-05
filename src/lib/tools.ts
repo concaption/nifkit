@@ -1,0 +1,127 @@
+import pdf from "./registry/pdf";
+import pdf_2 from "./registry/pdf-2";
+import pdf_3 from "./registry/pdf-3";
+import image from "./registry/image";
+import image_2 from "./registry/image-2";
+import data from "./registry/data";
+import developer from "./registry/developer";
+import developer_2 from "./registry/developer-2";
+import developer_3 from "./registry/developer-3";
+import text from "./registry/text";
+import security from "./registry/security";
+import utilities from "./registry/utilities";
+import utilities_2 from "./registry/utilities-2";
+import design from "./registry/design";
+import business from "./registry/business";
+import files from "./registry/files";
+import media from "./registry/media";
+import social from "./registry/social";
+import creator from "./registry/creator";
+import devdocs from "./registry/devdocs";
+import editors from "./registry/editors";
+import image_3 from "./registry/image-3";
+import media_2 from "./registry/media-2";
+import subtitles from "./registry/subtitles";
+import docs from "./registry/docs";
+import pdf_4 from "./registry/pdf-4";
+import ai_writing from "./registry/ai-writing";
+import converters_2 from "./registry/converters-2";
+import math_2 from "./registry/math-2";
+import health from "./registry/health";
+import finance from "./registry/finance";
+import design_2 from "./registry/design-2";
+import data_4 from "./registry/data-4";
+import social_2 from "./registry/social-2";
+import business_2 from "./registry/business-2";
+import random from "./registry/random";
+import security_3 from "./registry/security-3";
+import mockups from "./registry/mockups";
+import outreach_2 from "./registry/outreach-2";
+import outreach from "./registry/outreach";
+import islamic from "./registry/islamic";
+import dev_format from "./registry/dev-format";
+import dev_validate from "./registry/dev-validate";
+import data_2 from "./registry/data-2";
+import data_3 from "./registry/data-3";
+import codegen from "./registry/codegen";
+import encode_pack from "./registry/encode";
+import devops from "./registry/devops";
+import text_2 from "./registry/text-2";
+import explain from "./registry/explain";
+import frontend from "./registry/frontend";
+import files_2 from "./registry/files-2";
+import database from "./registry/database";
+import security_2 from "./registry/security-2";
+import debug from "./registry/debug";
+import utilities_3 from "./registry/utilities-3";
+import network from "./registry/network";
+
+export const CATEGORIES = ["pdf", "image", "data", "developer", "text", "security", "utilities", "design", "business", "editors", "files", "media", "social"] as const;
+export type Category = (typeof CATEGORIES)[number];
+
+// A pack is one registry file + one strings folder (src/messages/tools/<pack>/), owned by one builder.
+// Several packs can feed one category; display order = pack order, then file order.
+export const PACKS: { pack: string; category: Category; tools: string[] }[] = [
+  { pack: "pdf", category: "pdf", tools: pdf },
+  { pack: "pdf-3", category: "pdf", tools: pdf_3 },
+  { pack: "pdf-2", category: "pdf", tools: pdf_2 },
+  { pack: "image", category: "image", tools: image },
+  { pack: "image-2", category: "image", tools: image_2 },
+  { pack: "data", category: "data", tools: data },
+  { pack: "developer", category: "developer", tools: developer },
+  { pack: "developer-2", category: "developer", tools: developer_2 },
+  { pack: "developer-3", category: "developer", tools: developer_3 },
+  { pack: "devdocs", category: "developer", tools: devdocs },
+  { pack: "text", category: "text", tools: text },
+  { pack: "security", category: "security", tools: security },
+  { pack: "utilities", category: "utilities", tools: utilities },
+  { pack: "islamic", category: "utilities", tools: islamic },
+  { pack: "utilities-2", category: "utilities", tools: utilities_2 },
+  { pack: "design", category: "design", tools: design },
+  { pack: "business", category: "business", tools: business },
+  { pack: "outreach", category: "business", tools: outreach },
+  { pack: "outreach-2", category: "business", tools: outreach_2 },
+  { pack: "editors", category: "editors", tools: editors },
+  { pack: "files", category: "files", tools: files },
+  { pack: "media", category: "media", tools: media },
+  { pack: "social", category: "social", tools: social },
+  { pack: "creator", category: "social", tools: creator },
+  { pack: "image-3", category: "image", tools: image_3 },
+  { pack: "media-2", category: "media", tools: media_2 },
+  { pack: "subtitles", category: "media", tools: subtitles },
+  { pack: "docs", category: "files", tools: docs },
+  { pack: "pdf-4", category: "pdf", tools: pdf_4 },
+  { pack: "ai-writing", category: "text", tools: ai_writing },
+  { pack: "converters-2", category: "utilities", tools: converters_2 },
+  { pack: "math-2", category: "utilities", tools: math_2 },
+  { pack: "health", category: "utilities", tools: health },
+  { pack: "finance", category: "business", tools: finance },
+  { pack: "design-2", category: "design", tools: design_2 },
+  { pack: "data-4", category: "data", tools: data_4 },
+  { pack: "social-2", category: "social", tools: social_2 },
+  { pack: "business-2", category: "business", tools: business_2 },
+  { pack: "random", category: "utilities", tools: random },
+  { pack: "security-3", category: "security", tools: security_3 },
+  { pack: "mockups", category: "design", tools: mockups },
+  { pack: "dev-format", category: "developer", tools: dev_format },
+  { pack: "dev-validate", category: "developer", tools: dev_validate },
+  { pack: "data-2", category: "data", tools: data_2 },
+  { pack: "data-3", category: "data", tools: data_3 },
+  { pack: "codegen", category: "developer", tools: codegen },
+  { pack: "encode", category: "developer", tools: encode_pack },
+  { pack: "devops", category: "developer", tools: devops },
+  { pack: "text-2", category: "text", tools: text_2 },
+  { pack: "explain", category: "developer", tools: explain },
+  { pack: "frontend", category: "design", tools: frontend },
+  { pack: "files-2", category: "files", tools: files_2 },
+  { pack: "database", category: "data", tools: database },
+  { pack: "security-2", category: "security", tools: security_2 },
+  { pack: "debug", category: "developer", tools: debug },
+  { pack: "utilities-3", category: "utilities", tools: utilities_3 },
+  { pack: "network", category: "developer", tools: network },
+];
+
+export const TOOLS: { slug: string; category: Category; pack: string }[] = PACKS.flatMap((p) => p.tools.map((slug) => ({ slug, category: p.category, pack: p.pack })));
+
+export const toolBySlug = (slug: string) => TOOLS.find((t) => t.slug === slug);
+export const toolsIn = (c: Category) => TOOLS.filter((t) => t.category === c);

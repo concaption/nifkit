@@ -1,0 +1,53 @@
+// Icon per tool in the "design" pack. Owned by whoever owns the pack. Names: grep "^export const" src/components/icons/icons.generated.ts
+// Brand logos (Instagram, XLogo, Youtube, ...) only for tools that target that platform.
+// ToolDesign* glyphs are drawn for this pack in src/components/icons/tool-glyphs/design.ts.
+import type { ToolIconMap } from "./types";
+
+const icons: ToolIconMap = {
+  "color-converter": "ToolDesignColorConvert",
+  "gradient-generator": "ToolDesignGradient",
+  "contrast-checker": "ToolDesignContrast",
+  "palette-generator": "Palette",
+  "px-to-rem": "ToolDesignPxRem",
+  "css-shadow": "ToolDesignShadow",
+  "favicon-generator": "ToolDesignFavicon",
+  "svg-to-png": "ToolDesignSvgToPng",
+  "color-extractor": "ToolDesignPipette",
+  "aspect-ratio": "ToolDesignAspect",
+  "placeholder-image": "ToolDesignPlaceholder",
+  "border-radius": "ToolDesignRadius",
+  "code-to-image": "ToolDesignCodeShot",
+  "svg-optimizer": "ToolDesignSvgMin",
+  "svg-tools": "ToolDesignVector",
+  "css-formatter": "ToolDesignCssFormat",
+  "glassmorphism-generator": "ToolDesignGlass",
+  "mesh-gradient-generator": "ToolDesignMesh",
+  "clamp-generator": "ToolDesignClamp",
+  "type-scale": "ToolDesignTypeScale",
+  "font-pairing": "ToolDesignFontPair",
+  "image-palette": "ToolDesignImagePalette",
+  "text-shadow-generator": "ToolDesignTextShadow",
+  "css-button-generator": "ToolDesignButton",
+  "neumorphism-generator": "ToolDesignNeumorph",
+  "background-generator": "ToolDesignWallpaper",
+  "pattern-generator": "ToolDesignPattern",
+  "css-pattern-generator": "ToolDesignStripes",
+  "color-blindness-simulator": "ToolDesignColorVision",
+  "text-favicon": "ToolDesignTextFavicon",
+  "css-playground": "SplitView",
+  "font-inspector": "ToolDesignFontInspect",
+  "dpi-calculator": "Print",
+  "svg-inspector": "ShieldCheck",
+  "css-blob-generator": "ToolDesignBlob",
+  "neo-brutalism-generator": "ToolDesignBrutal",
+  "noise-texture-generator": "ToolDesignNoise",
+  "css-noise-generator": "ToolDesignCssNoise",
+  "responsive-font-calculator": "ToolDesignFluidType",
+  "viewport-calculator": "ToolDesignViewport",
+  "spacing-calculator": "ToolDesignSpacing",
+  "grid-calculator": "ToolDesignColumns",
+  "golden-ratio": "ToolDesignGolden",
+  "sprite-sheet-generator": "LayoutGrid",
+};
+
+export default icons;
