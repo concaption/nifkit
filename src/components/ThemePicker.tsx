@@ -60,11 +60,14 @@ export default function ThemePicker({ ui }: { ui: ThemePickerUi }) {
       setStyle(readStyle());
       setFont(readFont());
       setCurrent((document.documentElement.dataset.palette as PaletteId | undefined) ?? DEFAULT_PALETTE);
+      setMode(readMode());
     };
     window.addEventListener("nifkit:style", sync);
+    window.addEventListener("toolkit:theme", sync);
     window.addEventListener("nifkit:palette", sync);
     return () => {
       window.removeEventListener("nifkit:style", sync);
+      window.removeEventListener("toolkit:theme", sync);
       window.removeEventListener("nifkit:palette", sync);
     };
   }, []);

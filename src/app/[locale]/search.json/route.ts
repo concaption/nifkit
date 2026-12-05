@@ -2,7 +2,7 @@
 import { LOCALE_CODES, type Locale } from "@/lib/i18n";
 import { getMessages, toolMsg } from "@/lib/messages";
 import { CATEGORIES, TOOLS } from "@/lib/tools";
-import { POPULAR_TAGS, allTagsOf, tagName } from "@/lib/tags";
+import { POPULAR_TAGS, TAGS, allTagsOf, tagCount, tagName } from "@/lib/tags";
 
 export const dynamic = "force-static";
 export function generateStaticParams() {
@@ -19,7 +19,8 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
     const tags = allTagsOf(t.slug).map((id) => (locale === "en" ? tagName(m, id) : `${tagName(m, id)} ${tagName(en, id)}`)).join(" ");
     return [t.slug, t.category, tm.name, tm.desc, locale === "en" ? "" : toolMsg(en, t.slug).name, tags];
   });
-  const categories = CATEGORIES.map((c) => [c, m.categories[c].name]);
-  const tags = POPULAR_TAGS.map((id) => [id, tagName(m, id), locale === "en" ? "" : tagName(en, id)]);
+  // [id, name, English name, tool count]. Popular topic tags first, then attribute tags (offline, uses-web...).
+  const categories = CATEGORIES.map((c) => [c, m.categories[c].name, locale === "en" ? "" : en.categories[c].name, TOOLS.filter((t) => t.category === c).length]);
+  const tags = [...POPULAR_TAGS, ...TAGS.filter((id) => !POPULAR_TAGS.includes(id))].map((id) => [id, tagName(m, id), locale === "en" ? "" : tagName(en, id), tagCount(id)]);
   return Response.json({ tools, categories, tags });
 }
