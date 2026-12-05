@@ -185,5 +185,47 @@
       "split": "1 ページごとに PDF",
       "splitHint": "ページごとに別の PDF を zip でダウンロード"
     }
+  },
+  "compress-pdf-to-size": {
+    "name": "PDFを指定サイズに圧縮",
+    "desc": "PDFをアップロード上限に収めます：100 KB、200 KB、1 MB など任意のサイズ。収まる範囲で最高の画質を保ち、プレビューを表示。ブラウザ内で動作し、何もアップロードされません。",
+    "t": {
+      "alreadyFits": "このPDFはすでに上限以下です。",
+      "custom": "その他のサイズ",
+      "failed": "このPDFを圧縮できませんでした。破損している可能性があります。",
+      "fits": "{limit} 以下に収まりました",
+      "flatten": "ページの画像化を許可",
+      "flattenHint": "画像の圧縮だけで足りない場合の最終手段。文字は選択できなくなります。",
+      "flattenNote": "このサイズにするためページを画像にしたので、文字の選択や検索はできません。",
+      "gray": "白黒",
+      "grayHint": "スキャンや書類の写真がかなり小さくなります",
+      "hint": "どのサイズのPDFでも。端末内で圧縮します。",
+      "howWeGot": "圧縮の過程（{n} 回の試行）",
+      "kbNote": "1 KB を 1,000 バイトとして数えます。多くのフォームの上限より少し小さいので、どちらの数え方でも通ります。",
+      "limit": "サイズ上限",
+      "ofLimit": "上限 {limit}",
+      "optionsGroup": "オプション",
+      "original": "元のサイズ：{size}",
+      "preview": "圧縮後のPDFの1ページ目",
+      "privacy": "PDFがこの端末の外に出ることはありません。",
+      "reset": "リセット",
+      "result": "結果",
+      "settings": "設定",
+      "smallest": "これが最小サイズです：{size}。白黒を試すか、PDFを分割して別々にアップロードしてください。",
+      "stepFlatten": "ページを画像化、{dpi} DPI、画質 {q}%",
+      "stepImages": "画像の画質 {q}%、最大 {px} px",
+      "stepLossless": "整理のみ、見た目の変化なし",
+      "tooBig": "まだ {limit} より大きい",
+      "tryFlatten": "ページの画像化を許可",
+      "tryGray": "白黒を試す",
+      "trying": "{n} 回目：{step}...",
+      "unit": "単位",
+      "badPdf": "このPDFを開けませんでした。破損しているか、PDFではない可能性があります。",
+      "needPassword": "このPDFはパスワードで保護されています。開くにはパスワードを入力してください。",
+      "pageCount": "{n}ページ",
+      "password": "パスワード",
+      "unlock": "ロック解除",
+      "wrongPassword": "パスワードが正しくありません。"
+    }
   }
 }

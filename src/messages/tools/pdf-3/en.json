@@ -185,5 +185,47 @@
       "split": "One PDF per page",
       "splitHint": "Download a zip with a separate PDF for each page"
     }
+  },
+  "compress-pdf-to-size": {
+    "name": "Compress PDF to Size",
+    "desc": "Make a PDF fit an upload limit: 100 KB, 200 KB, 1 MB or any size. Keeps the best quality that fits, shows a preview. Runs in your browser, nothing is uploaded.",
+    "t": {
+      "alreadyFits": "This PDF is already under the limit.",
+      "custom": "Other size",
+      "failed": "Could not compress this PDF. It may be damaged.",
+      "fits": "Fits under {limit}",
+      "flatten": "Allow turning pages into images",
+      "flattenHint": "Last resort when images alone are not enough. Text stops being selectable.",
+      "flattenNote": "Pages were turned into images to reach this size, so the text can no longer be selected or searched.",
+      "gray": "Black and white",
+      "grayHint": "Much smaller for scans and photos of documents",
+      "hint": "PDF of any size. Compressed on your device.",
+      "howWeGot": "How we got there ({n} tries)",
+      "kbNote": "1 KB is counted as 1,000 bytes, a little under what most forms allow, so the file passes either way.",
+      "limit": "Size limit",
+      "ofLimit": "of {limit}",
+      "optionsGroup": "Options",
+      "original": "Original: {size}",
+      "preview": "Page 1 of the compressed PDF",
+      "privacy": "Your PDF never leaves this device.",
+      "reset": "Reset",
+      "result": "Result",
+      "settings": "Settings",
+      "smallest": "This is the smallest we could make it: {size}. Try black and white, or split the PDF and upload the parts.",
+      "stepFlatten": "Pages as images, {dpi} DPI, quality {q}%",
+      "stepImages": "Images at {q}% quality, up to {px} px",
+      "stepLossless": "Cleaned up, nothing visible changed",
+      "tooBig": "Still bigger than {limit}",
+      "tryFlatten": "Allow pages as images",
+      "tryGray": "Try black and white",
+      "trying": "Try {n}: {step}...",
+      "unit": "Unit",
+      "badPdf": "Could not open this PDF. It may be damaged or not a PDF.",
+      "needPassword": "This PDF is password-protected. Enter its password to open it.",
+      "pageCount": "{n} pages",
+      "password": "Password",
+      "unlock": "Unlock",
+      "wrongPassword": "That password is not correct."
+    }
   }
 }

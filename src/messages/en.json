@@ -606,6 +606,10 @@
     "social": {
       "name": "Social Media",
       "desc": "Captions, hashtags, image sizes and previews for social posts."
+    },
+    "engineering": {
+      "name": "Engineering",
+      "desc": "Calculators, live diagrams, simulators and reference tables for engineering students and engineers."
     }
   },
   "tags": {

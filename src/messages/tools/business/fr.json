@@ -833,7 +833,7 @@
   },
   "amount-in-words": {
     "name": "Montant en lettres (chèques)",
-    "desc": "Écrivez un montant en toutes lettres en anglais pour les chèques, factures et contrats, avec les centimes en lettres ou en fraction.",
+    "desc": "Écrivez un montant en lettres pour chèques, factures et contrats en anglais, hindi, ourdou, bengali, arabe (tafqeet), espagnol, portugais ou indonésien, avec lakh/crore et fraction pour chèque.",
     "t": {
       "amount": "Quantité",
       "currency": "Devise",
@@ -857,7 +857,24 @@
       "invalid": "Saisissez un nombre comme 1250.75.",
       "tooBig": "Ce nombre est trop grand pour être écrit en lettres.",
       "empty": "Saisissez un montant.",
-      "note": "Le résultat est en anglais. Les montants sont arrondis à la plus petite unité de la devise."
+      "note": "Les montants sont arrondis à la plus petite unité de la devise. L'arabe suit les règles standard du tafqeet (duel, pluriel de 3 à 10, singulier de 11 à 99).",
+      "alsoEn": "L'écrire aussi en anglais",
+      "alsoEnHint": "Une deuxième ligne en anglais pour les chèques et factures bilingues.",
+      "amountHint": "Virgule ou point : 1,250.75 ou 1.250,75. Les chiffres locaux marchent aussi.",
+      "andHint": "Two hundred and five (style britannique).",
+      "bilingualGroup": "Bilingue",
+      "inEnglish": "En anglais",
+      "indianHint": "1,00,000 = un lakh ; 1,00,00,000 = un crore.",
+      "langGroup": "Options {lang}",
+      "language": "Langue",
+      "miaLabel": "Orthographe de 100",
+      "mnHint": "Style des factures mexicaines : MIL PESOS 00/100 M.N.",
+      "mnLabel": "Ajouter M.N. après la fraction",
+      "onlyToggle": "Ajouter « {phrase} »",
+      "reset": "Réinitialiser",
+      "result": "Résultat",
+      "settings": "Réglages",
+      "wordingGroup": "Formulation"
     }
   },
   "barcode-generator": {

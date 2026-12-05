@@ -3,10 +3,12 @@ import pdf_2 from "./registry/pdf-2";
 import pdf_3 from "./registry/pdf-3";
 import image from "./registry/image";
 import image_2 from "./registry/image-2";
+import ocr from "./registry/ocr";
 import data from "./registry/data";
 import developer from "./registry/developer";
 import developer_2 from "./registry/developer-2";
 import developer_3 from "./registry/developer-3";
+import compilers from "./registry/compilers";
 import text from "./registry/text";
 import security from "./registry/security";
 import utilities from "./registry/utilities";
@@ -39,6 +41,8 @@ import mockups from "./registry/mockups";
 import outreach_2 from "./registry/outreach-2";
 import outreach from "./registry/outreach";
 import islamic from "./registry/islamic";
+import study from "./registry/study";
+import typing from "./registry/typing";
 import dev_format from "./registry/dev-format";
 import dev_validate from "./registry/dev-validate";
 import data_2 from "./registry/data-2";
@@ -55,8 +59,15 @@ import security_2 from "./registry/security-2";
 import debug from "./registry/debug";
 import utilities_3 from "./registry/utilities-3";
 import network from "./registry/network";
+import eng_electrical from "./registry/eng-electrical";
+import eng_structures from "./registry/eng-structures";
+import eng_thermofluids from "./registry/eng-thermofluids";
+import eng_math from "./registry/eng-math";
+import eng_computer from "./registry/eng-computer";
+import eng_reference from "./registry/eng-reference";
+import eng_control_signals from "./registry/eng-control-signals";
 
-export const CATEGORIES = ["pdf", "image", "data", "developer", "text", "security", "utilities", "design", "business", "editors", "files", "media", "social"] as const;
+export const CATEGORIES = ["pdf", "image", "data", "developer", "text", "security", "utilities", "design", "business", "editors", "files", "media", "social", "engineering"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 // A pack is one registry file + one strings folder (src/messages/tools/<pack>/), owned by one builder.
@@ -67,15 +78,19 @@ export const PACKS: { pack: string; category: Category; tools: string[] }[] = [
   { pack: "pdf-2", category: "pdf", tools: pdf_2 },
   { pack: "image", category: "image", tools: image },
   { pack: "image-2", category: "image", tools: image_2 },
+  { pack: "ocr", category: "image", tools: ocr },
   { pack: "data", category: "data", tools: data },
   { pack: "developer", category: "developer", tools: developer },
   { pack: "developer-2", category: "developer", tools: developer_2 },
   { pack: "developer-3", category: "developer", tools: developer_3 },
+  { pack: "compilers", category: "developer", tools: compilers },
   { pack: "devdocs", category: "developer", tools: devdocs },
   { pack: "text", category: "text", tools: text },
   { pack: "security", category: "security", tools: security },
   { pack: "utilities", category: "utilities", tools: utilities },
   { pack: "islamic", category: "utilities", tools: islamic },
+  { pack: "study", category: "utilities", tools: study },
+  { pack: "typing", category: "utilities", tools: typing },
   { pack: "utilities-2", category: "utilities", tools: utilities_2 },
   { pack: "design", category: "design", tools: design },
   { pack: "business", category: "business", tools: business },
@@ -119,6 +134,13 @@ export const PACKS: { pack: string; category: Category; tools: string[] }[] = [
   { pack: "debug", category: "developer", tools: debug },
   { pack: "utilities-3", category: "utilities", tools: utilities_3 },
   { pack: "network", category: "developer", tools: network },
+  { pack: "eng-electrical", category: "engineering", tools: eng_electrical },
+  { pack: "eng-structures", category: "engineering", tools: eng_structures },
+  { pack: "eng-thermofluids", category: "engineering", tools: eng_thermofluids },
+  { pack: "eng-math", category: "engineering", tools: eng_math },
+  { pack: "eng-control-signals", category: "engineering", tools: eng_control_signals },
+  { pack: "eng-computer", category: "engineering", tools: eng_computer },
+  { pack: "eng-reference", category: "engineering", tools: eng_reference },
 ];
 
 export const TOOLS: { slug: string; category: Category; pack: string }[] = PACKS.flatMap((p) => p.tools.map((slug) => ({ slug, category: p.category, pack: p.pack })));

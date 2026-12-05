@@ -16,6 +16,7 @@ export const CATEGORY_STYLE: Record<Category, { icon: IconName; color: string; c
   files: { icon: "FolderOpen", color: "#a0785a", color2: "#d97706" },
   media: { icon: "PlayCircle", color: "#f76b15", color2: "#e5484d" },
   social: { icon: "AtSign", color: "#2563eb", color2: "#0891b2" },
+  engineering: { icon: "Cpu", color: "#c2410c", color2: "#0f766e" },
 };
 
 /** Brand colours for platform logos (Simple Icons hex), shown inside tool thumbnails. */

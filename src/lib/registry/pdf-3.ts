@@ -4,6 +4,7 @@ const tools: string[] = [
   "pdf-to-word",
   "pdf-to-excel",
   "jpg-to-pdf",
+  "compress-pdf-to-size",
 ];
 
 export default tools;

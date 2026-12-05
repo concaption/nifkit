@@ -1,6 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { CopyButton, type Common } from "../kit";
 
 /** A labelled monospace textarea (LTR) that the home page's paste feature can fill. */
 export function CodeArea({
@@ -76,6 +77,23 @@ export function DataTable({ head, rows, caption, ltrCols = [] }: { head: ReactNo
           ))}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+/** Label / value rows, each value with its own copy button. */
+export function Outputs({ rows, c }: { rows: [ReactNode, string][]; c: Common }) {
+  return (
+    <div className="panel divide-y divide-border p-0">
+      {rows.map(([k, v], i) => (
+        <div key={i} className="flex flex-col gap-1.5 px-4 py-3 sm:flex-row sm:items-start sm:gap-4">
+          <span className="text-sm text-text-secondary sm:w-44 sm:shrink-0 sm:pt-1">{k}</span>
+          <pre className="min-w-0 flex-1 whitespace-pre-wrap rounded-lg bg-surface-section px-2.5 py-1.5 text-start font-mono text-[13px] text-text-primary [overflow-wrap:anywhere]" dir="ltr">
+            {v}
+          </pre>
+          <CopyButton text={v} c={c} />
+        </div>
+      ))}
     </div>
   );
 }

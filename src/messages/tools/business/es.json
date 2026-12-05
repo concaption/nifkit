@@ -833,7 +833,7 @@
   },
   "amount-in-words": {
     "name": "Cantidad en letras (cheques)",
-    "desc": "Escribe un importe en palabras en inglés para cheques, facturas y contratos, con los céntimos en palabras o como fracción.",
+    "desc": "Escribe un importe en letras para cheques, facturas y contratos en inglés, hindi, urdu, bengalí, árabe (tafqeet), español, portugués o indonesio, con lakh/crore y fracción para cheques.",
     "t": {
       "amount": "Importe",
       "currency": "Moneda",
@@ -857,7 +857,24 @@
       "invalid": "Introduce un número como 1250.75.",
       "tooBig": "Ese número es demasiado grande para escribirlo.",
       "empty": "Introduce un importe.",
-      "note": "El resultado está en inglés. Los importes se redondean a la unidad más pequeña de la moneda."
+      "note": "Los importes se redondean a la unidad más pequeña de la moneda. El árabe sigue las reglas estándar de tafqeet (dual, plural de 3 a 10, singular de 11 a 99).",
+      "alsoEn": "Escribir también en inglés",
+      "alsoEnHint": "Una segunda línea en inglés para cheques y facturas bilingües.",
+      "amountHint": "Sirven comas o puntos: 1,250.75 o 1.250,75. También dígitos locales.",
+      "andHint": "Two hundred and five (estilo británico).",
+      "bilingualGroup": "Bilingüe",
+      "inEnglish": "En inglés",
+      "indianHint": "1,00,000 = un lakh; 1,00,00,000 = un crore.",
+      "langGroup": "Opciones de {lang}",
+      "language": "Idioma",
+      "miaLabel": "Ortografía de 100",
+      "mnHint": "Formato de factura mexicana: MIL PESOS 00/100 M.N.",
+      "mnLabel": "Añadir M.N. tras la fracción",
+      "onlyToggle": "Añadir \"{phrase}\"",
+      "reset": "Restablecer",
+      "result": "Resultado",
+      "settings": "Ajustes",
+      "wordingGroup": "Redacción"
     }
   },
   "barcode-generator": {

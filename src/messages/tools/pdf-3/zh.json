@@ -185,5 +185,47 @@
       "split": "每页一个 PDF",
       "splitHint": "下载 zip，每页一个单独的 PDF"
     }
+  },
+  "compress-pdf-to-size": {
+    "name": "PDF 压缩到指定大小",
+    "desc": "让 PDF 符合上传限制：100 KB、200 KB、1 MB 或任意大小。保留能放下的最佳质量，并显示预览。在浏览器中运行，不会上传任何内容。",
+    "t": {
+      "alreadyFits": "这个 PDF 已经小于限制。",
+      "custom": "其他大小",
+      "failed": "无法压缩此 PDF，它可能已损坏。",
+      "fits": "小于 {limit}",
+      "flatten": "允许把页面转为图片",
+      "flattenHint": "仅压缩图片不够时的最后手段。文字将无法选中。",
+      "flattenNote": "为达到此大小，页面已转为图片，文字不能再被选中或搜索。",
+      "gray": "黑白",
+      "grayHint": "扫描件和文档照片会小很多",
+      "hint": "任意大小的 PDF，在你的设备上压缩。",
+      "howWeGot": "压缩过程（尝试 {n} 次）",
+      "kbNote": "1 KB 按 1000 字节计算，略小于大多数表单的允许值，因此两种算法都能通过。",
+      "limit": "大小限制",
+      "ofLimit": "共 {limit}",
+      "optionsGroup": "选项",
+      "original": "原始大小：{size}",
+      "preview": "压缩后 PDF 的第 1 页",
+      "privacy": "你的 PDF 不会离开这台设备。",
+      "reset": "重置",
+      "result": "结果",
+      "settings": "设置",
+      "smallest": "这是能达到的最小大小：{size}。可以试试黑白，或拆分 PDF 后分别上传。",
+      "stepFlatten": "页面转为图片，{dpi} DPI，质量 {q}%",
+      "stepImages": "图片质量 {q}%，最大 {px} 像素",
+      "stepLossless": "已清理，外观无变化",
+      "tooBig": "仍大于 {limit}",
+      "tryFlatten": "允许页面转为图片",
+      "tryGray": "试试黑白",
+      "trying": "第 {n} 次尝试：{step}...",
+      "unit": "单位",
+      "badPdf": "无法打开此 PDF。它可能已损坏，或者不是 PDF 文件。",
+      "needPassword": "此 PDF 受密码保护。请输入密码以打开它。",
+      "pageCount": "共 {n} 页",
+      "password": "密码",
+      "unlock": "解锁",
+      "wrongPassword": "密码不正确。"
+    }
   }
 }

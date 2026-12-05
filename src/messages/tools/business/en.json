@@ -833,7 +833,7 @@
   },
   "amount-in-words": {
     "name": "Amount in Words (Cheque Writer)",
-    "desc": "Write a money amount out in English words for cheques, invoices and contracts, with cents in words or as a fraction.",
+    "desc": "Write a money amount in words for cheques, invoices and contracts in English, Hindi, Urdu, Bangla, Arabic (tafqeet), Spanish, Portuguese or Indonesian, with lakh/crore and cheque fraction options.",
     "t": {
       "amount": "Amount",
       "currency": "Currency",
@@ -857,7 +857,24 @@
       "invalid": "Enter a number like 1250.75.",
       "tooBig": "That number is too large to write out.",
       "empty": "Enter an amount.",
-      "note": "Output is in English. Amounts are rounded to the currency's smallest unit."
+      "note": "Amounts are rounded to the currency's smallest unit. Arabic follows the standard tafqeet rules (dual, 3-10 plural, 11-99 singular).",
+      "alsoEn": "Also write it in English",
+      "alsoEnHint": "A second line in English for bilingual cheques and invoices.",
+      "amountHint": "Commas or dots both work: 1,250.75 or 1.250,75. Local digits work too.",
+      "andHint": "Two hundred and five (British style).",
+      "bilingualGroup": "Bilingual",
+      "inEnglish": "In English",
+      "indianHint": "1,00,000 = one lakh; 1,00,00,000 = one crore.",
+      "langGroup": "{lang} options",
+      "language": "Language",
+      "miaLabel": "Spelling of 100",
+      "mnHint": "Mexican invoice style: MIL PESOS 00/100 M.N.",
+      "mnLabel": "Add M.N. after the fraction",
+      "onlyToggle": "Add \"{phrase}\"",
+      "reset": "Reset",
+      "result": "Result",
+      "settings": "Settings",
+      "wordingGroup": "Wording"
     }
   },
   "barcode-generator": {

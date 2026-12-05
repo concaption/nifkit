@@ -204,7 +204,9 @@ export function suggest(header: string, o: LintOpts): string | null {
   let scope = "";
   let bang = "";
   let subject = h;
-  const loose = /^\[?([A-Za-z][\w-]*)\]?\s*(?:\(\s*([^()]*?)\s*\)|\[([^\]]*)\])?\s*(!)?\s*[:\-]\s*(.+)$/.exec(h);
+  const loose =
+    /^\[?([A-Za-z][\w-]*)\]?\s*(?:\(\s*([^()]*?)\s*\)|\[([^\]]*)\])?\s*(!)?\s*[:\-]\s*(.+)$/.exec(h) ??
+    /^\[([A-Za-z][\w-]*)\]\s*(?:\(\s*([^()]*?)\s*\)|\[([^\]]*)\])?\s*(!)?\s*(.+)$/.exec(h);
   if (loose) {
     const cand = loose[1].toLowerCase();
     const mapped = o.types.includes(cand) ? cand : SYNONYMS[cand];
@@ -218,6 +220,8 @@ export function suggest(header: string, o: LintOpts): string | null {
   if (!type) {
     const hit = VERB_TYPES.find(([re]) => re.test(h));
     type = hit && o.types.includes(hit[1]) ? hit[1] : o.types.includes("chore") ? "chore" : o.types[0];
+    // "Fix bug in parser" becomes "fix: bug in parser", not "fix: fix bug...".
+    if (hit?.[1] === "fix" || hit?.[1] === "revert") subject = subject.replace(/^\S+\s+/, "") || subject;
   }
   subject = lowerFirst(subject.trim().replace(/\.$/, ""));
   subject = subject.replace(/^(added|fixed|updated|removed|changed|created|implemented)\b/i, (w) => ({ added: "add", fixed: "fix", updated: "update", removed: "remove", changed: "change", created: "create", implemented: "implement" })[w.toLowerCase()] ?? w);

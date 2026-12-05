@@ -185,5 +185,47 @@
       "split": "Un PDF por página",
       "splitHint": "Descarga un zip con un PDF separado por página"
     }
+  },
+  "compress-pdf-to-size": {
+    "name": "Comprimir PDF a un tamaño",
+    "desc": "Haz que un PDF quepa en un límite de subida: 100 KB, 200 KB, 1 MB o cualquier tamaño. Mantiene la mejor calidad posible y muestra una vista previa. Funciona en tu navegador, no se sube nada.",
+    "t": {
+      "alreadyFits": "Este PDF ya está por debajo del límite.",
+      "custom": "Otro tamaño",
+      "failed": "No se pudo comprimir este PDF. Puede estar dañado.",
+      "fits": "Cabe en {limit}",
+      "flatten": "Permitir convertir páginas en imágenes",
+      "flattenHint": "Último recurso si no basta con las imágenes. El texto deja de poder seleccionarse.",
+      "flattenNote": "Para llegar a este tamaño las páginas se convirtieron en imágenes, así que el texto ya no se puede seleccionar ni buscar.",
+      "gray": "Blanco y negro",
+      "grayHint": "Mucho más pequeño para escaneos y fotos de documentos",
+      "hint": "PDF de cualquier tamaño. Se comprime en tu dispositivo.",
+      "howWeGot": "Cómo se llegó ({n} intentos)",
+      "kbNote": "1 KB se cuenta como 1000 bytes, algo menos de lo que permiten la mayoría de formularios, así que el archivo pasa en ambos casos.",
+      "limit": "Límite de tamaño",
+      "ofLimit": "de {limit}",
+      "optionsGroup": "Opciones",
+      "original": "Original: {size}",
+      "preview": "Página 1 del PDF comprimido",
+      "privacy": "Tu PDF nunca sale de este dispositivo.",
+      "reset": "Restablecer",
+      "result": "Resultado",
+      "settings": "Ajustes",
+      "smallest": "Es lo más pequeño que se pudo: {size}. Prueba en blanco y negro o divide el PDF y súbelo por partes.",
+      "stepFlatten": "Páginas como imágenes, {dpi} DPI, calidad {q}%",
+      "stepImages": "Imágenes al {q}% de calidad, hasta {px} px",
+      "stepLossless": "Limpiado, sin cambios visibles",
+      "tooBig": "Sigue siendo mayor que {limit}",
+      "tryFlatten": "Permitir páginas como imágenes",
+      "tryGray": "Probar en blanco y negro",
+      "trying": "Intento {n}: {step}...",
+      "unit": "Unidad",
+      "badPdf": "No se pudo abrir este PDF. Puede estar dañado o no ser un PDF.",
+      "needPassword": "Este PDF está protegido con contraseña. Escribe la contraseña para abrirlo.",
+      "pageCount": "{n} páginas",
+      "password": "Contraseña",
+      "unlock": "Desbloquear",
+      "wrongPassword": "Esa contraseña no es correcta."
+    }
   }
 }

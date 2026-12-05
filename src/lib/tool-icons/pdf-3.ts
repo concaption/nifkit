@@ -5,6 +5,7 @@ const icons: ToolIconMap = {
   "pdf-to-word": "ToolPdfToWord",
   "pdf-to-excel": "ToolPdfToExcel",
   "jpg-to-pdf": "ToolJpgToPdf",
+  "compress-pdf-to-size": "ToolCompressPdfToSize",
 };
 
 export default icons;

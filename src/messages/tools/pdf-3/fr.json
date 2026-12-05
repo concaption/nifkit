@@ -185,5 +185,47 @@
       "split": "Un PDF par page",
       "splitHint": "Téléchargez un zip avec un PDF séparé par page"
     }
+  },
+  "compress-pdf-to-size": {
+    "name": "Compresser un PDF à une taille",
+    "desc": "Faites tenir un PDF dans une limite d'envoi : 100 Ko, 200 Ko, 1 Mo ou toute taille. Garde la meilleure qualité qui tient, avec aperçu. Fonctionne dans votre navigateur, rien n'est envoyé.",
+    "t": {
+      "alreadyFits": "Ce PDF est déjà sous la limite.",
+      "custom": "Autre taille",
+      "failed": "Impossible de compresser ce PDF. Il est peut-être endommagé.",
+      "fits": "Tient sous {limit}",
+      "flatten": "Autoriser les pages en images",
+      "flattenHint": "Dernier recours si les images ne suffisent pas. Le texte n'est plus sélectionnable.",
+      "flattenNote": "Les pages ont été converties en images pour atteindre cette taille : le texte ne peut plus être sélectionné ni recherché.",
+      "gray": "Noir et blanc",
+      "grayHint": "Bien plus léger pour les scans et photos de documents",
+      "hint": "PDF de toute taille. Compressé sur votre appareil.",
+      "howWeGot": "Comment on y est arrivé ({n} essais)",
+      "kbNote": "1 Ko est compté comme 1 000 octets, un peu sous ce qu'acceptent la plupart des formulaires, donc le fichier passe dans les deux cas.",
+      "limit": "Limite de taille",
+      "ofLimit": "sur {limit}",
+      "optionsGroup": "Options",
+      "original": "Original : {size}",
+      "preview": "Page 1 du PDF compressé",
+      "privacy": "Votre PDF ne quitte jamais cet appareil.",
+      "reset": "Réinitialiser",
+      "result": "Résultat",
+      "settings": "Réglages",
+      "smallest": "C'est le plus petit possible : {size}. Essayez le noir et blanc, ou divisez le PDF et envoyez-le en plusieurs parties.",
+      "stepFlatten": "Pages en images, {dpi} DPI, qualité {q} %",
+      "stepImages": "Images à {q} % de qualité, jusqu'à {px} px",
+      "stepLossless": "Nettoyé, rien de visible ne change",
+      "tooBig": "Toujours plus grand que {limit}",
+      "tryFlatten": "Autoriser les pages en images",
+      "tryGray": "Essayer le noir et blanc",
+      "trying": "Essai {n} : {step}...",
+      "unit": "Unité",
+      "badPdf": "Impossible d'ouvrir ce PDF. Il est peut-être endommagé ou ce n'est pas un PDF.",
+      "needPassword": "Ce PDF est protégé par mot de passe. Saisissez son mot de passe pour l'ouvrir.",
+      "pageCount": "{n} pages",
+      "password": "Mot de passe",
+      "unlock": "Déverrouiller",
+      "wrongPassword": "Ce mot de passe est incorrect."
+    }
   }
 }

@@ -833,7 +833,7 @@
   },
   "amount-in-words": {
     "name": "金额英文大写转换器",
-    "desc": "将金额转换为英文单词，用于支票、发票和合同，分可用单词或分数表示。",
+    "desc": "把金额写成文字，用于支票、发票和合同：英语、印地语、乌尔都语、孟加拉语、阿拉伯语（tafqeet）、西班牙语、葡萄牙语或印尼语，支持拉克/克若尔和支票分数写法。",
     "t": {
       "amount": "金额",
       "currency": "货币",
@@ -857,7 +857,24 @@
       "invalid": "请输入数字，例如 1250.75。",
       "tooBig": "这个数字太大，无法写出。",
       "empty": "请输入金额。",
-      "note": "输出为英文。金额会四舍五入到该货币的最小单位。"
+      "note": "金额按货币最小单位四舍五入。阿拉伯语遵循标准 tafqeet 规则（双数、3-10 用复数、11-99 用单数）。",
+      "alsoEn": "同时写出英文",
+      "alsoEnHint": "为双语支票和发票增加一行英文。",
+      "amountHint": "逗号或点都可以：1,250.75 或 1.250,75。也支持本地数字。",
+      "andHint": "two hundred and five（英式写法）。",
+      "bilingualGroup": "双语",
+      "inEnglish": "英文",
+      "indianHint": "1,00,000 = 一拉克；1,00,00,000 = 一克若尔。",
+      "langGroup": "{lang}选项",
+      "language": "语言",
+      "miaLabel": "100 的写法",
+      "mnHint": "墨西哥发票格式：MIL PESOS 00/100 M.N.",
+      "mnLabel": "在分数后加 M.N.",
+      "onlyToggle": "添加“{phrase}”",
+      "reset": "重置",
+      "result": "结果",
+      "settings": "设置",
+      "wordingGroup": "措辞"
     }
   },
   "barcode-generator": {
