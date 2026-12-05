@@ -251,13 +251,13 @@ body {
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes pop-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
-.animate-rise { animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-rise { animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 .animate-fade-in { animation: fade-in 0.15s ease-out both; }
-.animate-pop-in { animation: pop-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-pop-in { animation: pop-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 @keyframes sheet-in { from { transform: translateY(100%); } }
-.animate-sheet-in { animation: sheet-in 0.26s cubic-bezier(0.32, 0.72, 0, 1) both; }
+.animate-sheet-in { animation: sheet-in 0.26s cubic-bezier(0.32, 0.72, 0, 1) backwards; }
 /* Children rise one after another (first 12 staggered, the rest together). */
-.stagger > * { animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 360ms; }
+.stagger > * { animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: 360ms; }
 .stagger > *:nth-child(1) { animation-delay: 0ms; }
 .stagger > *:nth-child(2) { animation-delay: 30ms; }
 .stagger > *:nth-child(3) { animation-delay: 60ms; }

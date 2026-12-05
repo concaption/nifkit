@@ -479,7 +479,7 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
                   <Kbd>Esc</Kbd>
                 </button>
               </div>
-              <div role="tablist" aria-label={tx("cmdFilter", "Filter")} className="flex gap-1 overflow-x-auto border-b border-border px-3 py-2 [scrollbar-width:none]">
+              <div role="tablist" aria-label={tx("cmdFilter", "Filter")} className="flex shrink-0 gap-1 overflow-x-auto border-b border-border px-3 py-2 [scrollbar-width:none]">
                 {SCOPES.map((s) => {
                   const n = s === "all" ? undefined : counts?.[s];
                   const on = eff === s;
