@@ -104,6 +104,24 @@
     "faqOfflineWebA": "No. {tool} needs an internet connection to reach the outside service it queries.",
     "faqDevicesQ": "Does it work on my phone?",
     "faqDevicesA": "Yes. It works in any modern browser on Windows, macOS, Linux, Android and iOS.",
+    "faqDevicesOnlyA": "Not on phones. {tool} needs a desktop or laptop browser (Windows, macOS, Linux or ChromeOS). {why}",
+    "faqDevicesBestA": "Yes, it opens in any modern browser on Windows, macOS, Linux, Android and iOS, but it is easier on a computer. {why}",
+    "deviceOnly": "Desktop only",
+    "deviceBest": "Best on desktop",
+    "deviceOnlyTitle": "Needs a desktop or laptop computer",
+    "deviceBestTitle": "Works on phones, but easier on a computer",
+    "deviceOnPhone": "You seem to be on a phone or tablet, so this tool won't work here. Open this page on a computer.",
+    "deviceOnPhoneBest": "You seem to be on a phone or tablet. It works here, but a computer will be easier.",
+    "deviceCopyLink": "Copy link",
+    "deviceCopied": "Link copied",
+    "deviceWhy_screen": "Phone and tablet browsers can't record or capture the screen.",
+    "deviceWhy_folder": "Phone and tablet browsers can't open whole folders.",
+    "deviceWhy_keyboard": "It needs a physical keyboard.",
+    "deviceWhy_mouse": "It needs a mouse or trackpad.",
+    "deviceWhy_hardware": "It connects to USB or other devices, which phone browsers don't allow.",
+    "deviceWhy_heavy": "It downloads large files and needs more memory than most phones have.",
+    "deviceWhy_space": "Its workspace has several panels and needs a wide screen.",
+    "deviceWhy_gpu": "It needs WebGPU graphics acceleration, which most phones don't have yet.",
     "faqAccountQ": "Do I need an account?",
     "faqAccountA": "No. Open the page and start. Nothing to install and no sign-up.",
     "homeFaq1Q": "What is Nifkit?",
@@ -948,6 +966,10 @@
     "engineering": {
       "name": "Engineering",
       "desc": "Calculators, live diagrams, simulators and reference tables for engineering students and engineers."
+    },
+    "faith": {
+      "name": "Faith & calendars",
+      "desc": "Prayer times, religious calendars, festival dates and devotional counters for many traditions."
     }
   },
   "tags": {

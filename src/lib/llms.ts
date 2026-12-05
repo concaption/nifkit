@@ -5,6 +5,7 @@ import { SITE } from "@/lib/site";
 import { CATEGORIES, TOOLS, toolsIn } from "@/lib/tools";
 import { tagName, tagsOf } from "@/lib/tags";
 import { pricingOf, runtimeOf } from "@/lib/tool-meta";
+import { deviceOf } from "@/lib/device-meta";
 
 /**
  * llms.txt (https://llmstxt.org): a plain-Markdown map of the site for language models and AI agents.
@@ -34,6 +35,8 @@ export async function llmsTxt(full: boolean) {
       let line = `- [${tm.name}](${SITE.url}/en/${t.slug}/): ${tm.desc}`;
       if (full) {
         const attrs = [pricingOf(t.slug) === "free" ? "free" : "paid", { local: "runs locally in the browser", web: "runs in the browser but contacts an outside service with what you enter", cloud: "uses a server" }[runtimeOf(t.slug)]];
+        const dev = deviceOf(t.slug);
+        if (dev) attrs.push(dev.d === "only" ? `desktop only (${m.ui[`deviceWhy_${dev.why}` as keyof typeof m.ui]})` : "best on a desktop computer");
         const tags = tagsOf(t.slug).map((id) => tagName(m, id));
         line += ` (${attrs.join(", ")}${tags.length ? `; tags: ${tags.join(", ")}` : ""})`;
       }

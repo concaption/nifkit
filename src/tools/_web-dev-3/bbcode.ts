@@ -12,7 +12,7 @@ export function safeUrl(u: string): string | null {
 
 const safeColor = (c: string) => (/^(#[0-9a-f]{3,8}|[a-z]{3,20}|rgba?\([\d\s.,%]+\))$/i.test(c.trim()) ? c.trim() : null);
 
-type Node = { tag: string; arg: string | null; kids: (Node | string)[]; raw: string };
+type BNode = { tag: string; arg: string | null; kids: (BNode | string)[]; raw: string };
 
 const SIMPLE: Record<string, [string, string]> = {
   b: ["<strong>", "</strong>"],
@@ -37,9 +37,9 @@ const SIMPLE: Record<string, [string, string]> = {
 export const KNOWN = new Set([...Object.keys(SIMPLE), "url", "email", "img", "color", "size", "font", "quote", "code", "list", "ul", "ol", "*", "li", "spoiler", "youtube", "noparse"]);
 
 /** Tokenise into a tree. Unknown or unbalanced tags stay as literal text. */
-function parse(src: string): (Node | string)[] {
-  const root: Node = { tag: "", arg: null, kids: [], raw: "" };
-  const stack: Node[] = [root];
+function parse(src: string): (BNode | string)[] {
+  const root: BNode = { tag: "", arg: null, kids: [], raw: "" };
+  const stack: BNode[] = [root];
   const re = /\[(\/?)([a-z0-9*]+)(?:=("[^"\]]*"|'[^'\]]*'|[^\]]*))?\]/gi;
   let last = 0;
   let m: RegExpExecArray | null;
@@ -59,7 +59,7 @@ function parse(src: string): (Node | string)[] {
     if (!close) {
       // [*] closes the previous [*] in the same list.
       if (name === "*" && top.tag === "*") stack.pop();
-      const n: Node = { tag: name, arg: arg0 === undefined ? null : arg0.replace(/^["']|["']$/g, ""), kids: [], raw };
+      const n: BNode = { tag: name, arg: arg0 === undefined ? null : arg0.replace(/^["']|["']$/g, ""), kids: [], raw };
       stack[stack.length - 1].kids.push(n);
       if (name !== "hr") stack.push(n);
       continue;
@@ -79,9 +79,9 @@ function parse(src: string): (Node | string)[] {
   return root.kids;
 }
 
-const plain = (kids: (Node | string)[]): string => kids.map((k) => (typeof k === "string" ? k : k.raw + plain(k.kids))).join("");
+const plain = (kids: (BNode | string)[]): string => kids.map((k) => (typeof k === "string" ? k : k.raw + plain(k.kids))).join("");
 
-function render(kids: (Node | string)[], o: { br: boolean }, issues: string[]): string {
+function render(kids: (BNode | string)[], o: { br: boolean }, issues: string[]): string {
   return kids
     .map((k) => {
       if (typeof k === "string") return o.br ? escHtml(k).replace(/\r?\n/g, "<br>\n") : escHtml(k);
@@ -154,7 +154,7 @@ function render(kids: (Node | string)[], o: { br: boolean }, issues: string[]): 
     .join("");
 }
 
-function trimKids(kids: (Node | string)[]): (Node | string)[] {
+function trimKids(kids: (BNode | string)[]): (BNode | string)[] {
   const out = [...kids];
   if (typeof out[0] === "string") out[0] = out[0].replace(/^\s+/, "");
   const l = out.length - 1;

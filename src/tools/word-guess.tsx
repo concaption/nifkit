@@ -233,7 +233,7 @@ export default function WordGuess({ t, c }: ToolProps) {
           {KEYS.map((row, ri) => (
             <div key={ri} className="flex justify-center gap-1">
               {ri === 2 && (
-                <button type="button" onClick={() => press("enter")} className="h-12 min-w-12 rounded-md bg-surface-section px-2 text-xs font-semibold text-text-primary hover:bg-surface-elevated focus-visible:shadow-focus focus-visible:outline-none" aria-label={t.enter}>
+                <button type="button" tabIndex={-1} onMouseDown={(e) => e.preventDefault()} onClick={() => press("enter")} className="h-12 min-w-12 rounded-md bg-surface-section px-2 text-xs font-semibold text-text-primary hover:bg-surface-elevated focus-visible:shadow-focus focus-visible:outline-none" aria-label={t.enter}>
                   <CheckIcon size={18} aria-hidden="true" className="mx-auto" />
                 </button>
               )}
@@ -243,6 +243,8 @@ export default function WordGuess({ t, c }: ToolProps) {
                   <button
                     key={k}
                     type="button"
+                    tabIndex={-1}
+                    onMouseDown={(e) => e.preventDefault()}
                     onClick={() => press(k)}
                     aria-label={s ? `${k.toUpperCase()}, ${t[s]}` : k.toUpperCase()}
                     className={cn(
@@ -255,7 +257,7 @@ export default function WordGuess({ t, c }: ToolProps) {
                 );
               })}
               {ri === 2 && (
-                <button type="button" onClick={() => press("back")} className="h-12 min-w-12 rounded-md bg-surface-section px-2 text-text-primary hover:bg-surface-elevated focus-visible:shadow-focus focus-visible:outline-none" aria-label={t.backspace}>
+                <button type="button" tabIndex={-1} onMouseDown={(e) => e.preventDefault()} onClick={() => press("back")} className="h-12 min-w-12 rounded-md bg-surface-section px-2 text-text-primary hover:bg-surface-elevated focus-visible:shadow-focus focus-visible:outline-none" aria-label={t.backspace}>
                   <ArrowLeft size={18} aria-hidden="true" className="mx-auto" />
                 </button>
               )}

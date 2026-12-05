@@ -2,6 +2,9 @@
 import type { ToolIconMap } from "./types";
 
 const icons: ToolIconMap = {
+  "ocr-pdf": "ScanSearch",
+  "pdf-to-markdown": "Hash",
+  "excel-to-pdf": "FileSpreadsheet",
 };
 
 export default icons;

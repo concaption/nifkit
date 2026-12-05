@@ -139,7 +139,74 @@ export function ModelNote({ text, state, error }: { text: string; state: "idle" 
   );
 }
 
-/** Draw a video frame (mirrored for the front camera) into a canvas sized to the video. */
-export function frameSize(v: HTMLVideoElement) {
-  return { w: v.videoWidth || 640, h: v.videoHeight || 480 };
+/**
+ * Run `prepare` once, then `frame` for every new camera frame while `active`. Reports frames per second.
+ * `prepare` returns the task to use (or null to give up).
+ */
+export function useVideoLoop<T>(active: boolean, cam: Cam, prepare: () => Promise<T | null>, frame: (task: T, v: HTMLVideoElement, ts: number) => void) {
+  const [fps, setFps] = useState(0);
+  const cb = useRef(frame);
+  cb.current = frame;
+  const prep = useRef(prepare);
+  prep.current = prepare;
+  useEffect(() => {
+    if (!active) return;
+    let raf = 0;
+    let live = true;
+    let frames = 0;
+    let since = performance.now();
+    let last = -1;
+    (async () => {
+      const tk = await prep.current().catch(() => null);
+      if (!tk || !live) return;
+      const loop = () => {
+        if (!live) return;
+        const v = cam.video.current;
+        if (v && v.readyState >= 2 && v.currentTime !== last) {
+          last = v.currentTime;
+          try {
+            cb.current(tk, v, performance.now());
+          } catch {
+            /* a dropped frame is fine */
+          }
+          frames++;
+          const now = performance.now();
+          if (now - since > 1000) {
+            setFps(Math.round((frames * 1000) / (now - since)));
+            frames = 0;
+            since = now;
+          }
+        }
+        raf = requestAnimationFrame(loop);
+      };
+      loop();
+    })();
+    return () => {
+      live = false;
+      cancelAnimationFrame(raf);
+    };
+  }, [active, cam.video]);
+  return fps;
+}
+
+/** Shared model-loading state for a task. */
+export function useTaskState(t: Record<string, string>) {
+  const [state, setState] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [err, setErr] = useState<string | null>(null);
+  const load = useCallback(
+    async <T,>(make: () => Promise<T>): Promise<T> => {
+      setState((s) => (s === "ready" ? s : "loading"));
+      try {
+        const r = await make();
+        setState("ready");
+        return r;
+      } catch (e) {
+        setState("error");
+        setErr(`${t.modelError} ${(e as Error).message}`);
+        throw e;
+      }
+    },
+    [t.modelError],
+  );
+  return { state, err, setErr, load };
 }

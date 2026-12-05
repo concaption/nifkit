@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Category } from "@/lib/tools";
 import { CATEGORY_STYLE } from "@/lib/categories";
 import { pricingOf, runtimeOf } from "@/lib/tool-meta";
+import { deviceOf } from "@/lib/device-meta";
 import ToolAttrBadges from "./ToolAttrBadges";
 import ToolIcon from "./ToolIcon";
 import FavouriteButton from "./FavouriteButton";
@@ -24,7 +25,7 @@ export default function ToolCard({ href, name, desc, slug, category}: { href: st
         <span className="min-w-0 flex-1 pe-6">
           <span className="block truncate text-sm font-semibold text-text-primary group-hover:text-brand-primary">{name}</span>
           <span className="mt-0.5 line-clamp-2 text-[13px] leading-[18px] text-text-secondary">{desc}</span>
-          <ToolAttrBadges runtime={runtime} paid={paid} />
+          <ToolAttrBadges runtime={runtime} paid={paid} device={deviceOf(slug)?.d} />
         </span>
       </Link>
       <FavouriteButton slug={slug} name={name} className="absolute end-2 top-2" />

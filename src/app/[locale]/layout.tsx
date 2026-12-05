@@ -41,7 +41,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh">
-        <UiProvider ui={{ addFavourite: m.ui.addFavourite, removeFavourite: m.ui.removeFavourite, web: m.tags.web, cloud: m.tags.cloud, paid: m.tags.paid }}>
+        <UiProvider ui={{ addFavourite: m.ui.addFavourite, removeFavourite: m.ui.removeFavourite, web: m.tags.web, cloud: m.tags.cloud, paid: m.tags.paid, deviceOnly: m.ui.deviceOnly, deviceBest: m.ui.deviceBest }}>
         <PickerUiProvider locale={locale} strings={m.ui.picker}>
         <Header locale={locale} ui={m.ui} />
         <NavMemory locale={locale} />

@@ -12,6 +12,8 @@ import { RememberVisit } from "@/components/CommandPalette";
 import { SITE } from "@/lib/site";
 import { tagName, tagsOf } from "@/lib/tags";
 import { needsNetwork, pricingOf, runtimeOf } from "@/lib/tool-meta";
+import { deviceOf } from "@/lib/device-meta";
+import DeviceNotice from "@/components/DeviceNotice";
 import OfflineNotice from "@/components/OfflineNotice";
 import Faq from "@/components/Faq";
 import FavouriteButton from "@/components/FavouriteButton";
@@ -65,13 +67,15 @@ export default async function ToolPage({ params }: P) {
   const tm = toolMsg(m, tool);
   const runtime = runtimeOf(tool);
   const pricing = pricingOf(tool);
+  const device = deviceOf(tool);
+  const deviceWhy = device ? (m.ui as unknown as Record<string, string>)[`deviceWhy_${device.why}`] : "";
   const f = (x: string) => x.replace(/\{tool\}/g, tm.name);
   const zenUi = { zenMode: m.ui.zenMode, zenModeTip: m.ui.zenModeTip, zenExit: m.ui.zenExit, zenFullscreen: m.ui.zenFullscreen, zenExitFullscreen: m.ui.zenExitFullscreen };
   const faq = [
     { q: f(m.ui.faqFreeQ), a: f(pricing === "free" ? m.ui.faqFreeA : m.ui.faqPaidA) },
     { q: f(m.ui.faqPrivacyQ), a: f(runtime === "local" ? m.ui.faqPrivacyA : runtime === "web" ? m.ui.faqWebA : m.ui.faqCloudA) },
     { q: f(m.ui.faqOfflineQ), a: f(runtime === "local" ? m.ui.faqOfflineA : runtime === "web" ? m.ui.faqOfflineWebA : m.ui.faqOfflineCloudA) },
-    { q: f(m.ui.faqDevicesQ), a: f(m.ui.faqDevicesA) },
+    { q: f(m.ui.faqDevicesQ), a: f(!device ? m.ui.faqDevicesA : (device.d === "only" ? m.ui.faqDevicesOnlyA : m.ui.faqDevicesBestA).replace("{why}", deviceWhy)) },
     { q: f(m.ui.faqAccountQ), a: f(m.ui.faqAccountA) },
   ];
   // Related: tools sharing the most tags first (across categories), then the rest of the category.
@@ -141,10 +145,21 @@ export default async function ToolPage({ params }: P) {
               </li>
               <li>
                 <Link href={`/${locale}/t/${runtime}/`} prefetch={false} className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[12.5px] font-medium transition-colors ${runtime === "local" ? "border-sky-500/30 bg-sky-500/10 text-sky-700 hover:border-sky-500/50 dark:text-sky-400" : runtime === "web" ? "border-orange-500/30 bg-orange-500/10 text-orange-700 hover:border-orange-500/50 dark:text-orange-400" : "border-violet-500/30 bg-violet-500/10 text-violet-700 hover:border-violet-500/50 dark:text-violet-400"}`}>
-                  {runtime === "local" ? <Monitor size={13} aria-hidden="true" /> : runtime === "web" ? <Globe size={13} aria-hidden="true" /> : <Cloud size={13} aria-hidden="true" />}
+                  {runtime === "local" ? <Lock size={13} aria-hidden="true" /> : runtime === "web" ? <Globe size={13} aria-hidden="true" /> : <Cloud size={13} aria-hidden="true" />}
                   {tagName(m, runtime)}
                 </Link>
               </li>
+              {device && (
+                <li>
+                  <span
+                    title={deviceWhy}
+                    className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[12.5px] font-medium ${device.d === "only" ? "border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300" : "border-border bg-surface-section text-text-secondary"}`}
+                  >
+                    <Monitor size={13} aria-hidden="true" />
+                    {device.d === "only" ? m.ui.deviceOnly : m.ui.deviceBest}
+                  </span>
+                </li>
+              )}
               {tagsOf(tool).map((id) => (
                 <li key={id}>
                   <TagChip href={`/${locale}/t/${id}/`} name={tagName(m, id)} />
@@ -160,6 +175,14 @@ export default async function ToolPage({ params }: P) {
           <Globe size={15} aria-hidden="true" className="mt-0.5 shrink-0" />
           {m.ui.webNote}
         </p>
+      )}
+      {device && (
+        <DeviceNotice
+          d={device.d}
+          why={device.why}
+          workspace={workspace}
+          ui={{ title: device.d === "only" ? m.ui.deviceOnlyTitle : m.ui.deviceBestTitle, why: deviceWhy, onPhone: device.d === "only" ? m.ui.deviceOnPhone : m.ui.deviceOnPhoneBest, copy: m.ui.deviceCopyLink, copied: m.ui.deviceCopied }}
+        />
       )}
       <div data-tool-panel className="contents">
         <ToolLoader slug={tool} t={tm.t ?? {}} c={m.common} />

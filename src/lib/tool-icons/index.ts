@@ -54,5 +54,15 @@ import p_vision_sc from "./vision-sc";
 import p_party_sc from "./party-sc";
 import p_games_sc from "./games-sc";
 import p_arcade_sc from "./arcade-sc";
+import p_sky_calendar from "./sky-calendar";
+import p_christian from "./christian";
+import p_jewish from "./jewish";
+import p_hindu from "./hindu";
+import p_hindu_2 from "./hindu-2";
+import p_east_asian from "./east-asian";
+import p_buddhist from "./buddhist";
+import p_sikh from "./sikh";
+import p_islamic_2 from "./islamic-2";
+import p_faith_misc from "./faith-misc";
 
-export const TOOL_ICONS: ToolIconMap = { ...p_business, ...p_creator, ...p_devdocs, ...p_data, ...p_design, ...p_developer, ...p_developer_2, ...p_developer_3, ...p_editors, ...p_files, ...p_image, ...p_image_2, ...p_ocr, ...p_compilers, ...p_islamic, ...p_media, ...p_pdf, ...p_pdf_2, ...p_pdf_3, ...p_security, ...p_social, ...p_text, ...p_study, ...p_typing, ...p_utilities, ...p_utilities_2, ...p_focus, ...p_eng_electrical, ...p_eng_structures, ...p_eng_thermofluids, ...p_eng_math, ...p_eng_computer, ...p_eng_reference, ...p_eng_control_signals, ...p_pdf_5, ...p_eng_civil_industrial, ...p_eng_systems, ...p_latex, ...p_finance_2, ...p_life_sc, ...p_vision_sc, ...p_party_sc, ...p_games_sc, ...p_arcade_sc };
+export const TOOL_ICONS: ToolIconMap = { ...p_business, ...p_creator, ...p_devdocs, ...p_data, ...p_design, ...p_developer, ...p_developer_2, ...p_developer_3, ...p_editors, ...p_files, ...p_image, ...p_image_2, ...p_ocr, ...p_compilers, ...p_islamic, ...p_media, ...p_pdf, ...p_pdf_2, ...p_pdf_3, ...p_security, ...p_social, ...p_text, ...p_study, ...p_typing, ...p_utilities, ...p_utilities_2, ...p_focus, ...p_eng_electrical, ...p_eng_structures, ...p_eng_thermofluids, ...p_eng_math, ...p_eng_computer, ...p_eng_reference, ...p_eng_control_signals, ...p_pdf_5, ...p_eng_civil_industrial, ...p_eng_systems, ...p_latex, ...p_finance_2, ...p_life_sc, ...p_vision_sc, ...p_party_sc, ...p_games_sc, ...p_arcade_sc, ...p_sky_calendar, ...p_christian, ...p_jewish, ...p_hindu, ...p_hindu_2, ...p_east_asian, ...p_buddhist, ...p_sikh, ...p_islamic_2, ...p_faith_misc, ...p_hashes_crypto, ...p_home_life, ...p_image_4, ...p_math_science, ...p_media_device, ...p_network_2, ...p_pdf_6, ...p_random_2, ...p_text_3, ...p_web_dev_3 };

@@ -110,8 +110,9 @@ export async function pairText(m: Messages, locale: Locale, p: UnitPair): Promis
   const fact = one === null ? formula : `1 ${fromSym} = ${n(one)} ${toSym} · ${formula}`;
   return {
     name,
-    title: `${name} (${fromSym} ${arrow} ${toSym})`,
-    intro: `${fact}.`,
+    // Symbols form a left-to-right run even inside Arabic or Urdu text, so their arrow always points right.
+    title: `${name} (${fromSym} → ${toSym})`,
+    intro: `${fact}. ${toolMsg(m, p.base).desc}`,
     desc: `${name}: ${fact}. ${toolMsg(m, p.base).desc}`,
     fromName,
     toName,

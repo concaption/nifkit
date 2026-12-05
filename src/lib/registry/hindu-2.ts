@@ -1,0 +1,6 @@
+// Tools in the "hindu-2" pack (faith category: Hindu devotional and Vedic tools), in display order. One slug per line.
+// Plan: memory/discovery/2026-12-05-religion-tools.md. After editing, run: node scripts/gen-loader.mjs
+const tools: string[] = [
+];
+
+export default tools;

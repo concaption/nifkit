@@ -9,6 +9,9 @@ export type Pricing = "free" | "paid";
 
 /** Tools that send what the user enters to an outside service, from the browser. */
 const WEB = [
+  "ip-lookup",
+  "hosting-checker",
+  "gravatar-checker",
   "latex-editor",
   "doi-to-bibtex",
   "latex-to-word",
@@ -34,6 +37,11 @@ const WEB = [
   "email-provider-lookup",
   "currency-converter",
   "youtube-thumbnail-grabber",
+  "satoshi-converter",
+  "weather-forecast",
+  "world-radio",
+  "internet-speed-test",
+  "webrtc-leak-test",
 ];
 const OVERRIDES: Record<string, { runtime?: Runtime; pricing?: Pricing }> = {
   ...Object.fromEntries(WEB.map((slug) => [slug, { runtime: "web" as Runtime }])),

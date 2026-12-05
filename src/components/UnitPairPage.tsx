@@ -30,7 +30,6 @@ export default async function UnitPairPage({ m, locale, pair }: { m: Messages; l
   const P = m.pairs;
   const T = tx.templated;
   const familyNote = !T ? null : pair.family === "data" ? P.dataNote : [pair.from, pair.to].some((u) => /US$|^cup$/.test(u)) ? P.usNote : null;
-  const arrow = locale === "ar" || locale === "ur" ? "←" : "→";
 
   const ld = jsonLd(
     breadcrumbNode([
@@ -97,7 +96,7 @@ export default async function UnitPairPage({ m, locale, pair }: { m: Messages; l
         </div>
 
         <div className="panel">
-          <h2 className="mb-3 text-[16px] font-semibold text-text-primary">{T ? fill(P.table, { name: tx.name }) : `${tx.fromSym} ${arrow} ${tx.toSym}`}</h2>
+          <h2 className="mb-3 text-[16px] font-semibold text-text-primary">{T ? fill(P.table, { name: tx.name }) : `${tx.fromSym} → ${tx.toSym}`}</h2>
           <div className="max-h-[28rem] overflow-auto rounded-xl border border-border">
             <table className="w-full text-[14px] tabular-nums">
               <thead className="sticky top-0 bg-surface-section text-start text-[12.5px] text-text-secondary">

@@ -3,8 +3,7 @@
 // for the unit-pair pages that exist in that language), split into ...-2.xml if a
 // file would pass the 50,000 URL / 50 MB limits. Separate groups let Search Console report coverage per section.
 // Every URL carries hreflang alternates for all languages plus x-default, a lastmod derived from git (lastmod.ts)
-// and, for tools with a social preview in public/og/, an image entry. Files reference /sitemap.xsl so a browser
-// shows a readable table; crawlers ignore the stylesheet.
+// and, for tools with a social preview in public/og/, an image entry. Plain XML, no stylesheet (see HEAD).
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { LOCALE_CODES } from "./i18n";
@@ -72,8 +71,9 @@ function urlXml(locale: string, p: Page) {
   return `<url><loc>${esc(pageUrl(locale, p.path))}</loc>${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ""}${alt}${img}</url>`;
 }
 
-const XSL = `<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>\n`;
-const HEAD = `<?xml version="1.0" encoding="UTF-8"?>\n${XSL}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
+// No <?xml-stylesheet?>: browsers are removing XSLT (Chrome warns and newer versions drop it), which leaves a
+// broken page. Plain XML shows the standard tree in every browser; people use the HTML sitemap (/<locale>/sitemap/).
+const HEAD = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
 const TAIL = `\n</urlset>\n`;
 
 type Child = { name: string; xml: string; lastmod?: string; count: number; locale: string; group: SitemapGroup };
@@ -121,7 +121,7 @@ export function sitemapIndexXml() {
   const items = childSitemaps()
     .map((c) => `<sitemap><loc>${esc(sitemapUrl(c.name))}</loc>${c.lastmod ? `<lastmod>${c.lastmod}</lastmod>` : ""}</sitemap>`)
     .join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n${XSL}<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items}\n</sitemapindex>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items}\n</sitemapindex>\n`;
 }
 
 export const XML_HEADERS = { "Content-Type": "application/xml; charset=utf-8" };

@@ -221,7 +221,8 @@ export function pairFormula(f: Family, from: string, to: string): Formula {
   if (!Number.isFinite(y0) && near(y(2) * 2, y1)) return { kind: "recip", c: y1 };
   const a = y1 - y0;
   const b = y0;
-  const pick = (k: number) => (digits(1 / k) < digits(k) ? { op: "div" as const, v: 1 / k } : { op: "mul" as const, v: k });
+  // Fewer digits wins; on a tie, never multiply by a fraction (GB = MB ÷ 1000, not × 0.001).
+  const pick = (k: number) => (digits(1 / k) < digits(k) || (digits(1 / k) === digits(k) && Math.abs(k) < 1) ? { op: "div" as const, v: 1 / k } : { op: "mul" as const, v: k });
   if (near(b, 0) && near(y2, 2 * y1)) {
     const p = pick(y1);
     return p.op === "div" ? { kind: "div", k: p.v } : { kind: "mul", k: p.v };

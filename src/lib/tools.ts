@@ -87,8 +87,18 @@ import vision_sc from "./registry/vision-sc";
 import party_sc from "./registry/party-sc";
 import games_sc from "./registry/games-sc";
 import arcade_sc from "./registry/arcade-sc";
+import sky_calendar from "./registry/sky-calendar";
+import christian from "./registry/christian";
+import jewish from "./registry/jewish";
+import hindu from "./registry/hindu";
+import hindu_2 from "./registry/hindu-2";
+import east_asian from "./registry/east-asian";
+import buddhist from "./registry/buddhist";
+import sikh from "./registry/sikh";
+import islamic_2 from "./registry/islamic-2";
+import faith_misc from "./registry/faith-misc";
 
-export const CATEGORIES = ["pdf", "image", "data", "developer", "text", "security", "utilities", "design", "business", "editors", "files", "media", "social", "engineering"] as const;
+export const CATEGORIES = ["pdf", "image", "data", "developer", "text", "security", "utilities", "design", "business", "editors", "files", "media", "social", "engineering", "faith"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 // A pack is one registry file + one strings folder (src/messages/tools/<pack>/), owned by one builder.
@@ -110,7 +120,7 @@ export const PACKS: { pack: string; category: Category; tools: string[] }[] = [
   { pack: "security", category: "security", tools: security },
   { pack: "utilities", category: "utilities", tools: utilities },
   { pack: "focus", category: "utilities", tools: focus },
-  { pack: "islamic", category: "utilities", tools: islamic },
+  { pack: "islamic", category: "faith", tools: islamic },
   { pack: "study", category: "utilities", tools: study },
   { pack: "typing", category: "utilities", tools: typing },
   { pack: "utilities-2", category: "utilities", tools: utilities_2 },
@@ -183,6 +193,16 @@ export const PACKS: { pack: string; category: Category; tools: string[] }[] = [
   { pack: "party-sc", category: "utilities", tools: party_sc },
   { pack: "games-sc", category: "utilities", tools: games_sc },
   { pack: "arcade-sc", category: "utilities", tools: arcade_sc },
+  { pack: "sky-calendar", category: "utilities", tools: sky_calendar },
+  { pack: "christian", category: "faith", tools: christian },
+  { pack: "jewish", category: "faith", tools: jewish },
+  { pack: "hindu", category: "faith", tools: hindu },
+  { pack: "hindu-2", category: "faith", tools: hindu_2 },
+  { pack: "east-asian", category: "faith", tools: east_asian },
+  { pack: "buddhist", category: "faith", tools: buddhist },
+  { pack: "sikh", category: "faith", tools: sikh },
+  { pack: "islamic-2", category: "faith", tools: islamic_2 },
+  { pack: "faith-misc", category: "faith", tools: faith_misc },
 ];
 
 export const TOOLS: { slug: string; category: Category; pack: string }[] = PACKS.flatMap((p) => p.tools.map((slug) => ({ slug, category: p.category, pack: p.pack })));
