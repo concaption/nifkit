@@ -18,7 +18,7 @@ export default function JsonToPhp({ t, c }: ToolProps) {
   const [propCase, setPropCase] = useState<PhpOptions["propCase"]>("camel");
   const [allRequired, setAllRequired] = useState(false);
   return (
-    <CodeIO
+    <CodeIO jsonFix
       t={t}
       c={c}
       sample={JSON_SAMPLE}

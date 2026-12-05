@@ -53,6 +53,8 @@ export type DocState = {
   accent: string;
   paper: "a4" | "letter";
   defaultRate: string;
+  /** Page direction: "auto" follows the document's text (and the site language when empty). */
+  dir?: "auto" | "ltr" | "rtl";
 };
 
 export const uid = () => Math.random().toString(36).slice(2, 10);
@@ -169,4 +171,32 @@ export function guessCurrency(): string {
     /* ignore */
   }
   return "USD";
+}
+
+const RTL_CHAR = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/;
+
+/** Resolved page direction. Auto: right-to-left when most letters in the document are Hebrew/Arabic script. */
+export function resolveDir(s: DocState, uiRtl: boolean): "ltr" | "rtl" {
+  if (s.dir === "ltr" || s.dir === "rtl") return s.dir;
+  const text = [s.title, s.from, s.to, s.ship, s.notes, s.terms, ...s.items.map((i) => `${i.desc} ${i.category}`)].join(" ");
+  let r = 0,
+    l = 0;
+  for (const ch of text) {
+    if (RTL_CHAR.test(ch)) r++;
+    else if (/\p{L}/u.test(ch)) l++;
+  }
+  if (r || l) return r > l ? "rtl" : "ltr";
+  return uiRtl ? "rtl" : "ltr";
+}
+
+const LABEL_KEYS = ["fromLabel", "toLabel", "shipLabel", "subtotal", "discount", "tax", "included", "shipping", "totalLabel", "paidLabel", "balanceLabel", "notes", "terms", "noItems"];
+
+/** Every string the PDF will draw, to decide which fonts it needs. */
+export function docText(cfg: DocConfig, s: DocState, t: Record<string, string>): string {
+  const tot = totals(cfg, s);
+  const parts = [s.title, s.from, s.to, s.ship, s.notes, s.terms, s.taxLabel, ...Object.values(s.meta), ...cfg.meta.map((f) => (f.type === "date" ? fmtDate(s.meta[f.key] ?? "") : "")), fmtDate(isoToday())];
+  for (const it of s.items.filter(filled)) parts.push(it.desc, it.sku, it.category, it.shipped, fmtDate(it.date), money(lineAmount(cfg, it), s.currency), fmtQty(lineQty(cfg, it)));
+  if (cfg.prices) parts.push(money(tot.total, s.currency), money(-1234567.89, s.currency));
+  for (const [k, v] of Object.entries(t)) if (LABEL_KEYS.includes(k) || /^(m_|col_|sig_)/.test(k)) parts.push(v);
+  return parts.join("\n");
 }

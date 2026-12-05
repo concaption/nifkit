@@ -1,9 +1,10 @@
 "use client";
 // Ambient sound catalogue, presets and the shared mixer settings ("nifkit:focus-mix").
 // No audio code here (that is ambient.ts, loaded on demand), so pages can import this cheaply.
+// Recorded sounds (CC0 loops in public/sounds/ambient/) are listed in samples.ts; the rest are synthesized.
 import { useSyncExternalStore } from "react";
 
-export const SOUNDS = ["rain", "heavyRain", "thunder", "wind", "ocean", "stream", "fire", "fan", "white", "pink", "brown", "heart", "binaural"] as const;
+export const SOUNDS = ["rain", "heavyRain", "thunder", "wind", "ocean", "stream", "fire", "birds", "forest", "crickets", "cafe", "library", "keyboard", "train", "city", "purr", "fan", "white", "pink", "brown", "heart", "binaural"] as const;
 export type SoundId = (typeof SOUNDS)[number];
 /** Volume per sound, 0-100. A missing or 0 entry is off. */
 export type Levels = Partial<Record<SoundId, number>>;
@@ -17,6 +18,12 @@ export const PRESETS: { id: string; levels: Levels }[] = [
   { id: "fire", levels: { fire: 65, wind: 12, brown: 10 } },
   { id: "storm", levels: { heavyRain: 60, thunder: 55, wind: 30 } },
   { id: "forest", levels: { wind: 45, stream: 38 } },
+  { id: "morning", levels: { birds: 55, forest: 30, stream: 18 } },
+  { id: "cafe", levels: { cafe: 55, rain: 30 } },
+  { id: "study", levels: { library: 55, keyboard: 18, rain: 15 } },
+  { id: "night", levels: { crickets: 55, wind: 12 } },
+  { id: "train", levels: { train: 60, heavyRain: 18 } },
+  { id: "purr", levels: { purr: 55, fire: 25 } },
 ];
 
 export type SavedMix = { id: string; name: string; levels: Levels };

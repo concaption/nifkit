@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { LOCALE_CODES, type Locale } from "@/lib/i18n";
 import { getMessages, toolMsg } from "@/lib/messages";
-import { seo } from "@/lib/seo";
-import { SITE } from "@/lib/site";
+import { breadcrumbNode, collectionNode, jsonLd, orgNode, pageUrl, seo, websiteNode } from "@/lib/seo";
 import { CATEGORIES, toolBySlug, toolsIn, type Category } from "@/lib/tools";
 import { CATEGORY_STYLE } from "@/lib/categories";
 import { tagsOf } from "@/lib/tags";
@@ -50,30 +49,15 @@ export default async function CategoryPage({ params }: P) {
     .slice(0, 8)
     .map(([id]) => id);
 
-  const url = `${SITE.url}/${locale}/c/${category}/`;
-  const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      name: c.name,
-      description: c.desc,
-      url,
-      inLanguage: locale,
-      mainEntity: {
-        "@type": "ItemList",
-        numberOfItems: tools.length,
-        itemListElement: tools.map((t, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE.url}/${locale}/${t.slug}/`, name: toolMsg(m, t.slug).name })),
-      },
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: m.ui.allTools, item: `${SITE.url}/${locale}/` },
-        { "@type": "ListItem", position: 2, name: c.name, item: url },
-      ],
-    },
-  ];
+  const ld = jsonLd(
+    collectionNode({ locale, path: `c/${category}/`, name: m.ui.categoryTitle.replace("{name}", c.name), description: c.desc, items: tools.map((t) => ({ slug: t.slug, name: toolMsg(m, t.slug).name })) }),
+    breadcrumbNode([
+      [m.ui.allTools, pageUrl(locale, "")],
+      [c.name, pageUrl(locale, `c/${category}/`)],
+    ]),
+    websiteNode(locale),
+    orgNode(),
+  );
 
   const perks = [
     { icon: Gift, label: m.ui.perkFree },
@@ -83,7 +67,7 @@ export default async function CategoryPage({ params }: P) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="flex items-center gap-1.5 pt-6 text-[13px] text-text-secondary" aria-label={m.ui.allTools}>
         <Link href={`/${locale}/`} prefetch={false} className="hover:text-text-primary">
           {m.ui.allTools}

@@ -1,5 +1,8 @@
 "use client";
-// Ambient sound engine: every sound is synthesized live with Web Audio (no files, nothing downloaded).
+// Ambient sound engine. Noise, fan, light rain, heartbeat and binaural are synthesized live with Web Audio;
+// the other sounds are CC0 recordings (samples.ts) fetched the first time they are turned on and looped
+// gaplessly from a decoded AudioBuffer. Recorded sounds that also have a synth keep it as the fallback when
+// the file cannot be fetched or decoded (offline and not cached yet).
 // Loaded with a dynamic import only when a mixer is used. One shared AudioContext (./audio.ts).
 //
 // Graph:  voice.out -> drift (slow "animate" gain) -> level (user volume) -> master -> limiter -> destination
@@ -9,6 +12,7 @@
 // 250 ms timer with a 2 s horizon, which survives background-tab timer throttling (1 tick per second).
 import { getCtx, peekCtx } from "./audio";
 import { BANDS, SOUNDS, type Band, type Levels, type SoundId } from "./sounds";
+import { SAMPLE_BASE, SAMPLES, sampleUrl, type Sample } from "./samples";
 
 type Voice = { out: AudioNode; stop: () => void; tick?: (now: number, until: number) => void; setBand?: (b: Band) => void };
 type Slot = { id: SoundId; voice: Voice; drift: GainNode; level: GainNode; driftNext: number; kill?: ReturnType<typeof setTimeout> };
@@ -549,7 +553,8 @@ const binaural: Build = (ctx) => {
   return { out, stop, setBand: (bd) => r.frequency.setTargetAtTime(base + BANDS[bd], ctx.currentTime, 0.3) };
 };
 
-const BUILD: Record<SoundId, Build> = {
+/** Synthesized voices. Recorded sounds listed here are also the offline fallback for their recording. */
+const BUILD: Partial<Record<SoundId, Build>> = {
   white: noiseVoice("white"),
   pink: noiseVoice("pink"),
   brown: noiseVoice("brown"),
@@ -565,9 +570,87 @@ const BUILD: Record<SoundId, Build> = {
   binaural,
 };
 
+/* ---------- Recordings ---------- */
+
+/** Pick the format once: WebM/Opus where the browser says it can play it, else MP3 (older Safari). */
+let fmt: "webm" | "mp3" | null = null;
+function format(): "webm" | "mp3" {
+  if (!fmt) {
+    try {
+      fmt = document.createElement("audio").canPlayType('audio/webm; codecs="opus"') ? "webm" : "mp3";
+    } catch {
+      fmt = "mp3";
+    }
+  }
+  return fmt;
+}
+const fetched = new Map<SoundId, Promise<ArrayBuffer>>();
+const decoded = new Map<SoundId, AudioBuffer>();
+async function get(url: string): Promise<ArrayBuffer> {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(String(r.status));
+  return r.arrayBuffer();
+}
+/** Start downloading a recording (no AudioContext needed). Retries after a failure. */
+function prefetch(id: SoundId): Promise<ArrayBuffer> | undefined {
+  const smp = SAMPLES[id];
+  if (!smp) return;
+  let p = fetched.get(id);
+  if (!p) {
+    p = get(sampleUrl(smp, format()));
+    p.catch(() => fetched.delete(id));
+    fetched.set(id, p);
+  }
+  return p;
+}
+/** Fetch + decode. If the preferred format does not decode (Safari with partial Opus support), fall back to MP3. */
+async function loadSample(ctx: AudioContext, id: SoundId, smp: Sample): Promise<AudioBuffer> {
+  const hit = decoded.get(id);
+  if (hit && hit.sampleRate === ctx.sampleRate) return hit;
+  let buf: AudioBuffer;
+  try {
+    buf = await ctx.decodeAudioData(await prefetch(id)!);
+  } catch (e) {
+    if (format() !== "webm") throw e;
+    buf = await ctx.decodeAudioData(await get(sampleUrl(smp, "mp3")));
+  }
+  decoded.set(id, buf);
+  return buf;
+}
+
+/** A recorded loop. The file holds 0.5 s of the loop's tail, the loop, then 0.5 s of its head, so looping
+ *  [start, end) is seamless even if the decoder adds or trims a little priming at the start. */
+function sampleVoice(ctx: AudioContext, buf: AudioBuffer, smp: Sample): Voice {
+  const s = ctx.createBufferSource();
+  s.buffer = buf;
+  s.loop = true;
+  s.loopStart = smp.start;
+  s.loopEnd = smp.end;
+  const out = gain(ctx, SAMPLE_BASE * Math.pow(10, smp.trim / 20));
+  s.connect(out);
+  s.start(ctx.currentTime + 0.01, smp.start + Math.random() * (smp.end - smp.start));
+  return {
+    out,
+    stop() {
+      try {
+        s.stop();
+      } catch {}
+      s.disconnect();
+      out.disconnect();
+    },
+  };
+}
+
 /* ---------- Engine ---------- */
 
-export type AmbientState = { playing: boolean; sleepEnd: number | null };
+export type AmbientState = {
+  playing: boolean;
+  sleepEnd: number | null;
+  /** Recordings being downloaded or decoded. */
+  loading: SoundId[];
+  /** Recordings that failed to load; the synth is used instead where one exists. */
+  failed: SoundId[];
+};
 
 class Ambient {
   private master: GainNode | null = null;
@@ -580,7 +663,9 @@ class Ambient {
   private sleepTimer: ReturnType<typeof setTimeout> | null = null;
   private subs = new Set<() => void>();
   private title = "Ambient mix";
-  state: AmbientState = { playing: false, sleepEnd: null };
+  private loading = new Set<SoundId>();
+  private failed = new Set<SoundId>();
+  state: AmbientState = { playing: false, sleepEnd: null, loading: [], failed: [] };
 
   subscribe = (cb: () => void) => {
     this.subs.add(cb);
@@ -604,7 +689,20 @@ class Ambient {
       lim.ratio.value = 6;
       lim.attack.value = 0.01;
       lim.release.value = 0.3;
-      lim.connect(ctx.destination);
+      // The compressor is too slow for sharp transients (campfire snaps, tent raindrops at full volume), so a
+      // soft clipper follows: linear up to 0.8, then a tanh knee toward 1.0, for inputs up to +12 dBFS.
+      const pre = ctx.createGain();
+      pre.gain.value = 0.25;
+      const clip = ctx.createWaveShaper();
+      const curve = new Float32Array(4096);
+      for (let i = 0; i < curve.length; i++) {
+        const x = 4 * ((i / (curve.length - 1)) * 2 - 1);
+        const a = Math.abs(x);
+        curve[i] = Math.sign(x) * (a < 0.8 ? a : 0.8 + 0.2 * Math.tanh((a - 0.8) / 0.2));
+      }
+      clip.curve = curve;
+      clip.oversample = "2x";
+      lim.connect(pre).connect(clip).connect(ctx.destination);
       this.master = ctx.createGain();
       this.master.gain.value = 0;
       this.master.connect(lim);
@@ -651,9 +749,15 @@ class Ambient {
   }
 
   setLevels(l: Levels) {
+    const prev = this.levels;
     this.levels = { ...l };
+    // A recording turned on (even while paused) starts downloading now, so play is quick.
+    for (const id of SOUNDS) if ((l[id] ?? 0) > 0 && !((prev[id] ?? 0) > 0) && this.seen) void prefetch(id)?.catch(() => {});
+    this.seen = true;
     if (this.state.playing) this.sync();
   }
+  /** False until the first setLevels (the stored mix): restoring a mix does not download anything. */
+  private seen = false;
   setMaster(v: number) {
     this.vol = v / 100;
     const ctx = peekCtx();
@@ -721,7 +825,15 @@ class Ambient {
           if (s.kill) clearTimeout(s.kill), (s.kill = undefined);
           s.level.gain.setTargetAtTime(this.curve(v), ctx.currentTime, 0.08);
         } else {
-          const voice = BUILD[id](ctx, b);
+          const smp = SAMPLES[id];
+          const buf = smp && decoded.get(id);
+          let voice: Voice;
+          if (smp && buf && buf.sampleRate === ctx.sampleRate) voice = sampleVoice(ctx, buf, smp);
+          else if (smp && !this.failed.has(id)) {
+            this.load(ctx, id, smp);
+            continue;
+          } else if (BUILD[id]) voice = BUILD[id]!(ctx, b);
+          else continue;
           const drift = ctx.createGain();
           const level = ctx.createGain();
           level.gain.value = 0;
@@ -732,6 +844,30 @@ class Ambient {
         }
       } else if (s && !s.kill) this.drop(id, 700);
     }
+    this.publishLoads();
+  }
+
+  /** Download + decode a recording, then build its voice if it is still wanted. A failure marks it failed
+   *  (synth fallback where one exists); turning the sound off and on again retries. */
+  private load(ctx: AudioContext, id: SoundId, smp: Sample) {
+    if (this.loading.has(id)) return;
+    this.loading.add(id);
+    loadSample(ctx, id, smp)
+      .catch(() => {
+        this.failed.add(id);
+      })
+      .finally(() => {
+        this.loading.delete(id);
+        if (this.state.playing) this.sync();
+        else this.publishLoads();
+      });
+  }
+  private publishLoads() {
+    // Forget failures for sounds that are off, so the next switch-on tries the recording again.
+    for (const id of this.failed) if (!((this.levels[id] ?? 0) > 0)) this.failed.delete(id);
+    const loading = SOUNDS.filter((id) => this.loading.has(id) && (this.levels[id] ?? 0) > 0);
+    const failed = SOUNDS.filter((id) => this.failed.has(id));
+    if (loading.join() !== this.state.loading.join() || failed.join() !== this.state.failed.join()) this.emit({ loading, failed });
   }
 
   private drop(id: SoundId, ms: number) {

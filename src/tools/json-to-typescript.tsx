@@ -32,7 +32,7 @@ export default function JsonToTypescript({ t, c }: ToolProps) {
   const [optional, setOptional] = useState(true);
   const [unknownForEmpty, setUnknown] = useState(true);
   return (
-    <TextIO
+    <TextIO jsonFix
       t={t}
       c={c}
       accept=".json,application/json,text/plain"

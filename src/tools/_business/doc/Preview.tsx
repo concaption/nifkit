@@ -20,7 +20,9 @@ export function partyLines(s: string) {
   return s.split(/\r?\n/).map((l) => l.trimEnd());
 }
 
-export const Preview = forwardRef<HTMLDivElement, { cfg: DocConfig; s: DocState; t: Record<string, string> }>(function Preview({ cfg, s, t }, ref) {
+export const Preview = forwardRef<HTMLDivElement, { cfg: DocConfig; s: DocState; t: Record<string, string>; dir?: "ltr" | "rtl" }>(function Preview({ cfg, s, t, dir = "ltr" }, ref) {
+  // Letter spacing breaks Arabic joining, so it is only used left-to-right.
+  const ls = (v: number) => (dir === "rtl" ? 0 : v);
   const tot = totals(cfg, s);
   const page = PAGE[s.paper];
   const m = (x: number) => money(x, s.currency);
@@ -54,8 +56,8 @@ export const Preview = forwardRef<HTMLDivElement, { cfg: DocConfig; s: DocState;
   const row = (label: string, v: string, strong = false) => (
     <tr key={label}>
       <td style={{ padding: "4px 0", color: strong ? ink : soft, fontWeight: strong ? 700 : 400 }}>{label}</td>
-      <td style={{ padding: "4px 0", textAlign: "end", fontWeight: strong ? 700 : 400, color: ink, whiteSpace: "nowrap" }} dir="ltr">
-        {v}
+      <td style={{ padding: "4px 0", textAlign: "end", fontWeight: strong ? 700 : 400, color: ink, whiteSpace: "nowrap" }}>
+        <span dir="ltr">{v}</span>
       </td>
     </tr>
   );
@@ -64,19 +66,21 @@ export const Preview = forwardRef<HTMLDivElement, { cfg: DocConfig; s: DocState;
   return (
     <div
       ref={ref}
-      dir="auto"
-      style={{ width: page.w, minHeight: page.h, boxSizing: "border-box", padding: 56, background: "#ffffff", color: ink, fontFamily: "Helvetica, Arial, 'Segoe UI', sans-serif", fontSize: 13, lineHeight: 1.45 }}
+      dir={dir}
+      style={{ width: page.w, minHeight: page.h, boxSizing: "border-box", padding: 56, background: "#ffffff", color: ink, fontFamily: "Helvetica, Arial, 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', Tahoma, sans-serif", fontSize: 13, lineHeight: 1.45 }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 24 }}>
         <div style={{ minWidth: 0 }}>{s.logo ? <img src={s.logo} alt="" style={{ maxHeight: 72, maxWidth: 220, objectFit: "contain", display: "block" }} /> : null}</div>
         <div style={{ textAlign: "end" }}>
-          <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: 0.5, color: accent, textTransform: "uppercase" }}>{s.title}</div>
+          <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: ls(0.5), color: accent, textTransform: "uppercase" }}>{s.title}</div>
           <table style={{ marginTop: 8, marginInlineStart: "auto", borderCollapse: "collapse", fontSize: 12 }}>
             <tbody>
               {metaRows.map((f) => (
                 <tr key={f.key}>
                   <td style={{ padding: "2px 0", paddingInlineEnd: 16, color: soft }}>{t["m_" + f.key]}</td>
-                  <td style={{ padding: "2px 0", textAlign: "end", fontWeight: f.key === "number" ? 700 : 400 }}>{f.type === "date" ? fmtDate(s.meta[f.key]) : s.meta[f.key]}</td>
+                  <td style={{ padding: "2px 0", textAlign: "end", fontWeight: f.key === "number" ? 700 : 400 }}>
+                    {f.type === "date" || f.key === "number" ? <span dir="ltr">{f.type === "date" ? fmtDate(s.meta[f.key]) : s.meta[f.key]}</span> : s.meta[f.key]}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -91,7 +95,7 @@ export const Preview = forwardRef<HTMLDivElement, { cfg: DocConfig; s: DocState;
           const lines = partyLines(text);
           return (
             <div key={p} style={{ flex: "1 1 0", minWidth: 180 }}>
-              <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 0.6, color: faint, marginBottom: 4 }}>{t[p + "Label"]}</div>
+              <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: ls(0.6), color: faint, marginBottom: 4 }}>{t[p + "Label"]}</div>
               <div style={{ fontWeight: 700 }}>{lines[0]}</div>
               {lines.slice(1).map((l, i) => (
                 <div key={i} style={{ color: soft }}>
@@ -107,7 +111,7 @@ export const Preview = forwardRef<HTMLDivElement, { cfg: DocConfig; s: DocState;
         <thead>
           <tr style={{ borderBottom: `2px solid ${accent}` }}>
             {cols.map((c) => (
-              <th key={c} style={cell(c, { fontSize: 11, textTransform: "uppercase", letterSpacing: 0.5, color: soft, fontWeight: 700 })}>
+              <th key={c} style={cell(c, { fontSize: 11, textTransform: "uppercase", letterSpacing: ls(0.5), color: soft, fontWeight: 700 })}>
                 {colLabel(t, c)}
               </th>
             ))}
@@ -117,8 +121,8 @@ export const Preview = forwardRef<HTMLDivElement, { cfg: DocConfig; s: DocState;
           {items.map((it) => (
             <tr key={it.id} style={{ borderBottom: `1px solid ${line}` }}>
               {cols.map((c) => (
-                <td key={c} style={cell(c)} dir={numeric(c) ? "ltr" : undefined}>
-                  {value(c, it)}
+                <td key={c} style={cell(c)}>
+                  {numeric(c) || c === "date" ? <span dir="ltr">{value(c, it)}</span> : value(c, it)}
                 </td>
               ))}
             </tr>
@@ -165,7 +169,7 @@ export const Preview = forwardRef<HTMLDivElement, { cfg: DocConfig; s: DocState;
       ].map(([label, text]) =>
         text.trim() ? (
           <div key={label} style={{ marginTop: 28 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 0.6, color: faint, marginBottom: 4 }}>{label}</div>
+            <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: ls(0.6), color: faint, marginBottom: 4 }}>{label}</div>
             <div style={{ whiteSpace: "pre-wrap", color: soft }}>{text}</div>
           </div>
         ) : null,

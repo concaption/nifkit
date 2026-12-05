@@ -6,6 +6,12 @@ const tools: string[] = [
   "brown-noise",
   "rain-sounds",
   "white-noise-for-babies",
+  "flashcards",
+  "habit-tracker",
+  "breathing-exercise",
+  "eisenhower-matrix",
+  "study-planner",
+  "meditation-timer",
 ];
 
 export default tools;

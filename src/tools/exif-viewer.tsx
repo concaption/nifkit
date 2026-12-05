@@ -9,6 +9,7 @@ import { samplePhoto } from "./_security/sample";
 import { baseName, DownloadButton, FileDrop, fmt, formatBytes, type ToolProps } from "./kit";
 import { readMeta, type Meta } from "./_security/meta";
 import { pretty } from "./_security/exif-format";
+import { fileBitmap } from "./kit-image";
 
 type Info = { file: File; meta: Meta; url: string; w: number; h: number };
 type Finding = { key: string; icon: typeof MapPin; level: "high" | "medium" | "low"; title: string; value: string; link?: string };
@@ -38,7 +39,7 @@ export default function ExifViewer({ t, c }: ToolProps) {
       let w = 0,
         h = 0;
       try {
-        const bm = await createImageBitmap(f);
+        const bm = await fileBitmap(f);
         [w, h] = [bm.width, bm.height];
         bm.close();
       } catch {

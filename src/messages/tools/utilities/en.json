@@ -134,7 +134,16 @@
       "u_yr": "Year (365.25 days)",
       "u_dec": "Decade",
       "u_cent": "Century",
-      "u_mps": "Metres per second"
+      "u_mps": "Metres per second",
+      "u_nibble": "Nibble",
+      "u_Tbit": "Terabit",
+      "u_Pbit": "Petabit",
+      "u_Kibit": "Kibibit",
+      "u_Mibit": "Mebibit",
+      "u_Gibit": "Gibibit",
+      "u_Tibit": "Tebibit",
+      "u_Pibit": "Pebibit",
+      "u_fortnight": "Fortnight"
     }
   },
   "percentage-calculator": {
@@ -647,7 +656,15 @@
       "u_MiB": "Mebibyte",
       "u_GiB": "Gibibyte",
       "u_TiB": "Tebibyte",
-      "u_PiB": "Pebibyte"
+      "u_PiB": "Pebibyte",
+      "u_nibble": "Nibble",
+      "u_Tbit": "Terabit",
+      "u_Pbit": "Petabit",
+      "u_Kibit": "Kibibit",
+      "u_Mibit": "Mebibit",
+      "u_Gibit": "Gibibit",
+      "u_Tibit": "Tebibit",
+      "u_Pibit": "Pebibit"
     }
   },
   "sip-calculator": {

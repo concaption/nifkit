@@ -1,31 +1,27 @@
-// Draws a document as a real PDF with pdf-lib (loaded on demand). Standard fonts only, so text
-// outside Latin-1/Windows-1252 is replaced with "?" and reported (the print fallback handles any script).
-import type { PDFFont, PDFPage, RGB } from "pdf-lib";
-import { fmtDate, fmtQty, filled, lineAmount, lineQty, money, num, totals, type Col, type DocConfig, type DocState } from "./model";
+// Draws a document as a real PDF with pdf-lib (loaded on demand). Latin-1 documents use the built-in Helvetica;
+// anything else embeds Noto fonts for the scripts used and shapes the text (see text.ts). Right-to-left
+// documents mirror the layout: every x below is measured from the start edge and flipped by X().
+import type { PDFPage, RGB } from "pdf-lib";
+import { browserSource, fontPlan, latin1, type FontSource } from "./fonts";
+import { docText, fmtDate, fmtQty, filled, lineAmount, lineQty, money, num, totals, type Col, type DocConfig, type DocState } from "./model";
+import type { Dir, TextEngine } from "./text";
 
-const EXTRA = "€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ";
-function encodable(ch: string) {
-  const c = ch.codePointAt(0)!;
-  return (c >= 32 && c <= 126) || (c >= 160 && c <= 255) || EXTRA.includes(ch);
-}
+export type PdfOptions = { dir?: Dir; source?: FontSource; onFonts?: (done: number, total: number) => void };
+export type PdfResult = { bytes: Uint8Array; lossy: boolean; degraded: boolean };
 
-export async function renderPdf(cfg: DocConfig, s: DocState, t: Record<string, string>): Promise<{ bytes: Uint8Array; lossy: boolean }> {
-  const { PDFDocument, StandardFonts, rgb } = await import("pdf-lib");
+export async function renderPdf(cfg: DocConfig, s: DocState, t: Record<string, string>, opts: PdfOptions = {}): Promise<PdfResult> {
+  const { PDFDocument, ReadingDirection, rgb } = await import("pdf-lib");
+  const { standardEngine, unicodeEngine } = await import("./text");
   const doc = await PDFDocument.create();
   doc.setTitle(`${s.title} ${s.meta.number ?? ""}`.trim());
   doc.setCreator("Nifkit");
   doc.setProducer("Nifkit");
-  const reg = await doc.embedFont(StandardFonts.Helvetica);
-  const bold = await doc.embedFont(StandardFonts.HelveticaBold);
-  let lossy = false;
-  const safe = (x: string) =>
-    [...x.replace(/\t/g, "    ").replace(/\u00a0|\u202f/g, " ")]
-      .map((ch) => {
-        if (encodable(ch)) return ch;
-        lossy = true;
-        return "?";
-      })
-      .join("");
+  const dir: Dir = opts.dir ?? "ltr";
+  const rtl = dir === "rtl";
+  if (rtl) doc.catalog.getOrCreateViewerPreferences().setReadingDirection(ReadingDirection.R2L);
+  const plan = fontPlan(docText(cfg, s, t));
+  const eng: TextEngine = plan ? await unicodeEngine(doc, plan, opts.source ?? browserSource, opts.onFonts) : await standardEngine(doc);
+
   const hex = (h: string): RGB => {
     const m = /^#?([0-9a-f]{6})$/i.exec(h);
     const n = m ? parseInt(m[1], 16) : 0x111827;
@@ -36,47 +32,53 @@ export async function renderPdf(cfg: DocConfig, s: DocState, t: Record<string, s
     faint = hex("#9ca3af"),
     line = hex("#e5e7eb"),
     accent = hex(s.accent || "#111827");
-  // Money: use the symbol when the font has it, else the ISO code.
+  // Money: with the built-in font use the symbol only when it can be drawn, else the ISO code.
   const m = (x: number) => {
     const a = money(x, s.currency);
-    return [...a].every((ch) => encodable(ch) || ch === "\u00a0" || ch === "\u202f") ? safe(a) : safe(money(x, s.currency, false));
+    return plan || [...a].every(latin1) ? a : money(x, s.currency, false);
   };
 
   const [W, H] = s.paper === "letter" ? [612, 792] : [595.28, 841.89];
   const M = 42;
+  /** Start-relative x to page x. */
+  const X = (lx: number) => (rtl ? W - lx : lx);
   let page: PDFPage = doc.addPage([W, H]);
   let y = H - M;
 
-  const width = (txt: string, f: PDFFont, size: number) => f.widthOfTextAtSize(txt, size);
-  const text = (txt: string, x: number, yy: number, o: { f?: PDFFont; size?: number; color?: RGB; align?: "start" | "end" } = {}) => {
-    const f = o.f ?? reg,
-      size = o.size ?? 9.5;
-    const v = safe(txt);
-    const xx = o.align === "end" ? x - width(v, f, size) : x;
-    page.drawText(v, { x: xx, y: yy, size, font: f, color: o.color ?? ink });
+  type TextOpts = { bold?: boolean; size?: number; color?: RGB; align?: "start" | "end"; ltr?: boolean };
+  const width = (txt: string, bold: boolean, size: number, ltr = false) => eng.width(eng.prepare(txt), size, bold, ltr ? "ltr" : dir);
+  /** Draw at a start-relative x; "end" aligns the text's end edge there. `ltr` keeps numbers left-to-right. */
+  const text = (txt: string, lx: number, yy: number, o: TextOpts = {}) => {
+    const v = eng.prepare(txt);
+    if (!v) return;
+    const right = (o.align === "end") !== rtl;
+    eng.draw(page, v, X(lx), yy, { bold: o.bold, size: o.size ?? 9.5, color: o.color ?? ink, align: right ? "right" : "left", dir: o.ltr ? "ltr" : dir });
   };
-  const wrap = (txt: string, f: PDFFont, size: number, max: number): string[] => {
+  const hline = (lx1: number, lx2: number, yy: number, thickness: number, color: RGB) => page.drawLine({ start: { x: X(lx1), y: yy }, end: { x: X(lx2), y: yy }, thickness, color });
+  const wrap = (txt: string, bold: boolean, size: number, max: number): string[] => {
     const out: string[] = [];
-    for (const para of txt.split(/\r?\n/).map(safe)) {
+    for (const para of eng.prepare(txt).split(/\n/)) {
       if (!para) {
         out.push("");
         continue;
       }
+      const w = (x: string) => eng.width(x, size, bold, dir);
       let cur = "";
       for (const word of para.split(/(\s+)/)) {
         if (!word) continue;
-        if (width(cur + word, f, size) <= max) {
+        if (w(cur + word) <= max) {
           cur += word;
           continue;
         }
         if (cur.trim()) out.push(cur.trimEnd());
         cur = /^\s+$/.test(word) ? "" : word;
-        // A single word longer than the line: hard-break it.
-        while (width(cur, f, size) > max && cur.length > 1) {
-          let k = cur.length - 1;
-          while (k > 1 && width(cur.slice(0, k), f, size) > max) k--;
-          out.push(cur.slice(0, k));
-          cur = cur.slice(k);
+        // A single word longer than the line: hard-break it (by code point).
+        while (w(cur) > max && [...cur].length > 1) {
+          const cps = [...cur];
+          let k = cps.length - 1;
+          while (k > 1 && w(cps.slice(0, k).join("")) > max) k--;
+          out.push(cps.slice(0, k).join(""));
+          cur = cps.slice(k).join("");
         }
       }
       out.push(cur.trimEnd());
@@ -91,7 +93,7 @@ export async function renderPdf(cfg: DocConfig, s: DocState, t: Record<string, s
     if (y - h < M + 14) newPage();
   };
 
-  // Header: logo at start, title + meta at end.
+  // Header: logo at the start edge, title + meta at the end edge.
   let logoBottom = y;
   if (s.logo.startsWith("data:image/png")) {
     try {
@@ -99,18 +101,18 @@ export async function renderPdf(cfg: DocConfig, s: DocState, t: Record<string, s
       const sc = Math.min(170 / img.width, 56 / img.height, 1);
       const w = img.width * sc,
         h = img.height * sc;
-      page.drawImage(img, { x: M, y: y - h, width: w, height: h });
+      page.drawImage(img, { x: rtl ? W - M - w : M, y: y - h, width: w, height: h });
       logoBottom = y - h;
     } catch {
       /* skip a broken logo */
     }
   }
-  text(s.title.toUpperCase(), W - M, y - 20, { f: bold, size: 20, color: accent, align: "end" });
+  text(s.title.toUpperCase(), W - M, y - 20, { bold: true, size: 20, color: accent, align: "end" });
   let my = y - 40;
   const meta = cfg.meta.filter((f) => (s.meta[f.key] ?? "").trim()).map((f) => [t["m_" + f.key], f.type === "date" ? fmtDate(s.meta[f.key]) : s.meta[f.key], f.key] as const);
-  const valW = Math.max(0, ...meta.map(([, v, k]) => width(safe(v), k === "number" ? bold : reg, 9)));
+  const valW = Math.max(0, ...meta.map(([, v, k]) => width(v, k === "number", 9)));
   for (const [label, v, k] of meta) {
-    text(v, W - M, my, { size: 9, f: k === "number" ? bold : reg, align: "end" });
+    text(v, W - M, my, { size: 9, bold: k === "number", align: "end" });
     text(label, W - M - valW - 14, my, { size: 9, color: soft, align: "end" });
     my -= 14;
   }
@@ -125,11 +127,11 @@ export async function renderPdf(cfg: DocConfig, s: DocState, t: Record<string, s
     parties.forEach(([p, v], i) => {
       const x = M + i * (colW + gap);
       let yy = y;
-      text((t[p + "Label"] ?? "").toUpperCase(), x, yy, { f: bold, size: 7.5, color: faint });
+      text((t[p + "Label"] ?? "").toUpperCase(), x, yy, { bold: true, size: 7.5, color: faint });
       yy -= 14;
       v.split(/\r?\n/).forEach((raw, li) => {
-        for (const l of wrap(raw, li === 0 ? bold : reg, 9.5, colW)) {
-          text(l, x, yy, { f: li === 0 ? bold : reg, color: li === 0 ? ink : soft });
+        for (const l of wrap(raw, li === 0, 9.5, colW)) {
+          text(l, x, yy, { bold: li === 0, color: li === 0 ? ink : soft });
           yy -= 13;
         }
       });
@@ -151,11 +153,11 @@ export async function renderPdf(cfg: DocConfig, s: DocState, t: Record<string, s
     let x = M;
     for (const c of cols) {
       const label = (t["col_" + c] ?? c).toUpperCase();
-      text(label, isNum(c) ? x + cw(c) - pad : x + pad, y - 10, { f: bold, size: 7.5, color: soft, align: isNum(c) ? "end" : "start" });
+      text(label, isNum(c) ? x + cw(c) - pad : x + pad, y - 10, { bold: true, size: 7.5, color: soft, align: isNum(c) ? "end" : "start" });
       x += cw(c);
     }
     y -= 16;
-    page.drawLine({ start: { x: M, y }, end: { x: W - M, y }, thickness: 1.5, color: accent });
+    hline(M, W - M, y, 1.5, accent);
     y -= 4;
   };
   header();
@@ -163,7 +165,7 @@ export async function renderPdf(cfg: DocConfig, s: DocState, t: Record<string, s
   const cellText = (c: Col, it: (typeof items)[number]) =>
     c === "qty" ? fmtQty(lineQty(cfg, it)) : c === "shipped" ? it.shipped : c === "rate" ? (it.rate.trim() ? m(num(it.rate)) : "") : c === "amount" ? m(lineAmount(cfg, it)) : c === "date" ? fmtDate(it.date) : it[c];
   for (const it of items) {
-    const lines = cols.map((c) => (isNum(c) ? [safe(cellText(c, it))] : wrap(cellText(c, it), reg, 9.5, cw(c) - 2 * pad)));
+    const lines = cols.map((c) => (isNum(c) ? [eng.prepare(cellText(c, it))] : wrap(cellText(c, it), false, 9.5, cw(c) - 2 * pad)));
     const rowH = Math.max(...lines.map((l) => l.length)) * 12.5 + 10;
     if (y - rowH < M + 14) {
       newPage();
@@ -171,18 +173,18 @@ export async function renderPdf(cfg: DocConfig, s: DocState, t: Record<string, s
     }
     let x = M;
     cols.forEach((c, i) => {
-      lines[i].forEach((l, li) => text(l, isNum(c) ? x + cw(c) - pad : x + pad, y - 13 - li * 12.5, { align: isNum(c) ? "end" : "start" }));
+      lines[i].forEach((l, li) => text(l, isNum(c) ? x + cw(c) - pad : x + pad, y - 13 - li * 12.5, { align: isNum(c) ? "end" : "start", ltr: isNum(c) || c === "date" }));
       x += cw(c);
     });
     y -= rowH;
-    page.drawLine({ start: { x: M, y }, end: { x: W - M, y }, thickness: 0.6, color: line });
+    hline(M, W - M, y, 0.6, line);
   }
   if (!items.length) {
     text(t.noItems, M + pad, y - 14, { color: faint });
     y -= 24;
   }
 
-  // Totals.
+  // Totals (at the end edge).
   const tot = totals(cfg, s);
   const rows: [string, string, boolean][] = [];
   if (cfg.prices) {
@@ -205,11 +207,11 @@ export async function renderPdf(cfg: DocConfig, s: DocState, t: Record<string, s
   const tx = W - M - 230;
   for (const [label, v, strong] of rows) {
     if (strong) {
-      page.drawLine({ start: { x: tx, y: y + 2 }, end: { x: W - M, y: y + 2 }, thickness: 0.6, color: line });
+      hline(tx, W - M, y + 2, 0.6, line);
       y -= 4;
     }
-    text(label, tx, y - 11, { f: strong ? bold : reg, size: strong ? 10.5 : 9.5, color: strong ? ink : soft });
-    text(v, W - M, y - 11, { f: strong ? bold : reg, size: strong ? 10.5 : 9.5, align: "end" });
+    text(label, tx, y - 11, { bold: strong, size: strong ? 10.5 : 9.5, color: strong ? ink : soft });
+    text(v, W - M, y - 11, { bold: strong, size: strong ? 10.5 : 9.5, align: "end", ltr: true });
     y -= 17;
   }
 
@@ -221,9 +223,9 @@ export async function renderPdf(cfg: DocConfig, s: DocState, t: Record<string, s
     if (!body.trim()) continue;
     y -= 14;
     ensure(30);
-    text(label.toUpperCase(), M, y - 8, { f: bold, size: 7.5, color: faint });
+    text(label.toUpperCase(), M, y - 8, { bold: true, size: 7.5, color: faint });
     y -= 20;
-    for (const l of wrap(body, reg, 9.5, W - 2 * M)) {
+    for (const l of wrap(body, false, 9.5, W - 2 * M)) {
       ensure(13);
       text(l, M, y - 2, { color: soft });
       y -= 13;
@@ -238,7 +240,7 @@ export async function renderPdf(cfg: DocConfig, s: DocState, t: Record<string, s
       sw = (W - 2 * M - gap * (cfg.signatures.length - 1)) / cfg.signatures.length;
     cfg.signatures.forEach((k, i) => {
       const x = M + i * (sw + gap);
-      page.drawLine({ start: { x, y }, end: { x: x + sw, y }, thickness: 0.8, color: soft });
+      hline(x, x + sw, y, 0.8, soft);
       text(t["sig_" + k] ?? k, x, y - 12, { size: 8.5, color: soft });
     });
   }
@@ -246,10 +248,10 @@ export async function renderPdf(cfg: DocConfig, s: DocState, t: Record<string, s
   const pages = doc.getPages();
   if (pages.length > 1)
     pages.forEach((p, i) => {
-      const label = `${i + 1} / ${pages.length}`;
-      p.drawText(label, { x: W - M - reg.widthOfTextAtSize(label, 8), y: M - 18, size: 8, font: reg, color: faint });
+      page = p;
+      text(`${i + 1} / ${pages.length}`, W - M, M - 18, { size: 8, color: faint, align: "end", ltr: true });
     });
-  return { bytes: await doc.save(), lossy };
+  return { bytes: await doc.save(), lossy: eng.lossy, degraded: eng.degraded };
 }
 
 /** Print the preview node in a hidden iframe (the browser's "Save as PDF" handles every script). */

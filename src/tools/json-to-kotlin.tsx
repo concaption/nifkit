@@ -15,7 +15,7 @@ export default function JsonToKotlin({ t, c }: ToolProps) {
   const [annotateAll, setAnnotateAll] = useState(false);
   const [allRequired, setAllRequired] = useState(false);
   return (
-    <CodeIO
+    <CodeIO jsonFix
       t={t}
       c={c}
       sample={JSON_SAMPLE}

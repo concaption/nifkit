@@ -10,12 +10,19 @@ import { cn } from "@/lib/utils";
 import { parseNum, plain, sig } from "./num";
 import { GROUPS, convert } from "./units";
 import { ModeSwitch, Num } from "./ui";
+import { useUnitPreset } from "@/lib/unit-preset";
 
 export function Converter({ groups, t, c, initial = "1" }: { groups: string[]; t: Record<string, string>; c: Common; initial?: string }) {
-  const [gid, setGid] = useState(groups[0]);
+  // ?from=&to= (or a unit-pair page preset) picks the first group that has both units, else the one with either.
+  const has = (k: string, id: string) => GROUPS[k].units.some((u) => u.id === id);
+  const preset = useUnitPreset((id) => groups.some((k) => has(k, id)));
+  const [gid, setGid] = useState(() => {
+    const { from: a, to: b } = preset;
+    return groups.find((k) => (!a || has(k, a)) && (!b || has(k, b))) ?? groups.find((k) => (a && has(k, a)) || (b && has(k, b))) ?? groups[0];
+  });
   const g = GROUPS[gid];
-  const [from, setFrom] = useState(g.from);
-  const [to, setTo] = useState(g.to);
+  const [from, setFrom] = useState(() => (preset.from && has(gid, preset.from) ? preset.from : g.from));
+  const [to, setTo] = useState(() => (preset.to && has(gid, preset.to) && preset.to !== from ? preset.to : g.to));
   const [val, setVal] = useState(initial);
   const ids = g.units.map((u) => u.id);
   const f = ids.includes(from) ? from : g.from;

@@ -10,8 +10,9 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
 import { cn } from "@/lib/utils";
-import { Check, ErrorText, Field, Panel, Segmented, download, fmt, type ToolProps } from "../../kit";
-import { addDays, blankItem, currencyOptions, guessCurrency, isoToday, lineAmount, money, nextNumber, totals, type Col, type DocConfig, type DocState, type Item } from "./model";
+import { Check, ErrorText, Field, Panel, Segmented, download, fmt, formatBytes, type ToolProps } from "../../kit";
+import { addDays, blankItem, currencyOptions, docText, guessCurrency, isoToday, lineAmount, money, nextNumber, resolveDir, totals, type Col, type DocConfig, type DocState, type Item } from "./model";
+import { fontPlan, planCached } from "./fonts";
 import { PAGE, Preview, colLabel } from "./Preview";
 import { parseTimesheet } from "./timesheet";
 import { Num } from "../ui";
@@ -42,6 +43,7 @@ function makeDefault(cfg: DocConfig, t: Record<string, string>): DocState {
     accent: "#111827",
     paper: typeof navigator !== "undefined" && /^en-(US|CA)|^es-(MX|US)/.test(navigator.language) ? "letter" : "a4",
     defaultRate: "",
+    dir: "auto",
   };
 }
 
@@ -107,6 +109,25 @@ export default function DocumentTool({ t, c, cfg }: ToolProps & { cfg: DocConfig
   const logoInput = useRef<HTMLInputElement>(null);
   const jsonInput = useRef<HTMLInputElement>(null);
   const [scale, setScale] = useState(0.5);
+  const [fontStep, setFontStep] = useState<string | null>(null);
+  const [uiRtl, setUiRtl] = useState(false);
+  useEffect(() => setUiRtl(document.documentElement.dir === "rtl"), []);
+  const dir = resolveDir(s, uiRtl);
+  // Fonts the PDF needs beyond the built-in Helvetica (non-Latin scripts, the rupee sign...), and whether
+  // this browser already has them.
+  const plan = useMemo(() => fontPlan(docText(cfg, s, t)), [cfg, s, t]);
+  const planKey = plan?.families.join(",") ?? "";
+  const [cached, setCached] = useState<string | null>(null);
+  useEffect(() => {
+    if (!plan) return;
+    let live = true;
+    planCached(plan).then((ok) => live && ok && setCached(planKey));
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [planKey]);
+  const fontNote = plan && cached !== planKey ? fmt(t.fontNote, { size: formatBytes(plan.bytes) }) : null;
   const [pageH, setPageH] = useState(PAGE.a4.h);
   const currencies = useMemo(currencyOptions, []);
   const tot = totals(cfg, s);
@@ -167,13 +188,20 @@ export default function DocumentTool({ t, c, cfg }: ToolProps & { cfg: DocConfig
     setNote(null);
     try {
       const { renderPdf } = await import("./pdf");
-      const { bytes, lossy } = await renderPdf(cfg, s, t);
+      if (fontNote && plan) setFontStep(fmt(t.fontLoading, { size: formatBytes(plan.bytes) }));
+      const { bytes, lossy, degraded } = await renderPdf(cfg, s, t, {
+        dir,
+        onFonts: (done, total) => plan && setFontStep(`${fmt(t.fontLoading, { size: formatBytes(plan.bytes) })} ${done}/${total}`),
+      });
       download(new Blob([bytes as BlobPart], { type: "application/pdf" }), `${fileBase}.pdf`);
-      if (lossy) setNote(t.pdfLossy);
+      if (plan) setCached(planKey);
+      const notes = [degraded ? t.pdfShaping : "", lossy ? t.pdfLossy : ""].filter(Boolean);
+      if (notes.length) setNote(notes.join(" "));
     } catch (e) {
       setErr(e instanceof Error ? e.message : c.error);
     } finally {
       setBusy(false);
+      setFontStep(null);
     }
   };
   const print = async () => {
@@ -312,6 +340,7 @@ export default function DocumentTool({ t, c, cfg }: ToolProps & { cfg: DocConfig
             }}
           />
         </div>
+        {(fontStep || fontNote) && <p className="basis-full text-xs text-text-secondary" aria-live="polite">{fontStep ?? fontNote}</p>}
         <p className="basis-full text-xs text-text-tertiary">{t.autosaved}</p>
         <ErrorText msg={err} />
         {note && <p className="basis-full text-sm text-semantic-warning">{note}</p>}
@@ -355,6 +384,18 @@ export default function DocumentTool({ t, c, cfg }: ToolProps & { cfg: DocConfig
                   options={[
                     { value: "a4", label: "A4" },
                     { value: "letter", label: t.letter },
+                  ]}
+                />
+              </Field>
+              <Field label={t.dir}>
+                <Segmented
+                  value={s.dir ?? "auto"}
+                  onChange={(v) => set("dir", v)}
+                  label={t.dir}
+                  options={[
+                    { value: "auto", label: t.dirAuto },
+                    { value: "ltr", label: t.dirLtr },
+                    { value: "rtl", label: t.dirRtl },
                   ]}
                 />
               </Field>
@@ -533,7 +574,7 @@ export default function DocumentTool({ t, c, cfg }: ToolProps & { cfg: DocConfig
           </div>
           <div ref={boxRef} dir="ltr" aria-label={t.jumpPreview} className="scroll-mt-20 overflow-hidden rounded-2xl border border-border bg-surface-section shadow-card" style={{ height: pageH * scale }}>
             <div style={{ transform: `scale(${scale})`, transformOrigin: "top left", width: PAGE[s.paper].w }} dir="ltr">
-              <Preview ref={previewRef} cfg={cfg} s={s} t={t} />
+              <Preview ref={previewRef} cfg={cfg} s={s} t={t} dir={dir} />
             </div>
           </div>
         </div>

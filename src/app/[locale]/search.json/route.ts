@@ -3,6 +3,10 @@ import { LOCALE_CODES, type Locale } from "@/lib/i18n";
 import { getMessages, toolMsg } from "@/lib/messages";
 import { CATEGORIES, TOOLS } from "@/lib/tools";
 import { POPULAR_TAGS, TAGS, allTagsOf, tagCount, tagName } from "@/lib/tags";
+import { NOT_FOUND_UI } from "@/lib/not-found";
+import { UNIT_PAIRS, pairIn } from "@/lib/unit-pairs";
+import { englishName, pairText } from "@/lib/unit-pair-text";
+import type { PairEntry } from "@/lib/pair-index";
 
 export const dynamic = "force-static";
 export function generateStaticParams() {
@@ -22,5 +26,12 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
   // [id, name, English name, tool count]. Popular topic tags first, then attribute tags (offline, uses-web...).
   const categories = CATEGORIES.map((c) => [c, m.categories[c].name, locale === "en" ? "" : en.categories[c].name, TOOLS.filter((t) => t.category === c).length]);
   const tags = [...POPULAR_TAGS, ...TAGS.filter((id) => !POPULAR_TAGS.includes(id))].map((id) => [id, tagName(m, id), locale === "en" ? "" : tagName(en, id), tagCount(id)]);
-  return Response.json({ tools, categories, tags });
+  // The few UI strings the static 404 page needs (it is one HTML file for every language, so it reads them here).
+  const u = m.ui as unknown as Record<string, string>;
+  const ui = Object.fromEntries(NOT_FOUND_UI.map((k) => [k, u[k]]).filter(([, v]) => typeof v === "string"));
+  // Unit-pair pages are not tools (no category counts); the palette shows them nested under their converter.
+  const pairs: PairEntry[] = await Promise.all(
+    UNIT_PAIRS.map(async (p): Promise<PairEntry> => [p.slug, p.base, (await pairText(m, locale as Locale, p)).name, locale === "en" ? "" : englishName(en, p), pairIn(p, locale) ? 1 : 0, p.from, p.to]),
+  );
+  return Response.json({ tools, categories, tags, ui, pairs });
 }

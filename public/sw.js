@@ -35,7 +35,9 @@ self.addEventListener("activate", (e) => {
 
 const immutable = (url) =>
   (url.origin === location.origin &&
-    (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || /\.(?:mjs|wasm|woff2?)$/.test(url.pathname))) ||
+    (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || /\.(?:mjs|wasm|woff2?)$/.test(url.pathname) ||
+      // Ambient recordings carry a content hash in the name (name.<hash>.webm|mp3), so they never change.
+      /^\/sounds\/ambient\/[\w-]+\.[0-9a-f]{8}\.(?:webm|mp3)$/.test(url.pathname))) ||
   // Version-pinned packages (e.g. ffmpeg core) are as immutable as hashed assets.
   (url.hostname === "cdn.jsdelivr.net" && /@\d+\.\d+\.\d+/.test(url.pathname));
 

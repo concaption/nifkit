@@ -48,16 +48,38 @@ export const PRESET: Record<BuiltinId, ModeData> = {
   },
   study: {
     ...base,
-    widgets: order(["clock", "pomodoro", "countdowns", "onething", "sounds", "note", "todo", "stats"]),
+    widgets: order(["clock", "pomodoro", "flashcards", "countdowns", "onething", "breathing", "sounds", "note", "todo", "stats"]),
     bg: "gradient",
     density: "compact",
     sound: { rain: 40, brown: 20 },
     timer: PROFILES.study,
   },
-  relax: { ...base, widgets: order(["clock", "sounds", "search"]), bg: "aurora", clockStyle: "flip", sound: { stream: 35, wind: 25 } },
+  relax: { ...base, widgets: order(["clock", "quote", "breathing", "sounds", "search"]), bg: "aurora", clockStyle: "flip", sound: { stream: 35, wind: 25 } },
   night: { ...base, widgets: order(["clock", "sounds"]), bg: "night", clockStyle: "analog", sound: { brown: 35, ocean: 20 }, night: true, titleCountdown: false },
-  dashboard: { ...base, widgets: order(["clock", "search", "worldclocks", "countdowns", "shortcuts", "favourites", "recent", "todo"]) },
+  dashboard: { ...base, widgets: order(["clock", "search", "worldclocks", "news", "habits", "countdowns", "shortcuts", "radio", "favourites", "recent", "todo"]) },
 };
+
+/**
+ * Visible widgets of each built-in as first shipped (phase 1, 2026-12-05). A stored built-in whose visible
+ * widgets still match exactly was never customized, so it is upgraded to the current preset's layout;
+ * any customized built-in or custom mode keeps its layout and only gets new widgets appended, switched off.
+ */
+const V1_ON: Record<BuiltinId, WidgetId[]> = {
+  minimal: ["clock", "search"],
+  focus: ["clock", "onething", "pomodoro", "sounds", "todo", "shortcuts", "stats"],
+  study: ["clock", "pomodoro", "countdowns", "onething", "sounds", "note", "todo", "stats"],
+  relax: ["clock", "sounds", "search"],
+  night: ["clock", "sounds"],
+  dashboard: ["clock", "search", "worldclocks", "countdowns", "shortcuts", "favourites", "recent", "todo"],
+};
+const onIds = (w: { id: WidgetId; on: boolean }[]) => w.filter((x) => x.on).map((x) => x.id);
+function upgradeLayout(b: BuiltinId, widgets: ModeData["widgets"]): ModeData["widgets"] {
+  const cur = onIds(widgets);
+  const v1 = V1_ON[b];
+  const current = onIds(PRESET[b].widgets);
+  if (cur.join() === v1.join() && v1.join() !== current.join()) return PRESET[b].widgets.map((w) => ({ ...w }));
+  return widgets;
+}
 
 const BGS: Bg[] = ["plain", "gradient", "image", "aurora", "night"];
 const CLOCKS: ClockStyle[] = ["digital", "analog", "flip"];
@@ -98,7 +120,9 @@ function parse(raw: unknown): ModesState {
     for (const m of r.modes.slice(0, 40)) {
       if (!m || typeof m.id !== "string" || modes.some((x) => x.id === m.id)) continue;
       const b = BUILTINS.includes(m.builtin as BuiltinId) ? (m.builtin as BuiltinId) : undefined;
-      modes.push({ id: m.id, ...(b ? { builtin: b } : {}), ...(typeof m.name === "string" ? { name: m.name.slice(0, 40) } : {}), ...cleanData(m, b ? PRESET[b] : PRESET.dashboard) });
+      const data = cleanData(m, b ? PRESET[b] : PRESET.dashboard);
+      if (b) data.widgets = upgradeLayout(b, data.widgets);
+      modes.push({ id: m.id, ...(b ? { builtin: b } : {}), ...(typeof m.name === "string" ? { name: m.name.slice(0, 40) } : {}), ...data });
     }
   // A built-in added in a later version shows up without disturbing the user's modes.
   for (const b of BUILTINS) if (!modes.some((m) => m.builtin === b)) modes.push({ id: b, builtin: b, ...PRESET[b] });

@@ -43,7 +43,7 @@ export default function JsonToEnv({ t, c }: ToolProps) {
     [t, sep, upper, quote, arrays, prefix, exp],
   );
   return (
-    <TextIO
+    <TextIO jsonFix
       t={t}
       c={c}
       initial={SAMPLE}

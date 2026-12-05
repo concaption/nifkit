@@ -22,7 +22,7 @@ export async function llmsTxt(full: boolean) {
     `- Site: ${SITE.url}/en/`,
     `- Languages: ${LOCALES.map((l) => `${l.code} (${SITE.url}/${l.code}/)`).join(", ")}. Tool URLs follow ${SITE.url}/<language>/<tool>/.`,
     `- Search index (JSON, per language): ${SITE.url}/en/search.json`,
-    `- Sitemap: ${SITE.url}/sitemap.xml`,
+    `- Sitemap index (one sitemap per language): ${SITE.url}/sitemap.xml`,
     full ? `- Short version of this file: ${SITE.url}/llms.txt` : `- Full version with tags for every tool: ${SITE.url}/llms-full.txt`,
     "",
   ];

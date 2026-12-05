@@ -1,4 +1,5 @@
 // QR decoding: native BarcodeDetector when present (Chrome/Android), jsQR otherwise.
+import { fileBitmap } from "../kit-image";
 
 type Detector = { detect(src: CanvasImageSource): Promise<{ rawValue: string; format: string }[]> };
 let native: Detector | null | undefined;
@@ -59,7 +60,7 @@ export async function decodeCanvas(cv: HTMLCanvasElement, thorough = true): Prom
 }
 
 export async function decodeFile(f: Blob): Promise<Hit[]> {
-  const bmp = await createImageBitmap(f);
+  const bmp = await fileBitmap(f);
   const max = 2400;
   const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
   const cv = document.createElement("canvas");

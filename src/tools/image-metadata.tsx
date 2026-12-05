@@ -22,6 +22,7 @@ import { usePasteImages } from "./_image/hooks";
 import { readMeta, type Meta } from "./_image/meta";
 import { sampleExifPhoto } from "./_image/sample";
 import { ratio } from "./_image/img";
+import { fileBitmap } from "./kit-image";
 
 type Info = { file: File; meta: Meta; w: number; h: number };
 
@@ -41,7 +42,7 @@ export default function ImageMetadata({ t, c }: ToolProps) {
       let w = 0,
         h = 0;
       try {
-        const bm = await createImageBitmap(f);
+        const bm = await fileBitmap(f);
         [w, h] = [bm.width, bm.height];
         bm.close();
       } catch {

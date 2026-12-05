@@ -176,7 +176,7 @@ export default function PdfToWord({ t, c }: ToolProps) {
         </section>
       </div>
 
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.remembered}>
         <Group title={t.conversion}>
           <Segmented
             label={t.conversion}

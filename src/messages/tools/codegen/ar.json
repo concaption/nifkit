@@ -1,1 +1,519 @@
-{}
+{
+  "json-to-zod": {
+    "name": "تحويل JSON إلى مخطط Zod",
+    "desc": "أنشئ مخطط تحقق Zod من عينة JSON، مع الكائنات المتداخلة والحقول الاختيارية وتنسيقات النصوص.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "rootName": "اسم الجذر",
+      "invalidJson": "هذا ليس JSON صالحًا: {detail}",
+      "allRequired": "اعتبار كل الحقول مطلوبة",
+      "suffix": "لاحقة اسم المخطط",
+      "version": "إصدار Zod",
+      "types": "تصدير الأنواع المستنتجة",
+      "formats": "اكتشاف التنسيقات (البريد الإلكتروني، URL، التاريخ، UUID)",
+      "strict": "كائنات صارمة (رفض المفاتيح غير المعروفة)",
+      "nullish": "استخدام .nullish() للقيم المفقودة أو null"
+    }
+  },
+  "json-to-java": {
+    "name": "تحويل JSON إلى فئات Java",
+    "desc": "حوّل عينة JSON إلى كائنات Java POJO أو فئات Lombok أو records مع تعليقات Jackson أو Gson التوضيحية.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "rootName": "اسم الجذر",
+      "invalidJson": "هذا ليس JSON صالحًا: {detail}",
+      "allRequired": "اعتبار كل الحقول مطلوبة",
+      "pkg": "الحزمة",
+      "style": "نمط الفئة",
+      "stylePlain": "دوال getter وsetter",
+      "annotations": "التعليقات التوضيحية",
+      "none": "بدون",
+      "nested": "فئات static متداخلة (ملف واحد)",
+      "primitives": "استخدام الأنواع الأولية (int، boolean)",
+      "dates": "استخدام java.time لنصوص التاريخ"
+    }
+  },
+  "json-to-python": {
+    "name": "تحويل JSON إلى فئات Python",
+    "desc": "أنشئ dataclasses أو TypedDicts في Python من عينة JSON، مع تلميحات الأنواع المناسبة لإصدار Python لديك.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "rootName": "اسم الجذر",
+      "invalidJson": "هذا ليس JSON صالحًا: {detail}",
+      "allRequired": "اعتبار كل الحقول مطلوبة",
+      "style": "النمط",
+      "version": "إصدار Python",
+      "fromDict": "إضافة from_dict وto_dict",
+      "dates": "استخدام datetime لنصوص التاريخ",
+      "frozen": "مجمّدة (غير قابلة للتعديل)",
+      "slots": "استخدام slots"
+    }
+  },
+  "json-to-pydantic": {
+    "name": "تحويل JSON إلى نماذج Pydantic",
+    "desc": "أنشئ نماذج Pydantic v2 من عينة JSON، مع الأسماء المستعارة للحقول والحقول الاختيارية والنماذج المتداخلة.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "rootName": "اسم الجذر",
+      "invalidJson": "هذا ليس JSON صالحًا: {detail}",
+      "allRequired": "اعتبار كل الحقول مطلوبة",
+      "version": "إصدار Python",
+      "dates": "استخدام datetime لنصوص التاريخ",
+      "emailStr": "استخدام EmailStr لعناوين البريد الإلكتروني",
+      "optionalDefault": "تعيين None كقيمة افتراضية للحقول الاختيارية",
+      "frozen": "نماذج مجمّدة",
+      "forbidExtra": "منع الحقول الإضافية"
+    }
+  },
+  "json-to-go": {
+    "name": "تحويل JSON إلى Go Struct",
+    "desc": "حوّل عينة JSON إلى هياكل Go مع وسوم json وomitempty وتسمية Go الصحيحة.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "rootName": "اسم الجذر",
+      "invalidJson": "هذا ليس JSON صالحًا: {detail}",
+      "allRequired": "اعتبار كل الحقول مطلوبة",
+      "pkg": "الحزمة",
+      "omitempty": "إضافة omitempty للحقول الاختيارية",
+      "pointers": "مؤشرات للحقول الاختيارية",
+      "inline": "تضمين الهياكل المتداخلة",
+      "time": "استخدام time.Time لنصوص التاريخ",
+      "anyKeyword": "استخدام any بدلًا من interface{}",
+      "int64": "استخدام int64 للأعداد الصحيحة"
+    }
+  },
+  "json-to-csharp": {
+    "name": "تحويل JSON إلى فئات C#",
+    "desc": "أنشئ فئات أو records بلغة C# من عينة JSON، مع سمات System.Text.Json أو Newtonsoft.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "rootName": "اسم الجذر",
+      "invalidJson": "هذا ليس JSON صالحًا: {detail}",
+      "allRequired": "اعتبار كل الحقول مطلوبة",
+      "namespace": "مساحة الأسماء",
+      "kind": "النوع",
+      "serializer": "أداة التسلسل",
+      "none": "بدون",
+      "attrAlways": "إضافة سمات الأسماء دائمًا",
+      "nullable": "أنواع مرجعية تقبل null",
+      "required": "تحديد الأعضاء المطلوبة",
+      "init": "دوال تعيين init فقط",
+      "dates": "استخدام DateTime لنصوص التاريخ"
+    }
+  },
+  "json-to-kotlin": {
+    "name": "تحويل JSON إلى Kotlin Data Classes",
+    "desc": "أنشئ data classes بلغة Kotlin من عينة JSON لمكتبات kotlinx.serialization أو Moshi أو Gson أو Jackson.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "rootName": "اسم الجذر",
+      "invalidJson": "هذا ليس JSON صالحًا: {detail}",
+      "allRequired": "اعتبار كل الحقول مطلوبة",
+      "pkg": "الحزمة",
+      "lib": "المكتبة",
+      "none": "بدون",
+      "mutable": "خصائص قابلة للتعديل (var)",
+      "defaults": "قيم افتراضية للحقول الاختيارية",
+      "annotateAll": "إضافة تعليق توضيحي لكل خاصية"
+    }
+  },
+  "json-to-swift": {
+    "name": "تحويل JSON إلى Swift Codable",
+    "desc": "أنشئ هياكل Swift Codable من عينة JSON، مع CodingKeys فقط عند اختلاف الأسماء.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "rootName": "اسم الجذر",
+      "invalidJson": "هذا ليس JSON صالحًا: {detail}",
+      "allRequired": "اعتبار كل الحقول مطلوبة",
+      "protocol": "البروتوكول",
+      "mutable": "خصائص قابلة للتعديل (var)",
+      "alwaysKeys": "كتابة CodingKeys دائمًا",
+      "types": "استخدام النوعين Date وURL",
+      "hashable": "Hashable",
+      "pub": "أنواع عامة"
+    }
+  },
+  "json-to-rust": {
+    "name": "تحويل JSON إلى Rust Structs",
+    "desc": "أنشئ هياكل Rust مع اشتقاقات serde من عينة JSON، بما في ذلك حقول Option وإعادة التسمية.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "rootName": "اسم الجذر",
+      "invalidJson": "هذا ليس JSON صالحًا: {detail}",
+      "allRequired": "اعتبار كل الحقول مطلوبة",
+      "pub": "حقول عامة",
+      "skipNone": "تخطي None عند التسلسل",
+      "renameAll": "استخدام rename_all عند الإمكان",
+      "chrono": "استخدام chrono لنصوص التاريخ",
+      "i32": "استخدام i32 للأعداد الصحيحة الصغيرة"
+    }
+  },
+  "json-to-dart": {
+    "name": "تحويل JSON إلى فئات Dart",
+    "desc": "أنشئ فئات نماذج Dart من عينة JSON، مع fromJson وtoJson أو json_serializable.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "rootName": "اسم الجذر",
+      "invalidJson": "هذا ليس JSON صالحًا: {detail}",
+      "allRequired": "اعتبار كل الحقول مطلوبة",
+      "style": "النمط",
+      "styleManual": "fromJson مكتوبة يدويًا",
+      "copyWith": "إضافة copyWith",
+      "dates": "استخدام DateTime لنصوص التاريخ",
+      "requiredNamed": "معاملات مسمّاة مطلوبة",
+      "toStringEq": "إضافة toString و== وhashCode"
+    }
+  },
+  "json-to-php": {
+    "name": "تحويل JSON إلى فئات PHP",
+    "desc": "أنشئ فئات PHP 8 محددة الأنواع من عينة JSON، مع ترقية خصائص المُنشئ ودوال fromArray المساعدة.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "rootName": "اسم الجذر",
+      "invalidJson": "هذا ليس JSON صالحًا: {detail}",
+      "allRequired": "اعتبار كل الحقول مطلوبة",
+      "namespace": "مساحة الأسماء",
+      "propCase": "أسماء الخصائص",
+      "keepKeys": "الإبقاء على مفاتيح JSON",
+      "readonly": "خصائص للقراءة فقط",
+      "final": "فئات final",
+      "fromArray": "إضافة fromArray",
+      "jsonSerializable": "تطبيق JsonSerializable",
+      "strictTypes": "declare(strict_types=1)",
+      "dates": "استخدام DateTimeImmutable لنصوص التاريخ"
+    }
+  },
+  "fetch-to-curl": {
+    "name": "تحويل Fetch إلى cURL",
+    "desc": "حوّل استدعاءات fetch() في JavaScript إلى أوامر curl لـ Bash أو cmd.exe أو PowerShell.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "inputLabel": "JavaScript",
+      "shell": "Shell",
+      "multiline": "خيار واحد في كل سطر",
+      "longFlags": "أسماء الخيارات الطويلة",
+      "location": "تتبّع عمليات إعادة التوجيه (-L)",
+      "compressed": "طلب استجابة مضغوطة",
+      "silent": "الوضع الصامت (-sS)",
+      "noFetch": "لم يتم العثور على استدعاء fetch(. الصق شيفرة تستدعي fetch(url, options).",
+      "call": "الاستدعاء {n}",
+      "psNote": "يُستخدم curl.exe حتى لا يشغّل PowerShell الاسم المستعار curl الخاص به. في Windows PowerShell 5.1 قد تُحذف علامات الاقتباس المزدوجة داخل الوسائط، أما PowerShell 7.3 والإصدارات الأحدث فتمررها كما هي.",
+      "note_unresolved": "تُحسب قيمة {detail} أثناء التشغيل، لذا تُركت كعنصر نائب. استبدلها قبل التشغيل.",
+      "note_template": "تعذّر تحديد قيمة تعبير القالب {detail} فتُرك كما هو.",
+      "note_credentials": "الخيار credentials: \"{detail}\" يرسل ملفات تعريف الارتباط من المتصفح. استبدل العنصر النائب بعد -b بملفات تعريف الارتباط الفعلية.",
+      "note_formFile": "حقل النموذج {detail} يحتوي على ملف: وجّه المسار بعد @ إلى ملف على القرص.",
+      "note_bodyUnknown": "تعذّرت قراءة نص الطلب ({detail}) من الشيفرة. تحقق من البيانات في الأمر.",
+      "note_parse": "تعذّرت قراءة هذا الاستدعاء: {detail}",
+      "note_spread": "يجري نشر {detail} من قيمة غير موجودة في الشيفرة. أضف تلك الترويسات يدويًا.",
+      "note_mode": "الخيار mode: \"no-cors\" ينطبق على المتصفحات فقط، ويرسل curl الطلب بشكل عادي."
+    }
+  },
+  "sql-to-jpa": {
+    "name": "تحويل SQL إلى كيانات JPA",
+    "desc": "حوّل عبارات CREATE TABLE إلى فئات كيانات JPA مع المعرّفات والأعمدة والعلاقات.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "invalidSql": "تعذّرت قراءة SQL: {detail}",
+      "noTables": "لم يتم العثور على عبارات CREATE TABLE. الصق عبارة CREATE TABLE واحدة أو أكثر.",
+      "singular": "أسماء بصيغة المفرد (users إلى User)",
+      "pkg": "الحزمة",
+      "ns": "واجهة Persistence API",
+      "dates": "أنواع التاريخ",
+      "relations": "تعيين المفاتيح الأجنبية كعلاقات"
+    }
+  },
+  "sql-to-prisma": {
+    "name": "تحويل SQL إلى مخطط Prisma",
+    "desc": "حوّل عبارات CREATE TABLE إلى مخطط Prisma يتضمن النماذج والعلاقات وأنواع enum.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "invalidSql": "تعذّرت قراءة SQL: {detail}",
+      "noTables": "لم يتم العثور على عبارات CREATE TABLE. الصق عبارة CREATE TABLE واحدة أو أكثر.",
+      "singular": "أسماء بصيغة المفرد (users إلى User)",
+      "provider": "قاعدة البيانات",
+      "camelFields": "حقول camelCase (مع @map)",
+      "nativeTypes": "أنواع قاعدة البيانات الأصلية (@db)",
+      "relations": "إنشاء العلاقات"
+    }
+  },
+  "sql-to-sqlalchemy": {
+    "name": "تحويل SQL إلى نماذج SQLAlchemy",
+    "desc": "أنشئ نماذج SQLAlchemy ORM من عبارات CREATE TABLE، بنمط 2.0 محدد الأنواع أو بالنمط الكلاسيكي.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "invalidSql": "تعذّرت قراءة SQL: {detail}",
+      "noTables": "لم يتم العثور على عبارات CREATE TABLE. الصق عبارة CREATE TABLE واحدة أو أكثر.",
+      "singular": "أسماء بصيغة المفرد (users إلى User)",
+      "style": "النمط",
+      "style20": "2.0 (Mapped)",
+      "style14": "كلاسيكي (Column)",
+      "relationships": "إضافة relationship()"
+    }
+  },
+  "sql-to-typescript": {
+    "name": "من SQL إلى أنواع TypeScript",
+    "desc": "أنشئ واجهات TypeScript من عبارات CREATE TABLE، مع أنواع الإدراج واتحادات enum.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "invalidSql": "تعذّرت قراءة SQL: {detail}",
+      "noTables": "لم يتم العثور على أي عبارة CREATE TABLE. الصق عبارة CREATE TABLE واحدة أو أكثر.",
+      "singular": "أسماء مفردة (users إلى User)",
+      "style": "نوع التعريف",
+      "naming": "أسماء الحقول",
+      "dates": "أعمدة التاريخ",
+      "nullStyle": "الأعمدة التي تقبل null",
+      "insertTypes": "إضافة أنواع الإدراج",
+      "exported": "تصدير الأنواع"
+    }
+  },
+  "sql-to-go-struct": {
+    "name": "من SQL إلى Go Struct",
+    "desc": "حوّل عبارات CREATE TABLE إلى هياكل Go struct مع وسوم db وjson وGORM.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "invalidSql": "تعذّرت قراءة SQL: {detail}",
+      "noTables": "لم يتم العثور على أي عبارة CREATE TABLE. الصق عبارة CREATE TABLE واحدة أو أكثر.",
+      "singular": "أسماء مفردة (users إلى User)",
+      "pkg": "الحزمة",
+      "nulls": "الأعمدة التي تقبل null",
+      "json": "إضافة وسوم json",
+      "jsonCase": "حالة أحرف مفاتيح JSON",
+      "gorm": "إضافة وسوم GORM"
+    }
+  },
+  "graphql-to-typescript": {
+    "name": "من GraphQL إلى TypeScript",
+    "desc": "أنشئ أنواع TypeScript من مخطط GraphQL: الأنواع والمدخلات وenum والاتحادات ووسائط الحقول.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "loading": "جارٍ تحميل محلل GraphQL...",
+      "invalidSchema": "تعذّر تحليل المخطط: {detail}",
+      "enums": "Enums",
+      "enumUnion": "اتحاد نصوص",
+      "nullable": "الحقول التي تقبل null",
+      "scalars": "أنواع Scalar مخصصة (Name=type)",
+      "optionalNullable": "الحقول التي تقبل null اختيارية (?)",
+      "args": "أنواع الوسائط",
+      "typename": "إضافة __typename",
+      "readonly": "للقراءة فقط",
+      "exported": "تصدير الأنواع"
+    }
+  },
+  "typescript-to-javascript": {
+    "name": "من TypeScript إلى JavaScript",
+    "desc": "أزل أنواع TypeScript وحوّل TS أو TSX إلى JavaScript عادي في متصفحك.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "loading": "جارٍ تحميل المترجم...",
+      "jsxPreserve": "الإبقاء على JSX",
+      "jsxAutomatic": "React automatic runtime",
+      "jsxClassic": "React.createElement",
+      "modules": "الوحدات",
+      "format": "تنسيق الناتج (Prettier)",
+      "keepImports": "الإبقاء على الاستيرادات غير المستخدمة"
+    }
+  },
+  "css-to-tailwind": {
+    "name": "من CSS إلى Tailwind",
+    "desc": "حوّل قواعد CSS إلى أصناف Tailwind CSS المساعدة، مع متغيرات لـ hover واستعلامات الوسائط وغيرها.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "output": "الناتج",
+      "classList": "قوائم الأصناف",
+      "rootSize": "حجم الخط الجذري",
+      "arbitrary": "قيم مخصصة عند عدم وجود تطابق تام",
+      "nearest": "استخدام أقرب لون",
+      "unmatched": "{n} من التصريحات بلا مقابل في Tailwind:"
+    }
+  },
+  "tailwind-to-css": {
+    "name": "من Tailwind إلى CSS",
+    "desc": "حوّل أصناف Tailwind المساعدة إلى CSS العادي الذي تنتجه، بما في ذلك المتغيرات ونقاط التوقف.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "inputLabel": "أصناف Tailwind أو HTML",
+      "mode": "الناتج",
+      "combined": "قاعدة واحدة",
+      "perClass": "قاعدة لكل صنف",
+      "selector": "المحدِّد",
+      "colors": "الألوان",
+      "unknown": "{n} من الأصناف لم يتم التعرّف عليها:"
+    }
+  },
+  "css-to-js-object": {
+    "name": "من CSS إلى كائن JS",
+    "desc": "حوّل CSS إلى كائنات أنماط JavaScript لاستخدامها في React أو CSS-in-JS، والعكس.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "direction": "اتجاه التحويل",
+      "cssToJs": "من CSS إلى JS",
+      "jsToCss": "من JS إلى CSS",
+      "jsObject": "كائن JS",
+      "format": "التنسيق",
+      "jsLiteral": "كائن JS",
+      "quotes": "علامات الاقتباس",
+      "pxToNumber": "كتابة قيم px كأرقام",
+      "nest": "تداخل الأصناف الزائفة (&:hover)",
+      "selector": "المحدِّد للكائن المفرد",
+      "addPx": "إضافة px إلى الأرقام المجردة",
+      "notObject": "الصق كائن JavaScript حرفيًا، مثل { color: \"red\", padding: 8 }."
+    }
+  },
+  "scss-to-css": {
+    "name": "من SCSS إلى CSS",
+    "desc": "حوّل SCSS أو Sass بصيغة المسافات البادئة إلى CSS في متصفحك باستخدام مترجم Dart Sass الرسمي.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "loading": "جارٍ تحميل مترجم Sass (تنزيل لمرة واحدة بحجم بضعة MB)...",
+      "noImports": "لا يمكن هنا الوصول إلى الملفات المستوردة. الصق الكود المستورد في المحرر بدلاً من ذلك.",
+      "syntax": "الصيغة",
+      "indented": "بمسافات بادئة (.sass)",
+      "style": "الناتج",
+      "expanded": "موسَّع",
+      "compressed": "مضغوط",
+      "sourceMap": "خريطة مصدر مضمّنة"
+    }
+  },
+  "less-to-css": {
+    "name": "من LESS إلى CSS",
+    "desc": "حوّل أوراق أنماط LESS إلى CSS في متصفحك، مع المتغيرات وmixins والشروط والدوال.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "loading": "جارٍ تحميل مترجم LESS...",
+      "noImports": "لا يمكن هنا الوصول إلى الملفات المستوردة. الصق الكود المستورد في المحرر بدلاً من ذلك.",
+      "output": "الناتج",
+      "expanded": "موسَّع",
+      "compressed": "مضغوط",
+      "math": "العمليات الحسابية",
+      "mathParens": "القسمة داخل الأقواس فقط",
+      "mathAlways": "الحساب دائمًا",
+      "strictUnits": "وحدات صارمة"
+    }
+  },
+  "html-to-jsx": {
+    "name": "من HTML إلى JSX",
+    "desc": "حوّل HTML إلى JSX صالح لـ React: ‏className وكائنات style والوسوم ذاتية الإغلاق وغيرها.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "empty": "لا يوجد ما يمكن تحويله. الصق بعض HTML.",
+      "wrap": "الناتج",
+      "wrapComponent": "مكوّن React",
+      "wrapNone": "JSX فقط",
+      "componentName": "اسم المكوّن",
+      "indent": "المسافة البادئة",
+      "spaces2": "مسافتان",
+      "spaces4": "4 مسافات",
+      "tab": "Tab",
+      "quotes": "علامات الاقتباس",
+      "doubleQuotes": "مزدوجة",
+      "singleQuotes": "مفردة",
+      "selfClose": "إغلاق العناصر الفارغة ذاتيًا",
+      "comments": "الإبقاء على التعليقات",
+      "pxNum": "كتابة قيم px كأرقام"
+    }
+  },
+  "svg-to-jsx": {
+    "name": "من SVG إلى JSX",
+    "desc": "حوّل كود SVG إلى مكوّن React مع سمات camelCase وتمرير props وcurrentColor.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "componentName": "اسم المكوّن",
+      "exportStyle": "التصدير",
+      "spread": "تمرير props إلى <svg>",
+      "em": "الحجم 1em (يتناسب مع النص)",
+      "currentColor": "استخدام currentColor",
+      "clean": "إزالة بيانات المحرر الوصفية",
+      "preview": "معاينة",
+      "noSvg": "لم يتم العثور على عنصر <svg>. الصق كود SVG."
+    }
+  },
+  "svg-to-react-native": {
+    "name": "من SVG إلى React Native",
+    "desc": "حوّل كود SVG إلى مكوّن react-native-svg جاهز لنظامي iOS وAndroid.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "componentName": "اسم المكوّن",
+      "exportStyle": "التصدير",
+      "spread": "تمرير props إلى <Svg>",
+      "currentColor": "استخدام currentColor",
+      "clean": "إزالة بيانات المحرر الوصفية",
+      "preview": "معاينة",
+      "noSvg": "لم يتم العثور على عنصر <svg>. الصق كود SVG.",
+      "droppedTags": "عناصر لا يدعمها react-native-svg وتمت إزالتها: {tags}",
+      "droppedClass": "تمت إزالة سمات class: لا توجد أصناف CSS في React Native."
+    }
+  },
+  "openapi-to-typescript": {
+    "name": "من OpenAPI إلى TypeScript",
+    "desc": "أنشئ أنواع TypeScript وعميل fetch اختياريًا محدد الأنواع من مواصفة OpenAPI 3 أو Swagger 2.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "مثال",
+      "notes": "ملاحظات",
+      "inputLabel": "OpenAPI (JSON أو YAML)",
+      "invalidSpec": "تعذّرت قراءة المواصفة: {detail}",
+      "notOpenApi": "لا يبدو هذا مستند OpenAPI أو Swagger (لا يوجد حقل openapi أو swagger).",
+      "style": "أنواع الكائنات",
+      "enums": "Enums",
+      "enumUnion": "اتحاد نصوص",
+      "dates": "حقول التاريخ والوقت",
+      "operations": "أنواع العمليات (params وbody وresponse)",
+      "client": "عميل fetch محدد الأنواع",
+      "readonly": "للقراءة فقط"
+    }
+  }
+}

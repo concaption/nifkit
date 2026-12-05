@@ -41,7 +41,7 @@ export default function JsonToYaml({ t, c }: ToolProps) {
     [t, sort, indent, quotes, wrap, docs, flow],
   );
   return (
-    <TextIO
+    <TextIO jsonFix
       t={t}
       c={c}
       initial={SAMPLE}

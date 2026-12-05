@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { LOCALE_CODES, type Locale } from "@/lib/i18n";
 import { getMessages, toolMsg } from "@/lib/messages";
-import { ogImage, seo } from "@/lib/seo";
+import { breadcrumbNode, faqNode, jsonLd, metaDescription, orgNode, pageUrl, seo, toolNode, websiteNode } from "@/lib/seo";
 import { TOOLS, toolBySlug, toolsIn } from "@/lib/tools";
 import ToolLoader from "@/tools/ToolLoader";
 import HandoffReceiver from "@/components/HandoffReceiver";
@@ -23,27 +23,41 @@ import { feedbackUi } from "@/lib/feedback-ui";
 import TagChip from "@/components/TagChip";
 import { ChevronRight, Cloud, CreditCard, Gift, Globe, Lock, Monitor } from "@/components/icons";
 import MARK from "@/lib/brand-mark.json";
+import { UNIT_PAIRS, pairBySlug } from "@/lib/unit-pairs";
+import { pairText } from "@/lib/unit-pair-text";
+import UnitPairPage from "@/components/UnitPairPage";
 
 type P = { params: Promise<{ locale: string; tool: string }> };
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return LOCALE_CODES.flatMap((locale) => TOOLS.map((t) => ({ locale, tool: t.slug })));
+  // Tools in every locale, plus the unit-pair pages (converter presets) only in the locales they are built for.
+  return [...LOCALE_CODES.flatMap((locale) => TOOLS.map((t) => ({ locale, tool: t.slug }))), ...UNIT_PAIRS.flatMap((p) => p.locales.map((locale) => ({ locale, tool: p.slug })))];
 }
 
 export async function generateMetadata({ params }: P) {
   const { locale, tool } = await params;
   const m = await getMessages(locale as Locale);
+  const pair = pairBySlug(tool);
+  if (pair) {
+    const tx = await pairText(m, locale as Locale, pair);
+    const desc = metaDescription(tx.desc, [m.ui.metaPrivate, m.ui.perkNoSignup]);
+    return seo(locale as Locale, `${tool}/`, tx.title, desc, { locales: pair.locales, ogPath: `${pair.base}/` });
+  }
   const tm = toolMsg(m, tool);
-  // Short descriptions get the privacy line too, while staying inside what search results show.
-  const budget = ["en", "es", "fr"].includes(locale) ? 158 : 95;
-  const desc = tm.desc.length + m.ui.metaPrivate.length + 1 <= budget ? `${tm.desc} ${m.ui.metaPrivate}` : tm.desc;
+  // 120-160 wide for search results: long copy is cut at a sentence end, short copy gets true generic lines
+  // (the privacy line only for tools that really keep everything on the device; "free" only for free tools).
+  const local = runtimeOf(tool) === "local";
+  const free = pricingOf(tool) === "free";
+  const desc = metaDescription(tm.desc, [local && free ? m.ui.metaPrivate : free ? m.ui.perkFree : "", m.ui.perkNoSignup]);
   return seo(locale as Locale, `${tool}/`, tm.name, desc);
 }
 
 export default async function ToolPage({ params }: P) {
   const { locale, tool } = await params;
   const m = await getMessages(locale as Locale);
+  const pair = pairBySlug(tool);
+  if (pair) return <UnitPairPage m={m} locale={locale as Locale} pair={pair} />;
   const meta = toolBySlug(tool)!;
   // Full editors open as a focused workspace: no site header, footer, related tools or zen controls (they have their
   // own full screen). The chrome is still in the HTML for search engines, hidden by [data-workspace] in globals.css.
@@ -66,38 +80,21 @@ export default async function ToolPage({ params }: P) {
   const related = [...TOOLS.filter((t) => t.slug !== tool && shared(t.slug) > 0).sort((a, b) => shared(b.slug) - shared(a.slug) || (a.category === meta.category ? -1 : 0) - (b.category === meta.category ? -1 : 0)), ...toolsIn(meta.category)]
     .filter((t, i, a) => t.slug !== tool && a.findIndex((x) => x.slug === t.slug) === i)
     .slice(0, 6);
-  const url = `${SITE.url}/${locale}/${tool}/`;
-  const appCategory: Record<string, string> = { developer: "DeveloperApplication", design: "DesignApplication", media: "MultimediaApplication", image: "MultimediaApplication", business: "BusinessApplication", security: "SecurityApplication" };
-  const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      name: tm.name,
-      description: tm.desc,
-      url,
-      image: ogImage(`${tool}/`),
-      inLanguage: locale,
-      applicationCategory: appCategory[meta.category] ?? "UtilitiesApplication",
-      operatingSystem: "Any (runs in a web browser)",
-      browserRequirements: "Requires JavaScript",
-      isAccessibleForFree: true,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: m.ui.allTools, item: `${SITE.url}/${locale}/` },
-        { "@type": "ListItem", position: 2, name: m.categories[meta.category].name, item: `${SITE.url}/${locale}/c/${meta.category}/` },
-        { "@type": "ListItem", position: 3, name: tm.name, item: url },
-      ],
-    },
-  ];
+  const ld = jsonLd(
+    toolNode({ locale, slug: tool, name: tm.name, description: tm.desc, category: meta.category, free: pricing === "free" }),
+    breadcrumbNode([
+      [m.ui.allTools, pageUrl(locale, "")],
+      [m.categories[meta.category].name, pageUrl(locale, `c/${meta.category}/`)],
+      [tm.name, pageUrl(locale, `${tool}/`)],
+    ]),
+    faqNode(faq),
+    websiteNode(locale),
+    orgNode(),
+  );
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       {workspace ? (
         <div data-workspace="" className="flex min-w-0 items-center gap-2.5 py-2.5">
           <Link href={`/${locale}/`} prefetch={false} aria-label={m.ui.allTools} title={m.ui.allTools} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg transition-colors hover:bg-surface-section focus-visible:shadow-focus focus-visible:outline-none">

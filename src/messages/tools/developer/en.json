@@ -759,7 +759,8 @@
       "supported": "Features supported",
       "yes": "Yes",
       "no": "No",
-      "note": "This information is read locally and never sent anywhere. Some values are rounded or hidden by the browser for privacy."
+      "note": "This information is read locally and never sent anywhere. Some values are rounded or hidden by the browser for privacy.",
+      "roundedNote": "Some values are rounded or hidden by the browser for privacy."
     }
   },
   "keyboard-tester": {

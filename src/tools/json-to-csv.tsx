@@ -24,7 +24,7 @@ export default function JsonToCsv({ t, c }: ToolProps) {
   const [quote, setQuote] = useState<QuoteMode>("minimal");
   const [eol, setEol] = useState<"\n" | "\r\n">("\n");
   return (
-    <TextIO
+    <TextIO jsonFix
       t={t}
       c={c}
       accept=".json,.ndjson,application/json,text/plain"

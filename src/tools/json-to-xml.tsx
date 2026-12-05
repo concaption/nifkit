@@ -43,7 +43,7 @@ export default function JsonToXmlTool({ t, c }: ToolProps) {
     [t, root, item, prefix, textKey, indent, decl, cdata, arrays],
   );
   return (
-    <TextIO
+    <TextIO jsonFix
       t={t}
       c={c}
       initial={SAMPLE}

@@ -1,1 +1,327 @@
-{}
+{
+  "json-to-yaml": {
+    "name": "JSON إلى YAML",
+    "desc": "حوّل JSON إلى YAML نظيف وسهل القراءة، مع اختيار المسافة البادئة وعلامات التنصيص.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالاً",
+      "invalidJson": "JSON غير صالح في السطر {line}، العمود {col}",
+      "indent": "المسافة البادئة",
+      "spaces": "مسافات",
+      "quotes": "علامات تنصيص النصوص",
+      "quotesAuto": "عند الحاجة فقط",
+      "quotesSingle": "دائمًا 'مفردة'",
+      "quotesDouble": "دائمًا \"مزدوجة\"",
+      "sortKeys": "ترتيب المفاتيح",
+      "flow": "المجموعات",
+      "flowBlock": "نمط الكتل في كل المستويات",
+      "flowDeep": "في سطر واحد بعد المستوى 2",
+      "flowNested": "في سطر واحد بعد المستوى 1",
+      "wrap": "التفاف النصوص الطويلة عند 80 عمودًا",
+      "docs": "مصفوفة المستوى الأعلى كمستندات منفصلة (---)"
+    }
+  },
+  "json-to-xml": {
+    "name": "JSON إلى XML",
+    "desc": "حوّل JSON إلى XML سليم البنية، مع التحكم في السمات والعنصر الجذر المخصص ومعالجة المصفوفات.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالاً",
+      "invalidJson": "JSON غير صالح في السطر {line}، العمود {col}",
+      "root": "العنصر الجذر",
+      "rootAuto": "تلقائي",
+      "arrays": "المصفوفات",
+      "arraysRepeat": "تكرار العنصر",
+      "arraysWrap": "تغليف القيم داخل العنصر",
+      "indent": "المسافة البادئة",
+      "spaces": "مسافات",
+      "tab": "Tab",
+      "minify": "تصغير",
+      "declaration": "تصريح XML",
+      "itemName": "اسم عنصر المصفوفة",
+      "attrPrefix": "بادئة السمات",
+      "attrPrefixNone": "بلا (دون سمات)",
+      "textKey": "مفتاح النص",
+      "cdata": "استخدام CDATA للنص الذي يحتوي على < > &"
+    }
+  },
+  "xml-to-json": {
+    "name": "XML إلى JSON",
+    "desc": "حوّل XML إلى JSON، مع الحفاظ على السمات والعناصر المتكررة والنص بالطريقة التي تختارها تمامًا.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالاً",
+      "indent": "المسافة البادئة",
+      "spaces": "مسافات",
+      "tab": "Tab",
+      "minify": "تصغير",
+      "attrPrefix": "بادئة السمات",
+      "attrPrefixNone": "بلا (دمج)",
+      "textKey": "مفتاح النص",
+      "keepAttrs": "الاحتفاظ بالسمات",
+      "detectTypes": "اكتشاف الأرقام والقيم المنطقية",
+      "alwaysArray": "استخدام المصفوفات دائمًا",
+      "stripNs": "إزالة مساحات الأسماء",
+      "trimText": "قص المسافات الزائدة من النص",
+      "keepComments": "الاحتفاظ بالتعليقات",
+      "invalidXml": "XML غير صالح",
+      "invalidXmlAt": "XML غير صالح في السطر {line}، العمود {col}"
+    }
+  },
+  "json-to-toml": {
+    "name": "JSON إلى TOML",
+    "desc": "حوّل JSON إلى ملف إعدادات TOML بجداول ومصفوفات جداول صحيحة.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالاً",
+      "invalidJson": "JSON غير صالح في السطر {line}، العمود {col}",
+      "sortKeys": "ترتيب المفاتيح",
+      "nulls": "قيم null",
+      "nullsDrop": "حذفها (TOML لا يدعم null)",
+      "nullsEmpty": "كتابتها كنص فارغ",
+      "rootKey": "مفتاح لمصفوفة المستوى الأعلى",
+      "invalidYaml": "تعذّر تحليل YAML",
+      "invalidToml": "تعذّر تحليل TOML",
+      "wrappedRoot": "يتطلب TOML جدولاً في المستوى الأعلى، لذا وُضعت القيمة تحت \"{key}\".",
+      "nullsDropped": "عدد قيم null المحذوفة: {n}.",
+      "nullsEmptied": "عدد قيم null المكتوبة كنصوص فارغة: {n}."
+    }
+  },
+  "toml-to-json": {
+    "name": "TOML إلى JSON",
+    "desc": "حلّل ملف TOML (مثل Cargo.toml وpyproject.toml وملفات الإعدادات) واحصل على البيانات نفسها بصيغة JSON.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالاً",
+      "indent": "المسافة البادئة",
+      "spaces": "مسافات",
+      "tab": "Tab",
+      "minify": "تصغير",
+      "sortKeys": "ترتيب المفاتيح",
+      "invalidToml": "تعذّر تحليل TOML"
+    }
+  },
+  "yaml-to-toml": {
+    "name": "YAML إلى TOML",
+    "desc": "حوّل إعدادات YAML إلى TOML، مع معالجة قيم null بالطريقة التي يتطلبها TOML.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالاً",
+      "sortKeys": "ترتيب المفاتيح",
+      "nulls": "قيم null",
+      "nullsDrop": "حذفها (TOML لا يدعم null)",
+      "nullsEmpty": "كتابتها كنص فارغ",
+      "rootKey": "مفتاح لمصفوفة المستوى الأعلى",
+      "invalidYaml": "تعذّر تحليل YAML",
+      "invalidToml": "تعذّر تحليل TOML",
+      "wrappedRoot": "يتطلب TOML جدولاً في المستوى الأعلى، لذا وُضعت القيمة تحت \"{key}\".",
+      "nullsDropped": "عدد قيم null المحذوفة: {n}.",
+      "nullsEmptied": "عدد قيم null المكتوبة كنصوص فارغة: {n}."
+    }
+  },
+  "toml-to-yaml": {
+    "name": "TOML إلى YAML",
+    "desc": "حوّل ملف TOML إلى YAML مع الحفاظ على الجداول والمصفوفات والتواريخ.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالاً",
+      "indent": "المسافة البادئة",
+      "spaces": "مسافات",
+      "sortKeys": "ترتيب المفاتيح",
+      "invalidToml": "تعذّر تحليل TOML"
+    }
+  },
+  "xml-to-yaml": {
+    "name": "XML إلى YAML",
+    "desc": "حوّل مستندات XML إلى YAML سهل القراءة، مع التحكم في السمات والعناصر المتكررة.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالاً",
+      "indent": "المسافة البادئة",
+      "spaces": "مسافات",
+      "attrPrefix": "بادئة السمات",
+      "attrPrefixNone": "بلا (دمج)",
+      "textKey": "مفتاح النص",
+      "keepAttrs": "الاحتفاظ بالسمات",
+      "detectTypes": "اكتشاف الأرقام والقيم المنطقية",
+      "alwaysArray": "استخدام المصفوفات دائمًا",
+      "stripNs": "إزالة مساحات الأسماء",
+      "trimText": "قص المسافات الزائدة من النص",
+      "keepComments": "الاحتفاظ بالتعليقات",
+      "invalidXml": "XML غير صالح",
+      "invalidXmlAt": "XML غير صالح في السطر {line}، العمود {col}"
+    }
+  },
+  "json-to-excel": {
+    "name": "JSON إلى Excel",
+    "desc": "حوّل مصفوفة JSON إلى جدول Excel، مع عرض الحقول المتداخلة كأعمدة وورقة لكل مصفوفة.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالاً",
+      "invalidJson": "JSON غير صالح في السطر {line}، العمود {col}",
+      "format": "صيغة الملف",
+      "autoWidth": "ملاءمة عرض الأعمدة",
+      "preview": "معاينة",
+      "sheetsCount": "عدد الأوراق: {n}",
+      "rowsCols": "الصفوف: {rows}، الأعمدة: {cols}",
+      "downloadFile": "تنزيل {ext}",
+      "rowsShown": "عرض {shown} من {total} صفوف",
+      "sheetName": "اسم الورقة",
+      "nested": "القيم المتداخلة",
+      "nestedFlatten": "تسطيحها إلى أعمدة بأسماء منقّطة",
+      "nestedJson": "إبقاؤها كنص JSON",
+      "sheetPerKey": "أُنشئت ورقة لكل مصفوفة في الكائن (العدد: {n}).",
+      "needArray": "الصق مصفوفة JSON من الكائنات، أو كائنًا قيمه مصفوفات."
+    }
+  },
+  "excel-to-json": {
+    "name": "Excel إلى JSON",
+    "desc": "حوّل أوراق Excel أو ODS أو Numbers إلى JSON، بمصفوفة صفوف لكل ورقة.",
+    "t": {
+      "dropHint": "ملفات Excel ‏.xlsx و.xls أو OpenDocument ‏.ods أو Numbers",
+      "readError": "تعذّرت قراءة هذا المصنف",
+      "formatted": "استخدام القيم المعروضة (مع التنسيق)",
+      "hiddenSheets": "تضمين الأوراق المخفية",
+      "indent": "المسافة البادئة",
+      "spaces": "مسافات",
+      "tab": "Tab",
+      "minify": "تصغير",
+      "sheet": "الورقة",
+      "allSheets": "كل الأوراق (مفاتيحها أسماؤها)",
+      "shape": "شكل الصفوف",
+      "shapeObjects": "كائنات (الصف الأول = المفاتيح)",
+      "shapeArrays": "مصفوفات خلايا",
+      "emptyCells": "الخلايا الفارغة",
+      "emptyNull": "null",
+      "emptyOmit": "حذف المفتاح",
+      "sheets": "الأوراق",
+      "rows": "الصفوف",
+      "jsonSize": "حجم JSON"
+    }
+  },
+  "csv-to-excel": {
+    "name": "CSV إلى Excel",
+    "desc": "حوّل ملف CSV إلى جدول Excel بأرقام وتواريخ حقيقية وعامل تصفية على صف العناوين.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالاً",
+      "format": "صيغة الملف",
+      "autoWidth": "ملاءمة عرض الأعمدة",
+      "preview": "معاينة",
+      "sheetsCount": "عدد الأوراق: {n}",
+      "rowsCols": "الصفوف: {rows}، الأعمدة: {cols}",
+      "downloadFile": "تنزيل {ext}",
+      "rowsShown": "عرض {shown} من {total} صفوف",
+      "sheetName": "اسم الورقة",
+      "delimiter": "الفاصل",
+      "auto": "اكتشاف تلقائي",
+      "tab": "Tab",
+      "hasHeader": "الصف الأول هو صف العناوين",
+      "detectTypes": "اكتشاف الأرقام والقيم المنطقية",
+      "detectDates": "اكتشاف تواريخ ISO"
+    }
+  },
+  "excel-to-csv": {
+    "name": "Excel إلى CSV",
+    "desc": "صدّر كل ورقة في مصنف Excel كملف CSV مستقل، أو كلها في ملف zip واحد.",
+    "t": {
+      "dropHint": "ملفات Excel ‏.xlsx و.xls أو OpenDocument ‏.ods أو Numbers",
+      "readError": "تعذّرت قراءة هذا المصنف",
+      "formatted": "استخدام القيم المعروضة (مع التنسيق)",
+      "hiddenSheets": "تضمين الأوراق المخفية",
+      "delimiter": "الفاصل",
+      "tab": "Tab",
+      "lineEndings": "نهايات الأسطر",
+      "bom": "إضافة BOM (لبرنامج Excel على Windows)",
+      "sheetsCount": "عدد الأوراق: {n}",
+      "rowsCount": "عدد الصفوف: {n}",
+      "emptySheet": "هذه الورقة فارغة.",
+      "rowsShown": "عرض {shown} من {total} صفوف"
+    }
+  },
+  "csv-to-markdown": {
+    "name": "CSV إلى جدول Markdown",
+    "desc": "حوّل CSV إلى جدول Markdown مرتب المحاذاة لملفات README والمستندات وتعليقات GitHub.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالاً",
+      "align": "المحاذاة",
+      "alignAuto": "تلقائي (الأرقام لليمين)",
+      "alignNone": "افتراضي",
+      "alignLeft": "يسار",
+      "alignCenter": "وسط",
+      "alignRight": "يمين",
+      "pretty": "حشو الأعمدة بمسافات",
+      "boldHeader": "عناوين بخط عريض",
+      "preview": "معاينة",
+      "rowsShown": "عرض {shown} من {total} صفوف",
+      "rowsCols": "الصفوف: {rows}، الأعمدة: {cols}",
+      "delimiter": "الفاصل",
+      "auto": "اكتشاف تلقائي",
+      "tab": "Tab",
+      "hasHeader": "الصف الأول هو صف العناوين",
+      "column": "عمود"
+    }
+  },
+  "json-to-markdown-table": {
+    "name": "JSON إلى جدول Markdown",
+    "desc": "حوّل مصفوفة كائنات JSON إلى جدول Markdown، مع عرض الحقول المتداخلة كأعمدة.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالاً",
+      "invalidJson": "JSON غير صالح في السطر {line}، العمود {col}",
+      "align": "المحاذاة",
+      "alignAuto": "تلقائي (الأرقام لليمين)",
+      "alignNone": "افتراضي",
+      "alignLeft": "يسار",
+      "alignCenter": "وسط",
+      "alignRight": "يمين",
+      "pretty": "حشو الأعمدة بمسافات",
+      "boldHeader": "عناوين بخط عريض",
+      "preview": "معاينة",
+      "rowsShown": "عرض {shown} من {total} صفوف",
+      "rowsCols": "الصفوف: {rows}، الأعمدة: {cols}",
+      "nested": "القيم المتداخلة",
+      "nestedFlatten": "تسطيحها إلى أعمدة بأسماء منقّطة",
+      "nestedJson": "إبقاؤها كنص JSON",
+      "key": "المفتاح",
+      "value": "القيمة",
+      "needArray": "الصق مصفوفة JSON من الكائنات، أو مصفوفة مصفوفات، أو كائنًا."
+    }
+  },
+  "jsonl-to-json": {
+    "name": "JSON Lines إلى JSON",
+    "desc": "حوّل NDJSON أو JSON Lines إلى مصفوفة JSON واحدة، واعرف بالضبط الأسطر المعطوبة.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالاً",
+      "indent": "المسافة البادئة",
+      "spaces": "مسافات",
+      "tab": "Tab",
+      "minify": "تصغير",
+      "wrap": "الناتج",
+      "wrapNone": "مصفوفة عادية [...]",
+      "skipBad": "تخطي الأسطر المعطوبة",
+      "badLine": "السطر {line}: {msg}",
+      "records": "السجلات",
+      "invalid": "الأسطر المعطوبة",
+      "blank": "الأسطر الفارغة"
+    }
+  },
+  "json-to-jsonl": {
+    "name": "من JSON إلى JSON Lines",
+    "desc": "قسّم مصفوفة JSON إلى NDJSON / JSON Lines، بسجل مضغوط واحد في كل سطر.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالًا",
+      "invalidJson": "JSON غير صالح في السطر {line}، العمود {col}",
+      "arrayKey": "المصفوفة المراد تقسيمها",
+      "sortKeys": "ترتيب المفاتيح",
+      "ascii": "ترميز الأحرف غير ASCII",
+      "crlf": "نهايات أسطر Windows ‏(CRLF)",
+      "usedKey": "تم تقسيم المصفوفة \"{key}\" (عدد السجلات: {n}).",
+      "lines": "الأسطر",
+      "longest": "أطول سطر (بالأحرف)"
+    }
+  }
+}

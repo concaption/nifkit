@@ -2,7 +2,8 @@
 // The Start page (/<locale>/start/): a calm new-tab page with switchable modes (Minimal, Focus, Study, Relax,
 // Night, Dashboard and custom ones). A mode decides widgets, look, default sound mix and timer profile
 // (src/lib/focus/modes.ts, "nifkit:start-modes"); global settings stay in "nifkit:start" (src/lib/start.ts).
-// Heavy widgets (timer, sounds, stats, clocks, countdowns) are separate chunks loaded only when shown.
+// Heavy widgets (timer, sounds, stats, clocks, countdowns, quote, breathing, habits, flashcards, news, radio)
+// are separate chunks loaded only when shown.
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
@@ -30,6 +31,12 @@ const SoundsWidget = dynamic(() => import("./widgets/SoundsWidget"), { ssr: fals
 const StatsWidget = dynamic(() => import("./widgets/StatsWidget"), { ssr: false, loading: () => <Skel h="h-48" /> });
 const WorldClocks = dynamic(() => import("./widgets/WorldClocks"), { ssr: false, loading: () => <Skel h="h-28" /> });
 const Countdowns = dynamic(() => import("./widgets/Countdowns"), { ssr: false, loading: () => <Skel h="h-28" /> });
+const QuoteWidget = dynamic(() => import("./widgets/QuoteWidget"), { ssr: false, loading: () => <Skel h="h-32" /> });
+const BreathingWidget = dynamic(() => import("./widgets/BreathingWidget"), { ssr: false, loading: () => <Skel h="h-80" /> });
+const HabitsWidget = dynamic(() => import("./widgets/HabitsWidget"), { ssr: false, loading: () => <Skel h="h-40" /> });
+const FlashcardsWidget = dynamic(() => import("./widgets/FlashcardsWidget"), { ssr: false, loading: () => <Skel h="h-32" /> });
+const NewsWidget = dynamic(() => import("./widgets/NewsWidget"), { ssr: false, loading: () => <Skel h="h-80" /> });
+const RadioWidget = dynamic(() => import("./widgets/RadioWidget"), { ssr: false, loading: () => <Skel h="h-48" /> });
 const Customize = dynamic(() => import("./modes/Customize"), { ssr: false });
 const ManageModes = dynamic(() => import("./modes/ManageModes"), { ssr: false });
 
@@ -50,6 +57,16 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
     if (customize || manage) setSeen((s) => ({ c: s.c || customize, m: s.m || manage }));
   }, [customize, manage]);
   useEffect(() => setMounted(true), []);
+  // Bare by default (like a browser new tab): hide the site header and footer unless the user turned them on.
+  // theme-script.ts sets this before paint on a full load; this keeps it right after client navigation and toggles.
+  useEffect(() => {
+    const el = document.documentElement;
+    if (prefs.chrome) delete el.dataset.bare;
+    else el.dataset.bare = "";
+    return () => {
+      delete el.dataset.bare;
+    };
+  }, [prefs.chrome]);
 
   // Schedule: check now and every 30 s (switches only when a new time slot starts).
   useEffect(() => {
@@ -106,6 +123,18 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
         return <QuickNote ui={ui} />;
       case "todo":
         return <Todo ui={ui} />;
+      case "quote":
+        return <QuoteWidget ui={ui} compact={compact} />;
+      case "breathing":
+        return <BreathingWidget ui={ui} compact={compact} />;
+      case "habits":
+        return <HabitsWidget ui={ui} locale={locale} compact={compact} />;
+      case "flashcards":
+        return <FlashcardsWidget ui={ui} locale={locale} compact={compact} />;
+      case "news":
+        return <NewsWidget ui={ui} locale={locale} compact={compact} />;
+      case "radio":
+        return <RadioWidget ui={ui} locale={locale} compact={compact} />;
     }
   };
   const shown = mode.widgets.filter((w) => w.on);

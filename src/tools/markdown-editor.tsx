@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { CopyButton, DownloadButton, Segmented, fmt, type ToolProps } from "./kit";
 import { PROSE, htmlDocument } from "./_text/md";
 import { useMarkdown } from "./_text/useMarkdown";
-import { words } from "./_text/text";
+import { countWords } from "./_text/text";
 
 const KEY = "toolkit:markdown-editor";
 const SAMPLE = `# Welcome to the Markdown editor
@@ -143,7 +143,7 @@ export default function MarkdownEditor({ t, c }: ToolProps) {
     }
   };
 
-  const wordCount = words(src).length;
+  const wordCount = countWords(src);
   const tools: [string, React.ReactNode, () => void][] = [
     [t.bold, <Bold key="b" size={16} />, () => wrap("**")],
     [t.italic, <Italic key="i" size={16} />, () => wrap("*")],

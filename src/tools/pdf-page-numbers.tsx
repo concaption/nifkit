@@ -38,7 +38,16 @@ export default function PdfPageNumbers({ t, c }: ToolProps) {
   const [err, setErr] = useState("");
 
   const targets = tryRanges(range, pdf.pages);
-  const localize = (f: string) => f.replace("Page", t.pageWord).replace(" of ", ` ${t.ofWord} `);
+  // "Page {n}" and "Page {n} of {total}" are whole-sentence templates per locale (fmtPage, fmtPageOf), so word
+  // order follows the language (zh: 第 {n} 页，共 {total} 页). Until a locale has them, the English template is
+  // merged in; then the older pageWord / ofWord pair still gives a translated label.
+  const wordsTranslated = t.pageWord !== "Page" || t.ofWord !== "of";
+  const localize = (f: string) =>
+    f === "Page {n}"
+      ? t.fmtPage === "Page {n}" && wordsTranslated ? `${t.pageWord} {n}` : (t.fmtPage ?? f)
+      : f === "Page {n} of {total}"
+        ? t.fmtPageOf === "Page {n} of {total}" && wordsTranslated ? `${t.pageWord} {n} ${t.ofWord} {total}` : (t.fmtPageOf ?? f)
+        : f;
   const tpl = format === "custom" ? custom : localize(format);
   const label = (k: number, i: number) => {
     const total = countAll ? pdf.pages : (targets?.length ?? pdf.pages);

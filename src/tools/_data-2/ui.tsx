@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AlertTriangle, Sparkles, Upload } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { Controls, CopyButton, DownloadButton, ErrorText, PaneHeader, fmt, formatBytes, type Common } from "../kit";
+import { Controls, CopyButton, DownloadButton, ErrorText, JsonFixButton, PaneHeader, fmt, formatBytes, type Common } from "../kit";
 
 type T = Record<string, string>;
 
@@ -129,6 +129,7 @@ export function TextIO({
   footer,
   value,
   onValue,
+  jsonFix,
 }: {
   t: T;
   c: Common;
@@ -143,6 +144,8 @@ export function TextIO({
   footer?: (input: string, output: string) => ReactNode;
   value?: string;
   onValue?: (s: string) => void;
+  /** The input is JSON: offer "Fix it for me" (kit JsonFixButton) under a parse error. */
+  jsonFix?: boolean;
 }) {
   const [own, setOwn] = useState(initial);
   const input = value ?? own;
@@ -186,6 +189,7 @@ export function TextIO({
           </PaneHeader>
           <CodeArea value={output} readOnly label={outputLabel ?? c.output} />
           <ErrorText msg={error} />
+          {error && jsonFix && <JsonFixButton input={deferred} onFix={setInput} c={c} />}
           <Notes notes={notes} />
         </div>
       </div>

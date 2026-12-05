@@ -60,6 +60,21 @@ import security_2 from "./registry/security-2";
 import debug from "./registry/debug";
 import utilities_3 from "./registry/utilities-3";
 import network from "./registry/network";
+import eng_systems from "./registry/eng-systems";
+import eng_civil_industrial from "./registry/eng-civil-industrial";
+import pdf_5 from "./registry/pdf-5";
+import latex from "./registry/latex";
+import network_2 from "./registry/network-2";
+import pdf_6 from "./registry/pdf-6";
+import math_science from "./registry/math-science";
+import text_3 from "./registry/text-3";
+import random_2 from "./registry/random-2";
+import media_device from "./registry/media-device";
+import web_dev_3 from "./registry/web-dev-3";
+import hashes_crypto from "./registry/hashes-crypto";
+import home_life from "./registry/home-life";
+import image_4 from "./registry/image-4";
+import finance_2 from "./registry/finance-2";
 import eng_electrical from "./registry/eng-electrical";
 import eng_structures from "./registry/eng-structures";
 import eng_thermofluids from "./registry/eng-thermofluids";
@@ -67,6 +82,11 @@ import eng_math from "./registry/eng-math";
 import eng_computer from "./registry/eng-computer";
 import eng_reference from "./registry/eng-reference";
 import eng_control_signals from "./registry/eng-control-signals";
+import life_sc from "./registry/life-sc";
+import vision_sc from "./registry/vision-sc";
+import party_sc from "./registry/party-sc";
+import games_sc from "./registry/games-sc";
+import arcade_sc from "./registry/arcade-sc";
 
 export const CATEGORIES = ["pdf", "image", "data", "developer", "text", "security", "utilities", "design", "business", "editors", "files", "media", "social", "engineering"] as const;
 export type Category = (typeof CATEGORIES)[number];
@@ -99,6 +119,7 @@ export const PACKS: { pack: string; category: Category; tools: string[] }[] = [
   { pack: "outreach", category: "business", tools: outreach },
   { pack: "outreach-2", category: "business", tools: outreach_2 },
   { pack: "editors", category: "editors", tools: editors },
+  { pack: "latex", category: "editors", tools: latex },
   { pack: "files", category: "files", tools: files },
   { pack: "media", category: "media", tools: media },
   { pack: "social", category: "social", tools: social },
@@ -136,6 +157,9 @@ export const PACKS: { pack: string; category: Category; tools: string[] }[] = [
   { pack: "debug", category: "developer", tools: debug },
   { pack: "utilities-3", category: "utilities", tools: utilities_3 },
   { pack: "network", category: "developer", tools: network },
+  { pack: "eng-systems", category: "engineering", tools: eng_systems },
+  { pack: "eng-civil-industrial", category: "engineering", tools: eng_civil_industrial },
+  { pack: "pdf-5", category: "pdf", tools: pdf_5 },
   { pack: "eng-electrical", category: "engineering", tools: eng_electrical },
   { pack: "eng-structures", category: "engineering", tools: eng_structures },
   { pack: "eng-thermofluids", category: "engineering", tools: eng_thermofluids },
@@ -143,6 +167,22 @@ export const PACKS: { pack: string; category: Category; tools: string[] }[] = [
   { pack: "eng-control-signals", category: "engineering", tools: eng_control_signals },
   { pack: "eng-computer", category: "engineering", tools: eng_computer },
   { pack: "eng-reference", category: "engineering", tools: eng_reference },
+  { pack: "finance-2", category: "business", tools: finance_2 },
+  { pack: "image-4", category: "image", tools: image_4 },
+  { pack: "home-life", category: "utilities", tools: home_life },
+  { pack: "hashes-crypto", category: "security", tools: hashes_crypto },
+  { pack: "web-dev-3", category: "developer", tools: web_dev_3 },
+  { pack: "media-device", category: "media", tools: media_device },
+  { pack: "random-2", category: "utilities", tools: random_2 },
+  { pack: "text-3", category: "text", tools: text_3 },
+  { pack: "math-science", category: "utilities", tools: math_science },
+  { pack: "pdf-6", category: "pdf", tools: pdf_6 },
+  { pack: "network-2", category: "developer", tools: network_2 },
+  { pack: "life-sc", category: "utilities", tools: life_sc },
+  { pack: "vision-sc", category: "image", tools: vision_sc },
+  { pack: "party-sc", category: "utilities", tools: party_sc },
+  { pack: "games-sc", category: "utilities", tools: games_sc },
+  { pack: "arcade-sc", category: "utilities", tools: arcade_sc },
 ];
 
 export const TOOLS: { slug: string; category: Category; pack: string }[] = PACKS.flatMap((p) => p.tools.map((slug) => ({ slug, category: p.category, pack: p.pack })));

@@ -18,13 +18,16 @@ type T = Record<string, string>;
 
 // ---------------- small controls ----------------
 
-export function Section({ title, children, actions }: { title: string; children: ReactNode; actions?: ReactNode }) {
+/** A titled group in the side panels. Without `title` (and `actions`) the heading row is left out. */
+export function Section({ title, children, actions }: { title?: string; children: ReactNode; actions?: ReactNode }) {
   return (
     <section className="space-y-2.5 border-b border-border px-3 py-3 last:border-b-0">
-      <div className="flex items-center justify-between gap-2">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-text-tertiary">{title}</h3>
-        {actions}
-      </div>
+      {title || actions ? (
+        <div className="flex items-center justify-between gap-2">
+          {title ? <h3 className="text-xs font-semibold uppercase tracking-wide text-text-tertiary">{title}</h3> : <span />}
+          {actions}
+        </div>
+      ) : null}
       {children}
     </section>
   );
@@ -140,8 +143,8 @@ export const Thumbs = memo(function Thumbs({ deck, cur, onPick, onMove, onAdd, o
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex items-center gap-0.5 border-b border-border px-2 py-1.5">
-        <span className="me-auto text-xs font-semibold uppercase tracking-wide text-text-tertiary">
-          {t.slides} · {deck.slides.length}
+        <span className="me-auto min-w-0 truncate whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-text-tertiary" title={`${t.slides} · ${deck.slides.length}`}>
+          {t.slides} · <span className="tabular-nums">{deck.slides.length}</span>
         </span>
         <LayoutMenu onAdd={onAdd} t={t} />
         <IconButton label={t.duplicateSlide} size="sm" onClick={onDuplicate}>
@@ -668,7 +671,8 @@ function SlidePanel({ deck, slide, t, onSlide, onDeck, onAllTransitions, onTheme
   const sizeId = SIZES.find((s) => Math.abs(s.w - deck.w) < 1 && Math.abs(s.h - deck.h) < 1)?.id ?? "custom";
   return (
     <div>
-      <Section title={t.slide}>
+      {/* No heading: the panel header above already says "Slide". */}
+      <Section>
         <ColorField label={t.background} value={slide.bg.color} onChange={(v) => v && onSlide((s) => ({ ...s, bg: { ...s.bg, color: v } }), "bg")} swatches={swatches} />
         <div className="flex flex-wrap gap-1.5">
           <Button size="sm" variant="ghost" onClick={onBgImage}>

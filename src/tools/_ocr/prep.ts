@@ -2,6 +2,7 @@
 // rendered at about 200 DPI, an optional clean-up that evens out lighting on phone photos of paper
 // and whiteboards, and small images enlarged (Tesseract reads best with letters 20-40 px tall).
 import { openPdfjs, renderPage } from "../_pdf/core";
+import { fileBitmap } from "../kit-image";
 
 const MAX_SIDE = 4000;
 
@@ -12,7 +13,7 @@ export const isPdfFile = (f: File) => f.type === "application/pdf" || /\.pdf$/i.
 async function imageCanvas(f: Blob): Promise<HTMLCanvasElement> {
   let bmp: ImageBitmap | HTMLImageElement;
   try {
-    bmp = await createImageBitmap(f, { imageOrientation: "from-image" });
+    bmp = await fileBitmap(f, { imageOrientation: "from-image" });
   } catch {
     // HEIC and odd formats: let the browser try through an <img>.
     const url = URL.createObjectURL(f);

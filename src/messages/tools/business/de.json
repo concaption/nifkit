@@ -857,7 +857,24 @@
       "invalid": "Gib eine Zahl wie 1250.75 ein.",
       "tooBig": "Diese Zahl ist zu groß, um sie auszuschreiben.",
       "empty": "Gib einen Betrag ein.",
-      "note": "Die Ausgabe ist auf Englisch. Beträge werden auf die kleinste Einheit der Währung gerundet."
+      "note": "Die Ausgabe ist auf Englisch. Beträge werden auf die kleinste Einheit der Währung gerundet.",
+      "alsoEn": "Auch auf Englisch ausschreiben",
+      "alsoEnHint": "Eine zweite Zeile auf Englisch für zweisprachige Schecks und Rechnungen.",
+      "amountHint": "Komma oder Punkt, beides geht: 1,250.75 oder 1.250,75. Lokale Ziffern funktionieren auch.",
+      "andHint": "Two hundred and five (britische Schreibweise).",
+      "bilingualGroup": "Zweisprachig",
+      "inEnglish": "Auf Englisch",
+      "indianHint": "1,00,000 = ein Lakh; 1,00,00,000 = ein Crore.",
+      "langGroup": "Optionen für {lang}",
+      "language": "Sprache",
+      "miaLabel": "Schreibweise von 100",
+      "mnHint": "Mexikanischer Rechnungsstil: MIL PESOS 00/100 M.N.",
+      "mnLabel": "M.N. nach dem Bruch anfügen",
+      "onlyToggle": "„{phrase}“ hinzufügen",
+      "reset": "Zurücksetzen",
+      "result": "Ergebnis",
+      "settings": "Einstellungen",
+      "wordingGroup": "Formulierung"
     }
   },
   "barcode-generator": {

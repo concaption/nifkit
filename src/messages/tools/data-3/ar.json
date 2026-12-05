@@ -1,1 +1,265 @@
-{}
+{
+  "env-to-json": {
+    "name": ".env إلى JSON",
+    "desc": "حوّل ملف .env إلى JSON، مع معالجة التعليقات وعلامات الاقتباس وأسطر export والقيم متعددة الأسطر.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالًا",
+      "indent": "المسافة البادئة",
+      "spaces": "مسافات",
+      "tab": "Tab",
+      "minify": "تصغير",
+      "nest": "المفاتيح المتداخلة",
+      "nestNone": "إبقاء المفاتيح مسطحة",
+      "nestDouble": "التقسيم عند __ (DB__HOST)",
+      "nestSingle": "التقسيم عند _ (DB_HOST)",
+      "nestDot": "التقسيم عند . (db.host)",
+      "types": "اكتشاف الأرقام والقيم المنطقية",
+      "expand": "توسيع مراجع ${VAR}",
+      "sortKeys": "ترتيب المفاتيح",
+      "badLine": "تم تخطي السطر {line}: {text}",
+      "dupe": "تم تعيين {key} أكثر من مرة؛ تُعتمد القيمة الأخيرة.",
+      "conflict": "يتعارض {key} مع مفتاح آخر وتم تخطيه.",
+      "vars": "المتغيرات",
+      "dupes": "المكررات",
+      "skipped": "الأسطر المتخطاة"
+    }
+  },
+  "json-to-env": {
+    "name": "JSON إلى .env",
+    "desc": "حوّل كائن JSON إلى أسطر .env، مع تسطيح المفاتيح المتداخلة إلى أسماء مثل DB__HOST.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالًا",
+      "invalidJson": "JSON غير صالح في السطر {line}، العمود {col}",
+      "needObject": "الصق كائن JSON.",
+      "sep": "فاصل المفاتيح المتداخلة",
+      "quote": "علامات الاقتباس",
+      "quoteAuto": "عند الحاجة فقط",
+      "quoteDouble": "دائمًا \"مزدوجة\"",
+      "quoteSingle": "دائمًا 'مفردة'",
+      "quoteNone": "أبدًا",
+      "upper": "أسماء بصيغة UPPER_SNAKE_CASE",
+      "arrays": "المصفوفات",
+      "arraysIndex": "متغير لكل عنصر (_0, _1)",
+      "arraysComma": "مفصولة بفواصل",
+      "arraysJson": "نص JSON",
+      "prefix": "بادئة الاسم",
+      "exportPrefix": "إضافة \"export\"",
+      "collision": "مفتاحان ينتجان الاسم نفسه:"
+    }
+  },
+  "properties-to-yaml": {
+    "name": "Properties إلى YAML",
+    "desc": "حوّل ملفات .properties الخاصة بـ Java أو Spring Boot إلى YAML متداخل بصيغة application.yml.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالًا",
+      "indent": "المسافة البادئة",
+      "spaces": "مسافات",
+      "types": "اكتشاف الأرقام والقيم المنطقية",
+      "sortKeys": "ترتيب المفاتيح",
+      "badLine": "تم تخطي السطر {line}: {text}",
+      "conflict": "يتعارض {key} مع مفتاح أصلي وتم تخطيه (لا يمكن أن يحتوي YAML على كليهما)."
+    }
+  },
+  "yaml-to-properties": {
+    "name": "YAML إلى Properties",
+    "desc": "سطّح ملفات YAML (مثل application.yml في Spring Boot) إلى ملف .properties بمفاتيح مفصولة بنقاط.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالًا",
+      "invalidYaml": "تعذّر تحليل YAML",
+      "needMap": "يجب أن يكون كل مستند YAML خريطة من المفاتيح.",
+      "arrays": "القوائم",
+      "arraysBracket": "بالفهرس: key[0]=a (Spring)",
+      "arraysDot": "بالنقاط: key.0=a",
+      "arraysComma": "مفصولة بفواصل: key=a,b",
+      "sep": "الفاصل",
+      "ascii": "ترميز الأحرف غير ASCII (\\uXXXX)",
+      "spaces": "مسافات حول الفاصل",
+      "sortKeys": "ترتيب المفاتيح"
+    }
+  },
+  "ini-to-json": {
+    "name": "INI إلى JSON",
+    "desc": "حلّل ملفات الإعدادات INI و .cfg إلى JSON، مع الأقسام والأقسام المتداخلة والمصفوفات والتعليقات.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالًا",
+      "indent": "المسافة البادئة",
+      "spaces": "مسافات",
+      "tab": "Tab",
+      "minify": "تصغير",
+      "types": "اكتشاف الأرقام والقيم المنطقية",
+      "nested": "الأقسام المنقّطة ككائنات متداخلة",
+      "dupes": "المفاتيح المكررة",
+      "dupesLast": "تُعتمد القيمة الأخيرة",
+      "dupesArray": "تجميعها في مصفوفة",
+      "badLine": "تم تخطي السطر {line}: {text}"
+    }
+  },
+  "json-to-ini": {
+    "name": "JSON إلى INI",
+    "desc": "حوّل كائن JSON إلى ملف INI، بحيث تصبح الكائنات [sections] والمصفوفات مفاتيح مكررة.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالًا",
+      "invalidJson": "JSON غير صالح في السطر {line}، العمود {col}",
+      "needObject": "الصق كائن JSON.",
+      "nested": "الكائنات المتداخلة",
+      "nestedDotted": "أقسام منقّطة [a.b]",
+      "nestedFlatten": "مفاتيح منقّطة داخل القسم",
+      "arrays": "المصفوفات",
+      "arraysRepeat": "تكرار المفتاح",
+      "arraysComma": "مفصولة بفواصل",
+      "spaces": "مسافات حول =",
+      "quote": "وضع النصوص التي تحتاج ذلك بين علامات اقتباس"
+    }
+  },
+  "plist-to-json": {
+    "name": "Plist إلى JSON",
+    "desc": "حوّل قوائم خصائص Apple إلى JSON: ملفات plist بصيغة XML وملفات bplist الثنائية مثل Info.plist.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالًا",
+      "indent": "المسافة البادئة",
+      "spaces": "مسافات",
+      "tab": "Tab",
+      "minify": "تصغير",
+      "plist": "قائمة الخصائص",
+      "dataAs": "قيم البيانات بصيغة",
+      "sortKeys": "ترتيب المفاتيح",
+      "invalid": "تعذّرت قراءة ملف plist هذا",
+      "binary": "plist ثنائي",
+      "placeholder": "الصق plist بصيغة XML، أو افتح ملف .plist أو أفلته هنا (XML أو ثنائي)",
+      "tryBinary": "جرّب مثال plist ثنائي"
+    }
+  },
+  "sql-to-json": {
+    "name": "SQL إلى JSON",
+    "desc": "استخرج الصفوف من عبارات SQL INSERT وملفات التفريغ بصيغة JSON، بمصفوفة لكل جدول.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالًا",
+      "indent": "المسافة البادئة",
+      "spaces": "مسافات",
+      "tab": "Tab",
+      "minify": "تصغير",
+      "shape": "المخرجات",
+      "shapeAuto": "صفوف (مجمّعة عند تعدد الجداول)",
+      "shapeGrouped": "مجمّعة دائمًا حسب الجدول",
+      "shapeArrays": "مصفوفات (صف العناوين أولًا)",
+      "backslash": "رموز الهروب بالشرطة المائلة العكسية في النصوص (MySQL)",
+      "noInserts": "لم يتم العثور على عبارات INSERT ... VALUES.",
+      "skippedStmt": "تم التخطي (تُقرأ فقط INSERT ... VALUES): {sql}",
+      "mismatch": "{table}: يحتوي أحد الصفوف على {got} من القيم بينما عدد الأعمدة {want}.",
+      "tables": "الجداول",
+      "rows": "الصفوف",
+      "skipped": "العبارات المتخطاة"
+    }
+  },
+  "sql-to-mongodb": {
+    "name": "SQL إلى MongoDB",
+    "desc": "حوّل استعلامات SQL من نوع SELECT و INSERT و UPDATE و DELETE إلى استدعاءات find و aggregate و update في MongoDB.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالًا",
+      "style": "الصيغة",
+      "styleShell": "mongosh",
+      "styleNode": "مشغّل Node.js",
+      "pretty": "تنسيق مقروء",
+      "cannot": "تعذّر تحويل هذا الاستعلام",
+      "supported": "يدعم WHERE (=, <>, <, >, IN, BETWEEN, LIKE, IS NULL, AND, OR, NOT) و GROUP BY مع COUNT و SUM و AVG و MIN و MAX، و HAVING و ORDER BY و LIMIT و OFFSET. لا يتم تحويل JOIN والاستعلامات الفرعية."
+    }
+  },
+  "docker-run-to-compose": {
+    "name": "Docker Run إلى Compose",
+    "desc": "حوّل أوامر docker run إلى ملف docker compose مع المنافذ ووحدات التخزين ومتغيرات البيئة وفحوصات السلامة.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالًا",
+      "noRun": "لم يتم العثور على أمر docker run.",
+      "env": "البيئة",
+      "keepName": "الإبقاء على container_name",
+      "external": "تعيين وحدات التخزين والشبكات كخارجية",
+      "version": "إضافة حقل version: القديم"
+    }
+  },
+  "compose-to-kubernetes": {
+    "name": "Compose إلى Kubernetes",
+    "desc": "حوّل ملف docker compose إلى Deployments و Services و PersistentVolumeClaims في Kubernetes.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالًا",
+      "invalidYaml": "تعذّر تحليل YAML",
+      "noServices": "لم يتم العثور على قسم services: في ملف compose هذا.",
+      "serviceType": "نوع الخدمة",
+      "namespace": "مساحة الأسماء",
+      "configMap": "متغيرات البيئة كـ ConfigMap",
+      "storage": "حجم وحدة التخزين",
+      "probes": "فحوصات السلامة كـ probes"
+    }
+  },
+  "postman-to-openapi": {
+    "name": "Postman إلى OpenAPI",
+    "desc": "حوّل مجموعة Postman (v2.0 أو v2.1) إلى مواصفات OpenAPI 3.0 بصيغة YAML أو JSON.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالًا",
+      "invalidJson": "JSON غير صالح في السطر {line}، العمود {col}",
+      "collection": "مجموعة Postman",
+      "notCollection": "هذه ليست مجموعة Postman (لم يتم العثور على قائمة \"item\").",
+      "converted": "تم تحويل {n} من الطلبات.",
+      "format": "التنسيق",
+      "examples": "تضمين الأمثلة",
+      "tags": "المجلدات كوسوم"
+    }
+  },
+  "json-to-graphql": {
+    "name": "JSON إلى مخطط GraphQL",
+    "desc": "أنشئ تعريفات أنواع GraphQL من نموذج بيانات JSON، مع الأنواع المتداخلة والحقول غير الفارغة.",
+    "t": {
+      "openFile": "فتح ملف",
+      "example": "جرّب مثالًا",
+      "invalidJson": "JSON غير صالح في السطر {line}، العمود {col}",
+      "needObject": "الصق كائن JSON أو مصفوفة كائنات.",
+      "root": "اسم النوع الجذر",
+      "required": "تعيين الحقول الموجودة دائمًا كغير فارغة (!)",
+      "ids": "استخدام ID لحقول المعرّف",
+      "dateTime": "نوع DateTime القياسي لتواريخ ISO",
+      "inputs": "إنشاء أنواع الإدخال أيضًا",
+      "query": "إضافة نوع Query"
+    }
+  },
+  "protobuf-to-json": {
+    "name": "Protobuf إلى JSON",
+    "desc": "فك ترميز رسالة Protocol Buffers ثنائية إلى JSON باستخدام مخطط .proto، أو افحصها بدونه.",
+    "t": {
+      "mode": "فك الترميز",
+      "withSchema": "باستخدام مخطط .proto",
+      "withoutSchema": "بدون مخطط",
+      "messageType": "نوع الرسالة",
+      "stream": "تدفق محدد بالطول",
+      "enumNames": "أسماء Enum",
+      "longs": "الأعداد الصحيحة 64-bit",
+      "longsString": "كنصوص",
+      "longsNumber": "كأرقام",
+      "bytesAs": "البايتات بصيغة",
+      "bytesArray": "مصفوفات أرقام",
+      "defaults": "تضمين القيم الافتراضية",
+      "schema": "مخطط .proto",
+      "openProto": "فتح .proto",
+      "message": "الرسالة (hex أو base64)",
+      "messagePlaceholder": "0a 03 41 64 61 ... or CgNBZGE=",
+      "dropHint": "أو أفلت ملف الرسالة الثنائي (.bin, .pb)",
+      "binaryFile": "ملف ثنائي",
+      "byteCount": "{n} بايت",
+      "badSchema": "خطأ في المخطط",
+      "badBytes": "أدخل الرسالة بصيغة hex أو base64، أو أفلت ملفًا ثنائيًا.",
+      "decodeFailed": "تعذّر فك الترميز",
+      "messagesDecoded": "تم فك ترميز {n} من الرسائل.",
+      "rawNote": "بدون مخطط، تكون المفاتيح هي أرقام الحقول. تظهر القيم الشبيهة بالنص كنصوص ويتم تخمين الرسائل المتداخلة، لذا تحقق من النتيجة بمقارنتها بمخططك."
+    }
+  }
+}

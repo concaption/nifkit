@@ -750,7 +750,7 @@ export default function GraphingCalculator({ t, c }: ToolProps) {
           </ol>
         </section>
 
-        <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+        <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
           <Group title={t.mathGroup}>
             <div className="space-y-1.5">
               <div className="text-sm text-text-primary">{t.angle}</div>

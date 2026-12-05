@@ -151,7 +151,7 @@ export default function SlidesEditor({ t, c }: ToolProps) {
       setErr("");
       setNotice("");
       try {
-        const r = await openFile(f);
+        const r = await openFile(f, { imageLabel: t.kind_image });
         if (!r.deck.slides.length) throw new Error("empty");
         loadDeck(r.deck, baseName(f.name));
         if (r.warnings.length) setNotice(t.importWarn);

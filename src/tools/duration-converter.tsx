@@ -4,10 +4,11 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { ErrorText, fmt, type ToolProps } from "./kit";
 import { Outputs } from "./_utilities-3/ui";
+import { useUnitPreset } from "@/lib/unit-preset";
 
-type U = "ns" | "us" | "ms" | "s" | "min" | "h" | "d" | "wk" | "mo" | "yr";
-const SEC: Record<U, number> = { ns: 1e-9, us: 1e-6, ms: 1e-3, s: 1, min: 60, h: 3600, d: 86400, wk: 604800, mo: 2629746, yr: 31556952 };
-const UNITS: U[] = ["ns", "us", "ms", "s", "min", "h", "d", "wk", "mo", "yr"];
+type U = "ns" | "us" | "ms" | "s" | "min" | "h" | "d" | "wk" | "fortnight" | "mo" | "yr";
+const SEC: Record<U, number> = { ns: 1e-9, us: 1e-6, ms: 1e-3, s: 1, min: 60, h: 3600, d: 86400, wk: 604800, fortnight: 1209600, mo: 2629746, yr: 31556952 };
+const UNITS: U[] = ["ns", "us", "ms", "s", "min", "h", "d", "wk", "fortnight", "mo", "yr"];
 const ALIASES: Record<string, U> = {
   ns: "ns", nanosecond: "ns", nanoseconds: "ns",
   us: "us", "µs": "us", "μs": "us", microsecond: "us", microseconds: "us",
@@ -17,6 +18,7 @@ const ALIASES: Record<string, U> = {
   h: "h", hr: "h", hrs: "h", hour: "h", hours: "h",
   d: "d", day: "d", days: "d",
   w: "wk", wk: "wk", week: "wk", weeks: "wk",
+  fn: "fortnight", fortnight: "fortnight", fortnights: "fortnight",
   mo: "mo", month: "mo", months: "mo",
   y: "yr", yr: "yr", year: "yr", years: "yr",
 };
@@ -110,7 +112,9 @@ function formats(sec: number) {
 
 export default function DurationConverter({ t, c }: ToolProps) {
   const [text, setText] = useState("1h30m");
-  const [unit, setUnit] = useState<U>("s");
+  // ?from=min sets the unit for plain numbers (the output lists every unit, so `to` is not needed).
+  const preset = useUnitPreset((id) => (UNITS as string[]).includes(id));
+  const [unit, setUnit] = useState<U>((preset.from as U) ?? "s");
   const parsed = useMemo(() => parse(text, unit), [text, unit]);
   const f = parsed ? formats(parsed.sec) : null;
   return (

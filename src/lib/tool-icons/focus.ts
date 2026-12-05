@@ -7,6 +7,12 @@ const icons: ToolIconMap = {
   "brown-noise": "Radio",
   "rain-sounds": "Cloud",
   "white-noise-for-babies": "Moon",
+  flashcards: "Layers",
+  "habit-tracker": "ListChecks",
+  "breathing-exercise": "Activity",
+  "eisenhower-matrix": "Grid",
+  "study-planner": "CalendarCheck",
+  "meditation-timer": "Hourglass",
 };
 
 export default icons;

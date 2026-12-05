@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { getMessages, toolMsg } from "@/lib/messages";
-import { seo } from "@/lib/seo";
+import { faqNode, jsonLd, orgNode, seo, websiteNode } from "@/lib/seo";
 import { CATEGORIES, TOOLS, toolsIn } from "@/lib/tools";
 import { SITE } from "@/lib/site";
 import ToolDirectory from "@/components/ToolDirectory";
@@ -47,29 +47,11 @@ export default async function Home({ params }: P) {
   ];
   const ui = m.ui as unknown as Record<string, string>;
   const faq = [1, 2, 3, 4, 5].map((i) => ({ q: ui[`homeFaq${i}Q`], a: ui[`homeFaq${i}A`].replace("{count}", count) }));
-  const website = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: SITE.name,
-    url: `${SITE.url}/${locale}/`,
-    inLanguage: locale,
-    description: m.ui.heroSub.replace("{count}", count),
-    publisher: { "@id": `${SITE.url}/#org` },
-    potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: `${SITE.url}/${locale}/?q={search_term_string}` }, "query-input": "required name=search_term_string" },
-  };
-  const org = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${SITE.url}/#org`,
-    name: SITE.name,
-    url: SITE.url,
-    logo: `${SITE.url}/icons/icon-512.png`,
-    sameAs: SITE.social.map((s) => s.href),
-  };
+  const ld = jsonLd(websiteNode(locale, { description: m.ui.heroSub.replace("{count}", count), search: true }), orgNode(true), faqNode(faq));
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([website, org]).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <section className="home-hero relative -mx-4 overflow-hidden px-4 pb-10 pt-12 sm:-mx-6 sm:px-6 sm:pb-12 sm:pt-20">
         <div aria-hidden="true" className="home-hero-bg pointer-events-none absolute inset-0 -z-10" />
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">

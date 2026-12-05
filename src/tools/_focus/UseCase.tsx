@@ -1,6 +1,6 @@
 "use client";
 // Shared shell for the focus pack's sound pages: picks the page's starting mix once (unless something is
-// already playing), then shows the full mixer. All sounds come from lib/focus/ambient.ts (synthesized).
+// already playing), then shows the full mixer. Sounds come from lib/focus/ambient.ts (synthesized + CC0 recordings).
 import { useEffect, type ReactNode } from "react";
 import Mixer from "@/components/start/focus/Mixer";
 import { loadedAmbient } from "@/lib/focus/player";

@@ -425,7 +425,7 @@ export default function PythonCompiler({ t, c }: ToolProps) {
         )}
       </div>
 
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.editorGroup}>
           <Slider label={t.fontSize} value={s.font} onChange={(v) => set({ font: v })} min={11} max={22} step={1} showValue formatValue={(v) => `${v}px`} thumbLabel={t.fontSize} />
           <div className="space-y-1.5">

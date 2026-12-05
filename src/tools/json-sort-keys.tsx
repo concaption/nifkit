@@ -12,7 +12,7 @@ export default function JsonSortKeys({ t, c }: ToolProps) {
   const [ignoreCase, setIgnoreCase] = useState(false);
   const [arrays, setArrays] = useState(false);
   return (
-    <TextIO
+    <TextIO jsonFix
       t={t}
       c={c}
       accept=".json,application/json,text/plain"

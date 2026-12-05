@@ -196,6 +196,9 @@ export default function Customize({ open, onClose, prefs, mode, ui, locale }: { 
             ]}
           />
         </Field>
+        <Field title={ui.startChrome} desc={ui.startChromeDesc}>
+          <Switch checked={prefs.chrome} onChange={(v) => setStart({ chrome: v })} aria-label={ui.startChrome} />
+        </Field>
         <Field title={ui.startIcons} desc={ui.startIconsDesc}>
           <Switch checked={prefs.icons} onChange={(v) => setStart({ icons: v })} aria-label={ui.startIcons} />
         </Field>

@@ -34,7 +34,7 @@ export default function JsonSchema({ t, c }: ToolProps) {
   const [formats, setFormats] = useState(true);
   const [noExtra, setNoExtra] = useState(false);
   return (
-    <TextIO
+    <TextIO jsonFix
       t={t}
       c={c}
       accept=".json,application/json,text/plain"

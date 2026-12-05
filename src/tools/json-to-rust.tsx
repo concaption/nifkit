@@ -18,7 +18,7 @@ export default function JsonToRust({ t, c }: ToolProps) {
   const [i32, setI32] = useState(false);
   const [allRequired, setAllRequired] = useState(false);
   return (
-    <CodeIO
+    <CodeIO jsonFix
       t={t}
       c={c}
       sample={JSON_SAMPLE}

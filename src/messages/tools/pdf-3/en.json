@@ -58,7 +58,8 @@
       "font": "Font",
       "fontFromPdf": "From PDF ({font})",
       "fontDefault": "Word default",
-      "privacy": "Your file never leaves this device. Settings are remembered here."
+      "privacy": "Your file never leaves this device. Settings are remembered here.",
+      "remembered": "Settings are remembered in this browser."
     }
   },
   "pdf-to-excel": {
@@ -117,7 +118,8 @@
       "decAuto": "Detect",
       "decDot": "Dot (1,234.56)",
       "decComma": "Comma (1.234,56)",
-      "privacy": "Your file never leaves this device. Settings are remembered here."
+      "privacy": "Your file never leaves this device. Settings are remembered here.",
+      "remembered": "Settings are remembered in this browser."
     }
   },
   "jpg-to-pdf": {

@@ -1,0 +1,102 @@
+Nifkit ambient sounds: recordings
+==================================
+
+All recordings below are released under Creative Commons 0 (CC0 1.0 Universal, public domain dedication):
+https://creativecommons.org/publicdomain/zero/1.0/
+No attribution is required; we credit the recordists anyway. Thank you.
+
+Each file is a short excerpt, cut into a seamless loop, high-passed at 35 Hz, mixed to mono and
+loudness-normalised. Source: Freesound (https://freesound.org).
+
+Rain on a tent
+  Title:   In the Tent - Rain
+  Author:  pulswelle
+  Source:  https://freesound.org/people/pulswelle/sounds/251233/
+  Licence: CC0 1.0 Universal
+
+Thunderstorm
+  Title:   20260531 Raining in Bangkok 01
+  Author:  kijjaz
+  Source:  https://freesound.org/people/kijjaz/sounds/856405/
+  Licence: CC0 1.0 Universal
+
+Wind
+  Title:   breeze.wav
+  Author:  keweldog
+  Source:  https://freesound.org/people/keweldog/sounds/181801/
+  Licence: CC0 1.0 Universal
+
+Ocean waves
+  Title:   Big waves hit land.wav
+  Author:  straget
+  Source:  https://freesound.org/people/straget/sounds/412308/
+  Licence: CC0 1.0 Universal
+
+Stream
+  Title:   Stream River Water Up Close
+  Author:  jackthemurray
+  Source:  https://freesound.org/people/jackthemurray/sounds/433589/
+  Licence: CC0 1.0 Universal
+
+Campfire
+  Title:   Campfire 02
+  Author:  HECKFRICKER
+  Source:  https://freesound.org/people/HECKFRICKER/sounds/729396/
+  Licence: CC0 1.0 Universal
+
+Birdsong
+  Title:   Dawn Chorus Birdsong
+  Author:  squashy555
+  Source:  https://freesound.org/people/squashy555/sounds/573080/
+  Licence: CC0 1.0 Universal
+
+Forest
+  Title:   sfx_amb_forest_spring_afternoon-01.wav
+  Author:  bajko
+  Source:  https://freesound.org/people/bajko/sounds/385280/
+  Licence: CC0 1.0 Universal
+
+Night crickets
+  Title:   Night Crickets Back Porch.aiff
+  Author:  hdfreema
+  Source:  https://freesound.org/people/hdfreema/sounds/333221/
+  Licence: CC0 1.0 Universal
+
+Cafe
+  Title:   Cafe Ambience
+  Author:  bittermelonheart
+  Source:  https://freesound.org/people/bittermelonheart/sounds/732984/
+  Licence: CC0 1.0 Universal
+
+Library
+  Title:   Quiet library ambience
+  Author:  xkeril
+  Source:  https://freesound.org/people/xkeril/sounds/620683/
+  Licence: CC0 1.0 Universal
+
+Keyboard typing
+  Title:   Mechanical Keyboard Typing (Treble Version)
+  Author:  stu556
+  Source:  https://freesound.org/people/stu556/sounds/450282/
+  Licence: CC0 1.0 Universal
+
+Train ride
+  Title:   Atmo Intercity
+  Author:  So0N
+  Source:  https://freesound.org/people/So0N/sounds/536899/
+  Licence: CC0 1.0 Universal
+
+City street
+  Title:   Downtown LA, Little Tokyo, late night semi distant traffic.wav
+  Author:  janbezouska
+  Source:  https://freesound.org/people/janbezouska/sounds/330427/
+  Licence: CC0 1.0 Universal
+
+Cat purring
+  Title:   Cat purr.wav
+  Author:  Trautwein
+  Source:  https://freesound.org/people/Trautwein/sounds/260881/
+  Licence: CC0 1.0 Universal
+
+All other sounds in the mixer (white, pink and brown noise, fan, light rain, heartbeat, binaural beats)
+are generated live in your browser.

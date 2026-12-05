@@ -73,12 +73,13 @@ export function NumberField({
   const atMax = max !== undefined && value !== null && value >= max
   // Narrow fields (two side by side on a phone) drop the steppers so the number itself stays readable;
   // the keypad and arrow keys still work, and the buttons were never in the tab order.
-  const btn = '@max-[12rem]:hidden grid h-7 w-7 touch:h-10 touch:w-10 flex-shrink-0 place-items-center rounded-lg text-text-tertiary transition-colors hover:bg-surface-section hover:text-text-primary active:bg-surface-elevated disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:shadow-focus'
+  // With a prefix or suffix the steppers go sooner (below 14rem), so the unit never squeezes the number out of sight.
+  const btn = cn(prefix || suffix ? '@max-[14rem]:hidden' : '@max-[12rem]:hidden', 'grid h-7 w-7 touch:h-10 touch:w-10 flex-shrink-0 place-items-center rounded-lg text-text-tertiary transition-colors hover:bg-surface-section hover:text-text-primary active:bg-surface-elevated disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:shadow-focus')
 
   return (
-    <div className={cn('@container w-full', className)}>
+    <div className={cn('@container w-full min-w-24', className)}>
       {label && (
-        <label htmlFor={inputId} className="mb-2 block text-sm font-medium text-text-primary">
+        <label htmlFor={inputId} className="mb-1.5 block text-sm font-medium text-text-primary">
           {label}
         </label>
       )}
@@ -114,7 +115,7 @@ export function NumberField({
               nudge(e.key === 'ArrowUp' ? 1 : -1, e.shiftKey ? 10 : 1)
             } else if (e.key === 'Enter') commit((e.target as HTMLInputElement).value)
           }}
-          className="h-11 touch:min-h-11 min-w-0 flex-1 bg-transparent text-sm touch:text-base tabular-nums text-text-primary placeholder:text-text-muted focus:outline-none"
+          className="h-11 touch:min-h-11 min-w-[4ch] flex-1 bg-transparent text-sm touch:text-base tabular-nums text-text-primary placeholder:text-text-muted focus:outline-none"
         />
         {suffix && <span className="flex-shrink-0 pe-1 text-sm text-text-tertiary">{suffix}</span>}
         <button type="button" tabIndex={-1} aria-hidden="true" className={btn} disabled={disabled || atMin} onClick={() => nudge(-1)}>

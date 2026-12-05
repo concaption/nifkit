@@ -13,6 +13,21 @@ export function words(s: string): string[] {
   return s.match(/[\p{L}\p{N}][\p{L}\p{N}'’_-]*/gu) ?? [];
 }
 
+// Chinese and Japanese are written without spaces, so word counters count each Han, Hiragana and Katakana
+// character as one word (the convention of Word and Google Docs). Korean puts spaces between words, so Hangul
+// is counted by word like Latin text.
+const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u30FC\u3005]/gu;
+
+/** Word count: Han and kana characters count one each, everything else by word (Intl.Segmenter when present). */
+export function countWords(s: string): number {
+  if (!s.trim()) return 0;
+  let cjk = 0;
+  const rest = s.replace(CJK, () => (cjk++, " "));
+  if (!rest.trim()) return cjk;
+  const other = wordSeg ? [...wordSeg.segment(rest)].filter((x) => x.isWordLike).length : (rest.match(/[\p{L}\p{N}][\p{L}\p{N}'’_-]*/gu) ?? []).length;
+  return cjk + other;
+}
+
 /** Words with their offsets in the source string. */
 export function wordsAt(s: string): { w: string; i: number }[] {
   if (wordSeg) return [...wordSeg.segment(s)].filter((x) => x.isWordLike).map((x) => ({ w: x.segment, i: x.index }));

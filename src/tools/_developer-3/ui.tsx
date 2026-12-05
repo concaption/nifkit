@@ -1,10 +1,9 @@
 "use client";
 // Small presentational helpers shared by the developer-3 tools.
 import { useState, type ReactNode } from "react";
-import { Check as CheckIcon, Copy, SlidersHorizontal } from "@/components/icons";
-import { Button } from "@/components/ui/Button";
+import { Check as CheckIcon, Copy } from "@/components/icons";
 import { IconButton } from "@/components/ui/IconButton";
-import { copyText, type Common } from "../kit";
+import { MoreToggle as KitMoreToggle, copyText, type Common } from "../kit";
 import { cn } from "@/lib/utils";
 
 /** Icon-only copy button for dense rows. */
@@ -82,12 +81,7 @@ export function DataTable({ head, rows, className }: { head: ReactNode[]; rows: 
   );
 }
 
-/** Ghost toggle for tucking rarely used settings away (same pattern as the pdf-2 pack). */
+/** Toggle for tucking rarely used settings away: the kit MoreToggle with this pack's prop names. */
 export function MoreToggle({ open, set, more, fewer, className, icon }: { open: boolean; set: (v: boolean) => void; more: string; fewer: string; className?: string; icon?: ReactNode }) {
-  return (
-    <Button type="button" variant="ghost" size="sm" className={cn("gap-1.5", className)} aria-expanded={open} onClick={() => set(!open)}>
-      {icon ?? <SlidersHorizontal size={15} aria-hidden="true" />}
-      {open ? fewer : more}
-    </Button>
-  );
+  return <KitMoreToggle open={open} onToggle={set} more={more} fewer={fewer} icon={icon} className={className} />;
 }

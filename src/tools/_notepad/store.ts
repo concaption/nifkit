@@ -120,8 +120,7 @@ export function emptyTrash() {
 
 // ---- helpers -----------------------------------------------------------------------------------------
 export const titleOf = (text: string, untitled: string) => text.trim().split("\n")[0].slice(0, 60).trim() || untitled;
-const seg = typeof Intl !== "undefined" && "Segmenter" in Intl ? new Intl.Segmenter(undefined, { granularity: "word" }) : null;
-export const countWords = (s: string) => (s.trim() ? (seg ? [...seg.segment(s)].filter((x) => x.isWordLike).length : s.trim().split(/\s+/).length) : 0);
+export { countWords } from "../_text/text";
 
 /** "5 min ago", "yesterday", or a date, in the page's language. */
 export function ago(t: number, lang: string) {

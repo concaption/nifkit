@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { LOCALE_CODES, type Locale } from "@/lib/i18n";
-import { getMessages } from "@/lib/messages";
-import { seo } from "@/lib/seo";
+import { getMessages, toolMsg } from "@/lib/messages";
+import { breadcrumbNode, collectionNode, jsonLd, orgNode, pageUrl, seo, websiteNode } from "@/lib/seo";
 import { POPULAR_TAGS, TAGS, tagName, toolsTagged } from "@/lib/tags";
 import ToolDirectory from "@/components/ToolDirectory";
 import { buildDirectory } from "@/lib/directory";
@@ -28,8 +28,19 @@ export default async function TagPage({ params }: P) {
   const name = tagName(m, tag);
   const tools = toolsTagged(tag);
   const { groups, tagNames } = await buildDirectory(m, locale as Locale, (slug) => tools.some((t) => t.slug === slug));
+  const title = m.ui.tagTitle.replace("{tag}", name);
+  const ld = jsonLd(
+    collectionNode({ locale, path: `t/${tag}/`, name: title, description: (tag === "web" ? m.ui.tagWebDesc : m.ui.tagDesc).replace("{tag}", name).replace("{count}", String(tools.length)), items: tools.map((t) => ({ slug: t.slug, name: toolMsg(m, t.slug).name })) }),
+    breadcrumbNode([
+      [m.ui.allTools, pageUrl(locale, "")],
+      [title, pageUrl(locale, `t/${tag}/`)],
+    ]),
+    websiteNode(locale),
+    orgNode(),
+  );
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="pt-6 text-[13px] text-text-secondary">
         <Link href={`/${locale}/`} className="hover:text-text-primary">
           {m.ui.allTools}

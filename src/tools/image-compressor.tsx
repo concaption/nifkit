@@ -5,6 +5,7 @@ import { Slider } from "@/components/ui/Slider";
 import type { ToolProps } from "./kit";
 import { fileName, render } from "./image-batch";
 import LiveBatch from "./_image/LiveBatch";
+import { fileBitmap } from "./kit-image";
 
 export default function ImageCompressor({ t, c }: ToolProps) {
   const [q, setQ] = useState(75);
@@ -48,7 +49,7 @@ export default function ImageCompressor({ t, c }: ToolProps) {
       process={async (f) => {
         // PNG has no quality setting in browsers, so "keep" re-encodes PNG as WebP.
         const type = fmt !== "keep" ? fmt : f.type === "image/jpeg" ? "image/jpeg" : "image/webp";
-        const probe = await createImageBitmap(f);
+        const probe = await fileBitmap(f);
         const mw = +maxW;
         const scale = mw && probe.width > mw ? mw / probe.width : 1;
         const r = await render(f, { w: probe.width * scale, h: probe.height * scale, type, quality: q / 100 });

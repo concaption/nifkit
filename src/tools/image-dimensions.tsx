@@ -8,6 +8,7 @@ import { Chips, IMAGE_ACCEPT, dropHint } from "./_image/ui";
 import { sampleImage } from "./_image/sample";
 import { usePasteImages } from "./_image/hooks";
 import { imageFiles, ratio } from "./_image/img";
+import { fileBitmap } from "./kit-image";
 
 type Row = { name: string; size: number; type: string; w: number; h: number; thumb: string };
 
@@ -41,7 +42,7 @@ export default function ImageDimensions({ t, c }: ToolProps) {
     const out: Row[] = [];
     for (const f of imageFiles(files)) {
       try {
-        const bm = await createImageBitmap(f);
+        const bm = await fileBitmap(f);
         const k = 64 / Math.max(bm.width, bm.height);
         const cv = document.createElement("canvas");
         cv.width = Math.max(1, Math.round(bm.width * k));

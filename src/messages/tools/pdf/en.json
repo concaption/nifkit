@@ -783,6 +783,8 @@
       "font": "Font",
       "fontSize": "Font size",
       "format": "Format",
+      "fmtPage": "Page {n}",
+      "fmtPageOf": "Page {n} of {total}",
       "margin": "Margin",
       "mc": "Centre",
       "mirror": "Mirror left/right on even pages",

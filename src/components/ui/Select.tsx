@@ -286,7 +286,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
   return (
     <div className={cn(sm ? 'inline-block align-middle' : 'w-full', containerClassName)}>
       {label && (
-        <label htmlFor={triggerId} className="block text-sm font-medium text-text-primary mb-2">
+        <label htmlFor={triggerId} className="block text-sm font-medium text-text-primary mb-1.5">
           {label}
         </label>
       )}

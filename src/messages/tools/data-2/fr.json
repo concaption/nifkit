@@ -1,1 +1,327 @@
-{}
+{
+  "json-to-yaml": {
+    "name": "JSON en YAML",
+    "desc": "Convertissez du JSON en YAML clair et lisible, avec l'indentation et les guillemets de votre choix.",
+    "t": {
+      "openFile": "Ouvrir un fichier",
+      "example": "Essayer un exemple",
+      "invalidJson": "JSON non valide à la ligne {line}, colonne {col}",
+      "indent": "Indentation",
+      "spaces": "espaces",
+      "quotes": "Guillemets des chaînes",
+      "quotesAuto": "Seulement si nécessaire",
+      "quotesSingle": "Toujours 'simples'",
+      "quotesDouble": "Toujours \"doubles\"",
+      "sortKeys": "Trier les clés",
+      "flow": "Collections",
+      "flowBlock": "Style bloc partout",
+      "flowDeep": "En ligne sous 2 niveaux",
+      "flowNested": "En ligne sous 1 niveau",
+      "wrap": "Couper les longues chaînes à 80 colonnes",
+      "docs": "Tableau racine en documents séparés (---)"
+    }
+  },
+  "json-to-xml": {
+    "name": "JSON en XML",
+    "desc": "Transformez du JSON en XML bien formé, en contrôlant les attributs, l'élément racine et les tableaux.",
+    "t": {
+      "openFile": "Ouvrir un fichier",
+      "example": "Essayer un exemple",
+      "invalidJson": "JSON non valide à la ligne {line}, colonne {col}",
+      "root": "Élément racine",
+      "rootAuto": "Automatique",
+      "arrays": "Tableaux",
+      "arraysRepeat": "Répéter l'élément",
+      "arraysWrap": "Regrouper les entrées dans l'élément",
+      "indent": "Indentation",
+      "spaces": "espaces",
+      "tab": "Tabulation",
+      "minify": "Minifier",
+      "declaration": "Déclaration XML",
+      "itemName": "Nom des éléments de tableau",
+      "attrPrefix": "Préfixe d'attribut",
+      "attrPrefixNone": "Aucun (pas d'attributs)",
+      "textKey": "Clé de texte",
+      "cdata": "Utiliser CDATA pour le texte contenant < > &"
+    }
+  },
+  "xml-to-json": {
+    "name": "XML en JSON",
+    "desc": "Convertissez du XML en JSON en traitant les attributs, les éléments répétés et le texte comme vous le souhaitez.",
+    "t": {
+      "openFile": "Ouvrir un fichier",
+      "example": "Essayer un exemple",
+      "indent": "Indentation",
+      "spaces": "espaces",
+      "tab": "Tabulation",
+      "minify": "Minifier",
+      "attrPrefix": "Préfixe d'attribut",
+      "attrPrefixNone": "Aucun (fusionner)",
+      "textKey": "Clé de texte",
+      "keepAttrs": "Conserver les attributs",
+      "detectTypes": "Détecter les nombres et les booléens",
+      "alwaysArray": "Toujours utiliser des tableaux",
+      "stripNs": "Supprimer les espaces de noms",
+      "trimText": "Supprimer les espaces autour du texte",
+      "keepComments": "Conserver les commentaires",
+      "invalidXml": "XML non valide",
+      "invalidXmlAt": "XML non valide à la ligne {line}, colonne {col}"
+    }
+  },
+  "json-to-toml": {
+    "name": "JSON en TOML",
+    "desc": "Convertissez du JSON en fichier de configuration TOML avec de vraies tables et des tableaux de tables.",
+    "t": {
+      "openFile": "Ouvrir un fichier",
+      "example": "Essayer un exemple",
+      "invalidJson": "JSON non valide à la ligne {line}, colonne {col}",
+      "sortKeys": "Trier les clés",
+      "nulls": "Valeurs null",
+      "nullsDrop": "Omettre (TOML n'a pas de null)",
+      "nullsEmpty": "Écrire comme chaîne vide",
+      "rootKey": "Clé pour un tableau racine",
+      "invalidYaml": "Impossible d'analyser le YAML",
+      "invalidToml": "Impossible d'analyser le TOML",
+      "wrappedRoot": "TOML exige une table à la racine : la valeur a donc été placée sous \"{key}\".",
+      "nullsDropped": "Valeurs null omises : {n}.",
+      "nullsEmptied": "Valeurs null écrites comme chaînes vides : {n}."
+    }
+  },
+  "toml-to-json": {
+    "name": "TOML en JSON",
+    "desc": "Analysez un fichier TOML (Cargo.toml, pyproject.toml, fichiers de configuration) et obtenez les mêmes données en JSON.",
+    "t": {
+      "openFile": "Ouvrir un fichier",
+      "example": "Essayer un exemple",
+      "indent": "Indentation",
+      "spaces": "espaces",
+      "tab": "Tabulation",
+      "minify": "Minifier",
+      "sortKeys": "Trier les clés",
+      "invalidToml": "Impossible d'analyser le TOML"
+    }
+  },
+  "yaml-to-toml": {
+    "name": "YAML en TOML",
+    "desc": "Convertissez une configuration YAML en TOML, avec les valeurs null gérées comme TOML l'exige.",
+    "t": {
+      "openFile": "Ouvrir un fichier",
+      "example": "Essayer un exemple",
+      "sortKeys": "Trier les clés",
+      "nulls": "Valeurs null",
+      "nullsDrop": "Omettre (TOML n'a pas de null)",
+      "nullsEmpty": "Écrire comme chaîne vide",
+      "rootKey": "Clé pour un tableau racine",
+      "invalidYaml": "Impossible d'analyser le YAML",
+      "invalidToml": "Impossible d'analyser le TOML",
+      "wrappedRoot": "TOML exige une table à la racine : la valeur a donc été placée sous \"{key}\".",
+      "nullsDropped": "Valeurs null omises : {n}.",
+      "nullsEmptied": "Valeurs null écrites comme chaînes vides : {n}."
+    }
+  },
+  "toml-to-yaml": {
+    "name": "TOML en YAML",
+    "desc": "Convertissez un fichier TOML en YAML en conservant les tables, les tableaux et les dates.",
+    "t": {
+      "openFile": "Ouvrir un fichier",
+      "example": "Essayer un exemple",
+      "indent": "Indentation",
+      "spaces": "espaces",
+      "sortKeys": "Trier les clés",
+      "invalidToml": "Impossible d'analyser le TOML"
+    }
+  },
+  "xml-to-yaml": {
+    "name": "XML en YAML",
+    "desc": "Convertissez des documents XML en YAML lisible, en contrôlant les attributs et les éléments répétés.",
+    "t": {
+      "openFile": "Ouvrir un fichier",
+      "example": "Essayer un exemple",
+      "indent": "Indentation",
+      "spaces": "espaces",
+      "attrPrefix": "Préfixe d'attribut",
+      "attrPrefixNone": "Aucun (fusionner)",
+      "textKey": "Clé de texte",
+      "keepAttrs": "Conserver les attributs",
+      "detectTypes": "Détecter les nombres et les booléens",
+      "alwaysArray": "Toujours utiliser des tableaux",
+      "stripNs": "Supprimer les espaces de noms",
+      "trimText": "Supprimer les espaces autour du texte",
+      "keepComments": "Conserver les commentaires",
+      "invalidXml": "XML non valide",
+      "invalidXmlAt": "XML non valide à la ligne {line}, colonne {col}"
+    }
+  },
+  "json-to-excel": {
+    "name": "JSON en Excel",
+    "desc": "Transformez un tableau JSON en feuille de calcul Excel, avec les champs imbriqués en colonnes et une feuille par tableau.",
+    "t": {
+      "openFile": "Ouvrir un fichier",
+      "example": "Essayer un exemple",
+      "invalidJson": "JSON non valide à la ligne {line}, colonne {col}",
+      "format": "Format de fichier",
+      "autoWidth": "Ajuster la largeur des colonnes",
+      "preview": "Aperçu",
+      "sheetsCount": "{n} feuilles",
+      "rowsCols": "{rows} lignes, {cols} colonnes",
+      "downloadFile": "Télécharger {ext}",
+      "rowsShown": "{shown} lignes affichées sur {total}",
+      "sheetName": "Nom de la feuille",
+      "nested": "Valeurs imbriquées",
+      "nestedFlatten": "Aplatir en colonnes avec points",
+      "nestedJson": "Conserver en texte JSON",
+      "sheetPerKey": "Une feuille a été créée pour chacun des {n} tableaux de l'objet.",
+      "needArray": "Collez un tableau JSON d'objets, ou un objet dont les valeurs sont des tableaux."
+    }
+  },
+  "excel-to-json": {
+    "name": "Excel en JSON",
+    "desc": "Convertissez des feuilles Excel, ODS ou Numbers en JSON, avec un tableau de lignes par feuille.",
+    "t": {
+      "dropHint": "Fichiers Excel .xlsx, .xls, OpenDocument .ods ou Numbers",
+      "readError": "Impossible de lire ce classeur",
+      "formatted": "Utiliser les valeurs affichées (mise en forme)",
+      "hiddenSheets": "Inclure les feuilles masquées",
+      "indent": "Indentation",
+      "spaces": "espaces",
+      "tab": "Tabulation",
+      "minify": "Minifier",
+      "sheet": "Feuille",
+      "allSheets": "Toutes les feuilles (indexées par nom)",
+      "shape": "Lignes sous forme de",
+      "shapeObjects": "Objets (1re ligne = clés)",
+      "shapeArrays": "Tableaux de cellules",
+      "emptyCells": "Cellules vides",
+      "emptyNull": "null",
+      "emptyOmit": "Omettre la clé",
+      "sheets": "Feuilles",
+      "rows": "Lignes",
+      "jsonSize": "Taille du JSON"
+    }
+  },
+  "csv-to-excel": {
+    "name": "CSV en Excel",
+    "desc": "Convertissez un fichier CSV en feuille de calcul Excel avec de vrais nombres, des dates et un filtre sur la ligne d'en-tête.",
+    "t": {
+      "openFile": "Ouvrir un fichier",
+      "example": "Essayer un exemple",
+      "format": "Format de fichier",
+      "autoWidth": "Ajuster la largeur des colonnes",
+      "preview": "Aperçu",
+      "sheetsCount": "{n} feuilles",
+      "rowsCols": "{rows} lignes, {cols} colonnes",
+      "downloadFile": "Télécharger {ext}",
+      "rowsShown": "{shown} lignes affichées sur {total}",
+      "sheetName": "Nom de la feuille",
+      "delimiter": "Séparateur",
+      "auto": "Détection auto",
+      "tab": "Tabulation",
+      "hasHeader": "La première ligne est l'en-tête",
+      "detectTypes": "Détecter les nombres et les booléens",
+      "detectDates": "Détecter les dates ISO"
+    }
+  },
+  "excel-to-csv": {
+    "name": "Excel en CSV",
+    "desc": "Exportez chaque feuille d'un classeur Excel dans son propre fichier CSV, ou toutes dans un seul zip.",
+    "t": {
+      "dropHint": "Fichiers Excel .xlsx, .xls, OpenDocument .ods ou Numbers",
+      "readError": "Impossible de lire ce classeur",
+      "formatted": "Utiliser les valeurs affichées (mise en forme)",
+      "hiddenSheets": "Inclure les feuilles masquées",
+      "delimiter": "Séparateur",
+      "tab": "Tabulation",
+      "lineEndings": "Fins de ligne",
+      "bom": "Ajouter un BOM (pour Excel sous Windows)",
+      "sheetsCount": "{n} feuilles",
+      "rowsCount": "{n} lignes",
+      "emptySheet": "Cette feuille est vide.",
+      "rowsShown": "{shown} lignes affichées sur {total}"
+    }
+  },
+  "csv-to-markdown": {
+    "name": "CSV en tableau Markdown",
+    "desc": "Transformez un CSV en tableau Markdown bien aligné pour les README, la documentation et les commentaires GitHub.",
+    "t": {
+      "openFile": "Ouvrir un fichier",
+      "example": "Essayer un exemple",
+      "align": "Alignement",
+      "alignAuto": "Auto (nombres à droite)",
+      "alignNone": "Par défaut",
+      "alignLeft": "Gauche",
+      "alignCenter": "Centre",
+      "alignRight": "Droite",
+      "pretty": "Aligner les colonnes avec des espaces",
+      "boldHeader": "En-tête en gras",
+      "preview": "Aperçu",
+      "rowsShown": "{shown} lignes affichées sur {total}",
+      "rowsCols": "{rows} lignes, {cols} colonnes",
+      "delimiter": "Séparateur",
+      "auto": "Détection auto",
+      "tab": "Tabulation",
+      "hasHeader": "La première ligne est l'en-tête",
+      "column": "Colonne"
+    }
+  },
+  "json-to-markdown-table": {
+    "name": "JSON en tableau Markdown",
+    "desc": "Transformez un tableau JSON d'objets en tableau Markdown, avec les champs imbriqués en colonnes.",
+    "t": {
+      "openFile": "Ouvrir un fichier",
+      "example": "Essayer un exemple",
+      "invalidJson": "JSON non valide à la ligne {line}, colonne {col}",
+      "align": "Alignement",
+      "alignAuto": "Auto (nombres à droite)",
+      "alignNone": "Par défaut",
+      "alignLeft": "Gauche",
+      "alignCenter": "Centre",
+      "alignRight": "Droite",
+      "pretty": "Aligner les colonnes avec des espaces",
+      "boldHeader": "En-tête en gras",
+      "preview": "Aperçu",
+      "rowsShown": "{shown} lignes affichées sur {total}",
+      "rowsCols": "{rows} lignes, {cols} colonnes",
+      "nested": "Valeurs imbriquées",
+      "nestedFlatten": "Aplatir en colonnes avec points",
+      "nestedJson": "Conserver en texte JSON",
+      "key": "Clé",
+      "value": "Valeur",
+      "needArray": "Collez un tableau JSON d'objets, un tableau de tableaux ou un objet."
+    }
+  },
+  "jsonl-to-json": {
+    "name": "JSON Lines en JSON",
+    "desc": "Convertissez du NDJSON ou du JSON Lines en un seul tableau JSON et repérez précisément les lignes erronées.",
+    "t": {
+      "openFile": "Ouvrir un fichier",
+      "example": "Essayer un exemple",
+      "indent": "Indentation",
+      "spaces": "espaces",
+      "tab": "Tabulation",
+      "minify": "Minifier",
+      "wrap": "Sortie",
+      "wrapNone": "Tableau simple [...]",
+      "skipBad": "Ignorer les lignes erronées",
+      "badLine": "Ligne {line} : {msg}",
+      "records": "Enregistrements",
+      "invalid": "Lignes erronées",
+      "blank": "Lignes vides"
+    }
+  },
+  "json-to-jsonl": {
+    "name": "JSON en JSON Lines",
+    "desc": "Découpez un tableau JSON en NDJSON / JSON Lines, avec un enregistrement compact par ligne.",
+    "t": {
+      "openFile": "Ouvrir un fichier",
+      "example": "Essayer un exemple",
+      "invalidJson": "JSON non valide à la ligne {line}, colonne {col}",
+      "arrayKey": "Tableau à découper",
+      "sortKeys": "Trier les clés",
+      "ascii": "Échapper les caractères non ASCII",
+      "crlf": "Fins de ligne Windows (CRLF)",
+      "usedKey": "Tableau \"{key}\" découpé (enregistrements : {n}).",
+      "lines": "Lignes",
+      "longest": "Ligne la plus longue (caractères)"
+    }
+  }
+}

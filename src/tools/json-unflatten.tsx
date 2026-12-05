@@ -9,7 +9,7 @@ export default function JsonUnflatten({ t, c }: ToolProps) {
   const [sep, setSep] = useState(".");
   const [arrays, setArrays] = useState(true);
   return (
-    <TextIO
+    <TextIO jsonFix
       t={t}
       c={c}
       accept=".json,application/json,text/plain"

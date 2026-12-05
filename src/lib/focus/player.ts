@@ -9,7 +9,7 @@ type Engine = (typeof import("./ambient"))["ambient"];
 let engine: Engine | null = null;
 let loading: Promise<Engine> | null = null;
 const subs = new Set<() => void>();
-const IDLE: AmbientState = { playing: false, sleepEnd: null };
+const IDLE: AmbientState = { playing: false, sleepEnd: null, loading: [], failed: [] };
 
 function push() {
   if (!engine) return;

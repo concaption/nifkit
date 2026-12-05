@@ -18,10 +18,12 @@ import { CATEGORIES, TOOLS, type Category } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 import { normalize, prepare, search } from "@/lib/search";
 import { getPrefs } from "@/lib/prefs";
+import { pairEntryHref, type PairEntry } from "@/lib/pair-index";
 
-type Index = { tools: [string, Category, string, string, string, string?][]; categories: [Category, string, string?, number?][]; tags?: [string, string, string, number?][] };
-type Kind = "tool" | "cat" | "tag" | "bookmark" | "page" | "lang" | "action" | "query" | "more";
-type Item = { kind: Kind; slug: string; category: Category; name: string; desc?: string; href: string; external?: boolean; run?: () => void };
+type Index = { tools: [string, Category, string, string, string, string?][]; categories: [Category, string, string?, number?][]; tags?: [string, string, string, number?][]; pairs?: PairEntry[] };
+type Kind = "tool" | "pair" | "cat" | "tag" | "bookmark" | "page" | "lang" | "action" | "query" | "more";
+// `base` (pairs): the converter a unit-pair page presets; its icon is shown and it is what "recent tools" remembers.
+type Item = { kind: Kind; slug: string; category: Category; name: string; desc?: string; href: string; external?: boolean; run?: () => void; base?: string; nested?: boolean };
 type Scope = "all" | "tools" | "bookmarks" | "cats" | "tags" | "go";
 const SCOPES: Scope[] = ["all", "tools", "bookmarks", "cats", "tags", "go"];
 type Group = { label: string; scope: Scope; items: Item[]; total?: number };
@@ -261,7 +263,15 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
       f: [[normalize(`${ui.setTheme} ${label}`), 1], [extra, 0.8]] as [string, number][],
     }));
     const langItems = LOCALES.filter((l) => l.code !== locale).map((l) => ({ item: { kind: "lang", slug: l.code, category: "utilities", name: l.name, desc: LANG_EN[l.code], href: `/${l.code}/` } as Item, f: [[normalize(l.name), 1], [normalize(LANG_EN[l.code] ?? ""), 1], [l.code, 0.9], ["language", 0.6]] as [string, number][] }));
-    return { bySlug, tool, catItems, tagItems, markItems, pageItems, actionItems, langItems };
+    // Unit-pair pages ("cm to inches"): searched separately and only for 2+ word queries, so a single word like
+    // "inches" does not flood the list; at most 3, each placed right under its converter.
+    const pairDocs = (index.pairs ?? []).map((e) => ({ slug: e[0], name: e[2], alt: e[3], desc: bySlug.get(e[1])?.name ?? "", e }));
+    const pairEngine = prepare(pairDocs);
+    const pairItem = (d: (typeof pairDocs)[number], nested: boolean): Item => {
+      const b = bySlug.get(d.e[1]);
+      return { kind: "pair", slug: d.slug, base: d.e[1], category: b?.category ?? "utilities", name: d.name, desc: d.desc, href: pairEntryHref(locale, d.e), nested };
+    };
+    return { bySlug, tool, catItems, tagItems, markItems, pageItems, actionItems, langItems, pairEngine, pairItem };
   }, [prepared, index, bookmarks, locale, ui, uiText]);
 
   const groups = useMemo((): Group[] => {
@@ -299,8 +309,17 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
       return by[eff].filter((g) => g.items.length);
     }
     const favSet = new Set(favs);
-    const tools = search(prepared.engine, text, 120).map(tool);
-    tools.sort((a, b) => Number(favSet.has(b.slug)) - Number(favSet.has(a.slug)));
+    const found = search(prepared.engine, text, 120).map(tool);
+    found.sort((a, b) => Number(favSet.has(b.slug)) - Number(favSet.has(a.slug)));
+    const pairHits = words.length >= 2 ? search(pools.pairEngine, text, 3) : [];
+    const tools: Item[] = [];
+    const placed = new Set<string>();
+    for (const t of found) {
+      tools.push(t);
+      for (const d of pairHits) if (d.e[1] === t.slug && !placed.has(d.slug)) (placed.add(d.slug), tools.push(pools.pairItem(d, true)));
+    }
+    // A pair whose converter did not match the words goes first: the query named the pair, not the tool.
+    tools.unshift(...pairHits.filter((d) => !placed.has(d.slug)).map((d) => pools.pairItem(d, false)));
     const cats = pick(pools.catItems);
     const tags = pick(pools.tagItems);
     const marks = ranked(pools.markItems, (x) => {
@@ -333,7 +352,7 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
     if (!pools || !prepared || !nq) return null;
     const n = (xs: { f: [string, number][] }[]) => xs.filter((x) => fieldScore(x.f, words, nq) > 0).length;
     return {
-      tools: search(prepared.engine, text, 120).length,
+      tools: search(prepared.engine, text, 120).length + (words.length >= 2 ? search(pools.pairEngine, text, 3).length : 0),
       bookmarks: n(pools.markItems),
       cats: n(pools.catItems),
       tags: n(pools.tagItems),
@@ -365,6 +384,7 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
       return;
     }
     if (it.kind === "tool") rememberTool(it.slug);
+    if (it.kind === "pair" && it.base) rememberTool(it.base);
     if (newTab || it.external) {
       window.open(it.href, "_blank", "noopener,noreferrer");
       if (!newTab) setOpen(false);
@@ -562,7 +582,7 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
                               e.preventDefault();
                               go(it);
                             }}
-                            className={cn("flex items-center gap-3 rounded-xl px-3 outline-none", it.kind === "more" || it.kind === "query" ? "py-1.5" : "py-2", sel ? "bg-surface-section" : "")}
+                            className={cn("flex items-center gap-3 rounded-xl px-3 outline-none", it.kind === "more" || it.kind === "query" ? "py-1.5" : "py-2", it.nested && "ps-9", sel ? "bg-surface-section" : "")}
                           >
                             {it.kind === "more" ? (
                               <span className="grid h-6 w-9 shrink-0 place-items-center text-text-tertiary" aria-hidden="true">
@@ -587,7 +607,7 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
                             ) : it.kind === "cat" ? (
                               <CategoryBadge category={it.category} size="md" className="h-9 w-9 rounded-[10px]" />
                             ) : (
-                              <ToolIcon slug={it.slug} category={it.category} size="sm" />
+                              <ToolIcon slug={it.base ?? it.slug} category={it.category} size="sm" />
                             )}
                             <span className="min-w-0 flex-1">
                               <span className={cn("block truncate text-sm", it.kind === "more" ? "font-medium text-brand-primary-ink" : it.kind === "query" ? "text-text-secondary" : "font-medium text-text-primary")}>

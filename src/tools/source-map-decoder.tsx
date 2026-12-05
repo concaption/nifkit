@@ -228,7 +228,6 @@ export default function SourceMapDecoder({ t, c }: ToolProps) {
           {mapped.length > 0 && <Output value={rewritten} c={c} label={t.rewritten} filename="stack-original.txt" rows={Math.min(12, results.length + 1)} />}
         </div>
       )}
-      <p className="text-xs text-text-tertiary">{t.privacy}</p>
     </div>
   );
 }

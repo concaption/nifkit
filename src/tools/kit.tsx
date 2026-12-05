@@ -3,13 +3,14 @@
 // and icons (@/components/icons). Prefer these over hand-rolled markup so all tools match.
 import { currentTool, track } from "@/lib/analytics";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { Check as CheckIcon, ChevronDown, Copy, Download, File as FileIcon, Sparkles, Upload } from "@/components/icons";
+import { Check as CheckIcon, ChevronDown, Copy, Download, File as FileIcon, Sparkles, Upload, Wand2 } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Segmented as FxSegmented } from "@/components/ui/Segmented";
 import { StatCard } from "@/components/ui/StatCard";
 import { cn } from "@/lib/utils";
 import { accepts, getCopy, recordFiles, useRecentFiles } from "@/lib/recent-files";
+import { repairJson } from "./kit-json";
 
 export type Common = Record<string, string>;
 export type ToolProps = { t: Record<string, string>; c: Common };
@@ -19,15 +20,27 @@ export function fmt(s: string | undefined, vars: Record<string, string | number>
   return (s ?? "").replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? `{${k}}`));
 }
 
+/**
+ * "107 KB". On RTL pages (ar, ur) the result is wrapped in Unicode isolates (U+2066 ... U+2069) so it still
+ * reads "107 KB" inside right-to-left text, including inside fmt() sentences. LTR output is plain.
+ */
 export function formatBytes(n: number) {
-  if (n < 1024) return `${n} B`;
-  const u = ["KB", "MB", "GB"];
-  let i = -1;
-  do {
-    n /= 1024;
-    i++;
-  } while (n >= 1024 && i < u.length - 1);
-  return `${n.toFixed(n < 10 ? 1 : 0)} ${u[i]}`;
+  let out: string;
+  if (n < 1024) out = `${n} B`;
+  else {
+    const u = ["KB", "MB", "GB"];
+    let i = -1;
+    do {
+      n /= 1024;
+      i++;
+    } while (n >= 1024 && i < u.length - 1);
+    out = `${n.toFixed(n < 10 ? 1 : 0)} ${u[i]}`;
+  }
+  return isRtlPage() ? `\u2066${out}\u2069` : out;
+}
+
+function isRtlPage() {
+  return typeof document !== "undefined" && document.documentElement.dir === "rtl";
 }
 
 export function download(data: Blob | string, filename: string, type = "text/plain;charset=utf-8") {
@@ -62,8 +75,8 @@ export async function copyText(text: string) {
   }
 }
 
-/** Copy button. `className` is kept for old call sites; size "sm" for pane headers. */
-export function CopyButton({ text, c, className, size = "sm", variant = "secondary" }: { text: string; c: Common; className?: string; size?: "sm" | "md"; variant?: "secondary" | "primary" | "ghost" }) {
+/** Copy button. `className` is kept for old call sites; size "sm" for pane headers; `label` replaces "Copy". */
+export function CopyButton({ text, c, className, size = "sm", variant = "secondary", label }: { text: string; c: Common; className?: string; size?: "sm" | "md"; variant?: "secondary" | "primary" | "ghost"; label?: ReactNode }) {
   const [done, setDone] = useState(false);
   return (
     <Button
@@ -79,7 +92,7 @@ export function CopyButton({ text, c, className, size = "sm", variant = "seconda
       }}
     >
       {done ? <CheckIcon size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-      {done ? c.copied : c.copy}
+      {done ? c.copied : (label ?? c.copy)}
     </Button>
   );
 }
@@ -120,8 +133,9 @@ let pasteOwner: symbol | null = null;
 
 /**
  * The file picker every file tool starts with. Click, drop or paste (Ctrl/Cmd+V) files. Shows which formats are
- * accepted, an optional "Try a sample" button (`sample` returns the files to load), and chips to reopen files saved
- * from earlier visits (Settings > Keep copies).
+ * accepted, an optional "Try a sample" button (`sample` returns the files to load) or any other action (`action`, e.g.
+ * a custom sample menu; clicks inside it do not open the file picker), and chips to reopen files saved from earlier
+ * visits (Settings > Keep copies).
  */
 export function FileDrop({
   accept,
@@ -132,6 +146,7 @@ export function FileDrop({
   compact,
   sample,
   sampleLabel,
+  action,
 }: {
   accept?: string;
   multiple?: boolean;
@@ -142,6 +157,8 @@ export function FileDrop({
   /** Makes or loads example files. Shows a "Try a sample" button inside the zone. */
   sample?: () => File[] | Promise<File[]>;
   sampleLabel?: string;
+  /** Extra controls inside the zone, under the sample button (a custom sample action, a "paste text" link). */
+  action?: ReactNode;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
@@ -268,6 +285,12 @@ export function FileDrop({
           {sampleLabel ?? c.trySample}
         </button>
       )}
+      {action && (
+        // Clicks and keys inside the slot belong to its own controls, not to the drop zone.
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-2" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+          {action}
+        </div>
+      )}
       <input
         ref={input}
         type="file"
@@ -319,6 +342,21 @@ export function Field({ label, children, htmlFor, hint, className }: { label: Re
   );
 }
 
+/**
+ * "Fix it for me" button for under a JSON parse error (comments, trailing commas, single quotes, unquoted keys,
+ * Python literals). Renders nothing when the text cannot be repaired. `onFix` gets the repaired text.
+ */
+export function JsonFixButton({ input, onFix, c, label, className = "mt-2" }: { input: string; onFix: (fixed: string) => void; c: Common; label?: string; className?: string }) {
+  const fixed = input.trim() ? repairJson(input) : null;
+  if (!fixed || fixed === input) return null;
+  return (
+    <Button type="button" size="sm" variant="primary" className={cn("gap-1.5", className)} onClick={() => onFix(fixed)}>
+      <Wand2 size={15} aria-hidden="true" />
+      {label ?? c.fixJson}
+    </Button>
+  );
+}
+
 export function ErrorText({ msg }: { msg?: string | null }) {
   if (!msg) return null;
   return (
@@ -337,9 +375,17 @@ export function Panel({ children, className, ...rest }: { children: ReactNode; c
   );
 }
 
-/** A row of controls that wraps; items align to their bottoms. */
+/**
+ * Lines up a wrapping row of controls: anything with a visible label (a <label>, `.label`, or a labelled Slider)
+ * aligns to the top so the labels sit on one line whatever the control's height (Segmented, Select, Input,
+ * NumberField, Slider with its value bubble); label-less items (checkboxes, buttons, a bare Segmented) align to the
+ * bottom so they sit level with the inputs.
+ */
+const ROW_ALIGN = "items-start [&>*:not(:has(label,.label,[role=slider]))]:self-end";
+
+/** A row of controls that wraps; labels line up at the top (see ROW_ALIGN). */
 export function Controls({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("panel flex flex-wrap items-end gap-4", className)}>{children}</div>;
+  return <div className={cn("panel flex flex-wrap gap-4", ROW_ALIGN, className)}>{children}</div>;
 }
 
 /** Labelled checkbox (FoxReach Checkbox + text). */
@@ -471,22 +517,36 @@ export function Stats({ children, className }: { children: ReactNode; className?
   return <div className={cn("grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4", className)}>{children}</div>;
 }
 
+/**
+ * The "More options" / "Fewer options" button on its own, for packs that keep the open state themselves and show the
+ * extra settings somewhere else. Labels come from `c` (moreOptions / fewerOptions) unless `more` / `fewer` are given;
+ * `icon` replaces the chevron.
+ */
+export function MoreToggle({ open, onToggle, c, more, fewer, icon, className }: { open: boolean; onToggle: (open: boolean) => void; c?: Common; more?: ReactNode; fewer?: ReactNode; icon?: ReactNode; className?: string }) {
+  return (
+    <button
+      type="button"
+      aria-expanded={open}
+      onClick={() => onToggle(!open)}
+      className={cn(
+        "inline-flex items-center gap-1 rounded-lg py-1 text-[13px] font-medium text-text-secondary transition-colors hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none touch:min-h-11",
+        className,
+      )}
+    >
+      {icon ?? <ChevronDown size={15} aria-hidden="true" className={cn("transition-transform duration-200", open && "rotate-180")} />}
+      {open ? (fewer ?? c?.fewerOptions) : (more ?? c?.moreOptions)}
+    </button>
+  );
+}
+
 /** "More options" disclosure for settings most people never change. Closed by default. */
-export function MoreOptions({ c, children, defaultOpen = false, className }: { c: Common; children: ReactNode; defaultOpen?: boolean; className?: string }) {
+export function MoreOptions({ c, children, defaultOpen = false, className, more, fewer }: { c?: Common; children: ReactNode; defaultOpen?: boolean; className?: string; more?: ReactNode; fewer?: ReactNode }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
     <div className={cn("min-w-0", className)}>
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
-        className="inline-flex items-center gap-1 rounded-lg py-1 text-[13px] font-medium text-text-secondary transition-colors hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none touch:min-h-11"
-      >
-        <ChevronDown size={15} aria-hidden="true" className={cn("transition-transform duration-200", open && "rotate-180")} />
-        {open ? c.fewerOptions : c.moreOptions}
-      </button>
+      <MoreToggle open={open} onToggle={setOpen} c={c} more={more} fewer={fewer} />
       {/* Phones: one control per row at full width, so selects and sliders are not squeezed side by side. */}
-      {open && <div className="animate-dropdown-in mt-3 flex flex-wrap items-end gap-4 max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:[&>*]:max-w-none">{children}</div>}
+      {open && <div className={cn("animate-dropdown-in mt-3 flex flex-wrap gap-4 max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:[&>*]:max-w-none max-sm:[&>*]:self-stretch!", ROW_ALIGN)}>{children}</div>}
     </div>
   );
 }

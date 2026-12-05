@@ -8,6 +8,7 @@ import { TimeInput } from "./_media/ui";
 import { EVEN, VideoSource, VideoSplit, encodeArgs, extOf, mimeOf, useVideoFile } from "./_media/video";
 import { MultiJob } from "./_media-2/job";
 import { ColorField, Chips } from "./_image-3/ui";
+import { fileBitmap } from "./kit-image";
 
 type Kind = "text" | "image";
 type Pos = "tl" | "tc" | "tr" | "ml" | "mc" | "mr" | "bl" | "bc" | "br" | "tile";
@@ -151,7 +152,7 @@ export default function VideoWatermark({ t, c }: ToolProps) {
                   e.target.value = "";
                   if (!f) return;
                   try {
-                    setLogo({ file: f, img: await createImageBitmap(f) });
+                    setLogo({ file: f, img: await fileBitmap(f) });
                   } catch {
                     /* unreadable image */
                   }

@@ -1,5 +1,20 @@
 // Merges every pack's icon map. Add a pack here when you add a registry file.
 import type { ToolIconMap } from "./types";
+import p_eng_systems from "./eng-systems";
+import p_eng_civil_industrial from "./eng-civil-industrial";
+import p_pdf_5 from "./pdf-5";
+import p_latex from "./latex";
+import p_network_2 from "./network-2";
+import p_pdf_6 from "./pdf-6";
+import p_math_science from "./math-science";
+import p_text_3 from "./text-3";
+import p_random_2 from "./random-2";
+import p_media_device from "./media-device";
+import p_web_dev_3 from "./web-dev-3";
+import p_hashes_crypto from "./hashes-crypto";
+import p_home_life from "./home-life";
+import p_image_4 from "./image-4";
+import p_finance_2 from "./finance-2";
 import p_business from "./business";
 import p_creator from "./creator";
 import p_devdocs from "./devdocs";
@@ -34,5 +49,10 @@ import p_eng_math from "./eng-math";
 import p_eng_thermofluids from "./eng-thermofluids";
 import p_eng_structures from "./eng-structures";
 import p_eng_electrical from "./eng-electrical";
+import p_life_sc from "./life-sc";
+import p_vision_sc from "./vision-sc";
+import p_party_sc from "./party-sc";
+import p_games_sc from "./games-sc";
+import p_arcade_sc from "./arcade-sc";
 
-export const TOOL_ICONS: ToolIconMap = { ...p_business, ...p_creator, ...p_devdocs, ...p_data, ...p_design, ...p_developer, ...p_developer_2, ...p_developer_3, ...p_editors, ...p_files, ...p_image, ...p_image_2, ...p_ocr, ...p_compilers, ...p_islamic, ...p_media, ...p_pdf, ...p_pdf_2, ...p_pdf_3, ...p_security, ...p_social, ...p_text, ...p_study, ...p_typing, ...p_utilities, ...p_utilities_2, ...p_focus, ...p_eng_electrical, ...p_eng_structures, ...p_eng_thermofluids, ...p_eng_math, ...p_eng_computer, ...p_eng_reference, ...p_eng_control_signals };
+export const TOOL_ICONS: ToolIconMap = { ...p_business, ...p_creator, ...p_devdocs, ...p_data, ...p_design, ...p_developer, ...p_developer_2, ...p_developer_3, ...p_editors, ...p_files, ...p_image, ...p_image_2, ...p_ocr, ...p_compilers, ...p_islamic, ...p_media, ...p_pdf, ...p_pdf_2, ...p_pdf_3, ...p_security, ...p_social, ...p_text, ...p_study, ...p_typing, ...p_utilities, ...p_utilities_2, ...p_focus, ...p_eng_electrical, ...p_eng_structures, ...p_eng_thermofluids, ...p_eng_math, ...p_eng_computer, ...p_eng_reference, ...p_eng_control_signals, ...p_pdf_5, ...p_eng_civil_industrial, ...p_eng_systems, ...p_latex, ...p_finance_2, ...p_life_sc, ...p_vision_sc, ...p_party_sc, ...p_games_sc, ...p_arcade_sc };

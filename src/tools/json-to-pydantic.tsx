@@ -16,7 +16,7 @@ export default function JsonToPydantic({ t, c }: ToolProps) {
   const [optionalDefault, setOptionalDefault] = useState(true);
   const [allRequired, setAllRequired] = useState(false);
   return (
-    <CodeIO
+    <CodeIO jsonFix
       t={t}
       c={c}
       sample={JSON_SAMPLE}

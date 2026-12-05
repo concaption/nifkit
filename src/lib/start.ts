@@ -4,7 +4,26 @@
 // from the same key, so keep those names and values stable.
 import { useSyncExternalStore } from "react";
 
-export type WidgetId = "clock" | "search" | "onething" | "pomodoro" | "sounds" | "stats" | "worldclocks" | "countdowns" | "shortcuts" | "favourites" | "recent" | "note" | "todo";
+export type WidgetId =
+  | "clock"
+  | "search"
+  | "onething"
+  | "pomodoro"
+  | "sounds"
+  | "stats"
+  | "worldclocks"
+  | "countdowns"
+  | "shortcuts"
+  | "favourites"
+  | "recent"
+  | "note"
+  | "todo"
+  | "quote"
+  | "breathing"
+  | "habits"
+  | "flashcards"
+  | "news"
+  | "radio";
 export type Engine = "duckduckgo" | "google" | "bing" | "brave" | "startpage";
 export type Target = "home" | "start" | "bookmarks" | "favourites" | "last" | "tool";
 
@@ -13,6 +32,8 @@ export type StartPrefs = {
   engine: Engine;
   clock: "auto" | "12" | "24";
   icons: boolean;
+  /** Show the site header and footer on the Start page. Off by default so it looks like a browser new tab. */
+  chrome: boolean;
   bg: "plain" | "gradient" | "image";
   dim: number;
   density: "comfortable" | "compact";
@@ -24,7 +45,8 @@ export type StartPrefs = {
   newtabTool: string;
 };
 
-export const WIDGETS: WidgetId[] = ["clock", "search", "onething", "pomodoro", "sounds", "stats", "worldclocks", "countdowns", "shortcuts", "favourites", "recent", "note", "todo"];
+// New widgets are appended (off) to every saved layout by cleanWidgets, so adding one never resets a user's modes.
+export const WIDGETS: WidgetId[] = ["clock", "search", "onething", "pomodoro", "sounds", "stats", "worldclocks", "countdowns", "shortcuts", "favourites", "recent", "note", "todo", "quote", "breathing", "habits", "flashcards", "news", "radio"];
 /** Widgets the original (pre-modes) Start page showed by default. */
 export const CLASSIC_ON: WidgetId[] = ["clock", "search", "shortcuts", "favourites", "recent"];
 export const ENGINES: { id: Engine; name: string; url: string }[] = [
@@ -41,6 +63,7 @@ export const DEFAULT_START: StartPrefs = {
   engine: "duckduckgo",
   clock: "auto",
   icons: false,
+  chrome: false,
   bg: "plain",
   dim: 35,
   density: "comfortable",

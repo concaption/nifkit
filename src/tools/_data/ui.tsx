@@ -2,11 +2,11 @@
 // Shared UI for the data pack. Components read a few fixed keys from the tool's `t`:
 //   openFile, delimiter, auto, tab, hasHeader, rowsShown ("Showing {shown} of {total} rows"), example
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ChevronDown, Sparkles, Upload } from "@/components/icons";
+import { Sparkles, Upload } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Check, Controls, CopyButton, Segmented, DownloadButton, ErrorText, PaneHeader, fmt, formatBytes, type Common } from "../kit";
+import { Check, Controls, CopyButton, Segmented, DownloadButton, ErrorText, JsonFixButton, MoreOptions as KitMoreOptions, PaneHeader, fmt, formatBytes, type Common } from "../kit";
 import { guessDelim, parseCsv, toTable, type Table } from "./csv";
 
 type T = Record<string, string>;
@@ -96,6 +96,7 @@ export function TextIO({
   footer,
   outDir = "auto",
   errorAction,
+  jsonFix,
   value,
   onValue,
 }: {
@@ -113,6 +114,8 @@ export function TextIO({
   outDir?: "auto" | "ltr";
   /** Rendered under the error message, e.g. a "Fix it" button. */
   errorAction?: (input: string, setInput: (s: string) => void) => ReactNode;
+  /** The input is JSON: offer "Fix it for me" (kit JsonFixButton) under a parse error. */
+  jsonFix?: boolean;
   /** Optional controlled input. */
   value?: string;
   onValue?: (s: string) => void;
@@ -155,7 +158,7 @@ export function TextIO({
           </PaneHeader>
           <DropTextarea className="min-h-48 lg:min-h-72" value={output} readOnly label={outputLabel ?? c.output} dir={outDir} />
           <ErrorText msg={error} />
-          {error && errorAction?.(deferred, setInput)}
+          {error && (errorAction ? errorAction(deferred, setInput) : jsonFix && <JsonFixButton input={deferred} onFix={setInput} c={c} label={t.autoFix} />)}
         </div>
       </div>
       {footer && !error && footer(deferred, output)}
@@ -184,15 +187,10 @@ export function ClearOrExample({ empty, sample, t, c, onClear, onSample }: { emp
  * Reads t.moreOptions and t.fewerOptions.
  */
 export function MoreOptions({ t, children }: { t: T; children: ReactNode }) {
-  const [open, setOpen] = useState(false);
   return (
-    <>
-      <Button type="button" size="sm" variant="ghost" className="gap-1" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        {open ? t.fewerOptions : t.moreOptions}
-        <ChevronDown size={15} aria-hidden="true" className={cn("transition-transform", open && "rotate-180")} />
-      </Button>
-      {open && <div className="flex w-full flex-wrap items-end gap-4">{children}</div>}
-    </>
+    <KitMoreOptions more={t.moreOptions} fewer={t.fewerOptions} className="basis-full">
+      {children}
+    </KitMoreOptions>
   );
 }
 

@@ -2,16 +2,13 @@ import { ChevronDown } from "@/components/icons";
 
 export type QA = { q: string; a: string };
 
-/** Accessible accordion (native details/summary) plus FAQPage structured data. */
+/**
+ * Accessible accordion (native details/summary). The FAQPage structured data lives in the page's single JSON-LD
+ * script (faqNode in src/lib/seo.ts), so pass the same items there.
+ */
 export default function Faq({ title, items, id = "faq" }: { title: string; items: QA[]; id?: string }) {
-  const ld = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })),
-  };
   return (
     <section className="pt-14" aria-labelledby={id}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <h2 id={id} className="mb-4 text-lg font-semibold text-text-primary">
         {title}
       </h2>

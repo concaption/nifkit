@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { parseNum, parsePrecision, plainP, safeGet, safeSet, show, type Precision } from "./num";
 import { fromBase, toBase, type Unit } from "./units";
 import { Num, PrecisionSelect } from "./ui";
+import { useUnitPreset } from "@/lib/unit-preset";
 
 const PREC_KEY = "nifkit:conv2:precision";
 
@@ -65,8 +66,10 @@ export function UnitConverter({
   extra?: (base: number, p: Precision) => ReactNode;
   note?: ReactNode;
 }) {
-  const [from, setFrom] = useState(from0);
-  const [to, setTo] = useState(to0);
+  // ?from=&to= (or a unit-pair page preset) overrides the defaults when the ids exist here.
+  const preset = useUnitPreset((id) => units.some((x) => x.id === id));
+  const [from, setFrom] = useState(preset.from ?? from0);
+  const [to, setTo] = useState(preset.to ?? to0);
   const [val, setVal] = useState(initial);
   const [ps, setPs] = usePrecision();
   const p = parsePrecision(ps);

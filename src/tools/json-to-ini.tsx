@@ -31,7 +31,7 @@ export default function JsonToIni({ t, c }: ToolProps) {
     [t, spaces, arrays, quote, nested],
   );
   return (
-    <TextIO
+    <TextIO jsonFix
       t={t}
       c={c}
       initial={SAMPLE}

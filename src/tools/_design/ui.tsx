@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { cn } from "@/lib/utils";
 import { CopyButton, DownloadButton, PaneHeader, type Common } from "../kit";
 import { hex6, parseColor } from "./color";
+import { fileBitmap as sharedFileBitmap } from "../kit-image";
 
 /** Colour swatch picker + free text (accepts any format parseColor understands). */
 export function ColorField({ label, value, onChange, className }: { label: string; value: string; onChange: (v: string) => void; className?: string }) {
@@ -88,20 +89,9 @@ export function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-/** createImageBitmap that also works for SVG files (Chromium rejects SVG blobs, so they go through an <img>). */
-export async function fileBitmap(file: Blob): Promise<ImageBitmap> {
-  const isSvg = /svg/i.test(file.type) || (file instanceof File && /\.svg$/i.test(file.name));
-  if (!isSvg) return createImageBitmap(file);
-  const u = URL.createObjectURL(file);
-  try {
-    const img = new Image();
-    img.src = u;
-    await img.decode();
-    const w = img.naturalWidth || 512, h = img.naturalHeight || 512;
-    return await createImageBitmap(img, { resizeWidth: w, resizeHeight: h });
-  } finally {
-    URL.revokeObjectURL(u);
-  }
+/** createImageBitmap that also works for SVG files (shared helper in kit-image; 512 px for size-less SVGs). */
+export function fileBitmap(file: Blob): Promise<ImageBitmap> {
+  return sharedFileBitmap(file, { fallbackSize: 512 });
 }
 
 /** Read pixels of an image file, downscaled so the long side is <= max. */

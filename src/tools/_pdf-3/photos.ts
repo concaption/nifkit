@@ -1,6 +1,7 @@
 // Photos -> PDF pages for jpg-to-pdf: decode with EXIF orientation, rotate, optionally shrink and
 // grey, and lay out 1 to 9 images per page. The same layout drives the on-screen preview.
 import { canvasBlob, loadPdfLib, pdfBlob } from "../_pdf/core";
+import { fileBitmap } from "../kit-image";
 
 export type Photo = { id: number; file: File; w: number; h: number; rot: number; thumb: string };
 export type PageSize = "fit" | "a4" | "letter" | "legal" | "a5";
@@ -13,7 +14,7 @@ const QUALITY: Record<Exclude<Quality, "original">, { max: number; q: number }> 
 export const GAP = 12; // points between images on a shared page
 
 export async function decode(file: File) {
-  return createImageBitmap(file, { imageOrientation: "from-image" } as ImageBitmapOptions);
+  return fileBitmap(file, { imageOrientation: "from-image" });
 }
 
 /** Draw a bitmap rotated (0/90/180/270) and scaled to fit `max` pixels on the long side. */

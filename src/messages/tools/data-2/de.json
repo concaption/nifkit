@@ -1,0 +1,327 @@
+{
+  "json-to-yaml": {
+    "name": "JSON zu YAML",
+    "desc": "Wandle JSON in sauberes, gut lesbares YAML um, mit frei wählbarer Einrückung und Anführungszeichen.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel ausprobieren",
+      "invalidJson": "Ungültiges JSON in Zeile {line}, Spalte {col}",
+      "indent": "Einrückung",
+      "spaces": "Leerzeichen",
+      "quotes": "Anführungszeichen für Strings",
+      "quotesAuto": "Nur wenn nötig",
+      "quotesSingle": "Immer 'einfach'",
+      "quotesDouble": "Immer \"doppelt\"",
+      "sortKeys": "Schlüssel sortieren",
+      "flow": "Sammlungen",
+      "flowBlock": "Überall Blockstil",
+      "flowDeep": "Inline unterhalb von 2 Ebenen",
+      "flowNested": "Inline unterhalb von 1 Ebene",
+      "wrap": "Lange Strings bei 80 Spalten umbrechen",
+      "docs": "Array der obersten Ebene als separate Dokumente (---)"
+    }
+  },
+  "json-to-xml": {
+    "name": "JSON zu XML",
+    "desc": "Mach aus JSON wohlgeformtes XML, mit Attributen, eigenem Wurzelelement und einstellbarer Array-Behandlung.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel ausprobieren",
+      "invalidJson": "Ungültiges JSON in Zeile {line}, Spalte {col}",
+      "root": "Wurzelelement",
+      "rootAuto": "Automatisch",
+      "arrays": "Arrays",
+      "arraysRepeat": "Element wiederholen",
+      "arraysWrap": "Einträge im Element zusammenfassen",
+      "indent": "Einrückung",
+      "spaces": "Leerzeichen",
+      "tab": "Tab",
+      "minify": "Minimieren",
+      "declaration": "XML-Deklaration",
+      "itemName": "Name der Array-Einträge",
+      "attrPrefix": "Attribut-Präfix",
+      "attrPrefixNone": "Keines (keine Attribute)",
+      "textKey": "Textschlüssel",
+      "cdata": "CDATA für Text mit < > & verwenden"
+    }
+  },
+  "xml-to-json": {
+    "name": "XML zu JSON",
+    "desc": "Wandle XML in JSON um und lege genau fest, wie Attribute, wiederholte Elemente und Text übernommen werden.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel ausprobieren",
+      "indent": "Einrückung",
+      "spaces": "Leerzeichen",
+      "tab": "Tab",
+      "minify": "Minimieren",
+      "attrPrefix": "Attribut-Präfix",
+      "attrPrefixNone": "Keines (zusammenführen)",
+      "textKey": "Textschlüssel",
+      "keepAttrs": "Attribute behalten",
+      "detectTypes": "Zahlen und Booleans erkennen",
+      "alwaysArray": "Immer Arrays verwenden",
+      "stripNs": "Namespaces entfernen",
+      "trimText": "Leerraum am Textrand entfernen",
+      "keepComments": "Kommentare behalten",
+      "invalidXml": "Ungültiges XML",
+      "invalidXmlAt": "Ungültiges XML in Zeile {line}, Spalte {col}"
+    }
+  },
+  "json-to-toml": {
+    "name": "JSON zu TOML",
+    "desc": "Wandle JSON in eine TOML-Konfigurationsdatei mit korrekten Tabellen und Arrays von Tabellen um.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel ausprobieren",
+      "invalidJson": "Ungültiges JSON in Zeile {line}, Spalte {col}",
+      "sortKeys": "Schlüssel sortieren",
+      "nulls": "Null-Werte",
+      "nullsDrop": "Weglassen (TOML kennt kein null)",
+      "nullsEmpty": "Als leeren String schreiben",
+      "rootKey": "Schlüssel für ein Array der obersten Ebene",
+      "invalidYaml": "Das YAML konnte nicht gelesen werden",
+      "invalidToml": "Das TOML konnte nicht gelesen werden",
+      "wrappedRoot": "TOML braucht oben eine Tabelle, daher wurde der Wert unter \"{key}\" abgelegt.",
+      "nullsDropped": "{n} Null-Werte wurden weggelassen.",
+      "nullsEmptied": "{n} Null-Werte wurden als leere Strings geschrieben."
+    }
+  },
+  "toml-to-json": {
+    "name": "TOML zu JSON",
+    "desc": "Lies eine TOML-Datei ein (Cargo.toml, pyproject.toml, Konfigurationsdateien) und erhalte dieselben Daten als JSON.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel ausprobieren",
+      "indent": "Einrückung",
+      "spaces": "Leerzeichen",
+      "tab": "Tab",
+      "minify": "Minimieren",
+      "sortKeys": "Schlüssel sortieren",
+      "invalidToml": "Das TOML konnte nicht gelesen werden"
+    }
+  },
+  "yaml-to-toml": {
+    "name": "YAML zu TOML",
+    "desc": "Wandle YAML-Konfigurationen in TOML um, wobei Null-Werte so behandelt werden, wie TOML es braucht.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel ausprobieren",
+      "sortKeys": "Schlüssel sortieren",
+      "nulls": "Null-Werte",
+      "nullsDrop": "Weglassen (TOML kennt kein null)",
+      "nullsEmpty": "Als leeren String schreiben",
+      "rootKey": "Schlüssel für ein Array der obersten Ebene",
+      "invalidYaml": "Das YAML konnte nicht gelesen werden",
+      "invalidToml": "Das TOML konnte nicht gelesen werden",
+      "wrappedRoot": "TOML braucht oben eine Tabelle, daher wurde der Wert unter \"{key}\" abgelegt.",
+      "nullsDropped": "{n} Null-Werte wurden weggelassen.",
+      "nullsEmptied": "{n} Null-Werte wurden als leere Strings geschrieben."
+    }
+  },
+  "toml-to-yaml": {
+    "name": "TOML zu YAML",
+    "desc": "Wandle eine TOML-Datei in YAML um, wobei Tabellen, Arrays und Datumswerte erhalten bleiben.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel ausprobieren",
+      "indent": "Einrückung",
+      "spaces": "Leerzeichen",
+      "sortKeys": "Schlüssel sortieren",
+      "invalidToml": "Das TOML konnte nicht gelesen werden"
+    }
+  },
+  "xml-to-yaml": {
+    "name": "XML zu YAML",
+    "desc": "Wandle XML-Dokumente in gut lesbares YAML um und steuere, wie Attribute und wiederholte Elemente behandelt werden.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel ausprobieren",
+      "indent": "Einrückung",
+      "spaces": "Leerzeichen",
+      "attrPrefix": "Attribut-Präfix",
+      "attrPrefixNone": "Keines (zusammenführen)",
+      "textKey": "Textschlüssel",
+      "keepAttrs": "Attribute behalten",
+      "detectTypes": "Zahlen und Booleans erkennen",
+      "alwaysArray": "Immer Arrays verwenden",
+      "stripNs": "Namespaces entfernen",
+      "trimText": "Leerraum am Textrand entfernen",
+      "keepComments": "Kommentare behalten",
+      "invalidXml": "Ungültiges XML",
+      "invalidXmlAt": "Ungültiges XML in Zeile {line}, Spalte {col}"
+    }
+  },
+  "json-to-excel": {
+    "name": "JSON zu Excel",
+    "desc": "Mach aus einem JSON-Array eine Excel-Tabelle, mit verschachtelten Feldern als Spalten und einem Blatt pro Array.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel ausprobieren",
+      "invalidJson": "Ungültiges JSON in Zeile {line}, Spalte {col}",
+      "format": "Dateiformat",
+      "autoWidth": "Spaltenbreite anpassen",
+      "preview": "Vorschau",
+      "sheetsCount": "{n} Blätter",
+      "rowsCols": "{rows} Zeilen, {cols} Spalten",
+      "downloadFile": "{ext} herunterladen",
+      "rowsShown": "{shown} von {total} Zeilen werden angezeigt",
+      "sheetName": "Blattname",
+      "nested": "Verschachtelte Werte",
+      "nestedFlatten": "In Spalten mit Punktnotation auflösen",
+      "nestedJson": "Als JSON-Text behalten",
+      "sheetPerKey": "Für jedes der {n} Arrays im Objekt wurde ein Blatt erstellt.",
+      "needArray": "Füge ein JSON-Array aus Objekten ein oder ein Objekt, dessen Werte Arrays sind."
+    }
+  },
+  "excel-to-json": {
+    "name": "Excel zu JSON",
+    "desc": "Wandle Excel-, ODS- oder Numbers-Blätter in JSON um, mit einem Zeilen-Array pro Blatt.",
+    "t": {
+      "dropHint": "Excel-Dateien (.xlsx, .xls), OpenDocument (.ods) oder Numbers-Dateien",
+      "readError": "Diese Arbeitsmappe konnte nicht gelesen werden",
+      "formatted": "Angezeigte Werte verwenden (Formatierung)",
+      "hiddenSheets": "Ausgeblendete Blätter einbeziehen",
+      "indent": "Einrückung",
+      "spaces": "Leerzeichen",
+      "tab": "Tab",
+      "minify": "Minimieren",
+      "sheet": "Blatt",
+      "allSheets": "Alle Blätter (nach Namen)",
+      "shape": "Zeilen als",
+      "shapeObjects": "Objekte (erste Zeile = Schlüssel)",
+      "shapeArrays": "Arrays von Zellen",
+      "emptyCells": "Leere Zellen",
+      "emptyNull": "null",
+      "emptyOmit": "Schlüssel weglassen",
+      "sheets": "Blätter",
+      "rows": "Zeilen",
+      "jsonSize": "JSON-Größe"
+    }
+  },
+  "csv-to-excel": {
+    "name": "CSV zu Excel",
+    "desc": "Wandle eine CSV-Datei in eine Excel-Tabelle um, mit echten Zahlen, Datumswerten und einem Filter in der Kopfzeile.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel ausprobieren",
+      "format": "Dateiformat",
+      "autoWidth": "Spaltenbreite anpassen",
+      "preview": "Vorschau",
+      "sheetsCount": "{n} Blätter",
+      "rowsCols": "{rows} Zeilen, {cols} Spalten",
+      "downloadFile": "{ext} herunterladen",
+      "rowsShown": "{shown} von {total} Zeilen werden angezeigt",
+      "sheetName": "Blattname",
+      "delimiter": "Trennzeichen",
+      "auto": "Automatisch erkennen",
+      "tab": "Tab",
+      "hasHeader": "Erste Zeile ist die Kopfzeile",
+      "detectTypes": "Zahlen und Booleans erkennen",
+      "detectDates": "ISO-Datumswerte erkennen"
+    }
+  },
+  "excel-to-csv": {
+    "name": "Excel zu CSV",
+    "desc": "Exportiere jedes Blatt einer Excel-Arbeitsmappe als eigene CSV-Datei oder alle zusammen in einer ZIP-Datei.",
+    "t": {
+      "dropHint": "Excel-Dateien (.xlsx, .xls), OpenDocument (.ods) oder Numbers-Dateien",
+      "readError": "Diese Arbeitsmappe konnte nicht gelesen werden",
+      "formatted": "Angezeigte Werte verwenden (Formatierung)",
+      "hiddenSheets": "Ausgeblendete Blätter einbeziehen",
+      "delimiter": "Trennzeichen",
+      "tab": "Tab",
+      "lineEndings": "Zeilenenden",
+      "bom": "BOM hinzufügen (für Excel unter Windows)",
+      "sheetsCount": "{n} Blätter",
+      "rowsCount": "{n} Zeilen",
+      "emptySheet": "Dieses Blatt ist leer.",
+      "rowsShown": "{shown} von {total} Zeilen werden angezeigt"
+    }
+  },
+  "csv-to-markdown": {
+    "name": "CSV zu Markdown-Tabelle",
+    "desc": "Mach aus CSV eine sauber ausgerichtete Markdown-Tabelle für READMEs, Dokumentationen und GitHub-Kommentare.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel ausprobieren",
+      "align": "Ausrichtung",
+      "alignAuto": "Automatisch (Zahlen rechts)",
+      "alignNone": "Standard",
+      "alignLeft": "Links",
+      "alignCenter": "Zentriert",
+      "alignRight": "Rechts",
+      "pretty": "Spalten auffüllen",
+      "boldHeader": "Kopfzeile fett",
+      "preview": "Vorschau",
+      "rowsShown": "{shown} von {total} Zeilen werden angezeigt",
+      "rowsCols": "{rows} Zeilen, {cols} Spalten",
+      "delimiter": "Trennzeichen",
+      "auto": "Automatisch erkennen",
+      "tab": "Tab",
+      "hasHeader": "Erste Zeile ist die Kopfzeile",
+      "column": "Spalte"
+    }
+  },
+  "json-to-markdown-table": {
+    "name": "JSON zu Markdown-Tabelle",
+    "desc": "Mach aus einem JSON-Array von Objekten eine Markdown-Tabelle, mit verschachtelten Feldern als Spalten.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel ausprobieren",
+      "invalidJson": "Ungültiges JSON in Zeile {line}, Spalte {col}",
+      "align": "Ausrichtung",
+      "alignAuto": "Automatisch (Zahlen rechts)",
+      "alignNone": "Standard",
+      "alignLeft": "Links",
+      "alignCenter": "Zentriert",
+      "alignRight": "Rechts",
+      "pretty": "Spalten auffüllen",
+      "boldHeader": "Kopfzeile fett",
+      "preview": "Vorschau",
+      "rowsShown": "{shown} von {total} Zeilen werden angezeigt",
+      "rowsCols": "{rows} Zeilen, {cols} Spalten",
+      "nested": "Verschachtelte Werte",
+      "nestedFlatten": "In Spalten mit Punktnotation auflösen",
+      "nestedJson": "Als JSON-Text behalten",
+      "key": "Schlüssel",
+      "value": "Wert",
+      "needArray": "Füge ein JSON-Array aus Objekten, ein Array aus Arrays oder ein Objekt ein."
+    }
+  },
+  "jsonl-to-json": {
+    "name": "JSON Lines zu JSON",
+    "desc": "Wandle NDJSON oder JSON Lines in ein einziges JSON-Array um und sieh genau, welche Zeilen fehlerhaft sind.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel ausprobieren",
+      "indent": "Einrückung",
+      "spaces": "Leerzeichen",
+      "tab": "Tab",
+      "minify": "Minimieren",
+      "wrap": "Ausgabe",
+      "wrapNone": "Einfaches Array [...]",
+      "skipBad": "Fehlerhafte Zeilen überspringen",
+      "badLine": "Zeile {line}: {msg}",
+      "records": "Datensätze",
+      "invalid": "Fehlerhafte Zeilen",
+      "blank": "Leere Zeilen"
+    }
+  },
+  "json-to-jsonl": {
+    "name": "JSON zu JSON Lines",
+    "desc": "Teile ein JSON-Array in NDJSON / JSON Lines auf, mit einem kompakten Datensatz pro Zeile.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel ausprobieren",
+      "invalidJson": "Ungültiges JSON in Zeile {line}, Spalte {col}",
+      "arrayKey": "Aufzuteilendes Array",
+      "sortKeys": "Schlüssel sortieren",
+      "ascii": "Nicht-ASCII-Zeichen escapen",
+      "crlf": "Windows-Zeilenenden (CRLF)",
+      "usedKey": "Das Array \"{key}\" wurde aufgeteilt ({n} Datensätze).",
+      "lines": "Zeilen",
+      "longest": "Längste Zeile (Zeichen)"
+    }
+  }
+}

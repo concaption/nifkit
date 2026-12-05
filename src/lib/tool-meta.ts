@@ -9,6 +9,10 @@ export type Pricing = "free" | "paid";
 
 /** Tools that send what the user enters to an outside service, from the browser. */
 const WEB = [
+  "latex-editor",
+  "doi-to-bibtex",
+  "latex-to-word",
+  "word-to-latex",
   "http-client",
   "api-client",
   "font-pairing",

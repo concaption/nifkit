@@ -319,6 +319,7 @@
       "reencoded": "Converted to JPEG",
       "unsupported": "Not supported in this browser",
       "summary": "{n} files · {size} of metadata removed",
+      "summaryOne": "1 file · {size} of metadata removed",
       "note": "JPEG, PNG and WebP are cleaned by deleting metadata blocks, so the pixels are untouched. HEIC, AVIF and TIFF cannot be edited in place in a browser; they are re-encoded as JPEG, which only works where your browser can open the format (HEIC: Safari).",
       "trySample": "Try a sample file"
     }

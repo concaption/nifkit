@@ -230,7 +230,7 @@ export default function CompressPdfToSize({ t, c }: ToolProps) {
             )}
           </div>
 
-          <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+          <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
             <Group title={t.optionsGroup}>
               <Toggle label={t.gray} hint={t.grayHint} v={s.gray} set={(v) => set({ gray: v })} />
               <Toggle label={t.flatten} hint={t.flattenHint} v={s.flatten} set={(v) => set({ flatten: v })} />

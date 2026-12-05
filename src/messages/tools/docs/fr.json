@@ -1,1 +1,207 @@
-{}
+{
+  "docx-to-html": {
+    "name": "Convertisseur Word en HTML",
+    "desc": "Convertissez un document Word .docx en HTML propre et sémantique, avec titres, listes, tableaux, liens et images.",
+    "t": {
+      "hint": "Fichiers Word .docx. Conversion sur votre appareil.",
+      "failed": "Impossible de lire ce fichier. Vérifiez qu'il s'agit d'un document Word .docx (les anciens fichiers .doc ne sont pas pris en charge).",
+      "images": "Images",
+      "imgEmbed": "Intégrer en data URI",
+      "imgAlt": "Remplacer par le texte alternatif",
+      "imgDrop": "Supprimer les images",
+      "pretty": "Indenter le HTML",
+      "fullDoc": "Page HTML complète",
+      "styleMap": "Correspondance de styles personnalisée",
+      "styleMapHint": "Une correspondance de style mammoth par ligne, par exemple p[style-name='Quote'] => blockquote:fresh",
+      "statSize": "Taille du HTML",
+      "statImages": "Images trouvées",
+      "statWarnings": "Avertissements",
+      "view": "Affichage",
+      "preview": "Aperçu",
+      "warningsTitle": "{n} avertissement(s) de conversion"
+    }
+  },
+  "docx-to-text": {
+    "name": "Convertisseur Word en texte",
+    "desc": "Extrayez le texte brut d'un document Word .docx, prêt à copier ou à enregistrer en fichier .txt.",
+    "t": {
+      "hint": "Fichiers Word .docx. Conversion sur votre appareil.",
+      "failed": "Impossible de lire ce fichier. Vérifiez qu'il s'agit d'un document Word .docx (les anciens fichiers .doc ne sont pas pris en charge).",
+      "collapse": "Supprimer les lignes vides entre les paragraphes",
+      "trimLines": "Supprimer les espaces en fin de ligne",
+      "crlf": "Fins de ligne Windows (CRLF)",
+      "words": "Mots",
+      "chars": "Caractères",
+      "paragraphs": "Paragraphes",
+      "outLabel": "Texte",
+      "empty": "Ce document ne contient aucun texte."
+    }
+  },
+  "docx-to-markdown": {
+    "name": "Convertisseur Word en Markdown",
+    "desc": "Convertissez un document Word .docx en Markdown avec titres, gras et italique, listes, tableaux, liens et images.",
+    "t": {
+      "hint": "Fichiers Word .docx. Conversion sur votre appareil.",
+      "failed": "Impossible de lire ce fichier. Vérifiez qu'il s'agit d'un document Word .docx (les anciens fichiers .doc ne sont pas pris en charge).",
+      "images": "Images",
+      "imgAlt": "Texte alternatif à la place",
+      "imgEmbed": "Intégrer en data URI",
+      "imgDrop": "Supprimer les images",
+      "tables": "Tableaux",
+      "tablesGfm": "Tableaux Markdown",
+      "tablesHtml": "Conserver en HTML",
+      "headingStyle": "Style des titres",
+      "bullet": "Puce",
+      "emphasis": "Marqueur d'italique",
+      "embedNote": "Les images intégrées peuvent rendre le Markdown très volumineux.",
+      "statLines": "Lignes",
+      "statImages": "Images trouvées",
+      "statWarnings": "Avertissements"
+    }
+  },
+  "text-to-docx": {
+    "name": "Convertisseur texte en Word",
+    "desc": "Transformez du texte brut ou du Markdown en document Word .docx avec la police, la taille, le format de page et les marges de votre choix.",
+    "t": {
+      "font": "Police",
+      "fontSize": "Taille",
+      "headingFont": "Police des titres",
+      "accent": "Couleur des titres",
+      "page": "Format de page",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Paysage",
+      "margins": "Marges",
+      "marginNarrow": "Étroites (0.5 in)",
+      "marginNormal": "Normales (1 in)",
+      "marginWide": "Larges (1.25 in)",
+      "lineSpacing": "Interligne",
+      "paraSpacing": "Espace après les paragraphes",
+      "docTitle": "Titre du document (propriétés)",
+      "justify": "Justifier le texte",
+      "codeFont": "Police du code",
+      "openFile": "Ouvrir un fichier",
+      "sample": "Exemple",
+      "inputType": "Entrée",
+      "plain": "Texte brut",
+      "singleBreaks": "Sauts de ligne simples",
+      "breakLine": "Saut de ligne",
+      "breakPara": "Nouveau paragraphe",
+      "inLabel": "Texte",
+      "placeholder": "Saisissez ou collez du texte, ou déposez un fichier .txt",
+      "create": "Créer le fichier Word",
+      "opensIn": "S'ouvre dans Word, Google Docs, LibreOffice et Pages.",
+      "failed": "Impossible de créer le document."
+    }
+  },
+  "markdown-to-docx": {
+    "name": "Convertisseur Markdown en Word",
+    "desc": "Convertissez du Markdown en fichier Word .docx mis en forme avec titres, listes, tableaux, blocs de code et liens, avec aperçu en direct.",
+    "t": {
+      "font": "Police",
+      "fontSize": "Taille",
+      "headingFont": "Police des titres",
+      "accent": "Couleur des titres",
+      "page": "Format de page",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Paysage",
+      "margins": "Marges",
+      "marginNarrow": "Étroites (0.5 in)",
+      "marginNormal": "Normales (1 in)",
+      "marginWide": "Larges (1.25 in)",
+      "lineSpacing": "Interligne",
+      "paraSpacing": "Espace après les paragraphes",
+      "docTitle": "Titre du document (propriétés)",
+      "justify": "Justifier le texte",
+      "codeFont": "Police du code",
+      "openFile": "Ouvrir un fichier",
+      "sample": "Exemple",
+      "placeholder": "Collez du Markdown ici, ou déposez un fichier .md",
+      "preview": "Aperçu",
+      "create": "Créer le fichier Word",
+      "imagesNote": "Les images écrites en data URI sont intégrées ; les images provenant d'adresses web sont remplacées par leur texte alternatif.",
+      "failed": "Impossible de créer le document."
+    }
+  },
+  "text-encoding-converter": {
+    "name": "Convertisseur d'encodage de texte",
+    "desc": "Détectez l'encodage des fichiers texte (Windows-1252, Shift_JIS, GBK, UTF-16, etc.) et convertissez-les en UTF-8 ou dans un autre encodage.",
+    "t": {
+      "hint": "Fichiers texte, CSV, sous-titres ou journaux. Corrige les caractères illisibles comme Ã© ou ????.",
+      "target": "Convertir en",
+      "lineEndings": "Fins de ligne",
+      "leKeep": "Conserver telles quelles",
+      "file": "Fichier",
+      "detected": "Détecté",
+      "readAs": "Lire comme",
+      "guess": "estimation",
+      "likely": "probable",
+      "previewOf": "{name} lu en {enc}",
+      "preview": "Aperçu",
+      "previewHint": "Si l'aperçu affiche des lettres erronées, choisissez un autre encodage sous Lire comme. Pour les fichiers sans BOM, la détection est une estimation.",
+      "unmappable": "{n} caractère(s) ne peuvent pas être écrits en {enc} et deviendront ?."
+    }
+  },
+  "merge-text-files": {
+    "name": "Fusionner des fichiers texte",
+    "desc": "Réunissez plusieurs fichiers texte, CSV ou journaux en un seul, dans l'ordre voulu, avec un séparateur et sans en-têtes CSV répétés.",
+    "t": {
+      "hint": "Fichiers texte, CSV, journaux, JSON lines et similaires. Fusion sur votre appareil.",
+      "lineCount": "{n} lignes",
+      "separator": "Entre les fichiers",
+      "sepNewline": "Nouvelle ligne",
+      "sepBlank": "Ligne vide",
+      "sepNone": "Rien",
+      "sepHeader": "En-tête avec nom du fichier",
+      "sepCustom": "Texte personnalisé",
+      "customSep": "Texte du séparateur",
+      "headerTemplate": "En-tête",
+      "headerHint": "{name} est remplacé par le nom du fichier et {n} par sa position.",
+      "csvHeader": "Supprimer la ligne d'en-tête répétée (CSV)",
+      "trimEnd": "Supprimer les lignes vides finales",
+      "lineEndings": "Fins de ligne",
+      "fileName": "Nom du fichier",
+      "files": "Fichiers",
+      "lines": "Lignes",
+      "size": "Taille",
+      "headersRemoved": "En-têtes supprimés",
+      "result": "Fichier fusionné",
+      "previewTrimmed": "Aperçu (500 000 premiers caractères)"
+    }
+  },
+  "create-tar": {
+    "name": "Créateur d'archives TAR",
+    "desc": "Regroupez des fichiers ou un dossier entier dans une archive .tar ou .tar.gz, en conservant l'arborescence et les dates.",
+    "t": {
+      "hint": "Tous types de fichiers. Utilisez Ajouter un dossier pour conserver son arborescence.",
+      "addFolder": "Ajouter un dossier",
+      "format": "Format",
+      "name": "Nom de l'archive",
+      "wrap": "Tout placer dans un dossier racine",
+      "create": "Créer l'archive",
+      "noGzip": "Ce navigateur ne gère pas la compression gzip. Choisissez .tar ou mettez votre navigateur à jour.",
+      "summary": "{files} fichiers dans {folders} dossiers, {size}",
+      "reading": "Lecture du fichier {n} sur {total}...",
+      "packing": "Assemblage...",
+      "compressing": "Compression...",
+      "failed": "Impossible de créer l'archive. Les fichiers sont peut-être trop volumineux pour la mémoire du navigateur."
+    }
+  },
+  "archive-converter": {
+    "name": "Convertisseur d'archives",
+    "desc": "Convertissez des archives entre ZIP, TAR et TAR.GZ, en conservant les chemins et les dates des fichiers.",
+    "t": {
+      "hint": ".zip, .tar, .tar.gz ou .tgz. Conversion sur votre appareil.",
+      "contents": "{n} fichiers, {size}",
+      "convertTo": "Convertir en",
+      "compress": "Compresser (deflate)",
+      "convert": "Convertir",
+      "keepsNote": "Les chemins, dossiers et dates sont conservés. Les liens symboliques et les fichiers spéciaux n'ont pas d'équivalent ZIP et sont ignorés.",
+      "badArchive": "Impossible de lire cette archive. Formats pris en charge : ZIP, TAR et TAR compressé en gzip.",
+      "encrypted": "Ce ZIP est protégé par mot de passe, ce qui n'est pas pris en charge.",
+      "failed": "Impossible de créer l'archive. Elle est peut-être trop volumineuse pour la mémoire du navigateur.",
+      "more": "{n} autres entrées non affichées"
+    }
+  }
+}

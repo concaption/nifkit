@@ -25,7 +25,7 @@ export function fromProject(text: string): Deck {
 
 export type Opened = { deck: Deck; warnings: string[] };
 
-export async function openFile(f: File): Promise<Opened> {
+export async function openFile(f: File, opts: { imageLabel?: string } = {}): Promise<Opened> {
   const name = f.name.toLowerCase();
   if (name.endsWith(".json") || f.type === "application/json") return { deck: fromProject(await f.text()), warnings: [] };
   const buf = await f.arrayBuffer();
@@ -35,7 +35,7 @@ export async function openFile(f: File): Promise<Opened> {
   }
   if (name.endsWith(".ppt")) throw new Error("ppt");
   const { readPptx } = await import("./pptx-read");
-  return readPptx(buf);
+  return readPptx(buf, undefined, opts);
 }
 
 // ---------- images ----------

@@ -17,7 +17,7 @@ export default function JsonToPython({ t, c }: ToolProps) {
   const [allRequired, setAllRequired] = useState(false);
   const dc = style === "dataclass";
   return (
-    <CodeIO
+    <CodeIO jsonFix
       t={t}
       c={c}
       sample={JSON_SAMPLE}

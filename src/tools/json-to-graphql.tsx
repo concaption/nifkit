@@ -42,7 +42,7 @@ export default function JsonToGraphql({ t, c }: ToolProps) {
     [t, root, required, ids, dateTime, inputs, query],
   );
   return (
-    <TextIO
+    <TextIO jsonFix
       t={t}
       c={c}
       initial={SAMPLE}

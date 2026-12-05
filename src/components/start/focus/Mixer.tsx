@@ -1,8 +1,9 @@
 "use client";
 // Ambient sound mixer UI, used by the Start page "Ambient sounds" widget and the focus pack tools.
-// Settings live in "nifkit:focus-mix" (lib/focus/sounds.ts); the synth engine loads on first play.
+// Settings live in "nifkit:focus-mix" (lib/focus/sounds.ts); the engine loads on first play. Recorded sounds
+// download when first turned on (spinner on the tile); credits for the CC0 recordings are linked below.
 import { useEffect, useMemo, useState } from "react";
-import { Activity, Cloud, CloudDownload, Flame, Headphones, Heart, Infinity as InfinityIcon, Pause, Play, Plus, Radio, RotateCw, Sparkline, Trash2, X, Zap } from "@/components/icons";
+import { Activity, BookOpen, Building, Cloud, CloudDownload, Compass, Cookie, Flame, Headphones, Heart, Infinity as InfinityIcon, Keyboard, Loader2, Map as MapIcon, Moon, Pause, Play, Plus, Radio, RotateCw, Smile, Sparkline, Sun, Trash2, X, Zap } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Segmented } from "@/components/ui/Segmented";
@@ -16,7 +17,31 @@ import { cn } from "@/lib/utils";
 
 type S = Record<string, string>;
 // Explicit map (not `import *`) so only these icons land in the chunk.
-const ICON: Record<SoundId, IconComponent> = { rain: Cloud, heavyRain: CloudDownload, thunder: Zap, wind: InfinityIcon, ocean: Activity, stream: Sparkline, fire: Flame, fan: RotateCw, white: Radio, pink: Radio, brown: Radio, heart: Heart, binaural: Headphones };
+const ICON: Record<SoundId, IconComponent> = {
+  rain: Cloud,
+  heavyRain: CloudDownload,
+  thunder: Zap,
+  wind: InfinityIcon,
+  ocean: Activity,
+  stream: Sparkline,
+  fire: Flame,
+  birds: Sun,
+  forest: Compass,
+  crickets: Moon,
+  cafe: Cookie,
+  library: BookOpen,
+  keyboard: Keyboard,
+  train: MapIcon,
+  city: Building,
+  purr: Smile,
+  fan: RotateCw,
+  white: Radio,
+  pink: Radio,
+  brown: Radio,
+  heart: Heart,
+  binaural: Headphones,
+};
+const CREDITS = "/sounds/ambient/CREDITS.txt";
 const f = (s: string | undefined, v: Record<string, string | number>) => (s ?? "").replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
 
 export default function Mixer({
@@ -89,13 +114,16 @@ export default function Mixer({
 
       <ul className={cn("grid gap-2", compact ? "grid-cols-3 sm:grid-cols-4 md:grid-cols-5" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4")}>
         {(sounds as SoundId[]).map((id) => {
-          const Icon = ICON[id];
+          const loading = amb.loading.includes(id);
+          const Icon = loading ? Loader2 : ICON[id];
           const active = (levels[id] ?? 0) > 0;
           return (
             <li key={id}>
               <button
                 type="button"
                 aria-pressed={active}
+                aria-busy={loading || undefined}
+                title={loading ? f(s.loadingOf, { name: name4(id) }) : undefined}
                 onClick={() => toggle(id)}
                 className={cn(
                   "flex w-full items-center gap-2 rounded-xl border px-2.5 text-start text-[13px] font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none",
@@ -103,7 +131,7 @@ export default function Mixer({
                   active ? "border-brand-primary bg-brand-primary-light text-text-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover hover:text-text-primary",
                 )}
               >
-                <Icon size={16} aria-hidden="true" className={cn("shrink-0", active ? "text-brand-primary" : "text-text-tertiary")} />
+                <Icon size={16} aria-hidden="true" className={cn("shrink-0", active ? "text-brand-primary" : "text-text-tertiary", loading && "motion-safe:animate-spin")} />
                 <span className="min-w-0 flex-1 truncate">{name4(id)}</span>
               </button>
             </li>
@@ -124,6 +152,12 @@ export default function Mixer({
             </li>
           ))}
         </ul>
+      )}
+
+      {amb.failed.length > 0 && (
+        <p className="text-[12.5px] text-text-secondary" role="status">
+          {f(s.loadFailed, { names: amb.failed.map(name4).join(", ") })}
+        </p>
       )}
 
       {(levels.binaural ?? 0) > 0 && (
@@ -225,7 +259,10 @@ export default function Mixer({
         </div>
       )}
       <p className="text-[12px] leading-5 text-text-tertiary">
-        {s.synthNote} {s.laterNote}
+        {s.synthNote} {s.creditsNote}{" "}
+        <a href={CREDITS} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-text-primary">
+          {s.credits}
+        </a>
       </p>
     </div>
   );

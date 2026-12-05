@@ -12,7 +12,7 @@ export default function JsonFlatten({ t, c }: ToolProps) {
   const [keepEmpty, setKeepEmpty] = useState(true);
   const [depth, setDepth] = useState<number | null>(null);
   return (
-    <TextIO
+    <TextIO jsonFix
       t={t}
       c={c}
       accept=".json,application/json,text/plain"

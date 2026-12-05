@@ -47,7 +47,7 @@ export default function JsonToJsonl({ t, c }: ToolProps) {
     [t, key, sort, ascii, crlf],
   );
   return (
-    <TextIO
+    <TextIO jsonFix
       t={t}
       c={c}
       initial={SAMPLE}

@@ -155,4 +155,5 @@ export const FUEL: Unit[] = [
   inv("gal100miUS", "gal (US)/100 mi", (100 * MI) / 1000 / GAL_US),
   inv("gal100miUK", "gal (UK)/100 mi", (100 * MI) / 1000 / GAL_UK),
   u("kmgalUS", "km/gal (US)", 1 / GAL_US),
+  u("kmgalUK", "km/gal (UK)", 1 / GAL_UK),
 ];

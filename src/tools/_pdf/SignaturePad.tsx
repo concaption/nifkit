@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Check, FileDrop, Segmented, type Common } from "../kit";
+import { fileBitmap } from "../kit-image";
 
 export type Sig = { src: string; w: number; h: number };
 
@@ -99,7 +100,7 @@ export function SignaturePad({ t, c, onDone }: { t: Record<string, string>; c: C
   };
 
   const upload = async (f: File) => {
-    const bmp = await createImageBitmap(f);
+    const bmp = await fileBitmap(f);
     const s = Math.min(1, 1200 / bmp.width);
     const c2 = document.createElement("canvas");
     c2.width = Math.round(bmp.width * s);

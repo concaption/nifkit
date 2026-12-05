@@ -1,6 +1,7 @@
 // Image -> PDF page helpers.
 import type { PDFDocument } from "pdf-lib";
 import { canvasBlob, loadPdfLib } from "./core";
+import { fileBitmap } from "../kit-image";
 
 export const PAGE_SIZES: Record<string, [number, number] | null> = { fit: null, a4: [595.28, 841.89], letter: [612, 792], legal: [612, 1008], a5: [419.53, 595.28] };
 
@@ -9,7 +10,7 @@ export async function embedAnyImage(doc: PDFDocument, f: Blob) {
   const bytes = new Uint8Array(await f.arrayBuffer());
   if (f.type === "image/jpeg") return doc.embedJpg(bytes);
   if (f.type === "image/png") return doc.embedPng(bytes);
-  const bmp = await createImageBitmap(f);
+  const bmp = await fileBitmap(f);
   const cv = document.createElement("canvas");
   cv.width = bmp.width;
   cv.height = bmp.height;

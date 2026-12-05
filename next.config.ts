@@ -5,6 +5,7 @@ const config: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,
+  experimental: { globalNotFound: true }, // src/app/global-not-found.tsx -> out/404.html (no top-level root layout)
   webpack(cfg, { isServer, webpack }) {
     if (!isServer) {
       // Some browser libraries (e.g. pptxgenjs) carry Node-only branches that import "node:fs" and friends.

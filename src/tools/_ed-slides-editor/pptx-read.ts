@@ -20,6 +20,8 @@ type Ctx = {
   layout?: Part;
   images: Map<string, string | null>;
   warnings: Set<string>;
+  /** Text inside the box that stands in for a picture the browser cannot show (EMF, WMF). */
+  imageLabel?: string;
 };
 type Xf = (b: { x: number; y: number; w: number; h: number }) => { x: number; y: number; w: number; h: number };
 const ID: Xf = (b) => b;
@@ -543,7 +545,7 @@ async function convNode(node: XNode, n: string, ctx: Ctx, p: Part, xf: Xf, opts:
     const lp = lineProps(kid(spPr, "ln"), null, ctx);
     const alpha = (num(kid(blip, "alphaModFix"), "amt") ?? 100000) / 100000;
     if (!src) {
-      return { id: uid(), kind: "shape", geom: "rect", x: b.x, y: b.y, w: b.w, h: b.h, rot: b.rot, opacity: 1, fill: "#e5e7eb", stroke: "#9ca3af", strokeW: 1, dash: "dash", text: { paras: [{ runs: [{ text: "Image", size: 14, color: "#6b7280" }], align: "center" }], anchor: "middle", inset: 4 } };
+      return { id: uid(), kind: "shape", geom: "rect", x: b.x, y: b.y, w: b.w, h: b.h, rot: b.rot, opacity: 1, fill: "#e5e7eb", stroke: "#9ca3af", strokeW: 1, dash: "dash", text: { paras: [{ runs: [{ text: ctx.imageLabel ?? "Image", size: 14, color: "#6b7280" }], align: "center" }], anchor: "middle", inset: 4 } };
     }
     return { id: uid(), kind: "image", x: b.x, y: b.y, w: b.w, h: b.h, rot: b.rot, opacity: alpha, src, crop, stroke: kid(spPr, "ln") ? lp.stroke : null, strokeW: lp.w, flipH: b.flipH || undefined, flipV: b.flipV || undefined, shadow: shadowOf(spPr, ctx), name: attr(path(node, "nvPicPr", "cNvPr"), "name") };
   }
@@ -709,7 +711,9 @@ function transitionOf(sld: XNode | undefined): Transition {
 
 export type ReadResult = { deck: Deck; warnings: string[] };
 
-export async function readPptx(data: ArrayBuffer | Uint8Array, JSZipCtor?: typeof JSZip): Promise<ReadResult> {
+export type ReadOptions = { /** Localised label for EMF/WMF picture placeholders. Default "Image". */ imageLabel?: string };
+
+export async function readPptx(data: ArrayBuffer | Uint8Array, JSZipCtor?: typeof JSZip, opts: ReadOptions = {}): Promise<ReadResult> {
   const Z = JSZipCtor ?? (await import("jszip")).default;
   const zip = await Z.loadAsync(data);
   const presPath = "ppt/presentation.xml";
@@ -743,7 +747,7 @@ export async function readPptx(data: ArrayBuffer | Uint8Array, JSZipCtor?: typeo
     const sroot = slide.xml.kids.find((k) => ln(k) === "sld");
     const ovr = path(sroot, "clrMapOvr", "overrideClrMapping");
     if (ovr) Object.assign(clrMap, ovr.attrs);
-    const ctx: Ctx = { zip, colors: theme.colors, clrMap, major: theme.major, minor: theme.minor, master, layout, images, warnings };
+    const ctx: Ctx = { zip, colors: theme.colors, clrMap, major: theme.major, minor: theme.minor, master, layout, images, warnings, imageLabel: opts.imageLabel };
     if (!deckTheme) {
       const c = (k: string) => theme.colors[clrMap[k] ?? k] ?? "#000000";
       deckTheme = { id: "imported", name: "Imported", bg: c("bg1"), fg: c("tx1"), muted: c("tx2"), accent: theme.colors.accent1, accent2: theme.colors.accent2, head: theme.major, body: theme.minor };

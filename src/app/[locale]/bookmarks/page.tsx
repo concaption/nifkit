@@ -1,7 +1,7 @@
 // The bookmark manager (see memory/features/start-page-and-bookmarks.md).
 import { LOCALE_CODES, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
-import { ogImage, seo } from "@/lib/seo";
+import { ogImage, noindex, seo } from "@/lib/seo";
 import BookmarkManager from "@/components/bookmarks/BookmarkManager";
 
 type P = { params: Promise<{ locale: string }> };
@@ -17,7 +17,8 @@ export async function generateMetadata({ params }: P) {
   const meta = seo(locale as Locale, "bookmarks/", m.ui.bmTitle, m.ui.bmDesc);
   // No page-specific preview image: share the home one.
   const img = ogImage("");
-  return { ...meta, openGraph: { ...meta.openGraph, images: [{ url: img, width: 1200, height: 630 }] }, twitter: { ...meta.twitter, images: [img] } };
+  // A personal, browser-stored page: useful to share, but not a search result.
+  return noindex({ ...meta, openGraph: { ...meta.openGraph, images: [{ url: img, width: 1200, height: 630 }] }, twitter: { ...meta.twitter, images: [img] } });
 }
 
 export default async function Bookmarks({ params }: P) {

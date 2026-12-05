@@ -209,7 +209,8 @@
       "note": "L/100 km and gallons per 100 miles measure consumption, so a lower number is better. mpg and km/L measure distance, so higher is better.",
       "positive": "Enter a value greater than zero.",
       "per100km": "Fuel used per 100 km",
-      "per100mi": "Fuel used per 100 miles"
+      "per100mi": "Fuel used per 100 miles",
+      "u_kmgalUK": "Kilometres per imperial gallon"
     }
   },
   "angle-converter": {

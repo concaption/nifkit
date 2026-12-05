@@ -18,7 +18,7 @@ export default function JsonToCsharp({ t, c }: ToolProps) {
   const [dates, setDates] = useState(true);
   const [allRequired, setAllRequired] = useState(false);
   return (
-    <CodeIO
+    <CodeIO jsonFix
       t={t}
       c={c}
       sample={JSON_SAMPLE}

@@ -1,0 +1,327 @@
+{
+  "json-to-yaml": {
+    "name": "JSON से YAML",
+    "desc": "JSON के साफ-सुथरा, पढ़े लायक YAML में बदलीं, आपन मन के इंडेंटेशन आ कोट्स के साथे।",
+    "t": {
+      "openFile": "फाइल खोलीं",
+      "example": "एगो उदाहरण आजमाईं",
+      "invalidJson": "लाइन {line}, कॉलम {col} पर JSON गलत बा",
+      "indent": "इंडेंटेशन",
+      "spaces": "स्पेस",
+      "quotes": "स्ट्रिंग कोट्स",
+      "quotesAuto": "खाली जरूरत पड़े पर",
+      "quotesSingle": "हमेशा 'single'",
+      "quotesDouble": "हमेशा \"double\"",
+      "sortKeys": "की के क्रम से लगाईं",
+      "flow": "कलेक्शन",
+      "flowBlock": "हर जगह ब्लॉक स्टाइल",
+      "flowDeep": "2 लेवल के नीचे इनलाइन",
+      "flowNested": "1 लेवल के नीचे इनलाइन",
+      "wrap": "लंबा स्ट्रिंग 80 कॉलम पर रैप करीं",
+      "docs": "टॉप-लेवल array के अलग-अलग डॉक्यूमेंट (---) बनाईं"
+    }
+  },
+  "json-to-xml": {
+    "name": "JSON से XML",
+    "desc": "JSON के सही बनावट वाला XML में बदलीं, attributes, आपन root element आ array के तरीका रउआ हाथ में।",
+    "t": {
+      "openFile": "फाइल खोलीं",
+      "example": "एगो उदाहरण आजमाईं",
+      "invalidJson": "लाइन {line}, कॉलम {col} पर JSON गलत बा",
+      "root": "Root element",
+      "rootAuto": "अपने आप",
+      "arrays": "Array",
+      "arraysRepeat": "element दोहराईं",
+      "arraysWrap": "आइटम के element में लपेटीं",
+      "indent": "इंडेंटेशन",
+      "spaces": "स्पेस",
+      "tab": "Tab",
+      "minify": "मिनिफाई करीं",
+      "declaration": "XML declaration",
+      "itemName": "Array आइटम के नाम",
+      "attrPrefix": "Attribute प्रीफिक्स",
+      "attrPrefixNone": "कुछुओ ना (attribute ना)",
+      "textKey": "टेक्स्ट की",
+      "cdata": "< > & वाला टेक्स्ट खातिर CDATA लगाईं"
+    }
+  },
+  "xml-to-json": {
+    "name": "XML से JSON",
+    "desc": "XML के JSON में बदलीं, attributes, दोहरावल element आ टेक्स्ट ठीक ओइसहीं रखीं जइसे रउआ चाहीं।",
+    "t": {
+      "openFile": "फाइल खोलीं",
+      "example": "एगो उदाहरण आजमाईं",
+      "indent": "इंडेंटेशन",
+      "spaces": "स्पेस",
+      "tab": "Tab",
+      "minify": "मिनिफाई करीं",
+      "attrPrefix": "Attribute प्रीफिक्स",
+      "attrPrefixNone": "कुछुओ ना (मिला दीं)",
+      "textKey": "टेक्स्ट की",
+      "keepAttrs": "Attributes रखीं",
+      "detectTypes": "नंबर आ boolean पहचानीं",
+      "alwaysArray": "हमेशा array लगाईं",
+      "stripNs": "Namespace हटाईं",
+      "trimText": "टेक्स्ट ट्रिम करीं",
+      "keepComments": "कमेंट रखीं",
+      "invalidXml": "XML गलत बा",
+      "invalidXmlAt": "लाइन {line}, कॉलम {col} पर XML गलत बा"
+    }
+  },
+  "json-to-toml": {
+    "name": "JSON से TOML",
+    "desc": "JSON के TOML config फाइल में बदलीं, ठीक-ठाक table आ table के array के साथे।",
+    "t": {
+      "openFile": "फाइल खोलीं",
+      "example": "एगो उदाहरण आजमाईं",
+      "invalidJson": "लाइन {line}, कॉलम {col} पर JSON गलत बा",
+      "sortKeys": "की के क्रम से लगाईं",
+      "nulls": "Null वैल्यू",
+      "nullsDrop": "छोड़ दीं (TOML में null ना होला)",
+      "nullsEmpty": "खाली स्ट्रिंग लिखीं",
+      "rootKey": "टॉप-लेवल array खातिर की",
+      "invalidYaml": "YAML पढ़ ना पइनी",
+      "invalidToml": "TOML पढ़ ना पइनी",
+      "wrappedRoot": "TOML में सबसे ऊपर table चाहीं, एही से वैल्यू \"{key}\" के नीचे रखल गइल।",
+      "nullsDropped": "{n} गो null वैल्यू छोड़ दिहल गइल।",
+      "nullsEmptied": "{n} गो null वैल्यू खाली स्ट्रिंग के रूप में लिखल गइल।"
+    }
+  },
+  "toml-to-json": {
+    "name": "TOML से JSON",
+    "desc": "TOML फाइल (Cargo.toml, pyproject.toml, config फाइल) पढ़ीं आ ओही डेटा के JSON में पाईं।",
+    "t": {
+      "openFile": "फाइल खोलीं",
+      "example": "एगो उदाहरण आजमाईं",
+      "indent": "इंडेंटेशन",
+      "spaces": "स्पेस",
+      "tab": "Tab",
+      "minify": "मिनिफाई करीं",
+      "sortKeys": "की के क्रम से लगाईं",
+      "invalidToml": "TOML पढ़ ना पइनी"
+    }
+  },
+  "yaml-to-toml": {
+    "name": "YAML से TOML",
+    "desc": "YAML कॉन्फ़िगरेशन के TOML में बदलीं, null के ओइसहीं संभाल के जइसे TOML के चाहीं।",
+    "t": {
+      "openFile": "फाइल खोलीं",
+      "example": "एगो उदाहरण आजमाईं",
+      "sortKeys": "की के क्रम से लगाईं",
+      "nulls": "Null वैल्यू",
+      "nullsDrop": "छोड़ दीं (TOML में null ना होला)",
+      "nullsEmpty": "खाली स्ट्रिंग लिखीं",
+      "rootKey": "टॉप-लेवल array खातिर की",
+      "invalidYaml": "YAML पढ़ ना पइनी",
+      "invalidToml": "TOML पढ़ ना पइनी",
+      "wrappedRoot": "TOML में सबसे ऊपर table चाहीं, एही से वैल्यू \"{key}\" के नीचे रखल गइल।",
+      "nullsDropped": "{n} गो null वैल्यू छोड़ दिहल गइल।",
+      "nullsEmptied": "{n} गो null वैल्यू खाली स्ट्रिंग के रूप में लिखल गइल।"
+    }
+  },
+  "toml-to-yaml": {
+    "name": "TOML से YAML",
+    "desc": "TOML फाइल के YAML में बदलीं, table, array आ तारीख रखत।",
+    "t": {
+      "openFile": "फाइल खोलीं",
+      "example": "एगो उदाहरण आजमाईं",
+      "indent": "इंडेंटेशन",
+      "spaces": "स्पेस",
+      "sortKeys": "की के क्रम से लगाईं",
+      "invalidToml": "TOML पढ़ ना पइनी"
+    }
+  },
+  "xml-to-yaml": {
+    "name": "XML से YAML",
+    "desc": "XML डॉक्यूमेंट के पढ़े लायक YAML में बदलीं, attributes आ दोहरावल element पर पूरा कंट्रोल के साथे।",
+    "t": {
+      "openFile": "फाइल खोलीं",
+      "example": "एगो उदाहरण आजमाईं",
+      "indent": "इंडेंटेशन",
+      "spaces": "स्पेस",
+      "attrPrefix": "Attribute प्रीफिक्स",
+      "attrPrefixNone": "कुछुओ ना (मिला दीं)",
+      "textKey": "टेक्स्ट की",
+      "keepAttrs": "Attributes रखीं",
+      "detectTypes": "नंबर आ boolean पहचानीं",
+      "alwaysArray": "हमेशा array लगाईं",
+      "stripNs": "Namespace हटाईं",
+      "trimText": "टेक्स्ट ट्रिम करीं",
+      "keepComments": "कमेंट रखीं",
+      "invalidXml": "XML गलत बा",
+      "invalidXmlAt": "लाइन {line}, कॉलम {col} पर XML गलत बा"
+    }
+  },
+  "json-to-excel": {
+    "name": "JSON से Excel",
+    "desc": "JSON array के Excel स्प्रेडशीट में बदलीं, nested फील्ड कॉलम बन जाई आ हर array खातिर एगो शीट।",
+    "t": {
+      "openFile": "फाइल खोलीं",
+      "example": "एगो उदाहरण आजमाईं",
+      "invalidJson": "लाइन {line}, कॉलम {col} पर JSON गलत बा",
+      "format": "फाइल फॉर्मेट",
+      "autoWidth": "कॉलम के चौड़ाई फिट करीं",
+      "preview": "प्रीव्यू",
+      "sheetsCount": "{n} गो शीट",
+      "rowsCols": "{rows} पंक्ति, {cols} कॉलम",
+      "downloadFile": "{ext} डाउनलोड करीं",
+      "rowsShown": "{total} में से {shown} पंक्ति देखावल जा रहल बा",
+      "sheetName": "शीट के नाम",
+      "nested": "Nested वैल्यू",
+      "nestedFlatten": "डॉट वाला कॉलम में फैलाईं",
+      "nestedJson": "JSON टेक्स्ट के रूप में रखीं",
+      "sheetPerKey": "ऑब्जेक्ट के {n} गो array खातिर एक-एक शीट बनावल गइल।",
+      "needArray": "ऑब्जेक्ट वाला JSON array पेस्ट करीं, भा अइसन ऑब्जेक्ट जेकर वैल्यू array होखे।"
+    }
+  },
+  "excel-to-json": {
+    "name": "Excel से JSON",
+    "desc": "Excel, ODS भा Numbers शीट के JSON में बदलीं, हर शीट खातिर पंक्तियन के एगो array।",
+    "t": {
+      "dropHint": "Excel .xlsx, .xls, OpenDocument .ods भा Numbers फाइल",
+      "readError": "ई वर्कबुक पढ़ ना पइनी",
+      "formatted": "देखाई देवे वाला वैल्यू लीं (फॉर्मेटिंग)",
+      "hiddenSheets": "छुपल शीट भी शामिल करीं",
+      "indent": "इंडेंटेशन",
+      "spaces": "स्पेस",
+      "tab": "Tab",
+      "minify": "मिनिफाई करीं",
+      "sheet": "शीट",
+      "allSheets": "सब शीट (नाम से)",
+      "shape": "पंक्ति के रूप",
+      "shapeObjects": "ऑब्जेक्ट (पहिला पंक्ति = की)",
+      "shapeArrays": "सेल के array",
+      "emptyCells": "खाली सेल",
+      "emptyNull": "null",
+      "emptyOmit": "की छोड़ दीं",
+      "sheets": "शीट",
+      "rows": "पंक्ति",
+      "jsonSize": "JSON साइज"
+    }
+  },
+  "csv-to-excel": {
+    "name": "CSV से Excel",
+    "desc": "CSV फाइल के Excel स्प्रेडशीट में बदलीं, असली नंबर, तारीख आ हेडर पंक्ति पर फिल्टर के साथे।",
+    "t": {
+      "openFile": "फाइल खोलीं",
+      "example": "एगो उदाहरण आजमाईं",
+      "format": "फाइल फॉर्मेट",
+      "autoWidth": "कॉलम के चौड़ाई फिट करीं",
+      "preview": "प्रीव्यू",
+      "sheetsCount": "{n} गो शीट",
+      "rowsCols": "{rows} पंक्ति, {cols} कॉलम",
+      "downloadFile": "{ext} डाउनलोड करीं",
+      "rowsShown": "{total} में से {shown} पंक्ति देखावल जा रहल बा",
+      "sheetName": "शीट के नाम",
+      "delimiter": "डेलिमिटर",
+      "auto": "अपने आप पहचानीं",
+      "tab": "Tab",
+      "hasHeader": "पहिला पंक्ति हेडर बा",
+      "detectTypes": "नंबर आ boolean पहचानीं",
+      "detectDates": "ISO तारीख पहचानीं"
+    }
+  },
+  "excel-to-csv": {
+    "name": "Excel से CSV",
+    "desc": "Excel वर्कबुक के हर शीट के अलग CSV फाइल में निकालीं, भा सबके एके zip में।",
+    "t": {
+      "dropHint": "Excel .xlsx, .xls, OpenDocument .ods भा Numbers फाइल",
+      "readError": "ई वर्कबुक पढ़ ना पइनी",
+      "formatted": "देखाई देवे वाला वैल्यू लीं (फॉर्मेटिंग)",
+      "hiddenSheets": "छुपल शीट भी शामिल करीं",
+      "delimiter": "डेलिमिटर",
+      "tab": "Tab",
+      "lineEndings": "लाइन एंडिंग",
+      "bom": "BOM जोड़ीं (Windows पर Excel खातिर)",
+      "sheetsCount": "{n} गो शीट",
+      "rowsCount": "{n} पंक्ति",
+      "emptySheet": "ई शीट खाली बा।",
+      "rowsShown": "{total} में से {shown} पंक्ति देखावल जा रहल बा"
+    }
+  },
+  "csv-to-markdown": {
+    "name": "CSV से Markdown टेबल",
+    "desc": "CSV के सुघर ढंग से सजल Markdown टेबल में बदलीं, README, डॉक्स आ GitHub कमेंट खातिर।",
+    "t": {
+      "openFile": "फाइल खोलीं",
+      "example": "एगो उदाहरण आजमाईं",
+      "align": "अलाइनमेंट",
+      "alignAuto": "अपने आप (नंबर दाहिने)",
+      "alignNone": "डिफॉल्ट",
+      "alignLeft": "बाएँ",
+      "alignCenter": "बीच में",
+      "alignRight": "दाहिने",
+      "pretty": "कॉलम बराबर करीं",
+      "boldHeader": "हेडर बोल्ड करीं",
+      "preview": "प्रीव्यू",
+      "rowsShown": "{total} में से {shown} पंक्ति देखावल जा रहल बा",
+      "rowsCols": "{rows} पंक्ति, {cols} कॉलम",
+      "delimiter": "डेलिमिटर",
+      "auto": "अपने आप पहचानीं",
+      "tab": "Tab",
+      "hasHeader": "पहिला पंक्ति हेडर बा",
+      "column": "कॉलम"
+    }
+  },
+  "json-to-markdown-table": {
+    "name": "JSON से Markdown टेबल",
+    "desc": "ऑब्जेक्ट वाला JSON array के Markdown टेबल में बदलीं, nested फील्ड कॉलम बन जाई।",
+    "t": {
+      "openFile": "फाइल खोलीं",
+      "example": "एगो उदाहरण आजमाईं",
+      "invalidJson": "लाइन {line}, कॉलम {col} पर JSON गलत बा",
+      "align": "अलाइनमेंट",
+      "alignAuto": "अपने आप (नंबर दाहिने)",
+      "alignNone": "डिफॉल्ट",
+      "alignLeft": "बाएँ",
+      "alignCenter": "बीच में",
+      "alignRight": "दाहिने",
+      "pretty": "कॉलम बराबर करीं",
+      "boldHeader": "हेडर बोल्ड करीं",
+      "preview": "प्रीव्यू",
+      "rowsShown": "{total} में से {shown} पंक्ति देखावल जा रहल बा",
+      "rowsCols": "{rows} पंक्ति, {cols} कॉलम",
+      "nested": "Nested वैल्यू",
+      "nestedFlatten": "डॉट वाला कॉलम में फैलाईं",
+      "nestedJson": "JSON टेक्स्ट के रूप में रखीं",
+      "key": "की",
+      "value": "वैल्यू",
+      "needArray": "ऑब्जेक्ट वाला JSON array, array के array, भा कवनो ऑब्जेक्ट पेस्ट करीं।"
+    }
+  },
+  "jsonl-to-json": {
+    "name": "JSON Lines से JSON",
+    "desc": "NDJSON भा JSON Lines के एगो JSON array में बदलीं, आ ठीक-ठीक देखीं कि कवन लाइन टूटल बा।",
+    "t": {
+      "openFile": "फाइल खोलीं",
+      "example": "एगो उदाहरण आजमाईं",
+      "indent": "इंडेंटेशन",
+      "spaces": "स्पेस",
+      "tab": "Tab",
+      "minify": "मिनिफाई करीं",
+      "wrap": "आउटपुट",
+      "wrapNone": "सादा array [...]",
+      "skipBad": "टूटल लाइन छोड़ दीं",
+      "badLine": "लाइन {line}: {msg}",
+      "records": "रिकॉर्ड",
+      "invalid": "टूटल लाइन",
+      "blank": "खाली लाइन"
+    }
+  },
+  "json-to-jsonl": {
+    "name": "JSON से JSON Lines",
+    "desc": "JSON array के NDJSON / JSON Lines में बाँटीं, हर लाइन में एगो छोट रिकॉर्ड।",
+    "t": {
+      "openFile": "फाइल खोलीं",
+      "example": "एगो उदाहरण आजमाईं",
+      "invalidJson": "लाइन {line}, कॉलम {col} पर JSON गलत बा",
+      "arrayKey": "बाँटे वाला array",
+      "sortKeys": "कुंजी क्रम से लगाईं",
+      "ascii": "non-ASCII के escape करीं",
+      "crlf": "Windows लाइन एंडिंग (CRLF)",
+      "usedKey": "\"{key}\" array के बाँटल गइल ({n} रिकॉर्ड)।",
+      "lines": "लाइन",
+      "longest": "सबसे लंबा लाइन (अक्षर)"
+    }
+  }
+}

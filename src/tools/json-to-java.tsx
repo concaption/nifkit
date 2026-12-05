@@ -16,7 +16,7 @@ export default function JsonToJava({ t, c }: ToolProps) {
   const [dates, setDates] = useState(false);
   const [allRequired, setAllRequired] = useState(false);
   return (
-    <CodeIO
+    <CodeIO jsonFix
       t={t}
       c={c}
       sample={JSON_SAMPLE}

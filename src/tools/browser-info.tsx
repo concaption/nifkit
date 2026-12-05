@@ -191,7 +191,7 @@ export default function BrowserInfo({ t, c }: ToolProps) {
       <Section title={t.sectionMedia}>
         <Flags list={[...data.codecs, ...data.images]} t={t} />
       </Section>
-      <p className="text-xs text-text-tertiary">{t.note}</p>
+      <p className="text-xs text-text-tertiary">{t.roundedNote}</p>
     </div>
   );
 }

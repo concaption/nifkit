@@ -4,14 +4,14 @@ import { type ToolProps } from "./kit";
 import { MiniStats } from "./_text/MiniStats";
 import { TextInput } from "./_text/TextInput";
 import { PROSE_SAMPLE } from "./_text/samples";
+import { countWords } from "./_text/text";
 
-const seg = typeof Intl !== "undefined" && "Segmenter" in Intl ? new Intl.Segmenter(undefined, { granularity: "word" }) : null;
 
 export default function WordCounter({ t, c }: ToolProps) {
   const [s, setS] = useState(PROSE_SAMPLE);
   const text = useDeferredValue(s);
   const r = useMemo(() => {
-    const words = text.trim() ? (seg ? [...seg.segment(text)].filter((x) => x.isWordLike).length : text.trim().split(/\s+/).length) : 0;
+    const words = countWords(text);
     return {
       words,
       chars: [...text].length,

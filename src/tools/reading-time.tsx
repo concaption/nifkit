@@ -5,7 +5,7 @@ import { NumberField } from "@/components/ui/NumberField";
 import { MoreOptions, Panel, Segmented, type ToolProps } from "./kit";
 import { PROSE_SAMPLE } from "./_text/samples";
 import { TextInput } from "./_text/TextInput";
-import { duration, words } from "./_text/text";
+import { countWords, duration } from "./_text/text";
 
 export default function ReadingTime({ t, c }: ToolProps) {
   const [src, setSrc] = useState<"text" | "count">("text");
@@ -15,7 +15,7 @@ export default function ReadingTime({ t, c }: ToolProps) {
   const [speak, setSpeak] = useState(150);
   const [images, setImages] = useState<number | null>(0);
   const text = useDeferredValue(s);
-  const n = src === "text" ? words(text).length : (count ?? 0);
+  const n = src === "text" ? countWords(text) : (count ?? 0);
   const imgCount = src === "text" ? (text.match(/!\[[^\]]*\]\([^)]*\)|<img\b/gi) ?? []).length + (images ?? 0) : (images ?? 0);
   // Medium-style: 12 s for the first image, 1 s less for each next one, down to 3 s.
   let imgSec = 0;

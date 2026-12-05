@@ -1,5 +1,5 @@
 // Nifkit feedback endpoint: POST /api/feedback (JSON) -> a message in a Slack channel.
-// Runs behind a reverse proxy, bound to 127.0.0.1. No dependencies. DRY_RUN=1 logs instead of posting.
+// Runs on the buildberg server behind Caddy (nifkit.com), bound to 127.0.0.1. No dependencies.
 // Env: SLACK_BOT_TOKEN, SLACK_CHANNEL, PORT (default 4096).
 import { createServer } from "node:http";
 

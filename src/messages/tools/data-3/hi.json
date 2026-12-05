@@ -1,1 +1,265 @@
-{}
+{
+  "env-to-json": {
+    "name": ".env से JSON",
+    "desc": ".env फ़ाइल को JSON में बदलें — कमेंट, कोट्स, export लाइनें और कई लाइनों वाली वैल्यू भी संभाली जाती हैं।",
+    "t": {
+      "openFile": "फ़ाइल खोलें",
+      "example": "उदाहरण आज़माएँ",
+      "indent": "इंडेंटेशन",
+      "spaces": "स्पेस",
+      "tab": "Tab",
+      "minify": "मिनिफ़ाई करें",
+      "nest": "नेस्टेड कुंजियाँ",
+      "nestNone": "कुंजियाँ फ़्लैट रखें",
+      "nestDouble": "__ पर विभाजित करें (DB__HOST)",
+      "nestSingle": "_ पर विभाजित करें (DB_HOST)",
+      "nestDot": ". पर विभाजित करें (db.host)",
+      "types": "नंबर और बूलियन पहचानें",
+      "expand": "${VAR} रेफ़रेंस को एक्सपैंड करें",
+      "sortKeys": "कुंजियाँ क्रम से लगाएँ",
+      "badLine": "लाइन {line} छोड़ी गई: {text}",
+      "dupe": "{key} एक से ज़्यादा बार सेट है; आखिरी वैल्यू लागू होगी।",
+      "conflict": "{key} किसी दूसरी कुंजी से टकराती है, इसलिए छोड़ दी गई।",
+      "vars": "वेरिएबल",
+      "dupes": "डुप्लिकेट",
+      "skipped": "छोड़ी गई लाइनें"
+    }
+  },
+  "json-to-env": {
+    "name": "JSON से .env",
+    "desc": "JSON ऑब्जेक्ट को .env लाइनों में बदलें, नेस्टेड कुंजियाँ DB__HOST जैसे नामों में फ़्लैट हो जाती हैं।",
+    "t": {
+      "openFile": "फ़ाइल खोलें",
+      "example": "उदाहरण आज़माएँ",
+      "invalidJson": "लाइन {line}, कॉलम {col} पर अमान्य JSON",
+      "needObject": "कोई JSON ऑब्जेक्ट पेस्ट करें।",
+      "sep": "नेस्टेड कुंजी सेपरेटर",
+      "quote": "कोट्स लगाना",
+      "quoteAuto": "सिर्फ़ ज़रूरत होने पर",
+      "quoteDouble": "हमेशा \"डबल\"",
+      "quoteSingle": "हमेशा 'सिंगल'",
+      "quoteNone": "कभी नहीं",
+      "upper": "UPPER_SNAKE_CASE नाम",
+      "arrays": "ऐरे",
+      "arraysIndex": "हर आइटम के लिए एक वेरिएबल (_0, _1)",
+      "arraysComma": "कॉमा से अलग",
+      "arraysJson": "JSON टेक्स्ट",
+      "prefix": "नाम का प्रीफ़िक्स",
+      "exportPrefix": "\"export\" जोड़ें",
+      "collision": "दो कुंजियों से एक ही नाम बन रहा है:"
+    }
+  },
+  "properties-to-yaml": {
+    "name": "Properties से YAML",
+    "desc": "Java या Spring Boot की .properties फ़ाइलों को नेस्टेड application.yml YAML में बदलें।",
+    "t": {
+      "openFile": "फ़ाइल खोलें",
+      "example": "उदाहरण आज़माएँ",
+      "indent": "इंडेंटेशन",
+      "spaces": "स्पेस",
+      "types": "नंबर और बूलियन पहचानें",
+      "sortKeys": "कुंजियाँ क्रम से लगाएँ",
+      "badLine": "लाइन {line} छोड़ी गई: {text}",
+      "conflict": "{key} किसी पैरेंट कुंजी से टकराती है, इसलिए छोड़ दी गई (YAML में दोनों नहीं रह सकतीं)।"
+    }
+  },
+  "yaml-to-properties": {
+    "name": "YAML से Properties",
+    "desc": "YAML (जैसे Spring Boot application.yml) को डॉट वाली कुंजियों वाली .properties फ़ाइल में फ़्लैट करें।",
+    "t": {
+      "openFile": "फ़ाइल खोलें",
+      "example": "उदाहरण आज़माएँ",
+      "invalidYaml": "YAML पार्स नहीं हो सका",
+      "needMap": "हर YAML डॉक्यूमेंट कुंजियों का मैप होना चाहिए।",
+      "arrays": "सूचियाँ",
+      "arraysBracket": "इंडेक्स वाली: key[0]=a (Spring)",
+      "arraysDot": "डॉट वाली: key.0=a",
+      "arraysComma": "कॉमा से अलग: key=a,b",
+      "sep": "सेपरेटर",
+      "ascii": "गैर-ASCII को एस्केप करें (\\uXXXX)",
+      "spaces": "सेपरेटर के आस-पास स्पेस",
+      "sortKeys": "कुंजियाँ क्रम से लगाएँ"
+    }
+  },
+  "ini-to-json": {
+    "name": "INI से JSON",
+    "desc": "INI और .cfg कॉन्फ़िग फ़ाइलों को JSON में पार्स करें — सेक्शन, नेस्टेड सेक्शन, ऐरे और कमेंट के साथ।",
+    "t": {
+      "openFile": "फ़ाइल खोलें",
+      "example": "उदाहरण आज़माएँ",
+      "indent": "इंडेंटेशन",
+      "spaces": "स्पेस",
+      "tab": "Tab",
+      "minify": "मिनिफ़ाई करें",
+      "types": "नंबर और बूलियन पहचानें",
+      "nested": "डॉट वाले सेक्शन नेस्टेड ऑब्जेक्ट के रूप में",
+      "dupes": "दोहराई गई कुंजियाँ",
+      "dupesLast": "आखिरी वैल्यू लागू होगी",
+      "dupesArray": "ऐरे में इकट्ठा करें",
+      "badLine": "लाइन {line} छोड़ी गई: {text}"
+    }
+  },
+  "json-to-ini": {
+    "name": "JSON से INI",
+    "desc": "JSON ऑब्जेक्ट को INI फ़ाइल में बदलें — ऑब्जेक्ट [sections] बनते हैं और ऐरे दोहराई गई कुंजियाँ।",
+    "t": {
+      "openFile": "फ़ाइल खोलें",
+      "example": "उदाहरण आज़माएँ",
+      "invalidJson": "लाइन {line}, कॉलम {col} पर अमान्य JSON",
+      "needObject": "कोई JSON ऑब्जेक्ट पेस्ट करें।",
+      "nested": "नेस्टेड ऑब्जेक्ट",
+      "nestedDotted": "डॉट वाले सेक्शन [a.b]",
+      "nestedFlatten": "सेक्शन के अंदर डॉट वाली कुंजियाँ",
+      "arrays": "ऐरे",
+      "arraysRepeat": "कुंजी दोहराएँ",
+      "arraysComma": "कॉमा से अलग",
+      "spaces": "= के आस-पास स्पेस",
+      "quote": "जिन स्ट्रिंग को ज़रूरत हो उन पर कोट्स लगाएँ"
+    }
+  },
+  "plist-to-json": {
+    "name": "Plist से JSON",
+    "desc": "Apple प्रॉपर्टी लिस्ट को JSON में बदलें: XML plist और Info.plist जैसी बाइनरी bplist फ़ाइलें।",
+    "t": {
+      "openFile": "फ़ाइल खोलें",
+      "example": "उदाहरण आज़माएँ",
+      "indent": "इंडेंटेशन",
+      "spaces": "स्पेस",
+      "tab": "Tab",
+      "minify": "मिनिफ़ाई करें",
+      "plist": "प्रॉपर्टी लिस्ट",
+      "dataAs": "डेटा वैल्यू का फ़ॉर्मैट",
+      "sortKeys": "कुंजियाँ क्रम से लगाएँ",
+      "invalid": "यह plist पढ़ी नहीं जा सकी",
+      "binary": "बाइनरी plist",
+      "placeholder": "XML plist पेस्ट करें, या .plist फ़ाइल (XML या बाइनरी) खोलें या ड्रॉप करें",
+      "tryBinary": "बाइनरी plist का नमूना आज़माएँ"
+    }
+  },
+  "sql-to-json": {
+    "name": "SQL से JSON",
+    "desc": "SQL INSERT स्टेटमेंट और डंप से पंक्तियाँ JSON के रूप में निकालें, हर टेबल के लिए एक ऐरे।",
+    "t": {
+      "openFile": "फ़ाइल खोलें",
+      "example": "उदाहरण आज़माएँ",
+      "indent": "इंडेंटेशन",
+      "spaces": "स्पेस",
+      "tab": "Tab",
+      "minify": "मिनिफ़ाई करें",
+      "shape": "आउटपुट",
+      "shapeAuto": "पंक्तियाँ (कई टेबल होने पर समूह में)",
+      "shapeGrouped": "हमेशा टेबल के अनुसार समूह में",
+      "shapeArrays": "ऐरे (पहले हेडर पंक्ति)",
+      "backslash": "स्ट्रिंग में बैकस्लैश एस्केप (MySQL)",
+      "noInserts": "कोई INSERT ... VALUES स्टेटमेंट नहीं मिला।",
+      "skippedStmt": "छोड़ा गया (सिर्फ़ INSERT ... VALUES पढ़ा जाता है): {sql}",
+      "mismatch": "{table}: एक पंक्ति में {got} वैल्यू हैं, पर कॉलम {want} हैं।",
+      "tables": "टेबल",
+      "rows": "पंक्तियाँ",
+      "skipped": "छोड़े गए स्टेटमेंट"
+    }
+  },
+  "sql-to-mongodb": {
+    "name": "SQL से MongoDB",
+    "desc": "SQL SELECT, INSERT, UPDATE और DELETE क्वेरी को MongoDB find, aggregate और update कॉल में बदलें।",
+    "t": {
+      "openFile": "फ़ाइल खोलें",
+      "example": "उदाहरण आज़माएँ",
+      "style": "सिंटैक्स",
+      "styleShell": "mongosh",
+      "styleNode": "Node.js ड्राइवर",
+      "pretty": "Pretty print",
+      "cannot": "इस क्वेरी का अनुवाद नहीं हो सका",
+      "supported": "WHERE (=, <>, <, >, IN, BETWEEN, LIKE, IS NULL, AND, OR, NOT), COUNT, SUM, AVG, MIN और MAX के साथ GROUP BY, HAVING, ORDER BY, LIMIT और OFFSET समर्थित हैं। JOIN और सबक्वेरी का अनुवाद नहीं होता।"
+    }
+  },
+  "docker-run-to-compose": {
+    "name": "Docker Run से Compose",
+    "desc": "docker run कमांड को पोर्ट, वॉल्यूम, env वेरिएबल और हेल्थ चेक वाली docker compose फ़ाइल में बदलें।",
+    "t": {
+      "openFile": "फ़ाइल खोलें",
+      "example": "उदाहरण आज़माएँ",
+      "noRun": "कोई docker run कमांड नहीं मिली।",
+      "env": "एनवायरनमेंट",
+      "keepName": "container_name रखें",
+      "external": "वॉल्यूम और नेटवर्क को external मार्क करें",
+      "version": "पुराना version: फ़ील्ड जोड़ें"
+    }
+  },
+  "compose-to-kubernetes": {
+    "name": "Compose से Kubernetes",
+    "desc": "docker compose फ़ाइल को Kubernetes Deployment, Service और PersistentVolumeClaim में बदलें।",
+    "t": {
+      "openFile": "फ़ाइल खोलें",
+      "example": "उदाहरण आज़माएँ",
+      "invalidYaml": "YAML पार्स नहीं हो सका",
+      "noServices": "इस compose फ़ाइल में कोई services: सेक्शन नहीं मिला।",
+      "serviceType": "Service का प्रकार",
+      "namespace": "Namespace",
+      "configMap": "एनवायरनमेंट को ConfigMap के रूप में रखें",
+      "storage": "वॉल्यूम का साइज़",
+      "probes": "हेल्थ चेक को probes के रूप में रखें"
+    }
+  },
+  "postman-to-openapi": {
+    "name": "Postman से OpenAPI",
+    "desc": "Postman कलेक्शन (v2.0 या v2.1) को YAML या JSON में OpenAPI 3.0 स्पेक में बदलें।",
+    "t": {
+      "openFile": "फ़ाइल खोलें",
+      "example": "उदाहरण आज़माएँ",
+      "invalidJson": "लाइन {line}, कॉलम {col} पर अमान्य JSON",
+      "collection": "Postman कलेक्शन",
+      "notCollection": "यह Postman कलेक्शन नहीं है (कोई \"item\" सूची नहीं मिली)।",
+      "converted": "{n} रिक्वेस्ट बदली गईं।",
+      "format": "फ़ॉर्मैट",
+      "examples": "उदाहरण शामिल करें",
+      "tags": "फ़ोल्डर को टैग बनाएँ"
+    }
+  },
+  "json-to-graphql": {
+    "name": "JSON से GraphQL स्कीमा",
+    "desc": "नमूना JSON पेलोड से GraphQL टाइप डेफ़िनिशन बनाएँ, नेस्टेड टाइप और non-null फ़ील्ड के साथ।",
+    "t": {
+      "openFile": "फ़ाइल खोलें",
+      "example": "उदाहरण आज़माएँ",
+      "invalidJson": "लाइन {line}, कॉलम {col} पर अमान्य JSON",
+      "needObject": "कोई JSON ऑब्जेक्ट या ऑब्जेक्ट का ऐरे पेस्ट करें।",
+      "root": "रूट टाइप का नाम",
+      "required": "हमेशा मौजूद फ़ील्ड को non-null (!) मार्क करें",
+      "ids": "id फ़ील्ड के लिए ID इस्तेमाल करें",
+      "dateTime": "ISO तारीखों के लिए DateTime स्केलर",
+      "inputs": "input टाइप भी बनाएँ",
+      "query": "Query टाइप जोड़ें"
+    }
+  },
+  "protobuf-to-json": {
+    "name": "Protobuf से JSON",
+    "desc": "अपने .proto स्कीमा से बाइनरी Protocol Buffers मैसेज को JSON में डिकोड करें, या बिना स्कीमा के उसकी जाँच करें।",
+    "t": {
+      "mode": "डिकोड",
+      "withSchema": ".proto स्कीमा के साथ",
+      "withoutSchema": "बिना स्कीमा",
+      "messageType": "मैसेज टाइप",
+      "stream": "Length-delimited स्ट्रीम",
+      "enumNames": "Enum के नाम",
+      "longs": "64-बिट इंटीजर",
+      "longsString": "स्ट्रिंग के रूप में",
+      "longsNumber": "नंबर के रूप में",
+      "bytesAs": "बाइट्स का फ़ॉर्मैट",
+      "bytesArray": "नंबर ऐरे",
+      "defaults": "डिफ़ॉल्ट वैल्यू शामिल करें",
+      "schema": ".proto स्कीमा",
+      "openProto": ".proto खोलें",
+      "message": "मैसेज (hex या base64)",
+      "messagePlaceholder": "0a 03 41 64 61 ... or CgNBZGE=",
+      "dropHint": "या बाइनरी मैसेज फ़ाइल (.bin, .pb) ड्रॉप करें",
+      "binaryFile": "बाइनरी फ़ाइल",
+      "byteCount": "{n} बाइट",
+      "badSchema": "स्कीमा में गड़बड़ी",
+      "badBytes": "मैसेज hex या base64 में डालें, या बाइनरी फ़ाइल ड्रॉप करें।",
+      "decodeFailed": "डिकोड नहीं हो सका",
+      "messagesDecoded": "{n} मैसेज डिकोड हुए।",
+      "rawNote": "स्कीमा के बिना कुंजियाँ फ़ील्ड नंबर होती हैं। टेक्स्ट जैसी वैल्यू स्ट्रिंग के रूप में दिखाई जाती हैं और नेस्टेड मैसेज का अनुमान लगाया जाता है, इसलिए नतीजे को अपने स्कीमा से मिलाकर देखें।"
+    }
+  }
+}

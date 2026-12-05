@@ -1,6 +1,6 @@
 import { LOCALE_CODES, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
-import { seo } from "@/lib/seo";
+import { noindex, seo } from "@/lib/seo";
 import SettingsPanel from "@/components/SettingsPanel";
 
 type P = { params: Promise<{ locale: string }> };
@@ -13,7 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: P) {
   const { locale } = await params;
   const m = await getMessages(locale as Locale);
-  return { ...seo(locale as Locale, "settings/", m.ui.settings, m.ui.settingsDesc), robots: { index: false } };
+  return noindex(seo(locale as Locale, "settings/", m.ui.settings, m.ui.settingsDesc));
 }
 
 export default async function SettingsPage({ params }: P) {

@@ -124,7 +124,8 @@
       "invalid": "Could not read this duration.",
       "readable": "Readable",
       "clock": "Clock",
-      "calendarNote": "Months and years use average lengths (30.44 and 365.25 days). Calendar months vary, so use a date calculator for exact dates."
+      "calendarNote": "Months and years use average lengths (30.44 and 365.25 days). Calendar months vary, so use a date calculator for exact dates.",
+      "u_fortnight": "Fortnights"
     }
   },
   "bitwise-calculator": {

@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Spinner } from "@/components/ui/Spinner";
 import { cn } from "@/lib/utils";
-import { Controls, CopyButton, DownloadButton, ErrorText, PaneHeader, type Common } from "../kit";
+import { Controls, CopyButton, DownloadButton, ErrorText, JsonFixButton, PaneHeader, type Common } from "../kit";
 
 export type Result = string | { code: string; notes?: string[] };
 
@@ -28,6 +28,7 @@ export function CodeIO({
   deps = [],
   below,
   loadingNote,
+  jsonFix,
 }: {
   t: Record<string, string>;
   c: Common;
@@ -47,6 +48,8 @@ export function CodeIO({
   below?: (output: string, input: string) => ReactNode;
   /** Shown while an async transform runs (e.g. "Loading the compiler..."). */
   loadingNote?: string;
+  /** The input is JSON: offer "Fix it for me" (kit JsonFixButton) under a parse error. */
+  jsonFix?: boolean;
 }) {
   const [input, setInput] = useState(sample);
   const [file, setFile] = useState<string | null>(null);
@@ -158,6 +161,7 @@ export function CodeIO({
           <textarea className={cn("code-field min-h-64 bg-surface-section lg:min-h-96", error && "opacity-60")} value={out.code} readOnly spellCheck={false} dir="ltr" aria-label={outputLabel ?? c.output} />
           {busy && loadingNote && <p className="mt-2 text-xs text-text-tertiary">{loadingNote}</p>}
           <ErrorText msg={error} />
+          {error && jsonFix && <JsonFixButton input={input} onFix={setInput} c={c} />}
           {out.notes.length > 0 && !error && (
             <div className="mt-3 rounded-xl border border-border bg-surface-section p-3">
               <p className="mb-1.5 text-sm font-medium text-text-primary">{t.notes}</p>

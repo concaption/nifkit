@@ -1,0 +1,519 @@
+{
+  "json-to-zod": {
+    "name": "JSON zu Zod-Schema",
+    "desc": "Erzeuge aus Beispiel-JSON ein Zod-Validierungsschema mit verschachtelten Objekten, optionalen Feldern und String-Formaten.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "rootName": "Name des Stammelements",
+      "invalidJson": "Das ist kein gültiges JSON: {detail}",
+      "allRequired": "Alle Felder als Pflichtfelder behandeln",
+      "suffix": "Suffix für Schemanamen",
+      "version": "Zod-Version",
+      "types": "Abgeleitete Typen exportieren",
+      "formats": "Formate erkennen (E-Mail, URL, Datum, UUID)",
+      "strict": "Strikte Objekte (unbekannte Schlüssel ablehnen)",
+      "nullish": ".nullish() für fehlende oder null-Werte verwenden"
+    }
+  },
+  "json-to-java": {
+    "name": "JSON zu Java-Klassen",
+    "desc": "Wandle Beispiel-JSON in Java-POJOs, Lombok-Klassen oder Records mit Jackson- oder Gson-Annotationen um.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "rootName": "Name des Stammelements",
+      "invalidJson": "Das ist kein gültiges JSON: {detail}",
+      "allRequired": "Alle Felder als Pflichtfelder behandeln",
+      "pkg": "Package",
+      "style": "Klassenstil",
+      "stylePlain": "Getter und Setter",
+      "annotations": "Annotationen",
+      "none": "Keine",
+      "nested": "Verschachtelte statische Klassen (eine Datei)",
+      "primitives": "Primitive Typen verwenden (int, boolean)",
+      "dates": "java.time für Datums-Strings verwenden"
+    }
+  },
+  "json-to-python": {
+    "name": "JSON zu Python-Klassen",
+    "desc": "Erzeuge aus Beispiel-JSON Python-Dataclasses oder TypedDicts mit Type Hints für deine Python-Version.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "rootName": "Name des Stammelements",
+      "invalidJson": "Das ist kein gültiges JSON: {detail}",
+      "allRequired": "Alle Felder als Pflichtfelder behandeln",
+      "style": "Stil",
+      "version": "Python-Version",
+      "fromDict": "from_dict und to_dict hinzufügen",
+      "dates": "datetime für Datums-Strings verwenden",
+      "frozen": "Frozen (unveränderlich)",
+      "slots": "slots verwenden"
+    }
+  },
+  "json-to-pydantic": {
+    "name": "JSON zu Pydantic-Modellen",
+    "desc": "Erzeuge aus Beispiel-JSON Pydantic-v2-Modelle mit Feld-Aliasen, optionalen Feldern und verschachtelten Modellen.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "rootName": "Name des Stammelements",
+      "invalidJson": "Das ist kein gültiges JSON: {detail}",
+      "allRequired": "Alle Felder als Pflichtfelder behandeln",
+      "version": "Python-Version",
+      "dates": "datetime für Datums-Strings verwenden",
+      "emailStr": "EmailStr für E-Mail-Adressen verwenden",
+      "optionalDefault": "Optionale Felder standardmäßig auf None setzen",
+      "frozen": "Frozen-Modelle",
+      "forbidExtra": "Zusätzliche Felder verbieten"
+    }
+  },
+  "json-to-go": {
+    "name": "JSON zu Go-Struct",
+    "desc": "Wandle Beispiel-JSON in Go-Structs mit json-Tags, omitempty und korrekter Go-Benennung um.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "rootName": "Name des Stammelements",
+      "invalidJson": "Das ist kein gültiges JSON: {detail}",
+      "allRequired": "Alle Felder als Pflichtfelder behandeln",
+      "pkg": "Package",
+      "omitempty": "omitempty bei optionalen Feldern hinzufügen",
+      "pointers": "Pointer für optionale Felder",
+      "inline": "Verschachtelte Structs inline einfügen",
+      "time": "time.Time für Datums-Strings verwenden",
+      "anyKeyword": "any statt interface{} verwenden",
+      "int64": "int64 für Ganzzahlen verwenden"
+    }
+  },
+  "json-to-csharp": {
+    "name": "JSON zu C#-Klassen",
+    "desc": "Erzeuge aus Beispiel-JSON C#-Klassen oder Records mit Attributen für System.Text.Json oder Newtonsoft.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "rootName": "Name des Stammelements",
+      "invalidJson": "Das ist kein gültiges JSON: {detail}",
+      "allRequired": "Alle Felder als Pflichtfelder behandeln",
+      "namespace": "Namespace",
+      "kind": "Typ",
+      "serializer": "Serializer",
+      "none": "Keiner",
+      "attrAlways": "Immer Namensattribute hinzufügen",
+      "nullable": "Nullable Reference Types",
+      "required": "Pflichtmember mit required markieren",
+      "init": "Nur init-Setter",
+      "dates": "DateTime für Datums-Strings verwenden"
+    }
+  },
+  "json-to-kotlin": {
+    "name": "JSON zu Kotlin-Data-Classes",
+    "desc": "Erzeuge aus Beispiel-JSON Kotlin-Data-Classes für kotlinx.serialization, Moshi, Gson oder Jackson.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "rootName": "Name des Stammelements",
+      "invalidJson": "Das ist kein gültiges JSON: {detail}",
+      "allRequired": "Alle Felder als Pflichtfelder behandeln",
+      "pkg": "Package",
+      "lib": "Bibliothek",
+      "none": "Keine",
+      "mutable": "Veränderbare Properties (var)",
+      "defaults": "Standardwerte für optionale Felder",
+      "annotateAll": "Jede Property annotieren"
+    }
+  },
+  "json-to-swift": {
+    "name": "JSON zu Swift Codable",
+    "desc": "Erzeuge aus Beispiel-JSON Swift-Codable-Structs, mit CodingKeys nur bei abweichenden Namen.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "rootName": "Name des Stammelements",
+      "invalidJson": "Das ist kein gültiges JSON: {detail}",
+      "allRequired": "Alle Felder als Pflichtfelder behandeln",
+      "protocol": "Protokoll",
+      "mutable": "Veränderbare Properties (var)",
+      "alwaysKeys": "CodingKeys immer schreiben",
+      "types": "Typen Date und URL verwenden",
+      "hashable": "Hashable",
+      "pub": "Öffentliche Typen"
+    }
+  },
+  "json-to-rust": {
+    "name": "JSON zu Rust-Structs",
+    "desc": "Erzeuge aus Beispiel-JSON Rust-Structs mit serde-Derives, inklusive Option-Feldern und Umbenennungen.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "rootName": "Name des Stammelements",
+      "invalidJson": "Das ist kein gültiges JSON: {detail}",
+      "allRequired": "Alle Felder als Pflichtfelder behandeln",
+      "pub": "Öffentliche Felder",
+      "skipNone": "None beim Serialisieren überspringen",
+      "renameAll": "rename_all verwenden, wenn möglich",
+      "chrono": "chrono für Datums-Strings verwenden",
+      "i32": "i32 für kleine Ganzzahlen verwenden"
+    }
+  },
+  "json-to-dart": {
+    "name": "JSON zu Dart-Klassen",
+    "desc": "Erzeuge aus Beispiel-JSON Dart-Modellklassen mit fromJson und toJson oder json_serializable.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "rootName": "Name des Stammelements",
+      "invalidJson": "Das ist kein gültiges JSON: {detail}",
+      "allRequired": "Alle Felder als Pflichtfelder behandeln",
+      "style": "Stil",
+      "styleManual": "Manuell geschriebenes fromJson",
+      "copyWith": "copyWith hinzufügen",
+      "dates": "DateTime für Datums-Strings verwenden",
+      "requiredNamed": "Erforderliche benannte Parameter",
+      "toStringEq": "toString, == und hashCode hinzufügen"
+    }
+  },
+  "json-to-php": {
+    "name": "JSON zu PHP-Klassen",
+    "desc": "Erzeuge aus Beispiel-JSON typisierte PHP-8-Klassen mit Constructor Promotion und fromArray-Helfern.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "rootName": "Name des Stammelements",
+      "invalidJson": "Das ist kein gültiges JSON: {detail}",
+      "allRequired": "Alle Felder als Pflichtfelder behandeln",
+      "namespace": "Namespace",
+      "propCase": "Property-Namen",
+      "keepKeys": "JSON-Schlüssel beibehalten",
+      "readonly": "Readonly-Properties",
+      "final": "Final-Klassen",
+      "fromArray": "fromArray hinzufügen",
+      "jsonSerializable": "JsonSerializable implementieren",
+      "strictTypes": "declare(strict_types=1)",
+      "dates": "DateTimeImmutable für Datums-Strings verwenden"
+    }
+  },
+  "fetch-to-curl": {
+    "name": "Fetch zu cURL",
+    "desc": "Wandle JavaScript-fetch()-Aufrufe in curl-Befehle für Bash, cmd.exe oder PowerShell um.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "inputLabel": "JavaScript",
+      "shell": "Shell",
+      "multiline": "Eine Option pro Zeile",
+      "longFlags": "Lange Optionsnamen",
+      "location": "Weiterleitungen folgen (-L)",
+      "compressed": "Komprimierte Antwort anfordern",
+      "silent": "Still (-sS)",
+      "noFetch": "Kein fetch(-Aufruf gefunden. Füge Code ein, der fetch(url, options) aufruft.",
+      "call": "Aufruf {n}",
+      "psNote": "Verwendet curl.exe, damit PowerShell nicht seinen eigenen curl-Alias ausführt. Unter Windows PowerShell 5.1 können doppelte Anführungszeichen in Argumenten entfernt werden; PowerShell 7.3 und neuer übergeben sie unverändert.",
+      "note_unresolved": "{detail} wird erst zur Laufzeit berechnet und wurde als Platzhalter belassen. Ersetze ihn vor dem Ausführen.",
+      "note_template": "Der Template-Ausdruck {detail} konnte nicht aufgelöst werden und wurde unverändert übernommen.",
+      "note_credentials": "credentials: \"{detail}\" sendet die Cookies des Browsers. Ersetze den -b-Platzhalter durch deine echten Cookies.",
+      "note_formFile": "Das Formularfeld {detail} enthält eine Datei: Lass den @-Pfad auf eine Datei auf der Festplatte zeigen.",
+      "note_bodyUnknown": "Der Body ({detail}) konnte nicht aus dem Code gelesen werden. Prüfe die Daten im Befehl.",
+      "note_parse": "Dieser Aufruf konnte nicht gelesen werden: {detail}",
+      "note_spread": "{detail} wird per Spread aus einem Wert übernommen, der nicht im Code steht. Füge diese Header manuell hinzu.",
+      "note_mode": "mode: \"no-cors\" gilt nur in Browsern; curl sendet die Anfrage normal."
+    }
+  },
+  "sql-to-jpa": {
+    "name": "SQL zu JPA-Entities",
+    "desc": "Wandle CREATE-TABLE-Anweisungen in JPA-Entity-Klassen mit IDs, Spalten und Beziehungen um.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "invalidSql": "Das SQL konnte nicht gelesen werden: {detail}",
+      "noTables": "Keine CREATE TABLE-Anweisungen gefunden. Füge eine oder mehrere CREATE TABLE-Anweisungen ein.",
+      "singular": "Namen im Singular (users zu User)",
+      "pkg": "Package",
+      "ns": "Persistence API",
+      "dates": "Datumstypen",
+      "relations": "Fremdschlüssel als Beziehungen abbilden"
+    }
+  },
+  "sql-to-prisma": {
+    "name": "SQL zu Prisma-Schema",
+    "desc": "Wandle CREATE-TABLE-Anweisungen in ein Prisma-Schema mit Modellen, Relationen und Enums um.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "invalidSql": "Das SQL konnte nicht gelesen werden: {detail}",
+      "noTables": "Keine CREATE TABLE-Anweisungen gefunden. Füge eine oder mehrere CREATE TABLE-Anweisungen ein.",
+      "singular": "Namen im Singular (users zu User)",
+      "provider": "Datenbank",
+      "camelFields": "camelCase-Felder (mit @map)",
+      "nativeTypes": "Native Datenbanktypen (@db)",
+      "relations": "Relationen erzeugen"
+    }
+  },
+  "sql-to-sqlalchemy": {
+    "name": "SQL zu SQLAlchemy-Modellen",
+    "desc": "Erzeuge aus CREATE-TABLE-Anweisungen SQLAlchemy-ORM-Modelle im typisierten 2.0-Stil oder im klassischen Stil.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "invalidSql": "Das SQL konnte nicht gelesen werden: {detail}",
+      "noTables": "Keine CREATE TABLE-Anweisungen gefunden. Füge eine oder mehrere CREATE TABLE-Anweisungen ein.",
+      "singular": "Namen im Singular (users zu User)",
+      "style": "Stil",
+      "style20": "2.0 (Mapped)",
+      "style14": "Klassisch (Column)",
+      "relationships": "relationship() hinzufügen"
+    }
+  },
+  "sql-to-typescript": {
+    "name": "SQL zu TypeScript-Typen",
+    "desc": "Erzeuge aus CREATE-TABLE-Anweisungen TypeScript-Interfaces mit Insert-Typen und Enum-Unions.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "invalidSql": "Das SQL konnte nicht gelesen werden: {detail}",
+      "noTables": "Keine CREATE TABLE-Anweisungen gefunden. Füge eine oder mehrere CREATE TABLE-Anweisungen ein.",
+      "singular": "Namen im Singular (users zu User)",
+      "style": "Deklaration",
+      "naming": "Feldnamen",
+      "dates": "Datumsspalten",
+      "nullStyle": "Nullable Spalten",
+      "insertTypes": "Insert-Typen hinzufügen",
+      "exported": "Typen exportieren"
+    }
+  },
+  "sql-to-go-struct": {
+    "name": "SQL zu Go-Struct",
+    "desc": "Wandle CREATE-TABLE-Anweisungen in Go-Structs mit db-, json- und GORM-Tags um.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "invalidSql": "Das SQL konnte nicht gelesen werden: {detail}",
+      "noTables": "Keine CREATE TABLE-Anweisungen gefunden. Füge eine oder mehrere CREATE TABLE-Anweisungen ein.",
+      "singular": "Namen im Singular (users zu User)",
+      "pkg": "Package",
+      "nulls": "Nullable Spalten",
+      "json": "json-Tags hinzufügen",
+      "jsonCase": "Schreibweise der JSON-Schlüssel",
+      "gorm": "GORM-Tags hinzufügen"
+    }
+  },
+  "graphql-to-typescript": {
+    "name": "GraphQL zu TypeScript",
+    "desc": "Erzeuge TypeScript-Typen aus einem GraphQL-Schema: Typen, Inputs, Enums, Unions und Feldargumente.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "loading": "GraphQL-Parser wird geladen...",
+      "invalidSchema": "Das Schema konnte nicht geparst werden: {detail}",
+      "enums": "Enums",
+      "enumUnion": "String-Union",
+      "nullable": "Nullable Felder",
+      "scalars": "Eigene Scalars (Name=type)",
+      "optionalNullable": "Nullable Felder sind optional (?)",
+      "args": "Argumenttypen",
+      "typename": "__typename hinzufügen",
+      "readonly": "Readonly",
+      "exported": "Typen exportieren"
+    }
+  },
+  "typescript-to-javascript": {
+    "name": "TypeScript zu JavaScript",
+    "desc": "Entferne TypeScript-Typen und kompiliere TS oder TSX direkt im Browser zu reinem JavaScript.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "loading": "Compiler wird geladen...",
+      "jsxPreserve": "JSX beibehalten",
+      "jsxAutomatic": "React Automatic Runtime",
+      "jsxClassic": "React.createElement",
+      "modules": "Module",
+      "format": "Ausgabe formatieren (Prettier)",
+      "keepImports": "Ungenutzte Importe behalten"
+    }
+  },
+  "css-to-tailwind": {
+    "name": "CSS zu Tailwind",
+    "desc": "Wandle CSS-Regeln in Tailwind-CSS-Utility-Klassen um, mit Varianten für Hover, Media Queries und mehr.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "output": "Ausgabe",
+      "classList": "Klassenlisten",
+      "rootSize": "Root-Schriftgröße",
+      "arbitrary": "Arbitrary Values, wenn nichts exakt passt",
+      "nearest": "Auf die nächstliegende Farbe runden",
+      "unmatched": "{n} Deklarationen hatten keine Tailwind-Entsprechung:"
+    }
+  },
+  "tailwind-to-css": {
+    "name": "Tailwind zu CSS",
+    "desc": "Wandle Tailwind-Utility-Klassen in das reine CSS um, das sie erzeugen, inklusive Varianten und Breakpoints.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "inputLabel": "Tailwind-Klassen oder HTML",
+      "mode": "Ausgabe",
+      "combined": "Eine Regel",
+      "perClass": "Eine Regel pro Klasse",
+      "selector": "Selektor",
+      "colors": "Farben",
+      "unknown": "{n} Klassen wurden nicht erkannt:"
+    }
+  },
+  "css-to-js-object": {
+    "name": "CSS zu JS-Objekt",
+    "desc": "Wandle CSS in JavaScript-Style-Objekte für React oder CSS-in-JS um und wieder zurück.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "direction": "Richtung",
+      "cssToJs": "CSS zu JS",
+      "jsToCss": "JS zu CSS",
+      "jsObject": "JS-Objekt",
+      "format": "Format",
+      "jsLiteral": "JS-Objekt",
+      "quotes": "Anführungszeichen",
+      "pxToNumber": "px-Werte als Zahlen schreiben",
+      "nest": "Pseudoklassen verschachteln (&:hover)",
+      "selector": "Selektor für ein einzelnes Objekt",
+      "addPx": "px an reine Zahlen anhängen",
+      "notObject": "Füge ein JavaScript-Objektliteral ein, zum Beispiel { color: \"red\", padding: 8 }."
+    }
+  },
+  "scss-to-css": {
+    "name": "SCSS zu CSS",
+    "desc": "Kompiliere SCSS oder eingerücktes Sass im Browser mit dem offiziellen Dart-Sass-Compiler zu CSS.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "loading": "Sass-Compiler wird geladen (einmaliger Download von einigen MB)...",
+      "noImports": "Importe anderer Dateien können hier nicht aufgelöst werden. Füge den importierten Code stattdessen in den Editor ein.",
+      "syntax": "Syntax",
+      "indented": "Eingerückt (.sass)",
+      "style": "Ausgabe",
+      "expanded": "Ausführlich",
+      "compressed": "Minifiziert",
+      "sourceMap": "Inline-Source-Map"
+    }
+  },
+  "less-to-css": {
+    "name": "LESS zu CSS",
+    "desc": "Kompiliere LESS-Stylesheets im Browser zu CSS, mit Variablen, Mixins, Guards und Funktionen.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "loading": "LESS-Compiler wird geladen...",
+      "noImports": "Importe anderer Dateien können hier nicht aufgelöst werden. Füge den importierten Code stattdessen in den Editor ein.",
+      "output": "Ausgabe",
+      "expanded": "Ausführlich",
+      "compressed": "Minifiziert",
+      "math": "Mathe",
+      "mathParens": "Division nur in Klammern",
+      "mathAlways": "Immer auswerten",
+      "strictUnits": "Strikte Einheiten"
+    }
+  },
+  "html-to-jsx": {
+    "name": "HTML zu JSX",
+    "desc": "Wandle HTML in gültiges JSX für React um: className, Style-Objekte, selbstschließende Tags und mehr.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "empty": "Nichts zu konvertieren. Füge HTML ein.",
+      "wrap": "Ausgabe",
+      "wrapComponent": "React-Komponente",
+      "wrapNone": "Nur JSX",
+      "componentName": "Komponentenname",
+      "indent": "Einrückung",
+      "spaces2": "2 Leerzeichen",
+      "spaces4": "4 Leerzeichen",
+      "tab": "Tab",
+      "quotes": "Anführungszeichen",
+      "doubleQuotes": "Doppelt",
+      "singleQuotes": "Einfach",
+      "selfClose": "Leere Elemente selbst schließen",
+      "comments": "Kommentare behalten",
+      "pxNum": "px-Werte als Zahlen schreiben"
+    }
+  },
+  "svg-to-jsx": {
+    "name": "SVG zu JSX",
+    "desc": "Wandle SVG-Markup in eine React-Komponente mit camelCase-Attributen, Props-Spread und currentColor um.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "componentName": "Komponentenname",
+      "exportStyle": "Export",
+      "spread": "Props per Spread an <svg> übergeben",
+      "em": "Größe 1em (skaliert mit dem Text)",
+      "currentColor": "currentColor verwenden",
+      "clean": "Editor-Metadaten entfernen",
+      "preview": "Vorschau",
+      "noSvg": "Kein <svg>-Element gefunden. Füge SVG-Markup ein."
+    }
+  },
+  "svg-to-react-native": {
+    "name": "SVG zu React Native",
+    "desc": "Wandle SVG-Markup in eine react-native-svg-Komponente für iOS und Android um.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "componentName": "Komponentenname",
+      "exportStyle": "Export",
+      "spread": "Props per Spread an <Svg> übergeben",
+      "currentColor": "currentColor verwenden",
+      "clean": "Editor-Metadaten entfernen",
+      "preview": "Vorschau",
+      "noSvg": "Kein <svg>-Element gefunden. Füge SVG-Markup ein.",
+      "droppedTags": "Von react-native-svg nicht unterstützt und entfernt: {tags}",
+      "droppedClass": "class-Attribute wurden entfernt: React Native kennt keine CSS-Klassen."
+    }
+  },
+  "openapi-to-typescript": {
+    "name": "OpenAPI zu TypeScript",
+    "desc": "Erzeuge aus einer OpenAPI-3- oder Swagger-2-Spezifikation TypeScript-Typen und optional einen typisierten fetch-Client.",
+    "t": {
+      "openFile": "Datei öffnen",
+      "example": "Beispiel",
+      "notes": "Hinweise",
+      "inputLabel": "OpenAPI (JSON oder YAML)",
+      "invalidSpec": "Die Spezifikation konnte nicht gelesen werden: {detail}",
+      "notOpenApi": "Das sieht nicht nach einem OpenAPI- oder Swagger-Dokument aus (kein Feld openapi oder swagger).",
+      "style": "Objekttypen",
+      "enums": "Enums",
+      "enumUnion": "String-Union",
+      "dates": "Date-time-Felder",
+      "operations": "Operationstypen (Parameter, Body, Antwort)",
+      "client": "Typisierter fetch-Client",
+      "readonly": "Readonly"
+    }
+  }
+}

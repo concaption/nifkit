@@ -1,52 +1,57 @@
-# Nifkit
+# Toolkit
 
-Free, fast, private browser tools: 1,000+ PDF, image, text, data, developer, design, media and business tools in 18 languages. Live at **[nifkit.com](https://nifkit.com)**.
+Free browser tools: PDF, images, text, data, developer, security, utilities and design. Built with Next.js 15 (App Router) and React 19. The site is a static export, so it needs no server and can be hosted on any CDN.
 
-Almost every tool runs entirely in your browser. Files and text are never uploaded. The few tools that must reach the network (DNS lookups, an HTTP client, currency rates) are labelled "Uses the web".
+Every tool runs in the visitor's browser. Files are never uploaded.
 
-## Stack
+## Memory
 
-- Next.js 15 (static export), React 19, Tailwind CSS v4, TypeScript
-- WebAssembly where it helps (ffmpeg.wasm, sql.js, formatters), Web Workers for heavy work
-- No backend for the tools; the site is plain static files
+Product memory (features, design system, decisions, backlog, changelog) is in [`memory/`](memory/README.md). Open work: [`memory/BACKLOG.md`](memory/BACKLOG.md).
 
-## Run it
+## Commands
 
 ```bash
 pnpm install
-pnpm dev          # http://localhost:3000
-pnpm build        # static site in out/
-npx tsc --noEmit  # type check
+pnpm dev        # http://localhost:3000
+pnpm build      # static site in out/
+pnpm start      # serve out/
+pnpm lint       # type-check
 ```
-
-Optional: copy `.env.example` to `.env.local`. Without it the site builds with no analytics.
 
 ## Layout
 
-| Path | What |
-|---|---|
-| `src/app/[locale]/` | Pages: home, tool pages, categories, tags, settings, start page |
-| `src/tools/<slug>.tsx` | One component per tool; `src/tools/_<pack>/` holds a pack's shared helpers |
-| `src/lib/registry/<pack>.ts` | Which tools exist (order = popularity within the pack) |
-| `src/messages/` | UI strings: `<locale>.json` for the site, `tools/<pack>/<locale>.json` per tool pack |
-| `src/components/ui/` | The design system (buttons, fields, selects, date pickers...) |
-| `scripts/` | Build helpers: tool loader, offline manifest, OG images, translations |
-| `extension/new-tab/` | Optional browser extension that opens Nifkit in new tabs |
-| `server/feedback/` | Tiny optional feedback endpoint (posts to Slack) |
+```
+src/
+  app/
+    (root)/page.tsx                  /        picks the visitor's language, redirects to /<locale>/
+    [locale]/page.tsx                /en/     home with search and category filter
+    [locale]/c/[category]/page.tsx   /en/c/pdf/
+    [locale]/[tool]/page.tsx         /en/merge-pdf/
+    sitemap.ts, robots.ts
+  lib/
+    site.ts       product name and domain (rename here)
+    i18n.ts       locale list and text direction (18 languages; RTL for ar, ur)
+    tools.ts      tool registry: slug + category, in display order
+    messages.ts   loads src/messages/<locale>.json, falls back to English per key
+    seo.ts        title, description, canonical and hreflang alternates
+  messages/       en.json is the source; other locales mirror its keys
+  tools/          one React component per tool, plus shared kit.tsx
+    ToolLoader.tsx  next/dynamic map, so each tool is its own JS chunk
+```
 
 ## Adding a tool
 
-1. Add the slug to a pack in `src/lib/registry/`.
-2. Create `src/tools/<slug>.tsx` (use components from `src/components/ui/`, logical CSS like `ms-`/`me-` because Arabic and Urdu are right-to-left).
-3. Add its name, description and strings to `src/messages/tools/<pack>/en.json`.
-4. `node scripts/gen-loader.mjs` and `npx tsc --noEmit`.
+1. Add `{ slug, category }` to `src/lib/tools.ts`.
+2. Create `src/tools/<slug>.tsx` with a default export taking `{ t, c }` (`ToolProps` from `kit.tsx`).
+   - `t`: the tool's own strings from `messages/<locale>.json` → `tools.<slug>.t`
+   - `c`: the shared strings from `common`
+3. Add the dynamic import line to `src/tools/ToolLoader.tsx`.
+4. Add `tools.<slug>` (`name`, `desc`, `t`) to `en.json`, then to the other locales.
 
-Translations for other languages fall back to English until added.
+## Adding a language
 
-## Privacy
+Add it to `LOCALES` in `src/lib/i18n.ts` (set `dir: "rtl"` for right-to-left scripts). Then add `src/messages/<code>.json`. Any key missing from that file shows the English text.
 
-No accounts, no uploads. Settings, favourites, bookmarks and history stay in your browser's storage.
+## Before launch
 
-## License
-
-[MIT](LICENSE)
+- Set `SITE.name` and `SITE.url` in `src/lib/site.ts`. The sitemap, canonical URLs and hreflang tags all use them.

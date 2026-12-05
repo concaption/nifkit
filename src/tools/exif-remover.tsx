@@ -7,6 +7,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { baseName, Check, Controls, download, FileDrop, fmt, formatBytes, MoreOptions, type ToolProps } from "./kit";
 import { detectFormat, readMeta, strip, type Found } from "./_security/meta";
 import { samplePhoto } from "./_security/sample";
+import { fileBitmap } from "./kit-image";
 
 type Item = {
   id: number;
@@ -36,7 +37,7 @@ function foundList(f: Found, gps: boolean) {
 
 async function reencode(file: File): Promise<Blob | null> {
   try {
-    const bm = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const bm = await fileBitmap(file, { imageOrientation: "from-image" });
     const cv = document.createElement("canvas");
     cv.width = bm.width;
     cv.height = bm.height;
@@ -150,7 +151,7 @@ export default function ExifRemover({ t, c }: ToolProps) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="flex items-center gap-2 text-sm text-text-secondary">
               <ShieldCheck size={16} aria-hidden="true" className="text-semantic-success" />
-              {fmt(t.summary, { n: items.length, size: formatBytes(totalRemoved) })}
+              {fmt(items.length === 1 ? (t.summaryOne ?? t.summary) : t.summary, { n: items.length, size: formatBytes(totalRemoved) })}
             </p>
             <div className="flex items-center gap-2">
               <Button type="button" size="sm" variant="ghost" onClick={() => (setItems([]), setFiles([]))}>

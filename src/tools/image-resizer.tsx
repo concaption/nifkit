@@ -5,6 +5,7 @@ import { Slider } from "@/components/ui/Slider";
 import { Check, Segmented, type ToolProps } from "./kit";
 import { fileName, render } from "./image-batch";
 import LiveBatch from "./_image/LiveBatch";
+import { fileBitmap } from "./kit-image";
 
 export default function ImageResizer({ t, c }: ToolProps) {
   const [mode, setMode] = useState<"px" | "pct">("px");
@@ -37,7 +38,7 @@ export default function ImageResizer({ t, c }: ToolProps) {
         </>
       }
       process={async (f) => {
-        const b = await createImageBitmap(f);
+        const b = await fileBitmap(f);
         const ratio = b.width / b.height;
         let W: number, H: number;
         if (mode === "pct") [W, H] = [(b.width * pct) / 100, (b.height * pct) / 100];

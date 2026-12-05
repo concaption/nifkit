@@ -339,6 +339,12 @@ body {
   min-height: calc(100dvh - 13rem);
 }
 
+/* Bare Start page (lib/start.ts "chrome" off, the default): no site header or footer, so it reads like a browser
+   new tab. data-bare is set on <html> before paint (theme-script.ts) and kept in sync by StartPage. */
+[data-bare] .zen-hide {
+  display: none !important;
+}
+
 /* Editor workspace ([tool]/page.tsx, data-workspace): editors always open focused. Site chrome, the title block,
    related tools and FAQ stay in the HTML but are hidden; the page uses the full width. Overrides zen mode's padding. */
 body:has([data-workspace]) .zen-hide {
