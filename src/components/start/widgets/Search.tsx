@@ -63,7 +63,7 @@ export default function StartSearch({ locale, ui, engine }: { locale: string; ui
           e.preventDefault();
           submit();
         }}
-        className="relative flex h-13 items-center gap-3 rounded-2xl border border-border bg-surface-card px-4 shadow-card transition-[border-color,box-shadow] focus-within:border-brand-primary focus-within:shadow-focus"
+        className="start-card start-field relative flex h-13 items-center gap-3 rounded-2xl border border-border bg-surface-card px-4 shadow-card transition-[border-color,box-shadow] focus-within:border-brand-primary focus-within:shadow-focus"
       >
         <Search size={19} aria-hidden="true" className="shrink-0 text-text-tertiary" />
         <input

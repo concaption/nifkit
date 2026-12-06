@@ -100,7 +100,7 @@ export default function Mixer({
   const mmss = `${Math.floor(sleepLeft / 60000)}:${String(Math.floor((sleepLeft % 60000) / 1000)).padStart(2, "0")}`;
 
   return (
-    <div className={cn("space-y-4", compact && "space-y-3")}>
+    <div className={cn("@container space-y-4", compact && "space-y-3")}>
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="primary" size={compact ? "md" : "lg"} className="min-w-28 gap-2" onClick={play} aria-pressed={amb.playing}>
           {amb.playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
@@ -112,7 +112,7 @@ export default function Mixer({
       </div>
       {!amb.playing && <p className="text-[12.5px] text-text-tertiary">{s.tapToPlay}</p>}
 
-      <ul className={cn("grid gap-2", compact ? "grid-cols-3 sm:grid-cols-4 md:grid-cols-5" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4")}>
+      <ul className={cn("grid gap-2", compact ? "grid-cols-3 @xl:grid-cols-4 @2xl:grid-cols-5" : "grid-cols-2 @xl:grid-cols-3 @3xl:grid-cols-4")}>
         {(sounds as SoundId[]).map((id) => {
           const loading = amb.loading.includes(id);
           const Icon = loading ? Loader2 : ICON[id];

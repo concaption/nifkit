@@ -30,7 +30,7 @@ export default function Greeting({ locale, ui, name, hour, onImage, compact, sty
       ) : style === "flip" ? (
         <Flip now={now} locale={locale} h12={h12} compact={compact} still={still} label={time} />
       ) : (
-        <p className={cn("mt-1 font-semibold tabular-nums tracking-tight", compact ? "text-[44px] leading-[52px]" : "text-[64px] leading-[72px] sm:text-[80px] sm:leading-[88px]")} aria-live="off">
+        <p className={cn("mt-1 font-semibold tabular-nums tracking-tight", compact ? "text-[44px] leading-[52px]" : "text-[64px] leading-[72px] @xl:text-[80px] @xl:leading-[88px]")} aria-live="off">
           {time}
         </p>
       )}
@@ -78,7 +78,7 @@ function Flip({ now, locale, h12, compact, still, label }: { now: Date; locale: 
   const mm = parts.find((p) => p.type === "minute")?.value ?? "";
   const ap = parts.find((p) => p.type === "dayPeriod")?.value;
   return (
-    <div className="mt-3 flex items-center justify-center gap-2 sm:gap-3" role="img" aria-label={label} dir="ltr">
+    <div className="mt-3 flex items-center justify-center gap-2 @xl:gap-3" role="img" aria-label={label} dir="ltr">
       <Card v={hh} compact={compact} still={still} />
       <span className={cn("font-semibold text-text-tertiary", compact ? "text-3xl" : "text-5xl")} aria-hidden="true">
         :
@@ -103,7 +103,7 @@ function Card({ v, compact, still }: { v: string; compact: boolean; still: boole
     <div
       className={cn(
         "relative grid place-items-center overflow-hidden rounded-2xl border border-border bg-surface-card font-semibold tabular-nums text-text-primary shadow-card",
-        compact ? "h-[72px] w-[78px] text-[46px]" : "h-[104px] w-[112px] text-[68px] sm:h-[124px] sm:w-[132px] sm:text-[84px]",
+        compact ? "h-[72px] w-[78px] text-[46px]" : "h-[104px] w-[112px] text-[68px] @xl:h-[124px] @xl:w-[132px] @xl:text-[84px]",
       )}
     >
       <span ref={top} className="relative inline-block">{v}</span>

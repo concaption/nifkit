@@ -52,8 +52,8 @@ export default function FocusStats({ s, locale, compact = false }: { s: S; local
   };
 
   return (
-    <div className="space-y-3">
-      <dl className={cn("grid gap-2", compact ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-2 lg:grid-cols-4")}>
+    <div className="@container space-y-3">
+      <dl className={cn("grid gap-2", compact ? "grid-cols-2 @xl:grid-cols-4" : "grid-cols-2 @3xl:grid-cols-4")}>
         {[
           [s.today, sum ? min(sum.today) : "-"],
           [s.week, sum ? min(sum.week) : "-"],
@@ -78,12 +78,12 @@ export default function FocusStats({ s, locale, compact = false }: { s: S; local
                         key={j}
                         title={f(s.cellTitle, { date: dfmt.format(c.date), n: c.min })}
                         className={cn(
-                          "block h-3 w-3 rounded-[3px] sm:h-3.5 sm:w-3.5",
+                          "block h-3 w-3 rounded-[3px] @xl:h-3.5 @xl:w-3.5",
                           ["bg-surface-section border border-border", "bg-brand-primary/25", "bg-brand-primary/50", "bg-brand-primary/75", "bg-brand-primary"][level(c.min)],
                         )}
                       />
                     ) : (
-                      <span key={j} className="block h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                      <span key={j} className="block h-3 w-3 @xl:h-3.5 @xl:w-3.5" />
                     ),
                   )}
                 </div>

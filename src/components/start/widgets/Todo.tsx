@@ -41,7 +41,7 @@ export default function Todo({ ui }: { ui: Ui }) {
         {ui.startTodo}
         {tasks.length > 0 && <span className="font-normal normal-case tracking-normal">· {ui.startTodoLeft.replace("{n}", String(left))}</span>}
       </Label>
-      <div className="rounded-2xl border border-border bg-surface-card/90 p-1.5 shadow-xs">
+      <div className="start-card rounded-2xl border border-border bg-surface-card/90 p-1.5 shadow-xs">
         <form
           onSubmit={(e) => {
             e.preventDefault();

@@ -28,7 +28,7 @@ export default function Shortcuts({ ui, locale, icons, compact }: { ui: Ui; loca
       >
         {ui.startShortcuts}
       </Label>
-      <ul className={cn("grid", compact ? "grid-cols-4 gap-1.5 sm:grid-cols-8" : "grid-cols-3 gap-2 sm:grid-cols-5 md:grid-cols-7")}>
+      <ul className={cn("grid", compact ? "grid-cols-4 gap-1.5 @xl:grid-cols-8" : "grid-cols-3 gap-2 @xl:grid-cols-5 @2xl:grid-cols-7")}>
         {pins.map((b) => (
           <li key={b.id} className="group relative">
             <a

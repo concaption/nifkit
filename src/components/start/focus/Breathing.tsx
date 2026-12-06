@@ -125,7 +125,7 @@ export default function Breathing({ s, compact = false, onBreak = false }: { s: 
 
   const phaseText = view ? s[`ph_${view.phase}`] : done != null ? s.done : s.ready;
   const remaining = total && view ? Math.max(0, total - view.elapsed) : 0;
-  const size = compact ? "h-40 w-40" : "h-56 w-56 sm:h-64 sm:w-64";
+  const size = compact ? "h-40 w-40" : "h-56 w-56 @xl:h-64 @xl:w-64";
   const setStep = (i: number, v: number | null) => {
     const c = [...p.custom] as Steps;
     c[i] = v ?? 0;
@@ -133,7 +133,7 @@ export default function Breathing({ s, compact = false, onBreak = false }: { s: 
   };
 
   return (
-    <div className={cn("space-y-4", compact && "space-y-3")}>
+    <div className={cn("@container space-y-4", compact && "space-y-3")}>
       {onBreak && !run && <p className="rounded-xl bg-semantic-success/10 px-3 py-2 text-center text-[13px] text-text-primary">{s.breakHint}</p>}
       <div className="flex justify-center">
         <Segmented value={p.pattern} onChange={(v) => set({ pattern: v })} label={s.pattern} size="sm" options={PATTERN_IDS.map((id) => ({ value: id, label: s[`p_${id}`] }))} />
@@ -187,12 +187,12 @@ export default function Breathing({ s, compact = false, onBreak = false }: { s: 
       </p>
       {open && (
         <div className="space-y-3 rounded-xl border border-border bg-surface-section p-3">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 @xl:grid-cols-4">
             {(["in", "holdIn", "out", "holdOut"] as const).map((ph, i) => (
               <NumberField key={ph} label={s[`ph_${ph}`] + " (s)"} value={p.custom[i]} onChange={(v) => setStep(i, v)} min={i % 2 ? 0 : 1} max={20} step={0.5} />
             ))}
           </div>
-          <div className="grid items-end gap-3 sm:grid-cols-2">
+          <div className="grid items-end gap-3 @xl:grid-cols-2">
             <Select
               size="sm"
               label={s.length}

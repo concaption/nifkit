@@ -34,7 +34,7 @@ export default function WorldClocks({ ui, locale, h12 }: { ui: Ui; locale: strin
   return (
     <section>
       <Label icon={<Globe size={13} aria-hidden="true" />}>{ui.startW_worldclocks}</Label>
-      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-2 @xl:grid-cols-3 @2xl:grid-cols-4">
         {zones.map((z) => {
           const w = wall(now, z);
           const diff = offsetMin(now, z) - hereOff;
@@ -66,7 +66,7 @@ export default function WorldClocks({ ui, locale, h12 }: { ui: Ui; locale: strin
           );
         })}
         {zones.length < 12 && (
-          <li className="col-span-2 flex items-center sm:col-span-1">
+          <li className="col-span-2 flex items-center @xl:col-span-1">
             {adding ? (
               <Select
                 size="sm"

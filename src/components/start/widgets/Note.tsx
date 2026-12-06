@@ -35,7 +35,7 @@ export default function QuickNote({ ui }: { ui: Ui }) {
           setText(e.target.value);
           save(e.target.value);
         }}
-        className="bg-surface-card/90 text-[14px] leading-6"
+        className="start-card start-field bg-surface-card/90 text-[14px] leading-6"
       />
     </section>
   );

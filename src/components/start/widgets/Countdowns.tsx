@@ -89,7 +89,7 @@ export default function Countdowns({ ui, locale }: { ui: Ui; locale: string }) {
       )}
       {!list.length && <p className={MUTED}>{ui.startCdEmpty}</p>}
       {sorted.length > 0 && (
-        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <ul className="grid grid-cols-2 gap-2 @xl:grid-cols-3">
           {sorted.map((c) => {
             const n = daysTo(c.date, today);
             const num = new Intl.NumberFormat(locale).format(Math.abs(n));

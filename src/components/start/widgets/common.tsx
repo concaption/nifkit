@@ -10,7 +10,7 @@ export type ToolRow = { slug: string; category: Category; name: string };
 
 export const MUTED = "text-[13px] text-text-tertiary group-data-[img]/start:text-white/90 group-data-[img]/start:[text-shadow:0_1px_8px_rgb(0_0_0/0.5)]";
 /** Card look for the focus widgets (matches the to-do card). */
-export const CARD = "rounded-2xl border border-border bg-surface-card/90 shadow-xs";
+export const CARD = "start-card rounded-2xl border border-border bg-surface-card/90 shadow-xs";
 
 /** The search index, loaded once per page when something needs it. */
 export function useIndex(locale: string, need: boolean) {

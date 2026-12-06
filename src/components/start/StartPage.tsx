@@ -7,7 +7,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import { Bookmark, SlidersHorizontal } from "@/components/icons";
+import { Bookmark, Check, LayoutGrid, SlidersHorizontal } from "@/components/icons";
 import { useStart, type WidgetId } from "@/lib/start";
 import { activeMode, applySchedule, updateMode, useModes } from "@/lib/focus/modes";
 import { anyOn, getMix, sameLevels, setMix, useMix } from "@/lib/focus/sounds";
@@ -22,7 +22,9 @@ import QuickNote from "./widgets/Note";
 import Todo from "./widgets/Todo";
 import OneThing from "./widgets/OneThing";
 import Background, { NightLayer } from "./modes/Background";
-import ModeSwitcher from "./modes/ModeSwitcher";
+import ModeSwitcher, { modeName } from "./modes/ModeSwitcher";
+import StartGrid, { widthClass } from "./StartGrid";
+import type { Cols } from "@/lib/focus/modes";
 import type { Ui } from "./widgets/common";
 
 const Skel = ({ h }: { h: string }) => <div className={cn("skeleton rounded-2xl", h)} aria-hidden="true" />;
@@ -51,6 +53,7 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
   const [mounted, setMounted] = useState(false);
   const [customize, setCustomize] = useState(false);
   const [manage, setManage] = useState(false);
+  const [editing, setEditing] = useState(false);
   // Load the sheets' code on first open, then keep them mounted so closing animates and restores focus.
   const [seen, setSeen] = useState({ c: false, m: false });
   useEffect(() => {
@@ -67,6 +70,26 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
       delete el.dataset.bare;
     };
   }, [prefs.chrome]);
+
+  // A mode's own accent colour applies to the whole page (and its sheets) while it is open, then the site's returns.
+  useEffect(() => {
+    if (!mounted || mode.accent === "site") return;
+    const el = document.documentElement;
+    const prev = el.dataset.palette;
+    if (mode.accent === "orange") delete el.dataset.palette;
+    else el.dataset.palette = mode.accent;
+    return () => {
+      if (prev) el.dataset.palette = prev;
+      else delete el.dataset.palette;
+    };
+  }, [mounted, mode.accent]);
+  // Escape leaves the layout editor.
+  useEffect(() => {
+    if (!editing) return;
+    const on = (e: KeyboardEvent) => e.key === "Escape" && !e.defaultPrevented && setEditing(false);
+    window.addEventListener("keydown", on);
+    return () => window.removeEventListener("keydown", on);
+  }, [editing]);
 
   // Schedule: check now and every 30 s (switches only when a new time slot starts).
   useEffect(() => {
@@ -138,6 +161,9 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
     }
   };
   const shown = mode.widgets.filter((w) => w.on);
+  const modeLabel = modeName(mode, ui);
+  const center = mode.valign === "center" && !editing;
+  const font = mode.font === "site" ? undefined : `var(--fx-stack-${mode.font})`;
 
   return (
     <>
@@ -145,15 +171,30 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
       {mounted && <NightLayer on={mode.night} />}
       <div
         data-img={image || mode.bg === "night" || undefined}
-        className={cn("group/start relative mx-auto max-w-3xl", compact ? "pt-4" : "pt-6 sm:pt-8", still && "[&_*]:!animate-none [&_*]:!transition-none")}
+        data-cards={mode.cards}
+        data-radius={mode.radius}
+        style={font ? { fontFamily: font } : undefined}
+        className={cn(
+          "group/start relative mx-auto flex w-full flex-col",
+          widthClass(mode),
+          compact ? "pt-4" : "pt-6 sm:pt-8",
+          center && "min-h-[calc(100dvh-3rem)]",
+          still && "[&_*]:!animate-none [&_*]:!transition-none",
+        )}
       >
-        <div className="flex items-center justify-between gap-2">
+        <div className={cn("flex items-center justify-between gap-2", editing && "sticky top-2 z-40")}>
           {mounted ? <ModeSwitcher ui={ui} state={modes} onCustomize={() => setCustomize(true)} onManage={() => setManage(true)} /> : <span className="h-9" />}
           <div className="flex items-center gap-2">
-            <Link href={`/${locale}/bookmarks/`} className={TOP_BTN} aria-label={ui.bmTitle}>
-              <Bookmark size={15} aria-hidden="true" />
-              <span className="hidden sm:inline">{ui.bmTitle}</span>
-            </Link>
+            {!editing && (
+              <Link href={`/${locale}/bookmarks/`} className={TOP_BTN} aria-label={ui.bmTitle}>
+                <Bookmark size={15} aria-hidden="true" />
+                <span className="hidden sm:inline">{ui.bmTitle}</span>
+              </Link>
+            )}
+            <button type="button" onClick={() => setEditing((v) => !v)} className={cn(TOP_BTN, editing && "border-brand-primary bg-brand-primary text-white hover:text-white")} aria-pressed={editing} aria-label={editing ? ui.startEditDone : ui.startEditLayout}>
+              {editing ? <Check size={15} aria-hidden="true" /> : <LayoutGrid size={15} aria-hidden="true" />}
+              <span className="hidden sm:inline">{editing ? ui.startEditDone : ui.startEditLayout}</span>
+            </button>
             <button type="button" onClick={() => setCustomize(true)} className={TOP_BTN} aria-label={ui.startCustomize}>
               <SlidersHorizontal size={15} aria-hidden="true" />
               <span className="hidden sm:inline">{ui.startCustomize}</span>
@@ -161,22 +202,54 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
           </div>
         </div>
         <h1 className="sr-only">{ui.startTitle}</h1>
+        {mounted && editing && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl border border-brand-primary/30 bg-surface-card/90 px-3.5 py-2.5 shadow-xs backdrop-blur">
+            <p className="min-w-0 flex-1 text-[13px] leading-5 text-text-secondary">{ui.startEditing.replace("{mode}", modeLabel)}</p>
+            <div className="flex items-center gap-2">
+              <span className="text-[12.5px] font-medium text-text-secondary" id="start-cols">
+                {ui.startColumns}
+              </span>
+              <div className="flex rounded-lg bg-surface-section p-0.5" role="radiogroup" aria-labelledby="start-cols">
+                {([1, 2, 3, 4] as Cols[]).map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    role="radio"
+                    aria-checked={mode.cols === n}
+                    onClick={() => updateMode(mode.id, { cols: n })}
+                    className={cn(
+                      "h-7 min-w-8 rounded-md px-2 text-[12.5px] font-semibold tabular-nums transition-colors focus-visible:shadow-focus focus-visible:outline-none touch:h-9 touch:min-w-10",
+                      mode.cols === n ? "bg-surface-card text-text-primary shadow-xs" : "text-text-tertiary hover:text-text-primary",
+                    )}
+                  >
+                    {n}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
         {mounted && (
-          <div key={mode.id} className={cn("flex flex-col", !still && "animate-fade-in", compact ? "gap-5 pt-4" : "gap-8 pt-[6vh]")}>
-            {shown.map((w) => (
-              <div key={w.id}>{render(w.id)}</div>
-            ))}
-            {!shown.length && (
+          <div
+            key={mode.id}
+            style={mode.scale !== 100 ? { zoom: mode.scale / 100 } : undefined}
+            className={cn(!still && "animate-fade-in", compact ? "pt-4" : center ? "pt-4" : "pt-[6vh]", center && "my-auto pb-[8vh]", editing && "pb-24")}
+          >
+            <StartGrid mode={mode} editing={editing} ui={ui} render={render} gap={compact ? "gap-4" : "gap-x-6 gap-y-8"} onChange={(widgets) => updateMode(mode.id, { widgets })} />
+            {!shown.length && !editing && (
               <p className="py-16 text-center text-[14px] text-text-secondary">
-                <button type="button" className="font-medium text-brand-primary hover:underline" onClick={() => setCustomize(true)}>
-                  {ui.startCustomize}
+                <button type="button" className="font-medium text-brand-primary hover:underline" onClick={() => setEditing(true)}>
+                  {ui.startEditLayout}
                 </button>
               </p>
             )}
           </div>
         )}
       </div>
-      {(customize || seen.c) && <Customize open={customize} onClose={() => setCustomize(false)} prefs={prefs} mode={mode} ui={ui} locale={locale} />}
+      {(customize || seen.c) && <Customize open={customize} onClose={() => setCustomize(false)} onEditLayout={() => {
+            setCustomize(false);
+            setEditing(true);
+          }} prefs={prefs} mode={mode} ui={ui} locale={locale} />}
       {(manage || seen.m) && <ManageModes open={manage} onClose={() => setManage(false)} ui={ui} state={modes} locale={locale} />}
     </>
   );

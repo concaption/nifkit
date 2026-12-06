@@ -24,11 +24,21 @@ export type WidgetId =
   | "flashcards"
   | "news"
   | "radio";
+/** How wide a widget is in the grid: one column, two columns, or the whole row. */
+export type WidgetSize = "s" | "m" | "l";
+/** Where a widget shows: everywhere, only on wide screens (768 px and up) or only on narrow ones. */
+export type WidgetShow = "all" | "desktop" | "mobile";
+export type WidgetSlot = { id: WidgetId; on: boolean; size?: WidgetSize; show?: WidgetShow };
+/** Default width per widget (the hero widgets take the whole row). */
+export const DEFAULT_SIZE: Partial<Record<WidgetId, WidgetSize>> = { clock: "l", search: "l", shortcuts: "l", news: "m", favourites: "m", recent: "m" };
+export const sizeOf = (w: WidgetSlot): WidgetSize => w.size ?? DEFAULT_SIZE[w.id] ?? "s";
+const SIZES: WidgetSize[] = ["s", "m", "l"];
+const SHOWS: WidgetShow[] = ["all", "desktop", "mobile"];
 export type Engine = "duckduckgo" | "google" | "bing" | "brave" | "startpage";
 export type Target = "home" | "start" | "bookmarks" | "favourites" | "last" | "tool";
 
 export type StartPrefs = {
-  widgets: { id: WidgetId; on: boolean }[];
+  widgets: WidgetSlot[];
   engine: Engine;
   clock: "auto" | "12" | "24";
   icons: boolean;
@@ -97,7 +107,13 @@ export function hasSavedStart() {
 export function cleanWidgets(v: unknown): StartPrefs["widgets"] {
   const out: StartPrefs["widgets"] = [];
   if (Array.isArray(v))
-    for (const w of v) if (w && WIDGETS.includes(w.id) && !out.some((x) => x.id === w.id)) out.push({ id: w.id, on: !!w.on });
+    for (const w of v)
+      if (w && WIDGETS.includes(w.id) && !out.some((x) => x.id === w.id)) {
+        const slot: WidgetSlot = { id: w.id, on: !!w.on };
+        if (SIZES.includes(w.size)) slot.size = w.size;
+        if (SHOWS.includes(w.show) && w.show !== "all") slot.show = w.show;
+        out.push(slot);
+      }
   for (const d of DEFAULT_START.widgets) if (!out.some((x) => x.id === d.id)) out.push(d);
   return out;
 }

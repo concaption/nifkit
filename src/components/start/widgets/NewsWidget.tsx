@@ -113,7 +113,7 @@ export default function NewsWidget({ ui, locale, compact }: { ui: Ui; locale: st
       </Label>
       <div className={cn(CARD, compact ? "p-3" : "p-4", "space-y-3")}>
         {open && (
-          <div className="grid gap-2 rounded-xl border border-border bg-surface-section p-3 sm:grid-cols-2">
+          <div className="grid gap-2 rounded-xl border border-border bg-surface-section p-3 @xl:grid-cols-2">
             {SOURCES.map((x) => (
               <Switch key={x} size="sm" checked={prefs.on[x]} onChange={(v) => save({ ...prefs, on: { ...prefs.on, [x]: v } })} label={s[`src_${x}`]} />
             ))}

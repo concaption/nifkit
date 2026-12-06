@@ -3,17 +3,25 @@
 // Six built-ins (editable, resettable, not deletable) plus any number of custom modes (clone/rename/delete).
 // An optional schedule switches modes by time of day and weekday; a manual switch lasts until the next slot.
 import { useSyncExternalStore } from "react";
-import { CLASSIC_ON, MODES_KEY, WIDGETS, cleanWidgets, getStart, hasSavedStart, type WidgetId } from "@/lib/start";
+import { CLASSIC_ON, MODES_KEY, WIDGETS, cleanWidgets, getStart, hasSavedStart, type WidgetId, type WidgetSlot } from "@/lib/start";
+import { PALETTES, type PaletteId } from "@/lib/palettes";
 import { cleanLevels, type Levels } from "./sounds";
 import { PROFILES, cleanProfile, type Profile } from "./pomodoro";
 
 export type Bg = "plain" | "gradient" | "image" | "aurora" | "night";
 export type ClockStyle = "digital" | "analog" | "flip";
+/** Most columns the grid uses on a wide screen (fewer on smaller ones; always one on a phone). */
+export type Cols = 1 | 2 | 3 | 4;
+export type Cards = "solid" | "glass" | "outline" | "bare";
+export type Radius = "sharp" | "rounded" | "round";
+export type Accent = "site" | PaletteId;
+export type StartFont = "site" | "sans" | "serif" | "mono" | "rounded";
+export type Width = "auto" | "narrow" | "wide" | "full";
 export type BuiltinId = "minimal" | "focus" | "study" | "relax" | "night" | "dashboard";
 export const BUILTINS: BuiltinId[] = ["minimal", "focus", "study", "relax", "night", "dashboard"];
 
 export type ModeData = {
-  widgets: { id: WidgetId; on: boolean }[];
+  widgets: WidgetSlot[];
   bg: Bg;
   dim: number;
   density: "comfortable" | "compact";
@@ -25,6 +33,16 @@ export type ModeData = {
   night: boolean;
   /** Countdown in the tab title while the timer runs. */
   titleCountdown: boolean;
+  /** Layout: max columns, page width, vertical placement. */
+  cols: Cols;
+  width: Width;
+  valign: "top" | "center";
+  /** Look: card style, corners, accent colour (site = the site-wide choice), typeface and text scale (%). */
+  cards: Cards;
+  radius: Radius;
+  accent: Accent;
+  font: StartFont;
+  scale: number;
 };
 export type Mode = ModeData & { id: string; builtin?: BuiltinId; name?: string };
 export type Rule = { id: string; mode: string; days: number[]; at: string };
@@ -35,16 +53,20 @@ const order = (on: WidgetId[], first: WidgetId[] = on) => {
   return seen.map((id) => ({ id, on: on.includes(id) }));
 };
 
-const base: Omit<ModeData, "widgets"> = { bg: "plain", dim: 35, density: "comfortable", clockStyle: "digital", sound: {}, timer: PROFILES.focus, night: false, titleCountdown: true };
+/** Layout and look defaults; also what a custom mode saved before they existed gets. */
+export const LOOK_BASE = { cols: 1, width: "auto", valign: "top", cards: "solid", radius: "rounded", accent: "site", font: "site", scale: 100 } as const satisfies Pick<ModeData, "cols" | "width" | "valign" | "cards" | "radius" | "accent" | "font" | "scale">;
+const base: Omit<ModeData, "widgets"> = { bg: "plain", dim: 35, density: "comfortable", clockStyle: "digital", sound: {}, timer: PROFILES.focus, night: false, titleCountdown: true, ...LOOK_BASE };
 
 export const PRESET: Record<BuiltinId, ModeData> = {
-  minimal: { ...base, widgets: order(["clock", "search"]) },
+  minimal: { ...base, widgets: order(["clock", "search"]), valign: "center" },
   focus: {
     ...base,
     widgets: order(["clock", "onething", "pomodoro", "sounds", "todo", "shortcuts", "stats"]),
     bg: "gradient",
     density: "compact",
     sound: { brown: 30, rain: 15 },
+    cols: 2,
+    cards: "glass",
   },
   study: {
     ...base,
@@ -53,10 +75,12 @@ export const PRESET: Record<BuiltinId, ModeData> = {
     density: "compact",
     sound: { rain: 40, brown: 20 },
     timer: PROFILES.study,
+    cols: 2,
+    cards: "glass",
   },
-  relax: { ...base, widgets: order(["clock", "quote", "breathing", "sounds", "search"]), bg: "aurora", clockStyle: "flip", sound: { stream: 35, wind: 25 } },
-  night: { ...base, widgets: order(["clock", "sounds"]), bg: "night", clockStyle: "analog", sound: { brown: 35, ocean: 20 }, night: true, titleCountdown: false },
-  dashboard: { ...base, widgets: order(["clock", "search", "worldclocks", "news", "habits", "countdowns", "shortcuts", "radio", "favourites", "recent", "todo"]) },
+  relax: { ...base, widgets: order(["clock", "quote", "breathing", "sounds", "search"]), bg: "aurora", clockStyle: "flip", sound: { stream: 35, wind: 25 }, cards: "glass", valign: "center" },
+  night: { ...base, widgets: order(["clock", "sounds"]), bg: "night", clockStyle: "analog", sound: { brown: 35, ocean: 20 }, night: true, titleCountdown: false, valign: "center", cards: "bare" },
+  dashboard: { ...base, widgets: order(["clock", "search", "shortcuts", "worldclocks", "news", "todo", "habits", "countdowns", "radio", "favourites", "recent"]), cols: 3 },
 };
 
 /**
@@ -74,6 +98,9 @@ const V1_ON: Record<BuiltinId, WidgetId[]> = {
 };
 const onIds = (w: { id: WidgetId; on: boolean }[]) => w.filter((x) => x.on).map((x) => x.id);
 function upgradeLayout(b: BuiltinId, widgets: ModeData["widgets"]): ModeData["widgets"] {
+  // Phase 2 dashboard order, before the grid layout (2026-12-06) moved shortcuts and the to-do up.
+  if (b === "dashboard" && onIds(widgets).join() === "clock,search,worldclocks,news,habits,countdowns,shortcuts,radio,favourites,recent,todo" && !widgets.some((w) => w.size || w.show))
+    return PRESET.dashboard.widgets.map((w) => ({ ...w }));
   const cur = onIds(widgets);
   const v1 = V1_ON[b];
   const current = onIds(PRESET[b].widgets);
@@ -83,6 +110,8 @@ function upgradeLayout(b: BuiltinId, widgets: ModeData["widgets"]): ModeData["wi
 
 const BGS: Bg[] = ["plain", "gradient", "image", "aurora", "night"];
 const CLOCKS: ClockStyle[] = ["digital", "analog", "flip"];
+const pickOne = <T,>(v: unknown, list: readonly T[], fallback: T): T => (list.includes(v as T) ? (v as T) : fallback);
+const ACCENTS: Accent[] = ["site", ...PALETTES.map((p) => p.id)];
 
 function cleanData(v: Partial<ModeData> | undefined, fallback: ModeData): ModeData {
   return {
@@ -95,6 +124,14 @@ function cleanData(v: Partial<ModeData> | undefined, fallback: ModeData): ModeDa
     timer: v?.timer ? cleanProfile(v.timer) : fallback.timer,
     night: typeof v?.night === "boolean" ? v.night : fallback.night,
     titleCountdown: typeof v?.titleCountdown === "boolean" ? v.titleCountdown : fallback.titleCountdown,
+    cols: pickOne(v?.cols, [1, 2, 3, 4] as const, fallback.cols),
+    width: pickOne(v?.width, ["auto", "narrow", "wide", "full"] as const, fallback.width),
+    valign: pickOne(v?.valign, ["top", "center"] as const, fallback.valign),
+    cards: pickOne(v?.cards, ["solid", "glass", "outline", "bare"] as const, fallback.cards),
+    radius: pickOne(v?.radius, ["sharp", "rounded", "round"] as const, fallback.radius),
+    accent: pickOne(v?.accent, ACCENTS, fallback.accent),
+    font: pickOne(v?.font, ["site", "sans", "serif", "mono", "rounded"] as const, fallback.font),
+    scale: Number.isFinite(v?.scale) ? Math.max(80, Math.min(140, Math.round(Number(v!.scale) / 5) * 5)) : fallback.scale,
   };
 }
 
@@ -120,7 +157,8 @@ function parse(raw: unknown): ModesState {
     for (const m of r.modes.slice(0, 40)) {
       if (!m || typeof m.id !== "string" || modes.some((x) => x.id === m.id)) continue;
       const b = BUILTINS.includes(m.builtin as BuiltinId) ? (m.builtin as BuiltinId) : undefined;
-      const data = cleanData(m, b ? PRESET[b] : PRESET.dashboard);
+      // A custom mode saved before the grid existed keeps its one-column look.
+      const data = cleanData(m, b ? PRESET[b] : { ...PRESET.dashboard, ...LOOK_BASE });
       if (b) data.widgets = upgradeLayout(b, data.widgets);
       modes.push({ id: m.id, ...(b ? { builtin: b } : {}), ...(typeof m.name === "string" ? { name: m.name.slice(0, 40) } : {}), ...data });
     }
@@ -258,4 +296,27 @@ export function applySchedule(now = new Date()) {
   if (!cur || cur.slot === s.slot) return;
   const ok = s.modes.some((m) => m.id === cur.rule.mode);
   save({ ...s, slot: cur.slot, active: ok ? cur.rule.mode : s.active });
+}
+
+/** A mode as a shareable JSON file (layout, look, sound and timer; nothing personal). */
+export function exportMode(m: Mode): string {
+  const { id: _id, builtin: _b, ...data } = m;
+  void _id;
+  void _b;
+  return JSON.stringify({ nifkit: "start-mode", v: 1, ...data, name: m.name }, null, 2);
+}
+/** Read a file made by exportMode into a new custom mode and switch to it. Returns its id, or null if the file is not one. */
+export function importMode(text: string, fallbackName: string): string | null {
+  let raw: Partial<ModeData> & { nifkit?: string; name?: unknown };
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (!raw || raw.nifkit !== "start-mode" || !Array.isArray(raw.widgets)) return null;
+  const s = getModes();
+  const name = (typeof raw.name === "string" && raw.name.trim() ? raw.name.trim() : fallbackName).slice(0, 40);
+  const m: Mode = { id: newModeId(), name, ...cleanData(raw, { ...PRESET.dashboard, ...LOOK_BASE }) };
+  save({ ...s, modes: [...s.modes, m], active: m.id });
+  return m.id;
 }

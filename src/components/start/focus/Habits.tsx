@@ -91,7 +91,7 @@ export default function Habits({ s, locale, full = false }: { s: S; locale: stri
   const { habits, done } = data;
 
   return (
-    <div className="space-y-3">
+    <div className="@container space-y-3">
       {(habits.length > 0 || full) && (
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1">
@@ -196,7 +196,7 @@ export default function Habits({ s, locale, full = false }: { s: S; locale: stri
         </div>
       )}
       {full && habits.length > 0 && (
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid gap-2 @xl:grid-cols-2">
           {habits.map((h) => {
             const st = habitStats(h, done.get(h.id), today);
             const set = done.get(h.id);

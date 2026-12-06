@@ -161,12 +161,12 @@ export default function Pomodoro({
   const roundNo = st.phase === "focus" ? st.round + 1 : st.phase === "long" ? cycle : st.round;
 
   return (
-    <div className={cn("space-y-4", compact && "space-y-3")}>
+    <div className={cn("@container space-y-4", compact && "space-y-3")}>
       <div className="flex justify-center">
         <Segmented value={st.phase} onChange={(p) => setPhase(p)} label={s.phase} size={compact ? "sm" : "md"} options={PHASES.map((p) => ({ value: p, label: s[p] }))} />
       </div>
       <div className="flex justify-center">
-        <div className={cn("relative grid place-items-center", compact ? "h-44 w-44" : "h-60 w-60 sm:h-64 sm:w-64")}>
+        <div className={cn("relative grid place-items-center", compact ? "h-44 w-44" : "h-60 w-60 @xl:h-64 @xl:w-64")}>
           <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
             <circle cx="50" cy="50" r={R} fill="none" strokeWidth="3" className="stroke-border" />
             <circle cx="50" cy="50" r={R} fill="none" strokeWidth="3" strokeLinecap="round" className={st.phase === "focus" ? "stroke-brand-primary" : "stroke-semantic-success"} strokeDasharray={C} strokeDashoffset={C * (1 - Math.min(1, Math.max(0, frac)))} />
@@ -213,13 +213,13 @@ export default function Pomodoro({
       />
       {open && (
         <div className="space-y-3 rounded-xl border border-border bg-surface-section p-3">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 @xl:grid-cols-4">
             <NumberField label={s.focusMin} value={st.profile.focus} onChange={(v) => v && prof({ focus: v })} min={1} max={240} />
             <NumberField label={s.shortMin} value={st.profile.short} onChange={(v) => v && prof({ short: v })} min={1} max={120} />
             <NumberField label={s.longMin} value={st.profile.long} onChange={(v) => v && prof({ long: v })} min={1} max={180} />
             <NumberField label={s.every} value={st.profile.every} onChange={(v) => v && prof({ every: v })} min={1} max={12} />
           </div>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-2 @xl:grid-cols-2">
             <Switch size="sm" checked={st.autoBreak} onChange={(v) => patchTimer({ autoBreak: v })} label={s.autoBreak} />
             <Switch size="sm" checked={st.autoFocus} onChange={(v) => patchTimer({ autoFocus: v })} label={s.autoFocus} />
             <Switch size="sm" checked={st.sound} onChange={(v) => (getCtx(), patchTimer({ sound: v }))} label={s.chime} />
