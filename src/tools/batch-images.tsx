@@ -7,10 +7,10 @@ import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
-import { Check, ColorField, ErrorText, Field, MoreOptions, Panel, Stat, Stats, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, ColorField, DataTable, ErrorText, Field, MoreOptions, Panel, Stat, Stats, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
 import { buildZip } from "./_files/archive";
 import { dirOf, tick, type Entry } from "./_files/entries";
-import { FolderDrop, Progress, TableBox, td } from "./_files/ui";
+import { FolderDrop, Progress } from "./_files/ui";
 import { sampleImages } from "./_files/sample";
 import { decodeImage } from "./_files/image";
 
@@ -252,39 +252,53 @@ export default function BatchImages({ t, c }: ToolProps) {
       )}
 
       {items.length > 0 && (
-        <TableBox className="max-h-[32rem]">
-          <table className="w-full">
-            <tbody className="divide-y divide-border">
-              {items.slice(0, 1000).map((e, i) => {
+        <DataTable
+          dense
+          hideHeader
+          maxHeight="32rem"
+          rows={items.slice(0, 1000)}
+          columns={[
+            {
+              key: "file",
+              header: "",
+              className: "max-w-0 w-full",
+              render: (e, i) => {
                 const r = results[i];
                 return (
-                  <tr key={i}>
-                    <td className={`${td} max-w-0`}>
-                      <div className="truncate font-medium" dir="auto" title={e.path}>
-                        {r && "blob" in r ? r.name : e.path}
-                      </div>
-                      <div className="text-xs text-text-secondary tabular-nums">
-                        {formatBytes(e.file.size)}
-                        {r && "blob" in r && ` → ${formatBytes(r.blob.size)} · ${r.ow}×${r.oh} → ${r.w}×${r.h}`}
-                        {r && "error" in r && <span className="text-semantic-error"> · {r.error}</span>}
-                      </div>
-                    </td>
-                    <td className="w-24 px-2">
-                      <div className="flex justify-end gap-1">
-                        <IconButton label={c.download} variant="secondary" size="sm" disabled={!r || !("blob" in r)} onClick={() => r && "blob" in r && download(r.blob, r.name.split("/").pop()!)}>
-                          <Download aria-hidden="true" />
-                        </IconButton>
-                        <IconButton label={c.remove} variant="danger" size="sm" disabled={progress !== null} onClick={() => (setItems(items.filter((_, j) => j !== i)), setResults([]))}>
-                          <X aria-hidden="true" />
-                        </IconButton>
-                      </div>
-                    </td>
-                  </tr>
+                  <>
+                    <div className="truncate font-medium" dir="auto" title={e.path}>
+                      {r && "blob" in r ? r.name : e.path}
+                    </div>
+                    <div className="text-xs text-text-secondary tabular-nums">
+                      {formatBytes(e.file.size)}
+                      {r && "blob" in r && ` → ${formatBytes(r.blob.size)} · ${r.ow}×${r.oh} → ${r.w}×${r.h}`}
+                      {r && "error" in r && <span className="text-semantic-error"> · {r.error}</span>}
+                    </div>
+                  </>
                 );
-              })}
-            </tbody>
-          </table>
-        </TableBox>
+              },
+            },
+            {
+              key: "act",
+              header: "",
+              width: "6rem",
+              className: "px-2",
+              render: (_, i) => {
+                const r = results[i];
+                return (
+                  <div className="flex justify-end gap-1">
+                    <IconButton label={c.download} variant="secondary" size="sm" disabled={!r || !("blob" in r)} onClick={() => r && "blob" in r && download(r.blob, r.name.split("/").pop()!)}>
+                      <Download aria-hidden="true" />
+                    </IconButton>
+                    <IconButton label={c.remove} variant="danger" size="sm" disabled={progress !== null} onClick={() => (setItems(items.filter((_, j) => j !== i)), setResults([]))}>
+                      <X aria-hidden="true" />
+                    </IconButton>
+                  </div>
+                );
+              },
+            },
+          ]}
+        />
       )}
     </div>
   );

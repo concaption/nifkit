@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Select } from "@/components/ui/Select";
-import { CopyButton, ErrorText, Panel, fmt, type ToolProps } from "./kit";
+import { CopyButton, DataTable, ErrorText, Panel, fmt, type ToolProps } from "./kit";
 import { LookupBar, answeredBy } from "./_network/ui";
 import { RCODES, cleanDomain, resolve, typeName, txtValue, validDomain, type Answer, type DohResult } from "./_network/doh";
 import { parseIp, reverseName } from "./_network/ip";
@@ -117,32 +117,20 @@ export default function DnsLookup({ t, c }: ToolProps) {
                 {r.error && <ErrorText msg={fmt(t.failed, { m: r.error })} className="mt-0" />}
                 {!r.error && answers.length === 0 && <p className="text-sm text-text-tertiary">{t.none}</p>}
                 {answers.length > 0 && (
-                  <div className="overflow-auto">
-                    <table className="w-full text-sm">
-                      <thead className="text-xs text-text-secondary">
-                        <tr>
-                          <th className="py-1 pe-3 text-start font-medium">{t.name}</th>
-                          <th className="py-1 pe-3 text-start font-medium">{t.type}</th>
-                          <th className="py-1 pe-3 text-start font-medium">{t.ttl}</th>
-                          <th className="py-1 text-start font-medium">{t.value}</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-border">
-                        {answers.map((a, i) => (
-                          <tr key={i} className="align-top">
-                            <td className="py-1.5 pe-3 font-mono text-[13px] text-text-secondary [overflow-wrap:anywhere]" dir="ltr">
-                              {a.name.replace(/\.$/, "")}
-                            </td>
-                            <td className="py-1.5 pe-3 font-mono text-[13px]">{typeName(a.type)}</td>
-                            <td className="py-1.5 pe-3 font-mono text-[13px] text-text-secondary">{a.TTL}</td>
-                            <td className="whitespace-pre-wrap py-1.5 font-mono text-[13px] text-text-primary [overflow-wrap:anywhere]" dir="ltr">
-                              {pretty(a, t)}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                  <DataTable
+                    dense
+                    framed={false}
+                    maxHeight={null}
+                    caption={t.value}
+                    className="rounded-xl border border-border"
+                    rows={answers}
+                    columns={[
+                      { key: "name", header: t.name, mono: true, wrap: true, className: "text-text-secondary", render: (a) => a.name.replace(/\.$/, "") },
+                      { key: "type", header: t.type, mono: true, render: (a) => typeName(a.type) },
+                      { key: "ttl", header: t.ttl, mono: true, className: "text-text-secondary", render: (a) => a.TTL },
+                      { key: "value", header: t.value, mono: true, wrap: true, className: "whitespace-pre-wrap", render: (a) => pretty(a, t) },
+                    ]}
+                  />
                 )}
               </Panel>
             );

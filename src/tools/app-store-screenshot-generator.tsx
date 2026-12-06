@@ -5,7 +5,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { ArrowDown, ArrowUp, Archive, Download, ImagePlus, Trash2 } from "@/components/icons";
-import { Check, Controls, ErrorText, FileDrop, MoreOptions, baseName, download, fmt, type ToolProps } from "./kit";
+import { Check, Controls, ErrorText, FileDrop, MoreOptions, baseName, download, fmt, type ToolProps, useRecordFiles } from "./kit";
 import { CHECKER, IMG_ACCEPT } from "./_mockups/Shell";
 import { Chips, Range, Swatches } from "./_mockups/ui";
 import { encodePng, loadImage } from "./_mockups/canvas";
@@ -54,6 +54,8 @@ export default function AppStoreScreenshotGenerator({ t, c }: ToolProps) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const picker = useRef<HTMLInputElement>(null);
+  // FileDrop restores after a reload; "Add screens" only records.
+  const record = useRecordFiles();
   const [dir, setDir] = useState<"ltr" | "rtl">("ltr");
   useEffect(() => setDir(document.documentElement.dir === "rtl" ? "rtl" : "ltr"), []);
 
@@ -195,7 +197,7 @@ export default function AppStoreScreenshotGenerator({ t, c }: ToolProps) {
                 <ImagePlus size={15} aria-hidden="true" />
                 {t.addScreens}
               </Button>
-              <input ref={picker} type="file" accept={IMG_ACCEPT} multiple hidden onChange={(e) => (add(Array.from(e.target.files ?? [])), (e.target.value = ""))} />
+              <input ref={picker} type="file" accept={IMG_ACCEPT} multiple hidden onChange={(e) => (add(record(e.target.files)), (e.target.value = ""))} />
             </div>
           </Controls>
         </div>

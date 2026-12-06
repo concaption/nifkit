@@ -42,6 +42,13 @@ export interface RangeSliderProps extends SliderBase {
  * the right, dragging follows, and Left/Right arrows follow reading direction.
  * The direction is read from the track's computed style, so an LTR island
  * inside an RTL page stays LTR.
+ *
+ * Labelled (2026-12-06): with a `label`, the value sits at the end of the
+ * label row and the bubble only shows while dragging or focused (floating,
+ * no reserved space), and the track is 42px tall like Input, Select and
+ * NumberField. So a labelled slider is exactly label + field tall and lines
+ * up in a control row whether the row aligns its items at the top or the
+ * bottom. Without a label the bubble keeps its reserved space above the track.
  */
 export function Slider({ value, onChange, onChangeEnd, thumbLabel = 'Value', ...rest }: SliderProps) {
   return (
@@ -149,14 +156,35 @@ function SliderCore({
   const isRange = values.length > 1
   const start = isRange ? pct(values[0]) : 0
   const end = pct(values[values.length - 1])
+  // Labelled: value in the label row, bubble only while active, field-height track (see the doc comment).
+  const inline = !!label && showValue
 
   return (
-    <div className={cn('flex w-full min-w-0 flex-col gap-2', disabled && 'cursor-not-allowed opacity-50', className)}>
-      {label && <span id={labelId} className="text-sm font-medium text-text-primary">{label}</span>}
+    <div className={cn('flex w-full min-w-0 flex-col', !label && 'gap-2', disabled && 'cursor-not-allowed opacity-50', className)}>
+      {label && (
+        <div className="mb-1.5 flex min-w-0 items-baseline justify-between gap-3">
+          <span id={labelId} className="min-w-0 text-sm font-medium text-text-primary">{label}</span>
+          {inline && (
+            <span aria-hidden="true" dir="ltr" className="shrink-0 whitespace-nowrap text-sm tabular-nums text-text-secondary">
+              {values.map((v, i) => (
+                <span key={i}>
+                  {i > 0 && ' – '}
+                  {fmt(v)}
+                </span>
+              ))}
+            </span>
+          )}
+        </div>
+      )}
       <div
         ref={trackRef}
         onPointerDown={onTrackDown}
-        className={cn('group/slider relative h-8 w-full touch-none select-none', showValue && 'mt-8', !disabled && 'cursor-pointer')}
+        className={cn(
+          'group/slider relative w-full touch-none select-none',
+          label ? 'h-[42px] touch:h-11' : 'h-8',
+          showValue && !label && 'mt-8',
+          !disabled && 'cursor-pointer',
+        )}
       >
         <span aria-hidden="true" className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-surface-elevated shadow-[inset_0_1px_1px_rgb(0_0_0/0.08)] transition-colors group-hover/slider:bg-border" />
         <span
@@ -203,6 +231,9 @@ function SliderCore({
                   // wide value never pokes past a narrow (390 px) page.
                   pct(v) > 85 ? 'end-[-2px]' : pct(v) < 15 ? 'start-[-2px]' : 'left-1/2 -translate-x-1/2',
                   active === i && '-translate-y-0.5 shadow-md',
+                  // Labelled sliders show the value in the label row; the bubble floats only while active.
+                  inline && 'z-30 transition-[transform,box-shadow,opacity]',
+                  inline && active !== i && 'opacity-0',
                 )}
               >
                 {fmt(v)}

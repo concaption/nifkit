@@ -2,22 +2,13 @@
 // Small UI pieces shared by the design pack.
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { CopyButton, DownloadButton, PaneHeader, type Common } from "../kit";
+import { ColorField as KitColorField, CopyButton, DownloadButton, PaneHeader, type Common } from "../kit";
 import { hex6, parseColor } from "./color";
 import { fileBitmap as sharedFileBitmap } from "../kit-image";
 
-/** Colour swatch picker + free text (accepts any format parseColor understands). */
+/** Colour swatch picker + free text (kit ColorField `acceptCss`, parsed with this pack's parseColor). */
 export function ColorField({ label, value, onChange, className }: { label: string; value: string; onChange: (v: string) => void; className?: string }) {
-  const col = parseColor(value);
-  return (
-    <div className={cn("min-w-0", className)}>
-      <span className="label">{label}</span>
-      <div className="flex gap-2">
-        <input type="color" aria-label={label} className="color-input w-12 shrink-0" value={hex6(col)} onChange={(e) => onChange(e.target.value)} />
-        <input className={cn("field min-w-0 font-mono", !col && "border-semantic-error")} dir="ltr" value={value} onChange={(e) => onChange(e.target.value)} aria-label={label} aria-invalid={!col} spellCheck={false} />
-      </div>
-    </div>
-  );
+  return <KitColorField acceptCss parse={(v) => { const c = parseColor(v); return c ? hex6(c) : null; }} label={label} value={value} onChange={onChange} className={className} />;
 }
 
 /** Compact colour swatch button (picker only). */

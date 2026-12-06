@@ -6,7 +6,7 @@ import { Download, FolderOpen, X } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
-import { Controls, FileDrop, MoreOptions, baseName, download, fmt, formatBytes, type Common } from "../kit";
+import { Controls, FileDrop, MoreOptions, baseName, download, fmt, formatBytes, type Common, fmtCount } from "../kit";
 import { usePasteImages, useObjectUrl } from "./hooks";
 import { EXT, imageFiles, yieldUI, zipBlobs } from "./img";
 import { IMAGE_ACCEPT, dropHint, samples, type T } from "./ui";
@@ -172,7 +172,7 @@ export default function BatchZip({
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm text-text-secondary tabular-nums" aria-live="polite">
-              {busy ? `${c.processing} ${done} / ${items.length}` : `${items.length > 1 ? `${fmt(t.files, { n: items.length })} · ` : ""}${formatBytes(totalIn)}${outs.length ? ` → ${formatBytes(totalOut)}` : ""}`}
+              {busy ? `${c.processing} ${done} / ${items.length}` : `${items.length > 1 ? `${fmtCount({ ...c, filesCount_other: t.files }, "filesCount", items.length)} · ` : ""}${formatBytes(totalIn)}${outs.length ? ` → ${formatBytes(totalOut)}` : ""}`}
             </span>
             <div className="flex flex-wrap gap-2">
               <Button size="sm" variant="secondary" disabled={busy} onClick={() => setItems([])}>

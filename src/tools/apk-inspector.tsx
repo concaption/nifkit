@@ -4,9 +4,9 @@ import type JSZip from "jszip";
 import { Badge } from "@/components/ui/Badge";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Tabs } from "@/components/ui/Tabs";
-import { DownloadButton, ErrorText, FileDrop, Panel, Stat, Stats, baseName, fmt, formatBytes, type ToolProps } from "./kit";
+import { DataTable, DownloadButton, ErrorText, FileDrop, Panel, Stat, Stats, baseName, fmt, formatBytes, type ToolProps } from "./kit";
 import { all, attr, decodeAxml, toXml, type XNode } from "./_files-2/axml";
-import { FileLine, KV, TableBox, td, th } from "./_files-2/ui";
+import { FileLine, KV } from "./_files-2/ui";
 
 const DANGEROUS = new Set(
   "CAMERA RECORD_AUDIO ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION ACCESS_BACKGROUND_LOCATION READ_CONTACTS WRITE_CONTACTS GET_ACCOUNTS READ_CALENDAR WRITE_CALENDAR READ_PHONE_STATE READ_PHONE_NUMBERS CALL_PHONE READ_CALL_LOG WRITE_CALL_LOG ADD_VOICEMAIL USE_SIP PROCESS_OUTGOING_CALLS ANSWER_PHONE_CALLS BODY_SENSORS BODY_SENSORS_BACKGROUND SEND_SMS RECEIVE_SMS READ_SMS RECEIVE_WAP_PUSH RECEIVE_MMS READ_EXTERNAL_STORAGE WRITE_EXTERNAL_STORAGE READ_MEDIA_IMAGES READ_MEDIA_VIDEO READ_MEDIA_AUDIO READ_MEDIA_VISUAL_USER_SELECTED ACTIVITY_RECOGNITION ACCESS_MEDIA_LOCATION BLUETOOTH_SCAN BLUETOOTH_CONNECT BLUETOOTH_ADVERTISE NEARBY_WIFI_DEVICES UWB_RANGING POST_NOTIFICATIONS".split(" "),
@@ -196,49 +196,38 @@ export default function ApkInspector({ t, c }: ToolProps) {
             </div>
           )}
           {tab === "perms" && (
-            <TableBox>
-              <thead>
-                <tr>
-                  <th className={th}>{t.permission}</th>
-                  <th className={th}>{t.level}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {d.perms.map((p) => {
-                  const lv = permLevel(p.name);
-                  return (
-                    <tr key={p.name}>
-                      <td className={`${td} break-all font-mono text-[13px]`} dir="ltr">{p.name}{p.max ? ` (max SDK ${p.max})` : ""}</td>
-                      <td className={td}>
-                        <Badge variant={lv === "danger" ? "error" : lv === "special" ? "warning" : "default"}>{lv === "danger" ? t.dangerous : lv === "special" ? t.special : t.normal}</Badge>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </TableBox>
+            <DataTable
+              dense
+              maxHeight="520px"
+              caption={t.permission}
+              rows={d.perms}
+              rowKey={(p) => p.name}
+              columns={[
+                { key: "name", header: t.permission, mono: true, wrap: true, render: (p) => `${p.name}${p.max ? ` (max SDK ${p.max})` : ""}` },
+                {
+                  key: "level",
+                  header: t.level,
+                  render: (p) => {
+                    const lv = permLevel(p.name);
+                    return <Badge variant={lv === "danger" ? "error" : lv === "special" ? "warning" : "default"}>{lv === "danger" ? t.dangerous : lv === "special" ? t.special : t.normal}</Badge>;
+                  },
+                },
+              ]}
+            />
           )}
           {tab === "comps" && (
-            <TableBox>
-              <thead>
-                <tr>
-                  <th className={th}>{t.type}</th>
-                  <th className={th}>{t.name}</th>
-                  <th className={th}>{t.exported}</th>
-                  <th className={th}>{t.intents}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {d.comps.map((x, i) => (
-                  <tr key={i}>
-                    <td className={`${td} whitespace-nowrap`}>{x.kind}{x.launcher && <Badge variant="brand" className="ms-2">{t.launcherBadge}</Badge>}</td>
-                    <td className={`${td} break-all font-mono text-[13px]`} dir="ltr">{x.name}</td>
-                    <td className={td}>{x.exported}</td>
-                    <td className={`${td} break-all font-mono text-xs text-text-tertiary`} dir="ltr">{x.actions.join(", ")}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableBox>
+            <DataTable
+              dense
+              maxHeight="520px"
+              caption={t.type}
+              rows={d.comps}
+              columns={[
+                { key: "kind", header: t.type, render: (x) => <>{x.kind}{x.launcher && <Badge variant="brand" className="ms-2">{t.launcherBadge}</Badge>}</> },
+                { key: "name", header: t.name, mono: true, wrap: true, render: (x) => x.name },
+                { key: "exp", header: t.exported, render: (x) => x.exported },
+                { key: "intents", header: t.intents, mono: true, wrap: true, className: "text-xs text-text-tertiary", render: (x) => x.actions.join(", ") },
+              ]}
+            />
           )}
           {tab === "manifest" && (
             <div className="space-y-2">
@@ -249,24 +238,18 @@ export default function ApkInspector({ t, c }: ToolProps) {
           {tab === "files" && (
             <div className="space-y-3">
               <SearchInput value={q} onChange={setQ} placeholder={t.search} ariaLabel={t.search} />
-              <TableBox>
-                <thead>
-                  <tr>
-                    <th className={th}>{t.path}</th>
-                    <th className={`${th} text-end`}>{t.size}</th>
-                    <th className={`${th} text-end`}>{t.compressed}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {files.slice(0, 3000).map((f) => (
-                    <tr key={f.path}>
-                      <td className={`${td} break-all font-mono text-[13px]`} dir="ltr">{f.path}</td>
-                      <td className={`${td} whitespace-nowrap text-end tabular-nums`} dir="ltr">{formatBytes(f.size)}</td>
-                      <td className={`${td} whitespace-nowrap text-end tabular-nums text-text-secondary`} dir="ltr">{formatBytes(f.csize)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </TableBox>
+              <DataTable
+                dense
+                maxHeight="520px"
+                caption={t.path}
+                rows={files.slice(0, 3000)}
+                rowKey={(f) => f.path}
+                columns={[
+                  { key: "path", header: t.path, mono: true, wrap: true, render: (f) => f.path },
+                  { key: "size", header: t.size, numeric: true, render: (f) => formatBytes(f.size) },
+                  { key: "csize", header: t.compressed, numeric: true, className: "text-text-secondary", render: (f) => formatBytes(f.csize) },
+                ]}
+              />
             </div>
           )}
         </>

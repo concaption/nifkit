@@ -6,6 +6,7 @@
 import { intlLocale } from "@/lib/i18n";
 import { useSyncExternalStore } from "react";
 import { KEYS, getPrefs } from "@/lib/prefs";
+import { fileBitmap } from "@/lib/image-bitmap";
 
 export type RecentFile = { id: string; name: string; size: number; type: string; tool: string; at: number; thumb?: string; stored?: boolean };
 
@@ -58,7 +59,7 @@ function write(list: RecentFile[]) {
 async function thumbOf(f: File): Promise<string | undefined> {
   if (!f.type.startsWith("image/") || f.size > 40 * 1024 * 1024) return;
   try {
-    const bmp = await createImageBitmap(f);
+    const bmp = await fileBitmap(f, { fallbackSize: 96 });
     const s = 96 / Math.max(bmp.width, bmp.height);
     const c = document.createElement("canvas");
     c.width = Math.max(1, Math.round(bmp.width * s));
@@ -177,10 +178,11 @@ export function accepts(accept: string | undefined, r: Pick<RecentFile, "name" |
   });
 }
 
-/** Format bytes for display, e.g. 1.2 MB. */
+/** Format bytes for display, e.g. 1.2 MB. On RTL pages it is wrapped in LTR isolates so it never reads "MB 1.2". */
 export function fmtBytes(n: number, locale?: string) {
   const u = ["B", "KB", "MB", "GB"];
   let i = 0;
   while (n >= 1024 && i < u.length - 1) (n /= 1024), i++;
-  return `${new Intl.NumberFormat(locale && intlLocale(locale), { maximumFractionDigits: i ? 1 : 0 }).format(n)} ${u[i]}`;
+  const out = `${new Intl.NumberFormat(locale && intlLocale(locale), { maximumFractionDigits: i ? 1 : 0 }).format(n)} ${u[i]}`;
+  return typeof document !== "undefined" && document.documentElement.dir === "rtl" ? `\u2066${out}\u2069` : out;
 }

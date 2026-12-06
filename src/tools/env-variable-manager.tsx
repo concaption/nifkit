@@ -2,8 +2,7 @@
 import { useMemo, useState } from "react";
 import { Eye, EyeOff } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
-import { cn } from "@/lib/utils";
-import { Check, FileDrop, Output, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Check, DataTable, FileDrop, Output, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { envLine, parseEnv } from "./_devops/env";
 import { Rows, Section } from "./_devops/ui";
 
@@ -126,35 +125,35 @@ export default function EnvVariableManager({ t, c }: ToolProps) {
             {mask ? t.reveal : t.hide}
           </Button>
         </div>
-        <div className="overflow-auto">
-          <table className="w-full min-w-[32rem] text-sm">
-            <thead>
-              <tr className="text-xs text-text-tertiary">
-                <th className="pb-2 pe-3 text-start font-medium">{t.key}</th>
-                {files.map((f, i) => (
-                  <th key={i} className="pb-2 pe-3 text-start font-mono font-medium" dir="ltr">
-                    {f.name}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {shown.map((r) => (
-                <tr key={r.key} className="border-t border-border align-top">
-                  <td className="py-1.5 pe-3 font-mono text-[13px] text-text-primary" dir="ltr" title={data.comments.get(r.key)}>
-                    {r.key}
-                  </td>
-                  {r.vals.map((v, i) => (
-                    <td key={i} className={cn("max-w-[14rem] break-all py-1.5 pe-3 font-mono text-[12px]", v === null ? "text-semantic-error" : r.diff ? "text-semantic-warning" : "text-text-secondary")} dir="ltr">
-                      {v === null ? t.missingCell : v === "" ? <span className="text-text-tertiary">{t.emptyCell}</span> : maskV(v)}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {!shown.length && <p className="py-3 text-sm text-text-tertiary">{t.nothing}</p>}
-        </div>
+        <DataTable
+          dense
+          framed={false}
+          maxHeight={null}
+          caption={t.key}
+          className="rounded-xl border border-border"
+          rows={shown}
+          rowKey={(r) => r.key}
+          empty={t.nothing}
+          cellClassName={(r, _col, _i, j) => {
+            if (j === 0) return undefined;
+            const v = r.vals[j - 1];
+            return v === null ? "text-semantic-error" : r.diff ? "text-semantic-warning" : "text-text-secondary";
+          }}
+          columns={[
+            { key: "key", header: t.key, mono: true, render: (r) => <span title={data.comments.get(r.key)}>{r.key}</span> },
+            ...files.map((f, i) => ({
+              key: `f${i}`,
+              header: <span dir="ltr" className="font-mono">{f.name}</span>,
+              mono: true,
+              wrap: true,
+              className: "max-w-[14rem] text-xs",
+              render: (r: (typeof shown)[number]) => {
+                const v = r.vals[i];
+                return v === null ? t.missingCell : v === "" ? <span className="text-text-tertiary">{t.emptyCell}</span> : maskV(v);
+              },
+            })),
+          ]}
+        />
       </div>
 
       <Section title={t.merged}>

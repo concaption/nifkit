@@ -3,6 +3,7 @@
 // and a result-card PNG.
 import { useRef, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { ProgressBar } from "../kit";
 
 /** One statement with an agree/disagree scale (1..points). Buttons in a radiogroup, keyboard friendly. */
 export function Likert({ n, text, value, onChange, labels, points }: { n: number; text: ReactNode; value: number | undefined; onChange: (v: number) => void; labels: string[]; points: number }) {
@@ -58,21 +59,9 @@ export function Likert({ n, text, value, onChange, labels, points }: { n: number
   );
 }
 
-/** Progress bar for a questionnaire. */
+/** Progress bar for a questionnaire (kit ProgressBar, "done / total"). */
 export function Progress({ done, total, label }: { done: number; total: number; label: string }) {
-  return (
-    <div className="space-y-1">
-      <div className="flex justify-between text-xs text-text-secondary">
-        <span>{label}</span>
-        <span className="tabular-nums">
-          {done} / {total}
-        </span>
-      </div>
-      <div className="h-2 overflow-hidden rounded-full bg-surface-section" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label={label}>
-        <div className="h-full rounded-full bg-brand-primary transition-[width] duration-300" style={{ width: `${total ? (done / total) * 100 : 0}%` }} />
-      </div>
-    </div>
-  );
+  return <ProgressBar value={done} max={total} label={label} showValue="count" />;
 }
 
 /** Standard normal CDF (Abramowitz-Stegun 7.1.26), for approximate percentiles. */

@@ -4,7 +4,7 @@ import { Eye, EyeOff, FilePlus, FolderOpen, Sparkles, Upload } from "@/component
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils";
-import { ProgressBar, Stats as KitStats, type Common } from "../kit";
+import { ProgressBar, Stats as KitStats, type Common, useRecordFiles } from "../kit";
 import { entriesFromDrop, entriesFromInput, type Entry } from "./entries";
 
 /**
@@ -41,6 +41,9 @@ export function FolderDrop({
   const folder = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const [loading, setLoading] = useState(false);
+  // Recent files and reload-restore, as FileDrop does (folder paths are not kept: restored files come back flat).
+  const record = useRecordFiles({ accept, multiple, restore: (fs) => onEntries(fs.map((file) => ({ file, path: file.name }))) });
+  const recordEntries = (list: Entry[]) => (record(list.map((x) => x.file)), list);
   const dirProps = { webkitdirectory: "", directory: "" } as Record<string, string>;
   const stop = (e: React.MouseEvent) => e.stopPropagation();
   return (
@@ -60,7 +63,7 @@ export function FolderDrop({
         setOver(false);
         onBusy?.(true);
         entriesFromDrop(e.dataTransfer)
-          .then((list) => list.length && onEntries(multiple ? list : list.slice(0, 1)))
+          .then((list) => list.length && onEntries(recordEntries(multiple ? list : list.slice(0, 1))))
           .finally(() => onBusy?.(false));
       }}
       className={cn(
@@ -119,7 +122,7 @@ export function FolderDrop({
         multiple={multiple}
         onChange={(e) => {
           const list = entriesFromInput(e.target.files);
-          if (list.length) onEntries(list);
+          if (list.length) onEntries(recordEntries(list));
           e.target.value = "";
         }}
       />
@@ -132,7 +135,7 @@ export function FolderDrop({
           {...dirProps}
           onChange={(e) => {
             const list = entriesFromInput(e.target.files);
-            if (list.length) onEntries(list);
+            if (list.length) onEntries(recordEntries(list));
             e.target.value = "";
           }}
         />

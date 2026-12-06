@@ -4,15 +4,16 @@ import { ChevronRight, File as FileIcon, Folder, FolderOpen } from "@/components
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
-import { ErrorText, FileDrop, Panel, formatBytes, fmt, type ToolProps, ProgressBar, EmptyState } from "./kit";
+import { DataTable, ErrorText, FileDrop, Panel, formatBytes, fmt, type ToolProps, ProgressBar, EmptyState } from "./kit";
 import { withImpliedDirs, type ArcEntry } from "./_files/archive";
 import { ArchivePreview } from "./_files/ArchivePreview";
 import { ARCHIVE_ACCEPT, useArchive } from "./_files/useArchive";
-import { TableBox, fmtDate, td, th, Stat, Stats } from "./_files/ui";
+import { fmtDate, Stat, Stats } from "./_files/ui";
 import { dirOf } from "./_files/entries";
 import { sampleZip } from "./_files/sample";
 
 type Node = ArcEntry & { total: number; ctotal: number; count: number };
+type Item = { kind: "up" } | { kind: "empty" } | { kind: "node"; n: Node };
 
 export default function ZipBrowser({ t, c }: ToolProps) {
   const { file, arc, busy, err, open } = useArchive(t);
@@ -126,56 +127,64 @@ export default function ZipBrowser({ t, c }: ToolProps) {
             </nav>
           )}
           <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-            <TableBox className="max-h-[36rem]">
-              <table className="w-full">
-                <thead className="sticky top-0 border-b border-border bg-surface-section">
-                  <tr>
-                    <th className={`${th} w-full`}>{t.name}</th>
-                    <th className={`${th} text-end`}>{t.size}</th>
-                    <th className={`${th} hidden text-end sm:table-cell`}>{t.packed}</th>
-                    <th className={`${th} hidden xl:table-cell`}>{t.modified}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {cwd && !q && (
-                    <tr className="cursor-pointer hover:bg-surface-section" onClick={() => setCwd(dirOf(cwd))}>
-                      <td className={td} colSpan={4}>
-                        <span className="flex items-center gap-2 text-text-secondary">
-                          <Folder size={16} aria-hidden="true" />
-                          ..
+            <DataTable<Item>
+              dense
+              maxHeight="36rem"
+              caption={t.name}
+              rows={[...(cwd && !q ? [{ kind: "up" } as Item] : []), ...list.slice(0, 3000).map((n) => ({ kind: "node", n }) as Item), ...(!list.length ? [{ kind: "empty" } as Item] : [])]}
+              rowKey={(r) => (r.kind === "node" ? r.n.path : r.kind)}
+              onRowClick={(r) => {
+                if (r.kind === "up") setCwd(dirOf(cwd));
+                else if (r.kind === "node") {
+                  const n = r.n;
+                  if (n.dir) {
+                    setCwd(n.path);
+                    setQ("");
+                  } else setSel(n);
+                }
+              }}
+              rowProps={(r) => (r.kind === "node" ? { "aria-selected": sel?.path === r.n.path } : r.kind === "empty" ? { tabIndex: -1, className: "cursor-default hover:bg-transparent" } : {})}
+              rowClassName={(r) => (r.kind === "node" && sel?.path === r.n.path ? "bg-brand-primary-light/50" : undefined)}
+              columns={[
+                {
+                  key: "name",
+                  header: t.name,
+                  className: "max-w-0 w-full",
+                  render: (r) =>
+                    r.kind === "up" ? (
+                      <span className="flex items-center gap-2 text-text-secondary">
+                        <Folder size={16} aria-hidden="true" />
+                        ..
+                      </span>
+                    ) : r.kind === "empty" ? (
+                      <span className="text-text-tertiary">{t.empty}</span>
+                    ) : (
+                      <span className="flex w-full min-w-0 items-center gap-2">
+                        {r.n.dir ? <Folder size={16} className="shrink-0 text-brand-primary" aria-hidden="true" /> : <FileIcon size={16} className="shrink-0 text-text-tertiary" aria-hidden="true" />}
+                        <span className="truncate" dir="auto" title={r.n.path}>
+                          {q ? r.n.path : r.n.path.split("/").pop()}
                         </span>
-                      </td>
-                    </tr>
-                  )}
-                  {list.slice(0, 3000).map((n) => (
-                    <tr key={n.path} className={`cursor-pointer hover:bg-surface-section ${sel?.path === n.path ? "bg-brand-primary-light/50" : ""}`} onClick={() => (n.dir ? (setCwd(n.path), setQ("")) : setSel(n))}>
-                      <td className={`${td} max-w-0`}>
-                        <button type="button" className="flex w-full min-w-0 items-center gap-2 rounded-sm text-start focus-visible:shadow-focus focus-visible:outline-none">
-                          {n.dir ? <Folder size={16} className="shrink-0 text-brand-primary" aria-hidden="true" /> : <FileIcon size={16} className="shrink-0 text-text-tertiary" aria-hidden="true" />}
-                          <span className="truncate" dir="auto" title={n.path}>
-                            {q ? n.path : n.path.split("/").pop()}
-                          </span>
-                          {n.dir && <span className="shrink-0 text-xs text-text-tertiary">{n.count.toLocaleString()}</span>}
-                        </button>
-                      </td>
-                      <td className={`${td} whitespace-nowrap text-end tabular-nums`}>{n.size === null && !n.dir ? "?" : formatBytes(n.total)}</td>
-                      <td className={`${td} hidden whitespace-nowrap text-end tabular-nums text-text-secondary sm:table-cell`}>
-                        {arc.kind === "zip" ? formatBytes(n.ctotal) : "-"}
-                        {ratio(n) && <span className="ms-1 text-xs text-text-tertiary">({ratio(n)})</span>}
-                      </td>
-                      <td className={`${td} hidden whitespace-nowrap text-text-secondary xl:table-cell`}>{n.dir ? "" : fmtDate(n.date)}</td>
-                    </tr>
-                  ))}
-                  {!list.length && (
-                    <tr>
-                      <td className={`${td} text-text-tertiary`} colSpan={4}>
-                        {t.empty}
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </TableBox>
+                        {r.n.dir && <span className="shrink-0 text-xs text-text-tertiary">{r.n.count.toLocaleString()}</span>}
+                      </span>
+                    ),
+                },
+                { key: "size", header: t.size, numeric: true, render: (r) => (r.kind !== "node" ? "" : r.n.size === null && !r.n.dir ? "?" : formatBytes(r.n.total)) },
+                {
+                  key: "packed",
+                  header: t.packed,
+                  numeric: true,
+                  className: "hidden text-text-secondary sm:table-cell",
+                  render: (r) =>
+                    r.kind !== "node" ? "" : (
+                      <>
+                        {arc.kind === "zip" ? formatBytes(r.n.ctotal) : "-"}
+                        {ratio(r.n) && <span className="ms-1 text-xs text-text-tertiary">({ratio(r.n)})</span>}
+                      </>
+                    ),
+                },
+                { key: "date", header: t.modified, className: "hidden text-text-secondary xl:table-cell", render: (r) => (r.kind !== "node" || r.n.dir ? "" : fmtDate(r.n.date)) },
+              ]}
+            />
             <Panel className="min-w-0">
               {sel ? (
                 <ArchivePreview entry={sel} c={c} labels={{ prev: t.prev, next: t.next, goto: t.goto, range: t.range, truncated: t.previewTruncated, failed: t.previewFailed }} />

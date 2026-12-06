@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Spinner } from "@/components/ui/Spinner";
 import { cn } from "@/lib/utils";
-import { Controls, CopyButton, DownloadButton, ErrorText, JsonFixButton, PaneHeader, type Common } from "../kit";
+import { Controls, CopyButton, DownloadButton, ErrorText, JsonFixButton, PaneHeader, type Common, useRecordFiles } from "../kit";
 
 export type Result = string | { code: string; notes?: string[] };
 
@@ -93,6 +93,7 @@ export function CodeIO({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [input, ...deps]);
 
+  const record = useRecordFiles({ accept, restore: (fs) => void openFile(fs[0]) });
   async function openFile(f: File) {
     setInput(await f.text());
     setFile(f.name.replace(/\.[^.]+$/, ""));
@@ -123,7 +124,7 @@ export function CodeIO({
               hidden
               accept={accept}
               onChange={(e) => {
-                const f = e.target.files?.[0];
+                const f = record(e.target.files)[0];
                 e.target.value = "";
                 if (f) openFile(f);
               }}
@@ -144,7 +145,7 @@ export function CodeIO({
             }}
             onDragLeave={() => setOver(false)}
             onDrop={(e) => {
-              const f = e.dataTransfer.files?.[0];
+              const f = record(e.dataTransfer.files)[0];
               setOver(false);
               if (!f) return;
               e.preventDefault();

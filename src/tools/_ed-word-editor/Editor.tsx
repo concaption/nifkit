@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/Input";
 import { Kbd } from "@/components/ui/Kbd";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { baseName, download, ErrorText, FileDrop, fmt, type Common } from "../kit";
+import { baseName, download, ErrorText, FileDrop, fmt, type Common, useRecordFiles } from "../kit";
 import { DEFAULT_PAGE, esc, mmToPx, type PageSettings } from "./dom";
 import { Engine } from "./engine";
 import { blocksToHtml, readBlocks, sanitizeHtml, type ListType, type PStyle } from "./model";
@@ -65,6 +65,8 @@ export function Editor({ t, c }: { t: T; c: Common }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  // The empty-state FileDrop restores after a reload; File > Open only records.
+  const record = useRecordFiles();
   const imgInput = useRef<HTMLInputElement>(null);
   const eng = useRef<Engine | null>(null);
   const pendingLoad = useRef<string | null>(null);
@@ -1120,7 +1122,7 @@ export function Editor({ t, c }: { t: T; c: Common }) {
 ::highlight(wd-find){background:#fde68a;color:#111}
 ::highlight(wd-find-cur){background:#f59e0b;color:#111}`}</style>
       <input ref={fileInput} type="file" accept={ACCEPT} className="hidden" onChange={(e) => {
-        const f = e.target.files?.[0];
+        const f = record(e.target.files)[0];
         e.target.value = "";
         if (f) request({ kind: "file", file: f });
       }} />

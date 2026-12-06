@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { FolderOpen, Play } from "@/components/icons";
-import { Check, ErrorText, Field, Output, PaneHeader, Panel, fmt, type ToolProps } from "./kit";
+import { Check, ErrorText, Field, Output, PaneHeader, Panel, fmt, type ToolProps, useRecordFiles } from "./kit";
 import { loadJq } from "./_explain/jq";
 
 const SAMPLE = `{
@@ -44,6 +44,7 @@ export default function JqPlayground({ t, c }: ToolProps) {
   const [err, setErr] = useState<string | null>(null);
   const [ms, setMs] = useState<number | null>(null);
   const file = useRef<HTMLInputElement>(null);
+  const record = useRecordFiles({ accept: ".json,.jsonl,.ndjson,.geojson,application/json", restore: (fs) => void fs[0].text().then(setJson) });
 
   async function run() {
     setErr(null);
@@ -131,7 +132,7 @@ export default function JqPlayground({ t, c }: ToolProps) {
             hidden
             accept=".json,.jsonl,.ndjson,.geojson,application/json"
             onChange={async (e) => {
-              const f = e.target.files?.[0];
+              const f = record(e.target.files)[0];
               e.target.value = "";
               if (f) setJson(await f.text());
             }}

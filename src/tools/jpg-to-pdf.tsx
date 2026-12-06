@@ -9,7 +9,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { ErrorText, FileDrop, FileResult, Segmented, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
+import { ErrorText, FileDrop, FileResult, Segmented, Stat, Stats, fmt, formatBytes, type ToolProps, useRecordFiles } from "./kit";
 import { sampleImages } from "./_pdf/sample";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Group, SettingsPanel, Toggle } from "./_pdf-3/ui";
@@ -33,6 +33,8 @@ export default function JpgToPdf({ t, c }: ToolProps) {
   live.current = photos;
   useEffect(() => () => live.current.forEach((p) => URL.revokeObjectURL(p.thumb)), []);
   const camera = useRef<HTMLInputElement>(null);
+  // Camera shots are recorded like dropped photos; the FileDrop below restores them after a reload.
+  const record = useRecordFiles();
 
   const opts = useMemo(() => ({ size: s.size, orient: s.orient, margin: MARGIN[s.margin] ?? 18, perPage: +s.perPage, fit: s.fit, quality: s.quality, gray: s.gray }), [s]);
   const pages = useMemo(() => (photos.length ? layoutPages(photos, opts) : []), [photos, opts]);
@@ -113,7 +115,7 @@ export default function JpgToPdf({ t, c }: ToolProps) {
       capture="environment"
       className="hidden"
       onChange={(e) => {
-        const f = [...(e.target.files ?? [])];
+        const f = record(e.target.files);
         e.target.value = "";
         if (f.length) void add(f);
       }}

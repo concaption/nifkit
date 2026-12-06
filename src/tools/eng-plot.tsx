@@ -6,6 +6,7 @@
 import { type ReactNode, useId, useMemo, useRef } from "react";
 import { Download } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
+import { download } from "./kit";
 
 /** Series colours: brand first, then hues readable on light and dark backgrounds. */
 export const SERIES_COLORS = ["var(--color-brand-primary)", "#0ea5e9", "#22c55e", "#a855f7", "#f59e0b", "#ef4444", "#14b8a6", "#64748b"];
@@ -89,13 +90,9 @@ export async function exportSvg(svg: SVGSVGElement | null, name: string, as: "sv
   clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
   const { width, height } = svg.viewBox.baseVal;
   const text = new XMLSerializer().serializeToString(clone);
-  const a = document.createElement("a");
+  // Saves go through the kit download() helper so Settings > Downloads (save dialog, file names) applies.
   if (as === "svg") {
-    const url = URL.createObjectURL(new Blob([text], { type: "image/svg+xml" }));
-    a.href = url;
-    a.download = `${name}.svg`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    download(new Blob([text], { type: "image/svg+xml" }), `${name}.svg`);
     return;
   }
   const img = new Image();
@@ -115,12 +112,7 @@ export async function exportSvg(svg: SVGSVGElement | null, name: string, as: "sv
   ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
   URL.revokeObjectURL(src);
   canvas.toBlob((b) => {
-    if (!b) return;
-    const url = URL.createObjectURL(b);
-    a.href = url;
-    a.download = `${name}.png`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (b) download(b, `${name}.png`);
   }, "image/png");
 }
 

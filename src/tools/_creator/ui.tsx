@@ -7,7 +7,7 @@ import { Segmented as FxSegmented } from "@/components/ui/Segmented";
 import { Slider } from "@/components/ui/Slider";
 import { Check as CheckIcon, Copy, Download, ImagePlus, Trash2 } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { ColorField, download, ErrorText, type Common } from "../kit";
+import { ColorField, download, ErrorText, type Common, useRecordFiles } from "../kit";
 
 /** Segmented control with its label visible; scrolls inside its own box on narrow screens. */
 export function LSeg<T extends string>({ label, value, options, onChange, className }: { label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; className?: string }) {
@@ -60,6 +60,7 @@ export async function fileImage(file: Blob): Promise<HTMLImageElement> {
 /** Image picker: a compact button, a thumbnail and a remove button. */
 export function ImagePick({ label, img, onPick, onClear, change, remove, error, round }: { label: string; img: HTMLImageElement | null; onPick: (img: HTMLImageElement) => void; onClear: () => void; change: string; remove: string; error: string; round?: boolean }) {
   const ref = useRef<HTMLInputElement>(null);
+  const record = useRecordFiles();
   const [bad, setBad] = useState(false);
   return (
     <div className="min-w-0">
@@ -87,7 +88,7 @@ export function ImagePick({ label, img, onPick, onClear, change, remove, error, 
           accept="image/*"
           aria-label={label}
           onChange={async (e) => {
-            const f = e.target.files?.[0];
+            const f = record(e.target.files)[0];
             e.target.value = "";
             if (!f) return;
             try {

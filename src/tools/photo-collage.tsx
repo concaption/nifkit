@@ -7,7 +7,7 @@ import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { cn } from "@/lib/utils";
-import { Check, Controls, FileResult, MoreOptions, Panel, Segmented, fmt, type ToolProps } from "./kit";
+import { Check, Controls, FileResult, MoreOptions, Panel, Segmented, fmt, type ToolProps, useRecordFiles } from "./kit";
 import { LAYOUTS, cellBox, drawCollage, type Cell, type Layout, type Style } from "./_image-3/collage";
 import { closeBitmap, dims, encode, isImageFile, makeCanvas, openBitmap, sampleLandscape } from "./_image-3/img";
 import { ColorField, ImageDrop } from "./_image-3/ui";
@@ -50,6 +50,7 @@ export default function PhotoCollage({ t, c }: ToolProps) {
   const cv = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const picker = useRef<HTMLInputElement>(null);
+  const record = useRecordFiles({ accept: "image/*", multiple: true, restore: (fs) => add(fs, null) });
   const pickFor = useRef<number | null>(null);
   const imgsRef = useRef<Img[]>([]);
   const drag = useRef<{ cell: number; x: number; y: number; ox: number; oy: number; moved: boolean } | null>(null);
@@ -290,7 +291,7 @@ export default function PhotoCollage({ t, c }: ToolProps) {
             hidden
             multiple
             onChange={(e) => {
-              if (e.target.files) add(Array.from(e.target.files), pickFor.current);
+              if (e.target.files) add(record(e.target.files), pickFor.current);
               pickFor.current = null;
               e.target.value = "";
             }}

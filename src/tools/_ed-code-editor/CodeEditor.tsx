@@ -38,7 +38,7 @@ import { Select } from "@/components/ui/Select";
 import { Spinner } from "@/components/ui/Spinner";
 import { Switch } from "@/components/ui/Switch";
 import { cn } from "@/lib/utils";
-import { FileDrop, Segmented, copyText, download, fmt, formatBytes, type ToolProps } from "../kit";
+import { FileDrop, Segmented, copyText, download, fmt, formatBytes, type ToolProps, useRecordFiles } from "../kit";
 import { LANGS, defaultExt, detectLang, langById } from "./langs";
 import { Minimap } from "./Minimap";
 import { sampleFiles } from "./sample";
@@ -127,6 +127,8 @@ export default function CodeEditor({ t, c }: ToolProps) {
   filesRef.current = files;
   const activeRef = useRef(active);
   const openInput = useRef<HTMLInputElement>(null);
+  // The empty-state FileDrop restores; the editor keeps its own files. Open only records.
+  const record = useRecordFiles();
   const folderInput = useRef<HTMLInputElement>(null);
   const [viewObj, setViewObj] = useState<EditorView | null>(null);
 
@@ -743,7 +745,7 @@ export default function CodeEditor({ t, c }: ToolProps) {
 
   return (
     <EditorFrame full={full} setFull={setFull} onDropData={onDropData} dropLabel={t.dropAnywhere} onKeyDownCapture={onKeyDownCapture}>
-      <input ref={openInput} type="file" multiple hidden onChange={(e) => (onPicked(e.target.files), (e.target.value = ""))} />
+      <input ref={openInput} type="file" multiple hidden onChange={(e) => (record(e.target.files), onPicked(e.target.files), (e.target.value = ""))} />
       <input ref={folderInput} type="file" multiple hidden {...{ webkitdirectory: "", directory: "" }} onChange={(e) => (onPicked(e.target.files), (e.target.value = ""))} />
 
       <MenuBar menus={menus} label={t.menuBar}>

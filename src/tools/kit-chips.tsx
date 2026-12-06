@@ -48,7 +48,15 @@ export function Chip({ active, size = "md", icon, children, className, ...rest }
   );
 }
 
-export type ChipOption<V extends string | number> = { value: V; label: ReactNode; icon?: ReactNode; title?: string; disabled?: boolean };
+export type ChipOption<V extends string | number> = {
+  value: V;
+  label: ReactNode;
+  icon?: ReactNode;
+  title?: string;
+  disabled?: boolean;
+  /** Text direction of this option's label: "ltr" keeps codes, units and Latin names in order on RTL pages. */
+  dir?: "ltr" | "rtl" | "auto";
+};
 
 type ChipGroupBase<V extends string | number> = {
   options: readonly ChipOption<V>[];
@@ -132,7 +140,7 @@ export function ChipGroup<V extends string | number>(props: ChipGroupProps<V>) {
             className={chipClass({ active: on, size })}
           >
             {o.icon}
-            {o.label}
+            {o.dir ? <span dir={o.dir}>{o.label}</span> : o.label}
           </button>
         );
       })}

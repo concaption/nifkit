@@ -34,7 +34,7 @@ import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
 import { Spinner } from "@/components/ui/Spinner";
 import { cn } from "@/lib/utils";
-import { baseName, download, fmt, type Common } from "../kit";
+import { baseName, download, fmt, type Common, useRecordFiles } from "../kit";
 import { MAXC, MAXR, a1, colName, norm, overlaps, parseRefText, rectA1, type Rect } from "./addr";
 import { Book, cellFromInput, editText, type Sheet } from "./engine";
 import { toDelimited, toHtmlDoc, toHtmlTable, toJson, printSheet, toTsv } from "./exporters";
@@ -166,6 +166,8 @@ export default function Editor({ t, c, data, name, restored, onReplace, onClose 
   const grid = useRef<GridApi>(null);
   const root = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  // The page FileDrop restores after a reload; File > Open only records.
+  const record = useRecordFiles();
 
   const [zoom, setZoom] = useState(1);
   const [gridlines, setGridlines] = useState(true);
@@ -1664,7 +1666,7 @@ export default function Editor({ t, c, data, name, restored, onReplace, onClose 
         accept=".xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt,.json"
         className="hidden"
         onChange={(e) => {
-          const f = e.target.files?.[0];
+          const f = record(e.target.files)[0];
           e.target.value = "";
           if (f) guard({ file: f });
         }}

@@ -18,7 +18,7 @@ import { repairJson } from "./kit-json";
 // from "./kit" (or "../kit") like everything else.
 export { Chip, ChipGroup, chipClass, type ChipProps, type ChipOption, type ChipGroupProps, type ChipSize } from "./kit-chips";
 export { DataTable, KeyValue, ResultHero, ProgressBar, type DataColumn, type DataTableProps, type KeyValueItem } from "./kit-data";
-export { EmptyState, SettingsCard, SettingsGroup, Disclosure, ColorField, normalizeHex } from "./kit-layout";
+export { EmptyState, SettingsCard, SettingsGroup, Disclosure, ColorField, normalizeHex, cssColorToHex, Stage, STAGE_CHECKER, type ColorFieldProps } from "./kit-layout";
 
 export type Common = Record<string, string>;
 export type ToolProps = { t: Record<string, string>; c: Common };
@@ -26,6 +26,36 @@ export type ToolProps = { t: Record<string, string>; c: Common };
 /** Fill {name} placeholders. */
 export function fmt(s: string | undefined, vars: Record<string, string | number>) {
   return (s ?? "").replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? `{${k}}`));
+}
+
+/**
+ * Pick the plural form of a counted string and fill it: `fmtCount(t, "summary", 3, { size })`. Looks up
+ * `<key>_<category>` (CLDR category for the page language: zero, one, two, few, many, other), then `<key>_other`,
+ * then `<key>` itself, so a string without plural keys keeps working. `{n}` is filled with the count, formatted for
+ * the page locale unless `vars.n` is given.
+ */
+export function fmtCount(t: Record<string, string | undefined>, key: string, n: number, vars: Record<string, string | number> = {}) {
+  const lang = typeof document !== "undefined" ? document.documentElement.lang || "en" : "en";
+  let cat: string = "other";
+  try {
+    cat = new Intl.PluralRules(lang).select(n);
+  } catch {}
+  const s = t[`${key}_${cat}`] ?? t[`${key}_other`] ?? t[key];
+  return fmt(s, { n: n.toLocaleString(lang), ...vars });
+}
+
+/** "1 file", "3 files" (common.filesCount_*), plural-aware. */
+export function fileCount(c: Common, n: number) {
+  return fmtCount(c, "filesCount", n);
+}
+
+/** A file size rendered as an isolated left-to-right run (`<bdi dir="ltr">`), so it reads "107 KB" in ar/ur. */
+export function Bytes({ n, className }: { n: number; className?: string }) {
+  return (
+    <bdi dir="ltr" className={className}>
+      {formatBytes(n).replace(/[\u2066\u2069]/g, "")}
+    </bdi>
+  );
 }
 
 /**
@@ -355,6 +385,52 @@ export function FileDrop({
 let reopenTaken = false;
 // Pages whose first drop zone already ran the after-reload restore (once per page per load).
 const restoreTaken = new Set<string>();
+
+/** The tool slug of the current page ("" outside a tool page). */
+function toolSlug() {
+  return /^\/[a-z]{2,3}\/([a-z0-9-]+)\/$/.exec(location.pathname)?.[1] ?? "";
+}
+
+/**
+ * Recent files for tools that keep their own `<input type="file">` (an editor's Open button, a text pane's "Open
+ * file") instead of FileDrop. Call the returned function with the picked files: they are recorded like FileDrop's, so
+ * they show on the home page and in Settings. With `restore`, the tool also gets, once per page load, the file a
+ * home-page `?reopen=` link points to, or (Settings > Remember my inputs) the files it had open before a reload.
+ * Use it only for the tool's main input, not for a logo or cover picked beside it. Returns the files as an array.
+ */
+export function useRecordFiles({ accept, multiple = false, restore }: { accept?: string; multiple?: boolean; restore?: (files: File[]) => void } = {}) {
+  const restoreRef = useRef(restore);
+  restoreRef.current = restore;
+  const hasRestore = !!restore;
+  useEffect(() => {
+    const tool = toolSlug();
+    if (!tool || !hasRestore) return;
+    const give = (files: File[]) => files.length && restoreRef.current?.(multiple ? files : files.slice(0, 1));
+    const params = new URLSearchParams(location.search);
+    const id = params.get("reopen");
+    if (id && !reopenTaken) {
+      reopenTaken = true;
+      restoreTaken.add(location.pathname);
+      params.delete("reopen");
+      history.replaceState(null, "", location.pathname + (params.size ? `?${params}` : "") + location.hash);
+      getCopy(id)
+        .then((f) => f && give([f]))
+        .catch(() => {});
+      return;
+    }
+    if (restoreTaken.has(location.pathname) || !getPrefs().restoreInputs) return;
+    restoreTaken.add(location.pathname);
+    restorableFiles(tool, accept).then(give).catch(() => {});
+    // Once per page load.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasRestore]);
+  return useCallback((list: FileList | File[] | null | undefined): File[] => {
+    const files = list ? Array.from(list) : [];
+    const tool = toolSlug();
+    if (files.length && tool) recordFiles(files, tool).catch(() => {});
+    return files;
+  }, []);
+}
 
 export function Field({ label, children, htmlFor, hint, className }: { label: ReactNode; children: ReactNode; htmlFor?: string; hint?: ReactNode; className?: string }) {
   return (

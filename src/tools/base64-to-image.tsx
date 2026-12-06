@@ -5,7 +5,7 @@ import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { Download, FileText } from "@/components/icons";
 import { fromBase64 } from "./_encode/bytes";
-import { Controls, ErrorText, PaneHeader, download, fmt, formatBytes, type ToolProps } from "./kit";
+import { Controls, ErrorText, PaneHeader, download, fmt, formatBytes, type ToolProps, useRecordFiles } from "./kit";
 
 type Found = { bytes: Uint8Array; mime: string; ext: string; declared?: string };
 
@@ -161,6 +161,7 @@ const SAMPLE =
 export default function Base64ToImage({ t, c }: ToolProps) {
   const [input, setInput] = useState(SAMPLE);
   const file = useRef<HTMLInputElement>(null);
+  const record = useRecordFiles({ accept: ".txt,.b64,.base64,.html,.css,.json,text/plain", restore: (fs) => void fs[0].text().then(setInput) });
   const { items, bad } = useMemo(() => extract(input), [input]);
   return (
     <div className="space-y-4">
@@ -180,7 +181,7 @@ export default function Base64ToImage({ t, c }: ToolProps) {
           hidden
           accept=".txt,.b64,.base64,.html,.css,.json,text/plain"
           onChange={async (e) => {
-            const f = e.target.files?.[0];
+            const f = record(e.target.files)[0];
             if (f) setInput(await f.text());
             e.target.value = "";
           }}

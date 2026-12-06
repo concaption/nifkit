@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { Check, DownloadButton, ErrorText, Field, Panel, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, DataTable, DownloadButton, ErrorText, Field, Panel, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
 import { buildZip } from "./_files/archive";
 import { fileNameOf, type Entry } from "./_files/entries";
-import { FolderDrop, Progress, TableBox, td } from "./_files/ui";
+import { FolderDrop, Progress } from "./_files/ui";
 import { sampleFolder } from "./_files/sample";
 
 const JUNK = /(^|\/)(\.DS_Store|Thumbs\.db|desktop\.ini|ehthumbs\.db|\._[^/]*)$|(^|\/)__MACOSX(\/|$)/i;
@@ -122,32 +122,40 @@ export default function ZipCreate({ t, c }: ToolProps) {
             <ErrorText msg={err} />
           </Panel>
 
-          <TableBox className="max-h-[28rem]">
-            <table className="w-full">
-              <caption className="sr-only">{t.files}</caption>
-              <tbody className="divide-y divide-border">
-                {entries.slice(0, 2000).map((e, k) => {
-                  const junk = skipJunk && JUNK.test(e.path);
-                  return (
-                    <tr key={e.path} className={junk ? "opacity-50" : undefined}>
-                      <td className={`${td} max-w-0`}>
-                        <div className="truncate" dir="auto" title={e.path}>
-                          {rootClean && <span className="text-text-tertiary">{rootClean}/</span>}
-                          {e.path}
-                        </div>
-                      </td>
-                      <td className={`${td} w-24 whitespace-nowrap text-end tabular-nums text-text-secondary`}>{formatBytes(e.file.size)}</td>
-                      <td className="w-12 px-2">
-                        <IconButton label={c.remove} variant="danger" size="sm" onClick={() => (setEntries(entries.filter((_, j) => j !== k)), setOut(null))}>
-                          <X aria-hidden="true" />
-                        </IconButton>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </TableBox>
+          <DataTable
+            dense
+            hideHeader
+            maxHeight="28rem"
+            caption={t.files}
+            rows={entries.slice(0, 2000)}
+            rowKey={(e) => e.path}
+            rowClassName={(e) => (skipJunk && JUNK.test(e.path) ? "opacity-50" : undefined)}
+            columns={[
+              {
+                key: "path",
+                header: t.files,
+                className: "max-w-0 w-full",
+                render: (e) => (
+                  <div className="truncate" dir="auto" title={e.path}>
+                    {rootClean && <span className="text-text-tertiary">{rootClean}/</span>}
+                    {e.path}
+                  </div>
+                ),
+              },
+              { key: "size", header: "", numeric: true, width: "6rem", className: "text-text-secondary", render: (e) => formatBytes(e.file.size) },
+              {
+                key: "rm",
+                header: "",
+                width: "3rem",
+                className: "px-2",
+                render: (_, k) => (
+                  <IconButton label={c.remove} variant="danger" size="sm" onClick={() => (setEntries(entries.filter((_, j) => j !== k)), setOut(null))}>
+                    <X aria-hidden="true" />
+                  </IconButton>
+                ),
+              },
+            ]}
+          />
           {entries.length > 2000 && <p className="text-xs text-text-tertiary">{fmt(t.listTruncated, { n: 2000 })}</p>}
         </>
       )}

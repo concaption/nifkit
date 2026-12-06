@@ -194,6 +194,7 @@
     "t": {
       "hint": ".zip, .tar, .tar.gz or .tgz. Converted on your device.",
       "contents": "{n} files, {size}",
+      "contents_one": "{n} file, {size}",
       "convertTo": "Convert to",
       "compress": "Compress (deflate)",
       "convert": "Convert",

@@ -9,6 +9,7 @@ import { Check, ColorField, Controls, download, ErrorText, Field, fmt, PaneHeade
 import { loadPdfLib, pdfBlob } from "./pdf";
 import { BLEED, MM, SIZES, cropMarks, sheetLayout, vcard, type CardData, type PaperId, type SizeId } from "./_vision-sc/card";
 import { drawGuides, drawSide, type BackMode, type Qr, type Style, type Template } from "./_vision-sc/card-draw";
+import { fileBitmap } from "./kit-image";
 
 const SAMPLE: CardData = {
   name: "Maya Okafor",
@@ -84,7 +85,7 @@ export default function BusinessCardMaker({ t, c }: ToolProps) {
   const onLogo = async (f: File | undefined) => {
     if (!f) return;
     try {
-      const bmp = await createImageBitmap(f);
+      const bmp = await fileBitmap(f);
       setLogo(bmp);
       setLogoName(f.name);
       setErr("");

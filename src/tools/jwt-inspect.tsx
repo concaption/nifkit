@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { cn } from "@/lib/utils";
-import { Check, CopyButton, ErrorText, fmt, PaneHeader, Segmented, type ToolProps } from "./kit";
+import { Check, CopyButton, DataTable, ErrorText, fmt, PaneHeader, Segmented, type ToolProps } from "./kit";
 import { JwtError, SAMPLE_SECRET, parseJwt, sampleJwt, span, verifyJwt } from "./_security/jwt";
 
 const TIME_CLAIMS = ["exp", "nbf", "iat", "auth_time", "updated_at"];
@@ -175,30 +175,47 @@ export default function JwtInspect({ t, c }: ToolProps) {
               <Segmented label={t.view} value={view} onChange={setView} options={[{ value: "claims", label: t.claims }, { value: "json", label: "JSON" }]} />
             </div>
             {view === "claims" ? (
-              <div className="overflow-auto rounded-xl border border-border">
-                <table className="w-full text-sm">
-                  <tbody className="divide-y divide-border">
-                    {Object.entries(pl).map(([k, v]) => (
-                      <tr key={k} className="align-top">
-                        <th scope="row" className="w-40 bg-surface-section px-3 py-2 text-start font-mono font-medium text-text-primary" dir="ltr">
-                          {k}
-                          {KNOWN.includes(k) && t["claim_" + k] && <span className="block font-sans text-xs font-normal text-text-tertiary">{t["claim_" + k]}</span>}
-                        </th>
-                        <td className="px-3 py-2 text-text-primary">
-                          <span className="break-all font-mono" dir="ltr">
-                            {typeof v === "string" ? v : JSON.stringify(v)}
+              <DataTable
+                hideHeader
+                rowHeader
+                framed={false}
+                maxHeight={null}
+                caption={t.claims}
+                className="rounded-xl border border-border"
+                rows={Object.entries(pl)}
+                rowKey={([k]) => k}
+                columns={[
+                  {
+                    key: "k",
+                    header: "",
+                    width: "10rem",
+                    className: "bg-surface-section",
+                    render: ([k]) => (
+                      <>
+                        <span className="font-mono" dir="ltr">{k}</span>
+                        {KNOWN.includes(k) && t["claim_" + k] && <span className="block font-sans text-xs font-normal text-text-tertiary">{t["claim_" + k]}</span>}
+                      </>
+                    ),
+                  },
+                  {
+                    key: "v",
+                    header: "",
+                    wrap: true,
+                    render: ([k, v]) => (
+                      <>
+                        <span className="break-all font-mono" dir="ltr">
+                          {typeof v === "string" ? v : JSON.stringify(v)}
+                        </span>
+                        {TIME_CLAIMS.includes(k) && typeof v === "number" && (
+                          <span className="mt-0.5 block text-xs text-text-secondary">
+                            {when(v)} ({rel(v)})
                           </span>
-                          {TIME_CLAIMS.includes(k) && typeof v === "number" && (
-                            <span className="mt-0.5 block text-xs text-text-secondary">
-                              {when(v)} ({rel(v)})
-                            </span>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                        )}
+                      </>
+                    ),
+                  },
+                ]}
+              />
             ) : (
               <div className="grid gap-4 lg:grid-cols-2">
                 <JsonPane label={t.header} value={JSON.stringify(p.header, null, 2)} c={c} />

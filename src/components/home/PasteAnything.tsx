@@ -36,7 +36,8 @@ type Found =
   | { kind: "text"; text: string; kinds: TextKind[]; slugs: string[] };
 
 const SHOWN = 12;
-const fmtSize = (n: number) => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(n < 10240 ? 1 : 0)} KB` : `${(n / 1048576).toFixed(1)} MB`);
+// Wrapped in LTR isolates so the size reads "12 KB" inside right-to-left text (ar, ur).
+const fmtSize = (n: number) => `\u2066${n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(n < 10240 ? 1 : 0)} KB` : `${(n / 1048576).toFixed(1)} MB`}\u2069`;
 const extOf = (f: File) => (/\.([a-z0-9]{1,8})$/i.exec(f.name)?.[1] ?? f.type.split("/")[1] ?? "").toUpperCase();
 const typingIn = (el: EventTarget | null) => !!(el as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable=true]");
 const hasFiles = (e: DragEvent) => !!e.dataTransfer && [...e.dataTransfer.types].includes("Files");

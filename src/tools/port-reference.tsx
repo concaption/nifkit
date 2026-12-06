@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
-import { CopyButton, Field, Segmented, fmt, type ToolProps } from "./kit";
+import { CopyButton, DataTable, Field, Segmented, fmt, type ToolProps } from "./kit";
 import { PORTS } from "./_network/ports";
 
 type ProtoFilter = "all" | "tcp" | "udp";
@@ -58,31 +58,28 @@ export default function PortReference({ t, c }: ToolProps) {
         </span>
       </div>
       {rows.length > 0 ? (
-        <div className="panel overflow-x-auto p-0">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-border text-start text-xs text-text-tertiary">
-                <th className="px-3 py-2 text-start font-medium">{t.port}</th>
-                <th className="px-3 py-2 text-start font-medium">{t.protocol}</th>
-                <th className="px-3 py-2 text-start font-medium">{t.service}</th>
-                <th className="px-3 py-2 text-start font-medium">{t.notes}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={`${r.port}-${r.service}`} className={`border-b border-border last:border-0 ${num === r.port ? "bg-surface-section" : ""}`}>
-                  <td dir="ltr" className="px-3 py-2 text-start font-mono font-semibold tabular-nums text-text-primary">{r.port}</td>
-                  <td className="px-3 py-2"><Badge variant={r.proto === "udp" ? "info" : r.proto === "tcp" ? "success" : "brand"}>{protoLabel(r.proto)}</Badge></td>
-                  <td className="px-3 py-2">
-                    <div dir="ltr" className="text-start font-medium text-text-primary">{r.service}</div>
-                    <div className="text-xs text-text-tertiary">{t[`c_${r.cat}`]}</div>
-                  </td>
-                  <td className="px-3 py-2 text-text-secondary">{r.desc}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DataTable
+          maxHeight={null}
+          caption={t.service}
+          rows={rows}
+          rowKey={(r) => `${r.port}-${r.service}`}
+          rowClassName={(r) => (num === r.port ? "bg-surface-section" : undefined)}
+          columns={[
+            { key: "port", header: t.port, numeric: true, align: "start", className: "font-mono font-semibold", render: (r) => r.port },
+            { key: "proto", header: t.protocol, render: (r) => <Badge variant={r.proto === "udp" ? "info" : r.proto === "tcp" ? "success" : "brand"}>{protoLabel(r.proto)}</Badge> },
+            {
+              key: "service",
+              header: t.service,
+              render: (r) => (
+                <>
+                  <div dir="ltr" className="text-start font-medium text-text-primary">{r.service}</div>
+                  <div className="text-xs text-text-tertiary">{t[`c_${r.cat}`]}</div>
+                </>
+              ),
+            },
+            { key: "notes", header: t.notes, wrap: true, className: "min-w-48 text-text-secondary", render: (r) => r.desc },
+          ]}
+        />
       ) : (
         num == null && <p className="text-sm text-text-tertiary">{t.noMatch}</p>
       )}

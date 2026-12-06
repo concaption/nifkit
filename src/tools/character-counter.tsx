@@ -2,7 +2,7 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { NumberField } from "@/components/ui/NumberField";
 import { cn } from "@/lib/utils";
-import { Panel, fmt, type ToolProps } from "./kit";
+import { Panel, ProgressBar, fmt, type ToolProps } from "./kit";
 import { MiniStats } from "./_text/MiniStats";
 import { PROSE_SAMPLE } from "./_text/samples";
 import { TextInput } from "./_text/TextInput";
@@ -129,16 +129,22 @@ function LimitBar({ name, n, max, t, bare }: { name: string; n: number; max: num
   const Tag = bare ? "div" : "li";
   return (
     <Tag>
-      <div className="mb-1 flex justify-between gap-2 text-sm">
-        <span className="text-text-secondary">{bare ? "" : name}</span>
-        <span className={cn("tabular-nums", over ? "text-semantic-error" : "text-text-primary")} dir="ltr">
-          {n.toLocaleString()} / {max.toLocaleString()}
-          <span className={cn("ms-1.5 text-xs", over ? "text-semantic-error" : "text-text-tertiary")}>{over ? fmt(t.over, { n: (n - max).toLocaleString() }) : fmt(t.left, { n: (max - n).toLocaleString() })}</span>
-        </span>
-      </div>
-      <div className="h-1.5 rounded-full bg-surface-section" role="progressbar" aria-label={name} aria-valuemin={0} aria-valuemax={max} aria-valuenow={n}>
-        <div className={cn("h-1.5 rounded-full transition-[width] duration-150", over ? "bg-semantic-error" : "bg-brand-primary")} style={{ width: `${Math.min(100, (n / max) * 100)}%` }} />
-      </div>
+      <ProgressBar
+        value={n}
+        max={max}
+        limit
+        size="sm"
+        label={bare ? undefined : name}
+        ariaLabel={name}
+        valueLabel={
+          <>
+            <span className={over ? "text-semantic-error" : "text-text-primary"}>
+              {n.toLocaleString()} / {max.toLocaleString()}
+            </span>
+            <span className={cn("ms-1.5 text-xs", over ? "text-semantic-error" : "text-text-tertiary")}>{over ? fmt(t.over, { n: (n - max).toLocaleString() }) : fmt(t.left, { n: (max - n).toLocaleString() })}</span>
+          </>
+        }
+      />
     </Tag>
   );
 }

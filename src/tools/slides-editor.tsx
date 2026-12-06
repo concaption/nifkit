@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Kbd } from "@/components/ui/Kbd";
 import { cn } from "@/lib/utils";
-import { ChipGroup, ErrorText, FileDrop, baseName, download, fmt, type ToolProps } from "./kit";
+import { ChipGroup, ErrorText, FileDrop, baseName, download, fmt, type ToolProps, useRecordFiles } from "./kit";
 import { SIZES, THEMES, isEmptyText, layoutSlide, newDeck, table as mkTable, tableSize, textBody, type Cell, type Deck, type Geom, type ImageObj, type LayoutId, type Obj, type Para, type Slide, type TableObj, type TextBody, type Theme, type Transition } from "./_ed-slides-editor/model";
 import { RichEditable, SLIDE_CSS, type Hints, type RichApi } from "./_ed-slides-editor/SlideView";
 import { Stage, type Tool } from "./_ed-slides-editor/Stage";
@@ -74,6 +74,8 @@ export default function SlidesEditor({ t, c }: ToolProps) {
   const clip = useRef<Obj[]>([]);
   const pasteN = useRef(0);
   const fileIn = useRef<HTMLInputElement>(null);
+  // The empty-state FileDrop restores after a reload; the Open menu item only records.
+  const record = useRecordFiles();
   const imgIn = useRef<HTMLInputElement>(null);
   const imgMode = useRef<"insert" | "replace" | "bg">("insert");
 
@@ -842,7 +844,7 @@ export default function SlidesEditor({ t, c }: ToolProps) {
         accept={ACCEPT}
         className="hidden"
         onChange={(e) => {
-          const f = Array.from(e.target.files ?? []);
+          const f = record(e.target.files);
           e.target.value = "";
           openFiles(f);
         }}

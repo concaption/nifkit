@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { fmt, Panel, Stat, Stats, type ToolProps } from "./kit";
+import { DataTable, fmt, Panel, Stat, Stats, type ToolProps } from "./kit";
 import { parse, pemBlocks } from "./_security-2/asn1";
 import { keyLabel, parseCert, parseCsr, parseSpki } from "./_security-2/x509";
 import { TextFile } from "./_security-2/ui";
@@ -146,36 +146,40 @@ export default function QuantumSafeChecker({ t, c }: ToolProps) {
               <p className={pqKx ? "text-semantic-success" : kx.length ? "text-semantic-error" : "text-text-secondary"}>{pqKx ? t.kxOk : kx.length ? t.kxBad : t.kxNone}</p>
               <p className={pqSig ? "text-semantic-success" : sig.length ? "text-semantic-warning" : "text-text-secondary"}>{pqSig ? t.sigOk : sig.length ? t.sigBad : t.sigNone}</p>
             </Panel>
-            <Panel className="overflow-x-auto">
-              <table className="w-full min-w-[36rem] text-sm">
-                <thead>
-                  <tr className="text-text-secondary">
-                    <th className="py-1.5 text-start font-medium">{t.algorithm}</th>
-                    <th className="py-1.5 text-start font-medium">{t.role}</th>
-                    <th className="py-1.5 text-start font-medium">{t.status}</th>
-                    <th className="py-1.5 text-start font-medium">{t.foundIn}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {hits.map((h) => (
-                    <tr key={h.rule.id} className="align-top">
-                      <td className="py-2 pe-3 font-medium text-text-primary">
-                        {h.rule.label}
-                        <span className="block text-xs font-normal text-text-tertiary">{t[`why_${h.rule.status}_${h.rule.role}`] ?? t[`why_${h.rule.status}`]}</span>
-                      </td>
-                      <td className="py-2 pe-3 text-text-secondary">{t[`role_${h.rule.role}`]}</td>
-                      <td className="py-2 pe-3">
-                        <Badge variant={VARIANT[h.rule.status]}>{t[`st_${h.rule.status}`]}</Badge>
-                      </td>
-                      <td className="py-2 font-mono text-[12px] text-text-secondary" dir="ltr">
-                        {[...h.where].join("\n")}
-                        {h.count > h.where.size && <span className="block font-sans text-text-tertiary">{fmt(t.more, { n: h.count - h.where.size })}</span>}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </Panel>
+            <DataTable
+              maxHeight={null}
+              caption={t.algorithm}
+              rows={hits}
+              rowKey={(h) => h.rule.id}
+              columns={[
+                {
+                  key: "alg",
+                  header: t.algorithm,
+                  wrap: true,
+                  className: "min-w-48 font-medium",
+                  render: (h) => (
+                    <>
+                      {h.rule.label}
+                      <span className="block text-xs font-normal text-text-tertiary">{t[`why_${h.rule.status}_${h.rule.role}`] ?? t[`why_${h.rule.status}`]}</span>
+                    </>
+                  ),
+                },
+                { key: "role", header: t.role, className: "text-text-secondary", render: (h) => t[`role_${h.rule.role}`] },
+                { key: "status", header: t.status, render: (h) => <Badge variant={VARIANT[h.rule.status]}>{t[`st_${h.rule.status}`]}</Badge> },
+                {
+                  key: "where",
+                  header: t.foundIn,
+                  mono: true,
+                  className: "whitespace-pre text-xs text-text-secondary",
+                  render: (h) => (
+                    <>
+                      {[...h.where].join("\n")}
+                      {h.count > h.where.size && <span className="block font-sans text-text-tertiary">{fmt(t.more, { n: h.count - h.where.size })}</span>}
+                    </>
+                  ),
+                },
+              ]}
+            />
           </>
         ) : (
           <p className="text-sm text-text-secondary">{t.nothing}</p>

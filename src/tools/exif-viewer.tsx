@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { cn } from "@/lib/utils";
 import { samplePhoto } from "./_security/sample";
-import { baseName, Disclosure, DownloadButton, ErrorText, FileDrop, fmt, formatBytes, type ToolProps } from "./kit";
+import { baseName, DataTable, Disclosure, DownloadButton, ErrorText, FileDrop, fmt, formatBytes, type ToolProps } from "./kit";
 import { readMeta, type Meta } from "./_security/meta";
 import { pretty } from "./_security/exif-format";
 import { fileBitmap } from "./kit-image";
@@ -158,24 +158,20 @@ export default function ExifViewer({ t, c }: ToolProps) {
           groups.map((g) => (
             <div key={g}>
               <p className="mb-1 text-xs font-medium uppercase tracking-wide text-text-tertiary">{g}</p>
-              <div className="overflow-auto rounded-xl border border-border">
-                <table className="w-full text-sm">
-                  <tbody className="divide-y divide-border">
-                    {shown
-                      .filter((x) => x.group === g)
-                      .map((x, i) => (
-                        <tr key={i} className="align-top">
-                          <th scope="row" className="w-48 bg-surface-section px-3 py-1.5 text-start font-medium text-text-primary" dir="ltr">
-                            {x.name}
-                          </th>
-                          <td className="break-all px-3 py-1.5 font-mono text-[13px] text-text-primary" dir="auto">
-                            {pretty(x)}
-                          </td>
-                        </tr>
-                      ))}
-                  </tbody>
-                </table>
-              </div>
+              <DataTable
+                dense
+                hideHeader
+                rowHeader
+                framed={false}
+                maxHeight={null}
+                caption={g}
+                className="rounded-xl border border-border"
+                rows={shown.filter((x) => x.group === g)}
+                columns={[
+                  { key: "name", header: "", width: "12rem", className: "bg-surface-section", render: (x) => <span dir="ltr">{x.name}</span> },
+                  { key: "value", header: "", wrap: true, className: "font-mono text-[13px]", render: (x) => <span dir="auto">{pretty(x)}</span> },
+                ]}
+              />
             </div>
           ))
         )}

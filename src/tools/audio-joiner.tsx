@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Slider } from "@/components/ui/Slider";
 import { ArrowDown, ArrowUp, Trash2 } from "@/components/icons";
-import { Check, ErrorText, FileDrop, Segmented, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, ErrorText, FileDrop, Segmented, fmt, formatBytes, type ToolProps, fmtCount } from "./kit";
 import { AUDIO_ACCEPT, AudioResult, ProgressBar } from "./_media/ui";
 import { sampleAudioParts } from "./_media/sample";
 import { conform, dbToGain, decodeAudio, fade, fmtTime, gain, joinWith, loudness, seconds, type Pcm } from "./_media/audio";
@@ -138,7 +138,7 @@ export default function AudioJoiner({ t, c }: ToolProps) {
           <Button variant="primary" isLoading={busy} disabled={items.filter((i) => i.pcm).length < 2} onClick={join}>
             {t.join}
           </Button>
-          <span className="text-sm text-text-secondary">{fmt(t.summary, { n: items.length, d: fmtTime(total) })}</span>
+          <span className="text-sm text-text-secondary">{fmtCount(t, "summary", items.length, { d: fmtTime(total) })}</span>
         </div>
       )}
       {busy && <ProgressBar value={prog} />}

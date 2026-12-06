@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { FolderOpen } from "@/components/icons";
-import { Output, PaneHeader, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
+import { Output, PaneHeader, Stat, Stats, fmt, type ToolProps, ErrorText, useRecordFiles } from "./kit";
 
 type Part = { kind: "text"; text: string } | { kind: "conflict"; ours: string; theirs: string; base?: string; oursLabel: string; theirsLabel: string; line: number };
 type Choice = "ours" | "theirs" | "both" | "bothRev" | "base" | "none" | "custom";
@@ -75,6 +75,7 @@ export async function load(id) {
 
 export default function MergeConflictResolver({ t, c }: ToolProps) {
   const [src, setSrc] = useState(SAMPLE);
+  const record = useRecordFiles({ restore: (fs) => void fs[0].text().then(setSrc) });
   const { parts, err } = useMemo(() => parse(src), [src]);
   const conflicts = parts.filter((p): p is Extract<Part, { kind: "conflict" }> => p.kind === "conflict");
   const [choice, setChoice] = useState<Choice[]>([]);
@@ -120,7 +121,7 @@ export default function MergeConflictResolver({ t, c }: ToolProps) {
               type="file"
               hidden
               onChange={async (e) => {
-                const f = e.target.files?.[0];
+                const f = record(e.target.files)[0];
                 e.target.value = "";
                 if (f) setSrc(await f.text());
               }}

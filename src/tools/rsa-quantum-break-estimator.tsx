@@ -2,8 +2,7 @@
 import { useState } from "react";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { cn } from "@/lib/utils";
-import { Controls, fmt, Panel, Stat, Stats, type ToolProps } from "./kit";
+import { Controls, DataTable, fmt, Panel, Stat, Stats, type ToolProps } from "./kit";
 
 type KeyDef = { id: string; label: string; kind: "rsa" | "ecc"; n: number; anchor?: string };
 const KEYS: KeyDef[] = [
@@ -81,34 +80,29 @@ export default function RsaQuantumBreakEstimator({ t }: ToolProps) {
           <p className="text-text-secondary">{t[`anchor_${k.anchor}`]}</p>
         </Panel>
       )}
-      <Panel className="overflow-x-auto">
+      <Panel>
         <h2 className="mb-3 text-base font-semibold text-text-primary">{t.compare}</h2>
-        <table className="w-full min-w-[36rem] text-sm">
-          <thead>
-            <tr className="text-text-secondary">
-              <th className="py-1.5 text-start font-medium">{t.key}</th>
-              <th className="py-1.5 text-start font-medium">{t.logical}</th>
-              <th className="py-1.5 text-start font-medium">{t.toffoli}</th>
-              <th className="py-1.5 text-start font-medium">{t.physical}</th>
-              <th className="py-1.5 text-start font-medium">{t.runtime}</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border">
-            {KEYS.map((x) => {
-              const l = logical(x);
-              const ph = physical(l.qubits, l.toffoli, p, cyc, over);
-              return (
-                <tr key={x.id} className={cn(x.id === key && "bg-brand-primary-light/40")}>
-                  <td className="py-1.5">{x.label}</td>
-                  <td className="py-1.5 tabular-nums">{Math.round(l.qubits).toLocaleString()}</td>
-                  <td className="py-1.5 tabular-nums">{compact(l.toffoli)}</td>
-                  <td className="py-1.5 tabular-nums">{ph ? compact(ph.phys) : "-"}</td>
-                  <td className="py-1.5">{ph ? units(ph.seconds) : "-"}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <DataTable
+          dense
+          framed={false}
+          maxHeight={null}
+          caption={t.compare}
+          className="rounded-xl border border-border"
+          rows={KEYS.map((x) => {
+            const l = logical(x);
+            return { x, l, ph: physical(l.qubits, l.toffoli, p, cyc, over) };
+          })}
+          rowKey={(r) => r.x.id}
+          rowProps={(r) => ({ "aria-current": r.x.id === key ? "true" : undefined })}
+          rowClassName={(r) => (r.x.id === key ? "bg-brand-primary-light/40" : undefined)}
+          columns={[
+            { key: "k", header: t.key, render: (r) => r.x.label },
+            { key: "lq", header: t.logical, numeric: true, align: "start", render: (r) => Math.round(r.l.qubits).toLocaleString() },
+            { key: "tof", header: t.toffoli, numeric: true, align: "start", render: (r) => compact(r.l.toffoli) },
+            { key: "ph", header: t.physical, numeric: true, align: "start", render: (r) => (r.ph ? compact(r.ph.phys) : "-") },
+            { key: "rt", header: t.runtime, render: (r) => (r.ph ? units(r.ph.seconds) : "-") },
+          ]}
+        />
         <p className="mt-2 text-xs text-text-tertiary">{t.eccNote}</p>
       </Panel>
       <Panel className="space-y-2 text-sm text-text-secondary">

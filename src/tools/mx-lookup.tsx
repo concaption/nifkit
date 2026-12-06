@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { Check, CopyButton, ErrorText, Panel, fmt, type ToolProps } from "./kit";
+import { Check, CopyButton, DataTable, ErrorText, Panel, fmt, type ToolProps } from "./kit";
 import { LookupBar, answeredBy } from "./_network/ui";
 import { cleanDomain, resolve, validDomain, type DohResult } from "./_network/doh";
 import { mailProvider } from "./_network/mail";
@@ -85,38 +85,30 @@ export default function MxLookup({ t, c }: ToolProps) {
             <Panel className="text-sm text-semantic-warning">{res.fallback.length ? fmt(t.noMxFallback, { ips: res.fallback.join(", ") }) : t.noMx}</Panel>
           )}
           {res.mx.length > 0 && !res.nullMx && (
-            <div className="overflow-auto rounded-xl border border-border bg-surface-card">
-              <table className="w-full text-sm">
-                <thead className="bg-surface-section text-xs text-text-secondary">
-                  <tr>
-                    <th className="px-3 py-2 text-start font-medium">{t.priority}</th>
-                    <th className="px-3 py-2 text-start font-medium">{t.server}</th>
-                    {resolveHosts && <th className="px-3 py-2 text-start font-medium">{t.addresses}</th>}
-                    <th className="px-3 py-2 text-start font-medium">{t.ttl}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {res.mx.map((m, i) => (
-                    <tr key={i} className="align-top">
-                      <td className="px-3 py-2 font-mono text-[13px]">{m.pref}</td>
-                      <td className="px-3 py-2">
-                        <code dir="ltr" className="font-mono text-[13px] text-text-primary [overflow-wrap:anywhere]">
-                          {m.host}
-                        </code>
-                        {parseIp(m.host) && <ErrorText msg={t.mxIsIp} className="mt-0 text-xs" />}
-                        {resolveHosts && !m.ips.length && !parseIp(m.host) && <ErrorText msg={t.noAddress} className="mt-0 text-xs" />}
-                      </td>
-                      {resolveHosts && (
-                        <td className="px-3 py-2 font-mono text-[13px] text-text-secondary [overflow-wrap:anywhere]" dir="ltr">
-                          {m.ips.join(", ")}
-                        </td>
-                      )}
-                      <td className="px-3 py-2 font-mono text-[13px] text-text-secondary">{m.ttl}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <DataTable
+              maxHeight={null}
+              caption={t.server}
+              rows={res.mx}
+              columns={[
+                { key: "pref", header: t.priority, mono: true, render: (m) => m.pref },
+                {
+                  key: "host",
+                  header: t.server,
+                  wrap: true,
+                  render: (m) => (
+                    <>
+                      <code dir="ltr" className="font-mono text-[13px] text-text-primary [overflow-wrap:anywhere]">
+                        {m.host}
+                      </code>
+                      {parseIp(m.host) && <ErrorText msg={t.mxIsIp} className="mt-0 text-xs" />}
+                      {resolveHosts && !m.ips.length && !parseIp(m.host) && <ErrorText msg={t.noAddress} className="mt-0 text-xs" />}
+                    </>
+                  ),
+                },
+                ...(resolveHosts ? [{ key: "ips", header: t.addresses, mono: true, wrap: true, className: "text-text-secondary", render: (m: (typeof res.mx)[number]) => m.ips.join(", ") }] : []),
+                { key: "ttl", header: t.ttl, mono: true, className: "text-text-secondary", render: (m) => m.ttl },
+              ]}
+            />
           )}
           {res.mx.length > 0 && !res.nullMx && <p className="text-xs text-text-tertiary">{t.priorityHint}</p>}
         </div>

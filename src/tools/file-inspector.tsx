@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { CopyButton, FileDrop, KeyValue, Panel, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
+import { CopyButton, FileDrop, KeyValue, Panel, Stat, Stats, fmt, formatBytes, type ToolProps, fmtCount } from "./kit";
 import { detect, sniffFile, textEncoding, type Detected } from "./_files/sniff";
 import { sha256File, toHex } from "./_files/hash";
 import { extOf } from "./_files/entries";
@@ -124,7 +124,7 @@ export default function FileInspector({ t, c }: ToolProps) {
           const a = await openArchive(file);
           const filesIn = a.entries.filter((e) => !e.dir);
           const unpacked = filesIn.reduce((s, e) => s + (e.size ?? 0), 0);
-          extra.push([t.archiveEntries, fmt(t.archiveSummary, { n: filesIn.length.toLocaleString(), size: formatBytes(unpacked) })]);
+          extra.push([t.archiveEntries, fmtCount(t, "archiveSummary", filesIn.length, { size: formatBytes(unpacked) })]);
         } catch {
           /* not readable as an archive here */
         }

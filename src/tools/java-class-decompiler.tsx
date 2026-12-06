@@ -3,9 +3,9 @@ import { useMemo, useState } from "react";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
 import { Tabs } from "@/components/ui/Tabs";
-import { DownloadButton, ErrorText, FileDrop, Panel, Stat, Stats, baseName, fmt, formatBytes, type ToolProps } from "./kit";
+import { DataTable, DownloadButton, ErrorText, FileDrop, Panel, Stat, Stats, baseName, fmt, formatBytes, type ToolProps } from "./kit";
 import { TAGS, classFlags, cpString, declaration, fieldType, listing, memberFlags, memberTags, methodSig, parseClass, type ClassFile } from "./_files-2/classfile";
-import { FileLine, KV, TableBox, td, th } from "./_files-2/ui";
+import { FileLine, KV } from "./_files-2/ui";
 
 export default function JavaClassDecompiler({ t, c }: ToolProps) {
   const [file, setFile] = useState<File | null>(null);
@@ -92,40 +92,25 @@ export default function JavaClassDecompiler({ t, c }: ToolProps) {
             </pre>
           )}
           {tab === "members" && (
-            <TableBox>
-              <thead>
-                <tr>
-                  <th className={th}>{t.kindCol}</th>
-                  <th className={th}>{t.modifiers}</th>
-                  <th className={th}>{t.name}</th>
-                  <th className={th}>{t.type}</th>
-                  <th className={th}>{t.descriptor}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {cf.fields.map((f, i) => (
-                  <tr key={"f" + i}>
-                    <td className={td}>{t.field}</td>
-                    <td className={`${td} text-text-secondary`}>{[memberFlags(f.access, false), ...memberTags(f.access, false)].filter(Boolean).join(" ")}</td>
-                    <td className={`${td} font-mono text-[13px]`} dir="ltr">{f.name}</td>
-                    <td className={`${td} font-mono text-[13px]`} dir="ltr">{fieldType(f.desc)}</td>
-                    <td className={`${td} break-all font-mono text-xs text-text-tertiary`} dir="ltr">{f.signature ?? f.desc}</td>
-                  </tr>
-                ))}
-                {cf.methods.map((m, i) => {
+            <DataTable
+              dense
+              maxHeight="520px"
+              caption={t.kindCol}
+              rows={[
+                ...cf.fields.map((f) => [t.field, [memberFlags(f.access, false), ...memberTags(f.access, false)].filter(Boolean).join(" "), f.name, fieldType(f.desc), f.signature ?? f.desc]),
+                ...cf.methods.map((m) => {
                   const s = methodSig(m.desc);
-                  return (
-                    <tr key={"m" + i}>
-                      <td className={td}>{t.method}</td>
-                      <td className={`${td} text-text-secondary`}>{[memberFlags(m.access, true), ...memberTags(m.access, true)].filter(Boolean).join(" ")}</td>
-                      <td className={`${td} font-mono text-[13px]`} dir="ltr">{m.name}</td>
-                      <td className={`${td} font-mono text-[13px]`} dir="ltr">{`(${s.params.join(", ")}) → ${s.ret}`}</td>
-                      <td className={`${td} break-all font-mono text-xs text-text-tertiary`} dir="ltr">{m.signature ?? m.desc}{m.code ? ` · ${m.code.code.length} B` : ""}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </TableBox>
+                  return [t.method, [memberFlags(m.access, true), ...memberTags(m.access, true)].filter(Boolean).join(" "), m.name, `(${s.params.join(", ")}) → ${s.ret}`, `${m.signature ?? m.desc}${m.code ? ` · ${m.code.code.length} B` : ""}`];
+                }),
+              ]}
+              columns={[
+                { header: t.kindCol },
+                { header: t.modifiers, className: "text-text-secondary" },
+                { header: t.name, mono: true },
+                { header: t.type, mono: true },
+                { header: t.descriptor, mono: true, wrap: true, className: "text-xs text-text-tertiary" },
+              ]}
+            />
           )}
           {tab === "code" && (
             <div className="space-y-3">
@@ -138,24 +123,18 @@ export default function JavaClassDecompiler({ t, c }: ToolProps) {
           {tab === "cp" && (
             <div className="space-y-3">
               <SearchInput value={q} onChange={setQ} placeholder={t.searchCp} ariaLabel={t.searchCp} />
-              <TableBox>
-                <thead>
-                  <tr>
-                    <th className={th}>#</th>
-                    <th className={th}>{t.tag}</th>
-                    <th className={th}>{t.value}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {cpRows.map(([i, tag, v]) => (
-                    <tr key={i}>
-                      <td className={`${td} tabular-nums text-text-tertiary`}>{i}</td>
-                      <td className={`${td} text-text-secondary`}>{tag}</td>
-                      <td className={`${td} break-all font-mono text-[13px]`} dir="ltr">{v}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </TableBox>
+              <DataTable
+                dense
+                maxHeight="520px"
+                caption={t.tag}
+                rows={cpRows}
+                rowKey={(r) => String(r[0])}
+                columns={[
+                  { header: "#", numeric: true, align: "start", className: "text-text-tertiary" },
+                  { header: t.tag, className: "text-text-secondary" },
+                  { header: t.value, mono: true, wrap: true },
+                ]}
+              />
             </div>
           )}
           <div className="flex justify-end">

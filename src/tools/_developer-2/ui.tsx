@@ -8,7 +8,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
 import { Tabs } from "@/components/ui/Tabs";
 import { cn } from "@/lib/utils";
-import { Chip as KitChip, Controls, DataTable, CopyButton, DownloadButton, ErrorText, Field, PaneHeader, Segmented, type Common } from "../kit";
+import { Chip as KitChip, Controls, DataTable, CopyButton, DownloadButton, ErrorText, Field, PaneHeader, Segmented, type Common, useRecordFiles } from "../kit";
 import { METHODS, emptyKV, jsonBody, type AuthType, type BodyType, type KV, type Req } from "./request";
 
 /** Debounce big inputs so typing stays smooth. */
@@ -59,6 +59,7 @@ export function TwoPane({
   file?: { label: string; accept: string; onFile: (f: File) => void };
 }) {
   const fileRef = useRef<HTMLInputElement>(null);
+  const record = useRecordFiles({ accept: file?.accept, restore: file ? (fs) => file.onFile(fs[0]) : undefined });
   const [over, setOver] = useState(false);
   const dirIn = ltr === "in" || ltr === "both" ? "ltr" : "auto";
   const dirOut = ltr === "out" || ltr === "both" ? "ltr" : "auto";
@@ -80,7 +81,7 @@ export function TwoPane({
                   hidden
                   accept={file.accept}
                   onChange={(e) => {
-                    const f = e.target.files?.[0];
+                    const f = record(e.target.files)[0];
                     if (f) file.onFile(f);
                     e.target.value = "";
                   }}
@@ -110,7 +111,7 @@ export function TwoPane({
             onDrop={
               file
                 ? (e) => {
-                    const f = e.dataTransfer.files?.[0];
+                    const f = record(e.dataTransfer.files)[0];
                     setOver(false);
                     if (f) {
                       e.preventDefault();

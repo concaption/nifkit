@@ -6,6 +6,7 @@ import { Check, ChevronDown } from "@/components/icons";
 import { CloseButton, IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils";
 import type { Editor } from "./store";
+import { ColorField as KitColorField } from "../kit";
 
 export function useEditor(ed: Editor) {
   return useSyncExternalStore(
@@ -234,56 +235,10 @@ export function Num({ label, value, onChange, step = 1, min, max, digits = 2, su
   );
 }
 
-type EyeDropperCtor = new () => { open: () => Promise<{ sRGBHex: string }> };
-
 /** Colour swatch + hex box (+ the screen eyedropper where the browser has one). */
 export function ColorField({ value, onChange, label, pickLabel }: { value: string; onChange: (hex: string) => void; label: string; pickLabel: string }) {
-  const [text, setText] = useState(value);
-  useEffect(() => setText(value), [value]);
-  const ED = typeof window !== "undefined" ? (window as unknown as { EyeDropper?: EyeDropperCtor }).EyeDropper : undefined;
-  const commit = (raw: string) => {
-    let s = raw.trim();
-    if (/^[0-9a-f]{3}([0-9a-f]{3})?$/i.test(s)) s = "#" + s;
-    if (/^#[0-9a-f]{3}$/i.test(s)) s = "#" + s.slice(1).replace(/./g, "$&$&");
-    if (/^#[0-9a-f]{6}$/i.test(s)) onChange(s.toLowerCase());
-    else setText(value);
-  };
-  return (
-    <div className="flex min-w-0 items-center gap-1.5">
-      <input type="color" aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className="color-input h-8 w-9 shrink-0 rounded-lg p-0.5 touch:h-10" />
-      <input
-        aria-label={label}
-        dir="ltr"
-        className="h-8 min-w-0 flex-1 rounded-lg border border-border bg-surface-card px-2 font-mono text-xs text-text-primary shadow-xs outline-none focus:border-brand-primary focus:shadow-focus touch:h-10"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        onBlur={(e) => commit(e.target.value)}
-        onKeyDown={(e) => {
-          e.stopPropagation();
-          if (e.key === "Enter") commit((e.target as HTMLInputElement).value);
-        }}
-      />
-      {ED && (
-        <IconButton
-          label={pickLabel}
-          size="sm"
-          className="h-8 w-8 touch:h-10 touch:w-10"
-          onClick={async () => {
-            try {
-              const r = await new ED().open();
-              onChange(r.sRGBHex.slice(0, 7));
-            } catch {
-              /* cancelled */
-            }
-          }}
-        >
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M14.5 6.5 17.5 9.5M15.5 4.5c1.1-1.1 2.9-1.1 4 0s1.1 2.9 0 4l-2 2-4-4ZM13.5 7.5 5.6 15.4c-.4.4-.6.9-.6 1.4v1.7L3.5 20.5M16.5 10.5 8.6 18.4c-.4.4-.9.6-1.4.6H5" />
-          </svg>
-        </IconButton>
-      )}
-    </div>
-  );
+  // Kit ColorField, compact (32 px) with the eyedropper; the label stays screen-reader only as before.
+  return <KitColorField size="compact" hideLabel label={label} value={value} onChange={onChange} eyedropperLabel={pickLabel} />;
 }
 
 /** A collapsible section of the properties panel. */
@@ -306,7 +261,7 @@ export function Section({ title, children, actions, defaultOpen = true }: { titl
 /** Small icon button row item for dense panels. */
 export function Tiny({ label, onClick, children, active, disabled }: { label: string; onClick: () => void; children: ReactNode; active?: boolean; disabled?: boolean }) {
   return (
-    <IconButton label={label} size="sm" active={active} disabled={disabled} onClick={onClick} className="h-8 w-8 text-text-secondary touch:h-10 touch:w-10">
+    <IconButton label={label} size="toolbar" active={active} disabled={disabled} onClick={onClick} className="text-text-secondary">
       {children}
     </IconButton>
   );

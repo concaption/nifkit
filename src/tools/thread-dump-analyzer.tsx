@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Check, Chip, Controls, fmt, Panel, Segmented, Stat, Stats, type ToolProps } from "./kit";
+import { Check, Chip, Controls, DataTable, fmt, Panel, Segmented, Stat, Stats, type ToolProps } from "./kit";
 import { LogInput, useLog } from "./_debug/LogInput";
 import { findDeadlocks, lockTable, parseThreadDump, poolName, type Thread } from "./_debug/threads";
 import { THREAD_DUMP } from "./_debug/samples";
@@ -113,30 +113,18 @@ export default function ThreadDumpAnalyzer({ t, c }: ToolProps) {
             </Panel>
           )}
           {contended.length > 0 && (
-            <Panel className="overflow-x-auto p-0">
-              <h3 className="px-3 pt-3 text-sm font-semibold text-text-primary">{t.locks}</h3>
-              <table className="mt-2 w-full min-w-[36rem] text-[12px]">
-                <thead className="bg-surface-section text-text-secondary">
-                  <tr>
-                    <th className="px-3 py-1.5 text-start font-medium">{t.lock}</th>
-                    <th className="px-3 py-1.5 text-start font-medium">{t.owner}</th>
-                    <th className="px-3 py-1.5 text-start font-medium">{t.waiters}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border" dir="ltr">
-                  {contended.slice(0, 30).map((l) => (
-                    <tr key={l.id}>
-                      <td className="px-3 py-1 font-mono">
-                        <div className="text-text-primary">{l.cls}</div>
-                        <div className="text-text-tertiary">{l.id}</div>
-                      </td>
-                      <td className="px-3 py-1 font-mono text-text-primary">{l.owner?.name ?? "-"}</td>
-                      <td className="px-3 py-1 font-mono text-text-secondary">{[...l.waiters, ...l.parked].map((w) => w.name).join(", ")}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </Panel>
+            <DataTable
+              dense
+              maxHeight={null}
+              title={t.locks}
+              rows={contended.slice(0, 30)}
+              rowKey={(l) => l.id}
+              columns={[
+                { key: "lock", header: t.lock, mono: true, className: "text-xs", render: (l) => (<><div className="text-text-primary">{l.cls}</div><div className="text-text-tertiary">{l.id}</div></>) },
+                { key: "owner", header: t.owner, mono: true, className: "text-xs", render: (l) => l.owner?.name ?? "-" },
+                { key: "waiters", header: t.waiters, mono: true, wrap: true, className: "text-xs text-text-secondary", render: (l) => [...l.waiters, ...l.parked].map((w) => w.name).join(", ") },
+              ]}
+            />
           )}
           {topCpu.length > 0 && (
             <Panel className="space-y-1">

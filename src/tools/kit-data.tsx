@@ -1,7 +1,7 @@
 "use client";
 // Result and data display parts (UI audit 2026-12-06, F5): DataTable, KeyValue, ResultHero, ProgressBar.
 // Re-exported from ./kit. Tokens only, logical properties only, radii from the style themes.
-import { isValidElement, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { isValidElement, useCallback, useEffect, useRef, useState, type HTMLAttributes, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { ChevronRight } from "@/components/icons";
 import { TONE, type Tone } from "@/components/ui/tones";
 import { cn } from "@/lib/utils";
@@ -25,9 +25,12 @@ export type DataColumn<R> = {
   /** Custom cell; gets the row and its index. */
   render?: (row: R, index: number) => ReactNode;
   className?: string;
+  /** `aria-sort` on the header cell, for tables whose headers sort (put the sort button in `header`). */
+  sort?: "ascending" | "descending" | "none";
 };
 
-type Row = readonly ReactNode[] | Record<string, unknown>;
+/** A row: an array read by column position, or any object (records, interfaces such as `File`) read by `key`/`render`. */
+type Row = readonly ReactNode[] | object;
 
 function isColumn<R>(c: unknown): c is DataColumn<R> {
   return typeof c === "object" && c !== null && !isValidElement(c) && "header" in c;
@@ -87,8 +90,25 @@ export type DataTableProps<R extends Row> = {
   rowClassName?: (row: R, index: number) => string | undefined;
   /** false = no card frame (the table is already inside a Panel). Default true. */
   framed?: boolean;
+  /**
+   * Row activation (select, open, jump). Rows become focusable, show a hover tint and activate on click, Enter or
+   * Space. Clicks on a button, link or field inside the row do not activate it.
+   */
+  onRowClick?: (row: R, index: number) => void;
+  /** Extra attributes per row (`aria-selected`, `data-*`, `id`, `title`). A `className` here is merged. */
+  rowProps?: (row: R, index: number) => HTMLAttributes<HTMLTableRowElement> & Record<`data-${string}`, string | number | boolean | undefined>;
+  /** Extra classes per cell (a tint for a changed value, a status colour). */
+  cellClassName?: (row: R, column: DataColumn<R>, rowIndex: number, columnIndex: number) => string | undefined;
+  /** Hide the header row visually (it stays in the table for screen readers). For headerless 2-column lists. */
+  hideHeader?: boolean;
   className?: string;
 };
+
+/** True when the event started on an interactive element inside the row (it handles its own activation). */
+function fromControl(e: { target: EventTarget | null; currentTarget: Element }) {
+  const el = e.target instanceof Element ? e.target.closest("button, a[href], input, select, textarea, label, summary, [role='button'], [contenteditable='true']") : null;
+  return !!el && el !== e.currentTarget && e.currentTarget.contains(el);
+}
 
 /**
  * The shared data table. Card frame, header in `bg-surface-section`, dividers (or zebra), sticky header inside a
@@ -112,6 +132,10 @@ export function DataTable<R extends Row>({
   rowKey,
   rowClassName,
   framed = true,
+  onRowClick,
+  rowProps,
+  cellClassName,
+  hideHeader = false,
   className,
 }: DataTableProps<R>) {
   const cols: DataColumn<R>[] = columns.map((c) => (isColumn<R>(c) ? c : { header: c as ReactNode }));
@@ -135,12 +159,13 @@ export function DataTable<R extends Row>({
         <div ref={ref} onScroll={measure} className="overflow-auto overscroll-x-contain" style={maxHeight ? { maxHeight } : undefined} tabIndex={edge.start || edge.end ? 0 : undefined} role={edge.start || edge.end ? "region" : undefined} aria-label={edge.start || edge.end ? name : undefined}>
           <table className="w-full border-collapse text-sm">
             {name && <caption className="sr-only">{name}</caption>}
-            <thead className={cn("bg-surface-section text-[13px] text-text-secondary", sticky && maxHeight && "sticky top-0 z-[1]")}>
+            <thead className={cn(hideHeader ? "sr-only" : "bg-surface-section text-[13px] text-text-secondary", !hideHeader && sticky && maxHeight && "sticky top-0 z-[1]")}>
               <tr>
                 {cols.map((c, j) => (
                   <th
                     key={c.key ?? j}
                     scope="col"
+                    aria-sort={c.sort}
                     style={c.width ? { minWidth: c.width, width: c.width } : undefined}
                     className={cn("whitespace-nowrap font-medium", pad, ALIGN[c.align ?? (c.numeric ? "end" : "start")], c.className)}
                   >
@@ -157,8 +182,41 @@ export function DataTable<R extends Row>({
                   </td>
                 </tr>
               ) : (
-                rows.map((r, i) => (
-                  <tr key={rowKey ? rowKey(r, i) : i} className={cn("border-t border-border", striped && "border-t-0 even:bg-surface-section/60", rowClassName?.(r, i))}>
+                rows.map((r, i) => {
+                  const extra = rowProps?.(r, i);
+                  const { className: extraClass, onClick: extraClick, onKeyDown: extraKey, ...extraRest } = extra ?? {};
+                  const click = onRowClick
+                    ? (e: MouseEvent<HTMLTableRowElement>) => {
+                        extraClick?.(e);
+                        if (!e.defaultPrevented && !fromControl(e)) onRowClick(r, i);
+                      }
+                    : extraClick;
+                  const key = onRowClick
+                    ? (e: KeyboardEvent<HTMLTableRowElement>) => {
+                        extraKey?.(e);
+                        if (e.defaultPrevented || e.target !== e.currentTarget) return;
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          onRowClick(r, i);
+                        }
+                      }
+                    : extraKey;
+                  return (
+                  <tr
+                    key={rowKey ? rowKey(r, i) : i}
+                    tabIndex={onRowClick ? 0 : undefined}
+                    {...extraRest}
+                    onClick={click}
+                    onKeyDown={key}
+                    className={cn(
+                      "border-t border-border",
+                      hideHeader && i === 0 && "border-t-0",
+                      striped && "border-t-0 even:bg-surface-section/60",
+                      onRowClick && "cursor-pointer transition-colors duration-100 hover:bg-surface-section focus-visible:bg-surface-section focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-primary",
+                      rowClassName?.(r, i),
+                      extraClass,
+                    )}
+                  >
                     {cols.map((c, j) => {
                       const v = cell(r, i, c, j);
                       const Tag = rowHeader && j === 0 ? "th" : "td";
@@ -175,6 +233,7 @@ export function DataTable<R extends Row>({
                             c.numeric && "tabular-nums",
                             c.mono && "font-mono text-[13px]",
                             c.className,
+                            cellClassName?.(r, c, i, j),
                           )}
                         >
                           {c.numeric || c.mono ? <span dir="ltr">{v}</span> : v}
@@ -182,7 +241,8 @@ export function DataTable<R extends Row>({
                       );
                     })}
                   </tr>
-                ))
+                  );
+                })
               )}
             </tbody>
           </table>
@@ -341,13 +401,21 @@ export function ResultHero({
 /**
  * Determinate or indeterminate progress. `value` is 0..1 by default (pass `max` for another scale, e.g. 100);
  * `value={null}` = indeterminate (pulsing bar, no aria-valuenow). `label` is the visible line above and the
- * accessible name; `showValue` adds the percentage at the end of that line. Fills from the start edge (RTL-safe).
+ * accessible name (`ariaLabel` names a bar with no visible label, or one whose label is not plain text).
+ * `showValue` adds the percentage at the end of that line, `showValue="count"` shows "done / total" instead and
+ * `valueLabel` replaces it with any text. `minFill` keeps a sliver (2 %, or the number given) visible, also at 0 (a
+ * download that has started). `limit` is for limit bars (characters left, quota): above `max` the bar stays full, turns the
+ * error tone and the value text shows the real figure (e.g. 112 %). Fills from the start edge (RTL-safe).
  */
 export function ProgressBar({
   value,
   max = 1,
   label,
+  ariaLabel,
   showValue = false,
+  valueLabel,
+  minFill,
+  limit = false,
   tone = "brand",
   size = "md",
   className,
@@ -355,20 +423,39 @@ export function ProgressBar({
   value: number | null;
   max?: number;
   label?: ReactNode;
-  showValue?: boolean;
+  /** Accessible name when there is no visible label (or the label is not a string). */
+  ariaLabel?: string;
+  /** true = "42%", "count" = "21 / 50" (value / max as given). */
+  showValue?: boolean | "count";
+  /** Custom text at the end of the label line (overrides `showValue`). */
+  valueLabel?: ReactNode;
+  /** Minimum visible fill (also at 0): true = 2 %, or a percentage. */
+  minFill?: boolean | number;
+  /** Limit bar: values over `max` show a full bar in the error tone and the real percentage. */
+  limit?: boolean;
   tone?: Extract<Tone, "brand" | "success" | "warning" | "error" | "info">;
   size?: "sm" | "md";
   className?: string;
 }) {
-  const pct = value == null ? null : Math.round(Math.max(0, Math.min(1, max > 0 ? value / max : 0)) * 100);
+  const ratio = value == null ? null : max > 0 ? value / max : 0;
+  const pct = ratio == null ? null : Math.round(Math.max(0, Math.min(1, ratio)) * 100);
+  const over = limit && ratio != null && ratio > 1;
+  const realPct = ratio == null ? null : Math.round(Math.max(0, ratio) * 100);
+  const floor = minFill === true ? 2 : typeof minFill === "number" ? minFill : 0;
+  const width = pct == null ? null : floor > 0 ? Math.max(pct, floor) : pct;
+  const countText = value == null ? null : `${Number.isInteger(value) ? value : +value.toFixed(2)} / ${max}`;
+  const endText: ReactNode =
+    valueLabel != null ? valueLabel : value == null ? null : showValue === "count" ? countText : showValue ? `${limit ? realPct : pct}%` : null;
+  const name = ariaLabel ?? (typeof label === "string" ? label : undefined);
+  const fillTone = over ? "error" : tone;
   return (
     <div className={cn("min-w-0 space-y-1.5", className)}>
-      {(label != null || (showValue && pct != null)) && (
+      {(label != null || endText != null) && (
         <div className="flex items-baseline justify-between gap-3 text-[13px] text-text-secondary">
           <span className="min-w-0 truncate">{label}</span>
-          {showValue && pct != null && (
-            <span className="shrink-0 tabular-nums" dir="ltr">
-              {pct}%
+          {endText != null && (
+            <span className={cn("shrink-0 tabular-nums", over && "text-semantic-error")} dir="ltr">
+              {endText}
             </span>
           )}
         </div>
@@ -378,12 +465,13 @@ export function ProgressBar({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={pct ?? undefined}
-        aria-label={typeof label === "string" ? label : undefined}
+        aria-valuetext={showValue === "count" && countText ? countText : over ? `${realPct}%` : undefined}
+        aria-label={name}
         className={cn("overflow-hidden rounded-full bg-surface-muted", size === "sm" ? "h-1.5" : "h-2")}
       >
         <div
-          className={cn("h-full rounded-full", TONE[tone].dot, pct == null ? "w-full animate-pulse opacity-60" : "transition-[width] duration-200 motion-reduce:transition-none")}
-          style={pct == null ? undefined : { width: `${pct}%` }}
+          className={cn("h-full rounded-full", TONE[fillTone].dot, width == null ? "w-full animate-pulse opacity-60" : "transition-[width] duration-200 motion-reduce:transition-none")}
+          style={width == null ? undefined : { width: `${width}%` }}
         />
       </div>
     </div>

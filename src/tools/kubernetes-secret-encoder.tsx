@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Eye, EyeOff } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Tabs } from "@/components/ui/Tabs";
-import { Check, CopyButton, ErrorText, Output, Segmented, fmt, type ToolProps } from "./kit";
+import { Check, CopyButton, ErrorText, KeyValue, Output, Segmented, fmt, type ToolProps } from "./kit";
 import { MetaForm, b64, metaIssues, metaObj, metaStart, toYaml, unb64, type Meta } from "./_devops/k8s";
 import { envLine, parseEnv } from "./_devops/env";
 import { Area, CodeOut, GenLayout, Grid, KVRows, Pick, Section, Txt, type KV } from "./_devops/ui";
@@ -197,23 +197,15 @@ function Decode({ t, c }: { t: Record<string, string>; c: Record<string, string>
               <p className="text-sm font-semibold text-text-primary">
                 <span dir="ltr">{s.name || "?"}</span> <span className="text-xs font-normal text-text-tertiary">{s.type}</span>
               </p>
-              <div className="overflow-auto">
-                <table className="w-full text-sm">
-                  <tbody>
-                    {s.items.map((it) => (
-                      <tr key={it.key} className="border-t border-border align-top">
-                        <td className="py-1.5 pe-3 font-mono text-[13px] text-text-secondary" dir="ltr">
-                          {it.key}
-                        </td>
-                        <td className="w-full py-1.5 font-mono text-[13px] text-text-primary" dir="ltr">
-                          {it.binary ? <span className="text-semantic-warning">{t.binary}</span> : <span className="whitespace-pre-wrap break-all">{show ? it.value : "•".repeat(Math.min(12, it.value.length || 1))}</span>}
-                        </td>
-                        <td className="py-1 ps-2">{!it.binary && <CopyButton text={it.value} c={c} />}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <KeyValue
+                layout="grid"
+                mono
+                items={s.items.map((it) => ({
+                  label: <span dir="ltr" className="font-mono text-[13px]">{it.key}</span>,
+                  value: it.binary ? <span className="text-semantic-warning">{t.binary}</span> : <span className="whitespace-pre-wrap break-all">{show ? it.value : "•".repeat(Math.min(12, it.value.length || 1))}</span>,
+                  action: !it.binary ? <CopyButton text={it.value} c={c} /> : undefined,
+                }))}
+              />
             </div>
           ))}
           {env && <Output value={env} c={c} label={t.asEnv} filename=".env" rows={6} />}

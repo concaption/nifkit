@@ -1,7 +1,7 @@
 "use client";
 import { useDeferredValue, useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
-import { Check, Controls, CopyButton, DownloadButton, ErrorText, Panel, PaneHeader, Segmented, fmt, type ToolProps } from "./kit";
+import { Check, Controls, CopyButton, DataTable, DownloadButton, ErrorText, Panel, PaneHeader, Segmented, fmt, type ToolProps } from "./kit";
 import { flatten, repeatingPaths, rowsToTable, selectPath, type XEl } from "./_web-dev-3/data";
 import { toCsv } from "./csv";
 import { TextInput } from "./_text/TextInput";
@@ -92,29 +92,23 @@ export default function XmlToCsv({ t, c }: ToolProps) {
       {table.head.length > 0 && (
         <Panel className="min-w-0">
           <h2 className="mb-2 text-sm font-medium text-text-primary">{t.preview}</h2>
-          <div className="max-h-96 overflow-auto" dir="ltr">
-            <table className="w-full border-collapse text-sm">
-              <thead className="sticky top-0 bg-surface-card">
-                <tr>
-                  {table.head.map((h) => (
-                    <th key={h} className="border-b border-border px-2 py-1.5 text-start font-mono text-xs font-medium text-text-secondary">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {table.body.slice(0, 200).map((r, i) => (
-                  <tr key={i} className="border-b border-border last:border-0">
-                    {r.map((v, j) => (
-                      <td key={j} className="max-w-xs truncate px-2 py-1.5 text-text-primary" title={v}>
-                        {v}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div dir="ltr">
+            <DataTable
+              dense
+              framed={false}
+              maxHeight="24rem"
+              caption={t.preview}
+              className="rounded-xl border border-border"
+              rows={table.body.slice(0, 200)}
+              columns={table.head.map((h, j) => ({
+                header: <span className="font-mono text-xs">{h}</span>,
+                render: (r: string[]) => (
+                  <span className="block max-w-xs truncate" title={r[j]}>
+                    {r[j]}
+                  </span>
+                ),
+              }))}
+            />
           </div>
           {table.body.length > 200 && <p className="mt-2 text-xs text-text-tertiary">{fmt(t.previewLimit, { n: table.body.length.toLocaleString() })}</p>}
         </Panel>

@@ -1,6 +1,7 @@
 // Image helpers for the design pack (group B).
 import { cvdFn, type CVD } from "./color";
 import { fileBitmap } from "./ui";
+import { download } from "../kit";
 
 export const CVD_TYPES: CVD[] = ["protanopia", "deuteranopia", "tritanopia", "achromatopsia", "protanomaly", "deuteranomaly", "tritanomaly"];
 
@@ -41,12 +42,6 @@ export async function fileToCanvas(file: Blob, max = 0) {
 
 /** Save a blob via a temporary link. */
 export function saveBlob(blob: Blob, name: string) {
-  const u = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = u;
-  a.download = name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(u), 2000);
+  // Through the kit helper, so Settings > Downloads (save dialog, file name pattern) applies.
+  download(blob, name);
 }

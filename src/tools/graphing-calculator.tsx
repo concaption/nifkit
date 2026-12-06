@@ -10,7 +10,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { cn } from "@/lib/utils";
-import { CopyButton, DataTable, Segmented, copyText, fmt, type ToolProps } from "./kit";
+import { CopyButton, DataTable, Segmented, copyText, download, fmt, type ToolProps } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Group, SettingsPanel, Toggle } from "./_pdf-3/ui";
 import { analyze, fmtNum, type Kind } from "./_graph/math";
@@ -396,12 +396,7 @@ export default function GraphingCalculator({ t, c }: ToolProps) {
     cv.height = size.h * dpr;
     paint(cv, size.w, size.h, dpr, true);
     cv.toBlob((b) => {
-      if (!b) return;
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(b);
-      a.download = "graph.png";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      if (b) download(b, "graph.png");
     }, "image/png");
   };
   const share = async () => {

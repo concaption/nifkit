@@ -144,13 +144,13 @@ export function TB({ label, onClick, active, disabled, children, className }: { 
   return (
     <IconButton
       label={label}
-      size="sm"
+      size="toolbar"
       active={active}
       disabled={disabled}
       onMouseDown={keep}
       onClick={onClick}
       className={cn(
-        "h-8 w-8 text-text-secondary touch:h-10 touch:w-10 [&_svg]:h-[18px] [&_svg]:w-[18px]",
+        "text-text-secondary [&_svg]:h-[18px] [&_svg]:w-[18px]",
         active && "bg-brand-primary-light text-brand-primary hover:bg-brand-primary-light hover:text-brand-primary",
         className,
       )}
@@ -323,7 +323,7 @@ export function Modal({ title, onClose, children, footer, wide, closeLabel }: { 
       <div ref={box} role="dialog" aria-modal="true" aria-label={title} className={cn("max-h-full w-full overflow-auto rounded-2xl border border-border bg-surface-card p-5 shadow-elevated", wide ? "max-w-xl" : "max-w-md")}>
         <div className="mb-3 flex items-center justify-between gap-2">
           <h2 className="text-base font-semibold text-text-primary">{title}</h2>
-          <CloseButton data-close label={closeLabel} size="sm" onClick={onClose} className="h-8 w-8" />
+          <CloseButton data-close label={closeLabel} size="toolbar" onClick={onClose} />
         </div>
         {children}
         {footer && <div className="mt-4 flex flex-wrap justify-end gap-2">{footer}</div>}

@@ -1,6 +1,6 @@
 // LaTeX syntax highlighting + completions for CodeMirror 6 (a small StreamLanguage tokenizer, no extra package).
 import { StreamLanguage, type StreamParser } from "@codemirror/language";
-import type { CompletionContext } from "@codemirror/autocomplete";
+import type { Completion, CompletionContext, CompletionResult } from "@codemirror/autocomplete";
 import type { Extension } from "@codemirror/state";
 import { SYMBOLS } from "./symbols";
 
@@ -76,7 +76,91 @@ function complete(ctx: CompletionContext) {
   return { from: w.from, options, validFor: /^\\[a-zA-Z]*$/ };
 }
 
-export function latexLanguage(): Extension {
+/** What the workspace knows about the project, for argument completion (labels, citations, packages, paths). */
+export type LatexContext = {
+  labels: { key: string; file: string; line: number; context: string }[];
+  bib: { key: string; title: string; author: string; year: string }[];
+  packages: string[];
+  environments: string[];
+  /** Project paths: .tex files, images and .bib files. */
+  paths: string[];
+};
+
+const REF_RE = /\\(?:ref|eqref|autoref|Autoref|cref|Cref|pageref|nameref|vref|labelcref|cpageref)\*?\{([^}]*)$/;
+const CITE_RE = /\\(?:cite|citep|citet|citealp|citealt|citeauthor|citeyear|citeyearpar|parencite|textcite|autocite|footcite|fullcite|nocite|Cite|Parencite|Textcite|Autocite|smartcite|supercite)\*?(?:\[[^\]]*\]){0,2}\{([^}]*)$/;
+const PKG_RE = /\\(?:usepackage|RequirePackage)(?:\[[^\]]*\])?\{([^}]*)$/;
+const INPUT_RE = /\\(input|include|subfile|includeonly)\{([^}]*)$/;
+const GRAPHICS_RE = /\\includegraphics\*?(?:\[[^\]]*\])?\{([^}]*)$/;
+const BIBFILE_RE = /\\(?:bibliography|addbibresource)(?:\[[^\]]*\])?\{([^}]*)$/;
+
+/** Completion of command arguments from the project: \ref, \cite, \usepackage, \input, \includegraphics, \begin. */
+function projectComplete(get: () => LatexContext) {
+  return (ctx: CompletionContext): CompletionResult | null => {
+    const line = ctx.state.doc.lineAt(ctx.pos);
+    const before = line.text.slice(0, ctx.pos - line.from);
+    // Inside a comma list, complete the last item only.
+    const item = (m: RegExpMatchArray, g = 1) => {
+      const arg = m[g];
+      const last = arg.lastIndexOf(",");
+      const lead = arg.slice(last + 1).match(/^\s*/)![0].length;
+      return ctx.pos - (arg.length - last - 1) + lead;
+    };
+    const c = get();
+    let m = before.match(REF_RE);
+    if (m) {
+      const seen = new Set<string>();
+      const options: Completion[] = c.labels.filter((l) => (seen.has(l.key) ? false : (seen.add(l.key), true))).map((l) => ({ label: l.key, detail: l.context, info: `${l.file}:${l.line}`, type: "variable" }));
+      return { from: item(m), options, validFor: /^[^,}]*$/ };
+    }
+    m = before.match(CITE_RE);
+    if (m) {
+      const options: Completion[] = c.bib.map((b) => ({ label: b.key, detail: [b.author, b.year].filter(Boolean).join(" "), info: b.title || undefined, type: "text" }));
+      return { from: item(m), options, validFor: /^[^,}]*$/ };
+    }
+    m = before.match(PKG_RE);
+    if (m) return { from: item(m), options: c.packages.map((p) => ({ label: p, type: "namespace" })), validFor: /^[^,}]*$/ };
+    m = before.match(INPUT_RE);
+    if (m) {
+      const tex = c.paths.filter((p) => /\.tex$/i.test(p));
+      return { from: item(m, 2), options: tex.map((p) => ({ label: p.replace(/\.tex$/i, ""), detail: ".tex", type: "file" })), validFor: /^[^,}]*$/ };
+    }
+    m = before.match(GRAPHICS_RE);
+    if (m) return { from: item(m), options: c.paths.filter((p) => /\.(png|jpe?g|pdf|eps|svg)$/i.test(p)).map((p) => ({ label: p, type: "file" })), validFor: /^[^}]*$/ };
+    m = before.match(BIBFILE_RE);
+    if (m) {
+      const biblatex = /addbibresource/.test(before);
+      return { from: item(m), options: c.paths.filter((p) => /\.bib$/i.test(p)).map((p) => ({ label: biblatex ? p : p.replace(/\.bib$/i, ""), type: "file" })), validFor: /^[^,}]*$/ };
+    }
+    m = before.match(/\\begin\{([\w*]*)$/);
+    if (m) {
+      const from = ctx.pos - m[1].length;
+      const after = ctx.state.sliceDoc(ctx.pos, Math.min(ctx.state.doc.length, ctx.pos + 1));
+      const indent = line.text.match(/^\s*/)![0];
+      const names = [...new Set([...c.environments, ...ENVS])];
+      return {
+        from,
+        options: names.map((e) => ({
+          label: e,
+          type: "type",
+          apply: (view, _c, f, to) => {
+            // Replace the name (and a closing brace typed by closeBrackets), then add the matching \end.
+            const end = after === "}" ? to + 1 : to;
+            const body = `${e}}\n${indent}  \n${indent}\\end{${e}}`;
+            view.dispatch({ changes: { from: f, to: end, insert: body }, selection: { anchor: f + e.length + 2 + indent.length + 2 } });
+          },
+        })),
+        validFor: /^[\w*]*$/,
+      };
+    }
+    return null;
+  };
+}
+
+export function latexLanguage(project?: () => LatexContext): Extension {
   const lang = StreamLanguage.define(parser);
-  return [lang, lang.data.of({ autocomplete: complete })];
+  if (!project) return [lang, lang.data.of({ autocomplete: complete })];
+  const pc = projectComplete(project);
+  // Project-aware argument completion first; command completion only when no argument context matched.
+  const both = (ctx: CompletionContext) => pc(ctx) ?? complete(ctx);
+  return [lang, lang.data.of({ autocomplete: both })];
 }

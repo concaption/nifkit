@@ -5,7 +5,7 @@ import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
 import { ChevronRight } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { Chip, CopyButton, ErrorText, fmt, Stat, Stats, type ToolProps } from "./kit";
+import { Chip, CopyButton, DataTable, ErrorText, fmt, Stat, Stats, type ToolProps } from "./kit";
 import { SourceInput } from "./_explain/SourceInput";
 import { SchemaView } from "./_explain/SchemaView";
 import { analyze, curlFor, example, typeLabel, type Obj, type Op, type Spec } from "./_explain/openapi";
@@ -155,34 +155,42 @@ function OpDetail({ spec, op, server, t, c }: { spec: Spec; op: Op; server: stri
       {op.params.length > 0 && (
         <section>
           <h4 className="mb-1 text-sm font-semibold">{t.parameters}</h4>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[480px] text-[13px]">
-              <thead className="text-xs text-text-secondary">
-                <tr>
-                  <th scope="col" className="py-1 pe-3 text-start font-medium">{t.name}</th>
-                  <th scope="col" className="py-1 pe-3 text-start font-medium">{t.in}</th>
-                  <th scope="col" className="py-1 pe-3 text-start font-medium">{t.type}</th>
-                  <th scope="col" className="py-1 text-start font-medium">{t.description}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {op.params.map((p) => (
-                  <tr key={p.in + p.name} className="border-t border-border align-top">
-                    <td className="py-1.5 pe-3 font-mono" dir="ltr">
-                      {p.name}
-                      {p.required && <span className="text-semantic-error"> *</span>}
-                    </td>
-                    <td className="py-1.5 pe-3 text-text-secondary">{p.in}</td>
-                    <td className="py-1.5 pe-3 font-mono text-xs text-brand-primary" dir="ltr">{typeLabel(spec.doc, p.schema)}</td>
-                    <td className="py-1.5 text-text-secondary" dir="auto">
-                      {p.description}
-                      {Array.isArray(p.schema?.enum) && <span className="block font-mono text-xs text-text-tertiary" dir="ltr">{(p.schema!.enum as unknown[]).map((x) => JSON.stringify(x)).join(" | ")}</span>}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            dense
+            framed={false}
+            maxHeight={null}
+            caption={t.parameters}
+            className="rounded-xl border border-border"
+            rows={op.params}
+            rowKey={(p) => p.in + p.name}
+            columns={[
+              {
+                key: "name",
+                header: t.name,
+                mono: true,
+                render: (p) => (
+                  <>
+                    {p.name}
+                    {p.required && <span className="text-semantic-error"> *</span>}
+                  </>
+                ),
+              },
+              { key: "in", header: t.in, className: "text-text-secondary", render: (p) => p.in },
+              { key: "type", header: t.type, mono: true, className: "text-xs text-brand-primary", render: (p) => typeLabel(spec.doc, p.schema) },
+              {
+                key: "desc",
+                header: t.description,
+                wrap: true,
+                className: "min-w-48 text-text-secondary",
+                render: (p) => (
+                  <span dir="auto">
+                    {p.description}
+                    {Array.isArray(p.schema?.enum) && <span className="block font-mono text-xs text-text-tertiary" dir="ltr">{(p.schema!.enum as unknown[]).map((x) => JSON.stringify(x)).join(" | ")}</span>}
+                  </span>
+                ),
+              },
+            ]}
+          />
         </section>
       )}
       {op.body && (

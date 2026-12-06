@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { FileText } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
-import { CopyButton, DownloadButton, ErrorText, PaneHeader, baseName, fmt, type Common } from "../kit";
+import { CopyButton, DownloadButton, ErrorText, PaneHeader, baseName, fmt, type Common, useRecordFiles } from "../kit";
 import { decodeSubtitleBytes, parseSubs, shortTime, totalDuration, type ParsedSubs } from "./core";
 
 export const SUB_ACCEPT = ".srt,.vtt,.webvtt,.txt,text/vtt,application/x-subrip";
@@ -28,6 +28,7 @@ export const SUB_KEYS = ["openFile", "sample", "cues", "duration", "noCues", "sk
 export function SubInput({ sub, t, c, label, sample, id, accept = SUB_ACCEPT, showInfo = true }: { sub: SubText; t: Record<string, string>; c: Common; label?: ReactNode; sample?: string; id?: string; accept?: string; showInfo?: boolean }) {
   const file = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
+  const record = useRecordFiles({ accept, restore: (fs) => sub.load(fs[0]) });
   const p = sub.parsed;
   return (
     <div className="min-w-0">
@@ -39,7 +40,7 @@ export function SubInput({ sub, t, c, label, sample, id, accept = SUB_ACCEPT, sh
           className="hidden"
           aria-label={t.openFile}
           onChange={(e) => {
-            const f = e.target.files?.[0];
+            const f = record(e.target.files)[0];
             if (f) sub.load(f);
             e.target.value = "";
           }}
@@ -70,7 +71,7 @@ export function SubInput({ sub, t, c, label, sample, id, accept = SUB_ACCEPT, sh
         }}
         onDragLeave={() => setOver(false)}
         onDrop={(e) => {
-          const f = e.dataTransfer.files?.[0];
+          const f = record(e.dataTransfer.files)[0];
           setOver(false);
           if (f) {
             e.preventDefault();

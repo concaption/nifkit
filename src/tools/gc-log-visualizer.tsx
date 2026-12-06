@@ -1,7 +1,7 @@
 "use client";
 import { useDeferredValue, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { Check, Controls, fmt, Panel, Stat, Stats, type ToolProps } from "./kit";
+import { Check, Controls, DataTable, fmt, Panel, Stat, Stats, type ToolProps } from "./kit";
 import { Chart, type Series } from "./_debug/Chart";
 import { gcStats, parseGc } from "./_debug/gc";
 import { LogInput, useLog } from "./_debug/LogInput";
@@ -119,32 +119,19 @@ export default function GcLogVisualizer({ t, c }: ToolProps) {
             </div>
             <Chart series={pauses} xFmt={fmtT} yFmt={fmtMs} label={t.pauseChart} height={180} />
           </Panel>
-          <Panel className="overflow-x-auto p-0">
-            <table className="w-full min-w-[34rem] text-sm">
-              <thead className="bg-surface-section text-text-secondary">
-                <tr>
-                  <th className="px-3 py-2 text-start font-medium">{t.kind}</th>
-                  <th className="px-3 py-2 text-end font-medium">{t.count}</th>
-                  <th className="px-3 py-2 text-end font-medium">{t.total}</th>
-                  <th className="px-3 py-2 text-end font-medium">{t.avg}</th>
-                  <th className="px-3 py-2 text-end font-medium">{t.max}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {st.byKind.map(([k, v]) => (
-                  <tr key={k}>
-                    <td className="px-3 py-1.5 font-mono text-[12px] text-text-primary" dir="ltr">
-                      {k}
-                    </td>
-                    <td className="px-3 py-1.5 text-end tabular-nums">{v.n}</td>
-                    <td className="px-3 py-1.5 text-end tabular-nums">{fmtMs(v.total)}</td>
-                    <td className="px-3 py-1.5 text-end tabular-nums">{fmtMs(v.total / v.n)}</td>
-                    <td className="px-3 py-1.5 text-end tabular-nums">{fmtMs(v.max)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Panel>
+          <DataTable
+            maxHeight={null}
+            caption={t.kind}
+            rows={st.byKind}
+            rowKey={([k]) => k}
+            columns={[
+              { key: "kind", header: t.kind, mono: true, className: "text-xs", render: ([k]) => k },
+              { key: "n", header: t.count, numeric: true, render: ([, v]) => v.n },
+              { key: "total", header: t.total, numeric: true, render: ([, v]) => fmtMs(v.total) },
+              { key: "avg", header: t.avg, numeric: true, render: ([, v]) => fmtMs(v.total / v.n) },
+              { key: "max", header: t.max, numeric: true, render: ([, v]) => fmtMs(v.max) },
+            ]}
+          />
           <p className="text-xs text-text-tertiary">{fmt(t.parsed, { n: gc.events.length, l: gc.lines })}</p>
         </>
       )}

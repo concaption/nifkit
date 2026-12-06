@@ -8,7 +8,7 @@ import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Download, FileText, History, MoreHorizontal, Palette, Plus, Trash2, Upload } from "@/components/icons";
-import { Check, CopyButton, Segmented, download, fmt, type ToolProps } from "./kit";
+import { Check, CopyButton, Segmented, download, fmt, type ToolProps, useRecordFiles } from "./kit";
 import { htmlToBlocks, sanitizeHtml } from "./_ed-word-editor/model";
 import { textToHtml } from "./_ed-word-editor/io";
 import { toMarkdown, toText } from "./_ed-word-editor/text";
@@ -32,6 +32,8 @@ export default function Notepad({ t, c }: ToolProps) {
   const [history, setHistory] = useState(false);
   const editor = useRef<EditorHandle>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  // Recorded only: notes are kept by the notepad itself, so a restore would open a duplicate note.
+  const record = useRecordFiles();
   const lang = typeof document !== "undefined" ? intlLocale(document.documentElement.lang) || "en" : "en";
 
   useEffect(() => {
@@ -267,7 +269,7 @@ export default function Notepad({ t, c }: ToolProps) {
             hidden
             accept=".txt,.md,.markdown,.html,.htm,.csv,.json,.log,text/*"
             onChange={(e) => {
-              const f = e.target.files?.[0];
+              const f = record(e.target.files)[0];
               e.target.value = "";
               if (f) void openFile(f);
             }}

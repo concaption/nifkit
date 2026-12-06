@@ -7,7 +7,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Check, DataTable, DownloadButton, ErrorText, Field, Output, Panel, Segmented, download, fmt, type ToolProps, MoreOptions } from "./kit";
+import { Check, DataTable, DownloadButton, ErrorText, Field, Output, Panel, Segmented, download, fmt, type ToolProps, MoreOptions, fmtCount } from "./kit";
 import { buildZip } from "./_files/archive";
 import { dirOf, fileNameOf, toCsv, type Entry } from "./_files/entries";
 import { FolderDrop, Progress } from "./_files/ui";
@@ -248,7 +248,7 @@ export default function BatchRename({ t, c }: ToolProps) {
         <>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2 text-sm text-text-secondary">
-              {fmt(t.summary, { n: items.length, changed })}
+              {fmtCount(t, "summary", items.length, { changed })}
               {conflicts > 0 && <Badge variant="warning">{fmt(t.conflicts, { n: conflicts })}</Badge>}
             </div>
             <div className="flex flex-wrap gap-2">

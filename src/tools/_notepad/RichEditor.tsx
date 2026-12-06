@@ -13,7 +13,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils";
 
 // Bubble toolbar buttons: 32 px (40 on touch) so the floating bar stays compact; active marks use the brand ink.
-const BTN = "h-8 w-8 text-text-secondary touch:h-10 touch:w-10";
+const BTN = "text-text-secondary";
 const ON = "bg-surface-section text-brand-primary-ink";
 
 export type EditorHandle = { flush: () => void; focus: () => void; html: () => string; text: () => string };
@@ -500,19 +500,19 @@ export const RichEditor = forwardRef<EditorHandle, { initial: string; onChange: 
                   dir="ltr"
                   className="h-8 w-48 rounded-lg bg-surface-section px-2 text-[13px] text-text-primary outline-none"
                 />
-                <IconButton type="submit" label={t.linkApply} size="sm" className={BTN}>
+                <IconButton type="submit" label={t.linkApply} size="toolbar" className={BTN}>
                   <Check size={15} />
                 </IconButton>
               </form>
             ) : (
               <>
                 {BUBBLE.map(([label, k, icon]) => (
-                  <IconButton key={k} label={label} size="sm" active={!!bubble.marks[k]} onClick={() => mark(k)} className={cn(BTN, !!bubble.marks[k] && ON)}>
+                  <IconButton key={k} label={label} size="toolbar" active={!!bubble.marks[k]} onClick={() => mark(k)} className={cn(BTN, !!bubble.marks[k] && ON)}>
                     {icon}
                   </IconButton>
                 ))}
                 <span className="mx-0.5 h-5 w-px bg-border" aria-hidden="true" />
-                <IconButton label={t.link} title={`${t.link} (Ctrl+K)`} size="sm" active={!!bubble.marks.href} onClick={openLink} className={cn(BTN, !!bubble.marks.href && ON)}>
+                <IconButton label={t.link} title={`${t.link} (Ctrl+K)`} size="toolbar" active={!!bubble.marks.href} onClick={openLink} className={cn(BTN, !!bubble.marks.href && ON)}>
                   <Link size={15} />
                 </IconButton>
               </>

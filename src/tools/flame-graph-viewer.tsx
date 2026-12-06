@@ -2,7 +2,7 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { Check, Controls, DownloadButton, ErrorText, fmt, Panel, Segmented, Stat, Stats, type ToolProps } from "./kit";
+import { Check, Controls, DataTable, DownloadButton, ErrorText, fmt, Panel, Segmented, Stat, Stats, type ToolProps } from "./kit";
 import { invert, parseProfile, selfTable, toCollapsed, type FNode } from "./_debug/flame";
 import { LogInput, useLog } from "./_debug/LogInput";
 import { COLLAPSED_STACKS } from "./_debug/samples";
@@ -173,33 +173,19 @@ export default function FlameGraphViewer({ t, c }: ToolProps) {
               <span className="text-text-tertiary">{t.hoverHint}</span>
             )}
           </div>
-          <Panel className="overflow-x-auto p-0">
-            <h3 className="px-3 pt-3 text-sm font-semibold text-text-primary">{t.hottest}</h3>
-            <table className="mt-2 w-full min-w-[32rem] text-[12px]">
-              <thead className="bg-surface-section text-text-secondary">
-                <tr>
-                  <th className="px-3 py-1.5 text-start font-medium">{t.fn}</th>
-                  <th className="px-3 py-1.5 text-end font-medium">{fmt(t.selfCol, { u: unit })}</th>
-                  <th className="px-3 py-1.5 text-end font-medium">{fmt(t.totalCol, { u: unit })}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {hot.map((h) => (
-                  <tr key={h.name} className="cursor-pointer hover:bg-surface-section" onClick={() => setQ(h.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))}>
-                    <td dir="ltr" className="max-w-[28rem] truncate px-3 py-1 font-mono text-text-primary">
-                      {h.name}
-                    </td>
-                    <td className="px-3 py-1 text-end tabular-nums">
-                      {val(h.self)} <span className="text-text-tertiary">({((h.self / total) * 100).toFixed(1)}%)</span>
-                    </td>
-                    <td className="px-3 py-1 text-end tabular-nums">
-                      {val(h.total)} <span className="text-text-tertiary">({((h.total / total) * 100).toFixed(1)}%)</span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Panel>
+          <DataTable
+            dense
+            maxHeight={null}
+            title={t.hottest}
+            rows={hot}
+            rowKey={(h) => h.name}
+            onRowClick={(h) => setQ(h.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))}
+            columns={[
+              { key: "fn", header: t.fn, mono: true, className: "max-w-[28rem] truncate text-xs", render: (h) => h.name },
+              { key: "self", header: fmt(t.selfCol, { u: unit }), numeric: true, className: "text-xs", render: (h) => (<>{val(h.self)} <span className="text-text-tertiary">({((h.self / total) * 100).toFixed(1)}%)</span></>) },
+              { key: "total", header: fmt(t.totalCol, { u: unit }), numeric: true, className: "text-xs", render: (h) => (<>{val(h.total)} <span className="text-text-tertiary">({((h.total / total) * 100).toFixed(1)}%)</span></>) },
+            ]}
+          />
         </>
       )}
     </div>

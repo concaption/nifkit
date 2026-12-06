@@ -1,9 +1,10 @@
 "use client";
 // Layout and form parts (UI audit 2026-12-06, F4 F5 F10): EmptyState, SettingsCard, SettingsGroup, Disclosure,
-// ColorField. Re-exported from ./kit. Tokens only, logical properties only, radii from the style themes.
-import { useEffect, useId, useState, type ReactNode } from "react";
+// ColorField, Stage. Re-exported from ./kit. Tokens only, logical properties only, radii from the style themes.
+import { useEffect, useId, useState, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
 import { ChevronDown, Inbox, RotateCcw } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
+import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils";
 
 /* ---------------------------------------------------------------- EmptyState */
@@ -189,49 +190,110 @@ export function normalizeHex(s: string): string | null {
   return null;
 }
 
-/**
- * Colour picker for a field row: the native swatch (`color-input`) plus a hex text box, both 42 px, under a field
- * label. The hex box accepts "#abc", "abc" or "#aabbcc" and only calls `onChange` with a full lowercase "#rrggbb";
- * a half-typed value is kept locally and reverts on blur. `hideHex` shows the swatch alone; `hideLabel` keeps the
- * label for screen readers only.
- */
-export function ColorField({
-  label,
-  value,
-  onChange,
-  hideHex = false,
-  hideLabel = false,
-  disabled,
-  hint,
-  className,
-}: {
+/** Any CSS colour text ("rgb(0 0 0 / .5)", "hsl(...)", "rebeccapurple") -> "#rrggbb" (alpha dropped), or null. */
+export function cssColorToHex(text: string): string | null {
+  const t = text.trim();
+  if (!t) return null;
+  const hex = normalizeHex(t);
+  if (hex) return hex;
+  if (typeof CSS === "undefined" || !CSS.supports?.("color", t) || typeof document === "undefined") return null;
+  const ctx = document.createElement("canvas").getContext("2d");
+  if (!ctx) return null;
+  ctx.fillStyle = "#000000";
+  ctx.fillStyle = t;
+  const v = String(ctx.fillStyle);
+  if (v.startsWith("#")) return normalizeHex(v);
+  const m = /rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(v);
+  if (!m) return null;
+  return `#${[m[1], m[2], m[3]].map((n) => Math.round(+n).toString(16).padStart(2, "0")).join("")}`;
+}
+
+type EyeDropperCtor = new () => { open: () => Promise<{ sRGBHex: string }> };
+
+function EyedropperIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M14.5 6.5 17.5 9.5M15.5 4.5c1.1-1.1 2.9-1.1 4 0s1.1 2.9 0 4l-2 2-4-4ZM13.5 7.5 5.6 15.4c-.4.4-.6.9-.6 1.4v1.7L3.5 20.5M16.5 10.5 8.6 18.4c-.4.4-.9.6-1.4.6H5" />
+    </svg>
+  );
+}
+
+/* A swatch with a diagonal stroke: "no colour". */
+const NONE_SWATCH: CSSProperties = {
+  backgroundImage: "linear-gradient(to top right, transparent calc(50% - 1px), rgb(var(--fx-error)) calc(50% - 1px), rgb(var(--fx-error)) calc(50% + 1px), transparent calc(50% + 1px))",
+};
+
+type ColorFieldBase = {
   label: string;
-  value: string;
-  onChange: (hex: string) => void;
   hideHex?: boolean;
   hideLabel?: boolean;
   disabled?: boolean;
   hint?: ReactNode;
   className?: string;
-}) {
+  /** "compact" = 32 px controls (40 on touch) and a small label, for dense editor panels and toolbars. */
+  size?: "md" | "compact";
+  /**
+   * Accept any CSS colour text (`rgb()`, `hsl()`, names, `#rgba`), validated with `CSS.supports`. The text is
+   * passed to `onChange` as typed once it is valid; while it is not, the box is marked invalid (`aria-invalid`) and
+   * reverts on blur. The native swatch still writes `#rrggbb`.
+   */
+  acceptCss?: boolean;
+  /** Custom parser for `acceptCss` (text -> "#rrggbb" or null). Default: `cssColorToHex`. */
+  parse?: (text: string) => string | null;
+  /** Label of an eyedropper button (shown only where the browser has `EyeDropper`). Omit for no eyedropper. */
+  eyedropperLabel?: string;
+};
+
+export type ColorFieldProps = ColorFieldBase &
+  (
+    | { allowNone?: false; value: string; onChange: (color: string) => void; noneLabel?: never }
+    | {
+        /** Adds a "none" swatch; `value` null (or "") means no colour and picking it calls `onChange(null)`. */
+        allowNone: true;
+        value: string | null;
+        onChange: (color: string | null) => void;
+        /** Name of the "none" swatch (tooltip, screen readers, hex placeholder). */
+        noneLabel: string;
+      }
+  );
+
+/**
+ * Colour picker for a field row: the native swatch (`color-input`) plus a hex text box, both 42 px, under a field
+ * label. The hex box accepts "#abc", "abc" or "#aabbcc" and only calls `onChange` with a full lowercase "#rrggbb";
+ * a half-typed value is kept locally and reverts on blur. `hideHex` shows the swatch alone; `hideLabel` keeps the
+ * label for screen readers only. `size="compact"` (32 px), `allowNone` (a "none" swatch, null value), `acceptCss`
+ * (any CSS colour text) and `eyedropperLabel` (screen colour picker) cover the dense editor panels.
+ */
+export function ColorField(props: ColorFieldProps) {
+  const { label, value, hideHex = false, hideLabel = false, disabled, hint, className, size = "md", acceptCss = false, parse, eyedropperLabel } = props;
+  const allowNone = props.allowNone === true;
+  const emit = props.onChange as (v: string | null) => void;
   const id = useId();
-  const [draft, setDraft] = useState(value);
-  useEffect(() => setDraft(value), [value]);
-  const swatch = normalizeHex(value) ?? "#000000";
+  const text = value ?? "";
+  const [draft, setDraft] = useState(text);
+  useEffect(() => setDraft(value ?? ""), [value]);
+  const toHex = acceptCss ? (parse ?? cssColorToHex) : normalizeHex;
+  const isNone = allowNone && (value == null || value === "" || value === "none");
+  const swatch = (isNone ? null : toHex(text)) ?? (allowNone ? "#ffffff" : "#000000");
+  const compact = size === "compact";
+  const draftValid = !draft.trim() ? allowNone : acceptCss ? toHex(draft) != null : true;
+  const [canDrop, setCanDrop] = useState(false);
+  useEffect(() => setCanDrop(typeof window !== "undefined" && "EyeDropper" in window), []);
+  const h = compact ? "h-8 touch:h-10" : "h-[42px] touch:min-h-11";
   return (
     <div className={cn("min-w-0", className)}>
-      <label htmlFor={hideHex ? `${id}-c` : id} className={hideLabel ? "sr-only" : "label"}>
+      <label htmlFor={hideHex ? `${id}-c` : id} className={hideLabel ? "sr-only" : compact ? "mb-1 block text-xs text-text-tertiary" : "label"}>
         {label}
       </label>
-      <div className="flex items-center gap-2">
+      <div className={cn("flex items-center", compact ? "gap-1.5" : "gap-2")}>
         <input
           id={hideHex ? `${id}-c` : undefined}
           type="color"
           aria-label={hideHex ? undefined : label}
           disabled={disabled}
-          className="color-input h-[42px] w-12 shrink-0 disabled:cursor-not-allowed disabled:opacity-50 touch:h-11"
+          className={cn("color-input shrink-0 disabled:cursor-not-allowed disabled:opacity-50", compact ? "h-8 w-9 rounded-lg p-0.5 touch:h-10" : "h-[42px] w-12 touch:h-11")}
           value={swatch}
-          onChange={(e) => onChange(e.target.value.toLowerCase())}
+          onChange={(e) => emit(e.target.value.toLowerCase())}
         />
         {!hideHex && (
           <input
@@ -241,24 +303,117 @@ export function ColorField({
             inputMode="text"
             autoComplete="off"
             spellCheck={false}
-            maxLength={7}
+            maxLength={acceptCss ? undefined : 7}
             disabled={disabled}
-            className="field w-28 font-mono text-[13px] touch:min-h-11"
+            placeholder={allowNone ? props.noneLabel : undefined}
+            aria-invalid={!draftValid || undefined}
+            className={cn(
+              "field font-mono",
+              compact ? "h-8 rounded-lg px-2 py-0 text-xs" : "text-[13px]",
+              compact || acceptCss ? "min-w-0 flex-1" : "w-28",
+              h,
+              !draftValid && "border-semantic-error focus:border-semantic-error",
+            )}
             value={draft}
+            onKeyDown={(e) => {
+              // Editors bind single-key shortcuts on the window; typing here must not trigger them.
+              e.stopPropagation();
+              if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+            }}
             onChange={(e) => {
-              setDraft(e.target.value);
-              const hex = normalizeHex(e.target.value);
-              if (hex && /^#?[0-9a-f]{6}$/i.test(e.target.value.trim())) onChange(hex);
+              const v = e.target.value;
+              setDraft(v);
+              if (acceptCss) {
+                if (toHex(v) != null) emit(v.trim());
+                return;
+              }
+              const hex = normalizeHex(v);
+              if (hex && /^#?[0-9a-f]{6}$/i.test(v.trim())) emit(hex);
             }}
             onBlur={() => {
+              if (allowNone && !draft.trim()) {
+                if (!isNone) emit(null);
+                return;
+              }
+              if (acceptCss) {
+                if (toHex(draft) == null) setDraft(text);
+                return;
+              }
               const hex = normalizeHex(draft);
-              if (hex && hex !== normalizeHex(value)) onChange(hex);
-              else setDraft(value);
+              if (hex && hex !== normalizeHex(text)) emit(hex);
+              else setDraft(text);
             }}
           />
         )}
+        {allowNone && (
+          <button
+            type="button"
+            disabled={disabled}
+            aria-pressed={isNone}
+            aria-label={props.noneLabel}
+            title={props.noneLabel}
+            onClick={() => emit(null)}
+            className={cn(
+              "shrink-0 rounded-lg border border-border bg-surface-card shadow-xs transition-colors hover:border-border-hover focus-visible:shadow-focus focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+              compact ? "h-8 w-8 touch:h-10 touch:w-10" : "h-[42px] w-[42px] rounded-xl touch:h-11 touch:w-11",
+              isNone && "border-brand-primary ring-2 ring-brand-primary/30",
+            )}
+            style={NONE_SWATCH}
+          />
+        )}
+        {eyedropperLabel && canDrop && (
+          <IconButton
+            label={eyedropperLabel}
+            size={compact ? "toolbar" : "lg"}
+            variant={compact ? "ghost" : "secondary"}
+            disabled={disabled}
+            onClick={async () => {
+              try {
+                const ED = (window as unknown as { EyeDropper: EyeDropperCtor }).EyeDropper;
+                const r = await new ED().open();
+                emit(r.sRGBHex.slice(0, 7).toLowerCase());
+              } catch {
+                /* cancelled */
+              }
+            }}
+          >
+            <EyedropperIcon />
+          </IconButton>
+        )}
       </div>
       {hint != null && <p className="mt-1 text-xs text-text-tertiary">{hint}</p>}
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------- Stage */
+
+/** The checkerboard used behind images and canvases that may be transparent. Theme-neutral (grey at 12 %). */
+export const STAGE_CHECKER: CSSProperties = {
+  backgroundImage: "repeating-conic-gradient(rgb(128 128 128 / 0.12) 0% 25%, transparent 0% 50%)",
+  backgroundSize: "20px 20px",
+};
+
+/**
+ * The media/canvas frame of the image and media tools: a `rounded-2xl` bordered `bg-surface-section` box that
+ * centres its content, clips it and (by default) shows a checkerboard so transparency is visible. `checker={false}`
+ * for video or opaque canvases; `padded={false}` for edge-to-edge media. Other div attributes pass through.
+ */
+export function Stage({
+  children,
+  className,
+  checker = true,
+  padded = true,
+  style,
+  ...rest
+}: { children?: ReactNode; className?: string; checker?: boolean; padded?: boolean } & HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      {...rest}
+      className={cn("relative flex min-h-48 items-center justify-center overflow-hidden rounded-2xl border border-border bg-surface-section", padded && "p-3", className)}
+      style={checker ? { ...STAGE_CHECKER, ...style } : style}
+    >
+      {children}
     </div>
   );
 }

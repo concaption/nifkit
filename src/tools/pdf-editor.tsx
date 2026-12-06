@@ -11,7 +11,7 @@ import { Segmented } from "@/components/ui/Segmented";
 import { Spinner } from "@/components/ui/Spinner";
 import { Switch } from "@/components/ui/Switch";
 import { cn } from "@/lib/utils";
-import { Check, ErrorText, baseName, download, fmt, type ToolProps } from "./kit";
+import { Check, ErrorText, baseName, download, fmt, type ToolProps, useRecordFiles } from "./kit";
 import { canvasBlob, openPdfjs, pdfBlob } from "./_pdf/core";
 import { PasswordError } from "./_pdf/decrypt";
 import { PdfDrop, readPdf } from "./_pdf/PdfFile";
@@ -141,6 +141,8 @@ export default function PdfEditor({ t, c }: ToolProps) {
   const root = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const fileIn = useRef<HTMLInputElement>(null);
+  // The empty-state PdfDrop restores after a reload; the toolbar Open button only records.
+  const record = useRecordFiles();
   const addIn = useRef<HTMLInputElement>(null);
   const imgIn = useRef<HTMLInputElement>(null);
   const imgPageIn = useRef<HTMLInputElement>(null);
@@ -928,11 +930,11 @@ export default function PdfEditor({ t, c }: ToolProps) {
         e.preventDefault();
         const pdf = f.find((x) => x.type === "application/pdf" || x.name.toLowerCase().endsWith(".pdf"));
         const img = f.find((x) => x.type.startsWith("image/"));
-        if (pdf) (confirm(t.dropAppend) ? addPdf(pdf) : pick(pdf));
+        if (pdf) (confirm(t.dropAppend) ? addPdf(pdf) : (record([pdf]), pick(pdf)));
         else if (img) fileToDataUrl(img).then((im) => placeImage(im.src, im.w, im.h));
       }}
     >
-      <input ref={fileIn} type="file" accept="application/pdf,.pdf" hidden onChange={(e) => (e.target.files?.[0] && pick(e.target.files[0]), (e.target.value = ""))} />
+      <input ref={fileIn} type="file" accept="application/pdf,.pdf" hidden onChange={(e) => (record(e.target.files)[0] && pick(e.target.files![0]), (e.target.value = ""))} />
       <input ref={addIn} type="file" accept="application/pdf,.pdf" hidden onChange={(e) => (e.target.files?.[0] && addPdf(e.target.files[0]), (e.target.value = ""))} />
       <input ref={imgIn} type="file" accept="image/*" hidden onChange={async (e) => {
         const f = e.target.files?.[0];

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
-import { Check, DownloadButton, ErrorText, FileDrop, PaneHeader, formatBytes, fmt, type ToolProps } from "./kit";
+import { Check, DownloadButton, ErrorText, FileDrop, PaneHeader, download, formatBytes, fmt, type ToolProps } from "./kit";
 import { CHECKER, ColorField, canvasBlob, svgToCanvas, useObjectUrl } from "./_design/ui";
 import { SAMPLE_SVG, parseSvg, previewable, svgSize } from "./_design/b-svg";
 
@@ -78,12 +78,7 @@ export default function SvgToPng({ t, c }: ToolProps) {
       const zip = new JSZip();
       for (const s of [1, 2, 3]) zip.file(`${name}${s > 1 ? `@${s}x` : ""}.${EXT[type]}`, await render(s));
       const blob = await zip.generateAsync({ type: "blob" });
-      const a = document.createElement("a");
-      const u = URL.createObjectURL(blob);
-      a.href = u;
-      a.download = `${name}-${EXT[type]}.zip`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(u), 2000);
+      download(blob, `${name}-${EXT[type]}.zip`);
     } catch (e) {
       setErr(e instanceof Error && e.message !== "load" ? e.message : t.renderFail);
     } finally {

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { Chip, CopyButton, PaneHeader, Panel, type Common } from "../kit";
+import { Chip, CopyButton, DataTable, PaneHeader, Panel, type Common } from "../kit";
 import type { Hit } from "./codeutil";
 
 export { tokens, type Hit } from "./codeutil";
@@ -67,31 +67,13 @@ export function BrowseTable({ rows, cols, filterLabel, empty }: { rows: string[]
       <div className="w-72 max-w-full">
         <Input label={filterLabel} value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
-      <Panel className="max-h-[28rem] overflow-auto p-0">
-        <table className="w-full min-w-[32rem] text-sm">
-          <thead className="sticky top-0 bg-surface-section text-text-secondary">
-            <tr>
-              {cols.map((h) => (
-                <th key={h} className="px-3 py-2 text-start font-medium">
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border">
-            {shown.map((r, i) => (
-              <tr key={i}>
-                {r.map((x, j) => (
-                  <td key={j} dir="ltr" className={j < 2 ? "whitespace-nowrap px-3 py-1.5 font-mono text-[12px] text-text-primary" : "px-3 py-1.5 text-text-secondary"}>
-                    {x}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {!shown.length && <p className="p-3 text-sm text-text-tertiary">{empty}</p>}
-      </Panel>
+      <DataTable
+        maxHeight="28rem"
+        caption={filterLabel}
+        rows={shown}
+        empty={empty}
+        columns={cols.map((h, j) => (j < 2 ? { header: h, mono: true, className: "text-xs" } : { header: h, wrap: true, className: "text-text-secondary", render: (r: string[]) => <span dir="ltr">{r[j]}</span> }))}
+      />
     </div>
   );
 }

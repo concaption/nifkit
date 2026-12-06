@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Spinner } from "@/components/ui/Spinner";
 import { FileText } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { Controls, CopyButton, DownloadButton, ErrorText, PaneHeader, Stat, Stats, fmt, formatBytes, type Common } from "../kit";
+import { Controls, CopyButton, DownloadButton, ErrorText, PaneHeader, Stat, Stats, fmt, formatBytes, type Common, useRecordFiles } from "../kit";
 
 const bytes = (s: string) => new TextEncoder().encode(s).length;
 const lineCount = (s: string) => (s ? s.split("\n").length - (s.endsWith("\n") ? 1 : 0) : 0);
@@ -52,6 +52,7 @@ export function CodeFormatter({
   const [name, setName] = useState(outName);
   useEffect(() => setName(outName), [outName]);
   const fileRef = useRef<HTMLInputElement>(null);
+  const record = useRecordFiles({ accept, restore: (fs) => void openFile(fs[0]) });
   const runRef = useRef(run);
   runRef.current = run;
   const seq = useRef(0);
@@ -110,7 +111,7 @@ export function CodeFormatter({
               {c.clear}
             </Button>
           </PaneHeader>
-          <input ref={fileRef} type="file" hidden accept={accept} onChange={(e) => (openFile(e.target.files?.[0]), (e.target.value = ""))} />
+          <input ref={fileRef} type="file" hidden accept={accept} onChange={(e) => (openFile(record(e.target.files)[0]), (e.target.value = ""))} />
           <textarea
             id="df-in"
             className="code-field min-h-80 max-lg:min-h-52"

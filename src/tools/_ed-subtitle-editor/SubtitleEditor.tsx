@@ -40,7 +40,7 @@ import { Spinner } from "@/components/ui/Spinner";
 import { Switch } from "@/components/ui/Switch";
 import { Textarea } from "@/components/ui/Textarea";
 import { cn } from "@/lib/utils";
-import { Check, FileDrop, baseName, copyText, download, fmt, type ToolProps } from "../kit";
+import { Check, FileDrop, baseName, copyText, download, fmt, type ToolProps, useRecordFiles } from "../kit";
 import {
   Dialog,
   EditorFrame,
@@ -136,6 +136,8 @@ export default function SubtitleEditor({ t, c }: ToolProps) {
   const stopAt = useRef<number | null>(null);
   const subInput = useRef<HTMLInputElement>(null);
   const mediaInput = useRef<HTMLInputElement>(null);
+  // The empty-state FileDrop restores; the editor keeps its own cues. The Open buttons only record.
+  const record = useRecordFiles();
   const textRef = useRef<HTMLTextAreaElement>(null);
   const findRef = useRef<HTMLInputElement>(null);
 
@@ -640,8 +642,8 @@ export default function SubtitleEditor({ t, c }: ToolProps) {
 
   return (
     <EditorFrame full={full} setFull={setFull} onDropData={(dt) => void takeFiles(Array.from(dt.files))} dropLabel={t.dropAnywhere} onKeyDownCapture={onKeyDownCapture}>
-      <input ref={subInput} type="file" hidden accept=".srt,.vtt,.ass,.ssa,.sbv,.txt,.sub" onChange={(e) => (e.target.files?.[0] && void loadSubtitles(e.target.files[0]), (e.target.value = ""))} />
-      <input ref={mediaInput} type="file" hidden accept="video/*,audio/*,.mkv" onChange={(e) => (e.target.files?.[0] && void loadMedia(e.target.files[0]), (e.target.value = ""))} />
+      <input ref={subInput} type="file" hidden accept=".srt,.vtt,.ass,.ssa,.sbv,.txt,.sub" onChange={(e) => (record(e.target.files)[0] && void loadSubtitles(e.target.files![0]), (e.target.value = ""))} />
+      <input ref={mediaInput} type="file" hidden accept="video/*,audio/*,.mkv" onChange={(e) => (record(e.target.files)[0] && void loadMedia(e.target.files![0]), (e.target.value = ""))} />
 
       <MenuBar menus={menus} label={t.menuBar}>
         <IconButton size="sm" label={full ? t.exitFullScreen : t.fullScreen} onClick={() => setFull((f) => !f)}>

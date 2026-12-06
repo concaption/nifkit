@@ -5,7 +5,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { Sparkles, Upload } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { CopyButton, PaneHeader, type Common } from "../kit";
+import { CopyButton, PaneHeader, type Common, useRecordFiles } from "../kit";
 import { toPem } from "./asn1";
 
 async function readFileText(f: File, binaryLabel?: string): Promise<string> {
@@ -50,6 +50,7 @@ export function TextFile({
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const take = async (f?: File) => f && set(await readFileText(f, binaryLabel));
+  const record = useRecordFiles({ accept, restore: (fs) => void take(fs[0]) });
   return (
     <div className="min-w-0">
       <PaneHeader label={label} htmlFor={id}>
@@ -89,7 +90,7 @@ export function TextFile({
           if (!e.dataTransfer.files.length) return;
           e.preventDefault();
           setOver(false);
-          take(e.dataTransfer.files[0]);
+          take(record(e.dataTransfer.files)[0]);
         }}
       />
       <input
@@ -98,7 +99,7 @@ export function TextFile({
         hidden
         accept={accept}
         onChange={(e) => {
-          take(e.target.files?.[0]);
+          take(record(e.target.files)[0]);
           e.target.value = "";
         }}
       />

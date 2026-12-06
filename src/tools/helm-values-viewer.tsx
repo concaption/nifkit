@@ -2,7 +2,7 @@
 import yaml from "js-yaml";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
-import { Check, ErrorText, FileDrop, Output, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Check, DataTable, ErrorText, FileDrop, Output, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { Rows, Section } from "./_devops/ui";
 
 type Layer = { name: string; text: string };
@@ -209,39 +209,20 @@ export default function HelmValuesViewer({ t, c }: ToolProps) {
         </div>
       </div>
       {res.changes.length > 0 && (
-        <div className="panel overflow-auto">
-          <span className="label">{t.changes}</span>
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-xs text-text-tertiary">
-                <th className="pb-2 text-start font-medium">{t.path}</th>
-                <th className="pb-2 text-start font-medium">{t.change}</th>
-                <th className="pb-2 text-start font-medium">{t.before}</th>
-                <th className="pb-2 text-start font-medium">{t.after}</th>
-                <th className="pb-2 text-start font-medium">{t.by}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {res.changes.map((ch, i) => (
-                <tr key={i} className="border-t border-border align-top">
-                  <td className="py-1.5 pe-3 font-mono text-[13px]" dir="ltr">
-                    {ch.path}
-                  </td>
-                  <td className={cn("py-1.5 pe-3 text-xs", ch.kind === "remove" ? "text-semantic-error" : ch.kind === "add" ? "text-semantic-success" : "text-semantic-warning")}>{t[`k_${ch.kind}`]}</td>
-                  <td className="max-w-[16rem] break-all py-1.5 pe-3 font-mono text-[12px] text-text-secondary" dir="ltr">
-                    {ch.kind !== "add" ? show(ch.old) : ""}
-                  </td>
-                  <td className="max-w-[16rem] break-all py-1.5 pe-3 font-mono text-[12px] text-text-primary" dir="ltr">
-                    {ch.kind !== "remove" ? show(ch.value) : ""}
-                  </td>
-                  <td className="py-1.5 font-mono text-[12px] text-text-secondary" dir="ltr">
-                    {layers[ch.layer]?.name}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DataTable
+          dense
+          maxHeight={null}
+          title={t.changes}
+          rows={res.changes}
+          cellClassName={(ch, col) => (col.key === "kind" ? (ch.kind === "remove" ? "text-semantic-error" : ch.kind === "add" ? "text-semantic-success" : "text-semantic-warning") : undefined)}
+          columns={[
+            { key: "path", header: t.path, mono: true, render: (ch) => ch.path },
+            { key: "kind", header: t.change, className: "text-xs", render: (ch) => t[`k_${ch.kind}`] },
+            { key: "old", header: t.before, mono: true, wrap: true, className: "max-w-[16rem] text-xs text-text-secondary", render: (ch) => (ch.kind !== "add" ? show(ch.old) : "") },
+            { key: "value", header: t.after, mono: true, wrap: true, className: "max-w-[16rem] text-xs", render: (ch) => (ch.kind !== "remove" ? show(ch.value) : "") },
+            { key: "by", header: t.by, mono: true, className: "text-xs text-text-secondary", render: (ch) => layers[ch.layer]?.name },
+          ]}
+        />
       )}
       <div className="space-y-2">
         <Check label={t.notes} v={notes} set={setNotes} />

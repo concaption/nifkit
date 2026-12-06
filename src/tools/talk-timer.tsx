@@ -6,7 +6,9 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Kbd } from "@/components/ui/Kbd";
 import { NumberField } from "@/components/ui/NumberField";
 import { cn } from "@/lib/utils";
-import { CopyButton, Panel, fmt, type ToolProps } from "./kit";
+import { CopyButton, DataTable, Panel, fmt, type ToolProps } from "./kit";
+
+type SumRow = { id: string; name: string; planned: string; actual: string; diff: string; tone: string; total?: boolean };
 import { Chips, move, uid } from "./_devdocs/ui";
 
 type Section = { id: string; name: string; minutes: number };
@@ -312,44 +314,36 @@ export default function TalkTimer({ t, c }: ToolProps) {
             <h2 className="text-sm font-semibold text-text-primary">{t.summaryTitle}</h2>
             <CopyButton text={summary} c={c} />
           </div>
-          <div className="overflow-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border text-xs text-text-secondary">
-                  <th scope="col" className="py-2 pe-3 text-start font-medium">{t.section}</th>
-                  <th scope="col" className="py-2 pe-3 text-end font-medium">{t.planned}</th>
-                  <th scope="col" className="py-2 pe-3 text-end font-medium">{t.actual}</th>
-                  <th scope="col" className="py-2 text-end font-medium">{t.diff}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {sections.map((s, i) => {
-                  const d = spent(i) - s.minutes * 60_000;
-                  const touched = spent(i) > 0;
-                  return (
-                    <tr key={s.id} className="border-b border-border last:border-0">
-                      <td className="max-w-[10rem] truncate py-2 pe-3 text-text-primary" dir="auto">{s.name || t.untitled}</td>
-                      <td className="py-2 pe-3 text-end tabular-nums text-text-secondary" dir="ltr">{mmss(s.minutes * 60_000)}</td>
-                      <td className="py-2 pe-3 text-end tabular-nums text-text-primary" dir="ltr">{touched ? mmss(spent(i)) : "-"}</td>
-                      <td className={cn("py-2 text-end tabular-nums", !touched ? "text-text-muted" : d > 0 ? "text-semantic-error" : "text-semantic-success")} dir="ltr">
-                        {touched && (i < idx || done || d > 0) ? mmss(d, true) : "-"}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-              <tfoot>
-                <tr className="border-t border-border font-semibold">
-                  <td className="py-2 pe-3 text-text-primary">{t.total}</td>
-                  <td className="py-2 pe-3 text-end tabular-nums" dir="ltr">{mmss(totalPlanned)}</td>
-                  <td className="py-2 pe-3 text-end tabular-nums" dir="ltr">{mmss(totalSpent)}</td>
-                  <td className={cn("py-2 text-end tabular-nums", totalSpent > totalPlanned ? "text-semantic-error" : "text-text-secondary")} dir="ltr">
-                    {done ? mmss(totalSpent - totalPlanned, true) : "-"}
-                  </td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
+          <DataTable<SumRow>
+            dense
+            framed={false}
+            maxHeight={null}
+            caption={t.summaryTitle}
+            rows={[
+              ...sections.map((s, i): SumRow => {
+                const d = spent(i) - s.minutes * 60_000;
+                const touched = spent(i) > 0;
+                return {
+                  id: s.id,
+                  name: s.name || t.untitled,
+                  planned: mmss(s.minutes * 60_000),
+                  actual: touched ? mmss(spent(i)) : "-",
+                  diff: touched && (i < idx || done || d > 0) ? mmss(d, true) : "-",
+                  tone: !touched ? "text-text-muted" : d > 0 ? "text-semantic-error" : "text-semantic-success",
+                };
+              }),
+              { id: "__total", name: t.total, planned: mmss(totalPlanned), actual: mmss(totalSpent), diff: done ? mmss(totalSpent - totalPlanned, true) : "-", tone: totalSpent > totalPlanned ? "text-semantic-error" : "text-text-secondary", total: true },
+            ]}
+            rowKey={(r) => r.id}
+            rowClassName={(r) => (r.total ? "font-semibold" : undefined)}
+            cellClassName={(r, col) => (col.key === "diff" ? r.tone : col.key === "planned" && !r.total ? "text-text-secondary" : undefined)}
+            columns={[
+              { key: "name", header: t.section, className: "max-w-[10rem] truncate", render: (r) => <span dir="auto">{r.name}</span> },
+              { key: "planned", header: t.planned, numeric: true },
+              { key: "actual", header: t.actual, numeric: true },
+              { key: "diff", header: t.diff, numeric: true },
+            ]}
+          />
         </Panel>}
       </div>
     </div>

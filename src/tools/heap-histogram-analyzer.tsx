@@ -3,7 +3,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Check, Controls, fmt, formatBytes, Panel, Segmented, Stat, Stats, type ToolProps } from "./kit";
+import { Check, Controls, DataTable, fmt, formatBytes, Panel, Segmented, Stat, Stats, type ToolProps } from "./kit";
 import { LogInput, useLog } from "./_debug/LogInput";
 import { HEAP_HISTO } from "./_debug/samples";
 
@@ -115,38 +115,35 @@ export default function HeapHistogramAnalyzer({ t, c }: ToolProps) {
             </div>
             <Check label={t.jdk} v={jdk} set={setJdk} />
           </Controls>
-          <Panel className="overflow-x-auto p-0">
-            <table className="w-full min-w-[40rem] text-sm">
-              <thead className="bg-surface-section text-text-secondary">
-                <tr>
-                  <th className="px-3 py-2 text-start font-medium">{t.cls}</th>
-                  <th className="px-3 py-2 text-end font-medium">{t.bytes}</th>
-                  <th className="px-3 py-2 text-end font-medium">{t.instances}</th>
-                  <th className="px-3 py-2 text-end font-medium">{compare ? t.delta : t.avgSize}</th>
-                  <th className="px-3 py-2 text-end font-medium">{t.share}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {shown.map((r) => {
+          <DataTable
+            maxHeight={null}
+            caption={t.cls}
+            rows={shown}
+            rowKey={(r) => r.cls}
+            cellClassName={(r, col) => (col.key === "third" && compare ? (r.dBytes > 0 ? "text-semantic-error" : r.dBytes < 0 ? "text-semantic-success" : undefined) : undefined)}
+            columns={[
+              {
+                key: "cls",
+                header: t.cls,
+                className: "relative",
+                render: (r) => {
                   const v = compare ? (sort === "instances" ? r.dInst : r.dBytes) : sort === "instances" ? r.instances : r.bytes;
                   return (
-                    <tr key={r.cls}>
-                      <td className="relative px-3 py-1.5">
-                        <div className={cn("absolute inset-y-1 start-0 rounded-e", v < 0 ? "bg-semantic-success-muted" : "bg-brand-primary-light")} style={{ width: `${(Math.abs(v) / maxV) * 100}%` }} />
-                        <span dir="ltr" className="relative font-mono text-[12px] text-text-primary" title={r.module}>
-                          {r.cls}
-                        </span>
-                      </td>
-                      <td className="px-3 py-1.5 text-end tabular-nums">{formatBytes(r.bytes)}</td>
-                      <td className="px-3 py-1.5 text-end tabular-nums">{r.instances.toLocaleString()}</td>
-                      <td className={cn("px-3 py-1.5 text-end tabular-nums", compare && (r.dBytes > 0 ? "text-semantic-error" : r.dBytes < 0 ? "text-semantic-success" : ""))}>{compare ? signed(r.dBytes, formatBytes) : `${(r.bytes / (r.instances || 1)).toFixed(0)} B`}</td>
-                      <td className="px-3 py-1.5 text-end tabular-nums text-text-secondary">{(((r.bytes || 0) / ((tot2 ?? tot).bytes || 1)) * 100).toFixed(1)}%</td>
-                    </tr>
+                    <>
+                      <div className={cn("absolute inset-y-1 start-0 rounded-e", v < 0 ? "bg-semantic-success-muted" : "bg-brand-primary-light")} style={{ width: `${(Math.abs(v) / maxV) * 100}%` }} />
+                      <span dir="ltr" className="relative font-mono text-[12px] text-text-primary" title={r.module}>
+                        {r.cls}
+                      </span>
+                    </>
                   );
-                })}
-              </tbody>
-            </table>
-          </Panel>
+                },
+              },
+              { key: "bytes", header: t.bytes, numeric: true, render: (r) => formatBytes(r.bytes) },
+              { key: "inst", header: t.instances, numeric: true, render: (r) => r.instances.toLocaleString() },
+              { key: "third", header: compare ? t.delta : t.avgSize, numeric: true, render: (r) => (compare ? signed(r.dBytes, formatBytes) : `${(r.bytes / (r.instances || 1)).toFixed(0)} B`) },
+              { key: "share", header: t.share, numeric: true, className: "text-text-secondary", render: (r) => `${(((r.bytes || 0) / ((tot2 ?? tot).bytes || 1)) * 100).toFixed(1)}%` },
+            ]}
+          />
           <p className="text-xs text-text-tertiary">{t.hint}</p>
         </>
       )}

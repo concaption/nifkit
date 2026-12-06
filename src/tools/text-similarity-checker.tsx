@@ -1,6 +1,6 @@
 "use client";
 import { useDeferredValue, useMemo, useState } from "react";
-import { Check, Controls, Panel, ResultHero, fmt, type ToolProps } from "./kit";
+import { Check, Controls, Panel, ProgressBar, ResultHero, fmt, type ToolProps } from "./kit";
 import { cosine, dice, graphemeList, jaccard, levenshtein, tokenize } from "./_text-3/logic";
 import { TextInput } from "./_text/TextInput";
 
@@ -74,15 +74,12 @@ export default function TextSimilarityChecker({ t, c }: ToolProps) {
         <ul className="space-y-3">
           {metrics.map(([label, v, hint]) => (
             <li key={label}>
-              <div className="flex items-baseline justify-between gap-2 text-sm">
-                <span className="font-medium text-text-primary">{label}</span>
-                <span dir="ltr" className="tabular-nums text-text-primary">
-                  {pct(v)}
-                </span>
-              </div>
-              <div className="mt-1 h-2 overflow-hidden rounded-full bg-surface-section">
-                <div className="h-full rounded-full bg-brand-primary" style={{ width: `${Math.max(0, Math.min(1, v)) * 100}%` }} />
-              </div>
+              <ProgressBar
+                value={v}
+                ariaLabel={label}
+                label={<span className="text-sm font-medium text-text-primary">{label}</span>}
+                valueLabel={<span className="text-sm text-text-primary">{pct(v)}</span>}
+              />
               <p className="mt-1 text-xs text-text-tertiary">{hint}</p>
             </li>
           ))}

@@ -7,8 +7,7 @@ import { ArrowDown, ArrowUp, Check, ChevronsUpDown, Copy, Print } from "@/compon
 import { IconButton } from "@/components/ui/IconButton";
 import { Button } from "@/components/ui/Button";
 import { SearchInput } from "@/components/ui/SearchInput";
-import { cn } from "@/lib/utils";
-import { CopyButton, DownloadButton, copyText, fmt, type Common } from "../kit";
+import { CopyButton, DataTable as KitDataTable, DownloadButton, copyText, fmt, type Common, type DataColumn } from "../kit";
 
 export type Cell = string | number | null | undefined;
 export type Row = Record<string, Cell>;
@@ -111,61 +110,36 @@ export function DataTable({
           </Button>
         </div>
       </div>
-      <div className="panel overflow-auto p-0 print:max-h-none print:overflow-visible" style={{ maxHeight }}>
-        <table className="w-full border-collapse text-sm">
-          <caption className="sr-only">{caption}</caption>
-          <thead className="sticky top-0 z-[1] bg-surface-card print:static">
-            <tr className="border-b border-border text-text-secondary">
-              {cols.map((col) => {
-                const active = sort?.key === col.key;
-                return (
-                  <th
-                    key={col.key}
-                    scope="col"
-                    aria-sort={active ? (sort!.dir === 1 ? "ascending" : "descending") : "none"}
-                    className={cn("whitespace-nowrap px-3 py-2 font-medium", col.num ? "text-end" : "text-start")}
-                  >
-                    <button type="button" onClick={() => clickSort(col.key)} className="inline-flex items-center gap-1 rounded-sm hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none">
-                      {col.label}
-                      {active ? sort!.dir === 1 ? <ArrowUp size={12} aria-hidden="true" /> : <ArrowDown size={12} aria-hidden="true" /> : <ChevronsUpDown size={12} className="opacity-40 print:hidden" aria-hidden="true" />}
-                    </button>
-                  </th>
-                );
-              })}
-            </tr>
-          </thead>
-          <tbody>
-            {view.map((r, i) => (
-              <tr
-                key={i}
-                onClick={onRowClick ? () => onRowClick(r, i) : undefined}
-                className={cn(
-                  "border-b border-border last:border-0",
-                  onRowClick && "cursor-pointer hover:bg-surface-section",
-                  selected?.(r) && "bg-brand-primary-light/50",
-                )}
-              >
-                {cols.map((col) => (
-                  <td
-                    key={col.key}
-                    dir={col.num || col.ltr ? "ltr" : undefined}
-                    className={cn("whitespace-nowrap px-3 py-1.5", col.num ? "text-end tabular-nums" : "text-start", col.className)}
-                  >
-                    {col.render ? col.render(r) : cellText(col, r) || <span className="text-text-muted">-</span>}
-                  </td>
-                ))}
-              </tr>
-            ))}
-            {!view.length && (
-              <tr>
-                <td colSpan={cols.length} className="px-3 py-6 text-center text-text-tertiary">
-                  {s.noRows}
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+      <KitDataTable<Row>
+        dense
+        caption={caption}
+        maxHeight={maxHeight}
+        className="print:[&_.overflow-auto]:!max-h-none print:[&_.overflow-auto]:!overflow-visible print:[&_thead]:static"
+        rows={view}
+        empty={s.noRows}
+        onRowClick={onRowClick}
+        rowProps={selected ? (r) => ({ "aria-selected": !!selected(r) }) : undefined}
+        rowClassName={(r) => (selected?.(r) ? "bg-brand-primary-light/50" : undefined)}
+        cellClassName={(_r, _c, _i, j) => cols[j]?.className}
+        columns={cols.map((col): DataColumn<Row> => {
+          const active = sort?.key === col.key;
+          return {
+            key: col.key,
+            numeric: col.num,
+            sort: active ? (sort!.dir === 1 ? "ascending" : "descending") : "none",
+            header: (
+              <button type="button" onClick={() => clickSort(col.key)} className="inline-flex items-center gap-1 rounded-sm hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none">
+                {col.label}
+                {active ? sort!.dir === 1 ? <ArrowUp size={12} aria-hidden="true" /> : <ArrowDown size={12} aria-hidden="true" /> : <ChevronsUpDown size={12} className="opacity-40 print:hidden" aria-hidden="true" />}
+              </button>
+            ),
+            render: (r) => {
+              const v = col.render ? col.render(r) : cellText(col, r) || <span className="text-text-muted">-</span>;
+              return col.ltr && !col.num ? <span dir="ltr">{v}</span> : v;
+            },
+          };
+        })}
+      />
       <p className="text-xs text-text-tertiary print:hidden">{fmt(s.rows, { n: view.length, total: rows.length })}</p>
     </div>
   );

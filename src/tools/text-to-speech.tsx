@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { Textarea } from "@/components/ui/Textarea";
-import { ErrorText, Panel, Segmented, fmt, type ToolProps } from "./kit";
+import { ErrorText, Panel, Segmented, fmt, type ToolProps, useRecordFiles } from "./kit";
 import { concat, type Pcm } from "./_media/audio";
 import { AudioResult, ProgressBar } from "./_media/ui";
 import { chunks, wordEnd } from "./_media-2/text";
@@ -51,6 +51,7 @@ export default function TextToSpeech({ t, c }: ToolProps) {
   const [mode, setMode] = useState<"browser" | "neural">("browser");
   const [text, setText] = useState("");
   const fileIn = useRef<HTMLInputElement>(null);
+  const record = useRecordFiles({ accept: ".txt,.md,text/plain", restore: (fs) => void fs[0].text().then(setText) });
   const supported = typeof window !== "undefined" && "speechSynthesis" in window;
 
   /* ---------- browser voices ---------- */
@@ -261,7 +262,7 @@ export default function TextToSpeech({ t, c }: ToolProps) {
           accept=".txt,.md,text/plain"
           hidden
           onChange={async (e) => {
-            const f = e.target.files?.[0];
+            const f = record(e.target.files)[0];
             e.target.value = "";
             if (f) setText(await f.text());
           }}

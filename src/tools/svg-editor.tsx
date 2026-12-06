@@ -9,7 +9,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Kbd } from "@/components/ui/Kbd";
 import { Segmented } from "@/components/ui/Segmented";
 import { cn } from "@/lib/utils";
-import { Chip, FileDrop, baseName, copyText, download, fmt, type ToolProps, ErrorText } from "./kit";
+import { Chip, FileDrop, baseName, copyText, download, fmt, type ToolProps, ErrorText, useRecordFiles } from "./kit";
 import { Canvas } from "./_ed-svg-editor/Canvas";
 import { CodeView } from "./_ed-svg-editor/CodeView";
 import { ExportDialog } from "./_ed-svg-editor/ExportDialog";
@@ -59,6 +59,8 @@ export default function SvgEditor({ t, c }: ToolProps) {
   useEditor(ed);
   const shell = useRef<HTMLDivElement>(null);
   const openInput = useRef<HTMLInputElement>(null);
+  // The empty-state FileDrop restores after a reload; File > Open only records.
+  const record = useRecordFiles();
   const imageInput = useRef<HTMLInputElement>(null);
   const [full, setFull] = useState(false);
   const [left, setLeft] = useState(true);
@@ -442,7 +444,7 @@ export default function SvgEditor({ t, c }: ToolProps) {
         handleFiles(Array.from(e.dataTransfer.files));
       }}
     >
-      <input ref={openInput} type="file" hidden accept={ACCEPT} onChange={(e) => (handleFiles(Array.from(e.target.files ?? [])), (e.target.value = ""))} />
+      <input ref={openInput} type="file" hidden accept={ACCEPT} onChange={(e) => (handleFiles(record(e.target.files)), (e.target.value = ""))} />
       <input ref={imageInput} type="file" hidden multiple accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" onChange={(e) => (handleFiles(Array.from(e.target.files ?? []), "insert"), (e.target.value = ""))} />
 
       {/* Menu row */}

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Bold, Code, Image as ImageIcon, Italic, Link as LinkIcon, List, ListChecks, ListOrdered, Minus, Quote, Strikethrough, Table, Upload } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { CopyButton, DownloadButton, Segmented, fmt, type ToolProps } from "./kit";
+import { CopyButton, DownloadButton, Segmented, fmt, type ToolProps, useRecordFiles } from "./kit";
 import { PROSE, htmlDocument } from "./_text/md";
 import { useMarkdown } from "./_text/useMarkdown";
 import { countWords } from "./_text/text";
@@ -41,6 +41,8 @@ export default function MarkdownEditor({ t, c }: ToolProps) {
   const [name, setName] = useState("document");
   const ta = useRef<HTMLTextAreaElement>(null);
   const file = useRef<HTMLInputElement>(null);
+  // Recorded only: the editor keeps its own text across reloads.
+  const record = useRecordFiles();
   const loaded = useRef(false);
   const { html } = useMarkdown(src, { newTab: true });
 
@@ -222,7 +224,7 @@ export default function MarkdownEditor({ t, c }: ToolProps) {
           hidden
           accept=".md,.markdown,.mdx,.txt,text/*"
           onChange={async (e) => {
-            const f = e.target.files?.[0];
+            const f = record(e.target.files)[0];
             e.target.value = "";
             if (!f) return;
             setSrc(await f.text());

@@ -38,8 +38,9 @@ export function ImageDrop({ c, t, onFiles, multiple, compact, sample, accept = I
   return <FileDrop c={c} accept={accept} multiple={multiple} onFiles={onFiles} compact={compact} hint={hint ?? t.dropHint ?? c.orBrowse} sample={compact ? undefined : sample} />;
 }
 
-/** Before/after divider and checkerboard stage: the same parts as the image pack. */
-export { BeforeAfter, Stage } from "../_image/ui";
+/** Before/after divider (the image pack part) and the kit checkerboard Stage. */
+export { BeforeAfter } from "../_image/ui";
+export { Stage } from "../kit";
 
 /** Chips for a handful of presets. One is picked at a time (kit ChipGroup). */
 export function Chips<V extends string>({ value, options, onChange, label, showLabel }: { value: V | null; options: { value: V; label: ReactNode }[]; onChange: (v: V) => void; label: string; showLabel?: boolean }) {

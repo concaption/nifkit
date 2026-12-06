@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Tabs } from "@/components/ui/Tabs";
 import { cn } from "@/lib/utils";
-import { ErrorText, Output, type ToolProps } from "./kit";
+import { ErrorText, KeyValue, Output, type ToolProps } from "./kit";
 import { PARTITIONS, REGIONS, SERVICE_NAMES } from "./_devops/aws-data";
 import { Grid, Pick, Section, Txt } from "./_devops/ui";
 
@@ -126,21 +126,18 @@ function Parse({ t }: { t: Record<string, string> }) {
             </div>
             {!p.ok && <ErrorText msg={t[`e_${p.error}`]} className="mt-0" />}
             {p.ok && (
-              <div className="overflow-auto">
-                <table className="w-full text-sm">
-                  <tbody>
-                    {rows.map(([k, v, hint]) => (
-                      <tr key={k} className="border-t border-border">
-                        <td className="w-32 py-1.5 pe-3 text-text-secondary">{k}</td>
-                        <td className="break-all py-1.5 font-mono text-[13px] text-text-primary" dir="ltr">
-                          {v}
-                          {hint && <span className="ms-2 font-sans text-xs text-text-tertiary">{hint}</span>}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <KeyValue
+                layout="grid"
+                items={rows.map(([k, v, hint]) => ({
+                  label: k,
+                  value: (
+                    <>
+                      <span dir="ltr" className="break-all font-mono text-[13px]">{v}</span>
+                      {hint && <span className="ms-2 text-xs text-text-tertiary">{hint}</span>}
+                    </>
+                  ),
+                }))}
+              />
             )}
             {p.notes.length > 0 && (
               <ul className="space-y-0.5 text-xs text-semantic-warning">

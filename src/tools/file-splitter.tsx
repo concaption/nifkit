@@ -5,8 +5,8 @@ import { IconButton } from "@/components/ui/IconButton";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { Download } from "@/components/icons";
-import { Check, Controls, CopyButton, ErrorText, FileDrop, Panel, Segmented, Stat, Stats, download, fmt, formatBytes, type ToolProps, ChipGroup } from "./kit";
-import { FileLine, Progress, TableBox, td, th } from "./_files-2/ui";
+import { Check, Controls, CopyButton, DataTable, ErrorText, FileDrop, Panel, Segmented, Stat, Stats, download, fmt, formatBytes, type ToolProps, ChipGroup } from "./kit";
+import { FileLine, Progress } from "./_files-2/ui";
 import { sha256Blobs } from "./_files-2/sha256";
 
 const UNITS = { KB: 1024, MB: 1024 ** 2, GB: 1024 ** 3 } as const;
@@ -139,36 +139,30 @@ export default function FileSplitter({ t, c }: ToolProps) {
                 </Button>
               </div>
               <p className="text-xs text-text-tertiary">{t.allHint}</p>
-              <TableBox>
-                <thead>
-                  <tr>
-                    <th className={th}>#</th>
-                    <th className={th}>{t.name}</th>
-                    <th className={`${th} text-end`}>{t.range}</th>
-                    <th className={`${th} text-end`}>{t.size}</th>
-                    <th className={th} />
-                  </tr>
-                </thead>
-                <tbody>
-                  {Array.from({ length: Math.min(parts, 1000) }, (_, i) => {
-                    const s = i * partSize;
-                    const e = Math.min(file.size, s + partSize);
-                    return (
-                      <tr key={i} className={done.has(i) ? "text-text-tertiary" : ""}>
-                        <td className={`${td} tabular-nums`}>{i + 1}</td>
-                        <td className={`${td} break-all font-mono text-[13px]`} dir="ltr">{partName(file.name, i, parts, style)}</td>
-                        <td className={`${td} whitespace-nowrap text-end font-mono text-xs text-text-tertiary`} dir="ltr">{s.toLocaleString()} - {(e - 1).toLocaleString()}</td>
-                        <td className={`${td} whitespace-nowrap text-end tabular-nums`} dir="ltr">{formatBytes(e - s)}</td>
-                        <td className={`${td} text-end`}>
-                          <IconButton label={c.download} size="sm" onClick={() => save(i)}>
-                            <Download size={15} />
-                          </IconButton>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </TableBox>
+              <DataTable
+                dense
+                maxHeight="520px"
+                caption={t.name}
+                rows={Array.from({ length: Math.min(parts, 1000) }, (_, i) => ({ i, s: i * partSize, e: Math.min(file.size, i * partSize + partSize) }))}
+                rowKey={(r) => r.i}
+                cellClassName={(r) => (done.has(r.i) ? "text-text-tertiary" : undefined)}
+                columns={[
+                  { key: "n", header: "#", numeric: true, align: "start", render: (r) => r.i + 1 },
+                  { key: "name", header: t.name, mono: true, wrap: true, render: (r) => partName(file.name, r.i, parts, style) },
+                  { key: "range", header: t.range, mono: true, align: "end", className: "text-xs text-text-tertiary", render: (r) => `${r.s.toLocaleString()} - ${(r.e - 1).toLocaleString()}` },
+                  { key: "size", header: t.size, numeric: true, render: (r) => formatBytes(r.e - r.s) },
+                  {
+                    key: "dl",
+                    header: "",
+                    align: "end",
+                    render: (r) => (
+                      <IconButton label={c.download} size="sm" onClick={() => save(r.i)}>
+                        <Download size={15} />
+                      </IconButton>
+                    ),
+                  },
+                ]}
+              />
               <p className="text-xs text-text-tertiary">{t.joinHint}</p>
             </>
           )}

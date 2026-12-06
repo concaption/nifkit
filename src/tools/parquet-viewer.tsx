@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { AsyncBuffer, FileMetaData, SchemaTree } from "hyparquet";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
@@ -7,7 +7,7 @@ import { Select } from "@/components/ui/Select";
 import { Tabs } from "@/components/ui/Tabs";
 import { ChevronLeft, ChevronRight, Download } from "@/components/icons";
 import { DataTable, ErrorText, FileDrop, Stat, Stats, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
-import { FileLine, KV, Progress, TableBox, cell, jsonReplacer, td, th, toCsv } from "./_files-2/ui";
+import { FileLine, KV, Progress, cell, jsonReplacer, toCsv } from "./_files-2/ui";
 
 const fileBuffer = (f: File): AsyncBuffer => ({ byteLength: f.size, slice: (s, e) => f.slice(s, e).arrayBuffer() });
 const lib = () => Promise.all([import("hyparquet"), import("hyparquet-compressors")]);
@@ -19,21 +19,13 @@ function typeOf(t: SchemaTree) {
   return [e.type, logical && logical !== e.type ? logical : null].filter(Boolean).join(" / ");
 }
 
-function SchemaRows({ node, depth }: { node: SchemaTree; depth: number }) {
-  return (
-    <>
-      {node.children.map((ch) => (
-        <Fragment key={ch.path.join(".")}>
-          <tr>
-            <td className={`${td} font-mono text-[13px]`} dir="ltr" style={{ paddingInlineStart: 12 + depth * 16 }}>{ch.element.name}</td>
-            <td className={`${td} font-mono text-xs`} dir="ltr">{typeOf(ch)}</td>
-            <td className={`${td} text-xs text-text-secondary`}>{ch.element.repetition_type ?? ""}</td>
-          </tr>
-          <SchemaRows node={ch} depth={depth + 1} />
-        </Fragment>
-      ))}
-    </>
-  );
+/** The schema tree as flat rows (depth-first, children after their group). */
+function schemaRows(node: SchemaTree, depth = 0, out: { node: SchemaTree; depth: number }[] = []) {
+  for (const ch of node.children) {
+    out.push({ node: ch, depth });
+    schemaRows(ch, depth + 1, out);
+  }
+  return out;
 }
 
 export default function ParquetViewer({ t, c }: ToolProps) {
@@ -192,10 +184,18 @@ export default function ParquetViewer({ t, c }: ToolProps) {
             </div>
           )}
           {tab === "schema" && (
-            <TableBox>
-              <thead><tr><th className={th}>{t.name}</th><th className={th}>{t.type}</th><th className={th}>{t.repetition}</th></tr></thead>
-              <tbody><SchemaRows node={schema} depth={0} /></tbody>
-            </TableBox>
+            <DataTable
+              dense
+              maxHeight="520px"
+              caption={t.name}
+              rows={schemaRows(schema)}
+              rowKey={(r) => r.node.path.join(".")}
+              columns={[
+                { key: "name", header: t.name, mono: true, render: (r) => <span className="inline-block" style={{ paddingInlineStart: r.depth * 16 }}>{r.node.element.name}</span> },
+                { key: "type", header: t.type, mono: true, className: "text-xs", render: (r) => typeOf(r.node) },
+                { key: "rep", header: t.repetition, className: "text-xs text-text-secondary", render: (r) => r.node.element.repetition_type ?? "" },
+              ]}
+            />
           )}
           {tab === "cols" && (
             <DataTable

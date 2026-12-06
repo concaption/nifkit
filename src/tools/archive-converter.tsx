@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Archive } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
-import { Check, Controls, ErrorText, FileDrop, FileResult, Segmented, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, Controls, ErrorText, FileDrop, FileResult, Segmented, fmt, formatBytes, type ToolProps, fmtCount } from "./kit";
 import { canGzip, gunzip, gzip, isGzip, isTar, isZip, readTar, writeTar, type TarEntry } from "./_docs/tar";
 
 type Fmt = "zip" | "tar" | "tgz";
@@ -120,7 +120,7 @@ export default function ArchiveConverter({ t, c }: ToolProps) {
             </div>
             <div className="text-xs text-text-secondary">
               {formatBytes(file.size)}
-              {src && ` · ${EXT[src.format]} · ${fmt(t.contents, { n: files.length, size: formatBytes(total) })}`}
+              {src && ` · ${EXT[src.format]} · ${fmtCount(t, "contents", files.length, { size: formatBytes(total) })}`}
             </div>
           </div>
           <Button size="sm" variant="secondary" onClick={() => setFile(null)}>

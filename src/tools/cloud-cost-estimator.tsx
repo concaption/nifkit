@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { NumberField } from "@/components/ui/NumberField";
-import { Check, DownloadButton, Output, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Check, DataTable, DownloadButton, Output, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { Grid, Pick, Rows, Section } from "./_devops/ui";
 
 // Public on-demand list prices, us-east-1 (N. Virginia), Linux, USD. Last checked against AWS pricing pages in December 2025.
@@ -208,22 +208,30 @@ export default function CloudCostEstimator({ t, c }: ToolProps) {
             <Stat label={t.perYear} value={money(total * 12)} />
           </Stats>
           <div className="panel overflow-auto">
-            <table className="w-full text-sm">
-              <tbody>
-                {items.map((i, k) => (
-                  <tr key={k} className="border-t border-border first:border-t-0">
-                    <td className="py-1.5 pe-3 text-xs text-text-tertiary">{i.group}</td>
-                    <td className="py-1.5 pe-3">
+            <DataTable
+              dense
+              framed={false}
+              hideHeader
+              maxHeight={null}
+              caption={t.summaryTitle}
+              className="-mx-3 -mt-1.5"
+              rows={items}
+              columns={[
+                { key: "group", header: "", className: "text-xs text-text-tertiary", render: (i) => i.group },
+                {
+                  key: "item",
+                  header: "",
+                  wrap: true,
+                  render: (i) => (
+                    <>
                       <span className="text-text-primary">{i.label}</span>
                       <span className="block text-xs text-text-tertiary">{i.detail}</span>
-                    </td>
-                    <td className="py-1.5 text-end font-mono text-[13px] text-text-primary" dir="ltr">
-                      {money(i.cost)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </>
+                  ),
+                },
+                { key: "cost", header: t.total, mono: true, align: "end", render: (i) => money(i.cost) },
+              ]}
+            />
             <div className="mt-3 flex flex-wrap gap-2 border-t border-border pt-3 text-xs text-text-secondary">
               {groups.map(([g, n]) => (
                 <span key={g} className="rounded-md bg-surface-section px-2 py-0.5">

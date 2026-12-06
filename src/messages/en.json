@@ -1135,6 +1135,8 @@
     "change": "Change",
     "recentFiles": "Recent files",
     "trySample": "Try a sample",
+    "filesCount_one": "{n} file",
+    "filesCount_other": "{n} files",
     "moreOptions": "More options",
     "fewerOptions": "Fewer options",
     "fmtImages": "Images",

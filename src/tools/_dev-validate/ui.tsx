@@ -8,7 +8,7 @@ import { AlertCircle, CheckCircle, Info, Sparkles, Upload, Warning } from "@/com
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { CopyButton, DataTable, DownloadButton, EmptyState, ErrorText, KeyValue, PaneHeader, Panel, Segmented, Stat, Stats, fmt, type Common, type DataColumn } from "../kit";
+import { CopyButton, DataTable, DownloadButton, EmptyState, ErrorText, KeyValue, PaneHeader, Panel, Segmented, Stat, Stats, fmt, type Common, type DataColumn, useRecordFiles } from "../kit";
 
 type T = Record<string, string>;
 
@@ -101,6 +101,7 @@ export function CodeInput({
 }) {
   const ref = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
+  const record = useRecordFiles({ accept, restore: (fs) => void take(fs[0]) });
   const take = async (f: File | undefined) => {
     if (!f) return;
     onChange(await f.text());
@@ -129,7 +130,7 @@ export function CodeInput({
           hidden
           accept={accept}
           onChange={(e) => {
-            take(e.target.files?.[0]);
+            take(record(e.target.files)[0]);
             e.target.value = "";
           }}
         />
@@ -150,7 +151,7 @@ export function CodeInput({
         }}
         onDragLeave={() => setOver(false)}
         onDrop={(e) => {
-          const f = e.dataTransfer.files?.[0];
+          const f = record(e.dataTransfer.files)[0];
           if (!f) return;
           e.preventDefault();
           setOver(false);

@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import QRCode from "qrcode";
 import { ExternalLink } from "@/components/icons";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClass } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { Check, CopyButton, DownloadButton, ErrorText, Output, Panel, PaneHeader, Segmented, download, fmt, type ToolProps } from "./kit";
 import { DIAL } from "./_social-2/dial";
@@ -163,7 +163,7 @@ export default function WhatsappLinkGenerator({ t, c }: ToolProps) {
           <>
             <div className="panel space-y-2">
               <PaneHeader label={t.link}>
-                <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-brand-primary hover:bg-brand-primary-light">
+                <a href={link} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: "link", size: "sm", className: "me-1" })}>
                   <ExternalLink size={14} aria-hidden="true" />
                   {t.test}
                 </a>

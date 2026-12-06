@@ -7,6 +7,7 @@ import { Check, Controls, ErrorText, FileDrop, Segmented, Stat, Stats, fmt, form
 import { edgesOf, gridFor, tabs, tracePiece } from "./_games-sc/jigsaw";
 import { randInt, shuffle } from "./_games-sc/rng";
 import { Banner, clock, useClock } from "./_games-sc/ui";
+import { fileBitmap } from "./kit-image";
 
 const COUNTS = ["12", "24", "48", "96", "150"] as const;
 const MAX_W = 720; // board size in logical px
@@ -80,7 +81,7 @@ export default function JigsawPuzzle({ t, c }: ToolProps) {
   const loadFile = async (f: File) => {
     let bmp: ImageBitmap;
     try {
-      bmp = await createImageBitmap(f);
+      bmp = await fileBitmap(f);
     } catch {
       return setErr(t.badImage);
     }

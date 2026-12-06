@@ -5,7 +5,7 @@ import { SearchInput } from "@/components/ui/SearchInput";
 import { Tabs } from "@/components/ui/Tabs";
 import { ChevronRight } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { CopyButton, Disclosure, DownloadButton, ErrorText, fmt, Stat, Stats, type ToolProps } from "./kit";
+import { CopyButton, DataTable, Disclosure, DownloadButton, ErrorText, fmt, Stat, Stats, type ToolProps } from "./kit";
 import { SourceInput } from "./_explain/SourceInput";
 import { curlOf, parseCollection, resolve, type Collection, type KV, type PmFolder, type PmRequest } from "./_explain/postman";
 
@@ -131,22 +131,42 @@ export default function PostmanCollectionViewer({ t, c }: ToolProps) {
   const ql = q.trim().toLowerCase();
   const kvTable = (rows: KV[]) =>
     rows.length ? (
-      <table className="w-full text-[13px]">
-        <tbody>
-          {rows.map((h, i) => (
-            <tr key={i} className={cn("border-t border-border align-top", h.disabled && "opacity-50")}>
-              <th scope="row" className="w-44 py-1 pe-3 text-start font-mono font-medium text-text-secondary" dir="ltr">
+      <DataTable
+        dense
+        hideHeader
+        rowHeader
+        framed={false}
+        maxHeight={null}
+        rows={rows}
+        rowClassName={(h) => (h.disabled ? "opacity-50" : undefined)}
+        columns={[
+          {
+            key: "key",
+            header: "",
+            mono: true,
+            width: "11rem",
+            className: "text-text-secondary",
+            render: (h) => (
+              <>
                 {h.key}
                 {h.disabled && <span className="ms-1 font-sans text-xs">({t.disabled})</span>}
-              </th>
-              <td className="break-all py-1 font-mono" dir="ltr">
+              </>
+            ),
+          },
+          {
+            key: "value",
+            header: "",
+            mono: true,
+            wrap: true,
+            render: (h) => (
+              <>
                 {h.type === "file" ? `@${h.value}` : h.value}
                 {h.description && <span className="block font-sans text-xs text-text-tertiary" dir="auto">{h.description}</span>}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+              </>
+            ),
+          },
+        ]}
+      />
     ) : (
       <p className="text-sm text-text-tertiary">{t.none}</p>
     );

@@ -33,7 +33,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils";
-import { baseName, download, fmt, type ToolProps } from "./kit";
+import { baseName, download, fmt, type ToolProps, useRecordFiles } from "./kit";
 import { audioCtx, fmtTime } from "./_media/audio";
 import { samplePcm } from "./_media/sample";
 import { convertToWav } from "./_media/encode";
@@ -122,6 +122,7 @@ export default function AudioEditor({ t, c }: ToolProps) {
   const [peakTick, setPeakTick] = useState(0);
   const root = useRef<HTMLDivElement>(null);
   const openInput = useRef<HTMLInputElement>(null);
+  const record = useRecordFiles({ accept: ACCEPT, multiple: true, restore: (fs) => handleFiles(fs) });
   const importInput = useRef<HTMLInputElement>(null);
   const engaged = useRef(false);
   const engineRef = useRef<Engine | null>(null);
@@ -885,11 +886,11 @@ export default function AudioEditor({ t, c }: ToolProps) {
       onDrop={(e) => {
         if (e.defaultPrevented || !e.dataTransfer.files.length) return;
         e.preventDefault();
-        handleFiles([...e.dataTransfer.files]);
+        handleFiles(record(e.dataTransfer.files));
       }}
     >
-      <input ref={openInput} type="file" accept={ACCEPT} multiple hidden onChange={(e) => (handleFiles([...(e.target.files ?? [])]), (e.target.value = ""))} />
-      <input ref={importInput} type="file" accept={ACCEPT} multiple hidden onChange={(e) => (handleFiles([...(e.target.files ?? [])], "add"), (e.target.value = ""))} />
+      <input ref={openInput} type="file" accept={ACCEPT} multiple hidden onChange={(e) => (handleFiles(record(e.target.files)), (e.target.value = ""))} />
+      <input ref={importInput} type="file" accept={ACCEPT} multiple hidden onChange={(e) => (handleFiles(record(e.target.files), "add"), (e.target.value = ""))} />
 
       {/* menu bar */}
       <div className="flex shrink-0 items-center gap-2 border-b border-border bg-surface-card px-2 py-1">

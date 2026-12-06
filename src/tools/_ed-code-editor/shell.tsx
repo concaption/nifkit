@@ -318,7 +318,7 @@ export function Dialog({
       <div ref={box} role="dialog" aria-modal="true" aria-label={title} className={cn("flex max-h-[90vh] w-full flex-col rounded-2xl border border-border bg-surface-card shadow-elevated", wide ? "max-w-2xl" : "max-w-md")}>
         <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
           <h2 className="text-[15px] font-semibold text-text-primary">{title}</h2>
-          <CloseButton label={closeLabel} size="sm" onClick={onClose} className="h-8 w-8" />
+          <CloseButton label={closeLabel} size="toolbar" onClick={onClose} />
         </div>
         <div className="min-h-0 overflow-y-auto px-4 py-4">{children}</div>
         {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-border px-4 py-3">{footer}</div>}

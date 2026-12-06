@@ -6,7 +6,7 @@ import { Select } from "@/components/ui/Select";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Spinner } from "@/components/ui/Spinner";
 import { cn } from "@/lib/utils";
-import { CopyButton, ErrorText, Stat, Stats, download, fmt, type ToolProps } from "./kit";
+import { CopyButton, DataTable, ErrorText, Stat, Stats, download, fmt, type ToolProps } from "./kit";
 import { nf, toCsv } from "./_finance/num";
 import { intlLocale } from "@/lib/i18n";
 
@@ -218,32 +218,24 @@ export default function CountryFacts({ t, c }: ToolProps) {
         <p className="px-4 text-xs text-text-tertiary" aria-live="polite">
           {fmt(t.count, { n: filtered.length })}
         </p>
-        <div className="max-h-96 overflow-auto border-t border-border">
-          <table className="w-full text-sm">
-            <thead className="sticky top-0 bg-surface-section text-text-secondary">
-              <tr>
-                <th scope="col" className="px-4 py-2 text-start font-medium">{t.country}</th>
-                <th scope="col" className="px-4 py-2 text-start font-medium">{t.capital}</th>
-                <th scope="col" className="px-4 py-2 text-end font-medium max-sm:hidden">{t.area}</th>
-                <th scope="col" className="px-4 py-2 text-end font-medium">{t.calling}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((x) => (
-                <tr key={x.cca3} className={cn("cursor-pointer border-t border-border hover:bg-surface-section", x.cca3 === code && "bg-brand-primary-light/40")} onClick={() => setCode(x.cca3)}>
-                  <td className="px-4 py-1.5">
-                    <button type="button" className="text-start text-text-primary focus-visible:underline focus-visible:outline-none" onClick={() => setCode(x.cca3)}>
-                      <span className="inline-flex items-center gap-2"><Flag c={x} className="h-3.5 w-5" /> {names.region(x)}</span>
-                    </button>
-                  </td>
-                  <td className="px-4 py-1.5 text-text-secondary">{x.capital[0] ?? "-"}</td>
-                  <td className="px-4 py-1.5 text-end tabular-nums text-text-secondary max-sm:hidden" dir="ltr">{x.area > 0 ? nf(x.area, 0) : "-"}</td>
-                  <td className="px-4 py-1.5 text-end tabular-nums text-text-secondary" dir="ltr">{calling(x).split(" ")[0]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DataTable
+          dense
+          framed={false}
+          maxHeight="24rem"
+          caption={t.country}
+          className="border-t border-border"
+          rows={filtered}
+          rowKey={(x) => x.cca3}
+          onRowClick={(x) => setCode(x.cca3)}
+          rowProps={(x) => ({ "aria-selected": x.cca3 === code })}
+          rowClassName={(x) => (x.cca3 === code ? "bg-brand-primary-light/40" : undefined)}
+          columns={[
+            { key: "country", header: t.country, render: (x) => <span className="inline-flex items-center gap-2"><Flag c={x} className="h-3.5 w-5" /> {names.region(x)}</span> },
+            { key: "capital", header: t.capital, className: "text-text-secondary", render: (x) => x.capital[0] ?? "-" },
+            { key: "area", header: t.area, numeric: true, className: "text-text-secondary max-sm:hidden", render: (x) => (x.area > 0 ? nf(x.area, 0) : "-") },
+            { key: "calling", header: t.calling, numeric: true, className: "text-text-secondary", render: (x) => calling(x).split(" ")[0] },
+          ]}
+        />
       </div>
       <p className="text-xs text-text-tertiary">{t.credit}</p>
     </div>

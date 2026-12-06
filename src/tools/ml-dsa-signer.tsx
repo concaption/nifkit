@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { Check, Controls, ErrorText, fmt, formatBytes, Panel, PaneHeader, Segmented, type ToolProps } from "./kit";
+import { Check, Controls, ErrorText, fmt, formatBytes, Panel, PaneHeader, Segmented, type ToolProps, useRecordFiles } from "./kit";
 import { BytesField, decodeBytes, encode, type Enc } from "./_security-2/bytes";
 
 type Level = "44" | "65" | "87";
@@ -24,6 +24,7 @@ export default function MlDsaSigner({ t, c }: ToolProps) {
   const [sk, setSk] = useState("");
   const [msg, setMsg] = useState("");
   const [file, setFile] = useState<{ name: string; bytes: Uint8Array } | null>(null);
+  const record = useRecordFiles({ restore: (fs) => void fs[0].arrayBuffer().then((b) => setFile({ name: fs[0].name, bytes: new Uint8Array(b) })) });
   const [ctx, setCtx] = useState("");
   const [det, setDet] = useState(false);
   const [sig, setSig] = useState("");
@@ -116,7 +117,7 @@ export default function MlDsaSigner({ t, c }: ToolProps) {
               type="file"
               hidden
               onChange={async (e) => {
-                const f = e.target.files?.[0];
+                const f = record(e.target.files)[0];
                 if (f) setFile({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) });
                 setValid(null);
                 e.target.value = "";

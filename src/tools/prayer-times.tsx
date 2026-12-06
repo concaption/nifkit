@@ -8,7 +8,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { DownloadButton, MoreOptions, Segmented, fmt, type ToolProps } from "./kit";
+import { DownloadButton, MoreOptions, ProgressBar, Segmented, fmt, type ToolProps } from "./kit";
 import { useNow } from "./_utilities-2/hooks";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Group, Note, SettingsPanel, Toggle } from "./_pdf-3/ui";
@@ -122,9 +122,7 @@ export default function PrayerTimes({ t, c }: ToolProps) {
                 {countdown(next.at - nowMs)}
               </p>
             </div>
-            <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-surface-muted" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} aria-label={t.timeLeft}>
-              <div className="h-full rounded-full bg-brand-primary transition-[width] duration-1000" style={{ width: `${progress * 100}%` }} />
-            </div>
+            <ProgressBar value={progress} ariaLabel={t.timeLeft} size="sm" className="mt-4" />
             <p className="mt-3 text-sm text-text-secondary">
               {hijriLabel(toHijri(today, "islamic-umalqura", s.hijriAdj), t, lang)} · {gregLabel(today, lang, "long")}
               {ramadan && offset === 0 && <span className="ms-2 rounded-full bg-brand-primary/10 px-2 py-0.5 text-xs font-medium text-brand-primary">{t.ramadan}</span>}

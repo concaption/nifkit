@@ -3,7 +3,7 @@ import { useDeferredValue, useMemo, useState, type ReactNode } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Check, Controls, fmt, formatBytes, Panel, Stat, Stats, type ToolProps } from "./kit";
+import { Check, Controls, DataTable, fmt, formatBytes, Panel, Stat, Stats, type ToolProps } from "./kit";
 import { LogInput, useLog } from "./_debug/LogInput";
 import { fmtTs, parseLine } from "./_debug/logs";
 import { ACCESS_LOG } from "./_debug/samples";
@@ -199,31 +199,18 @@ export default function AccessLogAnalyzer({ t, c }: ToolProps) {
             <TopTable title={t.topRefs} rows={top(reqs.filter((r) => r.ref && r.ref !== "-"), (r) => r.ref, N)} total={total} />
           </div>
           {slow.length > 0 && (
-            <Panel className="overflow-x-auto p-0">
-              <h3 className="px-3 pt-3 text-sm font-semibold text-text-primary">{t.slowest}</h3>
-              <table className="mt-2 w-full min-w-[36rem] text-[12px]">
-                <thead className="bg-surface-section text-text-secondary">
-                  <tr>
-                    <th className="px-3 py-1.5 text-end font-medium">{t.time}</th>
-                    <th className="px-3 py-1.5 text-start font-medium">{t.request}</th>
-                    <th className="px-3 py-1.5 text-start font-medium">{t.status}</th>
-                    <th className="px-3 py-1.5 text-start font-medium">{t.when}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border font-mono" dir="ltr">
-                  {slow.map((r, i) => (
-                    <tr key={i}>
-                      <td className="px-3 py-1 text-end tabular-nums text-semantic-warning">{(r.rt! * 1000).toFixed(0)} ms</td>
-                      <td className="max-w-[24rem] truncate px-3 py-1 text-text-primary">
-                        {r.method} {r.path}
-                      </td>
-                      <td className="px-3 py-1">{r.status}</td>
-                      <td className="px-3 py-1 text-text-secondary">{fmtTs(r.ts)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </Panel>
+            <DataTable
+              dense
+              maxHeight={null}
+              title={t.slowest}
+              rows={slow}
+              columns={[
+                { key: "rt", header: t.time, numeric: true, className: "text-xs text-semantic-warning", render: (r) => `${(r.rt! * 1000).toFixed(0)} ms` },
+                { key: "req", header: t.request, mono: true, className: "max-w-[24rem] truncate text-xs", render: (r) => `${r.method} ${r.path}` },
+                { key: "status", header: t.status, mono: true, className: "text-xs", render: (r) => r.status },
+                { key: "when", header: t.when, mono: true, className: "text-xs text-text-secondary", render: (r) => fmtTs(r.ts) },
+              ]}
+            />
           )}
           {!stats.rts.length && <p className="text-xs text-text-tertiary">{t.noTiming}</p>}
           {scans.length > 0 && (

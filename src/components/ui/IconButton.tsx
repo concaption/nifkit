@@ -10,10 +10,20 @@ export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   children: ReactNode
   /** `ghost` (default) is quiet until hover; `secondary` has a border and the card surface; `danger` turns red on hover. */
   variant?: 'ghost' | 'secondary' | 'danger'
-  /** sm 28px, md 36px (toolbars), lg 42px (beside a field: Input, Select, Button md); all grow to 44px on touch screens. */
-  size?: 'sm' | 'md' | 'lg'
+  /**
+   * sm 28px, toolbar 32px (dense editor toolbars, beside Button sm / Select sm / chips), md 36px, lg 42px (beside a
+   * field: Input, Select, Button md). On touch screens toolbar grows to 40px, the others to 44px.
+   */
+  size?: 'sm' | 'toolbar' | 'md' | 'lg'
   /** Pressed / selected state for toggles (sets aria-pressed). */
   active?: boolean
+}
+
+const SIZES = {
+  sm: 'h-7 w-7 rounded-lg [&_svg]:h-4 [&_svg]:w-4 touch:h-11 touch:w-11',
+  toolbar: 'h-8 w-8 rounded-lg [&_svg]:h-4 [&_svg]:w-4 touch:h-10 touch:w-10',
+  md: 'h-9 w-9 [&_svg]:h-[18px] [&_svg]:w-[18px] touch:h-11 touch:w-11',
+  lg: 'h-[42px] w-[42px] [&_svg]:h-[18px] [&_svg]:w-[18px] touch:h-11 touch:w-11',
 }
 
 const VARIANTS = {
@@ -41,8 +51,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       className={cn(
         'inline-grid flex-shrink-0 place-items-center rounded-xl transition-[background-color,color,border-color,transform] duration-150',
         'focus-visible:outline-none focus-visible:shadow-focus active:scale-[0.96] disabled:pointer-events-none disabled:opacity-50',
-        size === 'sm' ? 'h-7 w-7 rounded-lg [&_svg]:h-4 [&_svg]:w-4' : size === 'lg' ? 'h-[42px] w-[42px] [&_svg]:h-[18px] [&_svg]:w-[18px]' : 'h-9 w-9 [&_svg]:h-[18px] [&_svg]:w-[18px]',
-        'touch:h-11 touch:w-11',
+        SIZES[size],
         VARIANTS[variant],
         active && 'bg-surface-elevated text-text-primary',
         className,

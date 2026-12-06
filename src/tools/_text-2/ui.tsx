@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { FolderOpen } from "@/components/icons";
-import { Controls, CopyButton, DataTable, DownloadButton, ErrorText, PaneHeader, fmt, type Common } from "../kit";
+import { Controls, CopyButton, DataTable, DownloadButton, ErrorText, PaneHeader, fmt, type Common, useRecordFiles } from "../kit";
 
 export type Change = { k: "add" | "del" | "chg"; path: string; a?: string; b?: string; note?: string };
 
@@ -82,6 +82,7 @@ export function Xform({
   const [input, setInput] = useState(initial);
   const [deferred, setDeferred] = useState(initial);
   const file = useRef<HTMLInputElement>(null);
+  const record = useRecordFiles({ accept, restore: (fs) => void fs[0].text().then(setInput) });
   useEffect(() => {
     if (input.length < 200_000) return setDeferred(input);
     const id = setTimeout(() => setDeferred(input), 250);
@@ -115,7 +116,7 @@ export function Xform({
             hidden
             accept={accept ?? ".txt,.csv,.tsv,.log,.md,.json,.sql,text/*"}
             onChange={async (e) => {
-              const f = e.target.files?.[0];
+              const f = record(e.target.files)[0];
               e.target.value = "";
               if (f) setInput(await f.text());
             }}

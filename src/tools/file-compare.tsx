@@ -2,10 +2,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { CopyButton, FileDrop, Panel, fmt, formatBytes, type ToolProps } from "./kit";
+import { CopyButton, DataTable, FileDrop, Panel, fmt, formatBytes, type ToolProps } from "./kit";
 import { Sha256 } from "./_files/hash";
 import { tick } from "./_files/entries";
-import { Progress, SampleButton, TableBox, td, th, Stat, Stats } from "./_files/ui";
+import { Progress, SampleButton, Stat, Stats } from "./_files/ui";
 import { samplePair } from "./_files/sample";
 
 const CHUNK = 4 * 1024 * 1024;
@@ -189,32 +189,22 @@ export default function FileCompare({ t, c }: ToolProps) {
           {res.ranges.length > 0 && (
             <Panel className="space-y-4">
               <h2 className="text-sm font-semibold text-text-primary">{t.ranges}</h2>
-              <TableBox className="max-h-72">
-                <table className="w-full">
-                  <thead className="sticky top-0 border-b border-border bg-surface-section">
-                    <tr>
-                      <th className={th}>{t.from}</th>
-                      <th className={th}>{t.to}</th>
-                      <th className={`${th} text-end`}>{t.length}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {res.ranges.map((r, i) => (
-                      <tr key={i} className={`cursor-pointer ${sel === i ? "bg-brand-primary-light/50" : "hover:bg-surface-section"}`} onClick={() => setSel(i)}>
-                        <td className={`${td} font-mono text-xs`} dir="ltr">
-                          <button type="button" className="text-start">
-                            {hex(r.start)}
-                          </button>
-                        </td>
-                        <td className={`${td} font-mono text-xs`} dir="ltr">
-                          {hex(r.end - 1)}
-                        </td>
-                        <td className={`${td} text-end tabular-nums`}>{(r.end - r.start).toLocaleString()}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </TableBox>
+              <DataTable
+                dense
+                framed={false}
+                maxHeight="18rem"
+                caption={t.ranges}
+                className="rounded-xl border border-border"
+                rows={res.ranges}
+                onRowClick={(_, i) => setSel(i)}
+                rowProps={(_, i) => ({ "aria-selected": sel === i })}
+                rowClassName={(_, i) => (sel === i ? "bg-brand-primary-light/50" : undefined)}
+                columns={[
+                  { key: "from", header: t.from, mono: true, render: (r) => hex(r.start) },
+                  { key: "to", header: t.to, mono: true, render: (r) => hex(r.end - 1) },
+                  { key: "len", header: t.length, numeric: true, render: (r) => (r.end - r.start).toLocaleString() },
+                ]}
+              />
               {res.moreRanges && <p className="text-xs text-text-tertiary">{fmt(t.moreRanges, { n: MAX_RANGES })}</p>}
               <DiffHex a={a} b={b} at={res.ranges[sel]?.start ?? 0} label={fmt(t.around, { at: hex(res.ranges[sel]?.start ?? 0) })} />
             </Panel>

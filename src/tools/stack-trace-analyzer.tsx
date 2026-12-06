@@ -3,7 +3,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Check, Chip, Controls, CopyButton, fmt, Panel, Stat, Stats, type ToolProps } from "./kit";
+import { Check, Chip, Controls, CopyButton, DataTable, fmt, Panel, Stat, Stats, type ToolProps } from "./kit";
 import { LogInput, useLog } from "./_debug/LogInput";
 import { detect, LANG_NAME, likelyCause, parseAny, type Lang } from "./_debug/stack";
 import { DOTNET_TRACE, GO_TRACE, JAVA_TRACE, NODE_TRACE, PY_TRACE } from "./_debug/samples";
@@ -74,40 +74,21 @@ export default function StackTraceAnalyzer({ t, c }: ToolProps) {
               <p className="text-xs text-text-tertiary">{t.likelyHint}</p>
             </Panel>
           )}
-          <Panel className="overflow-x-auto p-0">
-            <table className="w-full min-w-[40rem] text-sm">
-              <thead className="bg-surface-section text-text-secondary">
-                <tr>
-                  <th className="px-3 py-2 text-start font-medium">#</th>
-                  <th className="px-3 py-2 text-start font-medium">{t.exception}</th>
-                  <th className="px-3 py-2 text-start font-medium">{t.func}</th>
-                  <th className="px-3 py-2 text-start font-medium">{t.file}</th>
-                  <th className="px-3 py-2 text-start font-medium">{t.line}</th>
-                  <th className="px-3 py-2 text-start font-medium">{t.kind}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {frames
-                  .filter((x) => !ownOnly || !x.f.lib)
-                  .map((x, i) => (
-                    <tr key={i} className={cn(x.f === cause.frame ? "bg-semantic-error-muted" : !x.f.lib && "bg-brand-primary-light/30")}>
-                      <td className="px-3 py-1.5 tabular-nums text-text-tertiary">{x.fi + 1}</td>
-                      <td className="px-3 py-1.5 font-mono text-[12px] text-text-secondary" dir="ltr">
-                        {x.b.type.split(".").pop()}
-                      </td>
-                      <td className={cn("px-3 py-1.5 font-mono text-[12px]", x.f.lib ? "text-text-tertiary" : "text-text-primary")} dir="ltr">
-                        {x.f.func}
-                      </td>
-                      <td className="max-w-[18rem] truncate px-3 py-1.5 font-mono text-[12px] text-text-secondary" dir="ltr" title={x.f.file}>
-                        {x.f.file}
-                      </td>
-                      <td className="px-3 py-1.5 tabular-nums">{x.f.line ?? ""}</td>
-                      <td className="px-3 py-1.5">{x.f === cause.frame ? <Badge variant="error">{t.cause}</Badge> : x.f.lib ? <Badge>{t.lib}</Badge> : <Badge variant="brand">{t.own}</Badge>}</td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </Panel>
+          <DataTable
+            maxHeight={null}
+            caption={t.func}
+            rows={frames.filter((x) => !ownOnly || !x.f.lib)}
+            rowClassName={(x) => cn(x.f === cause.frame ? "bg-semantic-error-muted" : !x.f.lib && "bg-brand-primary-light/30")}
+            cellClassName={(x, col) => (col.key === "func" ? (x.f.lib ? "text-text-tertiary" : "text-text-primary") : undefined)}
+            columns={[
+              { key: "n", header: "#", numeric: true, align: "start", className: "text-text-tertiary", render: (x) => x.fi + 1 },
+              { key: "exc", header: t.exception, mono: true, className: "text-xs text-text-secondary", render: (x) => x.b.type.split(".").pop() },
+              { key: "func", header: t.func, mono: true, className: "text-xs", render: (x) => x.f.func },
+              { key: "file", header: t.file, mono: true, className: "max-w-[18rem] truncate text-xs text-text-secondary", render: (x) => <span title={x.f.file}>{x.f.file}</span> },
+              { key: "line", header: t.line, numeric: true, align: "start", render: (x) => x.f.line ?? "" },
+              { key: "kind", header: t.kind, render: (x) => (x.f === cause.frame ? <Badge variant="error">{t.cause}</Badge> : x.f.lib ? <Badge>{t.lib}</Badge> : <Badge variant="brand">{t.own}</Badge>) },
+            ]}
+          />
         </>
       )}
     </div>

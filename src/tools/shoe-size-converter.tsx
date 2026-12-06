@@ -1,10 +1,9 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
-import { Controls, CopyButton, DownloadButton, Field, Segmented, fmt, type ToolProps } from "./kit";
+import { Controls, CopyButton, DataTable, DownloadButton, Field, Segmented, fmt, type ToolProps } from "./kit";
 import { Headline, Num } from "./_utilities/ui";
 import { parseNum, toCsv } from "./_utilities/num";
-import { cn } from "@/lib/utils";
 
 type Cat = "men" | "women" | "kids";
 type Sys = "us" | "uk" | "eu" | "cm";
@@ -94,58 +93,31 @@ export default function ShoeSizeConverter({ t, c }: ToolProps) {
         <Num label={t.footLength} value={foot} onChange={setFoot} suffix="cm" hint={t.footHint} className="w-full sm:w-44" />
       </Controls>
       <Headline label={fmt(t.yourSize, { cat: t[cat] })} value={`${t.us} ${row.us} · ${t.uk} ${row.uk} · ${t.eu} ${row.eu}`} sub={`${t.jp} ${row.cm} cm · ${(row.cm / 2.54).toFixed(2)} in`} copy={line} c={c} />
-      <div className="panel p-0">
-        <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
-          <div className="text-sm font-medium text-text-primary">{fmt(t.chart, { cat: t[cat] })}</div>
-          <div className="flex gap-1.5">
+      <DataTable
+        title={fmt(t.chart, { cat: t[cat] })}
+        actions={
+          <>
             <DownloadButton data={csv} filename={`shoe-sizes-${cat}.csv`} type="text/csv;charset=utf-8" c={c} label="CSV" />
             <CopyButton text={csv} c={c} />
-          </div>
-        </div>
-        <div className="max-h-[28rem] overflow-auto">
-          <table className="w-full text-sm tabular-nums">
-            <thead className="sticky top-0 bg-surface-section text-text-secondary">
-              <tr>
-                {[t.us, t.uk, t.eu, `${t.jp} (cm)`, "in"].map((h) => (
-                  <th key={h} scope="col" className="px-4 py-2 text-start font-medium">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {chart.map((r, i) => (
-                <tr
-                  key={r.us}
-                  className={cn("cursor-pointer border-t border-border hover:bg-surface-section", i === idx && "bg-brand-primary-light font-medium")}
-                  onClick={() => {
-                    setFoot("");
-                    setSize(val(r, from));
-                  }}
-                >
-                  <td className="px-4 py-1.5">
-                    <button
-                      type="button"
-                      className="text-start focus-visible:underline focus-visible:outline-none"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setFoot("");
-                        setSize(val(r, from));
-                      }}
-                    >
-                      {r.us}
-                    </button>
-                  </td>
-                  <td className="px-4 py-1.5">{r.uk}</td>
-                  <td className="px-4 py-1.5">{r.eu}</td>
-                  <td className="px-4 py-1.5">{r.cm}</td>
-                  <td className="px-4 py-1.5">{(r.cm / 2.54).toFixed(2)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+          </>
+        }
+        maxHeight="28rem"
+        rows={chart}
+        rowKey={(r) => r.us}
+        onRowClick={(r) => {
+          setFoot("");
+          setSize(val(r, from));
+        }}
+        rowProps={(_, i) => ({ "aria-selected": i === idx })}
+        rowClassName={(_, i) => (i === idx ? "bg-brand-primary-light font-medium" : undefined)}
+        columns={[
+          { key: "us", header: t.us, numeric: true, align: "start", render: (r) => r.us },
+          { key: "uk", header: t.uk, numeric: true, align: "start", render: (r) => r.uk },
+          { key: "eu", header: t.eu, numeric: true, align: "start", render: (r) => r.eu },
+          { key: "cm", header: `${t.jp} (cm)`, numeric: true, align: "start", render: (r) => r.cm },
+          { key: "in", header: "in", numeric: true, align: "start", render: (r) => (r.cm / 2.54).toFixed(2) },
+        ]}
+      />
       <p className="text-sm text-text-tertiary">{t.note}</p>
     </div>
   );

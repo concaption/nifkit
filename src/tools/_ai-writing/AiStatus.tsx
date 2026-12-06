@@ -77,9 +77,7 @@ export function AiStatus({
           <span>{state === "downloading" ? fmt(t.aiDownloading, { pct: `${pctNum}%` }) : t.aiDownloadable}</span>
         </p>
         {state === "downloading" ? (
-          <div className="h-2 overflow-hidden rounded-full bg-surface-muted" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pctNum} aria-label={t.aiProgress}>
-            <div className="h-full rounded-full bg-brand-primary transition-[width] duration-300" style={{ width: `${Math.max(2, pctNum)}%` }} />
-          </div>
+          <ProgressBar value={pctNum} max={100} ariaLabel={t.aiProgress} minFill />
         ) : (
           onDownload && (
             <Button type="button" size="sm" variant="secondary" className="gap-1.5" onClick={onDownload}>

@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Download } from "@/components/icons";
-import { ErrorText, FileDrop, Panel, PaneHeader, Segmented, Stat, Stats, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
-import { FileLine, TableBox, td, th } from "./_files-2/ui";
+import { DataTable, ErrorText, FileDrop, Panel, ProgressBar, PaneHeader, Segmented, Stat, Stats, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
+import { FileLine } from "./_files-2/ui";
 
 type Fmt = "gzip" | "deflate" | "deflate-raw" | "brotli" | "zstd";
 const FORMATS: { id: Fmt; label: string; ext: string }[] = [
@@ -113,52 +113,49 @@ export default function CompressionSizeChecker({ t, c }: ToolProps) {
             <Stat label={t.saving} value={best && srcSize ? `${Math.max(0, Math.round((1 - best.size! / srcSize) * 1000) / 10)}%` : "-"} />
             <Stat label={t.base64} value={formatBytes(b64)} hint={t.base64Hint} />
           </Stats>
-          <TableBox maxH="">
-            <thead>
-              <tr>
-                <th className={th}>{t.format}</th>
-                <th className={`${th} text-end`}>{t.size}</th>
-                <th className={`${th} text-end`}>{t.ratio}</th>
-                <th className={`${th} min-w-40`}>{t.relative}</th>
-                <th className={`${th} text-end`}>{t.time}</th>
-                <th className={th} />
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => {
-                const f = FORMATS.find((x) => x.id === r.id)!;
-                const pct = r.size !== null && srcSize ? (r.size / srcSize) * 100 : 0;
-                return (
-                  <tr key={r.id}>
-                    <td className={`${td} font-medium`}>{f.label}</td>
-                    <td className={`${td} text-end tabular-nums`} dir="ltr">{r.size !== null ? formatBytes(r.size) : "-"}</td>
-                    <td className={`${td} text-end tabular-nums`} dir="ltr">{r.size !== null && r.size ? `${(srcSize / r.size).toFixed(2)}x` : "-"}</td>
-                    <td className={td}>
-                      {r.size !== null ? (
-                        <div className="flex items-center gap-2">
-                          <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-section">
-                            <div className={`h-full rounded-full ${r.id === best?.id ? "bg-semantic-success" : "bg-brand-primary"}`} style={{ width: `${Math.min(100, pct)}%` }} />
-                          </div>
-                          <span className="w-12 text-end text-xs tabular-nums text-text-secondary" dir="ltr">{pct.toFixed(1)}%</span>
-                        </div>
-                      ) : (
-                        <span className="text-xs text-text-tertiary">{r.err}</span>
-                      )}
-                    </td>
-                    <td className={`${td} text-end tabular-nums text-text-secondary`} dir="ltr">{r.size !== null ? `${Math.round(r.ms)} ms` : ""}</td>
-                    <td className={`${td} text-end`}>
-                      {r.blob && (
-                        <Button size="sm" variant="ghost" className="gap-1" onClick={() => download(r.blob!, `${mode === "file" ? name : baseName(name)}${f.ext}`)}>
-                          <Download size={15} aria-hidden="true" />
-                          {f.ext}
-                        </Button>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </TableBox>
+          <DataTable
+            dense
+            maxHeight={null}
+            caption={t.format}
+            rows={rows}
+            rowKey={(r) => r.id}
+            columns={[
+              { key: "fmt", header: t.format, className: "font-medium", render: (r) => FORMATS.find((x) => x.id === r.id)!.label },
+              { key: "size", header: t.size, numeric: true, render: (r) => (r.size !== null ? formatBytes(r.size) : "-") },
+              { key: "ratio", header: t.ratio, numeric: true, render: (r) => (r.size !== null && r.size ? `${(srcSize / r.size).toFixed(2)}x` : "-") },
+              {
+                key: "rel",
+                header: t.relative,
+                width: "10rem",
+                render: (r) => {
+                  const pct = r.size !== null && srcSize ? (r.size / srcSize) * 100 : 0;
+                  return r.size !== null ? (
+                    <div className="flex items-center gap-2">
+                      <ProgressBar value={Math.min(100, pct)} max={100} ariaLabel={FORMATS.find((x) => x.id === r.id)!.label} tone={r.id === best?.id ? "success" : "brand"} className="flex-1" />
+                      <span className="w-12 text-end text-xs tabular-nums text-text-secondary" dir="ltr">{pct.toFixed(1)}%</span>
+                    </div>
+                  ) : (
+                    <span className="text-xs text-text-tertiary">{r.err}</span>
+                  );
+                },
+              },
+              { key: "time", header: t.time, numeric: true, className: "text-text-secondary", render: (r) => (r.size !== null ? `${Math.round(r.ms)} ms` : "") },
+              {
+                key: "dl",
+                header: "",
+                align: "end",
+                render: (r) => {
+                  const f = FORMATS.find((x) => x.id === r.id)!;
+                  return r.blob ? (
+                    <Button size="sm" variant="ghost" className="gap-1" onClick={() => download(r.blob!, `${mode === "file" ? name : baseName(name)}${f.ext}`)}>
+                      <Download size={15} aria-hidden="true" />
+                      {f.ext}
+                    </Button>
+                  ) : null;
+                },
+              },
+            ]}
+          />
           <Panel className="text-xs text-text-tertiary">{fmt(t.note, {})}</Panel>
         </>
       )}

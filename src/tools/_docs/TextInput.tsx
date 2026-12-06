@@ -3,7 +3,7 @@
 import { useRef, useState, type ReactNode } from "react";
 import { FileText } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
-import { PaneHeader, type Common } from "../kit";
+import { PaneHeader, type Common, useRecordFiles } from "../kit";
 
 export async function readTextFile(f: File): Promise<string> {
   const b = new Uint8Array(await f.arrayBuffer());
@@ -19,6 +19,7 @@ export async function readTextFile(f: File): Promise<string> {
 export function TextInput({ value, onChange, onFile, accept, t, c, label, sample, id, placeholder, rows }: { value: string; onChange: (s: string) => void; onFile?: (name: string) => void; accept: string; t: Record<string, string>; c: Common; label?: ReactNode; sample?: string; id: string; placeholder?: string; rows?: number }) {
   const ref = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
+  const record = useRecordFiles({ accept, restore: (fs) => void load(fs[0]) });
   const load = async (f: File) => {
     onChange(await readTextFile(f));
     onFile?.(f.name);
@@ -33,7 +34,7 @@ export function TextInput({ value, onChange, onFile, accept, t, c, label, sample
           className="hidden"
           aria-label={t.openFile}
           onChange={(e) => {
-            const f = e.target.files?.[0];
+            const f = record(e.target.files)[0];
             if (f) load(f);
             e.target.value = "";
           }}
@@ -65,7 +66,7 @@ export function TextInput({ value, onChange, onFile, accept, t, c, label, sample
         }}
         onDragLeave={() => setOver(false)}
         onDrop={(e) => {
-          const f = e.dataTransfer.files?.[0];
+          const f = record(e.dataTransfer.files)[0];
           setOver(false);
           if (f) {
             e.preventDefault();

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Slider } from "@/components/ui/Slider";
 import { ClipboardCopy, Download, Eye, ImagePlus } from "@/components/icons";
-import { Controls, ErrorText, FileDrop, baseName, download, formatBytes, type Common } from "../kit";
+import { Controls, ErrorText, FileDrop, baseName, download, formatBytes, type Common, useRecordFiles } from "../kit";
 import { sampleFile, type SampleKind } from "./sample";
 import { Chips, IMG_ACCEPT } from "./ui";
 import { CHECKER, EXT, EncodeError, ctx2d, encode, flatten, loadImg, toCanvas, type OutType } from "./canvas";
@@ -57,6 +57,8 @@ export default function Studio({
   const [outDims, setOutDims] = useState<[number, number] | null>(null);
   const view = useRef<HTMLCanvasElement>(null);
   const picker = useRef<HTMLInputElement>(null);
+  // FileDrop restores after a reload; the Change button only records.
+  const record = useRecordFiles();
   const dragging = useRef(false);
   // While the compare button is held, the preview shows the untouched image.
   const [peek, setPeek] = useState(false);
@@ -194,7 +196,7 @@ export default function Studio({
                 {c.change}
               </Button>
               </div>
-              <input ref={picker} type="file" accept={IMG_ACCEPT} hidden onChange={(e) => (open(e.target.files?.[0]), (e.target.value = ""))} />
+              <input ref={picker} type="file" accept={IMG_ACCEPT} hidden onChange={(e) => (open(record(e.target.files)[0]), (e.target.value = ""))} />
             </div>
             <div className="grid place-items-center overflow-auto subpanel">
               <canvas

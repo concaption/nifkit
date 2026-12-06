@@ -15,7 +15,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
  return (
  <div className="w-full">
  {label && (
- <label htmlFor={textareaId} className="block text-sm font-medium text-text-primary mb-2">
+ <label htmlFor={textareaId} className="block text-sm font-medium text-text-primary mb-1.5">
  {label}
  </label>
  )}

@@ -23,7 +23,7 @@ export function clearFindHighlights() {
 }
 
 /** Icon buttons in the find bar match its 32 px fields (40 on touch). */
-const BAR_BTN = "h-8 w-8 text-text-secondary touch:h-10 touch:w-10";
+const BAR_BTN = "text-text-secondary";
 
 export function FindBar({ t, eng, ver, replace, onClose, reveal, seed }: { t: T; eng: Engine; ver: number; replace: boolean; onClose: () => void; reveal: (r: Range) => void; seed: string }) {
   const [q, setQ] = useState(seed);
@@ -100,7 +100,7 @@ export function FindBar({ t, eng, ver, replace, onClose, reveal, seed }: { t: T;
   };
 
   const opt = (on: boolean, set: (b: boolean) => void, label: string, glyph: string) => (
-    <IconButton label={label} size="sm" active={on} onClick={() => set(!on)} className={cn(BAR_BTN, "w-auto min-w-8 px-1.5 font-mono text-xs touch:w-auto touch:min-w-10", on && "bg-brand-primary-light text-brand-primary hover:bg-brand-primary-light hover:text-brand-primary")}>
+    <IconButton label={label} size="toolbar" active={on} onClick={() => set(!on)} className={cn(BAR_BTN, "w-auto min-w-8 px-1.5 font-mono text-xs touch:w-auto touch:min-w-10", on && "bg-brand-primary-light text-brand-primary hover:bg-brand-primary-light hover:text-brand-primary")}>
       {glyph}
     </IconButton>
   );
@@ -144,13 +144,13 @@ export function FindBar({ t, eng, ver, replace, onClose, reveal, seed }: { t: T;
         {opt(cs, setCs, t.matchCase, "Aa")}
         {opt(ww, setWw, t.wholeWord, "ab")}
         {opt(rx, setRx, t.useRegex, ".*")}
-        <IconButton label={t.prevMatch} size="sm" onClick={() => go(-1)} className={BAR_BTN}>
+        <IconButton label={t.prevMatch} size="toolbar" onClick={() => go(-1)} className={BAR_BTN}>
           <ChevronUp size={16} aria-hidden="true" />
         </IconButton>
-        <IconButton label={t.nextMatch} size="sm" onClick={() => go(1)} className={BAR_BTN}>
+        <IconButton label={t.nextMatch} size="toolbar" onClick={() => go(1)} className={BAR_BTN}>
           <ChevronDown size={16} aria-hidden="true" />
         </IconButton>
-        <CloseButton label={t.close} size="sm" onClick={close} className={cn(BAR_BTN, "ms-auto")} />
+        <CloseButton label={t.close} size="toolbar" onClick={close} className={cn(BAR_BTN, "ms-auto")} />
       </div>
       {showRepl && (
         <div className="flex flex-wrap items-center gap-1 ps-7">

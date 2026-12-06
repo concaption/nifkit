@@ -4,10 +4,12 @@ import { useRef, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { ArrowLeftRight, FolderOpen } from "@/components/icons";
-import { PaneHeader, type Common } from "../kit";
+import { PaneHeader, type Common, useRecordFiles } from "../kit";
 
 function Pane({ id, label, value, set, c, openLabel, accept, placeholder, rows }: { id: string; label: ReactNode; value: string; set: (s: string) => void; c: Common; openLabel: string; accept?: string; placeholder?: string; rows?: number }) {
   const file = useRef<HTMLInputElement>(null);
+  // Recorded only: with two panes, a restored file could land in the wrong one.
+  const record = useRecordFiles();
   return (
     <div className="min-w-0">
       <PaneHeader label={label} htmlFor={id}>
@@ -26,7 +28,7 @@ function Pane({ id, label, value, set, c, openLabel, accept, placeholder, rows }
         hidden
         accept={accept}
         onChange={async (e) => {
-          const f = e.target.files?.[0];
+          const f = record(e.target.files)[0];
           e.target.value = "";
           if (f) set(await f.text());
         }}

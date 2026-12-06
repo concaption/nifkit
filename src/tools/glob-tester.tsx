@@ -1,7 +1,7 @@
 "use client";
 import { useDeferredValue, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { Check, Controls, CopyButton, ErrorText, fmt, PaneHeader, Segmented, Stat, Stats, type ToolProps } from "./kit";
+import { Check, Controls, CopyButton, DataTable, ErrorText, fmt, PaneHeader, Segmented, Stat, Stats, type ToolProps } from "./kit";
 import { compileGitignore, compileGlob, testGitignore, testGlob, type Rule } from "./_explain/glob";
 
 const GLOB = `src/**/*.{ts,tsx}
@@ -111,35 +111,29 @@ export default function GlobTester({ t, c }: ToolProps) {
           <CopyButton text={shown.map((r) => r.path).join("\n")} c={c} />
         </div>
       </div>
-      <div className="overflow-auto rounded-2xl border border-border bg-surface-card shadow-card">
-        <table className="w-full min-w-[520px] text-sm">
-          <thead className="bg-surface-section text-xs text-text-secondary">
-            <tr>
-              <th scope="col" className="px-3 py-2 text-start font-medium">{t.path}</th>
-              <th scope="col" className="px-3 py-2 text-start font-medium">{t.result}</th>
-              <th scope="col" className="px-3 py-2 text-start font-medium">{t.decidedBy}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {shown.slice(0, 3000).map((r, i) => (
-              <tr key={i} className="border-t border-border">
-                <td className="px-3 py-1.5 font-mono text-[13px] break-all" dir="ltr">{r.path}</td>
-                <td className="px-3 py-1.5"><Badge variant={r.match ? "success" : "default"}>{r.match ? yesLabel : noLabel}</Badge></td>
-                <td className="px-3 py-1.5 text-xs text-text-secondary">
-                  {r.by ? (
-                    <>
-                      <code className="font-mono" dir="ltr">{r.by.raw}</code> <span className="text-text-tertiary">{fmt(t.lineN, { n: r.by.line })}</span>
-                      {r.viaDir && <span className="block text-text-tertiary">{fmt(t.viaDir, { dir: r.viaDir })}</span>}
-                    </>
-                  ) : (
-                    <span className="text-text-tertiary">{t.noRule}</span>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <DataTable
+        dense
+        caption={t.path}
+        rows={shown.slice(0, 3000)}
+        columns={[
+          { key: "path", header: t.path, mono: true, wrap: true, render: (r) => r.path },
+          { key: "res", header: t.result, render: (r) => <Badge variant={r.match ? "success" : "default"}>{r.match ? yesLabel : noLabel}</Badge> },
+          {
+            key: "by",
+            header: t.decidedBy,
+            className: "text-xs text-text-secondary",
+            render: (r) =>
+              r.by ? (
+                <>
+                  <code className="font-mono" dir="ltr">{r.by.raw}</code> <span className="text-text-tertiary">{fmt(t.lineN, { n: r.by.line })}</span>
+                  {r.viaDir && <span className="block text-text-tertiary">{fmt(t.viaDir, { dir: r.viaDir })}</span>}
+                </>
+              ) : (
+                <span className="text-text-tertiary">{t.noRule}</span>
+              ),
+          },
+        ]}
+      />
     </div>
   );
 }

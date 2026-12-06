@@ -8,7 +8,7 @@ import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { Switch } from "@/components/ui/Switch";
 import { cn } from "@/lib/utils";
-import { Chip, fmt } from "../kit";
+import { Chip, ColorField as KitColorField, fmt } from "../kit";
 import { FONTS, LAYOUTS, SIZES, THEMES, tableSize, type Align, type Anchor, type Cell, type Deck, type Geom, type ImageObj, type LayoutId, type LineObj, type Obj, type Para, type ShapeObj, type Slide, type TableObj, type Theme, type Transition } from "./model";
 import { SlideThumb } from "./SlideView";
 import type { RunStyle } from "./richtext";
@@ -83,34 +83,14 @@ export function Num({ label, value, onChange, step = 1, min, max, suffix, disabl
 const round = (v: number) => Math.round(v * 10) / 10;
 
 export function ColorField({ label, value, onChange, swatches, allowNone, noneLabel }: { label: string; value: string | null; onChange: (v: string | null) => void; swatches?: string[]; allowNone?: boolean; noneLabel?: string }) {
-  const [txt, setTxt] = useState(value ?? "");
-  useEffect(() => setTxt(value ?? ""), [value]);
+  // Kit ColorField (compact, 32 px; "none" swatch when allowNone) plus the deck's theme swatches.
   return (
     <div className="space-y-1.5">
-      <span className="block text-xs text-text-tertiary">{label}</span>
-      <div className="flex items-center gap-1.5">
-        <input type="color" className="color-input h-8 w-10 shrink-0" value={value ?? "#ffffff"} onChange={(e) => onChange(e.target.value)} aria-label={label} />
-        <input
-          className="field h-8 min-w-0 flex-1 px-2 py-0 font-mono text-xs"
-          dir="ltr"
-          value={txt}
-          placeholder={allowNone ? noneLabel : "#000000"}
-          aria-label={`${label} hex`}
-          onChange={(e) => setTxt(e.target.value)}
-          onKeyDown={(e) => e.stopPropagation()}
-          onBlur={() => {
-            const m = /^#?([0-9a-f]{6}|[0-9a-f]{3})$/i.exec(txt.trim());
-            if (m) onChange(`#${m[1].length === 3 ? m[1].replace(/./g, (c) => c + c) : m[1]}`.toLowerCase());
-            else if (!txt.trim() && allowNone) onChange(null);
-            else setTxt(value ?? "");
-          }}
-        />
-        {allowNone ? (
-          <Chip size="sm" active={value == null} onClick={() => onChange(null)} className="h-8 touch:h-10">
-            {noneLabel}
-          </Chip>
-        ) : null}
-      </div>
+      {allowNone ? (
+        <KitColorField size="compact" label={label} value={value} onChange={onChange} allowNone noneLabel={noneLabel ?? ""} />
+      ) : (
+        <KitColorField size="compact" label={label} value={value ?? ""} onChange={onChange} />
+      )}
       {swatches?.length ? (
         <div className="flex flex-wrap gap-1">
           {swatches.map((s) => (

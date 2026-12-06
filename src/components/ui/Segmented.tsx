@@ -9,7 +9,7 @@ export function Segmented<T extends string>({
   onChange,
   options,
   label,
-  size = 'md',
+  size: sizeProp,
   className,
   showLabel = false,
 }: {
@@ -21,12 +21,14 @@ export function Segmented<T extends string>({
    * md: the page's type switch (32px track, 13px). sm: inside a sheet (30px track, 12px).
    * field: in a labelled field row beside Input / Select / NumberField (42px track, 14px,
    * 44px on touch); its options share the width when the control is stretched (`w-full`).
+   * Defaults to `field` with `showLabel` (so a labelled switch is as tall as the fields beside it), else `md`.
    */
   size?: 'md' | 'sm' | 'field'
   className?: string
   /** Show `label` above the control (same style as form field labels) instead of only to screen readers. */
   showLabel?: boolean
 }) {
+  const size = sizeProp ?? (showLabel ? 'field' : 'md')
   const groupRef = useRef<HTMLDivElement>(null)
   const [thumb, setThumb] = useState<{ x: number; w: number } | null>(null)
   // The first placement must not animate in from the left edge.

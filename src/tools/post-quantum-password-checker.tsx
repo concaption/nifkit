@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { IconButton } from "@/components/ui/IconButton";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Controls, fmt, Panel, Stat, Stats, type ToolProps } from "./kit";
+import { Controls, DataTable, fmt, Panel, Stat, Stats, type ToolProps } from "./kit";
 import { estimate, humanTime } from "./_security-2/password";
 
 const RATES: Record<string, number> = { slow: 1e4, fast: 1e10, cluster: 1e12 };
@@ -66,31 +66,23 @@ export default function PostQuantumPasswordChecker({ t }: ToolProps) {
           </Panel>
         </>
       )}
-      <Panel className="overflow-x-auto">
+      <Panel>
         <h2 className="mb-3 text-base font-semibold text-text-primary">{t.tableTitle}</h2>
-        <table className="w-full min-w-[28rem] text-sm">
-          <thead>
-            <tr className="text-start text-text-secondary">
-              <th className="py-1.5 text-start font-medium">{t.colLen}</th>
-              <th className="py-1.5 text-start font-medium">{t.colBits}</th>
-              <th className="py-1.5 text-start font-medium">{t.classicalTime}</th>
-              <th className="py-1.5 text-start font-medium">{t.groverTime}</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border">
-            {lengths.map((L) => {
-              const n = Math.pow(95, L);
-              return (
-                <tr key={L}>
-                  <td className="py-1.5 tabular-nums">{L}</td>
-                  <td className="py-1.5 tabular-nums">{(L * Math.log2(95)).toFixed(0)}</td>
-                  <td className="py-1.5">{humanTime(classical(n), units)}</td>
-                  <td className="py-1.5">{humanTime(grover(n), units)}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <DataTable
+          dense
+          framed={false}
+          maxHeight={null}
+          caption={t.tableTitle}
+          className="rounded-xl border border-border"
+          rows={lengths.map((L) => ({ L }))}
+          rowKey={({ L }) => L}
+          columns={[
+            { key: "len", header: t.colLen, numeric: true, align: "start", render: ({ L }) => L },
+            { key: "bits", header: t.colBits, numeric: true, align: "start", render: ({ L }) => (L * Math.log2(95)).toFixed(0) },
+            { key: "c", header: t.classicalTime, render: ({ L }) => humanTime(classical(Math.pow(95, L)), units) },
+            { key: "g", header: t.groverTime, render: ({ L }) => humanTime(grover(Math.pow(95, L)), units) },
+          ]}
+        />
         <p className="mt-2 text-xs text-text-tertiary">{t.tableNote}</p>
       </Panel>
       <Panel className="space-y-2 text-sm text-text-secondary">

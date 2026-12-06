@@ -8,7 +8,7 @@ import { Kbd } from "@/components/ui/Kbd";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { cn } from "@/lib/utils";
-import { download, fmt, type ToolProps } from "./kit";
+import { download, fmt, type ToolProps, useRecordFiles } from "./kit";
 import { MediaDrop } from "./_media/ui";
 import { sampleAudio, sampleFrames, sampleVideo } from "./_media/sample";
 import { MediaBin } from "./_ed-video-editor/bin";
@@ -113,6 +113,7 @@ export default function VideoEditor({ t, c }: ToolProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<Engine | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const record = useRecordFiles({ accept: MEDIA_ACCEPT, multiple: true, restore: (fs) => void handleFiles(fs) });
   const projectInput = useRef<HTMLInputElement>(null);
   const relinkInput = useRef<HTMLInputElement>(null);
   const sampleFlag = useRef(false);
@@ -602,7 +603,7 @@ export default function VideoEditor({ t, c }: ToolProps) {
         multiple
         accept={MEDIA_ACCEPT}
         onChange={(e) => {
-          void handleFiles(Array.from(e.target.files ?? []));
+          void handleFiles(record(e.target.files));
           e.target.value = "";
         }}
       />
@@ -711,7 +712,7 @@ export default function VideoEditor({ t, c }: ToolProps) {
         setDropOver(false);
         if (!e.dataTransfer.files.length) return;
         e.preventDefault();
-        void handleFiles(Array.from(e.dataTransfer.files));
+        void handleFiles(record(e.dataTransfer.files));
       }}
     >
       {/* Menu + toolbar */}

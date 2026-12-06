@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { ErrorText, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { DataTable, ErrorText, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { Grid, Section, Txt } from "./_devops/ui";
 
 // Kubernetes resource.Quantity suffixes.
@@ -93,26 +93,15 @@ export default function KubernetesResourceUnits({ t }: ToolProps) {
             <Stat label={fmt(t.total, { n: reps })} value={<span dir="ltr">{total !== null ? fmtTotal(total) : "-"}</span>} />
             {cap !== null && cap > 0 && total !== null && <Stat label={t.ofNode} value={`${trim((total / cap) * 100, 1)}%`} hint={fmt(t.fits, { n: Math.floor(cap / base) })} />}
           </Stats>
-          <div className="panel overflow-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-start text-xs text-text-tertiary">
-                  <th className="pb-2 text-start font-medium">{t.unit}</th>
-                  <th className="pb-2 text-end font-medium">{t.value}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map(([u, v]) => (
-                  <tr key={u} className="border-t border-border">
-                    <td className="py-2 text-text-secondary">{u}</td>
-                    <td className="py-2 text-end font-mono text-[13px] text-text-primary" dir="ltr">
-                      {v}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            maxHeight={null}
+            caption={t.unit}
+            rows={rows}
+            columns={[
+              { header: t.unit, className: "text-text-secondary" },
+              { header: t.value, mono: true, align: "end" },
+            ]}
+          />
         </>
       )}
       <Section title={t.nodeTitle}>

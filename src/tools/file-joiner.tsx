@@ -3,8 +3,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { ArrowDown, ArrowUp, Download, Trash2 } from "@/components/icons";
-import { Controls, CopyButton, ErrorText, FileDrop, Field, Panel, Stat, Stats, download, fmt, formatBytes, type ToolProps } from "./kit";
-import { Progress, TableBox, td, th } from "./_files-2/ui";
+import { Controls, CopyButton, DataTable, ErrorText, FileDrop, Field, Panel, Stat, Stats, download, fmt, formatBytes, type ToolProps } from "./kit";
+import { Progress } from "./_files-2/ui";
 import { sha256Blobs } from "./_files-2/sha256";
 
 type Manifest = { file?: string; size?: number; sha256?: string; parts?: number };
@@ -101,22 +101,22 @@ export default function FileJoiner({ t, c }: ToolProps) {
           {gaps.length > 0 && <ErrorText msg={fmt(t.missing, { list: gaps.slice(0, 20).join(", ") })} />}
           {sizeMismatch && <ErrorText msg={fmt(t.sizeMismatch, { want: manifest!.size!.toLocaleString(), got: total.toLocaleString() })} />}
           {countMismatch && <ErrorText msg={fmt(t.countMismatch, { want: manifest!.parts!, got: parts.length })} />}
-          <TableBox>
-            <thead>
-              <tr>
-                <th className={th}>#</th>
-                <th className={th}>{t.name}</th>
-                <th className={`${th} text-end`}>{t.size}</th>
-                <th className={th} />
-              </tr>
-            </thead>
-            <tbody>
-              {parts.map((f, i) => (
-                <tr key={f.name + f.size}>
-                  <td className={`${td} tabular-nums`}>{i + 1}</td>
-                  <td className={`${td} break-all font-mono text-[13px]`} dir="ltr">{f.name}</td>
-                  <td className={`${td} whitespace-nowrap text-end tabular-nums`} dir="ltr">{formatBytes(f.size)}</td>
-                  <td className={`${td} whitespace-nowrap text-end`}>
+          <DataTable
+            dense
+            maxHeight="520px"
+            caption={t.name}
+            rows={parts}
+            rowKey={(f) => f.name + f.size}
+            columns={[
+              { key: "n", header: "#", numeric: true, align: "start", render: (_, i) => i + 1 },
+              { key: "name", header: t.name, mono: true, wrap: true, render: (f) => f.name },
+              { key: "size", header: t.size, numeric: true, render: (f) => formatBytes(f.size) },
+              {
+                key: "act",
+                header: "",
+                align: "end",
+                render: (_, i) => (
+                  <>
                     <IconButton label={c.moveUp} size="sm" disabled={i === 0} onClick={() => move(i, -1)}>
                       <ArrowUp size={14} />
                     </IconButton>
@@ -126,11 +126,11 @@ export default function FileJoiner({ t, c }: ToolProps) {
                     <IconButton label={c.remove} size="sm" variant="danger" onClick={() => setParts(parts.filter((_, j) => j !== i))}>
                       <Trash2 size={14} />
                     </IconButton>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </TableBox>
+                  </>
+                ),
+              },
+            ]}
+          />
           <Controls>
             <Field label={t.outName} className="min-w-0 flex-1 basis-64">
               <input className="field font-mono" dir="ltr" value={name} onChange={(e) => setName(e.target.value)} aria-label={t.outName} />

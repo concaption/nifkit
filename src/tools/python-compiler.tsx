@@ -11,7 +11,7 @@ import { Kbd } from "@/components/ui/Kbd";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { cn } from "@/lib/utils";
-import { CopyButton, Segmented, copyText, download, fmt, type ToolProps } from "./kit";
+import { CopyButton, Segmented, copyText, download, fmt, type ToolProps, useRecordFiles } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Group, SettingsPanel, Toggle } from "./_pdf-3/ui";
 import { useDarkTheme } from "./_ed-code-editor/shell";
@@ -62,6 +62,8 @@ export default function PythonCompiler({ t, c }: ToolProps) {
   const started = useRef(0);
   const outRef = useRef<HTMLPreElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  // Recorded only: the compiler keeps its own code across reloads.
+  const record = useRecordFiles();
   const runRef = useRef<() => void>(() => {});
   const sRef = useRef(s);
   sRef.current = s;
@@ -323,7 +325,7 @@ export default function PythonCompiler({ t, c }: ToolProps) {
             <IconButton label={t.open} variant="ghost" size="sm" onClick={() => fileRef.current?.click()}>
               <Upload size={16} />
             </IconButton>
-            <input ref={fileRef} type="file" accept=".py,.pyw,.txt,text/x-python,text/plain" className="hidden" onChange={(e) => (openFile(e.target.files?.[0]), (e.target.value = ""))} />
+            <input ref={fileRef} type="file" accept=".py,.pyw,.txt,text/x-python,text/plain" className="hidden" onChange={(e) => (openFile(record(e.target.files)[0]), (e.target.value = ""))} />
             <IconButton label={t.downloadPy} variant="ghost" size="sm" onClick={() => download(code, "main.py", "text/x-python;charset=utf-8")}>
               <Download size={16} />
             </IconButton>
@@ -415,9 +417,13 @@ export default function PythonCompiler({ t, c }: ToolProps) {
                 <img src={`data:image/png;base64,${b}`} alt={fmt(t.figure, { n: i + 1 })} className="w-full" />
                 <figcaption className="flex items-center justify-between border-t border-border bg-surface-section px-3 py-1.5 text-xs text-text-secondary">
                   {fmt(t.figure, { n: i + 1 })}
-                  <a href={`data:image/png;base64,${b}`} download={`figure-${i + 1}.png`} className="font-medium text-brand-primary hover:underline">
+                  <button
+                    type="button"
+                    onClick={() => download(new Blob([Uint8Array.from(atob(b), (ch) => ch.charCodeAt(0))], { type: "image/png" }), `figure-${i + 1}.png`)}
+                    className="rounded font-medium text-brand-primary hover:underline focus-visible:shadow-focus focus-visible:outline-none"
+                  >
                     {t.savePng}
-                  </a>
+                  </button>
                 </figcaption>
               </figure>
             ))}

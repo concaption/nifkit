@@ -6,7 +6,7 @@ import { Sparkles, Upload } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Check, Controls, CopyButton, DataTable as KitDataTable, Segmented, DownloadButton, ErrorText, JsonFixButton, MoreOptions as KitMoreOptions, PaneHeader, ProgressBar, fmt, formatBytes, type Common, type DataColumn } from "../kit";
+import { Check, Controls, CopyButton, DataTable as KitDataTable, Segmented, DownloadButton, ErrorText, JsonFixButton, MoreOptions as KitMoreOptions, PaneHeader, ProgressBar, fmt, formatBytes, type Common, type DataColumn, useRecordFiles } from "../kit";
 import { guessDelim, parseCsv, toTable, type Table } from "./csv";
 
 type T = Record<string, string>;
@@ -14,6 +14,7 @@ type T = Record<string, string>;
 /** Button that opens a text file and hands back its contents. */
 export function OpenFileButton({ label, accept, onText, size = "sm" }: { label: string; accept?: string; onText: (text: string, file: File) => void; size?: "sm" | "md" }) {
   const ref = useRef<HTMLInputElement>(null);
+  const record = useRecordFiles({ accept, restore: (fs) => void fs[0].text().then((s) => onText(s, fs[0])) });
   return (
     <>
       <Button type="button" size={size} variant="ghost" className="gap-1.5" onClick={() => ref.current?.click()}>
@@ -26,7 +27,7 @@ export function OpenFileButton({ label, accept, onText, size = "sm" }: { label: 
         hidden
         accept={accept}
         onChange={async (e) => {
-          const f = e.target.files?.[0];
+          const f = record(e.target.files)[0];
           e.target.value = "";
           if (f) onText(await f.text(), f);
         }}

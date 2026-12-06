@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Download, X } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
-import { Controls, download, ErrorText, FileResult, fmt, formatBytes, MoreOptions, type Common } from "../kit";
+import { Controls, download, ErrorText, FileResult, fmt, formatBytes, MoreOptions, type Common, fmtCount } from "../kit";
 import { usePasteImages, useObjectUrl } from "./hooks";
 import { imageFiles, zipBlobs } from "./img";
 import { BeforeAfter, ImageDrop, Stage, type T } from "./ui";
@@ -149,7 +149,7 @@ export default function LiveBatch({
                 c.processing
               ) : (
                 <>
-                  {`${fmt(t.files, { n: items.length })} · `}{formatBytes(totalIn)} → <span className="font-medium text-text-primary">{formatBytes(totalOut)}</span>
+                  {`${fmtCount({ ...c, filesCount_other: t.files }, "filesCount", items.length)} · `}{formatBytes(totalIn)} → <span className="font-medium text-text-primary">{formatBytes(totalOut)}</span>
                   {showSaving && pctAll !== 0 && (
                     <span className={cn("ms-1 font-semibold", pctAll > 0 ? "text-semantic-success" : "text-semantic-warning")}>
                       ({pctAll > 0 ? "-" : "+"}

@@ -4,11 +4,11 @@ import { Download, FolderOpen } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { SearchInput } from "@/components/ui/SearchInput";
-import { ErrorText, FileDrop, Panel, download, fmt, formatBytes, type ToolProps, ProgressBar, EmptyState } from "./kit";
+import { DataTable, ErrorText, FileDrop, Panel, download, fmt, formatBytes, type ToolProps, ProgressBar, EmptyState, fmtCount } from "./kit";
 import { mimeOf, type ArcEntry } from "./_files/archive";
 import { ArchivePreview, safeSegments } from "./_files/ArchivePreview";
 import { ARCHIVE_ACCEPT, useArchive } from "./_files/useArchive";
-import { Progress, TableBox, fmtDate, td, th, Stat, Stats } from "./_files/ui";
+import { Progress, fmtDate, Stat, Stats } from "./_files/ui";
 import { sampleZip } from "./_files/sample";
 
 type DirHandle = {
@@ -88,7 +88,7 @@ export default function ZipTool({ t, c }: ToolProps) {
       done++;
     }
     setWork(null);
-    setMsg(fmt(t.extracted, { n: done - failed }) + (failed ? " " + fmt(t.failedN, { n: failed }) : ""));
+    setMsg(fmtCount(t, "extracted", done - failed) + (failed ? " " + fmt(t.failedN, { n: failed }) : ""));
   };
 
   const each = async () => {
@@ -132,7 +132,7 @@ export default function ZipTool({ t, c }: ToolProps) {
               )}
               <Button variant={canPick ? "secondary" : "primary"} className="gap-1.5" disabled={!!work || !target.length} onClick={each}>
                 <Download size={15} aria-hidden="true" />
-                {fmt(t.downloadFiles, { n: target.length, size: formatBytes(targetSize) })}
+                {fmtCount(t, "downloadFiles", target.length, { size: formatBytes(targetSize) })}
               </Button>
               {work && (
                 <Button variant="secondary" onClick={() => (stop.current = true)}>
@@ -149,38 +149,38 @@ export default function ZipTool({ t, c }: ToolProps) {
           <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <div className="min-w-0 space-y-3">
               <SearchInput value={q} onChange={setQ} placeholder={t.search} ariaLabel={t.search} debounceMs={150} />
-              <TableBox className="max-h-[36rem]">
-                <table className="w-full">
-                  <thead className="sticky top-0 border-b border-border bg-surface-section">
-                    <tr>
-                      <th className={`${th} w-10`}>
-                        <Checkbox checked={allShown} indeterminate={!allShown && shown.some((f) => picked.has(f.path))} onChange={toggleAll} aria-label={t.selectAll} />
-                      </th>
-                      <th className={th}>{t.name}</th>
-                      <th className={`${th} text-end`}>{t.size}</th>
-                      <th className={`${th} hidden 2xl:table-cell`}>{t.modified}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {shown.slice(0, 3000).map((f) => (
-                      <tr key={f.path} className={preview?.path === f.path ? "bg-brand-primary-light/50" : "hover:bg-surface-section"}>
-                        <td className={td}>
-                          <Checkbox checked={picked.has(f.path)} onChange={() => toggle(f.path)} aria-label={f.path} />
-                        </td>
-                        <td className={`${td} max-w-0`}>
-                          {/* File name first, folder below: long shared prefixes no longer hide the names. */}
-                          <button type="button" className="block w-full rounded-sm text-start transition-colors hover:text-brand-primary focus-visible:shadow-focus focus-visible:outline-none" dir="auto" title={f.path} onClick={() => setPreview(f)}>
-                            <span className="block truncate">{f.path.split("/").pop()}</span>
-                            {f.path.includes("/") && <span className="block truncate text-xs text-text-tertiary">{f.path.slice(0, f.path.lastIndexOf("/"))}</span>}
-                          </button>
-                        </td>
-                        <td className={`${td} whitespace-nowrap text-end tabular-nums`}>{f.size === null ? "?" : formatBytes(f.size)}</td>
-                        <td className={`${td} hidden whitespace-nowrap text-text-secondary 2xl:table-cell`}>{fmtDate(f.date)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </TableBox>
+              <DataTable
+                dense
+                maxHeight="36rem"
+                caption={t.name}
+                rows={shown.slice(0, 3000)}
+                rowKey={(f) => f.path}
+                onRowClick={(f) => setPreview(f)}
+                rowProps={(f) => ({ "aria-selected": preview?.path === f.path })}
+                rowClassName={(f) => (preview?.path === f.path ? "bg-brand-primary-light/50" : undefined)}
+                columns={[
+                  {
+                    key: "pick",
+                    width: "2.5rem",
+                    header: <Checkbox checked={allShown} indeterminate={!allShown && shown.some((f) => picked.has(f.path))} onChange={toggleAll} aria-label={t.selectAll} />,
+                    render: (f) => <Checkbox checked={picked.has(f.path)} onChange={() => toggle(f.path)} aria-label={f.path} />,
+                  },
+                  {
+                    key: "name",
+                    header: t.name,
+                    className: "max-w-0 w-full",
+                    // File name first, folder below: long shared prefixes no longer hide the names.
+                    render: (f) => (
+                      <span className="block min-w-0" dir="auto" title={f.path}>
+                        <span className="block truncate">{f.path.split("/").pop()}</span>
+                        {f.path.includes("/") && <span className="block truncate text-xs text-text-tertiary">{f.path.slice(0, f.path.lastIndexOf("/"))}</span>}
+                      </span>
+                    ),
+                  },
+                  { key: "size", header: t.size, numeric: true, render: (f) => (f.size === null ? "?" : formatBytes(f.size)) },
+                  { key: "date", header: t.modified, className: "hidden 2xl:table-cell text-text-secondary", render: (f) => fmtDate(f.date) },
+                ]}
+              />
               {shown.length > 3000 && <p className="text-xs text-text-tertiary">{fmt(t.listTruncated, { n: 3000 })}</p>}
             </div>
             <Panel className="min-w-0">

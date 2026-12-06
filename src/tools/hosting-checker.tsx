@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { CopyButton, ErrorText, Panel, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { CopyButton, DataTable, ErrorText, Panel, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { LookupBar } from "./_network/ui";
 import { cleanDomain, resolve, validDomain } from "./_network/doh";
 import { classify, parseIp } from "./_network/ip";
@@ -112,43 +112,33 @@ export default function HostingChecker({ t, c }: ToolProps) {
           </Panel>
 
           {rep.ips.length > 0 && (
-            <div className="overflow-x-auto rounded-xl border border-border bg-surface-card shadow-xs">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-border text-xs text-text-tertiary">
-                    <th className="px-3 py-2 text-start font-medium">{t.ip}</th>
-                    <th className="px-3 py-2 text-start font-medium">{t.network}</th>
-                    <th className="px-3 py-2 text-start font-medium">{t.prefix}</th>
-                    <th className="px-3 py-2 text-start font-medium">{t.registry}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rep.ips.map((r) => (
-                    <tr key={r.ip} className="border-b border-border last:border-0 align-top">
-                      <td className="px-3 py-2 font-mono text-[13px] text-text-primary" dir="ltr">
-                        {r.ip}
-                      </td>
-                      <td className="px-3 py-2 text-text-primary">
-                        {r.info ? (
-                          <>
-                            <div>{r.info.name ?? "-"}</div>
-                            <div className="font-mono text-xs text-text-tertiary" dir="ltr">
-                              AS{r.info.asns.join(" AS")}
-                            </div>
-                          </>
-                        ) : (
-                          <span className="text-text-tertiary">{r.error ?? t.noAsn}</span>
-                        )}
-                      </td>
-                      <td className="px-3 py-2 font-mono text-[13px] text-text-secondary" dir="ltr">
-                        {r.info?.prefix ?? "-"}
-                      </td>
-                      <td className="px-3 py-2 text-text-secondary">{r.info ? `${r.info.registry.toUpperCase()} · ${r.info.cc}` : "-"}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <DataTable
+              maxHeight={null}
+              caption={t.ip}
+              rows={rep.ips}
+              rowKey={(r) => r.ip}
+              columns={[
+                { key: "ip", header: t.ip, mono: true, render: (r) => r.ip },
+                {
+                  key: "net",
+                  header: t.network,
+                  wrap: true,
+                  render: (r) =>
+                    r.info ? (
+                      <>
+                        <div>{r.info.name ?? "-"}</div>
+                        <div className="font-mono text-xs text-text-tertiary" dir="ltr">
+                          AS{r.info.asns.join(" AS")}
+                        </div>
+                      </>
+                    ) : (
+                      <span className="text-text-tertiary">{r.error ?? t.noAsn}</span>
+                    ),
+                },
+                { key: "prefix", header: t.prefix, mono: true, className: "text-text-secondary", render: (r) => r.info?.prefix ?? "-" },
+                { key: "reg", header: t.registry, className: "text-text-secondary", render: (r) => (r.info ? `${r.info.registry.toUpperCase()} · ${r.info.cc}` : "-") },
+              ]}
+            />
           )}
 
           <Stats>

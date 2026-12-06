@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { Button } from "@/components/ui/Button";
-import { Check, ChipGroup, ColorField, ErrorText, FileDrop, fmt, formatBytes, type Common } from "../kit";
+import { Check, ChipGroup, ColorField, ErrorText, FileDrop, fmt, formatBytes, type Common, useRecordFiles } from "../kit";
 import type { Param, Values } from "./effects";
 import { usePasteImages } from "./hooks";
 import { imageFiles, openImage } from "./img";
@@ -137,6 +137,8 @@ export function ImageDrop({
 /** File drop until an image is loaded; then a compact info bar with a change button. */
 export function ImageSlot({ c, t, loaded, take, err, extra }: { c: Common; t: T; loaded: Loaded | null; take: (f: File[]) => void; err: boolean; extra?: ReactNode }) {
   const input = useRef<HTMLInputElement>(null);
+  // The drop zone (FileDrop) restores after a reload; the Change button only records.
+  const record = useRecordFiles();
   if (!loaded)
     return (
       <div className="space-y-2">
@@ -165,7 +167,7 @@ export function ImageSlot({ c, t, loaded, take, err, extra }: { c: Common; t: T;
         hidden
         accept={IMAGE_ACCEPT}
         onChange={(e) => {
-          if (e.target.files) take(Array.from(e.target.files));
+          if (e.target.files) take(record(e.target.files));
           e.target.value = "";
         }}
       />
@@ -225,17 +227,8 @@ export function BeforeAfter({ before, after, labels, className }: { before: Reac
   );
 }
 
-/** Checkerboard surface for showing images that may be transparent. */
-export function Stage({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div
-      className={cn("relative flex min-h-48 items-center justify-center overflow-hidden rounded-2xl border border-border bg-surface-section p-3", className)}
-      style={{ backgroundImage: "repeating-conic-gradient(rgb(128 128 128 / 0.12) 0% 25%, transparent 0% 50%)", backgroundSize: "20px 20px" }}
-    >
-      {children}
-    </div>
-  );
-}
+/** Checkerboard surface for showing images that may be transparent (kit Stage; kept as a pack export). */
+export { Stage } from "../kit";
 
 /** Draws ImageData (or a canvas) into a visible canvas that scales to fit. */
 export function CanvasView({ source, label, className }: { source: ImageData | HTMLCanvasElement | null; label: string; className?: string }) {

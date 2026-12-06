@@ -6,7 +6,7 @@ import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
 import { Tabs } from "@/components/ui/Tabs";
 import { cn } from "@/lib/utils";
-import { CopyButton, ErrorText, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
+import { CopyButton, DataTable, ErrorText, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
 import { toCurl } from "./_explain/curl";
 import { SourceInput } from "./_explain/SourceInput";
 
@@ -121,16 +121,18 @@ export default function HarFileViewer({ t, c }: ToolProps) {
   };
   const kv = (rows: NV[] | undefined) =>
     rows?.length ? (
-      <table className="w-full text-[13px]">
-        <tbody>
-          {rows.map((h, i) => (
-            <tr key={i} className="border-t border-border align-top">
-              <th scope="row" className="w-48 py-1 pe-3 text-start font-mono font-medium text-text-secondary" dir="ltr">{h.name}</th>
-              <td className="break-all py-1 font-mono" dir="ltr">{h.value}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <DataTable
+        dense
+        hideHeader
+        rowHeader
+        framed={false}
+        maxHeight={null}
+        rows={rows}
+        columns={[
+          { key: "name", header: "", mono: true, width: "12rem", className: "text-text-secondary", render: (h) => h.name },
+          { key: "value", header: "", mono: true, wrap: true, render: (h) => h.value },
+        ]}
+      />
     ) : (
       <p className="text-sm text-text-tertiary">{t.none}</p>
     );
@@ -170,22 +172,22 @@ export default function HarFileViewer({ t, c }: ToolProps) {
             <Select label={t.type} value={type} onChange={(v) => setType(v as typeof type)} options={TYPES.map((x) => ({ value: x, label: t["t_" + x] }))} />
             <Select label={t.status} value={status} onChange={setStatus} options={[{ value: "all", label: t.t_all }, { value: "2", label: "2xx" }, { value: "3", label: "3xx" }, { value: "4", label: "4xx" }, { value: "5", label: "5xx" }, { value: "err", label: t.failed }]} />
           </div>
-          <div className="max-h-[60vh] overflow-auto rounded-2xl border border-border bg-surface-card shadow-card">
-            <table className="w-full min-w-[760px] text-sm">
-              <thead className="sticky top-0 z-10 bg-surface-section text-xs text-text-secondary">
-                <tr>
-                  <th scope="col" className="px-3 py-2 text-start font-medium">{t.method}</th>
-                  <th scope="col" className="px-3 py-2 text-start font-medium">{t.url}</th>
-                  <th scope="col" className="px-3 py-2 text-start font-medium">{t.status}</th>
-                  <th scope="col" className="px-3 py-2 text-start font-medium">{t.type}</th>
-                  <th scope="col" className="px-3 py-2 text-end font-medium">{t.size}</th>
-                  <th scope="col" className="px-3 py-2 text-end font-medium">{t.time}</th>
-                  <th scope="col" className="w-48 px-3 py-2 text-start font-medium">{t.waterfall}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {list.slice(0, 2000).map(({ e, i }) => {
-                  const start = Date.parse(e.startedDateTime) - har.t0!;
+          <DataTable
+            dense
+            maxHeight="60vh"
+            caption={t.requests}
+            rows={list.slice(0, 2000)}
+            rowKey={(r) => r.i}
+            onRowClick={(r) => setSel(r.i)}
+            rowProps={(r) => ({ "aria-selected": sel === r.i })}
+            rowClassName={(r) => (sel === r.i ? "bg-brand-primary-light/40" : undefined)}
+            columns={[
+              { key: "method", header: t.method, mono: true, className: "text-xs", render: ({ e }) => e.request.method },
+              {
+                key: "url",
+                header: t.url,
+                className: "max-w-[22rem]",
+                render: ({ e }) => {
                   const u = (() => {
                     try {
                       const x = new URL(e.request.url);
@@ -194,38 +196,45 @@ export default function HarFileViewer({ t, c }: ToolProps) {
                       return { host: "", path: e.request.url };
                     }
                   })();
-                  const st = e.response.status;
                   return (
-                    <tr key={i} onClick={() => setSel(i)} className={cn("cursor-pointer border-t border-border hover:bg-surface-section", sel === i && "bg-brand-primary-light/40")}>
-                      <td className="px-3 py-1.5 font-mono text-xs">
-                        <button type="button" className="focus-visible:shadow-focus focus-visible:outline-none" onClick={() => setSel(i)}>{e.request.method}</button>
-                      </td>
-                      <td className="max-w-[22rem] px-3 py-1.5" dir="ltr">
-                        <span className="block truncate font-mono text-xs text-text-primary" title={e.request.url}>{u.path}</span>
-                        <span className="block truncate text-[11px] text-text-tertiary">{u.host}</span>
-                      </td>
-                      <td className={cn("px-3 py-1.5 font-mono text-xs", st >= 400 || st === 0 ? "text-semantic-error" : st >= 300 ? "text-semantic-warning" : "text-semantic-success")}>{st || t.failed}</td>
-                      <td className="px-3 py-1.5 text-xs text-text-secondary">{t["t_" + typeOf(e)]}</td>
-                      <td className="px-3 py-1.5 text-end text-xs tabular-nums" dir="ltr">{formatBytes(Math.max(0, e.response._transferSize ?? e.response.bodySize ?? e.response.content?.size ?? 0))}</td>
-                      <td className="px-3 py-1.5 text-end text-xs tabular-nums" dir="ltr">{Math.round(e.time)} ms</td>
-                      <td className="px-3 py-1.5" dir="ltr">
-                        <div className="relative h-2.5 w-full rounded-sm bg-surface-section">
-                          <div className="absolute top-0 flex h-full overflow-hidden rounded-sm" style={{ left: `${(start / har.end!) * 100}%`, width: `${Math.max(0.6, (Math.max(0, e.time) / har.end!) * 100)}%` }}>
-                            {e.timings
-                              ? PHASES.map(([p, cls]) => {
-                                  const v = e.timings![p];
-                                  return v > 0 ? <span key={p} className={cls} style={{ width: `${(v / Math.max(1, e.time)) * 100}%` }} /> : null;
-                                })
-                              : <span className="w-full bg-brand-primary" />}
-                          </div>
-                        </div>
-                      </td>
-                    </tr>
+                    <span className="block min-w-0" dir="ltr">
+                      <span className="block truncate font-mono text-xs text-text-primary" title={e.request.url}>{u.path}</span>
+                      <span className="block truncate text-[11px] text-text-tertiary">{u.host}</span>
+                    </span>
                   );
-                })}
-              </tbody>
-            </table>
-          </div>
+                },
+              },
+              { key: "status", header: t.status, mono: true, className: "text-xs", render: ({ e }) => e.response.status || t.failed },
+              { key: "type", header: t.type, className: "text-xs text-text-secondary", render: ({ e }) => t["t_" + typeOf(e)] },
+              { key: "size", header: t.size, numeric: true, className: "text-xs", render: ({ e }) => formatBytes(Math.max(0, e.response._transferSize ?? e.response.bodySize ?? e.response.content?.size ?? 0)) },
+              { key: "time", header: t.time, numeric: true, className: "text-xs", render: ({ e }) => `${Math.round(e.time)} ms` },
+              {
+                key: "wf",
+                header: t.waterfall,
+                width: "12rem",
+                render: ({ e }) => {
+                  const start = Date.parse(e.startedDateTime) - har.t0!;
+                  return (
+                    <div dir="ltr" className="relative h-2.5 w-full rounded-sm bg-surface-section">
+                      <div className="absolute top-0 flex h-full overflow-hidden rounded-sm" style={{ left: `${(start / har.end!) * 100}%`, width: `${Math.max(0.6, (Math.max(0, e.time) / har.end!) * 100)}%` }}>
+                        {e.timings
+                          ? PHASES.map(([p, cls]) => {
+                              const v = e.timings![p];
+                              return v > 0 ? <span key={p} className={cls} style={{ width: `${(v / Math.max(1, e.time)) * 100}%` }} /> : null;
+                            })
+                          : <span className="w-full bg-brand-primary" />}
+                      </div>
+                    </div>
+                  );
+                },
+              },
+            ]}
+            cellClassName={({ e }, col) => {
+              if (col.key !== "status") return undefined;
+              const st = e.response.status;
+              return st >= 400 || st === 0 ? "text-semantic-error" : st >= 300 ? "text-semantic-warning" : "text-semantic-success";
+            }}
+          />
           <p className="text-xs text-text-tertiary">{fmt(t.showing, { n: list.length, total })}</p>
           {cur && (
             <div className="panel space-y-3">
@@ -270,26 +279,35 @@ export default function HarFileViewer({ t, c }: ToolProps) {
                 </div>
               )}
               {tab === "timing" && (
-                <table className="w-full max-w-md text-sm">
-                  <tbody>
-                    {PHASES.map(([p, cls]) => {
-                      const v = cur.timings?.[p];
-                      return (
-                        <tr key={p} className="border-t border-border">
-                          <th scope="row" className="py-1.5 pe-3 text-start font-medium text-text-secondary">
-                            <span className={cn("me-2 inline-block h-2.5 w-2.5 rounded-sm align-middle", cls)} />
-                            {t["p_" + p]}
-                          </th>
-                          <td className="py-1.5 text-end tabular-nums" dir="ltr">{v === undefined || v < 0 ? "-" : `${v.toFixed(1)} ms`}</td>
-                        </tr>
-                      );
-                    })}
-                    <tr className="border-t border-border font-semibold">
-                      <th scope="row" className="py-1.5 pe-3 text-start">{t.total}</th>
-                      <td className="py-1.5 text-end tabular-nums" dir="ltr">{cur.time.toFixed(1)} ms</td>
-                    </tr>
-                  </tbody>
-                </table>
+                <DataTable
+                  dense
+                  hideHeader
+                  rowHeader
+                  framed={false}
+                  maxHeight={null}
+                  className="max-w-md"
+                  caption={t.tabTiming}
+                  rows={[...PHASES.map(([p, cls]) => ({ p, cls, v: cur.timings?.[p] as number | undefined })), { p: "", cls: "", v: cur.time }]}
+                  rowKey={(r) => r.p || "total"}
+                  rowClassName={(r) => (r.p ? undefined : "font-semibold")}
+                  columns={[
+                    {
+                      key: "phase",
+                      header: t.tabTiming,
+                      className: "text-text-secondary",
+                      render: (r) =>
+                        r.p ? (
+                          <>
+                            <span className={cn("me-2 inline-block h-2.5 w-2.5 rounded-sm align-middle", r.cls)} />
+                            {t["p_" + r.p]}
+                          </>
+                        ) : (
+                          <span className="text-text-primary">{t.total}</span>
+                        ),
+                    },
+                    { key: "v", header: t.time, numeric: true, render: (r) => (r.v === undefined || r.v < 0 ? "-" : `${r.v.toFixed(1)} ms`) },
+                  ]}
+                />
               )}
             </div>
           )}

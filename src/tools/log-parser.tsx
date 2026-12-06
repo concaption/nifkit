@@ -2,7 +2,7 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { Check, Controls, ErrorText, fmt, Output, Panel, Segmented, Stat, Stats, type ToolProps } from "./kit";
+import { Check, Controls, DataTable, ErrorText, fmt, Output, Panel, Segmented, Stat, Stats, type ToolProps } from "./kit";
 import { LogInput, useLog } from "./_debug/LogInput";
 import { compilePattern, fmtTs, GROK_TYPES, parseLog, type Entry, type Format } from "./_debug/logs";
 import { APP_LOG } from "./_debug/samples";
@@ -100,31 +100,16 @@ export default function LogParser({ t, c }: ToolProps) {
             <Stat label={t.first} value={fmtTs(parsed.entries.find((e) => e.ts !== undefined)?.ts) || "-"} />
           </Stats>
           {rows.length > 0 && (
-            <Panel className="max-h-[26rem] overflow-auto p-0">
-              <table className="w-full text-[12px]" dir="ltr">
-                <thead className="sticky top-0 bg-surface-section text-text-secondary">
-                  <tr>
-                    {cols.map((k) => (
-                      <th key={k} className="whitespace-nowrap px-2 py-1.5 text-start font-medium">
-                        {k}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border font-mono">
-                  {rows.slice(0, 300).map((r, i) => (
-                    <tr key={i}>
-                      {cols.map((k) => (
-                        <td key={k} className="max-w-[28rem] truncate px-2 py-1 text-text-primary" title={r[k]}>
-                          {r[k] ?? ""}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div dir="ltr" className="space-y-1">
+              <DataTable
+                dense
+                maxHeight="26rem"
+                caption={t.entries}
+                rows={rows.slice(0, 300)}
+                columns={cols.map((k) => ({ key: k, header: k, mono: true, className: "max-w-[28rem] truncate text-xs", render: (r: (typeof rows)[number]) => <span title={r[k]}>{r[k] ?? ""}</span> }))}
+              />
               {rows.length > 300 && <p className="p-2 text-xs text-text-tertiary">{fmt(t.previewLimit, { n: rows.length.toLocaleString() })}</p>}
-            </Panel>
+            </div>
           )}
           <Segmented label={t.output} showLabel value={out} onChange={setOut} options={[{ value: "json", label: "JSON" }, { value: "ndjson", label: "NDJSON" }, { value: "csv", label: "CSV" }]} />
           <Output value={output} c={c} label={t.result} filename={out === "csv" ? "log.csv" : out === "ndjson" ? "log.ndjson" : "log.json"} rows={12} />

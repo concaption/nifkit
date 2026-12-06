@@ -4,7 +4,7 @@ import { Upload } from "@/components/icons";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
-import { Check, Controls, CopyButton, DownloadButton, ErrorText, PaneHeader, formatBytes, type ToolProps } from "./kit";
+import { Check, Controls, CopyButton, DownloadButton, ErrorText, PaneHeader, formatBytes, type ToolProps, useRecordFiles } from "./kit";
 import { indentOptions, jsonIndent, sortKeysDeep } from "./_data-2/convert";
 import { ClearOrExample, CodeArea, useDeferredText } from "./_data-2/ui";
 import { isBinaryPlist, parseBinaryPlist, parseXmlPlist, writeBinaryPlist, type DataMode } from "./_data-3/plist";
@@ -46,6 +46,7 @@ export default function PlistToJson({ t, c }: ToolProps) {
   const [sort, setSort] = useState(false);
   const deferred = useDeferredText(text);
   const fileRef = useRef<HTMLInputElement>(null);
+  const record = useRecordFiles({ accept: ".plist,.xml,.strings,.mobileprovision,.bplist,application/x-plist,text/xml,application/xml", restore: (fs) => void open(fs[0]) });
 
   const { out, error } = useMemo(() => {
     try {
@@ -105,7 +106,7 @@ export default function PlistToJson({ t, c }: ToolProps) {
               hidden
               accept=".plist,.xml,.strings,.mobileprovision,.bplist,application/x-plist,text/xml,application/xml"
               onChange={(e) => {
-                const f = e.target.files?.[0];
+                const f = record(e.target.files)[0];
                 e.target.value = "";
                 if (f) open(f);
               }}

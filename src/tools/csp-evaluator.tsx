@@ -1,8 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { cn } from "@/lib/utils";
-import { fmt, Output, Panel, Stat, Stats, type ToolProps } from "./kit";
+import { DataTable, fmt, Output, Panel, Stat, Stats, type ToolProps } from "./kit";
 import { TextFile } from "./_security-2/ui";
 
 type Sev = "high" | "medium" | "low" | "info";
@@ -142,23 +141,35 @@ export default function CspEvaluator({ t, c }: ToolProps) {
               ))}
             </ul>
           </Panel>
-          <Panel className="overflow-x-auto">
+          <Panel>
             <h2 className="mb-3 text-base font-semibold text-text-primary">{t.effective}</h2>
-            <table className="w-full min-w-[28rem] text-sm">
-              <tbody className="divide-y divide-border">
-                {r.effective.map((e) => (
-                  <tr key={e.d}>
-                    <td className="py-1.5 pe-3 align-top font-mono text-[12px] text-text-primary" dir="ltr">
-                      {e.d}
-                    </td>
-                    <td className={cn("py-1.5 font-mono text-[12px]", e.from ? "text-text-secondary" : "text-semantic-warning")} dir="ltr">
+            <DataTable
+              dense
+              hideHeader
+              framed={false}
+              maxHeight={null}
+              caption={t.effective}
+              className="rounded-xl border border-border"
+              rows={r.effective}
+              rowKey={(e) => e.d}
+              cellClassName={(e, col) => (col.key === "list" && !e.from ? "text-semantic-warning" : undefined)}
+              columns={[
+                { key: "d", header: "", mono: true, className: "text-xs", render: (e) => e.d },
+                {
+                  key: "list",
+                  header: t.effective,
+                  mono: true,
+                  wrap: true,
+                  className: "text-xs text-text-secondary",
+                  render: (e) => (
+                    <>
                       {e.from ? e.list.join(" ") || "''" : t.unrestricted}
                       {e.from && e.from !== e.d && <span className="ms-2 font-sans text-text-tertiary">({fmt(t.fallback, { d: e.from })})</span>}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </>
+                  ),
+                },
+              ]}
+            />
           </Panel>
         </>
       )}

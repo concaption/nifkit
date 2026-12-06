@@ -334,7 +334,8 @@
       "xfadeLength": "Crossfade length",
       "matchLevels": "Match loudness",
       "join": "Join files",
-      "summary": "{n} files · {d} in total"
+      "summary": "{n} files · {d} in total",
+      "summary_one": "{n} file · {d} in total"
     }
   },
   "audio-speed": {

@@ -5,7 +5,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Sparkles, Upload } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { PaneHeader, type Common } from "../kit";
+import { PaneHeader, type Common, useRecordFiles } from "../kit";
 
 export function TextInput({
   value,
@@ -45,6 +45,7 @@ export function TextInput({
 }) {
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
+  const record = useRecordFiles({ accept, restore: (fs) => void read(fs[0]) });
   const read = async (f?: File) => {
     if (!f) return;
     set(await f.text());
@@ -84,7 +85,7 @@ export function TextInput({
           if (!e.dataTransfer.files.length) return;
           e.preventDefault();
           setOver(false);
-          read(e.dataTransfer.files[0]);
+          read(record(e.dataTransfer.files)[0]);
         }}
         spellCheck={false}
         dir={mono ? "ltr" : "auto"}
@@ -97,7 +98,7 @@ export function TextInput({
         hidden
         accept={accept}
         onChange={(e) => {
-          read(e.target.files?.[0]);
+          read(record(e.target.files)[0]);
           e.target.value = "";
         }}
       />

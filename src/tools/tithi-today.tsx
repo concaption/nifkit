@@ -3,7 +3,7 @@
 // which tithi comes next, the tithi at today's sunrise (the one the day is named after), and the next Purnima,
 // Amavasya and Ekadashi. Updates every 30 seconds.
 import { useEffect, useMemo, useState } from "react";
-import { Stat, Stats, fmt, type ToolProps } from "./kit";
+import { ProgressBar, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { MoonGlyph } from "./_faith/MoonGlyph";
 import { dateLabel, duration, num, weekdayName } from "./_faith/format";
 import { DAY, dayOf } from "./_faith/zone";
@@ -64,9 +64,7 @@ export default function TithiToday({ t }: ToolProps) {
             </div>
           </div>
           <div>
-            <div className="h-2 overflow-hidden rounded-full bg-surface-muted" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label={t.progress}>
-              <div className="h-full rounded-full bg-brand-primary" style={{ width: `${pct}%` }} />
-            </div>
+            <ProgressBar value={pct} max={100} ariaLabel={t.progress} />
             <div className="mt-1 flex justify-between gap-2 text-xs text-text-tertiary tabular-nums">
               <span>{fmt(t.began, { time: tm(cur.start) })}</span>
               <span>{fmt(t.ends, { time: tm(cur.end) })}</span>

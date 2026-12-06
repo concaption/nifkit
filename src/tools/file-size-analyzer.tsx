@@ -2,44 +2,74 @@
 import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, File as FileIcon, Folder } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
-import { DataTable, DownloadButton, Panel, ProgressBar, Segmented, fmt, formatBytes, type ToolProps } from "./kit";
+import { DataTable, DownloadButton, Panel, ProgressBar, Segmented, fmt, formatBytes, type ToolProps, fmtCount } from "./kit";
 import { extOf, toCsv, type Entry } from "./_files/entries";
 import { buildTree, countDirs, squarify, type TreeNode } from "./_files/tree";
-import { Bar, FolderDrop, TableBox, fmtDate, td, th, Stat, Stats } from "./_files/ui";
+import { Bar, FolderDrop, fmtDate, Stat, Stats } from "./_files/ui";
 import { sampleFolder } from "./_files/sample";
 
-function TreeRow({ node, total, depth, open, toggle, t }: { node: TreeNode; total: number; depth: number; open: Set<string>; toggle: (p: string) => void; t: Record<string, string> }) {
-  const isOpen = open.has(node.path);
-  const pct = total ? (node.size / total) * 100 : 0;
+type TreeItem = { node: TreeNode; depth: number };
+
+/** The visible rows of the folder tree (open folders expanded, at most 300 children each). */
+function visibleRows(node: TreeNode, open: Set<string>, depth = 0, out: TreeItem[] = []): TreeItem[] {
+  out.push({ node, depth });
+  if (node.dir && open.has(node.path)) for (const k of node.children.slice(0, 300)) visibleRows(k, open, depth + 1, out);
+  return out;
+}
+
+function TreeTable({ root, open, toggle, t }: { root: TreeNode; open: Set<string>; toggle: (p: string) => void; t: Record<string, string> }) {
+  const total = root.size;
   return (
-    <>
-      <tr className="hover:bg-surface-section">
-        <td className={`${td} max-w-0`}>
-          <div className="flex min-w-0 items-center gap-1.5" style={{ paddingInlineStart: depth * 16 }}>
-            {node.dir ? (
-              <button type="button" className="grid h-5 w-5 shrink-0 place-items-center rounded-sm text-text-tertiary transition-colors hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none" aria-expanded={isOpen} aria-label={node.name} onClick={() => toggle(node.path)}>
-                {isOpen ? <ChevronDown size={14} aria-hidden="true" /> : <ChevronRight size={14} className="rtl:rotate-180" aria-hidden="true" />}
-              </button>
-            ) : (
-              <span className="w-5 shrink-0" />
-            )}
-            {node.dir ? <Folder size={15} className="shrink-0 text-brand-primary" aria-hidden="true" /> : <FileIcon size={15} className="shrink-0 text-text-tertiary" aria-hidden="true" />}
-            <span className="truncate" dir="auto" title={node.path}>
-              {node.name}
-            </span>
-            {node.dir && <span className="shrink-0 text-xs text-text-tertiary">{fmt(t.nFiles, { n: node.files.toLocaleString() })}</span>}
-          </div>
-        </td>
-        <td className={`${td} w-28 whitespace-nowrap text-end tabular-nums`}>{formatBytes(node.size)}</td>
-        <td className={`${td} hidden w-40 sm:table-cell`}>
-          <div className="flex items-center gap-2">
-            <Bar pct={pct} />
-            <span className="w-12 text-end text-xs text-text-tertiary tabular-nums">{pct.toFixed(1)}%</span>
-          </div>
-        </td>
-      </tr>
-      {node.dir && isOpen && node.children.slice(0, 300).map((k) => <TreeRow key={k.path} node={k} total={total} depth={depth + 1} open={open} toggle={toggle} t={t} />)}
-    </>
+    <DataTable<TreeItem>
+      dense
+      maxHeight="36rem"
+      caption={t.name}
+      rows={visibleRows(root, open)}
+      rowKey={(r) => r.node.path}
+      rowClassName={() => "hover:bg-surface-section"}
+      columns={[
+        {
+          key: "name",
+          header: t.name,
+          className: "max-w-0 w-full",
+          render: ({ node, depth }) => {
+            const isOpen = open.has(node.path);
+            return (
+              <div className="flex min-w-0 items-center gap-1.5" style={{ paddingInlineStart: depth * 16 }}>
+                {node.dir ? (
+                  <button type="button" className="grid h-5 w-5 shrink-0 place-items-center rounded-sm text-text-tertiary transition-colors hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none" aria-expanded={isOpen} aria-label={node.name} onClick={() => toggle(node.path)}>
+                    {isOpen ? <ChevronDown size={14} aria-hidden="true" /> : <ChevronRight size={14} className="rtl:rotate-180" aria-hidden="true" />}
+                  </button>
+                ) : (
+                  <span className="w-5 shrink-0" />
+                )}
+                {node.dir ? <Folder size={15} className="shrink-0 text-brand-primary" aria-hidden="true" /> : <FileIcon size={15} className="shrink-0 text-text-tertiary" aria-hidden="true" />}
+                <span className="truncate" dir="auto" title={node.path}>
+                  {node.name}
+                </span>
+                {node.dir && <span className="shrink-0 text-xs text-text-tertiary">{fmtCount(t, "nFiles", node.files)}</span>}
+              </div>
+            );
+          },
+        },
+        { key: "size", header: t.size, numeric: true, width: "7rem", render: ({ node }) => formatBytes(node.size) },
+        {
+          key: "share",
+          header: t.share,
+          width: "10rem",
+          className: "hidden sm:table-cell",
+          render: ({ node }) => {
+            const pct = total ? (node.size / total) * 100 : 0;
+            return (
+              <div className="flex items-center gap-2">
+                <Bar pct={pct} />
+                <span className="w-12 text-end text-xs text-text-tertiary tabular-nums">{pct.toFixed(1)}%</span>
+              </div>
+            );
+          },
+        },
+      ]}
+    />
   );
 }
 
@@ -120,20 +150,7 @@ export default function FileSizeAnalyzer({ t, c }: ToolProps) {
           </div>
 
           {view === "tree" ? (
-            <TableBox className="max-h-[36rem]">
-              <table className="w-full">
-                <thead className="sticky top-0 border-b border-border bg-surface-section">
-                  <tr>
-                    <th className={th}>{t.name}</th>
-                    <th className={`${th} text-end`}>{t.size}</th>
-                    <th className={`${th} hidden sm:table-cell`}>{t.share}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  <TreeRow node={root} total={root.size} depth={0} open={open} toggle={toggle} t={t} />
-                </tbody>
-              </table>
-            </TableBox>
+            <TreeTable root={root} open={open} toggle={toggle} t={t} />
           ) : (
             mapNode && (
               <Panel className="space-y-3">
