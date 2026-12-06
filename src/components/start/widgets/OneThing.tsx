@@ -1,11 +1,12 @@
 "use client";
 // "One thing today": a single daily goal that clears itself the next day ("nifkit:start-onething").
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useToday } from "@/lib/start-time";
 import { Check, Pencil, Target, X } from "@/components/icons";
 import { IconButton } from "@/components/ui/IconButton";
 import { ONETHING_KEY } from "@/lib/start";
 import { cn } from "@/lib/utils";
-import { CARD, Label, todayKey, useStored, type Ui } from "./common";
+import { CARD, Label, useStored, type Ui } from "./common";
 
 type V = { date: string; text: string; done: boolean };
 const clean = (v: unknown): V => {
@@ -15,14 +16,10 @@ const clean = (v: unknown): V => {
 
 export default function OneThing({ ui }: { ui: Ui }) {
   const [v, save, ready] = useStored<V>(ONETHING_KEY, { date: "", text: "", done: false }, clean);
-  const [day, setDay] = useState(todayKey());
+  // Rolls over at midnight even if the tab stays open (checked each minute while visible).
+  const day = useToday();
   const [draft, setDraft] = useState("");
   const [editing, setEditing] = useState(false);
-  // Roll over at midnight even if the tab stays open.
-  useEffect(() => {
-    const t = setInterval(() => setDay(todayKey()), 60000);
-    return () => clearInterval(t);
-  }, []);
   const cur = v.date === day && v.text ? v : null;
   const set = (text: string) => {
     const t = text.trim();

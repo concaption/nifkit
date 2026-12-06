@@ -1,6 +1,6 @@
 'use client'
 
-import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Check, ChevronDown, Search } from '@/components/icons'
 import { cn } from '@/lib/utils'
@@ -52,6 +52,10 @@ export interface SelectProps {
   noMatchesText?: string
   /** Shown when there are no options at all. Defaults to the locale's `ui.picker.noOptions`. */
   noOptionsText?: string
+  /** An icon before the value in the trigger (2026-12-06, e.g. the language switcher). */
+  leading?: ReactNode
+  /** A shorter trigger text below the sm breakpoint (the list still shows full labels). */
+  shortLabel?: (o: SelectOption) => string
 }
 
 
@@ -95,6 +99,8 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
     panelMinWidth,
     noMatchesText,
     noOptionsText,
+    leading,
+    shortLabel,
   },
   ref,
 ) {
@@ -323,7 +329,17 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
           className,
         )}
       >
-        <span className={cn('truncate', !selected && 'text-text-muted')}>{selected ? selected.label : placeholder}</span>
+        <span className="flex min-w-0 items-center gap-1.5">
+          {leading}
+          {selected && shortLabel ? (
+            <>
+              <span className="truncate sm:hidden">{shortLabel(selected)}</span>
+              <span className="hidden truncate sm:inline">{selected.label}</span>
+            </>
+          ) : (
+            <span className={cn('truncate', !selected && 'text-text-muted')}>{selected ? selected.label : placeholder}</span>
+          )}
+        </span>
         <ChevronDown
           className={cn('flex-shrink-0 text-text-tertiary transition-transform', sm ? 'w-4 h-4' : 'w-5 h-5', open && 'rotate-180')}
           aria-hidden

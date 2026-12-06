@@ -3,6 +3,7 @@
 // Settings live in "nifkit:focus-mix" (lib/focus/sounds.ts); the engine loads on first play. Recorded sounds
 // download when first turned on (spinner on the tile); credits for the CC0 recordings are linked below.
 import { useEffect, useMemo, useState } from "react";
+import { useNow } from "@/lib/start-time";
 import { Activity, BookOpen, Building, ChevronDown, Cloud, CloudDownload, Compass, Cookie, Flame, Headphones, Heart, Infinity as InfinityIcon, Keyboard, Loader2, Map as MapIcon, Moon, Pause, Play, Plus, Radio, RotateCw, Smile, Sparkline, Sun, Trash2, X, Zap } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
@@ -69,7 +70,8 @@ export default function Mixer({
   const amb = useAmbient();
   const [naming, setNaming] = useState(false);
   const [name, setName] = useState("");
-  const [now, setNow] = useState(() => Date.now());
+  // Sleep-timer countdown: ticks each second only while one is set and the tab is visible.
+  const now = useNow(1000, !!amb.sleepEnd).getTime();
   const [all, setAll] = useState(false);
   const [sleepPick, setSleepPick] = useState(String(defaultSleep ?? 0));
   const levels = mix.levels;
@@ -82,11 +84,6 @@ export default function Mixer({
       if (!ric) clearTimeout(id);
     };
   }, []);
-  useEffect(() => {
-    if (!amb.sleepEnd) return;
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, [amb.sleepEnd]);
 
   const setLevel = (id: SoundId, v: number) => setMix({ levels: { ...levels, [id]: v } });
   const toggle = (id: SoundId) => setLevel(id, (levels[id] ?? 0) > 0 ? 0 : 45);

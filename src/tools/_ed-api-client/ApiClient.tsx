@@ -21,7 +21,8 @@ import { runRequest, type RunVars } from "./run";
 import { sampleCollection, sampleEnv } from "./sample";
 import { SCRIPT_TIMEOUT_MS } from "./scripts";
 import { Sidebar, type DropPos, type NodeAction } from "./Sidebar";
-import { HISTORY_BODY_MAX, HISTORY_CAP, load, save } from "./store";
+import { HISTORY_BODY_MAX, HISTORY_BYTES_MAX, HISTORY_CAP, load, save } from "./store";
+import { fitBudget } from "../_storage/prune";
 import { duplicateNode, findPath, findRequest, insertInto, locate, mapItems, moveBy, removeNode, updateNode, type Container } from "./tree";
 import { cloneNode, cloneReq, methodColor, newCollection, newFolder, newRequest, normRequest, uid, type Collection, type Env, type HistoryEntry, type KV, type Request, type RunResult, type Tab, type Workspace } from "./types";
 import { VarCtx } from "./VarInput";
@@ -31,6 +32,10 @@ import { parseCurl } from "./curl";
 type Persisted = { tabs: Tab[]; active: string | null };
 
 const emptyWs = (): Workspace => ({ collections: [], envs: [], globals: [], activeEnv: null });
+/** Bytes a history entry's kept response costs (the body plus its decoded text). */
+const keptBytes = (e: HistoryEntry) => (e.response && (e.response.body || e.response.text) ? (e.response.body?.size ?? 0) + e.response.text.length : 0);
+/** Keep the newest responses within HISTORY_BYTES_MAX; older ones are kept like over-size ones (no body). */
+const fitHistory = (h: HistoryEntry[]) => fitBudget(h, keptBytes, HISTORY_BYTES_MAX, (e) => (e.response ? { ...e, response: { ...e.response, body: null, text: "" } } : e));
 
 export default function ApiClient({ t, c }: ToolProps) {
   const wide = useWide();
@@ -72,7 +77,7 @@ export default function ApiClient({ t, c }: ToolProps) {
       if (!live) return;
       if (w && Array.isArray(w.collections)) {
         setWs({ ...emptyWs(), ...w });
-        setHistory(Array.isArray(h) ? h : []);
+        setHistory(Array.isArray(h) ? fitHistory(h.slice(0, HISTORY_CAP)) : []);
         const ts = (tb?.tabs ?? []).map((x) => ({ ...x, req: normRequest(x.req) }));
         setTabs(ts);
         setActive(tb?.active && ts.some((x) => x.id === tb.active) ? tb.active : ts[0]?.id ?? null);
@@ -373,7 +378,7 @@ export default function ApiClient({ t, c }: ToolProps) {
       if (res.error?.kind === "url" || res.error?.kind === "cancelled") return;
       const r = res.response;
       const keep = r && r.size <= HISTORY_BODY_MAX ? r : r ? { ...r, body: null, text: "" } : null;
-      setHistory((h) => [{ id: uid(), at: Date.now(), req: cloneReq(tb.req), status: r?.status ?? 0, ms: r?.ms ?? 0, size: r?.size ?? 0, response: keep }, ...h].slice(0, HISTORY_CAP));
+      setHistory((h) => fitHistory([{ id: uid(), at: Date.now(), req: cloneReq(tb.req), status: r?.status ?? 0, ms: r?.ms ?? 0, size: r?.size ?? 0, response: keep }, ...h].slice(0, HISTORY_CAP)));
       if (res.tests.length) setResTab((x) => (x === "body" && res.tests.some((q) => !q.pass) ? "tests" : x));
     },
     [active, busy, t],

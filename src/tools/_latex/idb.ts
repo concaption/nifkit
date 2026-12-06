@@ -18,11 +18,15 @@ function open(): Promise<IDBDatabase> {
 export async function loadProject(): Promise<StoredProject | null> {
   try {
     const db = await open();
-    return await new Promise((res) => {
-      const q = db.transaction(STORE).objectStore(STORE).get(KEY);
-      q.onsuccess = () => res((q.result as StoredProject) ?? null);
-      q.onerror = () => res(null);
-    });
+    try {
+      return await new Promise((res) => {
+        const q = db.transaction(STORE).objectStore(STORE).get(KEY);
+        q.onsuccess = () => res((q.result as StoredProject) ?? null);
+        q.onerror = () => res(null);
+      });
+    } finally {
+      db.close();
+    }
   } catch {
     return null;
   }
@@ -31,12 +35,15 @@ export async function loadProject(): Promise<StoredProject | null> {
 export async function saveProject(p: StoredProject) {
   try {
     const db = await open();
-    await new Promise<void>((res) => {
-      const tx = db.transaction(STORE, "readwrite");
-      tx.objectStore(STORE).put(p, KEY);
-      tx.oncomplete = () => res();
-      tx.onerror = () => res();
-    });
+    try {
+      await new Promise<void>((res) => {
+        const tx = db.transaction(STORE, "readwrite");
+        tx.objectStore(STORE).put(p, KEY);
+        tx.oncomplete = tx.onerror = tx.onabort = () => res();
+      });
+    } finally {
+      db.close();
+    }
   } catch {
     // Private mode or storage blocked: the editor still works, it just will not remember.
   }

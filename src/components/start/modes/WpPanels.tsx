@@ -207,6 +207,10 @@ function MyPhotos({ ui }: { ui: Ui }) {
   const [ids, setIds] = useState<string[] | null>(null);
   const [urls, setUrls] = useState<Record<string, string>>({});
   const input = useRef<HTMLInputElement>(null);
+  // Blob URLs held by this panel. A state updater does not run after unmount, so they are tracked here and revoked
+  // on close (each one keeps a full photo alive until revoked); a refresh that lands after close revokes its own.
+  const held = useRef<Record<string, string>>({});
+  const alive = useRef(true);
   const refresh = async () => {
     const P = await import("@/lib/start-wallpapers/photos");
     const list = await P.myPhotoIds();
@@ -215,15 +219,20 @@ function MyPhotos({ ui }: { ui: Ui }) {
       const b = await P.loadMyPhoto(id);
       if (b) next[id] = URL.createObjectURL(b);
     }
-    setUrls((old) => {
-      Object.values(old).forEach((u) => URL.revokeObjectURL(u));
-      return next;
-    });
+    if (!alive.current) return Object.values(next).forEach((u) => URL.revokeObjectURL(u));
+    Object.values(held.current).forEach((u) => URL.revokeObjectURL(u));
+    held.current = next;
+    setUrls(next);
     setIds(list);
   };
   useEffect(() => {
+    alive.current = true;
     void refresh();
-    return () => setUrls((old) => (Object.values(old).forEach((u) => URL.revokeObjectURL(u)), {}));
+    return () => {
+      alive.current = false;
+      Object.values(held.current).forEach((u) => URL.revokeObjectURL(u));
+      held.current = {};
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const add = async (files: FileList | null) => {
@@ -240,7 +249,7 @@ function MyPhotos({ ui }: { ui: Ui }) {
         {(ids ?? []).map((id) => (
           <div key={id} className="relative aspect-[4/3] overflow-hidden rounded-lg border border-border/60 bg-surface-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {urls[id] && <img src={urls[id]} alt="" className="h-full w-full object-cover" />}
+            {urls[id] && <img src={urls[id]} alt="" width={160} height={120} loading="lazy" decoding="async" className="h-full w-full object-cover" />}
             <button
               type="button"
               aria-label={str(ui, "startWp_mineRemove", "Remove photo")}

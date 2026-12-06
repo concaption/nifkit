@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { CloseButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
 import { SearchInput } from "@/components/ui/SearchInput";
-import { rememberTool } from "@/components/CommandPalette";
+import { rememberTool } from "@/lib/palette";
 import { search } from "@/lib/search";
 import { MAX_DOCK_TOOLS, MAX_FOLDER_TOOLS, type WidgetSlot } from "@/lib/start";
 import { cn } from "@/lib/utils";

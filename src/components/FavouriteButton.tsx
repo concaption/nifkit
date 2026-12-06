@@ -3,6 +3,7 @@ import { Star } from "@/components/icons";
 import { useFavourites } from "@/lib/favourites";
 import { useUi } from "./UiProvider";
 import { cn } from "@/lib/utils";
+import { FAV_BASE, FAV_CARD_OFF, FAV_ICON_ON, FAV_OFF, FAV_ON } from "./fav-star";
 
 /** Star toggle. "card": small, sits over a card's corner and shows on hover (always when starred). "page": labelled button. */
 export default function FavouriteButton({ slug, name, variant = "card", className }: { slug: string; name: string; variant?: "card" | "page"; className?: string }) {
@@ -22,14 +23,14 @@ export default function FavouriteButton({ slug, name, variant = "card", classNam
         toggle(slug);
       }}
       className={cn(
-        "fav-btn grid place-items-center rounded-lg transition-[color,background-color,opacity,transform] duration-150 focus-visible:opacity-100 focus-visible:shadow-focus focus-visible:outline-none active:scale-90",
+        FAV_BASE,
         variant === "card" ? "h-8 w-8" : "h-10 w-10 border border-border bg-surface-card shadow-xs hover:border-border-hover",
-        on ? "text-star" : "text-text-muted hover:text-text-primary",
-        variant === "card" && !on && "opacity-0 group-hover/card:opacity-100 [@media(hover:none)]:opacity-100",
+        on ? FAV_ON : FAV_OFF,
+        variant === "card" && !on && FAV_CARD_OFF,
         className,
       )}
     >
-      <Star size={variant === "card" ? 16 : 18} aria-hidden="true" className={cn(on && "fill-current", "transition-transform", on && "animate-check-pop")} />
+      <Star size={variant === "card" ? 16 : 18} aria-hidden="true" className={cn(on && FAV_ICON_ON[0], "transition-transform", on && FAV_ICON_ON[1])} />
     </button>
   );
 }

@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
 import { SITE } from "@/lib/site";
-import CommandPalette from "./CommandPalette";
+import PaletteTrigger from "./PaletteTrigger";
+import { paletteUi } from "@/lib/palette-ui";
 import { OfflineBadge } from "./OfflineNotice";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemePicker from "./ThemePicker";
@@ -19,7 +20,7 @@ export default function Header({ locale, ui }: { locale: Locale; ui: Messages["u
         </Link>
         <div className="flex items-center gap-2">
           <OfflineBadge label={ui.offlineBadge} tip={ui.offlineBadgeTip} />
-          <CommandPalette locale={locale} ui={ui} />
+          <PaletteTrigger locale={locale} ui={paletteUi(ui)} />
           <LanguageSwitcher locale={locale} label={ui.language} />
           <ThemePicker
             ui={{ label: ui.lookTheme, mode: ui.setTheme, modes: { system: ui.themeSystem, light: ui.themeLight, dark: ui.themeDark }, style: ui.setStyle, font: ui.setFont, colour: ui.setPalette, monoNote: ui.styleMonoNote, palettes: ui.palettes, styles: ui.styles, fonts: ui.fonts }}

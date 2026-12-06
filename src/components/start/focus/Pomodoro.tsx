@@ -1,6 +1,7 @@
 "use client";
 // Pomodoro timer UI (Start page widget + focus-timer tool). State: lib/focus/pomodoro.ts.
 import { useEffect, useRef, useState } from "react";
+import { usePageVisible } from "@/lib/start-time";
 import { Bell, BellOff, Pause, Play, RotateCcw, Settings2, SkipForward } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
@@ -56,14 +57,21 @@ export default function Pomodoro({
   const [denied, setDenied] = useState(false);
   const busy = useRef(false);
   const left = leftNow(st, now);
+  const visible = usePageVisible();
 
   // Tick while running; finishing is timestamp based, so a slow or throttled tick only delays the chime.
+  // While the tab is hidden nobody sees the digits: tick once a second only for the tab-title countdown, otherwise
+  // just wake at the end time so the chime and notification still fire. Back on screen it re-syncs at once.
   useEffect(() => {
     if (!st.running) return;
     setNow(Date.now());
-    const t = setInterval(() => setNow(Date.now()), 250);
+    if (!visible && !titleCountdown) {
+      const t = window.setTimeout(() => setNow(Date.now()), Math.max(0, st.endAt - Date.now()) + 50);
+      return () => clearTimeout(t);
+    }
+    const t = setInterval(() => setNow(Date.now()), visible ? 250 : 1000);
     return () => clearInterval(t);
-  }, [st.running, st.endAt]);
+  }, [st.running, st.endAt, visible, titleCountdown]);
 
   useEffect(() => {
     if (!st.running || now < st.endAt || busy.current) return;
@@ -92,7 +100,7 @@ export default function Pomodoro({
   useEffect(() => {
     if (!st.running || !st.sound || peekCtx()) return;
     const once = () => void getCtx();
-    window.addEventListener("pointerdown", once, { once: true });
+    window.addEventListener("pointerdown", once, { once: true, passive: true });
     window.addEventListener("keydown", once, { once: true });
     return () => {
       window.removeEventListener("pointerdown", once);

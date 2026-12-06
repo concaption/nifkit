@@ -1,5 +1,7 @@
 import Analytics from "@/components/Analytics";
 import KeyPageBoundary from "@/components/KeyPageBoundary";
+import IconStyleSync from "@/components/IconStyleSync";
+import FavDelegate from "@/components/FavDelegate";
 import "../globals.css";
 import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -14,7 +16,9 @@ import MailHandler from "@/components/MailHandler";
 import SiteFooter from "@/components/SiteFooter";
 import { themeScript } from "@/lib/theme-script";
 
-const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
+// `subsets` only picks which files are preloaded; every Inter subset stays in the CSS with its unicode-range and loads
+// when a page uses those characters. Preload just basic Latin (48 KB): latin-ext (85 KB) is only needed by Polish.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata = {
   title: { template: `%s | ${SITE.name}`, default: SITE.name },
@@ -50,6 +54,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <SiteFooter locale={locale} m={m} />
         <MailHandler />
         <KeyPageBoundary />
+        <IconStyleSync />
+        <FavDelegate />
         <Analytics locale={locale} />
         </PickerUiProvider>
         </UiProvider>

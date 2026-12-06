@@ -31,6 +31,9 @@ async function tx<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBReq
   }
 }
 
+/** Keys of one collection ("<collection>:<id>"), so a read does not load every other collection's documents. */
+const range = (collection: string) => IDBKeyRange.bound(`${collection}:`, `${collection}:\uffff`);
+
 const memory = new Map<string, Map<string, unknown>>();
 const mem = (c: string) => memory.get(c) ?? memory.set(c, new Map()).get(c)!;
 
@@ -52,7 +55,7 @@ export async function listItems<T extends { id: string; updated: number }>(colle
   const out = new Map<string, T>();
   let locked = 0;
   try {
-    const docs = (await tx<Doc[]>("readonly", (s) => s.getAll())) ?? [];
+    const docs = (await tx<Doc[]>("readonly", (s) => s.getAll(range(collection)))) ?? [];
     for (const d of docs) {
       if (d.collection !== collection) continue;
       try {
@@ -92,8 +95,9 @@ export async function removeItem(collection: string, id: string): Promise<void> 
 export async function clearItems(collection: string): Promise<void> {
   memory.delete(collection);
   try {
-    const docs = (await tx<Doc[]>("readonly", (s) => s.getAll())) ?? [];
-    for (const d of docs) if (d.collection === collection) await tx("readwrite", (s) => s.delete(d.key));
+    const docs = (await tx<Doc[]>("readonly", (s) => s.getAll(range(collection)))) ?? [];
+    const drop = docs.filter((d) => d.collection === collection).map((d) => d.key);
+    if (drop.length) await tx("readwrite", (s) => void drop.forEach((k) => s.delete(k)));
   } catch {}
 }
 

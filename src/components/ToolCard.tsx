@@ -11,7 +11,10 @@ import FavouriteButton from "./FavouriteButton";
  * Tool card: thumbnail, name, two-line description, favourite star in the corner.
  * Free + local is the default and is not badged on cards; web, cloud or paid tools get a small badge.
  * `tags` (optional): a quiet "#tag" line, used in filtered directory results to show why a tool is listed.
+ * Long server-rendered lists (ToolDirectory) draw the same card with CardGrid instead: static star and badges,
+ * icons from the page's sprite, and only each card's data in the RSC payload.
  */
+
 export default function ToolCard({ href, name, desc, slug, category, tags }: { href: string; name: string; desc: string; slug: string; category: Category; tags?: { id: string; name: string; on?: boolean }[] }) {
   const runtime = runtimeOf(slug);
   const paid = pricingOf(slug) === "paid";
@@ -20,15 +23,15 @@ export default function ToolCard({ href, name, desc, slug, category, tags }: { h
       <Link
         href={href}
         prefetch={false}
-        className="tool-card group relative flex h-full items-start gap-3.5 rounded-2xl border border-border bg-surface-card p-4 shadow-xs transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-px focus-visible:shadow-focus focus-visible:outline-none active:translate-y-0 active:scale-[0.99] motion-reduce:hover:translate-y-0"
+        className="tool-card group tcard"
       >
         <ToolIcon slug={slug} category={category} className="tool-card-icon" />
         <span className="min-w-0 flex-1 pe-6">
-          <span className="block truncate text-sm font-semibold text-text-primary group-hover:text-brand-primary">{name}</span>
-          <span className="mt-0.5 line-clamp-2 text-[13px] leading-[18px] text-text-secondary">{desc}</span>
+          <span className="tcard-name">{name}</span>
+          <span className="tcard-desc">{desc}</span>
           <ToolAttrBadges runtime={runtime} paid={paid} device={deviceOf(slug)?.d} />
           {tags && tags.length > 0 && (
-            <span className="mt-1.5 flex flex-wrap gap-x-2 gap-y-0.5 text-xs leading-4 text-text-tertiary">
+            <span className="tcard-tags">
               {tags.map((t) => (
                 <span key={t.id} className={t.on ? "font-medium text-brand-primary-ink" : undefined}>
                   #{t.name}

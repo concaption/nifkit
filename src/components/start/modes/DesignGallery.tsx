@@ -136,7 +136,11 @@ function DesignCard({ d, onTry, onUse, onCopy }: { d: Design; onTry: () => void;
 const FRAME = 1280;
 const FONT: Record<string, string | undefined> = { sans: "var(--fx-stack-sans)", serif: "var(--fx-stack-serif)", mono: "var(--fx-stack-mono)", rounded: "var(--fx-stack-rounded)" };
 
-/** A design rendered at 1280 px and scaled to the card: real template, placeholder widgets, its background. */
+/**
+ * A design rendered at 1280 px and scaled to the card: real template, placeholder widgets, its background. Built only
+ * once near the viewport (IntersectionObserver); after that content-visibility lets the browser skip painting and
+ * laying out previews that are scrolled away (the box keeps its size from aspect-ratio, so nothing moves).
+ */
 export function MiniPreview({ d, mode: given }: { d?: Design; mode?: Mode }) {
   const box = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(0);
@@ -171,7 +175,7 @@ export function MiniPreview({ d, mode: given }: { d?: Design; mode?: Mode }) {
   return (
     <div
       ref={box}
-      className={cn("relative aspect-[16/10] w-full overflow-hidden", mode.bg !== "wallpaper" && `start-bg start-bg-${mode.bg === "image" ? "plain" : mode.bg}`, mode.bg === "wallpaper" && !wpBg && "bg-surface-section")}
+      className={cn("relative aspect-[16/10] w-full overflow-hidden [content-visibility:auto]", mode.bg !== "wallpaper" && `start-bg start-bg-${mode.bg === "image" ? "plain" : mode.bg}`, mode.bg === "wallpaper" && !wpBg && "bg-surface-section")}
       style={wpBg ? { background: wpBg.bg } : undefined}
       aria-hidden="true"
     >

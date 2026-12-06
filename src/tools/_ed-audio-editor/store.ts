@@ -19,7 +19,16 @@ function db(): Promise<IDBDatabase> {
         r.result.createObjectStore(META);
         r.result.createObjectStore(SRC);
       };
-      r.onsuccess = () => res(r.result);
+      r.onsuccess = () => {
+        const d = r.result;
+        // Let another tab (or Erase everything) upgrade or delete the database.
+        d.onversionchange = () => {
+          d.close();
+          dbp = null;
+          written.clear();
+        };
+        res(d);
+      };
       r.onerror = () => rej(r.error);
     });
   dbp.catch(() => (dbp = null));

@@ -2,6 +2,8 @@
 // Light on purpose: DocumentTool imports it statically to show the "downloads a font" note.
 // Latin-1-only documents keep pdf-lib's built-in Helvetica and download nothing.
 
+import { staleKeys } from "../../_storage/prune";
+
 export type Family = "base" | "arabic" | "hebrew" | "devanagari" | "bengali" | "gurmukhi" | "gujarati" | "tamil" | "telugu" | "kannada" | "malayalam" | "thai" | "sc" | "jp" | "kr";
 export type Weight = "reg" | "bold";
 
@@ -125,10 +127,17 @@ export async function fetchFont(url: string): Promise<Uint8Array> {
   const buf = await res.arrayBuffer();
   try {
     await c?.put(url, new Response(buf, { headers: { "content-type": "font/ttf" } }));
+    if (c) await pruneFonts(c);
   } catch {
     /* quota: works without the cache */
   }
   return new Uint8Array(buf);
+}
+
+/** Remove fonts of earlier pinned package versions (their URLs differ), so a version bump does not keep two copies. */
+async function pruneFonts(c: Cache) {
+  const keep = (Object.keys(FONTS) as Family[]).flatMap((f) => [fontUrl(f, "reg"), fontUrl(f, "bold")]);
+  for (const url of staleKeys((await c.keys()).map((r) => r.url), keep)) await c.delete(url);
 }
 
 /** Where fonts and the shaper come from. The browser uses the CDN; tests pass local files. */

@@ -14,7 +14,7 @@ import * as Icons from "@/components/icons";
 import type { IconComponent } from "@/components/icons";
 import ToolIcon from "@/components/ToolIcon";
 import { Button } from "@/components/ui/Button";
-import { rememberTool } from "@/components/CommandPalette";
+import { rememberTool } from "@/lib/palette";
 import { useFavourites } from "@/lib/favourites";
 import { CATEGORY_STYLE } from "@/lib/categories";
 import type { Category } from "@/lib/tools";

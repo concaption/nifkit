@@ -9,7 +9,15 @@ function open(): Promise<IDBDatabase> {
     dbp = new Promise((res, rej) => {
       const r = indexedDB.open(DB, 1);
       r.onupgradeneeded = () => r.result.createObjectStore(STORE);
-      r.onsuccess = () => res(r.result);
+      r.onsuccess = () => {
+        const d = r.result;
+        // Let another tab (or Erase everything) upgrade or delete the database.
+        d.onversionchange = () => {
+          d.close();
+          dbp = null;
+        };
+        res(d);
+      };
       r.onerror = () => rej(r.error);
       r.onblocked = () => rej(new Error("blocked"));
     });
@@ -48,3 +56,5 @@ export async function save(key: string, value: unknown): Promise<boolean> {
 export const HISTORY_CAP = 200;
 /** Response bodies larger than this are not kept in history. */
 export const HISTORY_BODY_MAX = 1024 * 1024;
+/** Total response bytes kept across the whole history; older entries beyond it keep only status, size and timing. */
+export const HISTORY_BYTES_MAX = 24 * 1024 * 1024;

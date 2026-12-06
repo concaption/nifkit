@@ -5,16 +5,18 @@ import { faqNode, jsonLd, orgNode, seo, websiteNode } from "@/lib/seo";
 import { CATEGORIES, TOOLS, toolsIn } from "@/lib/tools";
 import { SITE } from "@/lib/site";
 import ToolDirectory from "@/components/ToolDirectory";
+import { cardUiOf } from "@/components/StaticToolBits";
 import TagChip from "@/components/TagChip";
 import CategoryCard from "@/components/CategoryCard";
-import FeaturedToolCard from "@/components/FeaturedToolCard";
+import { categoryArtKeys } from "@/components/CategoryArt";
+import FeaturedToolCard, { featuredIconKeys } from "@/components/FeaturedToolCard";
 import Faq from "@/components/Faq";
 import SponsorCard, { sponsorUi } from "@/components/SponsorCard";
 import { SPONSORS } from "@/lib/sponsors";
 import HeroSearch from "@/components/home/HeroSearch";
 import PasteAnything from "@/components/home/PasteAnything";
 import HomeShelf from "@/components/home/HomeShelf";
-import StartFromTask from "@/components/home/StartFromTask";
+import StartFromTask, { startTaskIconKeys } from "@/components/home/StartFromTask";
 import { Gift, Github, Lock, UserX } from "@/components/icons";
 import { POPULAR_TAGS, tagCount, tagName } from "@/lib/tags";
 import { buildDirectory } from "@/lib/directory";
@@ -123,7 +125,7 @@ export default async function Home({ params }: P) {
         <div className="stagger grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {POPULAR.map((t) => {
             const tm = toolMsg(m, t.slug);
-            return <FeaturedToolCard key={t.slug} href={`/${locale}/${t.slug}/`} name={tm.name} desc={tm.desc} slug={t.slug} category={t.category} />;
+            return <FeaturedToolCard key={t.slug} href={`/${locale}/${t.slug}/`} name={tm.name} desc={tm.desc} slug={t.slug} category={t.category} sprite />;
           })}
         </div>
       </section>
@@ -156,7 +158,7 @@ export default async function Home({ params }: P) {
         </h2>
         <div className="stagger grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CATEGORIES.map((c) => (
-            <CategoryCard key={c} href={`/${locale}/c/${c}/`} category={c} name={m.categories[c].name} desc={m.categories[c].desc} count={m.ui.toolsCount.replace("{count}", String(toolsIn(c).length))} />
+            <CategoryCard key={c} href={`/${locale}/c/${c}/`} category={c} name={m.categories[c].name} desc={m.categories[c].desc} count={m.ui.toolsCount.replace("{count}", String(toolsIn(c).length))} sprite />
           ))}
         </div>
       </section>
@@ -165,7 +167,7 @@ export default async function Home({ params }: P) {
         <h2 id="all-tools" className="mb-1 text-lg font-semibold text-text-primary">
           {m.ui.allTools}
         </h2>
-        <ToolDirectory groups={groups} tagNames={tagNames} ui={m.ui} locale={locale} />
+        <ToolDirectory groups={groups} tagNames={tagNames} ui={m.ui} cardUi={cardUiOf(m)} locale={locale} iconKeys={[...CATEGORIES.flatMap((c) => categoryArtKeys(c)), ...POPULAR.flatMap((t) => featuredIconKeys(t.slug, t.category)), ...startTaskIconKeys()]} />
       </section>
 
       <Faq title={m.ui.faqTitle} items={faq} id="home-faq" />

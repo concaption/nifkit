@@ -2,6 +2,8 @@
 // Command palette: Cmd/Ctrl+K or "/" opens one search over tools, bookmarks, categories, tags, pages,
 // languages and quick actions. Filter chips (Tab cycles them) narrow it; "#" searches tags, ">" pages and actions.
 // The index (/<locale>/search.json) is fetched on first open so it never weighs on page loads.
+// This module is the dialog only and is loaded on first use (or when the browser is idle) by PaletteTrigger, which
+// draws the header button and catches the shortcuts until it is here. Shared helpers live in lib/palette.ts.
 import { intlLocale } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
@@ -14,15 +16,15 @@ import VoiceSearch from "@/components/VoiceSearch";
 import { LOCALES, type Locale } from "@/lib/i18n";
 import { useFavourites } from "@/lib/favourites";
 import { useBookmarks } from "@/lib/bookmarks";
-import type { Messages } from "@/lib/messages";
 import { CATEGORIES, TOOLS, type Category } from "@/lib/tools";
 import { cn } from "@/lib/utils";
-import { normalize, prepare, prepareIndex as prepareSearchIndex, search, type SearchIndexData } from "@/lib/search";
+import { normalize, prepare, search } from "@/lib/search";
 import { getPrefs } from "@/lib/prefs";
-import { pairEntryHref, type PairEntry } from "@/lib/pair-index";
+import { pairEntryHref } from "@/lib/pair-index";
+import { loadIndex, OPEN_EVENT, readRecentTools as readRecent, rememberTool, type OpenDetail, type SearchIndex as Index } from "@/lib/palette";
+import { prepareIndex } from "@/lib/palette-index";
+import type { PaletteUi } from "@/lib/palette-ui";
 
-// tools: [slug, category, name, desc, English name, tag indexes into `tags`, keywords?] (see search.json/route.ts).
-type Index = { tools: [string, Category, string, string, string, number[]?, string?][]; categories: [Category, string, string?, number?][]; tags?: [string, string, string, number?][]; pairs?: PairEntry[] };
 type Kind = "tool" | "pair" | "cat" | "tag" | "bookmark" | "page" | "lang" | "action" | "query" | "more";
 // `base` (pairs): the converter a unit-pair page presets; its icon is shown and it is what "recent tools" remembers.
 type Item = { kind: Kind; slug: string; category: Category; name: string; desc?: string; href: string; external?: boolean; run?: () => void; base?: string; nested?: boolean };
@@ -44,50 +46,7 @@ const PAGES: [string, string, string][] = [
   ["sitemap", "sitemap", "sitemap site map all tools list index every tool page directory"],
 ];
 
-const RECENT_KEY = "toolkit:recent";
 const QUERIES_KEY = "toolkit:recent-queries";
-const indexCache = new Map<string, Promise<Index>>();
-export type { Index as SearchIndex };
-/** The locale's search index (static JSON), fetched once and shared by the palette and the home shelf. */
-export function loadIndex(locale: string): Promise<Index> {
-  let p = indexCache.get(locale);
-  if (!p) {
-    p = fetch(`/${locale}/search.json`).then((r) => r.json() as Promise<Index>);
-    p.catch(() => indexCache.delete(locale));
-    indexCache.set(locale, p);
-  }
-  return p;
-}
-/** Turn the search index into the ranked engine the palette uses (shared with the Start page and 404 search). */
-export function prepareIndex(index: Index) {
-  const p = prepareSearchIndex<Category>(index as unknown as SearchIndexData);
-  return { ...p, cats: index.categories, tags: index.tags ?? [] };
-}
-export type PreparedIndex = ReturnType<typeof prepareIndex>;
-const OPEN_EVENT = "toolkit:cmdk";
-/** Open the command palette from anywhere (e.g. the home hero search). */
-export const openPalette = (opts?: { voice?: boolean; tags?: string[] }) => window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: opts ?? {} }));
-export function readRecentTools(): string[] {
-  return readRecent();
-}
-const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
-
-/** Remember a tool visit (called from tool pages). */
-export function rememberTool(slug: string) {
-  if (!getPrefs().recentTools) return;
-  try {
-    const list = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]") as string[];
-    localStorage.setItem(RECENT_KEY, JSON.stringify([slug, ...list.filter((s) => s !== slug)].slice(0, 6)));
-  } catch {}
-}
-function readRecent(): string[] {
-  try {
-    const v = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
-    return Array.isArray(v) ? v.filter((s) => typeof s === "string") : [];
-  } catch {
-    return [];
-  }
-}
 
 /** Past searches (this device only, never sent anywhere). Same "recent tools" preference gates them. */
 function readQueries(): string[] {
@@ -155,7 +114,8 @@ function applyTheme(m: "system" | "light" | "dark") {
 // The first tool of each category is its most popular one.
 const POPULAR = CATEGORIES.map((c) => TOOLS.find((t) => t.category === c)!.slug).slice(0, 8);
 
-export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Messages["ui"] }) {
+/** `initial`: open right away with these options (the trigger loaded this module because someone asked for it). */
+export default function CommandPalette({ locale, ui, initial }: { locale: Locale; ui: PaletteUi; initial?: OpenDetail | null }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState<Index | null>(null);
@@ -166,7 +126,6 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
   const [active, setActive] = useState(0);
   const [recent, setRecent] = useState<string[]>([]);
   const [queries, setQueries] = useState<string[]>([]);
-  const [mac, setMac] = useState(true);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -174,11 +133,9 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
   const uiText = ui as unknown as Record<string, string>;
   const tx = (key: string, fallback: string) => uiText[key] || fallback;
 
-  useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)), []);
-
   const [voice, setVoice] = useState(false);
-  const show = useCallback((e?: Event) => {
-    const detail = (e as CustomEvent<{ voice?: boolean; tags?: string[] }> | undefined)?.detail;
+  const show = useCallback((e?: Event | OpenDetail) => {
+    const detail = e instanceof Event ? (e as CustomEvent<OpenDetail>).detail : e;
     setVoice(!!detail?.voice);
     opener.current = document.activeElement as HTMLElement | null;
     setRecent(readRecent());
@@ -193,6 +150,9 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
     setOpen(false);
     opener.current?.focus?.();
   }, []);
+  useEffect(() => {
+    if (initial) show(initial);
+  }, [initial, show]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -514,18 +474,6 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
   let i = -1;
   return (
     <>
-      <button
-        type="button"
-        onClick={() => show()}
-        aria-haspopup="dialog"
-        aria-keyshortcuts="Meta+K Control+K /"
-        aria-label={ui.cmdSearch}
-        className="flex h-9 items-center gap-2 rounded-xl border border-border bg-surface-card px-2.5 text-sm text-text-tertiary shadow-xs transition-colors hover:border-border-hover hover:text-text-secondary focus-visible:shadow-focus focus-visible:outline-none touch:h-11 max-sm:w-9 max-sm:justify-center max-sm:px-0 max-sm:touch:w-11 sm:w-56 lg:w-64"
-      >
-        <Search size={16} aria-hidden="true" />
-        <span className="hidden flex-1 truncate text-start sm:inline">{ui.cmdSearch}</span>
-        <Kbd className="hidden sm:inline-flex">{mac ? "⌘K" : "Ctrl K"}</Kbd>
-      </button>
       {open &&
         createPortal(
           <div className="animate-fade-in fixed inset-0 z-50 flex items-start justify-center bg-black/40 px-3 pt-[10vh] backdrop-blur-[2px] sm:px-4" onMouseDown={(e) => e.target === e.currentTarget && close()}>
@@ -742,10 +690,4 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
         )}
     </>
   );
-}
-
-/** Drop on a tool page so it shows under "Recent" in the palette. */
-export function RememberVisit({ slug }: { slug: string }) {
-  useEffect(() => rememberTool(slug), [slug]);
-  return null;
 }

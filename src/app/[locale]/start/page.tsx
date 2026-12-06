@@ -3,6 +3,7 @@ import { LOCALE_CODES, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
 import { ogImage, noindex, seo } from "@/lib/seo";
 import StartPage from "@/components/start/StartPage";
+import "./start.css";
 
 type P = { params: Promise<{ locale: string }> };
 

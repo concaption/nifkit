@@ -19,6 +19,7 @@ import { THEMES } from "./_notepad/themes";
 import { ago, countWords, emptyTrash, loadNotes, loadOpts, newNote, recordVersion, saveNotes, saveOpts, titleOf, trashNote, untrash, type Note, type Opts, type Version } from "./_notepad/store";
 import { cn } from "@/lib/utils";
 import { intlLocale } from "@/lib/i18n";
+import "./_notepad/notepad.css";
 
 const SIZE = { s: "text-[15px] leading-7", m: "text-[16.5px] leading-[1.75]", l: "text-[19px] leading-[1.8]" };
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Clock, Star } from "@/components/icons";
 import ToolIcon from "@/components/ToolIcon";
-import { readRecentTools } from "@/components/CommandPalette";
+import { readRecentTools } from "@/lib/palette";
 import { usePrefs } from "@/lib/prefs";
 import { useFavourites } from "@/lib/favourites";
 import { cn } from "@/lib/utils";

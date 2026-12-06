@@ -6,6 +6,7 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import type { Effect } from "@/lib/start-wp";
+import { useReducedMotion } from "@/lib/start-time";
 
 type P = { x: number; y: number; r: number; vx: number; vy: number; a: number; s: number; k: number; c: string };
 
@@ -17,6 +18,8 @@ const SHAPES_DARK = ["#b9a6ff", "#ff9b9b", "#8fd0ff", "#7ee2a8", "#ffd27a"];
 
 export default function Effects({ kind, dark }: { kind: Effect; dark: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  // Live: turning on "reduce motion" in the system stops the loop at once, turning it off starts it again.
+  const reduced = useReducedMotion();
   // The body paints the page colour; step it aside (globals.css) so the canvas behind the content shows.
   useEffect(() => {
     if (kind === "none") return;
@@ -28,7 +31,7 @@ export default function Effects({ kind, dark }: { kind: Effect; dark: boolean })
   }, [kind]);
   useEffect(() => {
     const cv = ref.current;
-    if (!cv || kind === "none" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!cv || kind === "none" || reduced) return;
     const g = cv.getContext("2d");
     if (!g) return;
     let w = 0;
@@ -244,6 +247,7 @@ export default function Effects({ kind, dark }: { kind: Effect; dark: boolean })
     let last = 0;
     const frame = (t: number) => {
       raf = requestAnimationFrame(frame);
+      if (document.hidden) return stop(); // belt and braces: never keep a loop alive in a background tab
       if (t - last < 32) return; // about 30 fps
       const dt = last ? Math.min(0.1, (t - last) / 1000) : 0.033;
       last = t;
@@ -270,7 +274,7 @@ export default function Effects({ kind, dark }: { kind: Effect; dark: boolean })
         p.y = (p.y / (oh || 1)) * h;
       }
     };
-    start();
+    if (!document.hidden) start();
     document.addEventListener("visibilitychange", vis);
     window.addEventListener("resize", onResize);
     return () => {
@@ -278,8 +282,10 @@ export default function Effects({ kind, dark }: { kind: Effect; dark: boolean })
       document.removeEventListener("visibilitychange", vis);
       window.removeEventListener("resize", onResize);
       g.clearRect(0, 0, w, h);
+      ps.length = 0;
+      glow = null;
     };
-  }, [kind, dark]);
+  }, [kind, dark, reduced]);
   if (kind === "none") return null;
   // Above the background layer (-z-10), below the page content.
   return createPortal(<canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-[5] h-full w-full" />, document.body);

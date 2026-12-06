@@ -26,7 +26,7 @@ async function run<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRe
       const req = fn(tx.objectStore(STORE));
       req.onsuccess = () => res(req.result ?? null);
       req.onerror = () => res(null);
-      tx.oncomplete = () => db.close();
+      tx.oncomplete = tx.onabort = () => db.close();
     });
   } catch {
     return null;

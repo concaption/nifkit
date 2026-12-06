@@ -11,6 +11,8 @@
 // Offline: engine files are kept in Cache Storage ("nifkit-tex-engines"); every TeX Live answer (file or "not found")
 // is kept in IndexedDB ("nifkit-texlive") by the worker itself and preloaded into the worker when it starts, so a
 // document that compiled once compiles again with the network off. This does not depend on the site's service worker.
+import { staleKeys } from "../_storage/prune";
+
 export const ENGINE_COMMIT = "34edceddc82a8ff0a592ab62bebf060810b8302d";
 export const TEXLYRE_COMMIT = "870994cbea1a1281f02cf202344ef961312be599";
 const PDFTEX_SOURCES = [
@@ -82,6 +84,17 @@ async function engineCache(): Promise<Cache | null> {
   }
 }
 
+/** Drop engine files of earlier pinned commits (their URLs differ), so an engine update does not keep two copies. */
+async function pruneEngineCache(cache: Cache) {
+  try {
+    const keep = Object.values(PARTS).flatMap((p) => [p.sources[0] + p.js, p.sources[0] + p.wasm]);
+    const have = (await cache.keys()).map((r) => r.url);
+    for (const url of staleKeys(have, keep)) await cache.delete(url);
+  } catch {
+    // ignore
+  }
+}
+
 /** One engine file: from Cache Storage when we have it, otherwise downloaded (with progress) and kept. */
 async function fetchAsset(sources: string[], name: string, onBytes: (n: number) => void) {
   const cache = await engineCache();
@@ -103,7 +116,7 @@ async function fetchAsset(sources: string[], name: string, onBytes: (n: number) 
   for (const base of sources) {
     try {
       const buf = await fetchWithProgress(base + name, onBytes);
-      if (cache) void cache.put(key, new Response(buf.slice(0))).catch(() => undefined);
+      if (cache) void cache.put(key, new Response(buf.slice(0))).then(() => pruneEngineCache(cache), () => undefined);
       return buf;
     } catch (e) {
       last = e;
@@ -116,7 +129,7 @@ async function fetchAsset(sources: string[], name: string, onBytes: (n: number) 
 // answers from memory (preloaded from IndexedDB) and records every new answer to IndexedDB.
 const PRELUDE = String.raw`(function(){
 var DBN="nifkit-texlive",ST="files",mem=new Map(),dbp=null,RX=self.XMLHttpRequest;
-function db(){if(!dbp)dbp=new Promise(function(res,rej){var r=indexedDB.open(DBN,1);r.onupgradeneeded=function(){r.result.createObjectStore(ST)};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}});return dbp}
+function db(){if(!dbp)dbp=new Promise(function(res,rej){var r=indexedDB.open(DBN,1);r.onupgradeneeded=function(){r.result.createObjectStore(ST)};r.onsuccess=function(){var d=r.result;d.onversionchange=function(){d.close();dbp=null};res(d)};r.onerror=function(){dbp=null;rej(r.error)}});return dbp}
 function keyOf(u){var i=u.indexOf("://");if(i<0)return u;var p=u.indexOf("/",i+3);return p<0?u:u.slice(p+1)}
 var pend=0,flushers=[];function done(){pend--;if(pend<=0){pend=0;var f=flushers;flushers=[];f.forEach(function(x){x()})}}
 function save(k,rec){pend++;db().then(function(d){var tx=d.transaction(ST,"readwrite");tx.objectStore(ST).put(rec,k);tx.oncomplete=tx.onerror=tx.onabort=done}).catch(done)}
@@ -321,7 +334,10 @@ function texDb(): Promise<IDBDatabase> {
   return new Promise((res, rej) => {
     const r = indexedDB.open("nifkit-texlive", 1);
     r.onupgradeneeded = () => r.result.createObjectStore("files");
-    r.onsuccess = () => res(r.result);
+    r.onsuccess = () => {
+      r.result.onversionchange = () => r.result.close();
+      res(r.result);
+    };
     r.onerror = () => rej(r.error);
   });
 }

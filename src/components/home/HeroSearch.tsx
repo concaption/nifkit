@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Mic, Search } from "@/components/icons";
-import { openPalette } from "@/components/CommandPalette";
+import { openPalette } from "@/lib/palette";
 import { voiceSupported } from "@/lib/voice";
 
 /** Big search field in the home hero. It opens the command palette, which has the full search engine. The mic opens it listening. */

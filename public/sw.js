@@ -5,6 +5,9 @@
 //   whose code is cached. The shell is saved in the background on the first visit.
 // - Offline mode (Settings): downloads every asset listed in /offline.json so all tools work offline, keeps
 //   them in sync with new deploys, and prunes old build files.
+// - Housekeeping keeps the caches bounded for regular visitors: saved pages are capped (most recently fetched kept,
+//   plus open tabs and offline mode's essentials), RSC payloads are saved under one key per page (no ?_rsc= copies),
+//   cross-origin files are capped, and build files no longer in the current build are dropped (via /offline.json).
 // Bump VERSION to drop the static and page caches on the next visit (offline mode settings are kept).
 const VERSION = "v5";
 const STATIC = `static-${VERSION}`;
@@ -14,6 +17,10 @@ const CONFIG = "/__offline/config";
 const PRECACHE = ["/icons/icon-192.png", "/icons/icon-512.png", "/icon.svg"];
 const LOCALES = ["en", "ar", "bho", "de", "es", "fr", "hi", "ja", "kn", "ko", "mai", "pl", "pt", "skr", "ta", "te", "ur", "vi", "zh"];
 const CHECK_EVERY = 60 * 60 * 1000; // look for a new deploy at most hourly
+const MAX_PAGES = 120; // saved pages and RSC payloads outside offline mode's essentials
+const MAX_FOREIGN = 40; // cross-origin files (pinned CDN packages) in the static cache
+const MAX_BUILD_FILES = 300; // /_next/static files before an out-of-mode visitor's cache is checked against the build
+const PRUNE_EVERY = 6 * 60 * 60 * 1000;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(STATIC).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
@@ -50,14 +57,25 @@ async function cacheFirst(req) {
   const hit = await caches.match(req);
   if (hit) return hit;
   const res = await fetch(req);
-  if (res.ok || res.type === "opaque") (await caches.open(STATIC)).put(req, res.clone());
+  // Opaque responses count as several MB each against the storage quota and cannot be checked: only cross-origin
+  // pinned packages get here, and those are capped by trimStatic().
+  if (res.ok || res.type === "opaque") {
+    (await caches.open(STATIC)).put(req, res.clone()).then(() => url(req).origin !== location.origin && scheduleTrim()).catch(() => {});
+  }
   return res;
 }
+
+const url = (r) => new URL(typeof r === "string" ? r : r.url, location.origin);
+/** One cache key per page: the RSC payload query (?_rsc=...) changes per navigation but not the file. */
+const pageKey = (req) => {
+  const u = url(req);
+  return u.origin + u.pathname;
+};
 
 async function networkFirst(req, wait = 4000) {
   const cache = await caches.open(PAGES);
   const net = fetch(req).then((res) => {
-    if (res.ok) cache.put(req, res.clone());
+    if (res.ok) cache.put(pageKey(req), res.clone()).then(scheduleTrim, () => {});
     return res;
   });
   try {
@@ -120,6 +138,92 @@ self.addEventListener("fetch", (e) => {
     if (req.mode === "navigate") e.waitUntil(saveShell(langOf(req.url)));
   }
 });
+
+// ---- housekeeping ---------------------------------------------------------------------------------------
+/**
+ * Which saved pages to drop: everything past the newest `max`, except the kept paths. `paths` is in cache order,
+ * oldest first (a re-saved page moves to the end, so this is least recently fetched first).
+ */
+function pagesToDrop(paths, keep, max) {
+  const candidates = paths.filter((p) => !keep.has(p));
+  return candidates.slice(0, Math.max(0, candidates.length - max));
+}
+/** Cross-origin entries past the newest `max` (cache order, oldest first). */
+function foreignToDrop(urls, origin, max) {
+  const foreign = urls.filter((u) => new URL(u).origin !== origin);
+  return foreign.slice(0, Math.max(0, foreign.length - max));
+}
+/** Build files not in the current build's asset list. Other static files (icons, workers, wasm, sounds) are kept. */
+function buildFilesToDrop(paths, assets) {
+  return paths.filter((p) => p.startsWith("/_next/static/") && !assets.has(p));
+}
+
+function essentials(cfg) {
+  const keep = new Set();
+  for (const l of cfg.enabled ? cfg.locales || [] : []) for (const p of [`/${l}/`, `/${l}/offline/`, `/${l}/start/`, `/${l}/bookmarks/`, `/${l}/search.json`]) keep.add(p);
+  // Every language's offline shell that was saved (saveShell) stays, it is the fallback for unsaved pages.
+  for (const l of LOCALES) keep.add(`/${l}/offline/`);
+  return keep;
+}
+
+let trimTimer = 0;
+function scheduleTrim() {
+  if (trimTimer) return;
+  trimTimer = setTimeout(() => {
+    trimTimer = 0;
+    trimPages().catch(() => {});
+    trimStatic().catch(() => {});
+  }, 5000);
+}
+
+async function trimPages() {
+  const cfg = await readConfig();
+  const cache = await caches.open(PAGES);
+  const reqs = await cache.keys();
+  const keep = essentials(cfg);
+  // Pages open in a tab stay, with their RSC payloads.
+  for (const c of await self.clients.matchAll({ type: "window" })) {
+    const p = url(c.url).pathname;
+    keep.add(p);
+    keep.add(p + "index.txt");
+  }
+  // Unique paths in cache order, each at its most recent position.
+  const order = new Map();
+  for (const r of reqs) {
+    const p = url(r).pathname;
+    order.delete(p);
+    order.set(p, 1);
+  }
+  // In offline mode the tool string packs are part of the download and stay.
+  const paths = [...order.keys()].filter((p) => !(cfg.enabled && p.includes("/strings/")));
+  const drop = new Set(pagesToDrop(paths, keep, MAX_PAGES));
+  // Old ?_rsc= copies saved before pageKey(): one per page is enough.
+  const seen = new Set();
+  for (let i = reqs.length - 1; i >= 0; i--) {
+    const u = url(reqs[i]);
+    if (u.search && seen.has(u.pathname)) await cache.delete(reqs[i]);
+    else if (drop.has(u.pathname)) await cache.delete(reqs[i]);
+    seen.add(u.pathname);
+  }
+}
+
+async function trimStatic() {
+  const cache = await caches.open(STATIC);
+  const reqs = await cache.keys();
+  for (const u of foreignToDrop(reqs.map((r) => r.url), location.origin, MAX_FOREIGN)) await cache.delete(u);
+}
+
+/** Out of offline mode, drop build files of older deploys once enough have piled up (offline mode's sync does its own). */
+async function pruneBuildFiles(cfg) {
+  if (cfg.enabled || syncing || Date.now() - (cfg.pruned || 0) < PRUNE_EVERY) return;
+  const statics = await caches.open(STATIC);
+  const reqs = await statics.keys();
+  const paths = reqs.map((r) => url(r).pathname);
+  await writeConfig({ ...cfg, pruned: Date.now() });
+  if (paths.filter((p) => p.startsWith("/_next/static/")).length <= MAX_BUILD_FILES) return;
+  const man = await (await fetch("/offline.json", { cache: "no-store" })).json();
+  for (const p of buildFilesToDrop(paths, new Set(man.assets))) await statics.delete(p);
+}
 
 // ---- offline mode ---------------------------------------------------------------------------------------
 // Config lives in its own cache so a VERSION bump keeps the user's choice.
@@ -225,7 +329,7 @@ self.addEventListener("message", (e) => {
   if (d.type === "offline-disable") {
     e.waitUntil(
       (async () => {
-        await writeConfig({ enabled: false, video: false, locales: [], v: "", checked: 0 });
+        await writeConfig({ enabled: false, video: false, locales: [], v: "", checked: 0, pruned: 0 });
         state = { busy: false, done: 0, total: 0, error: "" };
         await broadcast();
       })(),
@@ -236,7 +340,9 @@ self.addEventListener("message", (e) => {
     e.waitUntil(
       (async () => {
         const cfg = await readConfig();
-        if (!cfg.enabled || syncing || Date.now() - (cfg.checked || 0) < CHECK_EVERY) return;
+        scheduleTrim();
+        if (!cfg.enabled) return pruneBuildFiles(cfg).catch(() => {});
+        if (syncing || Date.now() - (cfg.checked || 0) < CHECK_EVERY) return;
         const locales = d.locale && !cfg.locales.includes(d.locale) ? [...cfg.locales, d.locale] : cfg.locales;
         if (locales !== cfg.locales) await writeConfig({ ...cfg, locales });
         await runSync({ ...cfg, locales });

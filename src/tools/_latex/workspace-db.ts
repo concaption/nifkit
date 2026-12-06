@@ -19,7 +19,15 @@ function open(): Promise<IDBDatabase> {
         r.result.createObjectStore("meta", { keyPath: "id" });
         r.result.createObjectStore("data", { keyPath: "id" });
       };
-      r.onsuccess = () => res(r.result);
+      r.onsuccess = () => {
+        const db = r.result;
+        // Another tab (or Settings > Erase everything) wants to upgrade or delete the database: let it.
+        db.onversionchange = () => {
+          db.close();
+          dbp = null;
+        };
+        res(db);
+      };
       r.onerror = () => {
         dbp = null;
         rej(r.error);

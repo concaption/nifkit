@@ -7,9 +7,9 @@ import { createPortal } from "react-dom";
 import { FileImport, Paste, Upload } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import Modal from "@/components/Modal";
-import ToolCard from "@/components/ToolCard";
-import { loadIndex, type SearchIndex } from "@/components/CommandPalette";
-import { detectText, setHandoff, textAsFile, toolsForFiles, toolsForText, type TextKind } from "@/lib/handoff";
+import type ToolCardType from "@/components/ToolCard";
+import { loadIndex, type SearchIndex } from "@/lib/palette";
+import type { TextKind } from "@/lib/handoff";
 import { track } from "@/lib/analytics";
 import type { Category } from "@/lib/tools";
 
@@ -40,6 +40,13 @@ const SHOWN = 12;
 const fmtSize = (n: number) => `\u2066${n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(n < 10240 ? 1 : 0)} KB` : `${(n / 1048576).toFixed(1)} MB`}\u2069`;
 const extOf = (f: File) => (/\.([a-z0-9]{1,8})$/i.exec(f.name)?.[1] ?? f.type.split("/")[1] ?? "").toUpperCase();
 const typingIn = (el: EventTarget | null) => !!(el as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable=true]");
+// Input detection (lib/handoff.ts, with the format map and tool registry) and the result card are fetched on the
+// first paste, drop or drag, not with the home page.
+type Handoff = typeof import("@/lib/handoff");
+let handoffMod: Promise<Handoff> | null = null;
+const loadHandoff = () => (handoffMod ??= import("@/lib/handoff"));
+let cardMod: Promise<typeof ToolCardType> | null = null;
+const loadCard = () => (cardMod ??= import("@/components/ToolCard").then((m) => m.default));
 const hasFiles = (e: DragEvent) => !!e.dataTransfer && [...e.dataTransfer.types].includes("Files");
 
 export default function PasteAnything({ locale, ui }: { locale: string; ui: PasteUi }) {
@@ -48,6 +55,8 @@ export default function PasteAnything({ locale, ui }: { locale: string; ui: Past
   const [dragging, setDragging] = useState(false);
   const [note, setNote] = useState("");
   const [index, setIndex] = useState<SearchIndex | null>(null);
+  const [ToolCard, setToolCard] = useState<typeof ToolCardType | null>(null);
+  const handoff = useRef<Handoff | null>(null);
   const [touch, setTouch] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
   const depth = useRef(0);
@@ -59,7 +68,12 @@ export default function PasteAnything({ locale, ui }: { locale: string; ui: Past
       setFound(f);
       setAll(false);
       setNote("");
-      loadIndex(locale).then(setIndex).catch(() => {});
+      Promise.all([loadIndex(locale), loadCard()])
+        .then(([ix, card]) => {
+          setToolCard(() => card);
+          setIndex(ix);
+        })
+        .catch(() => {});
       // Only the kind of input is counted, never names, contents or sizes.
       track("Paste Anything", { source, input: f.kind === "files" ? extOf(f.files[0]).toLowerCase() || "file" : f.kinds[0], matches: f.slugs.length });
     },
@@ -68,18 +82,28 @@ export default function PasteAnything({ locale, ui }: { locale: string; ui: Past
   const takeFiles = useCallback(
     (files: File[], source: string) => {
       if (!files.length) return;
-      const { specific, generic } = toolsForFiles(files);
-      show({ kind: "files", files, slugs: specific, generic }, source);
+      loadHandoff()
+        .then((h) => {
+          handoff.current = h;
+          const { specific, generic } = h.toolsForFiles(files);
+          show({ kind: "files", files, slugs: specific, generic }, source);
+        })
+        .catch(() => {});
     },
     [show],
   );
   const takeText = useCallback(
     (text: string, source: string) => {
       if (!text.trim()) return;
-      const asFile = textAsFile(text);
-      if (asFile) return takeFiles([asFile], source);
-      const kinds = detectText(text);
-      show({ kind: "text", text, kinds, slugs: toolsForText(kinds) }, source);
+      loadHandoff()
+        .then((h) => {
+          handoff.current = h;
+          const asFile = h.textAsFile(text);
+          if (asFile) return takeFiles([asFile], source);
+          const kinds = h.detectText(text);
+          show({ kind: "text", text, kinds, slugs: h.toolsForText(kinds) }, source);
+        })
+        .catch(() => {});
     },
     [show, takeFiles],
   );
@@ -111,6 +135,8 @@ export default function PasteAnything({ locale, ui }: { locale: string; ui: Past
       depth.current++;
       setDragging(true);
       loadIndex(locale).then(setIndex).catch(() => {});
+      loadCard().then((c) => setToolCard(() => c)).catch(() => {});
+      loadHandoff().catch(() => {});
     };
     const over = (e: DragEvent) => {
       if (hasFiles(e) || e.dataTransfer?.types.includes("text/plain")) e.preventDefault();
@@ -175,13 +201,13 @@ export default function PasteAnything({ locale, ui }: { locale: string; ui: Past
   const tools = index ? new Map(index.tools.map(([slug, category, name, desc]) => [slug, { category, name, desc }])) : null;
   const card = (slug: string) => {
     const t = tools?.get(slug);
-    if (!t) return null;
+    if (!t || !ToolCard) return null;
     return (
       <div
         key={slug}
         onClickCapture={() => {
           if (!found) return;
-          setHandoff(found.kind === "files" ? { slug, files: found.files } : { slug, text: found.text });
+          handoff.current?.setHandoff(found.kind === "files" ? { slug, files: found.files } : { slug, text: found.text });
           track("Paste Anything Pick", { tool: slug });
         }}
       >
@@ -248,7 +274,7 @@ export default function PasteAnything({ locale, ui }: { locale: string; ui: Past
         {!slugs.length && !(found?.kind === "files" && found.generic.length) ? (
           <p className="py-6 text-center text-sm text-text-secondary">{ui.none}</p>
         ) : (
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">{index ? shown.map(card) : skeleton(Math.min(shown.length || 2, 6))}</div>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">{index && ToolCard ? shown.map(card) : skeleton(Math.min(shown.length || 2, 6))}</div>
         )}
         {index && slugs.length > SHOWN && !all && (
           <div className="mt-3 flex justify-center">

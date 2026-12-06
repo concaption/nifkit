@@ -1,7 +1,8 @@
 "use client";
 // Greeting + clock in three styles: digital, analog (SVG) and flip (CSS cards).
 import { intlLocale } from "@/lib/i18n";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
+import { dtf, useNow } from "@/lib/start-time";
 import type { StartPrefs } from "@/lib/start";
 import type { ClockStyle } from "@/lib/focus/modes";
 import { cn } from "@/lib/utils";
@@ -13,17 +14,15 @@ type P = { locale: string; ui: Ui; name: string; hour: StartPrefs["clock"]; onIm
 
 export default function Greeting({ locale, ui, name, hour, onImage, compact, style, still, size: sizeProp, align = "center" }: P) {
   const size: ClockSize = sizeProp ?? (compact ? "s" : "m");
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const t = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(t);
-  }, []);
+  // Only the analog face shows seconds; the other styles change once a minute, so they render once a minute.
+  // Paused while the tab is hidden and re-synced on return (src/lib/start-time.ts).
+  const now = useNow(style === "analog" && !still ? 1000 : 60_000);
   const h = now.getHours();
   const base = h < 5 ? ui.startGoodNight : h < 12 ? ui.startGoodMorning : h < 18 ? ui.startGoodAfternoon : ui.startGoodEvening;
   const greet = name.trim() ? ui.startGreetName.replace("{greeting}", base).replace("{name}", name.trim()) : base;
   const h12 = hour === "auto" ? undefined : hour === "12";
-  const time = new Intl.DateTimeFormat(intlLocale(locale), { hour: "numeric", minute: "2-digit", ...(h12 === undefined ? {} : { hour12: h12 }) }).format(now);
-  const date = new Intl.DateTimeFormat(intlLocale(locale), { weekday: "long", month: "long", day: "numeric" }).format(now);
+  const time = dtf(intlLocale(locale), { hour: "numeric", minute: "2-digit", ...(h12 === undefined ? {} : { hour12: h12 }) }).format(now);
+  const date = dtf(intlLocale(locale), { weekday: "long", month: "long", day: "numeric" }).format(now);
   return (
     <div className={cn(align === "start" ? "text-start" : "text-center", onImage ? "text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.35)]" : "text-text-primary")}>
       <p className={cn("text-[15px] font-medium", onImage ? "text-white/85" : "text-text-secondary")} dir="auto">
@@ -40,6 +39,7 @@ export default function Greeting({ locale, ui, name, hour, onImage, compact, sty
             size === "s" ? "text-[44px] leading-[52px]" : size === "xl" ? "text-[72px] leading-[80px] @xl:text-[112px] @xl:leading-[116px] @xl:tracking-[-0.03em]" : "text-[64px] leading-[72px] @xl:text-[80px] @xl:leading-[88px]",
           )}
           aria-live="off"
+          data-start-time=""
         >
           {time}
         </p>
@@ -84,7 +84,7 @@ function Analog({ now, size, seconds, label, start }: { now: Date; size: number;
 
 function Flip({ now, locale, h12, size, still, label, start }: { now: Date; locale: string; h12: boolean | undefined; size: ClockSize; still: boolean; label: string; start?: boolean }) {
   const compact = size === "s";
-  const parts = new Intl.DateTimeFormat(intlLocale(locale), { hour: "2-digit", minute: "2-digit", ...(h12 === undefined ? {} : { hour12: h12 }), numberingSystem: "latn" }).formatToParts(now);
+  const parts = dtf(intlLocale(locale), { hour: "2-digit", minute: "2-digit", ...(h12 === undefined ? {} : { hour12: h12 }), numberingSystem: "latn" }).formatToParts(now);
   const hh = parts.find((p) => p.type === "hour")?.value ?? "";
   const mm = parts.find((p) => p.type === "minute")?.value ?? "";
   const ap = parts.find((p) => p.type === "dayPeriod")?.value;

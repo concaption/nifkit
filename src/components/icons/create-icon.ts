@@ -54,7 +54,7 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   color?: string
 }
 
-export type IconComponent = ForwardRefExoticComponent<IconProps & RefAttributes<SVGSVGElement>>
+export type IconComponent = ForwardRefExoticComponent<IconProps & RefAttributes<SVGSVGElement>> & { iconName?: string; glyph?: IconGlyph }
 
 const SCREEN_STROKE = 1.45
 
@@ -78,9 +78,59 @@ const useIconStyle = useSyncStore
   ? () => useSyncStore(subscribeIconStyle, iconStyleSnapshot, iconStyleServerSnapshot)
   : () => null
 
-const isSolid = (g: IconGlyph): g is SolidGlyph => !Array.isArray(g) && 'f' in g
-const isMasked = (g: IconGlyph) =>
+/**
+ * True in the react-server build (server components). Icons drawn there cannot follow the theme's drawing on
+ * their own; callers that want them to (ToolIcon) mark them with data-ssr-icon and IconStyleSync redraws them.
+ */
+export const IN_SERVER_COMPONENT = !useSyncStore
+
+export const isSolid = (g: IconGlyph): g is SolidGlyph => !Array.isArray(g) && 'f' in g
+export const isMasked = (g: IconGlyph) =>
   !Array.isArray(g) && (!isSolid(g) || Boolean((g as SolidGlyph).k?.length || (g as SolidGlyph).kf?.length))
+
+/**
+ * The shapes of one glyph, drawn for a colour and line setting. `id` names the mask for masked glyphs (cut-outs);
+ * callers make it unique. Shared by createIcon and the server sprite (icons/sprite.tsx).
+ */
+export function glyphBody(glyph: IconGlyph, color: string, s: { width: number; effect: string | undefined }, id: string): ReactNode[] {
+  const solid = isSolid(glyph)
+  const masked = isMasked(glyph)
+  let body: ReactNode[]
+  if (solid) {
+    const g = glyph as SolidGlyph
+    const filled = (g.f).map((d, i) => createElement('path', { key: i, d, fill: color, vectorEffect: s.effect }))
+    const holes = [
+      ...(g.k ?? []).map((d, i) => createElement('path', { key: `k${i}`, d, stroke: '#000', strokeWidth: g.kw ? s.width * g.kw : undefined, vectorEffect: s.effect })),
+      ...(g.kf ?? []).map((d, i) => createElement('path', { key: `kf${i}`, d, fill: '#000', stroke: 'none' })),
+    ]
+    body = [
+      ...(masked
+        ? [
+            createElement('mask', { key: 'm', id, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 24, height: 24 },
+              createElement('rect', { width: 24, height: 24, fill: '#fff', stroke: 'none' }), ...holes),
+            createElement('g', { key: 'g', mask: `url(#${id})` }, ...filled),
+          ]
+        : filled),
+      ...paths(g.l ?? [], s.effect).map((el, i) => createElement('g', { key: `l${i}` }, el)),
+    ]
+  } else if (!masked) {
+    body = paths(glyph as readonly string[], s.effect)
+  } else {
+    const g = glyph as Exclude<IconGlyph, readonly string[] | SolidGlyph>
+    const hole = g.cut
+      ? createElement('circle', { cx: g.cut[0], cy: g.cut[1], r: g.cut[2], fill: '#000', stroke: 'none' })
+      : g.cutLine
+        ? createElement('line', { x1: g.cutLine[0], y1: g.cutLine[1], x2: g.cutLine[2], y2: g.cutLine[3], stroke: '#000', strokeWidth: g.cutLine[4], strokeLinecap: 'round' })
+        : null
+    body = [
+      createElement('mask', { key: 'm', id, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 24, height: 24 },
+        createElement('rect', { width: 24, height: 24, fill: '#fff', stroke: 'none' }), hole),
+      createElement('g', { key: 'g', mask: `url(#${id})` }, ...paths(g.p, s.effect)),
+      ...paths(g.b, s.effect).map((el, i) => createElement('g', { key: `b${i}` }, el)),
+    ]
+  }
+  return body
+}
 
 export function createIcon(name: string, defaultGlyph: IconGlyph): IconComponent {
   const base = `fx-icon fx-${name}`
@@ -93,44 +143,10 @@ export function createIcon(name: string, defaultGlyph: IconGlyph): IconComponent
     const uid = useId()
     const styled = useIconStyle()
     const glyph = (styled && styled[name]) || defaultGlyph
-    const solid = isSolid(glyph)
     const masked = isMasked(glyph)
     const id = masked ? `fx-m${uid.replace(/[^a-zA-Z0-9_-]/g, '')}` : ''
     const s = strokeOf(size, strokeWidth, absoluteStrokeWidth)
-    let body: ReactNode[]
-    if (solid) {
-      const g = glyph as SolidGlyph
-      const filled = (g.f).map((d, i) => createElement('path', { key: i, d, fill: color, vectorEffect: s.effect }))
-      const holes = [
-        ...(g.k ?? []).map((d, i) => createElement('path', { key: `k${i}`, d, stroke: '#000', strokeWidth: g.kw ? s.width * g.kw : undefined, vectorEffect: s.effect })),
-        ...(g.kf ?? []).map((d, i) => createElement('path', { key: `kf${i}`, d, fill: '#000', stroke: 'none' })),
-      ]
-      body = [
-        ...(masked
-          ? [
-              createElement('mask', { key: 'm', id, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 24, height: 24 },
-                createElement('rect', { width: 24, height: 24, fill: '#fff', stroke: 'none' }), ...holes),
-              createElement('g', { key: 'g', mask: `url(#${id})` }, ...filled),
-            ]
-          : filled),
-        ...paths(g.l ?? [], s.effect).map((el, i) => createElement('g', { key: `l${i}` }, el)),
-      ]
-    } else if (!masked) {
-      body = paths(glyph as readonly string[], s.effect)
-    } else {
-      const g = glyph as Exclude<IconGlyph, readonly string[] | SolidGlyph>
-      const hole = g.cut
-        ? createElement('circle', { cx: g.cut[0], cy: g.cut[1], r: g.cut[2], fill: '#000', stroke: 'none' })
-        : g.cutLine
-          ? createElement('line', { x1: g.cutLine[0], y1: g.cutLine[1], x2: g.cutLine[2], y2: g.cutLine[3], stroke: '#000', strokeWidth: g.cutLine[4], strokeLinecap: 'round' })
-          : null
-      body = [
-        createElement('mask', { key: 'm', id, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 24, height: 24 },
-          createElement('rect', { width: 24, height: 24, fill: '#fff', stroke: 'none' }), hole),
-        createElement('g', { key: 'g', mask: `url(#${id})` }, ...paths(g.p, s.effect)),
-        ...paths(g.b, s.effect).map((el, i) => createElement('g', { key: `b${i}` }, el)),
-      ]
-    }
+    const body = glyphBody(glyph, color, s, id)
     return createElement(
       'svg',
       {
@@ -155,5 +171,7 @@ export function createIcon(name: string, defaultGlyph: IconGlyph): IconComponent
     )
   })
   Icon.displayName = name
+  // Read by the server sprite (icons/sprite.tsx), which draws each glyph once per page.
+  Object.assign(Icon, { iconName: name, glyph: defaultGlyph })
   return Icon
 }

@@ -17,13 +17,27 @@ const EVENT = "nifkit:recent-files";
 // ---- IndexedDB (copies) ----
 const DB = "nifkit";
 const STORE = "files";
+// One connection, reused (a new one per call stayed open for the life of the page).
+let opening: Promise<IDBDatabase> | null = null;
 function db(): Promise<IDBDatabase> {
-  return new Promise((res, rej) => {
+  return (opening ??= new Promise<IDBDatabase>((res, rej) => {
     const r = indexedDB.open(DB, 1);
     r.onupgradeneeded = () => r.result.createObjectStore(STORE);
-    r.onsuccess = () => res(r.result);
-    r.onerror = () => rej(r.error);
-  });
+    r.onsuccess = () => {
+      const d = r.result;
+      // "Erase everything" or another tab upgrading: let go so the delete is not blocked; the next call reopens.
+      d.onversionchange = () => {
+        d.close();
+        opening = null;
+      };
+      d.onclose = () => (opening = null);
+      res(d);
+    };
+    r.onerror = () => {
+      opening = null;
+      rej(r.error);
+    };
+  }));
 }
 async function tx<T>(mode: IDBTransactionMode, run: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
   const d = await db();
@@ -92,6 +106,14 @@ export async function recordFiles(files: File[], tool: string) {
   const drop = list.slice(MAX);
   write(list.slice(0, MAX));
   for (const r of drop) if (r.stored) tx("readwrite", (s) => s.delete(r.id)).catch(() => {});
+  if (prefs.keepCopies) sweepCopies().catch(() => {});
+}
+
+/** Copies whose list entry is gone (cleared list, another tab, an old version): delete them. */
+async function sweepCopies() {
+  const keys = await tx<IDBValidKey[]>("readonly", (s) => s.getAllKeys());
+  const live = new Set(read().filter((r) => r.stored).map((r) => r.id));
+  for (const k of keys ?? []) if (typeof k === "string" && !live.has(k)) await tx("readwrite", (s) => s.delete(k)).catch(() => {});
 }
 
 /** The saved copy of a recent file, or null if none was kept. */

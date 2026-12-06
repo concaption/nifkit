@@ -2,23 +2,26 @@
 // Start page "Quote" widget (loaded on demand with its bundled public-domain quotes). One quote per day,
 // "Next" walks forward through the list; the offset resets the next day ("nifkit:start-quote").
 import { useEffect, useState } from "react";
+import { useToday } from "@/lib/start-time";
 import { Check, Copy, Quote, RefreshCw } from "@/components/icons";
 import { IconButton } from "@/components/ui/IconButton";
 import { QUOTES, dayNumber, quoteIndex } from "@/lib/focus/quotes";
 import { cn } from "@/lib/utils";
-import { CARD, Label, todayKey, useStored, type Ui } from "./common";
+import { CARD, Label, useStored, type Ui } from "./common";
 
 type V = { day: string; off: number };
 const clean = (v: unknown): V => ({ day: String((v as V)?.day ?? ""), off: Math.max(0, Math.round(Number((v as V)?.off) || 0)) % QUOTES.length });
 
 export default function QuoteWidget({ ui, compact }: { ui: Ui; compact: boolean }) {
   const [v, save, ready] = useStored<V>("nifkit:start-quote", { day: "", off: 0 }, clean);
-  const [day, setDay] = useState(todayKey());
+  const day = useToday();
   const [copied, setCopied] = useState(false);
+  // The "copied" tick resets after 1.5 s (cleared on unmount).
   useEffect(() => {
-    const t = setInterval(() => setDay(todayKey()), 60000);
-    return () => clearInterval(t);
-  }, []);
+    if (!copied) return;
+    const t = window.setTimeout(() => setCopied(false), 1500);
+    return () => clearTimeout(t);
+  }, [copied]);
   if (!ready) return null;
   const off = v.day === day ? v.off : 0;
   const [text, author] = QUOTES[quoteIndex(dayNumber(), off)];
@@ -26,7 +29,6 @@ export default function QuoteWidget({ ui, compact }: { ui: Ui; compact: boolean 
     try {
       await navigator.clipboard.writeText(`“${text}” - ${author}`);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
     } catch {}
   };
   return (

@@ -3,6 +3,7 @@
 // few sounds, master volume, an optional sleep timer, and "All sounds" opening the full mixer above the dock.
 // Same store and engine as the full mixer ("nifkit:focus-mix"); nothing autoplays.
 import { useEffect, useRef, useState } from "react";
+import { useNow } from "@/lib/start-time";
 import { Moon, Pause, Play, SlidersHorizontal } from "@/components/icons";
 import { Slider } from "@/components/ui/Slider";
 import Mixer, { ICON } from "@/components/start/focus/Mixer";
@@ -20,7 +21,8 @@ export default function SoundDock({ ui, sleep }: { ui: Ui; sleep?: number }) {
   const amb = useAmbient();
   const [full, setFull] = useState(false);
   const [sleepPick, setSleepPick] = useState(sleep ?? 0);
-  const [now, setNow] = useState(() => Date.now());
+  // Sleep-timer countdown: ticks each second only while one is set and the tab is visible.
+  const now = useNow(1000, !!amb.sleepEnd).getTime();
   const box = useRef<HTMLDivElement>(null);
   const levels = mix.levels;
   useEffect(() => {
@@ -28,15 +30,10 @@ export default function SoundDock({ ui, sleep }: { ui: Ui; sleep?: number }) {
     return () => clearTimeout(id);
   }, []);
   useEffect(() => {
-    if (!amb.sleepEnd) return;
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, [amb.sleepEnd]);
-  useEffect(() => {
     if (!full) return;
     const away = (e: PointerEvent) => !box.current?.contains(e.target as Node) && setFull(false);
     const esc = (e: KeyboardEvent) => e.key === "Escape" && (e.preventDefault(), setFull(false));
-    document.addEventListener("pointerdown", away);
+    document.addEventListener("pointerdown", away, { passive: true });
     window.addEventListener("keydown", esc);
     return () => {
       document.removeEventListener("pointerdown", away);

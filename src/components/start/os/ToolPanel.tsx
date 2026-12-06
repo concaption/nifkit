@@ -8,7 +8,7 @@ import { Component, useEffect, useState, type ReactNode } from "react";
 import { ArrowUpRight } from "@/components/icons";
 import ToolIcon from "@/components/ToolIcon";
 import { CloseButton } from "@/components/ui/IconButton";
-import { rememberTool } from "@/components/CommandPalette";
+import { rememberTool } from "@/lib/palette";
 import Sheet from "./Sheet";
 import { useOS } from "./context";
 

@@ -1,0 +1,53 @@
+/* Loaded with the notepad tool only (imported by src/tools/notepad.tsx). Moved out of globals.css; still unlayered. */
+/* ---- Notepad (src/tools/notepad.tsx, _notepad/) ----------------------------------------------------
+   The paper ([data-np-theme]) sets its own colours so a theme looks the same in light and dark mode; "default"
+   follows the site. .np-doc styles the rich text the editor engine writes (h1-h3, lists, checklists, quote, pre). */
+.np-paper {
+  --np-bg: var(--color-surface-card);
+  --np-fg: var(--color-text-primary);
+  --np-muted: var(--color-text-tertiary);
+  --np-accent: var(--color-brand-primary);
+  --np-line: var(--color-border);
+  --np-code: var(--color-surface-section);
+  background: var(--np-bg);
+  color: var(--np-fg);
+}
+.np-paper[data-np-theme="paper"] { --np-bg: #ffffff; --np-fg: #1f2328; --np-muted: #6b7280; --np-accent: #2563eb; --np-line: rgb(0 0 0 / 0.1); --np-code: #f3f4f6; }
+.np-paper[data-np-theme="sepia"] { --np-bg: #f5ecd9; --np-fg: #433422; --np-muted: #8a7458; --np-accent: #a0522d; --np-line: rgb(67 52 34 / 0.16); --np-code: #ebdfc6; }
+.np-paper[data-np-theme="mint"] { --np-bg: #eaf5ee; --np-fg: #1f3a2c; --np-muted: #5b7a69; --np-accent: #2f855a; --np-line: rgb(31 58 44 / 0.14); --np-code: #d9ece0; }
+.np-paper[data-np-theme="night"] { --np-bg: #1d2230; --np-fg: #d6dbe6; --np-muted: #8b93a7; --np-accent: #7aa2f7; --np-line: rgb(255 255 255 / 0.1); --np-code: #272d3d; color-scheme: dark; }
+.np-paper[data-np-theme="ink"] { --np-bg: #0b0b0c; --np-fg: #e7e7e7; --np-muted: #8a8a8a; --np-accent: #fb923c; --np-line: rgb(255 255 255 / 0.1); --np-code: #1a1a1c; color-scheme: dark; }
+.np-paper ::selection { background: color-mix(in oklab, var(--np-accent) 28%, transparent); }
+
+.np-doc { caret-color: var(--np-accent); overflow-wrap: anywhere; }
+.np-doc > * + * { margin-top: 0.35em; }
+.np-doc h1 { font-size: 1.85em; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin-top: 0.9em; }
+.np-doc h2 { font-size: 1.45em; line-height: 1.25; font-weight: 650; letter-spacing: -0.015em; margin-top: 0.8em; }
+.np-doc h3 { font-size: 1.2em; line-height: 1.3; font-weight: 600; margin-top: 0.7em; }
+.np-doc > :first-child { margin-top: 0; }
+.np-doc ul, .np-doc ol { padding-inline-start: 1.5em; }
+.np-doc ul { list-style: disc; }
+.np-doc ol { list-style: decimal; }
+.np-doc ul ul { list-style: circle; }
+.np-doc li + li { margin-top: 0.15em; }
+.np-doc li::marker { color: var(--np-muted); }
+.np-doc ul[data-type="check"] { list-style: none; padding-inline-start: 0.1em; }
+.np-doc ul[data-type="check"] > li { position: relative; padding-inline-start: 1.75em; }
+.np-doc ul[data-type="check"] > li::before {
+  content: ""; position: absolute; inset-inline-start: 0.1em; top: 0.22em; width: 1.05em; height: 1.05em; cursor: pointer;
+  border: 1.5px solid var(--np-muted); border-radius: 0.28em; box-sizing: border-box; transition: background-color 0.15s, border-color 0.15s;
+}
+.np-doc ul[data-type="check"] > li[data-checked="true"] { color: var(--np-muted); text-decoration: line-through; }
+.np-doc ul[data-type="check"] > li[data-checked="true"]::before {
+  background: var(--np-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+  border-color: var(--np-accent);
+}
+.np-doc blockquote { border-inline-start: 3px solid var(--np-fg); padding-inline-start: 0.9em; opacity: 0.85; }
+.np-doc pre { background: var(--np-code); border-radius: 0.5em; padding: 0.75em 1em; font-family: var(--font-mono); font-size: 0.88em; white-space: pre-wrap; tab-size: 2; }
+.np-doc code { background: var(--np-code); border-radius: 0.3em; padding: 0.1em 0.3em; font-family: var(--font-mono); font-size: 0.88em; }
+.np-doc pre code { background: none; padding: 0; }
+.np-doc hr { border: 0; border-top: 1px solid var(--np-line); margin: 1.1em 0; }
+.np-doc a { color: var(--np-accent); text-decoration: underline; text-underline-offset: 2px; }
+.np-doc[data-empty] > p:first-child::before,
+.np-doc p[data-hint]::before { content: var(--np-ph); color: var(--np-muted); pointer-events: none; float: inline-start; height: 0; }
+.np-doc p[data-hint]::before { content: var(--np-hint); }

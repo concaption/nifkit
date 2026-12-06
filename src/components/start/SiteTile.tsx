@@ -45,6 +45,9 @@ export default function SiteTile({ title, url, icons, className }: { title: stri
           src={favicon}
           alt=""
           loading="lazy"
+          decoding="async"
+          width={22}
+          height={22}
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
           onLoad={(e) => (e.currentTarget.naturalWidth < 2 ? setFailed(true) : setLoaded(true))}

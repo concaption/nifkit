@@ -1,7 +1,8 @@
 "use client";
 // Shared bits for Start page widgets.
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
-import { loadIndex, prepareIndex, type PreparedIndex } from "@/components/CommandPalette";
+import { loadIndex } from "@/lib/palette";
+import { prepareIndex, type PreparedIndex } from "@/lib/palette-index";
 import type { Category } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 

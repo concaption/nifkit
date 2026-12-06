@@ -71,7 +71,8 @@ export function startAnalytics(locale: string) {
   }
 
   if (!MIXPANEL_TOKEN) return;
-  import("mixpanel-browser").then(({ default: mixpanel }) => {
+  // The core build: same API, without the session recorder and other add-ons we do not use (record_sessions_percent is 0).
+  import("mixpanel-browser/dist/mixpanel-core.cjs.js").then(({ default: mixpanel }) => {
     mixpanel.init(MIXPANEL_TOKEN, {
       track_pageview: "url-with-path",
       persistence: "localStorage",

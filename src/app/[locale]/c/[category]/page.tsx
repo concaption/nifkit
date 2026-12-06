@@ -7,9 +7,10 @@ import { CATEGORY_STYLE } from "@/lib/categories";
 import { tagsOf } from "@/lib/tags";
 import { buildDirectory } from "@/lib/directory";
 import ToolDirectory from "@/components/ToolDirectory";
-import FeaturedToolCard from "@/components/FeaturedToolCard";
+import { cardUiOf } from "@/components/StaticToolBits";
+import FeaturedToolCard, { featuredIconKeys } from "@/components/FeaturedToolCard";
 import CategoryBadge from "@/components/CategoryBadge";
-import CategoryArt from "@/components/CategoryArt";
+import CategoryArt, { categoryArtKeys } from "@/components/CategoryArt";
 import CategoryCard from "@/components/CategoryCard";
 import SponsorCard, { sponsorUi } from "@/components/SponsorCard";
 import { sponsorForCategory } from "@/lib/sponsors";
@@ -111,7 +112,7 @@ export default async function CategoryPage({ params }: P) {
               ))}
             </ul>
           </div>
-          <CategoryArt category={category} badge="xl" className="hidden aspect-[4/3] w-[300px] shrink-0 rounded-2xl border border-white/40 shadow-card sm:block lg:w-[340px]" />
+          <CategoryArt category={category} badge="xl" sprite className="hidden aspect-[4/3] w-[300px] shrink-0 rounded-2xl border border-white/40 shadow-card sm:block lg:w-[340px]" />
         </div>
       </section>
 
@@ -125,7 +126,7 @@ export default async function CategoryPage({ params }: P) {
             const tm = toolMsg(m, t.slug);
             return (
               <div key={t.slug} className="w-[78%] shrink-0 snap-start sm:w-auto">
-                <FeaturedToolCard href={`/${locale}/${t.slug}/`} name={tm.name} desc={tm.desc} slug={t.slug} category={category} rank={i + 1} />
+                <FeaturedToolCard href={`/${locale}/${t.slug}/`} name={tm.name} desc={tm.desc} slug={t.slug} category={category} rank={i + 1} sprite />
               </div>
             );
           })}
@@ -141,7 +142,7 @@ export default async function CategoryPage({ params }: P) {
         <h2 id="all-tools" className="mb-1 text-base font-semibold text-text-primary">
           {m.ui.allInCategory.replace("{name}", c.name)}
         </h2>
-        <ToolDirectory groups={groups} tagNames={tagNames} ui={m.ui} locale={locale} flat quickTags={quickTags} />
+        <ToolDirectory groups={groups} tagNames={tagNames} ui={m.ui} cardUi={cardUiOf(m)} locale={locale} flat quickTags={quickTags} scope={{ category }} iconKeys={[...tools.slice(0, FEATURED).flatMap((t) => featuredIconKeys(t.slug, category)), ...CATEGORIES.filter((x) => x !== category).flatMap((x) => categoryArtKeys(x)), ...categoryArtKeys(category, "xl")]} />
       </section>
 
       <section className="pt-14" aria-labelledby="more-cats">
@@ -150,7 +151,7 @@ export default async function CategoryPage({ params }: P) {
         </h2>
         <div className="stagger grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CATEGORIES.filter((x) => x !== category).map((x) => (
-            <CategoryCard key={x} href={`/${locale}/c/${x}/`} category={x} name={m.categories[x].name} desc={m.categories[x].desc} count={m.ui.toolsCount.replace("{count}", String(toolsIn(x).length))} />
+            <CategoryCard key={x} href={`/${locale}/c/${x}/`} category={x} name={m.categories[x].name} desc={m.categories[x].desc} count={m.ui.toolsCount.replace("{count}", String(toolsIn(x).length))} sprite />
           ))}
         </div>
       </section>

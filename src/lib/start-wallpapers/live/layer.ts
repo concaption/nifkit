@@ -71,6 +71,8 @@ export function mountExtras() {
     const t0 = performance.now() - Math.random() * 60000;
     let last = 0;
     const tick = (now: number) => {
+      raf = 0;
+      if (document.hidden) return; // the loop ends here; visibilitychange starts it again
       raf = requestAnimationFrame(tick);
       if (now - last < 1000 / FPS - 2) return;
       last = now;
@@ -78,6 +80,7 @@ export function mountExtras() {
     };
     const play = () => {
       cancelAnimationFrame(raf);
+      raf = 0;
       if (!document.hidden) raf = requestAnimationFrame(tick);
     };
     let rt = 0;
@@ -89,9 +92,13 @@ export function mountExtras() {
     window.addEventListener("resize", onResize);
     frame(g, canvas.width, canvas.height, (performance.now() - t0) / 1000);
     play();
+    const cv = canvas!;
     stopLoop = () => {
       cancelAnimationFrame(raf);
+      raf = 0;
       clearTimeout(rt);
+      // Free the bitmap now instead of whenever the detached canvas is collected.
+      cv.width = cv.height = 0;
       document.removeEventListener("visibilitychange", play);
       window.removeEventListener("resize", onResize);
     };

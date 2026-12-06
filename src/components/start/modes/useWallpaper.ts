@@ -7,6 +7,7 @@
 // the colour controls go on a small extras layer above the background (src/lib/start-wallpapers/live/layer.ts).
 import { useCallback, useEffect, useRef, useState } from "react";
 import { updateMode, type Mode } from "@/lib/focus/modes";
+import { usePageVisible } from "@/lib/start-time";
 import { adjOf, getWp, isNeutral, setLastWp, setNextWp, setPhotoPick, slotKey, useWpFavs, useWpStore, WP_DEFAULT, type PhotoPick } from "@/lib/start-wp";
 
 type Lib = typeof import("@/lib/start-wallpapers");
@@ -125,6 +126,8 @@ export function useWallpaper(mode: Mode): WallState {
   const [tick, setTick] = useState(0);
   const [photo, setPhoto] = useState<{ id: string; url: string; pick?: PhotoPick } | null>(null);
   const rotated = useRef("");
+  // Minute checks (rotation slot, dynamic wallpapers) pause while the tab is hidden and run at once on return.
+  const visible = usePageVisible();
   const extras = useRef<{ update: (x: import("@/lib/start-wallpapers/live/layer").Extras) => void; destroy: () => void } | null>(null);
 
   useEffect(() => {
@@ -169,10 +172,11 @@ export function useWallpaper(mode: Mode): WallState {
       if (slot !== mode.wpSlot) updateMode(mode.id, { wallpaper: lib.pick(pool, favs, lib.hash(slot), mode.wallpaper), wpSlot: slot });
     };
     check();
+    if (!visible) return;
     const t = window.setInterval(check, 60_000);
     return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [on, lib, mode.id, mode.wpRotate, mode.wpCat, mode.wpSlot, mode.wallpaper]);
+  }, [on, lib, mode.id, mode.wpRotate, mode.wpCat, mode.wpSlot, mode.wallpaper, visible]);
 
   const next = useCallback(() => {
     if (!lib) return;
@@ -208,7 +212,8 @@ export function useWallpaper(mode: Mode): WallState {
   }
   const dynamicShown = !!lib?.byId(shownId)?.dynamic;
   useEffect(() => {
-    if (!on || !dynamicShown) return;
+    if (!on || !dynamicShown || !visible) return;
+    setTick((n) => n + 1); // back on screen: re-resolve now (sky phase, moon) instead of up to a minute later
     const t = window.setInterval(() => setTick((n) => n + 1), 60_000);
     const onTheme = () => setTick((n) => n + 1);
     const mq = matchMedia("(prefers-color-scheme: dark)");
@@ -219,7 +224,7 @@ export function useWallpaper(mode: Mode): WallState {
       mq.removeEventListener?.("change", onTheme);
       window.removeEventListener("storage", onTheme);
     };
-  }, [on, dynamicShown]);
+  }, [on, dynamicShown, visible]);
 
   // Photo sources: fetched only while one is the wallpaper.
   useEffect(() => {

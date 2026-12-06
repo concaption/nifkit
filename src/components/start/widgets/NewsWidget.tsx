@@ -3,7 +3,7 @@
 // Wikipedia's featured feed, fetched straight from each source (no proxy, no account) and cached for 15 min.
 // Settings: "nifkit:start-news" ({ on: {source: bool}, tab }).
 import { intlLocale } from "@/lib/i18n";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Globe, MessageSquare, RefreshCw, Settings2, Star, TrendingUp } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
@@ -23,8 +23,12 @@ const clean = (v: unknown): Prefs => {
 };
 type Slot = { status: "loading" | "ok" | "error"; items: NewsItem[]; at: number };
 
+const RTF = new Map<string, Intl.RelativeTimeFormat>();
 export function timeAgo(t: number, locale: string, now = Date.now()) {
-  const rtf = new Intl.RelativeTimeFormat(intlLocale(locale), { numeric: "auto", style: "short" });
+  // One formatter per locale (it used to be built for every item on every render).
+  const tag = intlLocale(locale);
+  let rtf = RTF.get(tag);
+  if (!rtf) RTF.set(tag, (rtf = new Intl.RelativeTimeFormat(tag, { numeric: "auto", style: "short" })));
   const s = Math.round((t - now) / 1000);
   const a = Math.abs(s);
   if (a < 60) return rtf.format(0, "minute");
@@ -42,7 +46,7 @@ export default function NewsWidget({ ui, locale, compact }: { ui: Ui; locale: st
   const [more, setMore] = useState(false);
   const phone = usePhone();
   const ctl = useRef<Partial<Record<SourceId, AbortController>>>({});
-  const nf = new Intl.NumberFormat(intlLocale(locale), { notation: "compact" });
+  const nf = useMemo(() => new Intl.NumberFormat(intlLocale(locale), { notation: "compact" }), [locale]);
   const enabled = SOURCES.filter((x) => prefs.on[x]);
   const tab = enabled.includes(prefs.tab) ? prefs.tab : enabled[0];
 

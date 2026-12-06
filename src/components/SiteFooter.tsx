@@ -9,7 +9,7 @@ import type { Locale } from "@/lib/i18n";
 import { mailLink } from "@/lib/mail";
 import { toolMsg, type Messages } from "@/lib/messages";
 import { SITE } from "@/lib/site";
-import { CATEGORIES, TOOLS, toolsIn } from "@/lib/tools";
+import { CATEGORIES, TOOLS, toolsIn, type Category } from "@/lib/tools";
 import MARK from "@/lib/brand-mark.json";
 
 /** Most-searched tools, linked from every page (helps people and search engines find them). */
@@ -21,6 +21,16 @@ const REPO = "https://github.com/concaption/nifkit";
  * popular tools and site pages, then a thin bar with the year, total tool count, open source link and socials.
  * Four columns from lg, brand on its own row above three link columns at md, stacked on phones.
  */
+function CatIcon({ c }: { c: Category }) {
+  // From the cached category sprite (scripts/gen-cat-sprite.mjs), not inline paths: the footer is on every page.
+  // Muted until hover, then the category's own colour.
+  return (
+    <svg width="14" height="14" className="shrink-0 text-text-tertiary transition-colors group-hover:text-[var(--cat)]" style={{ ["--cat" as string]: CATEGORY_STYLE[c].color }} aria-hidden="true">
+      <use href={`/icons/categories.svg#${c}`} />
+    </svg>
+  );
+}
+
 export default function SiteFooter({ locale, m }: { locale: Locale; m: Messages }) {
   const ui = m.ui;
   const fb = feedbackUi(ui as unknown as Record<string, string>);
@@ -51,8 +61,8 @@ export default function SiteFooter({ locale, m }: { locale: Locale; m: Messages 
               {SITE.name}
             </a>
             <p className="max-w-xs text-sm leading-relaxed text-text-secondary">{ui.tagline}</p>
-            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-card px-3 py-1.5 text-xs text-text-secondary">
-              <Icons.ShieldCheck size={14} className="shrink-0 text-brand-primary" aria-hidden="true" />
+            <p className="flex max-w-xs items-start gap-1.5 text-xs leading-relaxed text-text-tertiary">
+              <Icons.ShieldCheck size={14} className="mt-px shrink-0 text-brand-primary" aria-hidden="true" />
               {ui.privacyNote}
             </p>
             <div className="flex flex-wrap items-center gap-2">
@@ -78,7 +88,7 @@ export default function SiteFooter({ locale, m }: { locale: Locale; m: Messages 
               {CATEGORIES.map((c) => (
                 <li key={c}>
                   <a href={`/${locale}/c/${c}/`} className={`group flex items-center gap-2 ${link}`}>
-                    <span className="size-2 shrink-0 rounded-full transition-transform group-hover:scale-125" style={{ background: CATEGORY_STYLE[c].color }} aria-hidden="true" />
+                    <CatIcon c={c} />
                     <span className="min-w-0 leading-snug">{m.categories[c]?.name ?? c}</span>
                     <span className="ms-auto shrink-0 text-[11px] tabular-nums text-text-tertiary">{nf.format(toolsIn(c).length)}</span>
                   </a>

@@ -1,7 +1,8 @@
 "use client";
 // Countdowns to dates (exams, launches, trips), several at once ("nifkit:start-countdowns").
 import { intlLocale } from "@/lib/i18n";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { dtf, useToday } from "@/lib/start-time";
 import { CalendarClock, Plus, X } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { DatePicker } from "@/components/ui/DatePicker";
@@ -9,7 +10,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { COUNTDOWNS_KEY } from "@/lib/start";
 import { newId } from "@/lib/focus/sounds";
 import { cn } from "@/lib/utils";
-import { CARD, Label, MUTED, todayKey, useStored, type Ui } from "./common";
+import { CARD, Label, MUTED, useStored, type Ui } from "./common";
 
 type Cd = { id: string; label: string; date: string };
 const clean = (v: unknown): Cd[] =>
@@ -29,14 +30,10 @@ function daysTo(iso: string, today: string) {
 
 export default function Countdowns({ ui, locale }: { ui: Ui; locale: string }) {
   const [list, save, ready] = useStored<Cd[]>(COUNTDOWNS_KEY, [], clean);
-  const [today, setToday] = useState(todayKey());
+  const today = useToday();
   const [label, setLabel] = useState("");
   const [date, setDate] = useState("");
   const [open, setOpen] = useState(false);
-  useEffect(() => {
-    const t = setInterval(() => setToday(todayKey()), 60000);
-    return () => clearInterval(t);
-  }, []);
   if (!ready) return null;
   const sorted = [...list].sort((a, b) => a.date.localeCompare(b.date));
   const add = () => {
@@ -48,7 +45,7 @@ export default function Countdowns({ ui, locale }: { ui: Ui; locale: string }) {
   };
   const fmtDate = (iso: string) => {
     const [y, m, d] = iso.split("-").map(Number);
-    return new Intl.DateTimeFormat(intlLocale(locale), { month: "short", day: "numeric", year: y === Number(today.slice(0, 4)) ? undefined : "numeric" }).format(new Date(y, m - 1, d));
+    return dtf(intlLocale(locale), { month: "short", day: "numeric", year: y === Number(today.slice(0, 4)) ? undefined : "numeric" }).format(new Date(y, m - 1, d));
   };
   return (
     <section>

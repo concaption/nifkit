@@ -16,16 +16,24 @@ function read(): string[] {
 let cache: string[] | null = null;
 const snapshot = () => (cache ??= read());
 const EMPTY: string[] = [];
+// One pair of window listeners for every subscriber (a page can show hundreds of stars), not two per star.
+const subs = new Set<() => void>();
+const onChange = () => {
+  cache = null;
+  subs.forEach((cb) => cb());
+};
 function subscribe(cb: () => void) {
-  const on = () => {
-    cache = null;
-    cb();
-  };
-  window.addEventListener(EVENT, on);
-  window.addEventListener("storage", on);
+  if (!subs.size) {
+    window.addEventListener(EVENT, onChange);
+    window.addEventListener("storage", onChange);
+  }
+  subs.add(cb);
   return () => {
-    window.removeEventListener(EVENT, on);
-    window.removeEventListener("storage", on);
+    subs.delete(cb);
+    if (!subs.size) {
+      window.removeEventListener(EVENT, onChange);
+      window.removeEventListener("storage", onChange);
+    }
   };
 }
 

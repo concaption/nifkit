@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { loadBgImage } from "@/lib/start";
 import type { Bg, Mode } from "@/lib/focus/modes";
 import type { WallState } from "./useWallpaper";
+import { usePageVisible, useReducedMotion } from "@/lib/start-time";
 
 /** Backgrounds that are always dark, so text over them uses the light "over an image" treatment. */
 export const DARK_BGS: Bg[] = ["image", "night", "dusk"];
@@ -55,6 +56,9 @@ export default function Background({ bg, dim, still, dark, wall }: { bg: Bg; dim
   const [url, setUrl] = useState<string | null>(null);
   const moving = useRef<HTMLDivElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
+  const visible = usePageVisible();
+  const reduced = useReducedMotion();
+  const drift = useRef<Animation | null>(null);
   useEffect(() => {
     if (bg !== "image") return;
     let u: string | null = null;
@@ -135,7 +139,7 @@ export default function Background({ bg, dim, still, dark, wall }: { bg: Bg; dim
   // Slow drift for the moving gradient (Web Animations; off for reduced motion and night).
   useEffect(() => {
     const el = moving.current;
-    if (bg !== "aurora" || still || !el?.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (bg !== "aurora" || still || !el?.animate || reduced) return;
     const a = el.animate(
       [
         { transform: "translate3d(-6%, -4%, 0) scale(1.05) rotate(0deg)" },
@@ -144,8 +148,19 @@ export default function Background({ bg, dim, still, dark, wall }: { bg: Bg; dim
       ],
       { duration: 90000, iterations: Infinity, direction: "alternate", easing: "ease-in-out" },
     );
-    return () => a.cancel();
-  }, [bg, still]);
+    drift.current = a;
+    return () => {
+      a.cancel();
+      drift.current = null;
+    };
+  }, [bg, still, reduced]);
+  // Hold the drift while the tab is hidden (it resumes where it stopped).
+  useEffect(() => {
+    const a = drift.current;
+    if (!a) return;
+    if (visible) a.play();
+    else a.pause();
+  }, [visible, bg, still, reduced]);
   if (!on) return null;
   // Portal to <body>: an ancestor with a transform would otherwise clip the fixed layer to the content width.
   const layer = "pointer-events-none fixed inset-0 -z-10";

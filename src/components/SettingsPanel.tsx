@@ -9,7 +9,7 @@ import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
 import { applyPalette, FontChips, StyleGrid } from "@/components/ThemePicker";
 import { applyFont, applyStyle, readFont, readStyle, type FontId, type StyleId } from "@/lib/styles";
-import { readRecentTools } from "@/components/CommandPalette";
+import { readRecentTools } from "@/lib/palette";
 import { LOCALES, type Locale } from "@/lib/i18n";
 import { DEFAULT_PALETTE, PALETTES, type PaletteId } from "@/lib/palettes";
 import { KEYS, setPref, usePrefs } from "@/lib/prefs";
@@ -69,8 +69,21 @@ function ClearButton({ label, done, disabled, onClear }: { label: string; done: 
   );
 }
 
+type UsageDetails = { indexedDB?: number; caches?: number; serviceWorkerRegistrations?: number };
+/** The browser's own per-area byte counts (Chromium), or null. Cheap: nothing is read into memory. */
+async function usageDetails(): Promise<UsageDetails | null> {
+  try {
+    const e = (await navigator.storage?.estimate?.()) as (StorageEstimate & { usageDetails?: UsageDetails }) | undefined;
+    return e?.usageDetails ?? null;
+  } catch {
+    return null;
+  }
+}
+
 async function cacheBytes(): Promise<number> {
   if (!("caches" in window)) return 0;
+  const d = await usageDetails();
+  if (d && typeof d.caches === "number") return d.caches + (d.serviceWorkerRegistrations ?? 0);
   let n = 0;
   for (const k of await caches.keys()) {
     const c = await caches.open(k);
@@ -217,8 +230,11 @@ export default function SettingsPanel({ ui, clearLabel, locale, paletteNames }: 
         ls += (k.length + (localStorage.getItem(k)?.length ?? 0)) * 2;
       }
     } catch {}
+    // IndexedDB holds saved copies, editor documents, the Start page photo, focus history and the key vault.
+    // Where the browser reports it, count all of it; elsewhere count the saved copies we know the size of.
     const copies = files.filter((f) => f.stored).reduce((n, f) => n + f.size, 0);
-    setStored(ls + copies);
+    const d = await usageDetails();
+    setStored(ls + (d && typeof d.indexedDB === "number" ? Math.max(d.indexedDB, copies) : copies));
     setOffline(await cacheBytes().catch(() => 0));
   }, [files]);
 

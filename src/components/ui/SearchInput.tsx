@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useCallback, useRef, type Ref } from 'react'
+import { useState, useEffect, useCallback, useRef, type Ref, type ReactNode } from 'react'
 import { Search, X } from '@/components/icons'
 import { cn } from '@/lib/utils'
 import { usePickerUi } from './picker-ui'
@@ -18,6 +18,8 @@ interface SearchInputProps {
  /** For keyboard shortcuts that focus the box (the Inbox's "/"). */
  inputRef?: Ref<HTMLInputElement>
  autoFocus?: boolean
+ /** A control inside the field at the end (for example a close button); the clear button sits before it. */
+ end?: ReactNode
  /** Name of the clear (x) button. Defaults to the locale's `ui.picker.clearSearch`. */
  clearLabel?: string
 }
@@ -37,6 +39,7 @@ export function SearchInput({
  ariaLabel,
  inputRef,
  autoFocus,
+ end,
  clearLabel,
 }: SearchInputProps) {
  const { t } = usePickerUi()
@@ -90,13 +93,26 @@ export function SearchInput({
  'w-full [&::-webkit-search-cancel-button]:appearance-none',
  // sm: 32 px compact control; md: 42 px field, same height and radius as Input.
  sm ? 'h-8 rounded-lg ps-8 pe-8 text-[13px] touch:text-base' : 'rounded-xl ps-9 pe-9 py-2.5 text-sm shadow-xs touch:text-base touch:min-h-11',
+ end != null && (internalValue ? (sm ? 'pe-16' : 'pe-20') : (sm ? 'pe-10' : 'pe-12')),
  'bg-surface-card border border-border',
  'text-text-primary placeholder:text-text-muted',
  'focus:outline-none focus:border-brand-primary focus:shadow-focus transition-[border-color,box-shadow] duration-150 hover:border-border-hover',
  'transition-colors'
  )}
  />
+ {end != null ? (
+ <div className={cn('absolute top-1/2 -translate-y-1/2 flex items-center gap-1', sm ? 'end-1' : 'end-1.5')}>
  {internalValue && (
+ <>
+ <button type="button" onClick={handleClear} className="p-0.5 rounded-sm hover:bg-surface-section transition-colors" aria-label={clearLabel ?? t.clearSearch}>
+ <X className="w-3.5 h-3.5 text-text-muted" aria-hidden="true" />
+ </button>
+ <span className="h-4 w-px bg-border" aria-hidden="true" />
+ </>
+ )}
+ {end}
+ </div>
+ ) : internalValue && (
  <button
  type="button"
  onClick={handleClear}

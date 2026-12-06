@@ -220,6 +220,54 @@ body {
 @utility subpanel {
   @apply rounded-xl border border-border bg-surface-section p-3;
 }
+/* Tool cards and tiles. Shorthands for class lists that repeat on every card, so a page of hundreds of cards
+   (home, category, tag) does not carry them hundreds of times in its HTML and RSC payload. Same styles as the
+   long lists they replace (ToolCard, FeaturedToolCard, ToolIcon, the static favourite star). */
+@utility tile-sm {
+  @apply relative grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-[calc(var(--fx-radius-xl)-2px)];
+}
+@utility tile-md {
+  @apply relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl;
+}
+@utility tile-lg {
+  @apply relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-2xl;
+}
+@utility tcard {
+  @apply relative flex h-full items-start gap-3.5 rounded-2xl border border-border bg-surface-card p-4 shadow-xs transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-px focus-visible:shadow-focus focus-visible:outline-none active:translate-y-0 active:scale-[0.99] motion-reduce:hover:translate-y-0;
+}
+@utility tcard-lg {
+  @apply relative flex h-full flex-col gap-3 rounded-2xl border border-border bg-surface-card p-5 shadow-xs transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-0.5 focus-visible:shadow-focus focus-visible:outline-none active:translate-y-0 motion-reduce:hover:translate-y-0;
+}
+@utility cat-sat-box {
+  @apply absolute grid h-[22%] max-h-12 min-h-7 aspect-square place-items-center rounded-[28%] border bg-surface-card/90 shadow-sm backdrop-blur-sm;
+}
+/* Category card (CategoryCard) and its cover art box. */
+@utility ccard {
+  @apply flex flex-col overflow-hidden rounded-2xl border border-border bg-surface-card shadow-xs transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-0.5 focus-visible:shadow-focus focus-visible:outline-none motion-reduce:hover:translate-y-0;
+}
+@utility ccard-art {
+  @apply aspect-[16/9] border-b border-border transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:group-hover:scale-100;
+}
+@utility tcard-name {
+  @apply block truncate text-sm font-semibold text-text-primary group-hover:text-brand-primary;
+}
+@utility tcard-desc {
+  @apply mt-0.5 line-clamp-2 text-[13px] leading-[18px] text-text-secondary;
+}
+@utility tcard-tags {
+  @apply mt-1.5 flex flex-wrap gap-x-2 gap-y-0.5 text-xs leading-4 text-text-tertiary;
+}
+@utility tcard-arrow {
+  @apply text-text-muted opacity-0 transition-opacity duration-150 group-hover:opacity-100 rtl:-scale-x-100;
+}
+/* The static favourite star on server-rendered cards (StaticToolBits). fav-card-off is its unstarred look;
+   FavDelegate swaps it for the starred classes (fav-star.ts FAV_ON). */
+@utility fav-card {
+  @apply absolute end-2 top-2 grid h-8 w-8 place-items-center rounded-lg transition-[color,background-color,opacity,transform] duration-150 focus-visible:opacity-100 focus-visible:shadow-focus focus-visible:outline-none active:scale-90;
+}
+@utility fav-card-off {
+  @apply text-text-muted opacity-0 hover:text-text-primary group-hover/card:opacity-100 [@media(hover:none)]:opacity-100;
+}
 
 /* Colour themes. Orange (FoxReach) is the default; [data-palette] swaps only
    the brand ramp, so every component follows. Picked in ThemePicker. */
@@ -250,7 +298,6 @@ body {
     min-width: 0;
   }
 }
-
 
 /* ---- Skeletons, entrance and hover motion (2026-12-04). All off under prefers-reduced-motion. ---- */
 @keyframes shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
@@ -297,6 +344,18 @@ body {
 .group:hover .cat-sat { translate: var(--dx, 0) var(--dy, -4px); }
 .cat-badge { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .group:hover .cat-badge { transform: scale(1.06) rotate(-3deg); }
+/* Category cover art (CategoryArt). Colours come from --cc / --cc2 on the art box and satellite spots from their
+   position, so a page of category cards does not repeat the same inline styles per card. The spots are placed
+   with left/top (not logical) on purpose: the art is a picture and looks the same in RTL, as it always has. */
+.cat-art { background-color: color-mix(in oklab, var(--cc) 10%, rgb(var(--fx-surface-card))); background-image: radial-gradient(60% 70% at 50% 50%, color-mix(in oklab, var(--cc2) 28%, transparent), transparent 70%), linear-gradient(135deg, color-mix(in oklab, var(--cc) 18%, transparent), color-mix(in oklab, var(--cc2) 14%, transparent)); }
+.cat-dots { background-image: radial-gradient(color-mix(in oklab, var(--cc) 35%, transparent) 1px, transparent 1.2px); background-size: 14px 14px; mask-image: radial-gradient(70% 70% at 50% 50%, black, transparent); -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, black, transparent); }
+.cat-sat { color: var(--cc); border-color: color-mix(in oklab, var(--cc) 25%, var(--color-border)); }
+.cat-sat:nth-of-type(1) { left: 14%; top: 24%; --dx: -4px; --dy: -2.888888888888889px; transform: translate(-50%, -50%) rotate(-8deg) scale(1); opacity: 1; }
+.cat-sat:nth-of-type(2) { left: 84%; top: 20%; --dx: 3.7777777777777777px; --dy: -3.3333333333333335px; transform: translate(-50%, -50%) rotate(7deg) scale(0.9); opacity: 0.95; }
+.cat-sat:nth-of-type(3) { left: 10%; top: 74%; --dx: -4.444444444444445px; --dy: 2.6666666666666665px; transform: translate(-50%, -50%) rotate(6deg) scale(0.85); opacity: 0.85; }
+.cat-sat:nth-of-type(4) { left: 88%; top: 72%; --dx: 4.222222222222222px; --dy: 2.4444444444444446px; transform: translate(-50%, -50%) rotate(-6deg) scale(1); opacity: 1; }
+.cat-sat:nth-of-type(5) { left: 33%; top: 88%; --dx: -1.8888888888888888px; --dy: 4.222222222222222px; transform: translate(-50%, -50%) rotate(-4deg) scale(0.75); opacity: 0.7; }
+.cat-sat:nth-of-type(6) { left: 66%; top: 10%; --dx: 1.7777777777777777px; --dy: -4.444444444444445px; transform: translate(-50%, -50%) rotate(5deg) scale(0.75); opacity: 0.7; }
 
 @media (prefers-reduced-motion: reduce) {
   .skeleton { animation: none; }
@@ -368,59 +427,6 @@ body:has([data-workspace]) .zen-main {
   padding-top: 0;
   padding-bottom: 1rem;
 }
-
-/* ---- Notepad (src/tools/notepad.tsx, _notepad/) ----------------------------------------------------
-   The paper ([data-np-theme]) sets its own colours so a theme looks the same in light and dark mode; "default"
-   follows the site. .np-doc styles the rich text the editor engine writes (h1-h3, lists, checklists, quote, pre). */
-.np-paper {
-  --np-bg: var(--color-surface-card);
-  --np-fg: var(--color-text-primary);
-  --np-muted: var(--color-text-tertiary);
-  --np-accent: var(--color-brand-primary);
-  --np-line: var(--color-border);
-  --np-code: var(--color-surface-section);
-  background: var(--np-bg);
-  color: var(--np-fg);
-}
-.np-paper[data-np-theme="paper"] { --np-bg: #ffffff; --np-fg: #1f2328; --np-muted: #6b7280; --np-accent: #2563eb; --np-line: rgb(0 0 0 / 0.1); --np-code: #f3f4f6; }
-.np-paper[data-np-theme="sepia"] { --np-bg: #f5ecd9; --np-fg: #433422; --np-muted: #8a7458; --np-accent: #a0522d; --np-line: rgb(67 52 34 / 0.16); --np-code: #ebdfc6; }
-.np-paper[data-np-theme="mint"] { --np-bg: #eaf5ee; --np-fg: #1f3a2c; --np-muted: #5b7a69; --np-accent: #2f855a; --np-line: rgb(31 58 44 / 0.14); --np-code: #d9ece0; }
-.np-paper[data-np-theme="night"] { --np-bg: #1d2230; --np-fg: #d6dbe6; --np-muted: #8b93a7; --np-accent: #7aa2f7; --np-line: rgb(255 255 255 / 0.1); --np-code: #272d3d; color-scheme: dark; }
-.np-paper[data-np-theme="ink"] { --np-bg: #0b0b0c; --np-fg: #e7e7e7; --np-muted: #8a8a8a; --np-accent: #fb923c; --np-line: rgb(255 255 255 / 0.1); --np-code: #1a1a1c; color-scheme: dark; }
-.np-paper ::selection { background: color-mix(in oklab, var(--np-accent) 28%, transparent); }
-
-.np-doc { caret-color: var(--np-accent); overflow-wrap: anywhere; }
-.np-doc > * + * { margin-top: 0.35em; }
-.np-doc h1 { font-size: 1.85em; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin-top: 0.9em; }
-.np-doc h2 { font-size: 1.45em; line-height: 1.25; font-weight: 650; letter-spacing: -0.015em; margin-top: 0.8em; }
-.np-doc h3 { font-size: 1.2em; line-height: 1.3; font-weight: 600; margin-top: 0.7em; }
-.np-doc > :first-child { margin-top: 0; }
-.np-doc ul, .np-doc ol { padding-inline-start: 1.5em; }
-.np-doc ul { list-style: disc; }
-.np-doc ol { list-style: decimal; }
-.np-doc ul ul { list-style: circle; }
-.np-doc li + li { margin-top: 0.15em; }
-.np-doc li::marker { color: var(--np-muted); }
-.np-doc ul[data-type="check"] { list-style: none; padding-inline-start: 0.1em; }
-.np-doc ul[data-type="check"] > li { position: relative; padding-inline-start: 1.75em; }
-.np-doc ul[data-type="check"] > li::before {
-  content: ""; position: absolute; inset-inline-start: 0.1em; top: 0.22em; width: 1.05em; height: 1.05em; cursor: pointer;
-  border: 1.5px solid var(--np-muted); border-radius: 0.28em; box-sizing: border-box; transition: background-color 0.15s, border-color 0.15s;
-}
-.np-doc ul[data-type="check"] > li[data-checked="true"] { color: var(--np-muted); text-decoration: line-through; }
-.np-doc ul[data-type="check"] > li[data-checked="true"]::before {
-  background: var(--np-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
-  border-color: var(--np-accent);
-}
-.np-doc blockquote { border-inline-start: 3px solid var(--np-fg); padding-inline-start: 0.9em; opacity: 0.85; }
-.np-doc pre { background: var(--np-code); border-radius: 0.5em; padding: 0.75em 1em; font-family: var(--font-mono); font-size: 0.88em; white-space: pre-wrap; tab-size: 2; }
-.np-doc code { background: var(--np-code); border-radius: 0.3em; padding: 0.1em 0.3em; font-family: var(--font-mono); font-size: 0.88em; }
-.np-doc pre code { background: none; padding: 0; }
-.np-doc hr { border: 0; border-top: 1px solid var(--np-line); margin: 1.1em 0; }
-.np-doc a { color: var(--np-accent); text-decoration: underline; text-underline-offset: 2px; }
-.np-doc[data-empty] > p:first-child::before,
-.np-doc p[data-hint]::before { content: var(--np-ph); color: var(--np-muted); pointer-events: none; float: inline-start; height: 0; }
-.np-doc p[data-hint]::before { content: var(--np-hint); }
 
 /* ---- Style themes ------------------------------------------------------------------------------------
    data-style changes the look beyond colour: typeface, corners, shadows, gradients and surfaces.
@@ -540,115 +546,5 @@ body:has([data-workspace]) .zen-main {
 :root[data-style="mono"] .home-hero-bg,
 :root[data-style="sharp"] .home-hero-bg { background: none; }
 
-/* Start page card looks, set per mode on the page wrapper (data-cards, data-radius). Unlayered, so they beat the utilities. */
-[data-cards="glass"] .start-card { background-color: rgb(var(--fx-surface-card) / 0.62); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border-color: rgb(255 255 255 / 0.65); box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 10px 30px -14px rgb(0 0 0 / 0.14); }
-.dark [data-cards="glass"] .start-card { background-color: rgb(var(--fx-surface-card) / 0.5); border-color: rgb(255 255 255 / 0.08); box-shadow: 0 10px 30px -14px rgb(0 0 0 / 0.5); }
-[data-cards="outline"] .start-card { background-color: transparent; box-shadow: none; }
-[data-cards="bare"] .start-card:not(.start-field) { background-color: transparent; border-color: transparent; box-shadow: none; }
-[data-radius="sharp"] .start-card { border-radius: 0.375rem; }
-[data-radius="round"] .start-card { border-radius: 1.75rem; }
-[data-radius="sharp"] .start-cell-frame { border-radius: 0.5rem; }
-/* Start page backgrounds (fixed layer behind the page, and the swatches in Customize). Built from the accent colour,
-   plus a "cool" partner hue (the accent turned about 200 degrees) where the browser supports relative colours.
-   Each colourful rule is written twice: a plain fallback, then the color-mix() version that older browsers skip. */
-.start-bg { --start-a: rgb(var(--fx-brand-primary)); --start-b: rgb(var(--fx-brand-primary-hover)); --start-cool: rgb(var(--fx-brand-primary-strong)); background-color: rgb(var(--fx-surface-page)); }
-@supports (color: oklch(from red l c h)) {
-  .start-bg { --start-cool: oklch(from rgb(var(--fx-brand-primary)) l c calc(h + 200)); }
-}
-.start-bg-plain { background: rgb(var(--fx-surface-page)); }
-.start-bg-gradient {
-  background: radial-gradient(60% 50% at 8% 0%, rgb(var(--fx-brand-primary) / 0.2), transparent 70%), radial-gradient(60% 55% at 92% 100%, rgb(var(--fx-brand-primary) / 0.12), transparent 70%), rgb(var(--fx-surface-page));
-  background:
-    radial-gradient(55% 45% at 6% 0%, color-mix(in oklab, var(--start-a) 24%, transparent), transparent 70%),
-    radial-gradient(45% 40% at 100% 8%, color-mix(in oklab, var(--start-cool) 14%, transparent), transparent 70%),
-    radial-gradient(60% 50% at 92% 100%, color-mix(in oklab, var(--start-b) 16%, transparent), transparent 70%),
-    radial-gradient(45% 45% at 0% 92%, color-mix(in oklab, var(--start-cool) 10%, transparent), transparent 70%),
-    rgb(var(--fx-surface-page));
-}
-.dark .start-bg-gradient {
-  background:
-    radial-gradient(55% 45% at 6% 0%, color-mix(in oklab, var(--start-a) 20%, transparent), transparent 70%),
-    radial-gradient(45% 40% at 100% 8%, color-mix(in oklab, var(--start-cool) 16%, transparent), transparent 70%),
-    radial-gradient(60% 50% at 92% 100%, color-mix(in oklab, var(--start-cool) 12%, transparent), transparent 70%),
-    radial-gradient(45% 45% at 0% 92%, color-mix(in oklab, var(--start-a) 10%, transparent), transparent 70%),
-    rgb(var(--fx-surface-page));
-}
-.start-bg-aurora {
-  background: radial-gradient(40% 35% at 20% 25%, rgb(var(--fx-brand-primary) / 0.26), transparent 70%), radial-gradient(45% 40% at 45% 80%, rgb(var(--fx-brand-primary-strong) / 0.2), transparent 70%);
-  background:
-    radial-gradient(40% 35% at 20% 25%, color-mix(in oklab, var(--start-a) 30%, transparent), transparent 70%),
-    radial-gradient(35% 40% at 80% 30%, color-mix(in oklab, var(--start-cool) 26%, transparent), transparent 70%),
-    radial-gradient(45% 40% at 45% 80%, color-mix(in oklab, var(--start-b) 22%, transparent), transparent 70%),
-    radial-gradient(30% 30% at 88% 88%, color-mix(in oklab, var(--start-cool) 20%, transparent), transparent 70%);
-}
-.dark .start-bg-aurora {
-  background:
-    radial-gradient(40% 35% at 20% 25%, color-mix(in oklab, var(--start-a) 22%, transparent), transparent 70%),
-    radial-gradient(35% 40% at 80% 30%, color-mix(in oklab, var(--start-cool) 26%, transparent), transparent 70%),
-    radial-gradient(45% 40% at 45% 80%, color-mix(in oklab, var(--start-cool) 18%, transparent), transparent 70%),
-    radial-gradient(30% 30% at 88% 88%, color-mix(in oklab, var(--start-a) 16%, transparent), transparent 70%);
-}
-/* Soft pastel mesh with fixed hues (does not follow the accent). */
-.start-bg-mesh {
-  background:
-    radial-gradient(50% 50% at 0% 0%, rgb(255 205 178 / 0.75), transparent 70%),
-    radial-gradient(45% 50% at 100% 0%, rgb(203 196 255 / 0.7), transparent 70%),
-    radial-gradient(50% 50% at 100% 100%, rgb(176 232 219 / 0.7), transparent 70%),
-    radial-gradient(50% 50% at 0% 100%, rgb(186 222 255 / 0.7), transparent 70%),
-    rgb(var(--fx-surface-page));
-}
-.dark .start-bg-mesh {
-  background:
-    radial-gradient(50% 50% at 0% 0%, rgb(154 72 40 / 0.4), transparent 70%),
-    radial-gradient(45% 50% at 100% 0%, rgb(76 62 160 / 0.45), transparent 70%),
-    radial-gradient(50% 50% at 100% 100%, rgb(22 110 96 / 0.4), transparent 70%),
-    radial-gradient(50% 50% at 0% 100%, rgb(30 80 150 / 0.4), transparent 70%),
-    rgb(var(--fx-surface-page));
-}
-/* Dusk: always dark (deep indigo to rose), so text on it uses the light "over an image" treatment. */
-.start-bg-dusk {
-  background:
-    radial-gradient(70% 45% at 50% 110%, rgb(251 146 60 / 0.55), transparent 70%),
-    radial-gradient(60% 50% at 85% 75%, rgb(219 39 119 / 0.45), transparent 70%),
-    radial-gradient(60% 55% at 10% 20%, rgb(79 70 229 / 0.45), transparent 70%),
-    linear-gradient(180deg, rgb(17 16 48), rgb(46 22 82) 55%, rgb(92 30 84));
-}
-/* Dot grid on the page colour, with a faint accent wash at the top. */
-.start-bg-dots {
-  background:
-    radial-gradient(70% 40% at 50% 0%, rgb(var(--fx-brand-primary) / 0.08), transparent 70%),
-    radial-gradient(rgb(var(--fx-text-primary) / 0.11) 1px, transparent 1.4px) 0 0 / 22px 22px,
-    rgb(var(--fx-surface-page));
-}
-.start-bg-night { background: radial-gradient(80% 60% at 50% 0%, rgb(60 22 8 / 0.55), transparent 70%), rgb(10 7 6); }
-
-/* Start page first paint: theme-script.ts paints the last background straight onto <html> (from "nifkit:start-paint")
-   before any JS runs, so a new tab never flashes the plain page colour. The body steps aside until the real layer mounts. */
-html[data-start-paint] body { background: transparent; }
-/* Start page effect canvas (modes/Effects.tsx) sits behind the content, so the body must not paint over it. */
-html[data-start-fx] body { background: transparent; }
-
-/* Start page: header controls fade after a few seconds without the pointer (see StartPage), and widget header
-   actions show on hover or focus. Pointer devices only; touch keeps everything visible. */
-@media (hover: hover) and (pointer: fine) {
-  .start-chrome { transition: opacity 0.6s ease; }
-  .start-chrome[data-idle]:not(:hover):not(:focus-within) { opacity: 0; }
-  .start-reveal { transition: opacity 0.2s ease; }
-  .start-cell:not(:hover):not(:focus-within) .start-reveal { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .start-chrome, .start-reveal { transition: none; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  [data-cards="glass"] .start-card { background-color: rgb(var(--fx-surface-card)); backdrop-filter: none; }
-}
-/* Start page layout templates (components/start/Layouts.tsx): Night dims everything but the clock; docks are frosted bars. */
-.start-night-quiet { opacity: 0.78; transition: opacity 0.3s ease; }
-.start-night-quiet:hover, .start-night-quiet:focus-within { opacity: 1; }
-.start-swipe { scrollbar-width: none; overscroll-behavior-x: contain; }
-.start-swipe::-webkit-scrollbar { display: none; }
-[data-cards="bare"] .start-dock { background-color: rgb(var(--fx-surface-card) / 0.55); }
-.dark .start-dock { border-color: rgb(255 255 255 / 0.08); }
-@media (prefers-reduced-transparency: reduce) {
-  .start-dock { background-color: rgb(var(--fx-surface-card)); backdrop-filter: none; }
-}
+/* Server-drawn icons redrawn in a theme's icon style (components/IconStyleSync.tsx): hide the default drawing. */
+svg[data-styled] > :not([data-styled]) { display: none; }

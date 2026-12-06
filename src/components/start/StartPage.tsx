@@ -15,6 +15,9 @@ import { anyOn, getMix, sameLevels, setMix, useMix } from "@/lib/focus/sounds";
 import { setProfile } from "@/lib/focus/pomodoro";
 import { loadedAmbient, stopAmbient } from "@/lib/focus/player";
 import { cn } from "@/lib/utils";
+import { usePageVisible } from "@/lib/start-time";
+import { clearShell, saveShell, shellScript } from "@/lib/start-shell";
+import { intlLocale } from "@/lib/i18n";
 import Greeting from "./widgets/Clock";
 import StartSearch from "./widgets/Search";
 import Shortcuts from "./widgets/Shortcuts";
@@ -197,13 +200,14 @@ export default function StartPage({ locale, ui, common }: { locale: string; ui: 
     return () => window.removeEventListener("keydown", on);
   }, [editing]);
 
-  // Schedule: check now and every 30 s (switches only when a new time slot starts).
+  // Schedule: check now and every 30 s while the tab is visible (switches only when a new time slot starts).
+  const visible = usePageVisible();
   useEffect(() => {
-    if (!modes.schedule.on) return;
+    if (!modes.schedule.on || !visible) return;
     applySchedule();
     const t = setInterval(() => applySchedule(), 30000);
     return () => clearInterval(t);
-  }, [modes.schedule.on, modes.schedule.rules]);
+  }, [modes.schedule.on, modes.schedule.rules, visible]);
 
   // Entering a mode: its timer profile and default sound mix take over (sound never starts by itself).
   useEffect(() => {
@@ -225,6 +229,51 @@ export default function StartPage({ locale, ui, common }: { locale: string; ui: 
   const compact = mode.density === "compact";
   const still = mode.night;
   const h12 = prefs.clock === "auto" ? undefined : prefs.clock === "12";
+
+  // First-paint clock (src/lib/start-shell.ts): the prerendered HTML carries an empty fixed element that an inline
+  // script fills with the time where the last visit's digital clock was. Once the real clock is up it goes: at once
+  // if the real one is not exactly there, else right after the real one has faded in on top of it.
+  // True only while hydrating the prerendered HTML (a client-side visit never creates the element or its script).
+  const [shell, setShell] = useState(() => typeof document === "undefined" || !!document.querySelector("[data-start-shell]"));
+  useEffect(() => {
+    if (!mounted) return;
+    const el = document.querySelector<HTMLElement>("[data-start-shell]");
+    if (!el || el.hidden) return setShell(false);
+    let t = 0;
+    const raf = requestAnimationFrame(() => {
+      const real = frame.current?.querySelector<HTMLElement>("[data-start-time]");
+      const a = el.getBoundingClientRect();
+      const b = real?.getBoundingClientRect();
+      const same = !!b && Math.abs(a.left - b.left) < 1 && Math.abs(a.top - b.top) < 1 && Math.abs(a.width - b.width) < 1 && real!.textContent === el.textContent;
+      if (!same) setShell(false);
+      else t = window.setTimeout(() => setShell(false), 250);
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(t);
+    };
+  }, [mounted]);
+  // Remember the clock's place for the next tab: once settled, and whenever the tab is left. Forgotten when the
+  // active mode shows no digital clock (or zooms it); left alone during previews, layout editing and Customize.
+  const clockOn = mode.widgets.some((w) => w.id === "clock" && w.on);
+  const shellFits = clockOn && mode.clockStyle === "digital" && mode.scale === 100;
+  useEffect(() => {
+    if (!mounted || trial || editing || customize) return;
+    if (!shellFits) return clearShell();
+    const save = () => {
+      const el = frame.current?.querySelector<HTMLElement>("[data-start-time]");
+      if (el) saveShell(el, locale, intlLocale(locale), h12);
+    };
+    const t = window.setTimeout(save, 1500);
+    const onHide = () => document.visibilityState === "hidden" && save();
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", save);
+    return () => {
+      clearTimeout(t);
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("pagehide", save);
+    };
+  }, [mounted, trial, editing, customize, shellFits, locale, h12, mode.id, mode.layout]);
 
   const layout = editing ? "grid" : mode.layout;
   // The search index (tool names, descriptions, categories) loads only when something on screen needs it.
@@ -326,6 +375,12 @@ export default function StartPage({ locale, ui, common }: { locale: string; ui: 
 
   return (
     <OSProvider value={os}>
+      {shell && (
+        <>
+          <div data-start-shell="" hidden aria-hidden="true" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: "" }} />
+          <script dangerouslySetInnerHTML={{ __html: shellScript }} />
+        </>
+      )}
       {mounted && <Background bg={mode.bg} dim={mode.dim} still={still} dark={image} wall={wall.view} />}
       {mounted && mode.effect !== "none" && !still && <Effects kind={mode.effect} dark={image || (mode.bg !== "wallpaper" && document.documentElement.classList.contains("dark"))} />}
       {mounted && <NightLayer on={mode.night} />}

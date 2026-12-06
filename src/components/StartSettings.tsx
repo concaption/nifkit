@@ -5,7 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Check, Copy, Download } from "@/components/icons";
 import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
-import { loadIndex } from "@/components/CommandPalette";
+import { loadIndex } from "@/lib/palette";
 import { TARGETS, setStart, useStart, type StartPrefs, type Target } from "@/lib/start";
 
 type Ui = Record<string, string>;

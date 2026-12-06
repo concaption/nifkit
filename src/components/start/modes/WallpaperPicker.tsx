@@ -193,7 +193,7 @@ export default function WallpaperPicker({ mode, ui, set }: { mode: Mode; ui: Ui;
                     sel ? "border-brand-primary ring-2 ring-brand-primary/40" : "border-border/60 hover:border-border-hover",
                   )}
                 >
-                  <WpThumb css={w.bg()} />
+                  <WpThumb css={w.bg} />
                   {w.live && (
                     <span className="absolute bottom-1 start-1 grid h-5 w-5 place-items-center rounded-full bg-black/45 text-white">
                       <Play size={10} aria-hidden="true" />

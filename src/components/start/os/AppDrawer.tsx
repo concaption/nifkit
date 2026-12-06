@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Check, Plus } from "@/components/icons";
 import { CloseButton } from "@/components/ui/IconButton";
+import { useEdgeFade } from "@/components/ui/useEdgeFade";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { search } from "@/lib/search";
 import { cn } from "@/lib/utils";
@@ -56,6 +57,7 @@ export default function AppDrawer({ open, onClose }: { open: boolean; onClose: (
     all[Math.max(0, Math.min(all.length - 1, i + step))]?.focus();
   };
   const cats = ix?.cats ?? [];
+  const chips = useEdgeFade<HTMLDivElement>("3rem", [cats.length, open]);
   const chip = (on: boolean) =>
     cn(
       "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none touch:h-11",
@@ -77,11 +79,18 @@ export default function AppDrawer({ open, onClose }: { open: boolean; onClose: (
           }}
         >
           <div className="min-w-0 flex-1" data-autofocus-wrap>
-            <SearchInput value={q} onChange={setQ} debounceMs={60} placeholder={ui.startAppsSearch} ariaLabel={ui.startAppsSearch} autoFocus />
+            <SearchInput
+              value={q}
+              onChange={setQ}
+              debounceMs={60}
+              placeholder={ui.startAppsSearch}
+              ariaLabel={ui.startAppsSearch}
+              autoFocus
+              end={<CloseButton onClick={onClose} label={ui.startClose} size="sm" />}
+            />
           </div>
-          <CloseButton onClick={onClose} label={ui.startClose} size="md" />
         </div>
-        <div className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:thin] sm:-mx-8 sm:px-8" role="group" aria-label={ui.startAppsCats}>
+        <div ref={chips.ref} onScroll={chips.onScroll} style={chips.style} className={cn("-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8", chips.className)} role="group" aria-label={ui.startAppsCats}>
           <button type="button" aria-pressed={cat === "all"} className={chip(cat === "all")} onClick={() => setCat("all")}>
             {ui.startAppsAll}
             {ix && <span className="tabular-nums opacity-70">{ix.tools.length}</span>}
@@ -97,7 +106,7 @@ export default function AppDrawer({ open, onClose }: { open: boolean; onClose: (
           {ix ? ui.startAppsCount.replace("{n}", String(list.length)) : ""}
           {say}
         </p>
-        <div className="-mx-4 mt-2 min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-10 sm:-mx-8 sm:px-8">
+        <div className="-mx-4 mt-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-10 [mask-image:linear-gradient(to_bottom,transparent,#000_1rem,#000_calc(100%-2rem),transparent)] sm:-mx-8 sm:px-8">
           {!ix ? (
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-y-5 pt-2" aria-hidden="true">
               {Array.from({ length: 30 }, (_, i) => (

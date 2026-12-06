@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Clock, File as FileIcon, Paperclip, Star } from "@/components/icons";
 import { useRecentFiles } from "@/lib/recent-files";
-import ToolIcon from "@/components/ToolIcon";
-import { loadIndex, readRecentTools, type SearchIndex } from "@/components/CommandPalette";
+import type ToolIconType from "@/components/ToolIcon";
+import { loadIndex, readRecentTools, type SearchIndex } from "@/lib/palette";
 import { useFavourites } from "@/lib/favourites";
 import type { Category } from "@/lib/tools";
 
@@ -16,19 +16,24 @@ export default function HomeShelf({ locale, favouritesLabel, recentLabel, filesL
   const files = useRecentFiles();
   const [recent, setRecent] = useState<string[]>([]);
   const [index, setIndex] = useState<Map<string, Row> | null>(null);
+  // The tool icon set is fetched with the index, only for visitors who have something on the shelf.
+  const [ToolIcon, setToolIcon] = useState<typeof ToolIconType | null>(null);
   useEffect(() => setRecent(readRecentTools()), []);
   const need = favs.length > 0 || recent.length > 0 || files.length > 0;
   useEffect(() => {
     if (!need || index) return;
-    loadIndex(locale)
-      .then((ix: SearchIndex) => setIndex(new Map(ix.tools.map(([slug, category, name]) => [slug, { slug, category, name }]))))
+    Promise.all([loadIndex(locale), import("@/components/ToolIcon")])
+      .then(([ix, mod]: [SearchIndex, { default: typeof ToolIconType }]) => {
+        setToolIcon(() => mod.default);
+        setIndex(new Map(ix.tools.map(([slug, category, name]) => [slug, { slug, category, name }])));
+      })
       .catch(() => {});
   }, [need, index, locale]);
   // "Open Nifkit to: Favourites" lands on /<locale>/#favourites; the shelf renders late, so scroll once it is here.
   useEffect(() => {
     if (index && location.hash === "#favourites") document.getElementById("favourites")?.scrollIntoView({ block: "start" });
   }, [index]);
-  if (!need || !index) return null;
+  if (!need || !index || !ToolIcon) return null;
   const rows = (list: string[]) => list.map((s) => index.get(s)).filter((x): x is Row => !!x);
   const groups = [
     { id: "fav", label: favouritesLabel, icon: Star, items: rows(favs).slice(0, 12) },

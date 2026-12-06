@@ -9,7 +9,7 @@ import ToolCard from "@/components/ToolCard";
 import ToolIcon from "@/components/ToolIcon";
 import ShareBar, { ShareButton } from "@/components/ShareBar";
 import { howtoSteps } from "@/lib/howto";
-import { RememberVisit } from "@/components/CommandPalette";
+import RememberVisit from "@/components/RememberVisit";
 import { SITE, toolSourceUrl } from "@/lib/site";
 import { BROAD_TAGS, tagName, tagsOf } from "@/lib/tags";
 import { needsNetwork, pricingOf, runtimeOf, webNoteOf } from "@/lib/tool-meta";
@@ -33,6 +33,7 @@ import MARK from "@/lib/brand-mark.json";
 import { UNIT_PAIRS, pairBySlug } from "@/lib/unit-pairs";
 import { pairText } from "@/lib/unit-pair-text";
 import UnitPairPage from "@/components/UnitPairPage";
+import TOOL_HEIGHTS from "@/lib/tool-heights.json";
 
 type P = { params: Promise<{ locale: string; tool: string }> };
 
@@ -222,7 +223,7 @@ export default async function ToolPage({ params }: P) {
           ui={{ title: device.d === "only" ? m.ui.deviceOnlyTitle : m.ui.deviceBestTitle, why: deviceWhy, onPhone: device.d === "only" ? m.ui.deviceOnPhone : m.ui.deviceOnPhoneBest, copy: m.ui.deviceCopyLink, copied: m.ui.deviceCopied }}
         />
       )}
-      <div data-tool-panel className="contents" {...toolArea}>
+      <div data-tool-panel className="contents" style={reserve(tool)} {...toolArea}>
         <ToolLoader slug={tool} t={tm.t ?? {}} c={m.common} />
       </div>
       <HandoffReceiver slug={tool} />
@@ -294,4 +295,12 @@ function AttrLink({ href, kind, icon: Icon, children }: { href: string; kind: At
       {children}
     </Link>
   );
+}
+
+// Space the loading skeleton keeps for the tool, so the content under it does not jump when the tool appears
+// (src/lib/tool-heights.json: each tool's first-screen height on a phone and on desktop, measured on the live site by
+// scripts/measure-tool-heights.mjs). Read by the skeletons in src/tools/ToolLoader.tsx. Server-only data.
+function reserve(slug: string): React.CSSProperties | undefined {
+  const h = (TOOL_HEIGHTS as Record<string, number[]>)[slug];
+  return h ? ({ "--tool-h": `${h[0]}px`, "--tool-h-lg": `${h[1]}px` } as React.CSSProperties) : undefined;
 }

@@ -3,7 +3,7 @@
 // launcher surfaces (app drawer, widget gallery, tool panel) share. The search index is the only data source
 // for tool names, descriptions and categories (no tool pack is imported for it).
 import { createContext, useContext, useMemo } from "react";
-import type { PreparedIndex } from "@/components/CommandPalette";
+import type { PreparedIndex } from "@/lib/palette-index";
 import type { WidgetSlot } from "@/lib/start";
 import type { Ui } from "../widgets/common";
 
