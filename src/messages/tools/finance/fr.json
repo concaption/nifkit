@@ -15,7 +15,6 @@
       "useManual": "Utiliser mon propre taux",
       "manualRate": "1 {a} = ? {b}",
       "manualHint": "Saisissez le taux de votre banque ou de votre carte",
-      "marketHint": "Taux BCE : {v}",
       "fetchError": "Impossible de joindre le service de taux. Vérifiez votre connexion ou saisissez un taux ci-dessous.",
       "rateLine": "1 {a} = {r} {b} · 1 {b} = {ir} {a}",
       "oneOf": "1 {a}",
@@ -37,7 +36,8 @@
       "srcFx": "currency-api",
       "source": "Source",
       "fetchPartial": "L'une des deux sources de taux n'a pas répondu, il est donc possible que certaines devises manquent. Appuyez sur Actualiser les taux pour réessayer.",
-      "noPair": "Aucun taux publié pour {a} vers {b}. Cochez Utiliser mon propre taux pour saisir le taux de votre banque."
+      "noPair": "Aucun taux publié pour {a} vers {b}. Cochez Utiliser mon propre taux pour saisir le taux de votre banque.",
+      "marketHint": "Taux publié : {v} ({s})"
     },
     "howto": [
       "Saisissez le montant et choisissez la devise que vous avez et celle que vous voulez.",

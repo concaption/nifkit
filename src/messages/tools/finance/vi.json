@@ -15,7 +15,6 @@
       "useManual": "Dùng tỷ giá của tôi",
       "manualRate": "1 {a} = ? {b}",
       "manualHint": "Nhập tỷ giá từ ngân hàng hoặc thẻ của bạn",
-      "marketHint": "Tỷ giá ECB: {v}",
       "fetchError": "Không thể kết nối dịch vụ tỷ giá. Hãy kiểm tra kết nối hoặc tự nhập tỷ giá bên dưới.",
       "rateLine": "1 {a} = {r} {b} · 1 {b} = {ir} {a}",
       "oneOf": "1 {a}",
@@ -37,7 +36,8 @@
       "srcFx": "currency-api",
       "source": "Nguồn",
       "fetchPartial": "Một trong hai nguồn tỷ giá không phản hồi nên có thể thiếu một số loại tiền. Nhấn Làm mới tỷ giá để thử lại.",
-      "noPair": "Chưa có tỷ giá được công bố cho {a} sang {b}. Hãy chọn Dùng tỷ giá của tôi để nhập tỷ giá ngân hàng của bạn."
+      "noPair": "Chưa có tỷ giá được công bố cho {a} sang {b}. Hãy chọn Dùng tỷ giá của tôi để nhập tỷ giá ngân hàng của bạn.",
+      "marketHint": "Tỷ giá công bố: {v} ({s})"
     },
     "howto": [
       "Nhập số tiền và chọn loại tiền bạn đang có và loại tiền bạn muốn đổi sang.",

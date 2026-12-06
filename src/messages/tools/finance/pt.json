@@ -15,7 +15,6 @@
       "useManual": "Usar minha própria taxa",
       "manualRate": "1 {a} = ? {b}",
       "manualHint": "Digite a taxa do seu banco ou cartão",
-      "marketHint": "Taxa do BCE: {v}",
       "fetchError": "Não foi possível acessar o serviço de taxas. Verifique sua conexão ou informe uma taxa abaixo.",
       "rateLine": "1 {a} = {r} {b} · 1 {b} = {ir} {a}",
       "oneOf": "1 {a}",
@@ -37,7 +36,8 @@
       "srcFx": "currency-api",
       "source": "Fonte",
       "fetchPartial": "Uma das duas fontes de cotação não respondeu, então algumas moedas podem estar faltando. Toque em Atualizar cotações para tentar de novo.",
-      "noPair": "Não há cotação publicada de {a} para {b}. Marque Usar minha própria cotação para informar a cotação do seu banco."
+      "noPair": "Não há cotação publicada de {a} para {b}. Marque Usar minha própria cotação para informar a cotação do seu banco.",
+      "marketHint": "Taxa publicada: {v} ({s})"
     },
     "howto": [
       "Digite o valor e escolha a moeda que você tem e a que você quer.",

@@ -15,7 +15,6 @@
       "useManual": "Użyj własnego kursu",
       "manualRate": "1 {a} = ? {b}",
       "manualHint": "Wpisz kurs z banku lub karty",
-      "marketHint": "Kurs EBC: {v}",
       "fetchError": "Nie udało się połączyć z usługą kursów. Sprawdź połączenie lub wpisz kurs samodzielnie poniżej.",
       "rateLine": "1 {a} = {r} {b} · 1 {b} = {ir} {a}",
       "oneOf": "1 {a}",
@@ -37,7 +36,8 @@
       "srcFx": "currency-api",
       "source": "Źródło",
       "fetchPartial": "Jedno z dwóch źródeł kursów nie odpowiedziało, więc może brakować niektórych walut. Naciśnij Odśwież kursy, aby spróbować ponownie.",
-      "noPair": "Brak opublikowanego kursu dla {a} na {b}. Zaznacz Użyj własnego kursu, aby wpisać kurs swojego banku."
+      "noPair": "Brak opublikowanego kursu dla {a} na {b}. Zaznacz Użyj własnego kursu, aby wpisać kurs swojego banku.",
+      "marketHint": "Opublikowany kurs: {v} ({s})"
     },
     "howto": [
       "Wpisz kwotę i wybierz walutę, którą masz, oraz tę, którą chcesz otrzymać.",

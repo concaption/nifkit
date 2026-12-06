@@ -15,7 +15,6 @@
       "useManual": "Eigenen Kurs verwenden",
       "manualRate": "1 {a} = ? {b}",
       "manualHint": "Gib den Kurs deiner Bank oder Karte ein",
-      "marketHint": "EZB-Kurs: {v}",
       "fetchError": "Der Kursdienst ist nicht erreichbar. Prüfe deine Verbindung oder gib unten selbst einen Kurs ein.",
       "rateLine": "1 {a} = {r} {b} · 1 {b} = {ir} {a}",
       "oneOf": "1 {a}",
@@ -37,7 +36,8 @@
       "srcFx": "currency-api",
       "source": "Quelle",
       "fetchPartial": "Eine der beiden Kursquellen hat nicht geantwortet, daher fehlen möglicherweise einige Währungen. Klicke auf „Kurse aktualisieren“, um es erneut zu versuchen.",
-      "noPair": "Kein veröffentlichter Kurs für {a} zu {b}. Aktiviere „Eigenen Kurs verwenden“, um den Kurs deiner Bank einzugeben."
+      "noPair": "Kein veröffentlichter Kurs für {a} zu {b}. Aktiviere „Eigenen Kurs verwenden“, um den Kurs deiner Bank einzugeben.",
+      "marketHint": "Veröffentlichter Kurs: {v} ({s})"
     },
     "howto": [
       "Gib den Betrag ein und wähle die Währung, die du hast, und die, die du haben möchtest.",

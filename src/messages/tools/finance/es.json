@@ -15,7 +15,6 @@
       "useManual": "Usar mi propio tipo",
       "manualRate": "1 {a} = ? {b}",
       "manualHint": "Escribe el tipo de tu banco o tarjeta",
-      "marketHint": "Tipo del BCE: {v}",
       "fetchError": "No se pudo conectar con el servicio de tipos. Revisa tu conexión o introduce un tipo abajo.",
       "rateLine": "1 {a} = {r} {b} · 1 {b} = {ir} {a}",
       "oneOf": "1 {a}",
@@ -37,7 +36,8 @@
       "srcFx": "currency-api",
       "source": "Fuente",
       "fetchPartial": "Una de las dos fuentes de tasas no respondió, así que puede que falten algunas monedas. Pulsa Actualizar tasas para intentarlo de nuevo.",
-      "noPair": "No hay una tasa publicada de {a} a {b}. Marca Usar mi propia tasa para introducir la tasa de tu banco."
+      "noPair": "No hay una tasa publicada de {a} a {b}. Marca Usar mi propia tasa para introducir la tasa de tu banco.",
+      "marketHint": "Tipo de cambio publicado: {v} ({s})"
     },
     "howto": [
       "Escribe el importe y elige la moneda que tienes y la que quieres.",
