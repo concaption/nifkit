@@ -1,20 +1,60 @@
 "use client";
-// Start page background layer (plain, gradient, own image, slow moving gradient, night) and the night-mode
-// treatment (dark theme, warm dim overlay, no animation).
+// Start page background layer (plain, gradient, moving gradient, pastel mesh, dusk, dot grid, night, own image,
+// wallpaper from the procedural library) and the night-mode treatment (dark theme, warm dim overlay, no animation).
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { loadBgImage } from "@/lib/start";
-import type { Bg } from "@/lib/focus/modes";
+import type { Bg, Mode } from "@/lib/focus/modes";
+import type { WallState } from "./useWallpaper";
 
-const GRADIENT =
-  "radial-gradient(70% 55% at 12% 0%, rgb(var(--fx-brand-primary) / 0.20), transparent 70%), radial-gradient(55% 50% at 95% 20%, rgb(var(--fx-brand-primary-hover) / 0.16), transparent 70%), radial-gradient(60% 60% at 50% 110%, rgb(var(--fx-brand-primary-strong) / 0.14), transparent 70%), rgb(var(--fx-surface-page))";
-const AURORA =
-  "radial-gradient(40% 35% at 20% 25%, rgb(var(--fx-brand-primary) / 0.26), transparent 70%), radial-gradient(35% 40% at 80% 30%, rgb(var(--fx-brand-primary-hover) / 0.22), transparent 70%), radial-gradient(45% 40% at 45% 80%, rgb(var(--fx-brand-primary-strong) / 0.2), transparent 70%), radial-gradient(30% 30% at 85% 85%, rgb(var(--fx-brand-primary) / 0.16), transparent 70%)";
-const NIGHT = "radial-gradient(80% 60% at 50% 0%, rgb(60 22 8 / 0.55), transparent 70%), rgb(10 7 6)";
+/** Backgrounds that are always dark, so text over them uses the light "over an image" treatment. */
+export const DARK_BGS: Bg[] = ["image", "night", "dusk"];
+/** Whether text over this mode's background should be light; a wallpaper decides for itself (see useWallpaper). */
+export const isDarkBg = (mode: Pick<Mode, "bg">, wall?: Pick<WallState, "textLight">) => (mode.bg === "wallpaper" ? !!wall?.textLight : DARK_BGS.includes(mode.bg));
+/** Skip caching a first paint bigger than this (localStorage is read on every new tab). */
+const PAINT_MAX = 24_000;
+/** Backgrounds painted by a CSS class (globals.css, .start-bg-*), shared with the swatches in Customize. */
+const PAINTED: Bg[] = ["gradient", "mesh", "dusk", "dots", "night"];
 
-export default function Background({ bg, dim, still }: { bg: Bg; dim: number; still: boolean }) {
+/** Where theme-script.ts finds the last painted background for the next new tab. */
+const PAINT_KEY = "nifkit:start-paint";
+type Paint = { i: string; c?: string; z?: string } | null;
+function savePaint(p: Paint) {
+  try {
+    if (p) localStorage.setItem(PAINT_KEY, JSON.stringify(p));
+    else localStorage.removeItem(PAINT_KEY);
+  } catch {}
+}
+/** Drop the pre-paint from <html> once the real layer is up (or when leaving the Start page). */
+export function clearPrePaint() {
+  const h = document.documentElement;
+  if (!("startPaint" in h.dataset)) return;
+  delete h.dataset.startPaint;
+  for (const k of ["backgroundImage", "backgroundColor", "backgroundSize", "backgroundPosition", "backgroundAttachment"] as const) h.style[k] = "";
+}
+/** A tiny JPEG of the photo (about 2 KB) to show blurred on the next new tab until the real one loads. */
+async function thumb(src: string, dim: number): Promise<string | null> {
+  try {
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    const c = document.createElement("canvas");
+    c.width = 48;
+    c.height = Math.max(1, Math.round((48 * img.naturalHeight) / img.naturalWidth));
+    const g = c.getContext("2d")!;
+    g.drawImage(img, 0, 0, c.width, c.height);
+    g.fillStyle = `rgb(0 0 0 / ${dim / 100})`;
+    g.fillRect(0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", 0.6);
+  } catch {
+    return null;
+  }
+}
+
+export default function Background({ bg, dim, still, dark, wall }: { bg: Bg; dim: number; still: boolean; dark: boolean; wall?: WallState["view"] }) {
   const [url, setUrl] = useState<string | null>(null);
   const moving = useRef<HTMLDivElement>(null);
+  const layerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (bg !== "image") return;
     let u: string | null = null;
@@ -39,21 +79,59 @@ export default function Background({ bg, dim, still }: { bg: Bg; dim: number; st
       setUrl(null);
     };
   }, [bg]);
-  const on = bg === "gradient" || bg === "aurora" || bg === "night" || (bg === "image" && !!url);
+  const on = PAINTED.includes(bg) || bg === "aurora" || (bg === "image" && !!url) || (bg === "wallpaper" && !!wall);
   // The body paints the page colour; let the fixed layer below show through while a background is on.
   useEffect(() => {
     if (!on) return;
     const prev = document.body.style.background;
     document.body.style.background = "transparent";
     // Over a photo the footer's muted text is unreadable, so give it the page colour back.
-    const foot = bg === "image" || bg === "night" ? document.querySelector<HTMLElement>("footer") : null;
+    const foot = dark ? document.querySelector<HTMLElement>("footer") : null;
     const prevFoot = foot?.style.background ?? "";
     if (foot) foot.style.background = "rgb(var(--fx-surface-page))";
     return () => {
       document.body.style.background = prev;
       if (foot) foot.style.background = prevFoot;
     };
-  }, [on, bg]);
+  }, [on, bg, dark]);
+  // Remember what was painted (resolved colours, so CSS variables are baked in) for the next tab's first frame.
+  useEffect(() => {
+    // Keep the cached first paint on <html> until the wallpaper library has loaded and the layer is up.
+    if (bg === "wallpaper" && !wall) return;
+    const id = requestAnimationFrame(() => {
+      clearPrePaint();
+      if (bg === "image") {
+        if (url) void thumb(url, dim).then((d) => d && savePaint({ i: `url(${d})`, c: "#000", z: "cover" }));
+        return;
+      }
+      if (bg === "wallpaper") {
+        // Cache the wallpaper the next tab will open with (with "every new tab" rotation, the pre-picked one), resolved
+        // through a hidden probe so accent variables are baked in; the dim overlay rides along as a first layer.
+        if (!wall) return;
+        const probe = document.createElement("div");
+        probe.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;inset:0";
+        probe.style.background = wall.paint;
+        document.body.appendChild(probe);
+        const cs = getComputedStyle(probe);
+        let i = cs.backgroundImage;
+        let z = cs.backgroundSize;
+        const c = cs.backgroundColor;
+        probe.remove();
+        if (!i || i === "none" || i.length > PAINT_MAX) return savePaint(null);
+        if (wall.overlay > 0) {
+          const o = `rgba(0, 0, 0, ${wall.overlay / 100})`;
+          i = `linear-gradient(${o}, ${o}), ${i}`;
+          z = `auto, ${z}`;
+        }
+        return savePaint({ i, c, z });
+      }
+      const el = bg === "aurora" ? moving.current : layerRef.current;
+      if (!el) return savePaint(null);
+      const cs = getComputedStyle(el);
+      savePaint(cs.backgroundImage && cs.backgroundImage !== "none" ? { i: cs.backgroundImage, c: getComputedStyle(layerRef.current ?? el).backgroundColor, z: cs.backgroundSize } : null);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [bg, url, dim, wall?.paint, wall?.overlay]);
   // Slow drift for the moving gradient (Web Animations; off for reduced motion and night).
   useEffect(() => {
     const el = moving.current;
@@ -71,12 +149,18 @@ export default function Background({ bg, dim, still }: { bg: Bg; dim: number; st
   if (!on) return null;
   // Portal to <body>: an ancestor with a transform would otherwise clip the fixed layer to the content width.
   const layer = "pointer-events-none fixed inset-0 -z-10";
-  if (bg === "gradient") return createPortal(<div aria-hidden="true" className={layer} style={{ background: GRADIENT }} />, document.body);
-  if (bg === "night") return createPortal(<div aria-hidden="true" className={layer} style={{ background: NIGHT }} />, document.body);
+  if (bg === "wallpaper" && wall)
+    return createPortal(
+      <div ref={layerRef} aria-hidden="true" className={layer} style={{ background: wall.css }}>
+        {wall.overlay > 0 && <div className="absolute inset-0 bg-black" style={{ opacity: wall.overlay / 100 }} />}
+      </div>,
+      document.body,
+    );
+  if (PAINTED.includes(bg)) return createPortal(<div ref={layerRef} aria-hidden="true" className={`${layer} start-bg start-bg-${bg}`} />, document.body);
   if (bg === "aurora")
     return createPortal(
-      <div aria-hidden="true" className={`${layer} overflow-hidden`} style={{ background: "rgb(var(--fx-surface-page))" }}>
-        <div ref={moving} className="absolute -inset-[15%] will-change-transform" style={{ background: AURORA, filter: "blur(30px)" }} />
+      <div ref={layerRef} aria-hidden="true" className={`${layer} start-bg overflow-hidden`}>
+        <div ref={moving} className="start-bg start-bg-aurora absolute -inset-[15%] will-change-transform" style={{ filter: "blur(30px)" }} />
       </div>,
       document.body,
     );

@@ -1,3 +1,4 @@
+import { intlLocale } from "@/lib/i18n";
 import type { IconComponent } from "@/components/icons";
 import * as Icons from "@/components/icons";
 import AppInstall from "@/components/AppInstall";
@@ -22,7 +23,7 @@ const REPO = "https://github.com/concaption/nifkit";
  */
 export default function SiteFooter({ locale, m }: { locale: Locale; m: Messages }) {
   const ui = m.ui;
-  const nf = new Intl.NumberFormat(locale);
+  const nf = new Intl.NumberFormat(intlLocale(locale));
   const pages = [
     { href: `/${locale}/start/`, label: ui.startLink },
     { href: `/${locale}/bookmarks/`, label: ui.bmTitle },

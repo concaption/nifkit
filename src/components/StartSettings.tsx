@@ -33,6 +33,7 @@ function TargetPicker({ ui, locale, which, Row }: { ui: Ui; locale: string; whic
         <Select
           size="sm"
           className="w-full"
+          containerClassName="block w-full"
           value={value}
           aria-label={label}
           options={TARGETS.map((t) => ({ value: t, label: ui[`startT_${t}`] ?? t }))}
@@ -42,6 +43,7 @@ function TargetPicker({ ui, locale, which, Row }: { ui: Ui; locale: string; whic
           <Select
             size="sm"
             className="w-full"
+            containerClassName="block w-full"
             searchable
             value={tool}
             placeholder={ui.startPickTool}
@@ -72,7 +74,7 @@ export default function StartSettings({ ui, locale, Row }: { ui: Ui; locale: str
             <span className="mt-1 block">1. {ui.startExtStep1}</span>
             <span className="block">
               2. {ui.startExtStep2.split("chrome://extensions")[0]}
-              <code dir="ltr" className="rounded bg-surface-section px-1 text-[12.5px]">chrome://extensions</code>
+              <code dir="ltr" className="rounded-sm bg-surface-section px-1 text-xs">chrome://extensions</code>
               {ui.startExtStep2.split("chrome://extensions")[1]}
             </span>
             <span className="block">3. {ui.startExtStep3}</span>

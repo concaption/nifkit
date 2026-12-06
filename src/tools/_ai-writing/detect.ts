@@ -1,5 +1,6 @@
 // Offline language detector: Unicode script first, then character trigrams + common-word hits within the script.
 import { COMMON_WORDS, MARKERS, SCRIPT_CANDIDATES, SCRIPT_LANG } from "./langs";
+import { intlLocale } from "@/lib/i18n";
 
 export type Guess = { lang: string; confidence: number };
 
@@ -125,7 +126,7 @@ export function detectOffline(text: string, top = 5): Guess[] {
 
 export function langName(code: string, locale?: string) {
   try {
-    const dn = new Intl.DisplayNames([locale || (typeof document !== "undefined" ? document.documentElement.lang : "") || "en"], { type: "language" });
+    const dn = new Intl.DisplayNames([locale || (typeof document !== "undefined" ? intlLocale(document.documentElement.lang) : "") || "en"], { type: "language" });
     return dn.of(code) ?? code;
   } catch {
     return code;

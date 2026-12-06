@@ -12,7 +12,7 @@ export default function HabitsWidget({ ui, locale, compact }: { ui: Ui; locale: 
       <Label
         icon={<ListChecks size={13} aria-hidden="true" />}
         action={
-          <Link href={`/${locale}/habit-tracker/`} className={ACTION}>
+          <Link prefetch={false} href={`/${locale}/habit-tracker/`} className={ACTION}>
             {ui.startH_open}
           </Link>
         }

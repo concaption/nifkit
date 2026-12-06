@@ -2,10 +2,11 @@
 // Command palette: Cmd/Ctrl+K or "/" opens one search over tools, bookmarks, categories, tags, pages,
 // languages and quick actions. Filter chips (Tab cycles them) narrow it; "#" searches tags, ">" pages and actions.
 // The index (/<locale>/search.json) is fetched on first open so it never weighs on page loads.
+import { intlLocale } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowDown, ArrowRight, ArrowUp, Bookmark as BookmarkIcon, CornerDownLeft, FileText, Globe, History, Monitor, Moon, Search, Sun, Tag, X } from "@/components/icons";
+import { ArrowDown, ArrowRight, ArrowUp, Bookmark as BookmarkIcon, CornerDownLeft, FileText, Globe, History, Home, Monitor, Moon, Search, Sun, Tag, X } from "@/components/icons";
 import ToolIcon from "@/components/ToolIcon";
 import CategoryBadge from "@/components/CategoryBadge";
 import { Kbd } from "@/components/ui/Kbd";
@@ -30,9 +31,10 @@ const SCOPES: Scope[] = ["all", "tools", "bookmarks", "cats", "tags", "go"];
 type Group = { label: string; scope: Scope; items: Item[]; total?: number };
 
 // English names of the language options, so "german" or "spanish" finds them in any locale.
-const LANG_EN: Record<string, string> = { en: "English", ar: "Arabic", bho: "Bhojpuri", de: "German", es: "Spanish", fr: "French", hi: "Hindi", ja: "Japanese", kn: "Kannada", ko: "Korean", mai: "Maithili", pl: "Polish", pt: "Portuguese", ta: "Tamil", te: "Telugu", ur: "Urdu", vi: "Vietnamese", zh: "Chinese" };
+const LANG_EN: Record<string, string> = { en: "English", ar: "Arabic", bho: "Bhojpuri", de: "German", es: "Spanish", fr: "French", hi: "Hindi", ja: "Japanese", kn: "Kannada", ko: "Korean", mai: "Maithili", pl: "Polish", pt: "Portuguese", skr: "Saraiki", ta: "Tamil", te: "Telugu", ur: "Urdu", vi: "Vietnamese", zh: "Chinese" };
 // Site pages the palette can open: [path, ui key, English name and extra search words].
 const PAGES: [string, string, string][] = [
+  ["", "nfHome", "home homepage main page front page all tools directory"],
   ["settings", "settings", "settings preferences theme language analytics"],
   ["bookmarks", "bmTitle", "bookmarks bookmark manager links"],
   ["start", "startLink", "start page new tab home"],
@@ -239,7 +241,7 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
     if (!prepared || !index) return null;
     const bySlug = new Map(prepared.tools.map((t) => [t.slug, t]));
     const tool = (t: (typeof prepared.tools)[number]): Item => ({ kind: "tool", slug: t.slug, category: t.category, name: t.name, desc: t.desc, href: `/${locale}/${t.slug}/` });
-    const count = (n?: number) => (n ? ui.toolsCount.replace("{count}", new Intl.NumberFormat(locale).format(n)) : undefined);
+    const count = (n?: number) => (n ? ui.toolsCount.replace("{count}", new Intl.NumberFormat(intlLocale(locale)).format(n)) : undefined);
     const catItems = index.categories.map(([c, name, en, n]) => ({ item: { kind: "cat", slug: c, category: c, name, desc: count(n), href: `/${locale}/c/${c}/` } as Item, f: [[normalize(name), 1], [normalize(en ?? ""), 0.9], [c, 0.8]] as [string, number][] }));
     const tagItems = (index.tags ?? []).filter(([, , , n]) => n !== 0).map(([tid, name, en, n]) => ({ item: { kind: "tag", slug: tid, category: "utilities", name: "#" + name, desc: count(n), href: `/${locale}/t/${tid}/` } as Item, f: [[normalize(name), 1], [normalize(en), 0.9], [tid.replace(/-/g, " "), 0.8]] as [string, number][] }));
     // Categories and tags go through the same engine as tools (typos, synonyms, English names in every locale).
@@ -264,7 +266,7 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
         f: [[normalize(b.title), 1], [normalize(host), 0.85], [normalize(b.tags.join(" ")), 0.8], [normalize(folder ?? ""), 0.7], [normalize(b.url), 0.5]] as [string, number][],
       };
     });
-    const pageItems = PAGES.map(([path, key, extra]) => ({ item: { kind: "page", slug: path, category: "utilities", name: uiText[key], href: `/${locale}/${path}/` } as Item, f: [[normalize(uiText[key] ?? ""), 1], [extra, 0.8]] as [string, number][] }));
+    const pageItems = PAGES.map(([path, key, extra]) => ({ item: { kind: "page", slug: path, category: "utilities", name: uiText[key], href: path ? `/${locale}/${path}/` : `/${locale}/` } as Item, f: [[normalize(uiText[key] ?? ""), 1], [extra, 0.8]] as [string, number][] }));
     const themes: ["light" | "dark" | "system", string, string][] = [
       ["light", ui.themeLight, "light mode theme bright day"],
       ["dark", ui.themeDark, "dark mode theme night black"],
@@ -304,7 +306,7 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
               .filter(([, c]) => c < found.length)
               .sort((a, b) => b[1] - a[1])
               .slice(0, 8)
-              .map(([id, c]) => ({ ...pools.tagBy.get(id)!, desc: ui.toolsCount.replace("{count}", new Intl.NumberFormat(locale).format(c)) }))
+              .map(([id, c]) => ({ ...pools.tagBy.get(id)!, desc: ui.toolsCount.replace("{count}", new Intl.NumberFormat(intlLocale(locale)).format(c)) }))
               .filter((it) => it.slug);
           })();
       return [
@@ -321,8 +323,12 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
       const latest = [...pools.markItems].sort((a, b) => b.b.added - a.b.added).map((m) => m.item).filter((it) => !pins.includes(it));
       const go = [...pools.actionItems, ...pools.pageItems, ...pools.langItems].map((x) => x.item);
       const past = queries.map((qq): Item => ({ kind: "query", slug: qq, category: "utilities", name: qq, href: "#" }));
+      // Home first when we're not already there (the Start page and zen mode have no header or footer link back).
+      const home = pools.pageItems[0].item;
+      const away = typeof window !== "undefined" && window.location.pathname.replace(/\/$/, "") !== home.href.replace(/\/$/, "");
       const by: Record<Scope, Group[]> = {
         all: [
+          { label: ui.cmdPages, scope: "go", items: away ? [home] : [] },
           { label: tx("cmdRecentSearches", "Recent searches"), scope: "all", items: past },
           { label: ui.favourites, scope: "tools", items: fav },
           { label: ui.cmdRecent, scope: "tools", items: rec },
@@ -375,7 +381,7 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
       .map((g) => {
         const n = cap[g.scope];
         if (g.items.length <= n) return g;
-        const more: Item = { kind: "more", slug: "more-" + g.scope, category: "utilities", name: tx("cmdShowAll", "Show all {n}").replace("{n}", new Intl.NumberFormat(locale).format(g.items.length)), desc: g.label, href: "#", run: () => setScope(g.scope) };
+        const more: Item = { kind: "more", slug: "more-" + g.scope, category: "utilities", name: tx("cmdShowAll", "Show all {n}").replace("{n}", new Intl.NumberFormat(intlLocale(locale)).format(g.items.length)), desc: g.label, href: "#", run: () => setScope(g.scope) };
         return { ...g, total: g.items.length, items: [...g.items.slice(0, n), more] };
       });
   }, [prepared, pools, eff, nq, text, words, recent, queries, favs, bookmarks, locale, ui, tagFilter]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -501,9 +507,9 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
   const count = TOOLS.length;
   const placeholder = tagFilter.length
     ? tx("cmdSearchTagged", "Search tools tagged {tags}...").replace("{tags}", tagFilter.map((t) => "#" + (pools?.tagLabel(t) ?? t)).join(" "))
-    : eff === "all" ? ui.cmdPlaceholder.replace("{count}", String(count)) : tx("cmdSearchIn", "Search {scope}...").replace("{scope}", scopeLabel[eff].toLocaleLowerCase(locale));
-  const nf = new Intl.NumberFormat(locale);
-  const square = "grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-border bg-surface-section text-text-secondary";
+    : eff === "all" ? ui.cmdPlaceholder.replace("{count}", String(count)) : tx("cmdSearchIn", "Search {scope}...").replace("{scope}", scopeLabel[eff].toLocaleLowerCase(intlLocale(locale)));
+  const nf = new Intl.NumberFormat(intlLocale(locale));
+  const square = "grid h-9 w-9 shrink-0 place-items-center rounded-[calc(var(--fx-radius-xl)-2px)] border border-border bg-surface-section text-text-secondary";
   let i = -1;
   return (
     <>
@@ -642,7 +648,7 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
                               setQueries([]);
                               input.current?.focus();
                             }}
-                            className="ms-auto rounded px-1 hover:text-text-primary"
+                            className="ms-auto rounded-sm px-1 hover:text-text-primary"
                           >
                             {(ui as unknown as { picker?: { clear?: string } }).picker?.clear ?? "Clear"}
                           </button>
@@ -683,14 +689,14 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
                               </span>
                             ) : it.kind === "bookmark" || it.kind === "page" || it.kind === "lang" ? (
                               <span className={square} aria-hidden="true">
-                                {it.kind === "bookmark" ? <BookmarkIcon size={17} /> : it.kind === "lang" ? <Globe size={17} /> : <FileText size={17} />}
+                                {it.kind === "bookmark" ? <BookmarkIcon size={17} /> : it.kind === "lang" ? <Globe size={17} /> : it.slug === "" ? <Home size={17} /> : <FileText size={17} />}
                               </span>
                             ) : it.kind === "tag" ? (
                               <span className={square} aria-hidden="true">
                                 <Tag size={17} />
                               </span>
                             ) : it.kind === "cat" ? (
-                              <CategoryBadge category={it.category} size="md" className="h-9 w-9 rounded-[10px]" />
+                              <CategoryBadge category={it.category} size="md" className="h-9 w-9 rounded-[calc(var(--fx-radius-xl)-2px)]" />
                             ) : (
                               <ToolIcon slug={it.base ?? it.slug} category={it.category} size="sm" />
                             )}

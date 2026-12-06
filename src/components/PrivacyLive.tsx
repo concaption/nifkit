@@ -124,7 +124,7 @@ export function BrowserCaps({ ui }: { ui: Ui }) {
           <li key={k} className="flex items-center justify-between gap-3 px-4 py-3 text-[14px]">
             <span className="text-text-primary">{ui[k]}</span>
             {caps && (
-              <span className={`inline-flex shrink-0 items-center gap-1 text-[12.5px] font-medium ${ok ? "text-semantic-success" : "text-text-muted"}`}>
+              <span className={`inline-flex shrink-0 items-center gap-1 text-xs font-medium ${ok ? "text-semantic-success" : "text-text-muted"}`}>
                 {ok ? <Check size={14} aria-hidden="true" /> : <Close size={14} aria-hidden="true" />}
                 {ok ? ui.privCapYes : ui.privCapNo}
               </span>

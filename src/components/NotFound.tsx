@@ -4,6 +4,7 @@
 // languages, else English), loads /<locale>/search.json (tool names, categories, tags and the 404 strings),
 // turns the bad slug into search words and ranks tools with the command palette's engine.
 // Nothing about the bad URL is sent anywhere: matching happens on this device.
+import { intlLocale } from "@/lib/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Compass, Flag, LayoutGrid, Map as MapIcon, Search as SearchIcon, Sparkles } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
@@ -108,7 +109,7 @@ export default function NotFound({ en, popular, categories, siteName, standalone
       .slice(0, SUGGESTIONS);
   }, [prepared, q, strong]);
 
-  const nf = new Intl.NumberFormat(locale);
+  const nf = new Intl.NumberFormat(intlLocale(locale));
   const href = (p: string) => `/${locale}/${p}`;
   const count = (n: number) => s.toolsCount.replace("{count}", nf.format(n));
 
@@ -165,14 +166,14 @@ export default function NotFound({ en, popular, categories, siteName, standalone
       <main className={standalone ? "flex-1" : ""}>
         <div className="mx-auto w-full max-w-3xl px-4 pb-16 pt-12 sm:px-6 sm:pt-20">
           <section className="flex flex-col items-center text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-card px-3 py-1 text-[12.5px] font-semibold tabular-nums text-text-secondary shadow-xs">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-card px-3 py-1 text-xs font-semibold tabular-nums text-text-secondary shadow-xs">
               <Compass size={14} className="text-brand-primary" aria-hidden="true" />
               404
             </span>
             <h1 className="mt-5 text-balance text-[30px] font-semibold leading-9 tracking-tight text-text-primary sm:text-[40px] sm:leading-[48px]">{s.nfHeading}</h1>
             <p className="mt-3 max-w-xl text-pretty text-[15.5px] leading-7 text-text-secondary">{s.nfBody}</p>
             {path && (
-              <p className="mt-4 max-w-full truncate rounded-lg border border-border bg-surface-section px-3 py-1.5 font-mono text-[12.5px] text-text-tertiary" dir="ltr" title={path}>
+              <p className="mt-4 max-w-full truncate rounded-lg border border-border bg-surface-section px-3 py-1.5 font-mono text-xs text-text-tertiary" dir="ltr" title={path}>
                 {path}
               </p>
             )}
@@ -191,7 +192,7 @@ export default function NotFound({ en, popular, categories, siteName, standalone
                 {best.icon}
                 <span className="min-w-0 flex-1">
                   <span className="block text-[17px] font-semibold text-text-primary">{best.name}</span>
-                  {best.desc && <span className="mt-0.5 line-clamp-2 block text-[13.5px] leading-5 text-text-secondary">{best.desc}</span>}
+                  {best.desc && <span className="mt-0.5 line-clamp-2 block text-[13px] leading-5 text-text-secondary">{best.desc}</span>}
                 </span>
                 <span className="hidden shrink-0 items-center gap-1.5 rounded-xl bg-brand-primary px-3.5 py-2 text-[13px] font-semibold text-brand-on-primary sm:inline-flex">
                   {s.nfOpen.replace("{name}", best.name)}
@@ -227,7 +228,7 @@ export default function NotFound({ en, popular, categories, siteName, standalone
                       <ToolIcon slug={t.slug} category={t.category} size="sm" />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[14.5px] font-medium text-text-primary">{t.name}</span>
-                        <span className="block truncate text-[12.5px] text-text-tertiary">{t.desc}</span>
+                        <span className="block truncate text-xs text-text-tertiary">{t.desc}</span>
                       </span>
                       <ArrowRight size={16} className="shrink-0 text-text-muted transition-colors group-hover:text-brand-primary rtl:rotate-180" aria-hidden="true" />
                     </a>
@@ -235,7 +236,7 @@ export default function NotFound({ en, popular, categories, siteName, standalone
                 ))}
               </ul>
             ) : (
-              <p className="rounded-xl border border-dashed border-border px-4 py-3 text-[14px] text-text-secondary">{s.nfNoMatch}</p>
+              <p className="rounded-xl border border-dashed border-border px-4 py-3 text-sm text-text-secondary">{s.nfNoMatch}</p>
             )}
           </section>
 
@@ -265,7 +266,7 @@ export default function NotFound({ en, popular, categories, siteName, standalone
             <ul className="flex flex-wrap gap-2">
               {categories.map((c) => (
                 <li key={c.id}>
-                  <a href={href(`c/${c.id}/`)} className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-card px-3 py-1.5 text-[13px] text-text-secondary shadow-xs transition-colors hover:border-border-hover hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none">
+                  <a href={href(`c/${c.id}/`)} className="inline-flex h-8 items-center gap-2 rounded-lg border border-border bg-surface-card px-3 text-[13px] text-text-secondary shadow-xs transition-colors hover:border-border-hover hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none">
                     <span className="size-2 shrink-0 rounded-full" style={{ background: CATEGORY_STYLE[c.id].color }} aria-hidden="true" />
                     {catName[c.id] ?? c.name}
                     <span className="text-[11px] tabular-nums text-text-tertiary">{nf.format(c.count)}</span>

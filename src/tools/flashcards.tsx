@@ -30,6 +30,7 @@ import {
 } from "@/lib/focus/cards";
 import { dayOf, saveFile } from "@/lib/focus/idb";
 import { Check, ErrorText, FileDrop, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { intlLocale } from "@/lib/i18n";
 
 // Flashcards with SM-2 spaced repetition: decks, markdown-lite cards, a due queue and study sessions, CSV/TSV and
 // Anki plain-text import, CSV/TSV/JSON export. Everything lives in this browser's IndexedDB ("nifkit-cards").
@@ -40,7 +41,7 @@ function CardRow({ c, t }: { c: Card; t: Record<string, string> }) {
   const [edit, setEdit] = useState(false);
   const [front, setFront] = useState(c.front);
   const [back, setBack] = useState(c.back);
-  const locale = typeof document !== "undefined" ? document.documentElement.lang || "en" : "en";
+  const locale = typeof document !== "undefined" ? intlLocale(document.documentElement.lang) || "en" : "en";
   const due = isNew(c) ? t.statusNew : c.due <= Date.now() ? t.statusDue : fmt(t.statusNext, { d: new Intl.DateTimeFormat(locale, { month: "short", day: "numeric" }).format(new Date(c.due)) });
   if (edit)
     return (

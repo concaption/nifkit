@@ -29,10 +29,10 @@ const ctor = (): RecCtor | null => {
 };
 export const voiceSupported = () => !!ctor();
 
-// Site locale -> speech language. Bhojpuri and Maithili have no recognizer; Hindi is the closest.
+// Site locale -> speech language. Bhojpuri and Maithili have no recognizer; Hindi is the closest. Saraiki uses Urdu.
 const LANG: Record<string, string> = {
   en: "en-US", ar: "ar-SA", bho: "hi-IN", de: "de-DE", es: "es-ES", fr: "fr-FR", hi: "hi-IN", ja: "ja-JP", kn: "kn-IN",
-  ko: "ko-KR", mai: "hi-IN", pl: "pl-PL", pt: "pt-BR", ta: "ta-IN", te: "te-IN", ur: "ur-PK", vi: "vi-VN", zh: "zh-CN",
+  ko: "ko-KR", mai: "hi-IN", pl: "pl-PL", pt: "pt-BR", skr: "ur-PK", ta: "ta-IN", te: "te-IN", ur: "ur-PK", vi: "vi-VN", zh: "zh-CN",
 };
 /** The speech language for a site locale, using the browser's regional variant when it matches (en-GB, es-MX...). */
 export function speechLang(locale: string) {

@@ -7,8 +7,9 @@ import { CLASSIC_ON, MODES_KEY, WIDGETS, cleanWidgets, getStart, hasSavedStart, 
 import { PALETTES, type PaletteId } from "@/lib/palettes";
 import { cleanLevels, type Levels } from "./sounds";
 import { PROFILES, cleanProfile, type Profile } from "./pomodoro";
+import { EFFECTS, WP_DEFAULT, WP_ID, WP_POOLS, WP_ROTATES, type Effect, type WpPool, type WpRotate } from "@/lib/start-wp";
 
-export type Bg = "plain" | "gradient" | "image" | "aurora" | "night";
+export type Bg = "plain" | "gradient" | "image" | "aurora" | "night" | "mesh" | "dusk" | "dots" | "wallpaper";
 export type ClockStyle = "digital" | "analog" | "flip";
 /** Most columns the grid uses on a wide screen (fewer on smaller ones; always one on a phone). */
 export type Cols = 1 | 2 | 3 | 4;
@@ -43,6 +44,16 @@ export type ModeData = {
   accent: Accent;
   font: StartFont;
   scale: number;
+  /** Wallpaper (bg "wallpaper"): library id or "gen:<seed>", the rotation pool, how often it changes, and the
+   *  slot ("h2026-12-6-14" / "d2026-12-6") the hour/day pick was made for, so a manual pick sticks until the next one. */
+  wallpaper: string;
+  wpCat: WpPool;
+  wpRotate: WpRotate;
+  wpSlot?: string;
+  /** Black overlay over the wallpaper, 0-80 %. */
+  wpDim: number;
+  /** Moving overlay (snow, rain, ...) over any background. */
+  effect: Effect;
 };
 export type Mode = ModeData & { id: string; builtin?: BuiltinId; name?: string };
 export type Rule = { id: string; mode: string; days: number[]; at: string };
@@ -55,7 +66,8 @@ const order = (on: WidgetId[], first: WidgetId[] = on) => {
 
 /** Layout and look defaults; also what a custom mode saved before they existed gets. */
 export const LOOK_BASE = { cols: 1, width: "auto", valign: "top", cards: "solid", radius: "rounded", accent: "site", font: "site", scale: 100 } as const satisfies Pick<ModeData, "cols" | "width" | "valign" | "cards" | "radius" | "accent" | "font" | "scale">;
-const base: Omit<ModeData, "widgets"> = { bg: "plain", dim: 35, density: "comfortable", clockStyle: "digital", sound: {}, timer: PROFILES.focus, night: false, titleCountdown: true, ...LOOK_BASE };
+const WP_BASE = { wallpaper: WP_DEFAULT, wpCat: "all", wpRotate: "off", wpDim: 0, effect: "none" } as const satisfies Pick<ModeData, "wallpaper" | "wpCat" | "wpRotate" | "wpDim" | "effect">;
+const base: Omit<ModeData, "widgets"> = { bg: "plain", dim: 35, density: "comfortable", clockStyle: "digital", sound: {}, timer: PROFILES.focus, night: false, titleCountdown: true, ...LOOK_BASE, ...WP_BASE };
 
 export const PRESET: Record<BuiltinId, ModeData> = {
   minimal: { ...base, widgets: order(["clock", "search"]), valign: "center" },
@@ -108,7 +120,7 @@ function upgradeLayout(b: BuiltinId, widgets: ModeData["widgets"]): ModeData["wi
   return widgets;
 }
 
-const BGS: Bg[] = ["plain", "gradient", "image", "aurora", "night"];
+const BGS: Bg[] = ["plain", "gradient", "image", "aurora", "night", "mesh", "dusk", "dots", "wallpaper"];
 const CLOCKS: ClockStyle[] = ["digital", "analog", "flip"];
 const pickOne = <T,>(v: unknown, list: readonly T[], fallback: T): T => (list.includes(v as T) ? (v as T) : fallback);
 const ACCENTS: Accent[] = ["site", ...PALETTES.map((p) => p.id)];
@@ -132,6 +144,12 @@ function cleanData(v: Partial<ModeData> | undefined, fallback: ModeData): ModeDa
     accent: pickOne(v?.accent, ACCENTS, fallback.accent),
     font: pickOne(v?.font, ["site", "sans", "serif", "mono", "rounded"] as const, fallback.font),
     scale: Number.isFinite(v?.scale) ? Math.max(80, Math.min(140, Math.round(Number(v!.scale) / 5) * 5)) : fallback.scale,
+    wallpaper: typeof v?.wallpaper === "string" && WP_ID.test(v.wallpaper) ? v.wallpaper : (fallback.wallpaper ?? WP_DEFAULT),
+    wpCat: pickOne(v?.wpCat, WP_POOLS, fallback.wpCat ?? "all"),
+    wpRotate: pickOne(v?.wpRotate, WP_ROTATES, fallback.wpRotate ?? "off"),
+    ...(typeof v?.wpSlot === "string" && v.wpSlot.length <= 20 ? { wpSlot: v.wpSlot } : {}),
+    wpDim: Number.isFinite(v?.wpDim) ? Math.max(0, Math.min(80, Math.round(Number(v!.wpDim)))) : (fallback.wpDim ?? 0),
+    effect: pickOne(v?.effect, EFFECTS, fallback.effect ?? "none"),
   };
 }
 

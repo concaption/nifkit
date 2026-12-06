@@ -1,5 +1,6 @@
 "use client";
 // Greeting + clock in three styles: digital, analog (SVG) and flip (CSS cards).
+import { intlLocale } from "@/lib/i18n";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { StartPrefs } from "@/lib/start";
 import type { ClockStyle } from "@/lib/focus/modes";
@@ -18,8 +19,8 @@ export default function Greeting({ locale, ui, name, hour, onImage, compact, sty
   const base = h < 5 ? ui.startGoodNight : h < 12 ? ui.startGoodMorning : h < 18 ? ui.startGoodAfternoon : ui.startGoodEvening;
   const greet = name.trim() ? ui.startGreetName.replace("{greeting}", base).replace("{name}", name.trim()) : base;
   const h12 = hour === "auto" ? undefined : hour === "12";
-  const time = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit", ...(h12 === undefined ? {} : { hour12: h12 }) }).format(now);
-  const date = new Intl.DateTimeFormat(locale, { weekday: "long", month: "long", day: "numeric" }).format(now);
+  const time = new Intl.DateTimeFormat(intlLocale(locale), { hour: "numeric", minute: "2-digit", ...(h12 === undefined ? {} : { hour12: h12 }) }).format(now);
+  const date = new Intl.DateTimeFormat(intlLocale(locale), { weekday: "long", month: "long", day: "numeric" }).format(now);
   return (
     <div className={cn("text-center", onImage ? "text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.35)]" : "text-text-primary")}>
       <p className={cn("text-[15px] font-medium", onImage ? "text-white/85" : "text-text-secondary")} dir="auto">
@@ -73,7 +74,7 @@ function Analog({ now, size, seconds, label }: { now: Date; size: number; second
 }
 
 function Flip({ now, locale, h12, compact, still, label }: { now: Date; locale: string; h12: boolean | undefined; compact: boolean; still: boolean; label: string }) {
-  const parts = new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit", ...(h12 === undefined ? {} : { hour12: h12 }), numberingSystem: "latn" }).formatToParts(now);
+  const parts = new Intl.DateTimeFormat(intlLocale(locale), { hour: "2-digit", minute: "2-digit", ...(h12 === undefined ? {} : { hour12: h12 }), numberingSystem: "latn" }).formatToParts(now);
   const hh = parts.find((p) => p.type === "hour")?.value ?? "";
   const mm = parts.find((p) => p.type === "minute")?.value ?? "";
   const ap = parts.find((p) => p.type === "dayPeriod")?.value;

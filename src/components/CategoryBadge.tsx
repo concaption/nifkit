@@ -4,7 +4,7 @@ import { CATEGORY_STYLE } from "@/lib/categories";
 import type { Category } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
-const SIZES = { sm: ["h-8 w-8 rounded-[9px]", 16], md: ["h-11 w-11 rounded-xl", 21], lg: ["h-16 w-16 rounded-2xl", 30], xl: ["h-24 w-24 rounded-[28px]", 44] } as const;
+const SIZES = { sm: ["h-8 w-8 rounded-lg", 16], md: ["h-11 w-11 rounded-xl", 21], lg: ["h-16 w-16 rounded-2xl", 30], xl: ["h-24 w-24 rounded-3xl", 44] } as const;
 
 /** A category's mark: solid two-hue gradient tile with a white icon. Tools use the pale ToolIcon tile instead, so the two never read alike. */
 export default function CategoryBadge({ category, size = "md", className }: { category: Category; size?: keyof typeof SIZES; className?: string }) {

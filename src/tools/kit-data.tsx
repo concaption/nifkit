@@ -1,0 +1,391 @@
+"use client";
+// Result and data display parts (UI audit 2026-12-06, F5): DataTable, KeyValue, ResultHero, ProgressBar.
+// Re-exported from ./kit. Tokens only, logical properties only, radii from the style themes.
+import { isValidElement, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { ChevronRight } from "@/components/icons";
+import { TONE, type Tone } from "@/components/ui/tones";
+import { cn } from "@/lib/utils";
+
+/* ---------------------------------------------------------------- DataTable */
+
+export type DataColumn<R> = {
+  /** Key into a record row; also the React key. Array rows are read by column position instead. */
+  key?: string;
+  header: ReactNode;
+  /** Logical alignment. Defaults to "end" for `numeric` columns, otherwise "start". */
+  align?: "start" | "center" | "end";
+  /** Tabular figures, end-aligned, value kept left-to-right ("-1,234.50" never reorders in RTL). */
+  numeric?: boolean;
+  /** Monospace 13 px, value kept left-to-right (hashes, codes, hex). */
+  mono?: boolean;
+  /** Let long text wrap (default: cells never wrap; the table scrolls sideways instead). */
+  wrap?: boolean;
+  /** Fixed or minimum width, e.g. "8rem". */
+  width?: string;
+  /** Custom cell; gets the row and its index. */
+  render?: (row: R, index: number) => ReactNode;
+  className?: string;
+};
+
+type Row = readonly ReactNode[] | Record<string, unknown>;
+
+function isColumn<R>(c: unknown): c is DataColumn<R> {
+  return typeof c === "object" && c !== null && !isValidElement(c) && "header" in c;
+}
+
+const ALIGN = { start: "text-start", center: "text-center", end: "text-end" } as const;
+
+/** Tracks whether a box scrolls sideways and which ends still have hidden content (RTL-aware). */
+function useOverflowX() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [edge, setEdge] = useState({ start: false, end: false });
+  const measure = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    // scrollLeft runs 0 -> -max in RTL (all current engines); abs() gives distance from the start edge.
+    const pos = Math.abs(el.scrollLeft);
+    const next = { start: max > 1 && pos > 1, end: max > 1 && pos < max - 1 };
+    setEdge((e) => (e.start === next.start && e.end === next.end ? e : next));
+  }, []);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    if (el.firstElementChild) ro.observe(el.firstElementChild);
+    return () => ro.disconnect();
+  }, [measure]);
+  return { ref, edge, measure };
+}
+
+export type DataTableProps<R extends Row> = {
+  /** Column definitions, or plain header labels (then rows are arrays read by position). */
+  columns: readonly (DataColumn<R> | ReactNode)[];
+  rows: readonly R[];
+  /** Accessible table name (screen readers). Defaults to `title` when that is a string. */
+  caption?: string;
+  /** Visible title in a header bar above the table. */
+  title?: ReactNode;
+  /** Controls at the end of the header bar (CSV download, copy). */
+  actions?: ReactNode;
+  /** Height cap of the scroll box; the header sticks inside it. Default "24rem". `null` = no cap. */
+  maxHeight?: string | null;
+  /** Sticky header (default true; only has an effect with a height cap). */
+  sticky?: boolean;
+  /** Zebra rows instead of plain dividers. Use for wide numeric tables that are read across. */
+  striped?: boolean;
+  /** Tighter rows (12 px side padding, 6 px vertical) for long tables. */
+  dense?: boolean;
+  /** First cell of each row is its header (`<th scope="row">`). */
+  rowHeader?: boolean;
+  /** Shown in place of the body when there are no rows. */
+  empty?: ReactNode;
+  rowKey?: (row: R, index: number) => string | number;
+  /** Highlight a row (current period, selected match). */
+  rowClassName?: (row: R, index: number) => string | undefined;
+  /** false = no card frame (the table is already inside a Panel). Default true. */
+  framed?: boolean;
+  className?: string;
+};
+
+/**
+ * The shared data table. Card frame, header in `bg-surface-section`, dividers (or zebra), sticky header inside a
+ * height-capped scroll box, sideways scroll with a fade and chevron on the end edge while more columns are hidden
+ * (phones), logical alignment, numeric and mono cells kept left-to-right inside RTL pages.
+ *
+ *   <DataTable caption="Schedule" columns={[{ header: "Month" }, { header: "Payment", numeric: true }]} rows={[["Jan", "1,200.00"]]} />
+ */
+export function DataTable<R extends Row>({
+  columns,
+  rows,
+  caption,
+  title,
+  actions,
+  maxHeight = "24rem",
+  sticky = true,
+  striped = false,
+  dense = false,
+  rowHeader = false,
+  empty,
+  rowKey,
+  rowClassName,
+  framed = true,
+  className,
+}: DataTableProps<R>) {
+  const cols: DataColumn<R>[] = columns.map((c) => (isColumn<R>(c) ? c : { header: c as ReactNode }));
+  const { ref, edge, measure } = useOverflowX();
+  const pad = dense ? "px-3 py-1.5" : "px-4 py-2";
+  const cell = (r: R, i: number, c: DataColumn<R>, j: number): ReactNode => {
+    if (c.render) return c.render(r, i);
+    const v = Array.isArray(r) ? (r as readonly ReactNode[])[j] : c.key ? (r as Record<string, unknown>)[c.key] : undefined;
+    return v as ReactNode;
+  };
+  const name = caption ?? (typeof title === "string" ? title : undefined);
+  return (
+    <div className={cn("min-w-0", framed && "overflow-hidden rounded-2xl border border-border bg-surface-card shadow-card", className)}>
+      {(title != null || actions) && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-2.5">
+          <div className="min-w-0 text-sm font-medium text-text-primary">{title}</div>
+          {actions && <div className="flex flex-wrap items-center gap-1.5">{actions}</div>}
+        </div>
+      )}
+      <div className="relative">
+        <div ref={ref} onScroll={measure} className="overflow-auto overscroll-x-contain" style={maxHeight ? { maxHeight } : undefined} tabIndex={edge.start || edge.end ? 0 : undefined} role={edge.start || edge.end ? "region" : undefined} aria-label={edge.start || edge.end ? name : undefined}>
+          <table className="w-full border-collapse text-sm">
+            {name && <caption className="sr-only">{name}</caption>}
+            <thead className={cn("bg-surface-section text-[13px] text-text-secondary", sticky && maxHeight && "sticky top-0 z-[1]")}>
+              <tr>
+                {cols.map((c, j) => (
+                  <th
+                    key={c.key ?? j}
+                    scope="col"
+                    style={c.width ? { minWidth: c.width, width: c.width } : undefined}
+                    className={cn("whitespace-nowrap font-medium", pad, ALIGN[c.align ?? (c.numeric ? "end" : "start")], c.className)}
+                  >
+                    {c.header}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.length === 0 && empty != null ? (
+                <tr>
+                  <td colSpan={cols.length} className="px-4 py-8 text-center text-[13px] text-text-tertiary">
+                    {empty}
+                  </td>
+                </tr>
+              ) : (
+                rows.map((r, i) => (
+                  <tr key={rowKey ? rowKey(r, i) : i} className={cn("border-t border-border", striped && "border-t-0 even:bg-surface-section/60", rowClassName?.(r, i))}>
+                    {cols.map((c, j) => {
+                      const v = cell(r, i, c, j);
+                      const Tag = rowHeader && j === 0 ? "th" : "td";
+                      return (
+                        <Tag
+                          key={c.key ?? j}
+                          scope={Tag === "th" ? "row" : undefined}
+                          className={cn(
+                            pad,
+                            "align-top text-text-primary",
+                            Tag === "th" && "font-medium",
+                            ALIGN[c.align ?? (c.numeric ? "end" : "start")],
+                            c.wrap ? "[overflow-wrap:anywhere]" : "whitespace-nowrap",
+                            c.numeric && "tabular-nums",
+                            c.mono && "font-mono text-[13px]",
+                            c.className,
+                          )}
+                        >
+                          {c.numeric || c.mono ? <span dir="ltr">{v}</span> : v}
+                        </Tag>
+                      );
+                    })}
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+        {/* Scroll hint: a fade (and chevron) on whichever edge still hides columns. Mirrored in RTL. */}
+        <div
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-y-0 start-0 w-6 bg-linear-to-r from-surface-card to-transparent transition-opacity duration-150 rtl:bg-linear-to-l",
+            edge.start ? "opacity-100" : "opacity-0",
+          )}
+        />
+        <div
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-y-0 end-0 flex w-10 items-center justify-end bg-linear-to-l from-surface-card via-surface-card/80 to-transparent pe-1 text-text-tertiary transition-opacity duration-150 rtl:bg-linear-to-r",
+            edge.end ? "opacity-100" : "opacity-0",
+          )}
+        >
+          <ChevronRight size={16} className="rtl:-scale-x-100" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------- KeyValue */
+
+export type KeyValueItem = {
+  label: ReactNode;
+  value: ReactNode;
+  /** Monospace, left-to-right value. Overrides the list's `mono`. */
+  mono?: boolean;
+  /** Per-row control at the end (a copy IconButton). */
+  action?: ReactNode;
+  highlight?: boolean;
+};
+
+/**
+ * Label / value list. `rows` (default): label at the start, value at the end, dividers; the value drops under the
+ * label when the box is narrow. `grid`: two aligned columns from `sm` (document properties, metadata).
+ * Items are `[label, value]` pairs or KeyValueItem objects. Empty values show a muted "-".
+ * With `title` (or `framed`) it sits in its own panel.
+ */
+export function KeyValue({
+  items,
+  layout = "rows",
+  mono = false,
+  title,
+  framed,
+  className,
+}: {
+  items: readonly (readonly [ReactNode, ReactNode] | KeyValueItem)[];
+  layout?: "rows" | "grid";
+  mono?: boolean;
+  title?: ReactNode;
+  framed?: boolean;
+  className?: string;
+}) {
+  const list: KeyValueItem[] = items.map((it) => (Array.isArray(it) ? { label: it[0], value: it[1] } : (it as KeyValueItem)));
+  const show = (it: KeyValueItem) => {
+    const m = it.mono ?? mono;
+    const v = it.value === "" || it.value == null ? <span className="text-text-muted">-</span> : it.value;
+    return m ? (
+      <span dir="ltr" className="font-mono text-[13px]">
+        {v}
+      </span>
+    ) : (
+      v
+    );
+  };
+  const dl =
+    layout === "grid" ? (
+      <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[minmax(9rem,auto)_1fr]">
+        {list.map((it, i) => (
+          <div key={i} className={cn("contents", it.highlight && "[&>*]:font-semibold")}>
+            <dt className="text-text-secondary">{it.label}</dt>
+            <dd className="flex min-w-0 items-start gap-2 text-text-primary [overflow-wrap:anywhere] max-sm:mb-1">
+              <span className="min-w-0 flex-1">{show(it)}</span>
+              {it.action}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    ) : (
+      <dl className="divide-y divide-border text-sm">
+        {list.map((it, i) => (
+          <div key={i} className={cn("flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2 first:pt-0 last:pb-0", it.highlight && "font-semibold")}>
+            <dt className="text-text-secondary">{it.label}</dt>
+            <dd className="flex min-w-0 items-center gap-2 text-end text-text-primary [overflow-wrap:anywhere]">
+              {show(it)}
+              {it.action}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    );
+  if (!(framed ?? title != null)) return <div className={cn("min-w-0", className)}>{dl}</div>;
+  return (
+    <div className={cn("panel min-w-0", className)}>
+      {title != null && <h3 className="mb-3 text-sm font-medium text-text-primary">{title}</h3>}
+      {dl}
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------- ResultHero */
+
+/**
+ * The headline answer of a calculator or converter: label, one big value (24 px on phones, 28 px from `sm`), an
+ * optional sub line and an action (a CopyButton) at the end. Brand-tinted panel by default; `tone="neutral"` for a
+ * plain card. The value is kept left-to-right (`valueDir="auto"` for words). `live` announces changes politely.
+ */
+export function ResultHero({
+  label,
+  value,
+  sub,
+  action,
+  tone = "brand",
+  valueDir = "ltr",
+  live,
+  className,
+  children,
+}: {
+  label: ReactNode;
+  value: ReactNode;
+  sub?: ReactNode;
+  action?: ReactNode;
+  tone?: "brand" | "neutral";
+  valueDir?: "ltr" | "auto";
+  live?: boolean;
+  className?: string;
+  /** Extra content under the sub line (a SplitBar, chips). */
+  children?: ReactNode;
+}) {
+  return (
+    <div
+      aria-live={live ? "polite" : undefined}
+      className={cn("panel flex flex-wrap items-start justify-between gap-3", tone === "brand" && "border-brand-primary/30 bg-brand-primary-light/30", className)}
+    >
+      <div className="min-w-0 flex-1">
+        <div className="text-sm text-text-secondary">{label}</div>
+        <div className="mt-1 text-[24px] font-semibold leading-8 tracking-tight text-text-primary tabular-nums [overflow-wrap:anywhere] sm:text-[28px] sm:leading-9">
+          <span dir={valueDir}>{value}</span>
+        </div>
+        {sub != null && <div className="mt-1 text-[13px] text-text-secondary">{sub}</div>}
+        {children != null && <div className="mt-3">{children}</div>}
+      </div>
+      {action && <div className="flex shrink-0 flex-wrap items-center gap-1.5">{action}</div>}
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------- ProgressBar */
+
+/**
+ * Determinate or indeterminate progress. `value` is 0..1 by default (pass `max` for another scale, e.g. 100);
+ * `value={null}` = indeterminate (pulsing bar, no aria-valuenow). `label` is the visible line above and the
+ * accessible name; `showValue` adds the percentage at the end of that line. Fills from the start edge (RTL-safe).
+ */
+export function ProgressBar({
+  value,
+  max = 1,
+  label,
+  showValue = false,
+  tone = "brand",
+  size = "md",
+  className,
+}: {
+  value: number | null;
+  max?: number;
+  label?: ReactNode;
+  showValue?: boolean;
+  tone?: Extract<Tone, "brand" | "success" | "warning" | "error" | "info">;
+  size?: "sm" | "md";
+  className?: string;
+}) {
+  const pct = value == null ? null : Math.round(Math.max(0, Math.min(1, max > 0 ? value / max : 0)) * 100);
+  return (
+    <div className={cn("min-w-0 space-y-1.5", className)}>
+      {(label != null || (showValue && pct != null)) && (
+        <div className="flex items-baseline justify-between gap-3 text-[13px] text-text-secondary">
+          <span className="min-w-0 truncate">{label}</span>
+          {showValue && pct != null && (
+            <span className="shrink-0 tabular-nums" dir="ltr">
+              {pct}%
+            </span>
+          )}
+        </div>
+      )}
+      <div
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={pct ?? undefined}
+        aria-label={typeof label === "string" ? label : undefined}
+        className={cn("overflow-hidden rounded-full bg-surface-muted", size === "sm" ? "h-1.5" : "h-2")}
+      >
+        <div
+          className={cn("h-full rounded-full", TONE[tone].dot, pct == null ? "w-full animate-pulse opacity-60" : "transition-[width] duration-200 motion-reduce:transition-none")}
+          style={pct == null ? undefined : { width: `${pct}%` }}
+        />
+      </div>
+    </div>
+  );
+}

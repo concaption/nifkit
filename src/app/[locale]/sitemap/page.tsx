@@ -1,3 +1,4 @@
+import { intlLocale } from "@/lib/i18n";
 // HTML sitemap (/<locale>/sitemap/): every category with its count and every tool under it (localized names, A to Z),
 // every tag, the site pages and the XML sitemap. Indexable, so crawlers and people reach every tool in two clicks.
 // Kept light: names only, no descriptions, and the list markup carries almost no classes (styled from the parent).
@@ -20,7 +21,7 @@ export function generateStaticParams() {
 }
 
 const describe = (ui: Record<string, string>, locale: string) =>
-  ui.sitemapDesc.replace("{count}", new Intl.NumberFormat(locale).format(TOOLS.length)).replace("{cats}", new Intl.NumberFormat(locale).format(CATEGORIES.length));
+  ui.sitemapDesc.replace("{count}", new Intl.NumberFormat(intlLocale(locale)).format(TOOLS.length)).replace("{cats}", new Intl.NumberFormat(intlLocale(locale)).format(CATEGORIES.length));
 
 export async function generateMetadata({ params }: P) {
   const { locale } = await params;
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: P) {
 }
 
 // Plain classes on the list containers; the 1,200+ <li>/<a> elements inherit their look from these.
-const LIST = "columns-1 gap-x-8 text-[13.5px] leading-6 sm:columns-2 lg:columns-3 xl:columns-4 [&_li]:break-inside-avoid [&_a]:text-text-secondary [&_a]:rounded-sm [&_a:hover]:text-text-primary [&_a:hover]:underline [&_a:focus-visible]:shadow-focus [&_a:focus-visible]:outline-none";
+const LIST = "columns-1 gap-x-8 text-[13px] leading-6 sm:columns-2 lg:columns-3 xl:columns-4 [&_li]:break-inside-avoid [&_a]:text-text-secondary [&_a]:rounded-sm [&_a:hover]:text-text-primary [&_a:hover]:underline [&_a:focus-visible]:shadow-focus [&_a:focus-visible]:outline-none";
 const H2 = "flex items-baseline gap-2 text-[17px] font-semibold text-text-primary";
 const SECTION = "scroll-mt-24 border-t border-border pt-6";
 
@@ -41,8 +42,8 @@ export default async function SitemapPage({ params }: P) {
   const { locale } = await params;
   const m = await getMessages(locale as Locale);
   const ui = m.ui as unknown as Record<string, string>;
-  const nf = new Intl.NumberFormat(locale);
-  const collator = new Intl.Collator(locale);
+  const nf = new Intl.NumberFormat(intlLocale(locale));
+  const collator = new Intl.Collator(intlLocale(locale));
   const href = (p: string) => `/${locale}/${p}`;
   const count = (n: number) => ui.toolsCount.replace("{count}", nf.format(n));
 

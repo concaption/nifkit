@@ -12,7 +12,7 @@ const PAGES = `pages-${VERSION}`;
 const META = "meta";
 const CONFIG = "/__offline/config";
 const PRECACHE = ["/icons/icon-192.png", "/icons/icon-512.png", "/icon.svg"];
-const LOCALES = ["en", "ar", "bho", "de", "es", "fr", "hi", "ja", "kn", "ko", "mai", "pl", "pt", "ta", "te", "ur", "vi", "zh"];
+const LOCALES = ["en", "ar", "bho", "de", "es", "fr", "hi", "ja", "kn", "ko", "mai", "pl", "pt", "skr", "ta", "te", "ur", "vi", "zh"];
 const CHECK_EVERY = 60 * 60 * 1000; // look for a new deploy at most hourly
 
 self.addEventListener("install", (e) => {
@@ -54,15 +54,26 @@ async function cacheFirst(req) {
   return res;
 }
 
-async function networkFirst(req) {
+async function networkFirst(req, wait = 4000) {
   const cache = await caches.open(PAGES);
-  try {
-    const res = await Promise.race([fetch(req), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))]);
+  const net = fetch(req).then((res) => {
     if (res.ok) cache.put(req, res.clone());
     return res;
+  });
+  try {
+    return await Promise.race([net, new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), wait))]);
   } catch (err) {
     const hit = (await cache.match(req, { ignoreSearch: true })) || (await caches.match(req, { ignoreSearch: true }));
-    if (hit) return hit;
+    if (hit) {
+      net.catch(() => {});
+      return hit;
+    }
+    // Slow but online and nothing saved yet: keep waiting for the network rather than failing.
+    if (err?.message === "timeout") {
+      try {
+        return await net;
+      } catch {}
+    }
     if (req.mode === "navigate") {
       // Never saved: the offline shell renders any tool whose code is cached, else explains what is missing.
       const lang = langOf(req.url);
@@ -102,7 +113,10 @@ self.addEventListener("fetch", (e) => {
   if (req.mode === "navigate" && url.pathname.endsWith("/index.txt")) return e.respondWith(Response.redirect(url.pathname.slice(0, -"index.txt".length), 302));
   // Pages, RSC payloads for client navigation, the search index and tool strings.
   if (req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith(".txt") || url.pathname.endsWith(".json")) {
-    e.respondWith(networkFirst(req));
+    // The Start page is a new tab, opened constantly: give the network only a moment before using the saved copy
+    // (the fetch still finishes in the background and refreshes the cache for next time).
+    const start = req.mode === "navigate" && /^\/[a-z]{2,3}\/start\/$/.test(url.pathname);
+    e.respondWith(networkFirst(req, start ? 1200 : 4000));
     if (req.mode === "navigate") e.waitUntil(saveShell(langOf(req.url)));
   }
 });

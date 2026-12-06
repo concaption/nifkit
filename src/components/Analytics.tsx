@@ -7,7 +7,9 @@ import { analyticsAllowed, currentTool, startAnalytics, track } from "@/lib/anal
 export default function Analytics({ locale }: { locale: string }) {
   const path = usePathname();
   useEffect(() => {
-    const go = () => startAnalytics(locale);
+    // On the Start page (a new tab, opened constantly) analytics waits a few seconds so it never competes with first paint.
+    const later = location.pathname.split("/")[2] === "start";
+    const go = () => (later ? window.setTimeout(() => startAnalytics(locale), 5000) : startAnalytics(locale));
     const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
     const id = ric ? ric(go, { timeout: 4000 }) : window.setTimeout(go, 2500);
     return () => {

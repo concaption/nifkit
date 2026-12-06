@@ -3,7 +3,7 @@
 // and icons (@/components/icons). Prefer these over hand-rolled markup so all tools match.
 import { currentTool, track } from "@/lib/analytics";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { Check as CheckIcon, ChevronDown, Copy, Download, File as FileIcon, Sparkles, Upload, Wand2 } from "@/components/icons";
+import { AlertCircle, Check as CheckIcon, ChevronDown, Copy, Download, File as FileIcon, Sparkles, Upload, Wand2 } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Segmented as FxSegmented } from "@/components/ui/Segmented";
@@ -13,6 +13,12 @@ import { accepts, getCopy, recordFiles, restorableFiles, useRecentFiles } from "
 import { saveBlob } from "@/lib/save-file";
 import { getPrefs } from "@/lib/prefs";
 import { repairJson } from "./kit-json";
+
+// Shared parts added by the UI consistency pass (2026-12-06). Split out to keep this file readable; import them
+// from "./kit" (or "../kit") like everything else.
+export { Chip, ChipGroup, chipClass, type ChipProps, type ChipOption, type ChipGroupProps, type ChipSize } from "./kit-chips";
+export { DataTable, KeyValue, ResultHero, ProgressBar, type DataColumn, type DataTableProps, type KeyValueItem } from "./kit-data";
+export { EmptyState, SettingsCard, SettingsGroup, Disclosure, ColorField, normalizeHex } from "./kit-layout";
 
 export type Common = Record<string, string>;
 export type ToolProps = { t: Record<string, string>; c: Common };
@@ -377,10 +383,25 @@ export function JsonFixButton({ input, onFix, c, label, className = "mt-2" }: { 
   );
 }
 
-export function ErrorText({ msg }: { msg?: string | null }) {
-  if (!msg) return null;
+/**
+ * Error message (role=alert). `text` (default): one red line under the field or pane that failed.
+ * `panel`: a blocking error shown in place of the output (file could not be read, nothing to convert): a tinted
+ * card with an icon and an optional bold `title` line. Renders nothing without `msg`.
+ */
+export function ErrorText({ msg, variant = "text", title, className }: { msg?: ReactNode; variant?: "text" | "panel"; title?: ReactNode; className?: string }) {
+  if (msg == null || msg === false || msg === "") return null;
+  if (variant === "panel")
+    return (
+      <div role="alert" className={cn("flex items-start gap-2.5 rounded-2xl border border-semantic-error/25 bg-semantic-error-muted p-4 text-sm text-semantic-error-muted-foreground", className)}>
+        <AlertCircle size={18} aria-hidden="true" className="mt-px shrink-0 text-semantic-error" />
+        <div className="min-w-0 [overflow-wrap:anywhere]">
+          {title != null && <p className="font-semibold">{title}</p>}
+          <div className={cn(title != null && "mt-0.5")}>{msg}</div>
+        </div>
+      </div>
+    );
   return (
-    <p role="alert" className="mt-2 text-sm text-semantic-error">
+    <p role="alert" className={cn("mt-2 text-sm text-semantic-error", className)}>
       {msg}
     </p>
   );
@@ -411,7 +432,7 @@ export function Controls({ children, className }: { children: ReactNode; classNa
 /** Labelled checkbox (FoxReach Checkbox + text). */
 export function Check({ label, v, set, disabled }: { label: ReactNode; v: boolean; set: (b: boolean) => void; disabled?: boolean }) {
   return (
-    <label className={cn("inline-flex h-10 cursor-pointer select-none items-center gap-2 text-sm text-text-primary", disabled && "cursor-not-allowed opacity-50")}>
+    <label className={cn("inline-flex min-h-[42px] cursor-pointer select-none items-center gap-2 text-sm text-text-primary", disabled && "cursor-not-allowed opacity-50")}>
       <Checkbox wrapper="span" checked={v} onChange={set} disabled={disabled} />
       {label}
     </label>
@@ -502,11 +523,15 @@ export function TextTransform({
   );
 }
 
-/** FoxReach Segmented; `label` is the accessible name. Scrolls inside its own box when the row is too narrow (390 px phones). */
-export function Segmented<T extends string>({ value, options, onChange, label = "", showLabel = false }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label?: string; showLabel?: boolean }) {
+/**
+ * FoxReach Segmented; `label` is the accessible name. Scrolls inside its own box when the row is too narrow (390 px
+ * phones). With `showLabel` it sits in a labelled field row, so it uses the 42 px `field` size and lines up with
+ * Input and Select; pass `size` to override.
+ */
+export function Segmented<T extends string>({ value, options, onChange, label = "", showLabel = false, size }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label?: string; showLabel?: boolean; size?: "sm" | "md" | "field" }) {
   const box = (
     <div className="max-w-full min-w-0 overflow-x-auto [scrollbar-width:none]">
-      <FxSegmented value={value} options={options} onChange={onChange} label={label} />
+      <FxSegmented value={value} options={options} onChange={onChange} label={label} size={size ?? (showLabel && label ? "field" : "md")} />
     </div>
   );
   if (!showLabel || !label) return box;
@@ -531,6 +556,13 @@ export function Stat({ label, value, hint, className, live }: { label: ReactNode
     card
   );
 }
+
+/**
+ * Deprecated: `Stat`/`StatCard` already shrink numbers on phones (22 px, 28 px from sm) and wrap long ones, so the
+ * old per-pack `statFit` className is not needed. Kept as an empty string so a pack can re-export it
+ * (`export { statFit } from "../kit"`) without touching every call site; remove the className when you edit a tool.
+ */
+export const statFit = "";
 
 /** Grid of stat cards. */
 export function Stats({ children, className }: { children: ReactNode; className?: string }) {

@@ -1,6 +1,6 @@
 // One search engine for the command palette, the home/category/tag directories, the Start page and the 404 page.
 // Ranked, typo-tolerant, synonym-aware, multilingual. Every locale also matches the English tool name, tag names
-// and keywords; case, accents, Arabic/Urdu letter forms, Indic nuktas, full-width forms and native digits are folded.
+// and keywords; case, accents, Arabic/Urdu/Saraiki letter forms, Indic nuktas, full-width forms and native digits are folded.
 //
 // How it works: prepare() builds an inverted index (word -> [doc, field] postings). A query word is expanded once
 // against the vocabulary (exact, stem, prefix, infix, typo, synonym) and every hit scores its postings by field
@@ -43,6 +43,12 @@ export function normalize(s: string) {
     .replace(/[أإآٱ]/g, "ا")
     .replace(/[ىیئےۓ]/g, "ي")
     .replace(/ؤ/g, "و")
+    // Saraiki implosives and nasal letters fold to the letter an Urdu keyboard types instead.
+    .replace(/ٻ/g, "ب")
+    .replace(/ڄ/g, "ج")
+    .replace(/ݙ/g, "ڈ")
+    .replace(/ڳ/g, "گ")
+    .replace(/[ݨڻ]/g, "ن")
     .replace(/ک/g, "ك")
     .replace(/[ہۃةۀھ]/g, "ه")
     .replace(/ँ/g, "ं")
@@ -168,6 +174,7 @@ const STOP = new Set(
         "de la el los las del para en y con un una gratis herramienta le les des pour et outil " +
         "का की के से में और को है " +
         "کا کی کے سے میں اور کو " +
+        "دا دی دے دیاں تے وچ کوں توں نال " +
         "في من الى على و عن " +
         "zu von und fur mit kostenlos",
     ),

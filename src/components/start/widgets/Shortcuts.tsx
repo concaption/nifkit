@@ -21,7 +21,7 @@ export default function Shortcuts({ ui, locale, icons, compact }: { ui: Ui; loca
       <Label
         icon={<Bookmark size={13} aria-hidden="true" />}
         action={
-          <Link href={`/${locale}/bookmarks/`} className="text-[12.5px] font-medium text-text-secondary hover:text-text-primary hover:underline group-data-[img]/start:text-white/90 group-data-[img]/start:[text-shadow:0_1px_8px_rgb(0_0_0/0.5)] group-data-[img]/start:hover:text-white">
+          <Link prefetch={false} href={`/${locale}/bookmarks/`} className="text-[12.5px] font-medium text-text-secondary hover:text-text-primary hover:underline group-data-[img]/start:text-white/90 group-data-[img]/start:[text-shadow:0_1px_8px_rgb(0_0_0/0.5)] group-data-[img]/start:hover:text-white">
             {ui.startManage}
           </Link>
         }
@@ -144,7 +144,7 @@ function Suggestions({ ui, locale, icons }: { ui: Ui; locale: string; icons: boo
     <div className="mt-3 rounded-2xl border border-dashed border-border-hover bg-surface-card/70 p-3 group-data-[img]/start:border-white/30 group-data-[img]/start:bg-black/30">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <p className="text-[13px] text-text-secondary group-data-[img]/start:text-white/90">{ui.startSuggested}</p>
-        <Link href={`/${locale}/bookmarks/`} className="inline-flex items-center gap-1 text-[12.5px] font-medium text-brand-primary hover:underline group-data-[img]/start:text-white">
+        <Link prefetch={false} href={`/${locale}/bookmarks/`} className="inline-flex items-center gap-1 text-[12.5px] font-medium text-brand-primary hover:underline group-data-[img]/start:text-white">
           <Upload size={13} aria-hidden="true" />
           {ui.startImportBm}
         </Link>

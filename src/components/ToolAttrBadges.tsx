@@ -1,8 +1,18 @@
 "use client";
 import { Cloud, CreditCard, Globe, Monitor } from "@/components/icons";
+import { Badge } from "@/components/ui/Badge";
 import type { DeviceClass } from "@/lib/device-meta";
 import type { Runtime } from "@/lib/tool-meta";
+import { ATTR_VARIANT, type AttrKind } from "./attr-badge";
 import { useUi } from "./UiProvider";
+
+function AttrBadge({ kind, icon: Icon, children }: { kind: AttrKind; icon: typeof Globe; children: React.ReactNode }) {
+  return (
+    <Badge variant={ATTR_VARIANT[kind]} size="xs" bordered icon={<Icon size={12} aria-hidden="true" />}>
+      {children}
+    </Badge>
+  );
+}
 
 /** Small "Uses the web" / "Cloud" / "Paid" / "Desktop only" badges for cards. Free + local + any device is the default and shows nothing. */
 export default function ToolAttrBadges({ runtime, paid, device }: { runtime: Runtime; paid: boolean; device?: DeviceClass | null }) {
@@ -11,34 +21,24 @@ export default function ToolAttrBadges({ runtime, paid, device }: { runtime: Run
   return (
     <span className="mt-2 flex flex-wrap gap-1.5">
       {runtime === "web" && (
-        <span className="inline-flex items-center gap-1 rounded-md bg-orange-500/10 px-1.5 py-0.5 text-[11px] font-medium text-orange-700 dark:text-orange-400">
-          <Globe size={12} aria-hidden="true" />
+        <AttrBadge kind="web" icon={Globe}>
           {ui.web}
-        </span>
+        </AttrBadge>
       )}
       {runtime === "cloud" && (
-        <span className="inline-flex items-center gap-1 rounded-md bg-surface-section px-1.5 py-0.5 text-[11px] font-medium text-text-secondary">
-          <Cloud size={12} aria-hidden="true" />
+        <AttrBadge kind="cloud" icon={Cloud}>
           {ui.cloud}
-        </span>
+        </AttrBadge>
       )}
       {device && (
-        <span
-          className={
-            device === "only"
-              ? "inline-flex items-center gap-1 rounded-md bg-indigo-500/10 px-1.5 py-0.5 text-[11px] font-medium text-indigo-700 dark:text-indigo-300"
-              : "inline-flex items-center gap-1 rounded-md bg-surface-section px-1.5 py-0.5 text-[11px] font-medium text-text-secondary"
-          }
-        >
-          <Monitor size={12} aria-hidden="true" />
+        <AttrBadge kind={device === "only" ? "deviceOnly" : "deviceBest"} icon={Monitor}>
           {device === "only" ? ui.deviceOnly : ui.deviceBest}
-        </span>
+        </AttrBadge>
       )}
       {paid && (
-        <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/10 px-1.5 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-400">
-          <CreditCard size={12} aria-hidden="true" />
+        <AttrBadge kind="paid" icon={CreditCard}>
           {ui.paid}
-        </span>
+        </AttrBadge>
       )}
     </span>
   );

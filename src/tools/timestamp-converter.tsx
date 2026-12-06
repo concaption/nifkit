@@ -8,6 +8,7 @@ import { DateTimePicker } from "@/components/ui/DatePicker";
 import { CopyButton, ErrorText, Segmented, fmt, type ToolProps } from "./kit";
 import { CopyIcon } from "./_developer/ui";
 import { allZones, dayOfYear, fmtOffset, isoIn, isoWeek, localZone, offsetMin, partsIn, relative, zonedToUtc } from "./_developer/time";
+import { intlLocale } from "@/lib/i18n";
 
 type Unit = "auto" | "s" | "ms" | "us" | "ns";
 
@@ -51,7 +52,7 @@ export default function TimestampConverter({ t, c }: ToolProps) {
       ["ISO 8601", isoIn(m, tz)],
       ["UTC", new Date(m).toISOString()],
       ["RFC 2822", new Date(m).toUTCString()],
-      [t.relative, relative(m, now, document.documentElement.lang || undefined)],
+      [t.relative, relative(m, now, intlLocale(document.documentElement.lang) || undefined)],
       [t.offset, `UTC${fmtOffset(off)}`],
       [t.dayOfYear, String(dayOfYear(p.y, p.mo, p.d))],
       [t.isoWeek, String(isoWeek(p.y, p.mo, p.d))],

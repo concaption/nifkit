@@ -17,8 +17,12 @@ export function Segmented<T extends string>({
   onChange: (v: T) => void
   options: { value: T; label: string; count?: number }[]
   label: string
-  /** md: the page's type switch (26px, 13px). sm: inside a sheet (24px, 12px). */
-  size?: 'md' | 'sm'
+  /**
+   * md: the page's type switch (32px track, 13px). sm: inside a sheet (30px track, 12px).
+   * field: in a labelled field row beside Input / Select / NumberField (42px track, 14px,
+   * 44px on touch); its options share the width when the control is stretched (`w-full`).
+   */
+  size?: 'md' | 'sm' | 'field'
   className?: string
   /** Show `label` above the control (same style as form field labels) instead of only to screen readers. */
   showLabel?: boolean
@@ -62,14 +66,15 @@ export function Segmented<T extends string>({
       ref={groupRef}
       role="radiogroup"
       aria-label={label}
-      className={cn('relative inline-flex gap-0.5 bg-surface-muted p-[3px]', size === 'md' ? 'rounded-[9px]' : 'rounded-lg', className)}
+      className={cn('relative inline-flex gap-0.5 bg-surface-muted p-[3px]', size === 'field' ? 'rounded-xl' : 'rounded-lg', className)}
     >
       {thumb && (
         <span
           aria-hidden="true"
           className={cn(
-            'absolute top-[3px] left-0 rounded-md bg-surface-card shadow-card',
-            size === 'md' ? 'h-[26px] touch:h-9' : 'h-6 touch:h-8',
+            // Physical left + offsetLeft is correct in RTL too (offsetLeft is always from the left edge).
+            'absolute top-[3px] left-0 bg-surface-card shadow-card',
+            size === 'field' ? 'h-9 touch:h-[38px] rounded-lg' : size === 'md' ? 'h-[26px] touch:h-9 rounded-md' : 'h-6 touch:h-8 rounded-md',
             ready && 'motion-safe:transition-[transform,width] motion-safe:duration-[240ms] motion-safe:ease-out-quint'
           )}
           style={{ width: thumb.w, transform: `translateX(${thumb.x}px)` }}
@@ -87,8 +92,12 @@ export function Segmented<T extends string>({
             onClick={() => onChange(opt.value)}
             onKeyDown={(e) => onKeyDown(e, i)}
             className={cn(
-              'relative inline-flex items-center gap-1.5 rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/40',
-              size === 'md' ? 'h-[26px] px-2.5 text-[13px] touch:h-9 touch:px-3.5 touch:text-sm' : 'h-6 px-2 text-xs touch:h-8 touch:px-3',
+              'relative inline-flex items-center gap-1.5 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/40',
+              size === 'field'
+                ? 'h-9 flex-1 justify-center whitespace-nowrap rounded-lg px-3 text-sm touch:h-[38px] touch:px-3.5'
+                : size === 'md'
+                  ? 'h-[26px] rounded-md px-2.5 text-[13px] touch:h-9 touch:px-3.5 touch:text-sm'
+                  : 'h-6 rounded-md px-2 text-xs touch:h-8 touch:px-3',
               active ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary',
               // Before the first measurement there is no thumb; paint the
               // selected option itself so the control never renders blank.

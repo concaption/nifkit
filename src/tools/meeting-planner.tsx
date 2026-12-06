@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { CopyButton, Field, copyText, download, fmt, type ToolProps } from "./kit";
 import { toInput } from "./dates";
 import { allZones, cityName, localZone, offsetLabel, offsetMin, parts, zonedToUtc } from "./_converters-2/tz";
+import { intlLocale } from "@/lib/i18n";
 
 const HOURS = Array.from({ length: 24 }, (_, i) => i);
 const two = (n: number) => String(n).padStart(2, "0");
@@ -69,7 +70,7 @@ export default function MeetingPlanner({ t, c }: ToolProps) {
     }),
   );
   const overlap = HOURS.map((i) => zones.length > 0 && grid.every((row) => row[i].k === "work"));
-  const lang = typeof document !== "undefined" ? document.documentElement.lang || undefined : undefined;
+  const lang = typeof document !== "undefined" ? intlLocale(document.documentElement.lang) || undefined : undefined;
   const full = (ms: number, z: string) => new Date(ms).toLocaleString(lang, { timeZone: z, weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 
   const summary =

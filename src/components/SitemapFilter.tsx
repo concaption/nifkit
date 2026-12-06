@@ -3,6 +3,7 @@
 // this only hides list items (and then empty sections) that do not match. It reads the DOM instead of taking the
 // list as props, so the 1,200+ links are not serialized a second time for this component.
 // Matching: localized link text plus the URL slug, so English words work in every language.
+import { intlLocale } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { normalize } from "@/lib/search";
@@ -40,7 +41,7 @@ export default function SitemapFilter({ root, label, none, shown, locale }: { ro
     <div className="flex flex-wrap items-center gap-3">
       <SearchInput value={q} onChange={setQ} debounceMs={120} placeholder={label} ariaLabel={label} className="w-full sm:max-w-sm" />
       <p className="text-[13px] tabular-nums text-text-tertiary" aria-live="polite">
-        {count === null ? "" : count ? shown.replace("{count}", new Intl.NumberFormat(locale).format(count)) : none}
+        {count === null ? "" : count ? shown.replace("{count}", new Intl.NumberFormat(intlLocale(locale)).format(count)) : none}
       </p>
     </div>
   );

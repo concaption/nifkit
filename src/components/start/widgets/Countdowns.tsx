@@ -1,5 +1,6 @@
 "use client";
 // Countdowns to dates (exams, launches, trips), several at once ("nifkit:start-countdowns").
+import { intlLocale } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { CalendarClock, Plus, X } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
@@ -47,7 +48,7 @@ export default function Countdowns({ ui, locale }: { ui: Ui; locale: string }) {
   };
   const fmtDate = (iso: string) => {
     const [y, m, d] = iso.split("-").map(Number);
-    return new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", year: y === Number(today.slice(0, 4)) ? undefined : "numeric" }).format(new Date(y, m - 1, d));
+    return new Intl.DateTimeFormat(intlLocale(locale), { month: "short", day: "numeric", year: y === Number(today.slice(0, 4)) ? undefined : "numeric" }).format(new Date(y, m - 1, d));
   };
   return (
     <section>
@@ -92,7 +93,7 @@ export default function Countdowns({ ui, locale }: { ui: Ui; locale: string }) {
         <ul className="grid grid-cols-2 gap-2 @xl:grid-cols-3">
           {sorted.map((c) => {
             const n = daysTo(c.date, today);
-            const num = new Intl.NumberFormat(locale).format(Math.abs(n));
+            const num = new Intl.NumberFormat(intlLocale(locale)).format(Math.abs(n));
             const big = n === 0 ? ui.startCdToday : n < 0 ? ui.startCdAgo.replace("{n}", num) : n === 1 ? ui.startCdDay : ui.startCdDays.replace("{n}", num);
             return (
               <li key={c.id} className={cn(CARD, "group relative px-3 py-2.5", n < 0 && "opacity-70")}>

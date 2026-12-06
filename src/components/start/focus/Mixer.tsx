@@ -3,7 +3,7 @@
 // Settings live in "nifkit:focus-mix" (lib/focus/sounds.ts); the engine loads on first play. Recorded sounds
 // download when first turned on (spinner on the tile); credits for the CC0 recordings are linked below.
 import { useEffect, useMemo, useState } from "react";
-import { Activity, BookOpen, Building, Cloud, CloudDownload, Compass, Cookie, Flame, Headphones, Heart, Infinity as InfinityIcon, Keyboard, Loader2, Map as MapIcon, Moon, Pause, Play, Plus, Radio, RotateCw, Smile, Sparkline, Sun, Trash2, X, Zap } from "@/components/icons";
+import { Activity, BookOpen, Building, ChevronDown, Cloud, CloudDownload, Compass, Cookie, Flame, Headphones, Heart, Infinity as InfinityIcon, Keyboard, Loader2, Map as MapIcon, Moon, Pause, Play, Plus, Radio, RotateCw, Smile, Sparkline, Sun, Trash2, X, Zap } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Segmented } from "@/components/ui/Segmented";
@@ -51,6 +51,7 @@ export default function Mixer({
   showPresets = true,
   defaultSleep,
   title,
+  collapse,
 }: {
   s: S;
   compact?: boolean;
@@ -61,12 +62,15 @@ export default function Mixer({
   defaultSleep?: number;
   /** Media Session title. */
   title?: string;
+  /** Show only this many tiles (plus any that are on) until "More sounds" is pressed. */
+  collapse?: number;
 }) {
   const mix = useMix();
   const amb = useAmbient();
   const [naming, setNaming] = useState(false);
   const [name, setName] = useState("");
   const [now, setNow] = useState(() => Date.now());
+  const [all, setAll] = useState(false);
   const [sleepPick, setSleepPick] = useState(String(defaultSleep ?? 0));
   const levels = mix.levels;
 
@@ -110,10 +114,10 @@ export default function Mixer({
           <Slider label={s.master} value={mix.master} onChange={(v) => setMix({ master: v })} min={0} max={100} showValue formatValue={(v) => `${v}%`} thumbLabel={s.master} />
         </div>
       </div>
-      {!amb.playing && <p className="text-[12.5px] text-text-tertiary">{s.tapToPlay}</p>}
+      {!amb.playing && !collapse && <p className="text-[12.5px] text-text-tertiary">{s.tapToPlay}</p>}
 
       <ul className={cn("grid gap-2", compact ? "grid-cols-3 @xl:grid-cols-4 @2xl:grid-cols-5" : "grid-cols-2 @xl:grid-cols-3 @3xl:grid-cols-4")}>
-        {(sounds as SoundId[]).map((id) => {
+        {(sounds as SoundId[]).filter((id, i) => all || !collapse || i < collapse || (levels[id] ?? 0) > 0).map((id) => {
           const loading = amb.loading.includes(id);
           const Icon = loading ? Loader2 : ICON[id];
           const active = (levels[id] ?? 0) > 0;
@@ -138,6 +142,12 @@ export default function Mixer({
           );
         })}
       </ul>
+      {!!collapse && sounds.length > collapse && (
+        <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all} className="-mt-1 inline-flex items-center gap-1 rounded-md text-[12.5px] font-medium text-text-secondary hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none">
+          <ChevronDown size={14} aria-hidden="true" className={cn("transition-transform", all && "rotate-180")} />
+          {all ? s.fewerSounds : f(s.moreSounds, { n: sounds.filter((id, i) => i >= collapse && !((levels[id] ?? 0) > 0)).length })}
+        </button>
+      )}
 
       {on.length > 0 && (
         <ul className="space-y-2.5">

@@ -5,6 +5,7 @@ import { Cloud, Moon, Search, Snowflake, Sun, Zap, MapPin, Close } from "@/compo
 import { cn } from "@/lib/utils";
 import { Controls, ErrorText, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { getJson, useSaved } from "./_life-sc/store";
+import { intlLocale } from "@/lib/i18n";
 
 type Place = { name: string; admin?: string; country?: string; lat: number; lon: number };
 type GeoHit = { name: string; admin1?: string; country?: string; latitude: number; longitude: number; id: number };
@@ -39,7 +40,7 @@ export default function WeatherForecast({ t }: ToolProps) {
   const [busy, setBusy] = useState<"" | "search" | "fc" | "geo">("");
   const [err, setErr] = useState("");
   const ac = useRef<AbortController | null>(null);
-  const lang = typeof document !== "undefined" ? (document.documentElement.lang || "en").split("-")[0] : "en";
+  const lang = typeof document !== "undefined" ? (intlLocale(document.documentElement.lang) || "en").split("-")[0] : "en";
 
   const search = async () => {
     const s = q.trim();

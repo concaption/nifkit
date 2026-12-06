@@ -34,7 +34,7 @@ export default function AppInstall({ label }: { label: string }) {
         await prompt.userChoice.catch(() => null);
         setPrompt(null);
       }}
-      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-surface-card px-2.5 text-[12.5px] font-medium text-text-primary shadow-xs transition-colors hover:border-border-hover focus-visible:shadow-focus focus-visible:outline-none"
+      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-surface-card px-2.5 text-xs font-medium text-text-primary shadow-xs transition-colors hover:border-border-hover focus-visible:shadow-focus focus-visible:outline-none"
     >
       <Download size={14} aria-hidden="true" />
       {label}

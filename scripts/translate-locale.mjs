@@ -31,11 +31,17 @@ const LANGS = {
   ar: "Arabic",
   ur: "Urdu",
   hi: "Hindi",
+  skr: "Saraiki (Shahmukhi script, right to left)",
+};
+// Extra per-language guidance appended to the prompt.
+const NOTES = {
+  skr: `Write real Saraiki as spoken in South Punjab (Multan, Bahawalpur, Dera Ghazi Khan), not Urdu and not standard Punjabi. Use standard Saraiki Shahmukhi orthography with the Saraiki letters where the word has them (ٻ ڄ ݙ ڳ ݨ). Use Saraiki grammar and function words (for example "دا/دی/دے" for possessives, Saraiki verb forms such as "کرو", "ڄاݨو", "ݙیکھو", "ہووے", "تھیسی", "ہن"), but keep it plain and easy for any Saraiki reader. Keep technical and product terms readable in their usual form (PDF, JSON, CSV, QR, URL, Base64, CSS, HTML), and keep common loanwords such as فائل or ڈیٹا where Saraiki speakers use them. Digits stay as Western digits.`,
 };
 // Scripts that cost more tokens get smaller chunks.
-const SMALL = new Set(["te", "ta", "kn", "bho", "mai", "ko", "hi", "ur", "ar", "ja", "zh"]);
-// Low-resource languages: a stronger model, plus the Hindi text as a reference.
-const STRONG = new Set(["bho", "mai"]);
+const SMALL = new Set(["te", "ta", "kn", "bho", "mai", "ko", "hi", "ur", "ar", "ja", "zh", "skr"]);
+// Low-resource languages: a stronger model, plus a related language's text as a reference.
+const STRONG = new Set(["bho", "mai", "skr"]);
+const REF = { bho: ["hi", "Hindi"], mai: ["hi", "Hindi"], skr: ["ur", "Urdu"] };
 
 const args = process.argv.slice(2);
 const locales = (args[0] || "").split(",").filter(Boolean);
@@ -137,7 +143,11 @@ async function translate(task) {
   let feedback = "";
   for (let attempt = 1; attempt <= 4; attempt++) {
     let prompt = `Translate into ${LANGS[loc]}.\n`;
-    if (ref) prompt += `\nFor reference only, the existing Hindi translation of the same strings (use it to understand meaning and keep terms consistent, but write real ${LANGS[loc]}, not Hindi):\n${JSON.stringify(ref)}\n`;
+    if (NOTES[loc]) prompt += `\n${NOTES[loc]}\n`;
+    if (ref) {
+      const refName = REF[loc]?.[1] ?? "Hindi";
+      prompt += `\nFor reference only, the existing ${refName} translation of the same strings (use it to understand meaning and keep terms consistent, but write real ${LANGS[loc]}, not ${refName}):\n${JSON.stringify(ref)}\n`;
+    }
     if (feedback) prompt += `\nYour previous attempt had these problems, fix them:\n${feedback}\n`;
     prompt += `\nEnglish JSON:\n${JSON.stringify(en)}`;
     try {
@@ -164,9 +174,10 @@ const targets = []; // { loc, out, parts: [file...] }
 const packs = readdirSync(join(MSG, "tools")).sort();
 for (const loc of locales) {
   const max = SMALL.has(loc) ? 9000 : 16000;
+  const refCode = REF[loc]?.[0] ?? "hi";
   const sources = [];
-  if (!only || only === "site") sources.push(["site", join(MSG, "en.json"), join(MSG, `${loc}.json`), join(MSG, "hi.json")]);
-  for (const p of packs) if (!only || only === p) sources.push([p, join(MSG, "tools", p, "en.json"), join(MSG, "tools", p, `${loc}.json`), join(MSG, "tools", p, "hi.json")]);
+  if (!only || only === "site") sources.push(["site", join(MSG, "en.json"), join(MSG, `${loc}.json`), join(MSG, `${refCode}.json`)]);
+  for (const p of packs) if (!only || only === p) sources.push([p, join(MSG, "tools", p, "en.json"), join(MSG, "tools", p, `${loc}.json`), join(MSG, "tools", p, `${refCode}.json`)]);
   for (const [name, enPath, out, hiPath] of sources) {
     let en = JSON.parse(readFileSync(enPath, "utf8"));
     let existing = null;

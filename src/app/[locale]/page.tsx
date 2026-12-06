@@ -55,10 +55,10 @@ export default async function Home({ params }: P) {
       <section className="home-hero relative isolate -mx-4 overflow-hidden px-4 pb-10 pt-12 sm:-mx-6 sm:px-6 sm:pb-12 sm:pt-20">
         <div aria-hidden="true" className="home-hero-bg pointer-events-none absolute inset-0 -z-10" />
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-surface-card/80 px-3 py-1 text-[12.5px] font-medium text-text-secondary shadow-xs backdrop-blur">
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-surface-card/80 px-3 py-1 text-xs font-medium text-text-secondary shadow-xs backdrop-blur">
             <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-semantic-success opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-semantic-success" />
             </span>
             {m.ui.toolsCount.replace("{count}", count)}
           </p>
@@ -96,7 +96,7 @@ export default async function Home({ params }: P) {
             ))}
           </ul>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-1.5">
-            <span className="me-1 text-[12.5px] text-text-tertiary">{m.ui.popularTags}</span>
+            <span className="me-1 text-xs text-text-tertiary">{m.ui.popularTags}</span>
             {POPULAR_TAGS.slice(0, 10).map((id, i) => (
               <span key={id} className={i >= 6 ? "hidden sm:contents" : "contents"}>
                 <TagChip href={`/${locale}/t/${id}/`} name={tagName(m, id)} count={tagCount(id)} />

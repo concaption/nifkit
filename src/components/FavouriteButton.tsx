@@ -24,7 +24,7 @@ export default function FavouriteButton({ slug, name, variant = "card", classNam
       className={cn(
         "fav-btn grid place-items-center rounded-lg transition-[color,background-color,opacity,transform] duration-150 focus-visible:opacity-100 focus-visible:shadow-focus focus-visible:outline-none active:scale-90",
         variant === "card" ? "h-8 w-8" : "h-10 w-10 border border-border bg-surface-card shadow-xs hover:border-border-hover",
-        on ? "text-amber-500" : "text-text-muted hover:text-text-primary",
+        on ? "text-star" : "text-text-muted hover:text-text-primary",
         variant === "card" && !on && "opacity-0 group-hover/card:opacity-100 [@media(hover:none)]:opacity-100",
         className,
       )}

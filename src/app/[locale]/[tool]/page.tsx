@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LOCALE_CODES, type Locale } from "@/lib/i18n";
-import { getMessages, toolMsg } from "@/lib/messages";
+import { getMessages, toolAreaAttrs, toolMsg } from "@/lib/messages";
 import { breadcrumbNode, faqNode, jsonLd, metaDescription, orgNode, pageUrl, seo, toolNode, websiteNode } from "@/lib/seo";
 import { TOOLS, toolBySlug, toolsIn } from "@/lib/tools";
 import ToolLoader from "@/tools/ToolLoader";
@@ -23,6 +23,10 @@ import SponsorCard, { sponsorUi } from "@/components/SponsorCard";
 import { sponsorForTool } from "@/lib/sponsors";
 import { feedbackUi } from "@/lib/feedback-ui";
 import TagChip from "@/components/TagChip";
+import { Badge, badgeClass } from "@/components/ui/Badge";
+import { TONE } from "@/components/ui/tones";
+import { ATTR_VARIANT, type AttrKind } from "@/components/attr-badge";
+import { cn } from "@/lib/utils";
 import { ChevronRight, Cloud, CreditCard, Gift, Globe, Lock, Monitor } from "@/components/icons";
 import MARK from "@/lib/brand-mark.json";
 import { UNIT_PAIRS, pairBySlug } from "@/lib/unit-pairs";
@@ -69,6 +73,8 @@ export default async function ToolPage({ params }: P) {
   const pricing = pricingOf(tool);
   const device = deviceOf(tool);
   const deviceWhy = device ? (m.ui as unknown as Record<string, string>)[`deviceWhy_${device.why}`] : "";
+  // In ar/ur, a tool whose strings fell back to English renders as an English LTR island (see toolAreaAttrs).
+  const toolArea = await toolAreaAttrs(locale as Locale, tool);
   const f = (x: string) => x.replace(/\{tool\}/g, tm.name);
   const zenUi = { zenMode: m.ui.zenMode, zenModeTip: m.ui.zenModeTip, zenExit: m.ui.zenExit, zenFullscreen: m.ui.zenFullscreen, zenExitFullscreen: m.ui.zenExitFullscreen };
   const faq = [
@@ -135,44 +141,36 @@ export default async function ToolPage({ params }: P) {
             </div>
           </div>
           <p className="mt-1 max-w-2xl text-[15px] leading-6 text-text-secondary">{tm.desc}</p>
-          {(
-            <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={m.ui.tags}>
+          <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={m.ui.tags}>
+            <li>
+              <AttrLink href={`/${locale}/t/${pricing}/`} kind={pricing} icon={pricing === "free" ? Gift : CreditCard}>
+                {tagName(m, pricing)}
+              </AttrLink>
+            </li>
+            <li>
+              <AttrLink href={`/${locale}/t/${runtime}/`} kind={runtime} icon={runtime === "local" ? Lock : runtime === "web" ? Globe : Cloud}>
+                {tagName(m, runtime)}
+              </AttrLink>
+            </li>
+            {device && (
               <li>
-                <Link href={`/${locale}/t/${pricing}/`} prefetch={false} className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[12.5px] font-medium transition-colors ${pricing === "free" ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 hover:border-emerald-500/50 dark:text-emerald-400" : "border-amber-500/30 bg-amber-500/10 text-amber-700 hover:border-amber-500/50 dark:text-amber-400"}`}>
-                  {pricing === "free" ? <Gift size={13} aria-hidden="true" /> : <CreditCard size={13} aria-hidden="true" />}
-                  {tagName(m, pricing)}
-                </Link>
+                <Badge title={deviceWhy} variant={ATTR_VARIANT[device.d === "only" ? "deviceOnly" : "deviceBest"]} size="md" bordered icon={<Monitor size={13} aria-hidden="true" />}>
+                  {device.d === "only" ? m.ui.deviceOnly : m.ui.deviceBest}
+                </Badge>
               </li>
-              <li>
-                <Link href={`/${locale}/t/${runtime}/`} prefetch={false} className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[12.5px] font-medium transition-colors ${runtime === "local" ? "border-sky-500/30 bg-sky-500/10 text-sky-700 hover:border-sky-500/50 dark:text-sky-400" : runtime === "web" ? "border-orange-500/30 bg-orange-500/10 text-orange-700 hover:border-orange-500/50 dark:text-orange-400" : "border-violet-500/30 bg-violet-500/10 text-violet-700 hover:border-violet-500/50 dark:text-violet-400"}`}>
-                  {runtime === "local" ? <Lock size={13} aria-hidden="true" /> : runtime === "web" ? <Globe size={13} aria-hidden="true" /> : <Cloud size={13} aria-hidden="true" />}
-                  {tagName(m, runtime)}
-                </Link>
+            )}
+            {tagsOf(tool).slice(0, 6).map((id) => (
+              <li key={id}>
+                <TagChip href={`/${locale}/t/${id}/`} name={tagName(m, id)} />
               </li>
-              {device && (
-                <li>
-                  <span
-                    title={deviceWhy}
-                    className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[12.5px] font-medium ${device.d === "only" ? "border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300" : "border-border bg-surface-section text-text-secondary"}`}
-                  >
-                    <Monitor size={13} aria-hidden="true" />
-                    {device.d === "only" ? m.ui.deviceOnly : m.ui.deviceBest}
-                  </span>
-                </li>
-              )}
-              {tagsOf(tool).slice(0, 6).map((id) => (
-                <li key={id}>
-                  <TagChip href={`/${locale}/t/${id}/`} name={tagName(m, id)} />
-                </li>
-              ))}
-            </ul>
-          )}
+            ))}
+          </ul>
         </div>
       </section>
       {needsNetwork(tool) && <OfflineNotice text={m.ui.offlineNeedsNetwork} />}
       {runtime === "web" && (
-        <p className="zen-hide mb-3 flex items-start gap-2 rounded-xl border border-orange-500/30 bg-orange-500/10 px-3 py-2 text-[13px] text-orange-800 dark:text-orange-300">
-          <Globe size={15} aria-hidden="true" className="mt-0.5 shrink-0" />
+        <p className={cn("zen-hide mb-3 flex items-start gap-2 rounded-xl border px-3 py-2 text-[13px] leading-5", TONE.warning.border, TONE.warning.soft, TONE.warning.softText)}>
+          <Globe size={15} aria-hidden="true" className={cn("mt-0.5 shrink-0", TONE.warning.icon)} />
           {m.ui.webNote}
         </p>
       )}
@@ -184,7 +182,7 @@ export default async function ToolPage({ params }: P) {
           ui={{ title: device.d === "only" ? m.ui.deviceOnlyTitle : m.ui.deviceBestTitle, why: deviceWhy, onPhone: device.d === "only" ? m.ui.deviceOnPhone : m.ui.deviceOnPhoneBest, copy: m.ui.deviceCopyLink, copied: m.ui.deviceCopied }}
         />
       )}
-      <div data-tool-panel className="contents">
+      <div data-tool-panel className="contents" {...toolArea}>
         <ToolLoader slug={tool} t={tm.t ?? {}} c={m.common} />
       </div>
       <HandoffReceiver slug={tool} />
@@ -209,7 +207,7 @@ export default async function ToolPage({ params }: P) {
       <Faq title={m.ui.faqTitle} items={faq} />
       {related.length > 0 && (
         <section className="pt-12">
-          <h2 className="mb-3 text-[16px] font-semibold">{m.ui.related}</h2>
+          <h2 className="mb-3 text-base font-semibold text-text-primary">{m.ui.related}</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => {
               const rm = toolMsg(m, r.slug);
@@ -220,5 +218,15 @@ export default async function ToolPage({ params }: P) {
       )}
       </div>
     </>
+  );
+}
+
+/** A Free / Paid / Runs locally / Uses the web / Cloud badge that links to its attribute tag page. */
+function AttrLink({ href, kind, icon: Icon, children }: { href: string; kind: AttrKind; icon: typeof Globe; children: React.ReactNode }) {
+  return (
+    <Link href={href} prefetch={false} className={cn(badgeClass({ variant: ATTR_VARIANT[kind], size: "md", bordered: true }), "transition-opacity hover:opacity-80 focus-visible:shadow-focus focus-visible:outline-none")}>
+      <Icon size={13} aria-hidden="true" />
+      {children}
+    </Link>
   );
 }

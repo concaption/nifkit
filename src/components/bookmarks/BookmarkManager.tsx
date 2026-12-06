@@ -1,6 +1,7 @@
 "use client";
 // The bookmark manager (/<locale>/bookmarks/). Data lives in localStorage "nifkit:bookmarks" (src/lib/bookmarks.ts).
 // Lists render 200 rows at a time, so a few thousand bookmarks stay smooth.
+import { intlLocale } from "@/lib/i18n";
 import { useDeferredValue, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Bookmark as BookmarkIcon,
@@ -197,7 +198,7 @@ export default function BookmarkManager({ ui, locale }: { ui: Ui; locale: string
           if (f) onFile(f);
         }}
       />
-      <p role="status" aria-live="polite" className={cn("text-[13.5px] text-semantic-success", status ? "mt-4" : "sr-only")}>
+      <p role="status" aria-live="polite" className={cn("text-[13px] text-semantic-success", status ? "mt-4" : "sr-only")}>
         {status}
       </p>
 
@@ -320,7 +321,7 @@ export default function BookmarkManager({ ui, locale }: { ui: Ui; locale: string
                 <span>{fmt(ui.bmCount, { count: list.length })}</span>
               )}
               {tag && (
-                <button type="button" onClick={() => setTag("")} className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-section px-2 py-0.5 text-[12px] font-medium text-text-primary hover:border-border-hover" aria-label={`${ui.removeFilter}: ${tag}`}>
+                <button type="button" onClick={() => setTag("")} className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface-section px-2 py-0.5 text-xs font-medium text-text-primary hover:border-border-hover" aria-label={`${ui.removeFilter}: ${tag}`}>
                   <Tag size={12} aria-hidden="true" />
                   {tag}
                   <X size={12} aria-hidden="true" />
@@ -329,7 +330,7 @@ export default function BookmarkManager({ ui, locale }: { ui: Ui; locale: string
             </div>
 
             {list.length === 0 ? (
-              <p className="mt-6 rounded-2xl border border-dashed border-border px-4 py-10 text-center text-[14px] text-text-secondary">{view === "pinned" && !q && !tag ? ui.bmPinnedEmpty : ui.bmNoMatch}</p>
+              <p className="mt-6 rounded-2xl border border-dashed border-border px-4 py-10 text-center text-sm text-text-secondary">{view === "pinned" && !q && !tag ? ui.bmPinnedEmpty : ui.bmNoMatch}</p>
             ) : (
               <ul className="mt-1 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface-card shadow-xs">
                 {list.slice(0, limit).map((b, i) => (
@@ -349,7 +350,7 @@ export default function BookmarkManager({ ui, locale }: { ui: Ui; locale: string
                           </span>
                         )}
                         {b.tags.map((t) => (
-                          <button key={t} type="button" onClick={() => setTag(t)} className="rounded-full bg-surface-section px-1.5 py-px text-[11.5px] text-text-secondary hover:text-text-primary">
+                          <button key={t} type="button" onClick={() => setTag(t)} className="rounded-md bg-surface-section px-1.5 py-px text-xs text-text-secondary hover:text-text-primary">
                             #{t}
                           </button>
                         ))}
@@ -417,11 +418,11 @@ export default function BookmarkManager({ ui, locale }: { ui: Ui; locale: string
                 onClick={() => {
                   const n = importParsed(parsed.items);
                   setParsed(null);
-                  setStatus(n < 0 ? ui.bmFull : fmt(ui.bmImported, { count: n.toLocaleString(locale) }));
+                  setStatus(n < 0 ? ui.bmFull : fmt(ui.bmImported, { count: n.toLocaleString(intlLocale(locale)) }));
                   pick("all");
                 }}
               >
-                {fmt(ui.bmImportDo, { count: (parsed.items.length - parsed.existing).toLocaleString(locale) })}
+                {fmt(ui.bmImportDo, { count: (parsed.items.length - parsed.existing).toLocaleString(intlLocale(locale)) })}
               </Button>
             </>
           ) : (
@@ -437,11 +438,11 @@ export default function BookmarkManager({ ui, locale }: { ui: Ui; locale: string
               <p>{ui.bmImportNone}</p>
             ) : (
               <>
-                <p className="text-text-primary">{fmt(ui.bmImportFound, { count: parsed.items.length.toLocaleString(locale), folders: parsed.folders.toLocaleString(locale) })}</p>
-                {parsed.existing > 0 && <p>{fmt(ui.bmImportExisting, { count: parsed.existing.toLocaleString(locale) })}</p>}
+                <p className="text-text-primary">{fmt(ui.bmImportFound, { count: parsed.items.length.toLocaleString(intlLocale(locale)), folders: parsed.folders.toLocaleString(intlLocale(locale)) })}</p>
+                {parsed.existing > 0 && <p>{fmt(ui.bmImportExisting, { count: parsed.existing.toLocaleString(intlLocale(locale)) })}</p>}
               </>
             )}
-            {parsed.skipped > 0 && <p>{fmt(ui.bmImportSkipped, { count: parsed.skipped.toLocaleString(locale) })}</p>}
+            {parsed.skipped > 0 && <p>{fmt(ui.bmImportSkipped, { count: parsed.skipped.toLocaleString(intlLocale(locale)) })}</p>}
           </div>
         )}
       </Modal>
@@ -481,7 +482,7 @@ export default function BookmarkManager({ ui, locale }: { ui: Ui; locale: string
                 <li key={g[0].id} className="flex items-center gap-3 px-3 py-2">
                   <SiteTile title={g[0].title} url={g[0].url} icons={icons} className="h-8 w-8" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13.5px] font-medium text-text-primary" dir="auto">{g[0].title}</p>
+                    <p className="truncate text-[13px] font-medium text-text-primary" dir="auto">{g[0].title}</p>
                     <p className="truncate text-[12px] text-text-tertiary" dir="ltr">
                       {g[0].url}
                     </p>
@@ -508,7 +509,7 @@ function NavItem({ active, onClick, icon, label, count, indent }: { active: bool
         onClick={onClick}
         aria-current={active ? "true" : undefined}
         className={cn(
-          "flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-[13.5px] transition-colors focus-visible:shadow-focus focus-visible:outline-none",
+          "flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-[13px] transition-colors focus-visible:shadow-focus focus-visible:outline-none",
           indent && "ps-7",
           active ? "bg-surface-section font-medium text-text-primary" : "text-text-secondary hover:bg-surface-section/60 hover:text-text-primary",
         )}
@@ -532,11 +533,11 @@ function EmptyState({ ui, onImport, onAdd }: { ui: Ui; onImport: () => void; onA
         <BookmarkIcon size={20} />
       </span>
       <h2 className="mt-4 text-[18px] font-semibold text-text-primary">{ui.bmEmptyTitle}</h2>
-      <p className="mt-1 text-[14px] text-text-secondary">{ui.bmEmptyDesc}</p>
+      <p className="mt-1 text-sm text-text-secondary">{ui.bmEmptyDesc}</p>
       <ol className="mt-3 list-decimal space-y-1 ps-5 text-[14px] leading-6 text-text-primary marker:text-text-tertiary">
         <li>
           {ui.bmEmptyStep1.split("chrome://bookmarks")[0]}
-          <code dir="ltr" className="rounded bg-surface-section px-1 py-0.5 text-[13px]">chrome://bookmarks</code>
+          <code dir="ltr" className="rounded-sm bg-surface-section px-1 py-0.5 text-[13px]">chrome://bookmarks</code>
           {ui.bmEmptyStep1.split("chrome://bookmarks")[1]}
         </li>
         <li>{ui.bmEmptyStep2}</li>

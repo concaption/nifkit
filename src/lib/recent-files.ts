@@ -3,6 +3,7 @@
 // - The list (name, size, type, tool, time and a small preview for images) lives in localStorage.
 // - With "keep copies" on, the file itself (up to 25 MB) is saved in IndexedDB so it reopens with one click.
 // Recorded by FileDrop in src/tools/kit.tsx; shown on the home page and inside each tool's drop zone.
+import { intlLocale } from "@/lib/i18n";
 import { useSyncExternalStore } from "react";
 import { KEYS, getPrefs } from "@/lib/prefs";
 
@@ -181,5 +182,5 @@ export function fmtBytes(n: number, locale?: string) {
   const u = ["B", "KB", "MB", "GB"];
   let i = 0;
   while (n >= 1024 && i < u.length - 1) (n /= 1024), i++;
-  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: i ? 1 : 0 }).format(n)} ${u[i]}`;
+  return `${new Intl.NumberFormat(locale && intlLocale(locale), { maximumFractionDigits: i ? 1 : 0 }).format(n)} ${u[i]}`;
 }

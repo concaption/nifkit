@@ -1,6 +1,7 @@
 "use client";
 // The Customize sheet. Layout and look (widgets, background, density, clock style, night, tab-title timer)
 // are saved into the active mode; name, search engine, 12/24h and site icons are global.
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, ChevronDown, ChevronUp, Download, Image as ImageIcon, LayoutGrid, Trash2, Upload } from "@/components/icons";
@@ -17,8 +18,14 @@ import { exportMode, importMode, resetMode, updateMode, type Accent, type Bg, ty
 import { PALETTES } from "@/lib/palettes";
 import { cn } from "@/lib/utils";
 import type { Ui } from "../widgets/common";
+import { EFFECTS, type Effect } from "@/lib/start-wp";
 import { shrink } from "./Background";
 import { modeName } from "./ModeSwitcher";
+
+const WallpaperPicker = dynamic(() => import("./WallpaperPicker"), { ssr: false, loading: () => <div className="skeleton mt-3 h-40 rounded-xl" aria-hidden="true" /> });
+/** Picture on the "Wallpaper" swatch (the library itself is not loaded for it). */
+const WALLPAPER_SWATCH =
+  "radial-gradient(circle at 72% 30%, #fff6c8 0 9%, transparent 10%), linear-gradient(160deg, transparent 55%, #6cb6db 56% 70%, #2b7fb3 71%), linear-gradient(180deg, #ffc9b0, #c4b5f5)";
 
 function Field({ title, desc, children }: { title: string; desc?: string; children: ReactNode }) {
   return (
@@ -277,22 +284,43 @@ export default function Customize({ open, onClose, onEditLayout, prefs, mode, ui
           />
         </Field>
         <Field title={ui.startBg}>
-          <Select
-            size="sm"
-            value={mode.bg}
-            aria-label={ui.startBg}
-            onChange={(v) => {
-              set({ bg: v as Bg });
-              if (v === "image" && !hasImage) file.current?.click();
-            }}
-            options={[
-              { value: "plain", label: ui.startBgPlain },
-              { value: "gradient", label: ui.startBgGradient },
-              { value: "aurora", label: ui.startBgAurora },
-              { value: "night", label: ui.startBgNight },
-              { value: "image", label: ui.startBgImage },
-            ]}
-          />
+          <div className="grid grid-cols-4 gap-2" role="radiogroup" aria-label={ui.startBg}>
+            {(["plain", "wallpaper", "gradient", "aurora", "mesh", "dots", "dusk", "night", "image"] as Bg[]).map((b) => {
+              const label = ui[`startBg${b[0].toUpperCase()}${b.slice(1)}`] ?? b;
+              return (
+                <button
+                  key={b}
+                  type="button"
+                  role="radio"
+                  aria-checked={mode.bg === b}
+                  title={label}
+                  onClick={() => {
+                    set({ bg: b });
+                    if (b === "image" && !hasImage) file.current?.click();
+                  }}
+                  className={cn(
+                    "flex min-w-0 flex-col items-center gap-1.5 rounded-xl border p-1.5 text-[12px] font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none",
+                    mode.bg === b ? "border-brand-primary text-text-primary" : "border-border text-text-secondary hover:border-border-hover",
+                  )}
+                >
+                  <span
+                    className={cn("relative grid h-11 w-full place-items-center overflow-hidden rounded-lg border border-border/60", b === "image" ? "bg-surface-section text-text-tertiary" : b === "wallpaper" ? "" : `start-bg start-bg-${b}`)}
+                    style={b === "wallpaper" ? { background: WALLPAPER_SWATCH } : undefined}
+                    aria-hidden="true"
+                  >
+                    {b === "image" && <ImageIcon size={16} />}
+                    {mode.bg === b && (
+                      <span className="absolute end-1 top-1 grid h-4 w-4 place-items-center rounded-full bg-brand-primary text-brand-on-primary">
+                        <Check size={11} />
+                      </span>
+                    )}
+                  </span>
+                  <span className="line-clamp-2 w-full text-center leading-tight">{label}</span>
+                </button>
+              );
+            })}
+          </div>
+          {mode.bg === "wallpaper" && <WallpaperPicker mode={mode} ui={ui} set={set} />}
           {mode.bg === "image" && (
             <div className="mt-3 space-y-3">
               <div className="flex flex-wrap gap-2">
@@ -335,6 +363,9 @@ export default function Customize({ open, onClose, onEditLayout, prefs, mode, ui
               window.dispatchEvent(new Event("nifkit:start-bg"));
             }}
           />
+        </Field>
+        <Field title={ui.startFx_title} desc={ui.startFx_desc}>
+          <Select size="sm" value={mode.effect} aria-label={ui.startFx_title} onChange={(v) => set({ effect: v as Effect })} options={EFFECTS.map((e) => ({ value: e, label: ui[`startFx_${e}`] ?? e }))} />
         </Field>
         <Field title={ui.startDensity}>
           <Segmented

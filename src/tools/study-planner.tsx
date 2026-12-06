@@ -10,6 +10,7 @@ import { dayOf, saveFile } from "@/lib/focus/idb";
 import { cn } from "@/lib/utils";
 import { buildPlan, toCsv, toIcs, type PlanInput, type Subject } from "./_focus/planner";
 import { CopyButton, ErrorText, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { intlLocale } from "@/lib/i18n";
 
 // Study planner: exam date + subjects (weighted by difficulty) -> a backwards schedule of study sessions with
 // review days before the exam. Export to calendar (.ics), CSV or text. Inputs saved in "nifkit:study-planner".
@@ -57,7 +58,7 @@ export default function StudyPlanner({ t, c }: ToolProps) {
   }, [inp, ready]);
   const set = (p: Partial<PlanInput>) => setInp((x) => ({ ...x, ...p }));
   const plan = useMemo(() => buildPlan(inp), [inp]);
-  const locale = typeof document !== "undefined" ? document.documentElement.lang || "en" : "en";
+  const locale = typeof document !== "undefined" ? intlLocale(document.documentElement.lang) || "en" : "en";
   const wd = new Intl.DateTimeFormat(locale, { weekday: "short" });
   const dfmt = new Intl.DateTimeFormat(locale, { weekday: "short", month: "short", day: "numeric" });
   const parse = (k: string) => {

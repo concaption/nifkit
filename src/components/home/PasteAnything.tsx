@@ -218,7 +218,7 @@ export default function PasteAnything({ locale, ui }: { locale: string; ui: Past
           <input ref={picker} type="file" multiple hidden onChange={(e) => (takeFiles(Array.from(e.target.files ?? []), "picker"), (e.target.value = ""))} />
         </div>
         {note && (
-          <p role="status" className="text-[12.5px] text-text-tertiary">
+          <p role="status" className="text-xs text-text-tertiary">
             {note}
           </p>
         )}

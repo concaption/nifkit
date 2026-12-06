@@ -40,7 +40,7 @@ export default function HomeShelf({ locale, favouritesLabel, recentLabel, filesL
       {groups.map(({ id, label, icon: Icon, items }) => (
         <div key={id} id={id === "fav" ? "favourites" : undefined} className="scroll-mt-20">
           <h2 className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-text-secondary">
-            <Icon size={14} aria-hidden="true" className={id === "fav" ? "fill-current text-amber-500" : ""} />
+            <Icon size={14} aria-hidden="true" className={id === "fav" ? "fill-current text-star" : ""} />
             {label}
           </h2>
           <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
@@ -49,7 +49,7 @@ export default function HomeShelf({ locale, favouritesLabel, recentLabel, filesL
                 <Link
                   href={`/${locale}/${t.slug}/`}
                   prefetch={false}
-                  className="flex items-center gap-2 rounded-xl border border-border bg-surface-card py-1.5 pe-3 ps-1.5 text-[13.5px] font-medium text-text-primary shadow-xs transition-[border-color,transform] duration-150 hover:-translate-y-px hover:border-border-hover focus-visible:shadow-focus focus-visible:outline-none motion-reduce:hover:translate-y-0"
+                  className="flex items-center gap-2 rounded-xl border border-border bg-surface-card py-1.5 pe-3 ps-1.5 text-[13px] font-medium text-text-primary shadow-xs transition-[border-color,transform] duration-150 hover:-translate-y-px hover:border-border-hover focus-visible:shadow-focus focus-visible:outline-none motion-reduce:hover:translate-y-0"
                 >
                   <ToolIcon slug={t.slug} category={t.category} size="sm" className="!h-7 !w-7 !rounded-lg" />
                   {t.name}
@@ -75,7 +75,7 @@ export default function HomeShelf({ locale, favouritesLabel, recentLabel, filesL
                     href={`/${locale}/${f.tool}/${f.stored ? `?reopen=${f.id}` : ""}`}
                     prefetch={false}
                     title={`${f.name} · ${tool.name}`}
-                    className="flex max-w-[260px] items-center gap-2 rounded-xl border border-border bg-surface-card py-1.5 pe-3 ps-1.5 text-[13.5px] text-text-primary shadow-xs transition-[border-color,transform] duration-150 hover:-translate-y-px hover:border-border-hover focus-visible:shadow-focus focus-visible:outline-none motion-reduce:hover:translate-y-0"
+                    className="flex max-w-[260px] items-center gap-2 rounded-xl border border-border bg-surface-card py-1.5 pe-3 ps-1.5 text-[13px] text-text-primary shadow-xs transition-[border-color,transform] duration-150 hover:-translate-y-px hover:border-border-hover focus-visible:shadow-focus focus-visible:outline-none motion-reduce:hover:translate-y-0"
                   >
                     {f.thumb ? (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -85,7 +85,7 @@ export default function HomeShelf({ locale, favouritesLabel, recentLabel, filesL
                     )}
                     <span className="min-w-0">
                       <span className="block truncate font-medium" dir="auto">{f.name}</span>
-                      <span className="block truncate text-[11.5px] text-text-tertiary">{tool.name}</span>
+                      <span className="block truncate text-xs text-text-tertiary">{tool.name}</span>
                     </span>
                   </Link>
                 </li>

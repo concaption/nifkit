@@ -4,6 +4,8 @@
 // ever crosses a timezone boundary (toISOString() is UTC and would put "today" a day off east of Greenwich).
 // The string shapes match what <input type="date|datetime-local|time|month"> used, so callers keep their parsing.
 
+import { intlLocale } from "./i18n";
+
 export type IsoDate = string;
 
 export interface DateRange {
@@ -76,11 +78,11 @@ export function daysInclusive(start: IsoDate, end: IsoDate): number {
 /** First day of the week for a locale (0 = Sunday ... 6 = Saturday), from Intl week info when the browser has it. */
 export function weekStart(locale: string): number {
   try {
-    const loc = new Intl.Locale(locale) as Intl.Locale & { getWeekInfo?: () => { firstDay: number }; weekInfo?: { firstDay: number } };
+    const loc = new Intl.Locale(intlLocale(locale)) as Intl.Locale & { getWeekInfo?: () => { firstDay: number }; weekInfo?: { firstDay: number } };
     const info = loc.getWeekInfo?.() ?? loc.weekInfo;
     if (info?.firstDay) return info.firstDay % 7;
   } catch {}
-  return ["en", "ja", "zh", "ko", "hi", "pt", "te", "ta", "kn", "bho", "mai", "ur"].includes(locale.split("-")[0]) ? 0 : locale.startsWith("ar") ? 6 : 1;
+  return ["en", "ja", "zh", "ko", "hi", "pt", "te", "ta", "kn", "bho", "mai", "ur"].includes(intlLocale(locale).split("-")[0]) ? 0 : locale.startsWith("ar") ? 6 : 1;
 }
 
 /**
@@ -107,34 +109,34 @@ export function monthGrid(monthIso: IsoDate, firstDay = 0): { iso: IsoDate; inMo
 
 /** Short weekday names in the locale, starting on `firstDay`. 2024-01-07 was a Sunday. */
 export function weekdayLabels(locale: string, firstDay = 0): string[] {
-  const f = new Intl.DateTimeFormat(locale, { weekday: "narrow" });
+  const f = new Intl.DateTimeFormat(intlLocale(locale), { weekday: "narrow" });
   const all = Array.from({ length: 7 }, (_, i) => f.format(new Date(2024, 0, 7 + i)));
   return [...all.slice(firstDay), ...all.slice(0, firstDay)];
 }
 
 export function monthLabel(locale: string, monthIso: IsoDate): string {
-  return fromIsoDay(startOfMonth(monthIso)).toLocaleDateString(locale, { month: "long", year: "numeric" });
+  return fromIsoDay(startOfMonth(monthIso)).toLocaleDateString(intlLocale(locale), { month: "long", year: "numeric" });
 }
 
 export function monthNames(locale: string, style: "long" | "short" = "short"): string[] {
-  const f = new Intl.DateTimeFormat(locale, { month: style });
+  const f = new Intl.DateTimeFormat(intlLocale(locale), { month: style });
   return Array.from({ length: 12 }, (_, i) => f.format(new Date(2024, i, 1)));
 }
 
 /** "Oct 16, 2026" in the locale. */
 export function formatDay(locale: string, iso: IsoDate): string {
-  return fromIsoDay(iso).toLocaleDateString(locale, { month: "short", day: "numeric", year: "numeric" });
+  return fromIsoDay(iso).toLocaleDateString(intlLocale(locale), { month: "short", day: "numeric", year: "numeric" });
 }
 
 /** Full spoken date for screen readers: "Friday, October 16, 2026". */
 export function spokenDay(locale: string, iso: IsoDate): string {
-  return fromIsoDay(iso).toLocaleDateString(locale, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  return fromIsoDay(iso).toLocaleDateString(intlLocale(locale), { weekday: "long", month: "long", day: "numeric", year: "numeric" });
 }
 
 /** "Sep 17 - Oct 16, 2026" via Intl's range formatter (collapses the shared year/month); one day reads as that day. */
 export function formatRange(locale: string, range: DateRange): string {
   if (range.start === range.end) return formatDay(locale, range.start);
-  const f = new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", year: "numeric" }) as Intl.DateTimeFormat & { formatRange?: (a: Date, b: Date) => string };
+  const f = new Intl.DateTimeFormat(intlLocale(locale), { month: "short", day: "numeric", year: "numeric" }) as Intl.DateTimeFormat & { formatRange?: (a: Date, b: Date) => string };
   const a = fromIsoDay(range.start);
   const b = fromIsoDay(range.end);
   return f.formatRange ? f.formatRange(a, b) : `${f.format(a)} - ${f.format(b)}`;
@@ -195,7 +197,7 @@ export const joinTime = (h: number, m: number, s?: number) => `${pad2(h)}:${pad2
 /** Whether the locale writes times on a 12-hour clock. */
 export function uses12h(locale: string): boolean {
   try {
-    const o = new Intl.DateTimeFormat(locale, { hour: "numeric" }).resolvedOptions() as Intl.ResolvedDateTimeFormatOptions & { hourCycle?: string };
+    const o = new Intl.DateTimeFormat(intlLocale(locale), { hour: "numeric" }).resolvedOptions() as Intl.ResolvedDateTimeFormatOptions & { hourCycle?: string };
     return o.hourCycle ? o.hourCycle === "h12" || o.hourCycle === "h11" : !!o.hour12;
   } catch {
     return false;
@@ -205,9 +207,9 @@ export function uses12h(locale: string): boolean {
 export function formatTime(locale: string, value: string, seconds = false): string {
   const t = parseTime(value);
   if (!t) return "";
-  return new Date(2024, 0, 1, t.h, t.m, t.s).toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", ...(seconds ? { second: "2-digit" } : {}) });
+  return new Date(2024, 0, 1, t.h, t.m, t.s).toLocaleTimeString(intlLocale(locale), { hour: "numeric", minute: "2-digit", ...(seconds ? { second: "2-digit" } : {}) });
 }
 
 export function formatMonth(locale: string, value: string): string {
-  return /^\d{4}-\d{2}$/.test(value) ? fromIsoDay(`${value}-01`).toLocaleDateString(locale, { month: "long", year: "numeric" }) : "";
+  return /^\d{4}-\d{2}$/.test(value) ? fromIsoDay(`${value}-01`).toLocaleDateString(intlLocale(locale), { month: "long", year: "numeric" }) : "";
 }

@@ -1,0 +1,519 @@
+{
+  "json-to-zod": {
+    "name": "JSON توں Zod Schema",
+    "desc": "نمونے دے JSON توں Zod ویلیڈیشن schema بݨاؤ، اندرلے objects، اختیاری فیلڈاں تے string فارمیٹاں نال۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹ",
+      "rootName": "روٹ دا ناں",
+      "invalidJson": "اے درست JSON کائنی: {detail}",
+      "allRequired": "ہر فیلڈ کوں لازمی سمجھو",
+      "suffix": "Schema ناں دا لاحقہ",
+      "version": "Zod ورژن",
+      "types": "اندازہ لائے ہوئے types ایکسپورٹ کرو",
+      "formats": "فارمیٹ پچھاݨو (email، URL، تاریخ، UUID)",
+      "strict": "سخت objects (اݨ ڄاتیاں keys رد کرو)",
+      "nullish": "غائب یا null کیتے .nullish() ورتو"
+    }
+  },
+  "json-to-java": {
+    "name": "JSON توں Java کلاساں",
+    "desc": "نمونے دے JSON کوں Java POJOs، Lombok کلاساں یا records وچ بدلو، Jackson یا Gson annotations نال۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹ",
+      "rootName": "روٹ دا ناں",
+      "invalidJson": "اے درست JSON کائنی: {detail}",
+      "allRequired": "ہر فیلڈ کوں لازمی سمجھو",
+      "pkg": "Package",
+      "style": "کلاس دا انداز",
+      "stylePlain": "Getters تے setters",
+      "annotations": "Annotations",
+      "none": "کوئی نئیں",
+      "nested": "اندرلیاں static کلاساں (ہک فائل)",
+      "primitives": "Primitives ورتو (int، boolean)",
+      "dates": "تاریخ والیاں strings کیتے java.time ورتو"
+    }
+  },
+  "json-to-python": {
+    "name": "JSON توں Python کلاساں",
+    "desc": "نمونے دے JSON توں Python dataclasses یا TypedDicts بݨاؤ، تہاݙے Python ورژن دے type hints نال۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹ",
+      "rootName": "روٹ دا ناں",
+      "invalidJson": "اے درست JSON کائنی: {detail}",
+      "allRequired": "ہر فیلڈ کوں لازمی سمجھو",
+      "style": "انداز",
+      "version": "Python ورژن",
+      "fromDict": "from_dict تے to_dict شامل کرو",
+      "dates": "تاریخ والیاں strings کیتے datetime ورتو",
+      "frozen": "Frozen (نہ بدلݨ آلا)",
+      "slots": "Slots ورتو"
+    }
+  },
+  "json-to-pydantic": {
+    "name": "JSON توں Pydantic ماڈل",
+    "desc": "نمونے دے JSON توں Pydantic v2 ماڈل بݨاؤ، فیلڈ aliases، اختیاری فیلڈاں تے اندرلے ماڈلاں نال۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹ",
+      "rootName": "روٹ دا ناں",
+      "invalidJson": "اے درست JSON کائنی: {detail}",
+      "allRequired": "ہر فیلڈ کوں لازمی سمجھو",
+      "version": "Python ورژن",
+      "dates": "تاریخ والیاں strings کیتے datetime ورتو",
+      "emailStr": "Emails کیتے EmailStr ورتو",
+      "optionalDefault": "اختیاری فیلڈاں دی ڈیفالٹ None رکھو",
+      "frozen": "Frozen ماڈل",
+      "forbidExtra": "وادھو فیلڈاں منع کرو"
+    }
+  },
+  "json-to-go": {
+    "name": "JSON توں Go Struct",
+    "desc": "نمونے دے JSON کوں Go structs وچ بدلو، json tags، omitempty تے ٹھیک Go ناواں نال۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹ",
+      "rootName": "روٹ دا ناں",
+      "invalidJson": "اے درست JSON کائنی: {detail}",
+      "allRequired": "ہر فیلڈ کوں لازمی سمجھو",
+      "pkg": "Package",
+      "omitempty": "اختیاری فیلڈاں تے omitempty لاؤ",
+      "pointers": "اختیاری فیلڈاں کیتے pointers",
+      "inline": "اندرلے structs inline کرو",
+      "time": "تاریخ والیاں strings کیتے time.Time ورتو",
+      "anyKeyword": "interface{} دی جاہ any ورتو",
+      "int64": "Integers کیتے int64 ورتو"
+    }
+  },
+  "json-to-csharp": {
+    "name": "JSON توں C# کلاساں",
+    "desc": "نمونے دے JSON توں C# کلاساں یا records بݨاؤ، System.Text.Json یا Newtonsoft attributes نال۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹ",
+      "rootName": "روٹ دا ناں",
+      "invalidJson": "اے درست JSON کائنی: {detail}",
+      "allRequired": "ہر فیلڈ کوں لازمی سمجھو",
+      "namespace": "Namespace",
+      "kind": "قسم",
+      "serializer": "Serializer",
+      "none": "کوئی نئیں",
+      "attrAlways": "ہمیشہ name attributes لاؤ",
+      "nullable": "Nullable reference types",
+      "required": "لازمی members تے نشان لاؤ",
+      "init": "صرف init setters",
+      "dates": "تاریخ والیاں strings کیتے DateTime ورتو"
+    }
+  },
+  "json-to-kotlin": {
+    "name": "JSON توں Kotlin Data کلاساں",
+    "desc": "نمونے دے JSON توں Kotlin data کلاساں بݨاؤ، kotlinx.serialization، Moshi، Gson یا Jackson کیتے۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹ",
+      "rootName": "روٹ دا ناں",
+      "invalidJson": "اے درست JSON کائنی: {detail}",
+      "allRequired": "ہر فیلڈ کوں لازمی سمجھو",
+      "pkg": "Package",
+      "lib": "لائبریری",
+      "none": "کوئی نئیں",
+      "mutable": "بدلݨ آلیاں properties (var)",
+      "defaults": "اختیاری فیلڈاں کیتے ڈیفالٹ ویلیوز",
+      "annotateAll": "ہر property تے annotation لاؤ"
+    }
+  },
+  "json-to-swift": {
+    "name": "JSON توں Swift Codable",
+    "desc": "نمونے دے JSON توں Swift Codable structs بݨاؤ، CodingKeys صرف اتھاں جتھاں ناں وکھرے ہوون۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹ",
+      "rootName": "روٹ دا ناں",
+      "invalidJson": "اے درست JSON کائنی: {detail}",
+      "allRequired": "ہر فیلڈ کوں لازمی سمجھو",
+      "protocol": "Protocol",
+      "mutable": "بدلݨ آلیاں properties (var)",
+      "alwaysKeys": "ہمیشہ CodingKeys لکھو",
+      "types": "Date تے URL types ورتو",
+      "hashable": "Hashable",
+      "pub": "Public types"
+    }
+  },
+  "json-to-rust": {
+    "name": "JSON توں Rust Structs",
+    "desc": "نمونے دے JSON توں serde derives آلے Rust structs بݨاؤ، Option فیلڈاں تے renames سمیت۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹ",
+      "rootName": "روٹ دا ناں",
+      "invalidJson": "اے درست JSON کائنی: {detail}",
+      "allRequired": "ہر فیلڈ کوں لازمی سمجھو",
+      "pub": "Public فیلڈاں",
+      "skipNone": "Serialize کریندے ویلے None چھوڑ ݙیوو",
+      "renameAll": "جتھاں ممکن ہووے rename_all ورتو",
+      "chrono": "تاریخ والیاں strings کیتے chrono ورتو",
+      "i32": "نکے integers کیتے i32 ورتو"
+    }
+  },
+  "json-to-dart": {
+    "name": "JSON توں Dart کلاساں",
+    "desc": "نمونے دے JSON توں Dart ماڈل کلاساں بݨاؤ، fromJson تے toJson یا json_serializable نال۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹ",
+      "rootName": "روٹ دا ناں",
+      "invalidJson": "اے درست JSON کائنی: {detail}",
+      "allRequired": "ہر فیلڈ کوں لازمی سمجھو",
+      "style": "انداز",
+      "styleManual": "ہتھ نال لکھیا fromJson",
+      "copyWith": "copyWith شامل کرو",
+      "dates": "تاریخ والیاں strings کیتے DateTime ورتو",
+      "requiredNamed": "لازمی named parameters",
+      "toStringEq": "toString، == تے hashCode شامل کرو"
+    }
+  },
+  "json-to-php": {
+    "name": "JSON توں PHP کلاساں",
+    "desc": "نمونے دے JSON توں typed PHP 8 کلاساں بݨاؤ، constructor promotion تے fromArray helpers نال۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹ",
+      "rootName": "روٹ دا ناں",
+      "invalidJson": "اے درست JSON کائنی: {detail}",
+      "allRequired": "ہر فیلڈ کوں لازمی سمجھو",
+      "namespace": "Namespace",
+      "propCase": "Property دے ناں",
+      "keepKeys": "JSON keys ایویں رکھو",
+      "readonly": "Readonly properties",
+      "final": "Final کلاساں",
+      "fromArray": "fromArray شامل کرو",
+      "jsonSerializable": "JsonSerializable لاگو کرو",
+      "strictTypes": "declare(strict_types=1)",
+      "dates": "تاریخ والیاں strings کیتے DateTimeImmutable ورتو"
+    }
+  },
+  "fetch-to-curl": {
+    "name": "Fetch توں cURL",
+    "desc": "JavaScript دیاں fetch() کالاں کوں Bash، cmd.exe یا PowerShell کیتے curl کمانڈاں وچ بدلو۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹ",
+      "inputLabel": "JavaScript",
+      "shell": "Shell",
+      "multiline": "ہر سطر تے ہک آپشن",
+      "longFlags": "آپشناں دے لمبے ناں",
+      "location": "Redirects دے پچھوں ونڄو (-L)",
+      "compressed": "Compressed جواب منگو",
+      "silent": "خاموش (-sS)",
+      "noFetch": "کوئی fetch( کال نئیں لبھی۔ او کوڈ پیسٹ کرو جیہڑا fetch(url, options) کال کریندا ہووے۔",
+      "call": "کال {n}",
+      "psNote": "curl.exe ورتیا ڳیا اے تاں جو PowerShell اپݨا curl alias نہ چلاوے۔ Windows PowerShell 5.1 تے arguments دے اندر ݙوہرے quotes ہٹ سڳدے ہن؛ PowerShell 7.3 تے اوں توں بعد آلے انہاں کوں ویسے ای بھیجیندے ہن۔",
+      "note_unresolved": "{detail} چلݨ ویلے حساب تھیندا اے، ایں کیتے placeholder چھوڑیا ڳیا اے۔ چلاوݨ توں پہلے ایکوں بدلو۔",
+      "note_template": "Template expression {detail} حل نئیں تھی سڳیا تے جیویں لکھیا ہا، اونویں چھوڑ ݙتا ڳیا۔",
+      "note_credentials": "credentials: \"{detail}\" براؤزر دیاں cookies بھیجیندا اے۔ -b placeholder کوں اپݨیاں اصلی cookies نال بدلو۔",
+      "note_formFile": "فارم فیلڈ {detail} وچ فائل اے: @ path کوں ڈسک تے موجود فائل ول کرو۔",
+      "note_bodyUnknown": "Body ({detail}) کوڈ وچوں پڑھی نئیں ونڄ سڳی۔ کمانڈ وچ ڈیٹا چیک کرو۔",
+      "note_parse": "اے کال پڑھی نئیں ونڄ سڳی: {detail}",
+      "note_spread": "{detail} ہک اینجھی ویلیو توں spread تھیا اے جیہڑی کوڈ وچ کائنی۔ او headers ہتھ نال شامل کرو۔",
+      "note_mode": "mode: \"no-cors\" صرف براؤزراں وچ لاگو تھیندا اے؛ curl request عام طرح بھیجیندا اے۔"
+    }
+  },
+  "sql-to-jpa": {
+    "name": "SQL توں JPA Entities",
+    "desc": "CREATE TABLE statements کوں ids، columns تے relationships سمیت JPA entity کلاساں وچ بدلو۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹ",
+      "invalidSql": "SQL پڑھیا نئیں ونڄ سڳیا: {detail}",
+      "noTables": "کوئی CREATE TABLE statement نئیں لبھی۔ ہک یا ودھ CREATE TABLE statements پیسٹ کرو۔",
+      "singular": "واحد ناں (users توں User)",
+      "pkg": "Package",
+      "ns": "Persistence API",
+      "dates": "تاریخ دیاں types",
+      "relations": "Foreign keys کوں relationships وانگوں map کرو"
+    }
+  },
+  "sql-to-prisma": {
+    "name": "SQL توں Prisma Schema",
+    "desc": "CREATE TABLE statements کوں models، relations تے enums سمیت Prisma schema وچ بدلو۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹ",
+      "invalidSql": "SQL پڑھیا نئیں ونڄ سڳیا: {detail}",
+      "noTables": "کوئی CREATE TABLE statement نئیں لبھی۔ ہک یا ودھ CREATE TABLE statements پیسٹ کرو۔",
+      "singular": "واحد ناں (users توں User)",
+      "provider": "ڈیٹابیس",
+      "camelFields": "camelCase فیلڈاں (@map نال)",
+      "nativeTypes": "ڈیٹابیس دیاں اپݨیاں types (@db)",
+      "relations": "Relations بݨاؤ"
+    }
+  },
+  "sql-to-sqlalchemy": {
+    "name": "SQL توں SQLAlchemy ماڈل",
+    "desc": "CREATE TABLE statements توں SQLAlchemy ORM ماڈل بݨاؤ، 2.0 typed انداز یا پراݨے انداز وچ۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹ",
+      "invalidSql": "SQL پڑھیا نئیں ونڄ سڳیا: {detail}",
+      "noTables": "کوئی CREATE TABLE statement نئیں لبھی۔ ہک یا ودھ CREATE TABLE statements پیسٹ کرو۔",
+      "singular": "واحد ناں (users توں User)",
+      "style": "انداز",
+      "style20": "2.0 (Mapped)",
+      "style14": "پراݨا (Column)",
+      "relationships": "relationship() شامل کرو"
+    }
+  },
+  "sql-to-typescript": {
+    "name": "SQL توں TypeScript Types",
+    "desc": "CREATE TABLE statements توں TypeScript interfaces بݨاؤ، insert types تے enum unions نال۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "invalidSql": "SQL پڑھی نئیں ڳئی: {detail}",
+      "noTables": "کوئی CREATE TABLE statement نئیں لبھی۔ ہک یا ودھ CREATE TABLE statements پیسٹ کرو۔",
+      "singular": "واحد ناں (users توں User)",
+      "style": "Declaration",
+      "naming": "فیلڈ دے ناں",
+      "dates": "تاریخ آلے کالم",
+      "nullStyle": "Nullable کالم",
+      "insertTypes": "Insert types شامل کرو",
+      "exported": "Types export کرو"
+    }
+  },
+  "sql-to-go-struct": {
+    "name": "SQL توں Go Struct",
+    "desc": "CREATE TABLE statements کوں db، json تے GORM tags نال Go structs وچ بدلو۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "invalidSql": "SQL پڑھی نئیں ڳئی: {detail}",
+      "noTables": "کوئی CREATE TABLE statement نئیں لبھی۔ ہک یا ودھ CREATE TABLE statements پیسٹ کرو۔",
+      "singular": "واحد ناں (users توں User)",
+      "pkg": "Package",
+      "nulls": "Nullable کالم",
+      "json": "json tags شامل کرو",
+      "jsonCase": "JSON key دا case",
+      "gorm": "GORM tags شامل کرو"
+    }
+  },
+  "graphql-to-typescript": {
+    "name": "GraphQL توں TypeScript",
+    "desc": "GraphQL schema توں TypeScript types بݨاؤ: types، inputs، enums، unions تے field arguments۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "loading": "GraphQL parser لوڈ تھیندا پئے...",
+      "invalidSchema": "Schema پڑھیا نئیں ڳیا: {detail}",
+      "enums": "Enums",
+      "enumUnion": "String union",
+      "nullable": "Nullable فیلڈز",
+      "scalars": "Custom scalars (Name=type)",
+      "optionalNullable": "Nullable فیلڈز optional ہن (?)",
+      "args": "Argument types",
+      "typename": "__typename شامل کرو",
+      "readonly": "Readonly",
+      "exported": "Types export کرو"
+    }
+  },
+  "typescript-to-javascript": {
+    "name": "TypeScript توں JavaScript",
+    "desc": "TypeScript types ہٹاؤ تے TS یا TSX کوں اپݨے براؤزر وچ سادہ JavaScript وچ compile کرو۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "loading": "Compiler لوڈ تھیندا پئے...",
+      "jsxPreserve": "JSX رکھو",
+      "jsxAutomatic": "React automatic runtime",
+      "jsxClassic": "React.createElement",
+      "modules": "Modules",
+      "format": "آؤٹ پٹ فارمیٹ کرو (Prettier)",
+      "keepImports": "نہ ورتے ڳئے imports رکھو"
+    }
+  },
+  "css-to-tailwind": {
+    "name": "CSS توں Tailwind",
+    "desc": "CSS rules کوں Tailwind CSS utility classes وچ بدلو، hover، media queries تے ٻئے variants نال۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "output": "آؤٹ پٹ",
+      "classList": "Class lists",
+      "rootSize": "Root font size",
+      "arbitrary": "جتھاں پورا میل نہ ہووے اتھاں arbitrary values",
+      "nearest": "سبھ توں نیڑے آلا رنگ چݨو",
+      "unmatched": "{n} declarations دا Tailwind وچ کوئی میل نئیں لبھا:"
+    }
+  },
+  "tailwind-to-css": {
+    "name": "Tailwind توں CSS",
+    "desc": "Tailwind utility classes کوں اوں سادہ CSS وچ بدلو جیہڑی او بݨیندیاں ہن، variants تے breakpoints سمیت۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "inputLabel": "Tailwind classes یا HTML",
+      "mode": "آؤٹ پٹ",
+      "combined": "ہک rule",
+      "perClass": "ہر class دا ہک rule",
+      "selector": "Selector",
+      "colors": "رنگ",
+      "unknown": "{n} classes سُنڄاݨیاں نئیں ڳیاں:"
+    }
+  },
+  "css-to-js-object": {
+    "name": "CSS توں JS Object",
+    "desc": "CSS کوں React یا CSS-in-JS کیتے JavaScript style objects وچ بدلو، تے واپس وی۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "direction": "رخ",
+      "cssToJs": "CSS توں JS",
+      "jsToCss": "JS توں CSS",
+      "jsObject": "JS object",
+      "format": "فارمیٹ",
+      "jsLiteral": "JS object",
+      "quotes": "Quotes",
+      "pxToNumber": "px values کوں نمبراں وچ لکھو",
+      "nest": "Pseudo-classes کوں nest کرو (&:hover)",
+      "selector": "ہک object کیتے selector",
+      "addPx": "سادے نمبراں نال px لاؤ",
+      "notObject": "JavaScript object literal پیسٹ کرو، مثلاً { color: \"red\", padding: 8 }۔"
+    }
+  },
+  "scss-to-css": {
+    "name": "SCSS توں CSS",
+    "desc": "SCSS یا indented Sass کوں اپݨے براؤزر وچ سرکاری Dart Sass compiler نال CSS وچ compile کرو۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "loading": "Sass compiler لوڈ تھیندا پئے (چند MB دا ہک واری ڈاؤن لوڈ)...",
+      "noImports": "اتھاں ٻیاں فائلاں دے imports حل نئیں تھی سڳدے۔ امپورٹ تھیا کوڈ ایڈیٹر وچ پیسٹ کر ݙیوو۔",
+      "syntax": "Syntax",
+      "indented": "Indented (.sass)",
+      "style": "آؤٹ پٹ",
+      "expanded": "کھلا ہویا",
+      "compressed": "Minified",
+      "sourceMap": "Inline source map"
+    }
+  },
+  "less-to-css": {
+    "name": "LESS توں CSS",
+    "desc": "LESS stylesheets کوں اپݨے براؤزر وچ CSS وچ compile کرو، variables، mixins، guards تے functions نال۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "loading": "LESS compiler لوڈ تھیندا پئے...",
+      "noImports": "اتھاں ٻیاں فائلاں دے imports حل نئیں تھی سڳدے۔ امپورٹ تھیا کوڈ ایڈیٹر وچ پیسٹ کر ݙیوو۔",
+      "output": "آؤٹ پٹ",
+      "expanded": "کھلا ہویا",
+      "compressed": "Minified",
+      "math": "Math",
+      "mathParens": "تقسیم صرف قوسین وچ",
+      "mathAlways": "ہمیشہ حساب کرو",
+      "strictUnits": "سخت units"
+    }
+  },
+  "html-to-jsx": {
+    "name": "HTML توں JSX",
+    "desc": "HTML کوں React کیتے درست JSX وچ بدلو: className، style objects، self-closing tags تے ٻیا۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "empty": "بدلݨ کیتے کجھ نئیں۔ کجھ HTML پیسٹ کرو۔",
+      "wrap": "آؤٹ پٹ",
+      "wrapComponent": "React component",
+      "wrapNone": "صرف JSX",
+      "componentName": "Component دا ناں",
+      "indent": "Indent",
+      "spaces2": "2 spaces",
+      "spaces4": "4 spaces",
+      "tab": "Tab",
+      "quotes": "Quotes",
+      "doubleQuotes": "ݙوہرے",
+      "singleQuotes": "اکلے",
+      "selfClose": "خالی elements کوں self-close کرو",
+      "comments": "Comments رکھو",
+      "pxNum": "px values کوں نمبراں وچ لکھو"
+    }
+  },
+  "svg-to-jsx": {
+    "name": "SVG توں JSX",
+    "desc": "SVG markup کوں React component وچ بدلو، camelCase attributes، props spread تے currentColor نال۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "componentName": "Component دا ناں",
+      "exportStyle": "Export",
+      "spread": "Props کوں <svg> تے spread کرو",
+      "em": "سائز 1em (متن نال ودھدا گھٹدا)",
+      "currentColor": "currentColor ورتو",
+      "clean": "ایڈیٹر دا metadata ہٹاؤ",
+      "preview": "پیش منظر",
+      "noSvg": "کوئی <svg> element نئیں لبھا۔ SVG markup پیسٹ کرو۔"
+    }
+  },
+  "svg-to-react-native": {
+    "name": "SVG توں React Native",
+    "desc": "SVG markup کوں react-native-svg component وچ بدلو جیہڑا iOS تے Android کیتے تیار ہووے۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "componentName": "Component دا ناں",
+      "exportStyle": "Export",
+      "spread": "Props کوں <Svg> تے spread کرو",
+      "currentColor": "currentColor ورتو",
+      "clean": "ایڈیٹر دا metadata ہٹاؤ",
+      "preview": "پیش منظر",
+      "noSvg": "کوئی <svg> element نئیں لبھا۔ SVG markup پیسٹ کرو۔",
+      "droppedTags": "react-native-svg ایں کوں سپورٹ نئیں کریندا، ہٹا ݙتے ڳئے: {tags}",
+      "droppedClass": "class attributes ہٹا ݙتے ڳئے: React Native وچ CSS classes کائنی۔"
+    }
+  },
+  "openapi-to-typescript": {
+    "name": "OpenAPI توں TypeScript",
+    "desc": "OpenAPI 3 یا Swagger 2 spec توں TypeScript types تے مرضی نال typed fetch client بݨاؤ۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "inputLabel": "OpenAPI (JSON یا YAML)",
+      "invalidSpec": "Spec پڑھی نئیں ڳئی: {detail}",
+      "notOpenApi": "ایہ OpenAPI یا Swagger document نئیں لڳدا (openapi یا swagger field کائنی)۔",
+      "style": "Object types",
+      "enums": "Enums",
+      "enumUnion": "String union",
+      "dates": "Date-time فیلڈز",
+      "operations": "Operation types (params، body، response)",
+      "client": "Typed fetch client",
+      "readonly": "Readonly"
+    }
+  }
+}

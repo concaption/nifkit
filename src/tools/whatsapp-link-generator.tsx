@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { Check, CopyButton, DownloadButton, ErrorText, Output, Panel, PaneHeader, Segmented, download, fmt, type ToolProps } from "./kit";
 import { DIAL } from "./_social-2/dial";
+import { intlLocale } from "@/lib/i18n";
 
 /** Render chat formatting: *bold*, _italic_, ~strike~, ```mono```, `code`. Returns React nodes, never HTML. */
 function formatChat(s: string): ReactNode[] {
@@ -38,7 +39,7 @@ export default function WhatsappLinkGenerator({ t, c }: ToolProps) {
   const ta = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    setLocale(document.documentElement.lang || "en");
+    setLocale(intlLocale(document.documentElement.lang) || "en");
     // Guess the country from the browser's region, if it has one.
     const region = (navigator.language.split("-")[1] ?? "").toUpperCase();
     if (DIAL.some(([r]) => r === region)) setCc(region);

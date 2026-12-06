@@ -8,13 +8,14 @@ import { Spinner } from "@/components/ui/Spinner";
 import { cn } from "@/lib/utils";
 import { CopyButton, ErrorText, Stat, Stats, download, fmt, type ToolProps } from "./kit";
 import { nf, toCsv } from "./_finance/num";
+import { intlLocale } from "@/lib/i18n";
 
 const REGIONS = ["Africa", "Americas", "Antarctic", "Asia", "Europe", "Oceania"];
 
 function useNames() {
   return useMemo(() => {
     try {
-      const lang = typeof document !== "undefined" ? document.documentElement.lang || "en" : "en";
+      const lang = typeof document !== "undefined" ? intlLocale(document.documentElement.lang) || "en" : "en";
       const dn = new Intl.DisplayNames([lang, "en"], { type: "region" });
       const ln = new Intl.DisplayNames([lang, "en"], { type: "language" });
       const cn = new Intl.DisplayNames([lang, "en"], { type: "currency" });

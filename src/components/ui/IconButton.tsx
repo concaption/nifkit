@@ -10,8 +10,8 @@ export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   children: ReactNode
   /** `ghost` (default) is quiet until hover; `secondary` has a border and the card surface; `danger` turns red on hover. */
   variant?: 'ghost' | 'secondary' | 'danger'
-  /** sm 28px, md 36px; both grow to 44px on touch screens. */
-  size?: 'sm' | 'md'
+  /** sm 28px, md 36px (toolbars), lg 42px (beside a field: Input, Select, Button md); all grow to 44px on touch screens. */
+  size?: 'sm' | 'md' | 'lg'
   /** Pressed / selected state for toggles (sets aria-pressed). */
   active?: boolean
 }
@@ -41,7 +41,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       className={cn(
         'inline-grid flex-shrink-0 place-items-center rounded-xl transition-[background-color,color,border-color,transform] duration-150',
         'focus-visible:outline-none focus-visible:shadow-focus active:scale-[0.96] disabled:pointer-events-none disabled:opacity-50',
-        size === 'sm' ? 'h-7 w-7 rounded-lg [&_svg]:h-4 [&_svg]:w-4' : 'h-9 w-9 [&_svg]:h-[18px] [&_svg]:w-[18px]',
+        size === 'sm' ? 'h-7 w-7 rounded-lg [&_svg]:h-4 [&_svg]:w-4' : size === 'lg' ? 'h-[42px] w-[42px] [&_svg]:h-[18px] [&_svg]:w-[18px]' : 'h-9 w-9 [&_svg]:h-[18px] [&_svg]:w-[18px]',
         'touch:h-11 touch:w-11',
         VARIANTS[variant],
         active && 'bg-surface-elevated text-text-primary',

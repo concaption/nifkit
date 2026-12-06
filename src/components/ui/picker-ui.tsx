@@ -32,6 +32,10 @@ export const PICKER_EN = {
   second: "Second",
   am: "AM",
   pm: "PM",
+  // Shared by Select and SearchInput (2026-12-06). Missing in a locale file falls back to these.
+  noMatches: "No matches",
+  noOptions: "No options",
+  clearSearch: "Clear search",
   preset: {
     today: "Today",
     yesterday: "Yesterday",

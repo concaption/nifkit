@@ -21,7 +21,7 @@ export default function FlashcardsWidget({ ui, locale, compact }: { ui: Ui; loca
       <Label
         icon={<Layers size={13} aria-hidden="true" />}
         action={
-          <Link href={`/${locale}/flashcards/`} className={ACTION}>
+          <Link prefetch={false} href={`/${locale}/flashcards/`} className={ACTION}>
             {s.open}
           </Link>
         }

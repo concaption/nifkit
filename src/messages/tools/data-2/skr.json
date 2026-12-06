@@ -1,0 +1,327 @@
+{
+  "json-to-yaml": {
+    "name": "JSON کنوں YAML",
+    "desc": "JSON کوں صاف تے پڑھݨ آلی YAML وچ بدلو، انڈینٹیشن تے کوٹس آپݨی مرضی نال چُݨو۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ورت کے ݙیکھو",
+      "invalidJson": "لائن {line}، کالم {col} تے JSON غلط ہے",
+      "indent": "انڈینٹیشن",
+      "spaces": "سپیس",
+      "quotes": "سٹرنگ کوٹس",
+      "quotesAuto": "صرف لوڑ ویلے",
+      "quotesSingle": "ہمیشہ 'سنگل'",
+      "quotesDouble": "ہمیشہ \"ڈبل\"",
+      "sortKeys": "کیز ترتیب نال رکھو",
+      "flow": "کلیکشنز",
+      "flowBlock": "ہر جاہ بلاک سٹائل",
+      "flowDeep": "2 لیول تلے ان لائن",
+      "flowNested": "1 لیول تلے ان لائن",
+      "wrap": "لمبیاں سٹرنگاں 80 کالماں تے اڳلی لائن وچ گھنو",
+      "docs": "ٹاپ لیول ایرے کوں وکھرے ڈاکومنٹ بݨاؤ (---)"
+    }
+  },
+  "json-to-xml": {
+    "name": "JSON کنوں XML",
+    "desc": "JSON کوں ٹھیک بݨی ہوئی XML وچ بدلو، ایٹریبیوٹ، آپݨا روٹ ایلیمنٹ تے ایرے سنبھالݨ دا طریقہ تہاݙے ہتھ وچ۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ورت کے ݙیکھو",
+      "invalidJson": "لائن {line}، کالم {col} تے JSON غلط ہے",
+      "root": "روٹ ایلیمنٹ",
+      "rootAuto": "آپݨے آپ",
+      "arrays": "ایرے",
+      "arraysRepeat": "ایلیمنٹ ولا ولا لکھو",
+      "arraysWrap": "آئٹمز کوں ایلیمنٹ وچ لپیٹو",
+      "indent": "انڈینٹیشن",
+      "spaces": "سپیس",
+      "tab": "ٹیب",
+      "minify": "منیفائی",
+      "declaration": "XML ڈیکلیریشن",
+      "itemName": "ایرے آئٹم دا ناں",
+      "attrPrefix": "ایٹریبیوٹ پریفکس",
+      "attrPrefixNone": "کوئی نئیں (ایٹریبیوٹ کائنی)",
+      "textKey": "ٹیکسٹ کی",
+      "cdata": "< > & آلے ٹیکسٹ کیتے CDATA ورتو"
+    }
+  },
+  "xml-to-json": {
+    "name": "XML کنوں JSON",
+    "desc": "XML کوں JSON وچ بدلو، ایٹریبیوٹ، دہرائے ایلیمنٹ تے ٹیکسٹ بالکل اوویں رکھو جیویں تساں چاہو۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ورت کے ݙیکھو",
+      "indent": "انڈینٹیشن",
+      "spaces": "سپیس",
+      "tab": "ٹیب",
+      "minify": "منیفائی",
+      "attrPrefix": "ایٹریبیوٹ پریفکس",
+      "attrPrefixNone": "کوئی نئیں (رلا ݙیو)",
+      "textKey": "ٹیکسٹ کی",
+      "keepAttrs": "ایٹریبیوٹ رکھو",
+      "detectTypes": "نمبر تے بولین پچھاݨو",
+      "alwaysArray": "ہمیشہ ایرے ورتو",
+      "stripNs": "نیم سپیس ہٹاؤ",
+      "trimText": "ٹیکسٹ ٹرم کرو",
+      "keepComments": "کمنٹس رکھو",
+      "invalidXml": "XML غلط ہے",
+      "invalidXmlAt": "لائن {line}، کالم {col} تے XML غلط ہے"
+    }
+  },
+  "json-to-toml": {
+    "name": "JSON کنوں TOML",
+    "desc": "JSON کوں ٹھیک ٹیبلاں تے ٹیبلاں دے ایریاں آلی TOML کنفیگ فائل وچ بدلو۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ورت کے ݙیکھو",
+      "invalidJson": "لائن {line}، کالم {col} تے JSON غلط ہے",
+      "sortKeys": "کیز ترتیب نال رکھو",
+      "nulls": "Null ویلیوز",
+      "nullsDrop": "چھوڑ ݙیو (TOML وچ null کائنی)",
+      "nullsEmpty": "خالی سٹرنگ لکھو",
+      "rootKey": "ٹاپ لیول ایرے کیتے کی",
+      "invalidYaml": "YAML پڑھی نئیں ونڄ سڳی",
+      "invalidToml": "TOML پڑھی نئیں ونڄ سڳی",
+      "wrappedRoot": "TOML کوں اُتے ہک ٹیبل چاہیدا ہے، ایں کیتے ویلیو \"{key}\" تلے رکھ ݙتی ڳئی۔",
+      "nullsDropped": "{n} null ویلیوز چھوڑ ݙتیاں ڳیاں۔",
+      "nullsEmptied": "{n} null ویلیوز خالی سٹرنگ بݨا کے لکھیاں ڳیاں۔"
+    }
+  },
+  "toml-to-json": {
+    "name": "TOML کنوں JSON",
+    "desc": "TOML فائل (Cargo.toml، pyproject.toml، کنفیگ فائلاں) پڑھو تے اوہو ڈیٹا JSON وچ گھنو۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ورت کے ݙیکھو",
+      "indent": "انڈینٹیشن",
+      "spaces": "سپیس",
+      "tab": "ٹیب",
+      "minify": "منیفائی",
+      "sortKeys": "کیز ترتیب نال رکھو",
+      "invalidToml": "TOML پڑھی نئیں ونڄ سڳی"
+    }
+  },
+  "yaml-to-toml": {
+    "name": "YAML کنوں TOML",
+    "desc": "YAML کنفیگریشن کوں TOML وچ بدلو، null ویلیوز اوویں سنبھالیاں ویسن جیویں TOML کوں لوڑ ہے۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ورت کے ݙیکھو",
+      "sortKeys": "کیز ترتیب نال رکھو",
+      "nulls": "Null ویلیوز",
+      "nullsDrop": "چھوڑ ݙیو (TOML وچ null کائنی)",
+      "nullsEmpty": "خالی سٹرنگ لکھو",
+      "rootKey": "ٹاپ لیول ایرے کیتے کی",
+      "invalidYaml": "YAML پڑھی نئیں ونڄ سڳی",
+      "invalidToml": "TOML پڑھی نئیں ونڄ سڳی",
+      "wrappedRoot": "TOML کوں اُتے ہک ٹیبل چاہیدا ہے، ایں کیتے ویلیو \"{key}\" تلے رکھ ݙتی ڳئی۔",
+      "nullsDropped": "{n} null ویلیوز چھوڑ ݙتیاں ڳیاں۔",
+      "nullsEmptied": "{n} null ویلیوز خالی سٹرنگ بݨا کے لکھیاں ڳیاں۔"
+    }
+  },
+  "toml-to-yaml": {
+    "name": "TOML کنوں YAML",
+    "desc": "TOML فائل کوں YAML وچ بدلو، ٹیبل، ایرے تے تاریخاں قائم رہسن۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ورت کے ݙیکھو",
+      "indent": "انڈینٹیشن",
+      "spaces": "سپیس",
+      "sortKeys": "کیز ترتیب نال رکھو",
+      "invalidToml": "TOML پڑھی نئیں ونڄ سڳی"
+    }
+  },
+  "xml-to-yaml": {
+    "name": "XML کنوں YAML",
+    "desc": "XML ڈاکومنٹس کوں پڑھݨ آلی YAML وچ بدلو، ایٹریبیوٹ تے دہرائے ایلیمنٹ تہاݙے قابو وچ۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ورت کے ݙیکھو",
+      "indent": "انڈینٹیشن",
+      "spaces": "سپیس",
+      "attrPrefix": "ایٹریبیوٹ پریفکس",
+      "attrPrefixNone": "کوئی نئیں (رلا ݙیو)",
+      "textKey": "ٹیکسٹ کی",
+      "keepAttrs": "ایٹریبیوٹ رکھو",
+      "detectTypes": "نمبر تے بولین پچھاݨو",
+      "alwaysArray": "ہمیشہ ایرے ورتو",
+      "stripNs": "نیم سپیس ہٹاؤ",
+      "trimText": "ٹیکسٹ ٹرم کرو",
+      "keepComments": "کمنٹس رکھو",
+      "invalidXml": "XML غلط ہے",
+      "invalidXmlAt": "لائن {line}، کالم {col} تے XML غلط ہے"
+    }
+  },
+  "json-to-excel": {
+    "name": "JSON کنوں Excel",
+    "desc": "JSON ایرے کوں Excel سپریڈشیٹ وچ بدلو، اندرلے فیلڈ کالم بݨسن تے ہر ایرے دی وکھری شیٹ۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ورت کے ݙیکھو",
+      "invalidJson": "لائن {line}، کالم {col} تے JSON غلط ہے",
+      "format": "فائل فارمیٹ",
+      "autoWidth": "کالماں دی چوڑائی فٹ کرو",
+      "preview": "جھلک",
+      "sheetsCount": "{n} شیٹاں",
+      "rowsCols": "{rows} قطاراں، {cols} کالم",
+      "downloadFile": "{ext} ڈاؤن لوڈ کرو",
+      "rowsShown": "{total} وچوں {shown} قطاراں ݙکھائیاں ڳیاں ہن",
+      "sheetName": "شیٹ دا ناں",
+      "nested": "اندرلیاں ویلیوز",
+      "nestedFlatten": "ڈاٹ آلے کالماں وچ فلیٹ کرو",
+      "nestedJson": "JSON ٹیکسٹ رہݨ ݙیو",
+      "sheetPerKey": "آبجیکٹ دے {n} ایریاں وچوں ہر ہک کیتے وکھری شیٹ بݨائی ڳئی۔",
+      "needArray": "آبجیکٹس دا JSON ایرے پیسٹ کرو، یا اینجھا آبجیکٹ جیندیاں ویلیوز ایرے ہووݨ۔"
+    }
+  },
+  "excel-to-json": {
+    "name": "Excel کنوں JSON",
+    "desc": "Excel، ODS یا Numbers شیٹاں کوں JSON وچ بدلو، ہر شیٹ کیتے قطاراں دا ہک ایرے۔",
+    "t": {
+      "dropHint": "Excel .xlsx، .xls، OpenDocument .ods یا Numbers فائلاں",
+      "readError": "ایہ ورک بک پڑھی نئیں ونڄ سڳی",
+      "formatted": "ݙسدیاں ویلیوز ورتو (فارمیٹنگ)",
+      "hiddenSheets": "لُکیاں شیٹاں وی شامل کرو",
+      "indent": "انڈینٹیشن",
+      "spaces": "سپیس",
+      "tab": "ٹیب",
+      "minify": "منیفائی",
+      "sheet": "شیٹ",
+      "allSheets": "ساریاں شیٹاں (ناں دے حساب نال)",
+      "shape": "قطاراں دی شکل",
+      "shapeObjects": "آبجیکٹس (پہلی قطار = کیز)",
+      "shapeArrays": "سیلاں دے ایرے",
+      "emptyCells": "خالی سیل",
+      "emptyNull": "null",
+      "emptyOmit": "کی چھوڑ ݙیو",
+      "sheets": "شیٹاں",
+      "rows": "قطاراں",
+      "jsonSize": "JSON دا سائز"
+    }
+  },
+  "csv-to-excel": {
+    "name": "CSV کنوں Excel",
+    "desc": "CSV فائل کوں Excel سپریڈشیٹ وچ بدلو، اصلی نمبر، تاریخاں تے ہیڈر قطار تے فلٹر نال۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ورت کے ݙیکھو",
+      "format": "فائل فارمیٹ",
+      "autoWidth": "کالماں دی چوڑائی فٹ کرو",
+      "preview": "جھلک",
+      "sheetsCount": "{n} شیٹاں",
+      "rowsCols": "{rows} قطاراں، {cols} کالم",
+      "downloadFile": "{ext} ڈاؤن لوڈ کرو",
+      "rowsShown": "{total} وچوں {shown} قطاراں ݙکھائیاں ڳیاں ہن",
+      "sheetName": "شیٹ دا ناں",
+      "delimiter": "ڈیلیمیٹر",
+      "auto": "آپݨے آپ پچھاݨو",
+      "tab": "ٹیب",
+      "hasHeader": "پہلی قطار ہیڈر ہے",
+      "detectTypes": "نمبر تے بولین پچھاݨو",
+      "detectDates": "ISO تاریخاں پچھاݨو"
+    }
+  },
+  "excel-to-csv": {
+    "name": "Excel کنوں CSV",
+    "desc": "Excel ورک بک دی ہر شیٹ کوں وکھری CSV فائل بݨا کے ایکسپورٹ کرو، یا ساریاں ہک zip وچ۔",
+    "t": {
+      "dropHint": "Excel .xlsx، .xls، OpenDocument .ods یا Numbers فائلاں",
+      "readError": "ایہ ورک بک پڑھی نئیں ونڄ سڳی",
+      "formatted": "ݙسدیاں ویلیوز ورتو (فارمیٹنگ)",
+      "hiddenSheets": "لُکیاں شیٹاں وی شامل کرو",
+      "delimiter": "ڈیلیمیٹر",
+      "tab": "ٹیب",
+      "lineEndings": "لائن اینڈنگز",
+      "bom": "BOM شامل کرو (Windows تے Excel کیتے)",
+      "sheetsCount": "{n} شیٹاں",
+      "rowsCount": "{n} قطاراں",
+      "emptySheet": "ایہ شیٹ خالی ہے۔",
+      "rowsShown": "{total} وچوں {shown} قطاراں ݙکھائیاں ڳیاں ہن"
+    }
+  },
+  "csv-to-markdown": {
+    "name": "CSV کنوں Markdown ٹیبل",
+    "desc": "CSV کوں READMEs، ڈاکس تے GitHub کمنٹس کیتے سوہݨی سدھی Markdown ٹیبل وچ بدلو۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ورت کے ݙیکھو",
+      "align": "الائنمنٹ",
+      "alignAuto": "آٹو (نمبر سڄے پاسے)",
+      "alignNone": "ڈیفالٹ",
+      "alignLeft": "کھٻے",
+      "alignCenter": "وچکار",
+      "alignRight": "سڄے",
+      "pretty": "کالم برابر کرو",
+      "boldHeader": "ہیڈر بولڈ",
+      "preview": "جھلک",
+      "rowsShown": "{total} وچوں {shown} قطاراں ݙکھائیاں ڳیاں ہن",
+      "rowsCols": "{rows} قطاراں، {cols} کالم",
+      "delimiter": "ڈیلیمیٹر",
+      "auto": "آپݨے آپ پچھاݨو",
+      "tab": "ٹیب",
+      "hasHeader": "پہلی قطار ہیڈر ہے",
+      "column": "کالم"
+    }
+  },
+  "json-to-markdown-table": {
+    "name": "JSON کنوں Markdown ٹیبل",
+    "desc": "آبجیکٹس دے JSON ایرے کوں Markdown ٹیبل وچ بدلو، اندرلے فیلڈ کالم بݨسن۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ورت کے ݙیکھو",
+      "invalidJson": "لائن {line}، کالم {col} تے JSON غلط ہے",
+      "align": "الائنمنٹ",
+      "alignAuto": "آٹو (نمبر سڄے پاسے)",
+      "alignNone": "ڈیفالٹ",
+      "alignLeft": "کھٻے",
+      "alignCenter": "وچکار",
+      "alignRight": "سڄے",
+      "pretty": "کالم برابر کرو",
+      "boldHeader": "ہیڈر بولڈ",
+      "preview": "جھلک",
+      "rowsShown": "{total} وچوں {shown} قطاراں ݙکھائیاں ڳیاں ہن",
+      "rowsCols": "{rows} قطاراں، {cols} کالم",
+      "nested": "اندرلیاں ویلیوز",
+      "nestedFlatten": "ڈاٹ آلے کالماں وچ فلیٹ کرو",
+      "nestedJson": "JSON ٹیکسٹ رہݨ ݙیو",
+      "key": "کی",
+      "value": "ویلیو",
+      "needArray": "آبجیکٹس دا JSON ایرے، ایریاں دا ایرے، یا ہک آبجیکٹ پیسٹ کرو۔"
+    }
+  },
+  "jsonl-to-json": {
+    "name": "JSON Lines کنوں JSON",
+    "desc": "NDJSON یا JSON Lines کوں ہک JSON ایرے وچ بدلو، تے ٹھیک ٹھیک ݙیکھو جو کیہڑیاں لائناں ٹٹیاں ہوئیاں ہن۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ورت کے ݙیکھو",
+      "indent": "انڈینٹیشن",
+      "spaces": "سپیس",
+      "tab": "ٹیب",
+      "minify": "منیفائی",
+      "wrap": "آؤٹ پٹ",
+      "wrapNone": "سادہ ایرے [...]",
+      "skipBad": "ٹٹیاں لائناں چھوڑ ݙیو",
+      "badLine": "لائن {line}: {msg}",
+      "records": "ریکارڈ",
+      "invalid": "ٹٹیاں لائناں",
+      "blank": "خالی لائناں"
+    }
+  },
+  "json-to-jsonl": {
+    "name": "JSON کوں JSON Lines وچ بدلو",
+    "desc": "JSON array کوں NDJSON / JSON Lines وچ ونڈو، ہر لائن تے ہک مختصر ریکارڈ۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "ہک مثال ازماؤ",
+      "invalidJson": "لائن {line}، کالم {col} تے غلط JSON",
+      "arrayKey": "ونڈݨ آلا array",
+      "sortKeys": "keys ترتیب ݙیوو",
+      "ascii": "non-ASCII کوں escape کرو",
+      "crlf": "Windows لائن اینڈنگ (CRLF)",
+      "usedKey": "\"{key}\" array کوں ونڈیا ڳیا ({n} ریکارڈ)۔",
+      "lines": "لائناں",
+      "longest": "سب توں لمی لائن (اکھر)"
+    }
+  }
+}

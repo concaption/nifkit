@@ -10,6 +10,7 @@ import { AiStatus, JobProgress } from "./_ai-writing/AiStatus";
 import { detectOffline, langName } from "./_ai-writing/detect";
 import { MULTI_LANG } from "./_ai-writing/samples";
 import { TextInput } from "./_ai-writing/TextInput";
+import { intlLocale } from "@/lib/i18n";
 
 // Languages Chrome's on-device Translator offers (BCP 47).
 const LANGS = ["en", "ar", "bg", "bn", "cs", "da", "de", "el", "es", "fi", "fr", "he", "hi", "hr", "hu", "id", "it", "ja", "kn", "ko", "lt", "mr", "nl", "no", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "ta", "te", "th", "tr", "uk", "vi", "zh", "zh-Hant"];
@@ -17,7 +18,7 @@ const ALIAS: Record<string, string> = { nb: "no", nn: "no", iw: "he", "zh-Hans":
 const norm = (l: string) => ALIAS[l] ?? l;
 
 function defaultTarget() {
-  const l = typeof document !== "undefined" ? document.documentElement.lang.slice(0, 2) : "en";
+  const l = typeof document !== "undefined" ? intlLocale(document.documentElement.lang).slice(0, 2) : "en";
   return LANGS.includes(l) && l !== "es" ? l : "en";
 }
 

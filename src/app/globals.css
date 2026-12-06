@@ -2,6 +2,8 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant touch (@media (pointer: coarse));
+@custom-variant rtl (&:where(:dir(rtl)));
+@custom-variant ltr (&:where(:dir(ltr)));
 
 /* Design tokens copied from FoxReach (frontend/app/globals.css), renamed
    --color-* to --fx-* so they don't collide with Tailwind v4's theme names.
@@ -42,6 +44,8 @@
   --fx-info-muted-foreground: 42 62 78;
   --fx-border-hover: 204 204 204;
   --fx-border-strong: 153 153 153;
+  /* Favourite stars and sun glyphs (amber); `text-star` / `fill-star`. */
+  --fx-star: 245 158 11;
   /* Style tokens (overridden per [data-style] / [data-font] at the end of this file). */
   --fx-script-fonts: "Noto Sans Arabic", "Noto Nastaliq Urdu", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Kannada", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "PingFang SC", "Hiragino Sans", "Microsoft YaHei";
   --fx-stack-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans", var(--fx-script-fonts), sans-serif;
@@ -103,6 +107,7 @@
   --fx-shadow-overlay: 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 28px -4px rgb(0 0 0 / 0.60), 0 30px 60px -14px rgb(0 0 0 / 0.70);
   --fx-shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 0 0 1px rgb(194 65 12 / 0.9), 0 1px 2px rgb(0 0 0 / 0.40), 0 3px 10px -2px rgb(var(--fx-brand-primary) / 0.35);
   --fx-shadow-focus: 0 0 0 3px rgb(var(--fx-brand-primary) / 0.30);
+  --fx-star: 251 191 36;
   color-scheme: dark;
 }
 
@@ -143,6 +148,7 @@
   --color-semantic-warning-muted: rgb(var(--fx-warning-muted));
   --color-semantic-warning-muted-foreground: rgb(var(--fx-warning-muted-foreground));
   --color-brand-accent: rgb(var(--fx-brand-primary));
+  --color-star: rgb(var(--fx-star));
   --color-border: rgb(var(--fx-brand-black) / var(--fx-border-alpha));
   --shadow-xs: var(--fx-shadow-xs);
   --shadow-card: var(--fx-shadow-card);
@@ -201,11 +207,18 @@ body {
 @utility label {
   @apply mb-1.5 block text-sm font-medium text-text-primary;
 }
+/* Same 42 px as Input / Select / NumberField (44 on touch), so it lines up in a field row. The swatch
+   radius follows the style theme: the control's corner minus its 4 px inset. */
 @utility color-input {
-  @apply h-10 cursor-pointer rounded-xl border border-border bg-surface-card p-1 shadow-xs hover:border-border-hover;
+  @apply h-[42px] cursor-pointer rounded-xl border border-border bg-surface-card p-1 shadow-xs hover:border-border-hover;
+  @media (pointer: coarse) { height: 2.75rem; }
   &::-webkit-color-swatch-wrapper { padding: 0; }
-  &::-webkit-color-swatch { border: 0; border-radius: 8px; }
-  &::-moz-color-swatch { border: 0; border-radius: 8px; }
+  &::-webkit-color-swatch { border: 0; border-radius: max(0px, calc(var(--fx-radius-xl) - 4px)); }
+  &::-moz-color-swatch { border: 0; border-radius: max(0px, calc(var(--fx-radius-xl) - 4px)); }
+}
+/* Inset panel inside a .panel (options group, preview box, sub-result). */
+@utility subpanel {
+  @apply rounded-xl border border-border bg-surface-section p-3;
 }
 
 /* Colour themes. Orange (FoxReach) is the default; [data-palette] swaps only
@@ -528,12 +541,104 @@ body:has([data-workspace]) .zen-main {
 :root[data-style="sharp"] .home-hero-bg { background: none; }
 
 /* Start page card looks, set per mode on the page wrapper (data-cards, data-radius). Unlayered, so they beat the utilities. */
-[data-cards="glass"] .start-card { background-color: rgb(var(--fx-surface-card) / 0.55); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); border-color: rgb(var(--fx-surface-card) / 0.5); }
+[data-cards="glass"] .start-card { background-color: rgb(var(--fx-surface-card) / 0.62); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border-color: rgb(255 255 255 / 0.65); box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 10px 30px -14px rgb(0 0 0 / 0.14); }
+.dark [data-cards="glass"] .start-card { background-color: rgb(var(--fx-surface-card) / 0.5); border-color: rgb(255 255 255 / 0.08); box-shadow: 0 10px 30px -14px rgb(0 0 0 / 0.5); }
 [data-cards="outline"] .start-card { background-color: transparent; box-shadow: none; }
 [data-cards="bare"] .start-card:not(.start-field) { background-color: transparent; border-color: transparent; box-shadow: none; }
 [data-radius="sharp"] .start-card { border-radius: 0.375rem; }
 [data-radius="round"] .start-card { border-radius: 1.75rem; }
 [data-radius="sharp"] .start-cell-frame { border-radius: 0.5rem; }
+/* Start page backgrounds (fixed layer behind the page, and the swatches in Customize). Built from the accent colour,
+   plus a "cool" partner hue (the accent turned about 200 degrees) where the browser supports relative colours.
+   Each colourful rule is written twice: a plain fallback, then the color-mix() version that older browsers skip. */
+.start-bg { --start-a: rgb(var(--fx-brand-primary)); --start-b: rgb(var(--fx-brand-primary-hover)); --start-cool: rgb(var(--fx-brand-primary-strong)); background-color: rgb(var(--fx-surface-page)); }
+@supports (color: oklch(from red l c h)) {
+  .start-bg { --start-cool: oklch(from rgb(var(--fx-brand-primary)) l c calc(h + 200)); }
+}
+.start-bg-plain { background: rgb(var(--fx-surface-page)); }
+.start-bg-gradient {
+  background: radial-gradient(60% 50% at 8% 0%, rgb(var(--fx-brand-primary) / 0.2), transparent 70%), radial-gradient(60% 55% at 92% 100%, rgb(var(--fx-brand-primary) / 0.12), transparent 70%), rgb(var(--fx-surface-page));
+  background:
+    radial-gradient(55% 45% at 6% 0%, color-mix(in oklab, var(--start-a) 24%, transparent), transparent 70%),
+    radial-gradient(45% 40% at 100% 8%, color-mix(in oklab, var(--start-cool) 14%, transparent), transparent 70%),
+    radial-gradient(60% 50% at 92% 100%, color-mix(in oklab, var(--start-b) 16%, transparent), transparent 70%),
+    radial-gradient(45% 45% at 0% 92%, color-mix(in oklab, var(--start-cool) 10%, transparent), transparent 70%),
+    rgb(var(--fx-surface-page));
+}
+.dark .start-bg-gradient {
+  background:
+    radial-gradient(55% 45% at 6% 0%, color-mix(in oklab, var(--start-a) 20%, transparent), transparent 70%),
+    radial-gradient(45% 40% at 100% 8%, color-mix(in oklab, var(--start-cool) 16%, transparent), transparent 70%),
+    radial-gradient(60% 50% at 92% 100%, color-mix(in oklab, var(--start-cool) 12%, transparent), transparent 70%),
+    radial-gradient(45% 45% at 0% 92%, color-mix(in oklab, var(--start-a) 10%, transparent), transparent 70%),
+    rgb(var(--fx-surface-page));
+}
+.start-bg-aurora {
+  background: radial-gradient(40% 35% at 20% 25%, rgb(var(--fx-brand-primary) / 0.26), transparent 70%), radial-gradient(45% 40% at 45% 80%, rgb(var(--fx-brand-primary-strong) / 0.2), transparent 70%);
+  background:
+    radial-gradient(40% 35% at 20% 25%, color-mix(in oklab, var(--start-a) 30%, transparent), transparent 70%),
+    radial-gradient(35% 40% at 80% 30%, color-mix(in oklab, var(--start-cool) 26%, transparent), transparent 70%),
+    radial-gradient(45% 40% at 45% 80%, color-mix(in oklab, var(--start-b) 22%, transparent), transparent 70%),
+    radial-gradient(30% 30% at 88% 88%, color-mix(in oklab, var(--start-cool) 20%, transparent), transparent 70%);
+}
+.dark .start-bg-aurora {
+  background:
+    radial-gradient(40% 35% at 20% 25%, color-mix(in oklab, var(--start-a) 22%, transparent), transparent 70%),
+    radial-gradient(35% 40% at 80% 30%, color-mix(in oklab, var(--start-cool) 26%, transparent), transparent 70%),
+    radial-gradient(45% 40% at 45% 80%, color-mix(in oklab, var(--start-cool) 18%, transparent), transparent 70%),
+    radial-gradient(30% 30% at 88% 88%, color-mix(in oklab, var(--start-a) 16%, transparent), transparent 70%);
+}
+/* Soft pastel mesh with fixed hues (does not follow the accent). */
+.start-bg-mesh {
+  background:
+    radial-gradient(50% 50% at 0% 0%, rgb(255 205 178 / 0.75), transparent 70%),
+    radial-gradient(45% 50% at 100% 0%, rgb(203 196 255 / 0.7), transparent 70%),
+    radial-gradient(50% 50% at 100% 100%, rgb(176 232 219 / 0.7), transparent 70%),
+    radial-gradient(50% 50% at 0% 100%, rgb(186 222 255 / 0.7), transparent 70%),
+    rgb(var(--fx-surface-page));
+}
+.dark .start-bg-mesh {
+  background:
+    radial-gradient(50% 50% at 0% 0%, rgb(154 72 40 / 0.4), transparent 70%),
+    radial-gradient(45% 50% at 100% 0%, rgb(76 62 160 / 0.45), transparent 70%),
+    radial-gradient(50% 50% at 100% 100%, rgb(22 110 96 / 0.4), transparent 70%),
+    radial-gradient(50% 50% at 0% 100%, rgb(30 80 150 / 0.4), transparent 70%),
+    rgb(var(--fx-surface-page));
+}
+/* Dusk: always dark (deep indigo to rose), so text on it uses the light "over an image" treatment. */
+.start-bg-dusk {
+  background:
+    radial-gradient(70% 45% at 50% 110%, rgb(251 146 60 / 0.55), transparent 70%),
+    radial-gradient(60% 50% at 85% 75%, rgb(219 39 119 / 0.45), transparent 70%),
+    radial-gradient(60% 55% at 10% 20%, rgb(79 70 229 / 0.45), transparent 70%),
+    linear-gradient(180deg, rgb(17 16 48), rgb(46 22 82) 55%, rgb(92 30 84));
+}
+/* Dot grid on the page colour, with a faint accent wash at the top. */
+.start-bg-dots {
+  background:
+    radial-gradient(70% 40% at 50% 0%, rgb(var(--fx-brand-primary) / 0.08), transparent 70%),
+    radial-gradient(rgb(var(--fx-text-primary) / 0.11) 1px, transparent 1.4px) 0 0 / 22px 22px,
+    rgb(var(--fx-surface-page));
+}
+.start-bg-night { background: radial-gradient(80% 60% at 50% 0%, rgb(60 22 8 / 0.55), transparent 70%), rgb(10 7 6); }
+
+/* Start page first paint: theme-script.ts paints the last background straight onto <html> (from "nifkit:start-paint")
+   before any JS runs, so a new tab never flashes the plain page colour. The body steps aside until the real layer mounts. */
+html[data-start-paint] body { background: transparent; }
+/* Start page effect canvas (modes/Effects.tsx) sits behind the content, so the body must not paint over it. */
+html[data-start-fx] body { background: transparent; }
+
+/* Start page: header controls fade after a few seconds without the pointer (see StartPage), and widget header
+   actions show on hover or focus. Pointer devices only; touch keeps everything visible. */
+@media (hover: hover) and (pointer: fine) {
+  .start-chrome { transition: opacity 0.6s ease; }
+  .start-chrome[data-idle]:not(:hover):not(:focus-within) { opacity: 0; }
+  .start-reveal { transition: opacity 0.2s ease; }
+  .start-cell:not(:hover):not(:focus-within) .start-reveal { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .start-chrome, .start-reveal { transition: none; }
+}
 @media (prefers-reduced-transparency: reduce) {
   [data-cards="glass"] .start-card { background-color: rgb(var(--fx-surface-card)); backdrop-filter: none; }
 }

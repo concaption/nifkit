@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef, type Ref } from 'react'
 import { Search, X } from '@/components/icons'
 import { cn } from '@/lib/utils'
+import { usePickerUi } from './picker-ui'
 
 interface SearchInputProps {
  value?: string
@@ -10,13 +11,15 @@ interface SearchInputProps {
  placeholder?: string
  debounceMs?: number
  className?: string
- /** sm: 32px, 13px text, for toolbars inside cards (Templates, Inbox, sheets). */
+ /** md: 42px field (matches Input). sm: 32px, 13px text, for toolbars inside cards (Templates, Inbox, sheets). */
  size?: 'md' | 'sm'
  /** Accessible name; the placeholder when not given. */
  ariaLabel?: string
  /** For keyboard shortcuts that focus the box (the Inbox's "/"). */
  inputRef?: Ref<HTMLInputElement>
  autoFocus?: boolean
+ /** Name of the clear (x) button. Defaults to the locale's `ui.picker.clearSearch`. */
+ clearLabel?: string
 }
 
 /**
@@ -34,7 +37,9 @@ export function SearchInput({
  ariaLabel,
  inputRef,
  autoFocus,
+ clearLabel,
 }: SearchInputProps) {
+ const { t } = usePickerUi()
  const [internalValue, setInternalValue] = useState(controlledValue ?? '')
  const isInitialMount = useRef(true)
  // The latest handler, so a parent passing a new function each render (an
@@ -71,7 +76,7 @@ export function SearchInput({
  const sm = size === 'sm'
  return (
  <div className={cn('relative', className)}>
- <Search className={cn('absolute top-1/2 -translate-y-1/2 text-text-muted pointer-events-none', sm ? 'left-2.5 w-3.5 h-3.5' : 'left-3 w-4 h-4')} aria-hidden="true" />
+ <Search className={cn('absolute top-1/2 -translate-y-1/2 text-text-muted pointer-events-none', sm ? 'start-2.5 w-3.5 h-3.5' : 'start-3 w-4 h-4')} aria-hidden="true" />
  <input
  ref={inputRef}
  type="search"
@@ -82,8 +87,9 @@ export function SearchInput({
  aria-label={ariaLabel ?? placeholder}
  autoFocus={autoFocus}
  className={cn(
- 'w-full rounded-lg [&::-webkit-search-cancel-button]:appearance-none',
- sm ? 'h-8 pl-8 pr-8 text-[13px] touch:text-base' : 'pl-9 pr-9 py-2 text-sm touch:text-base touch:min-h-11',
+ 'w-full [&::-webkit-search-cancel-button]:appearance-none',
+ // sm: 32 px compact control; md: 42 px field, same height and radius as Input.
+ sm ? 'h-8 rounded-lg ps-8 pe-8 text-[13px] touch:text-base' : 'rounded-xl ps-9 pe-9 py-2.5 text-sm shadow-xs touch:text-base touch:min-h-11',
  'bg-surface-card border border-border',
  'text-text-primary placeholder:text-text-muted',
  'focus:outline-none focus:border-brand-primary focus:shadow-focus transition-[border-color,box-shadow] duration-150 hover:border-border-hover',
@@ -94,10 +100,10 @@ export function SearchInput({
  <button
  type="button"
  onClick={handleClear}
- className={cn('absolute top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-surface-section transition-colors', sm ? 'right-2' : 'right-3')}
- aria-label="Clear search"
+ className={cn('absolute top-1/2 -translate-y-1/2 p-0.5 rounded-sm hover:bg-surface-section transition-colors', sm ? 'end-2' : 'end-3')}
+ aria-label={clearLabel ?? t.clearSearch}
  >
- <X className="w-3.5 h-3.5 text-text-muted" />
+ <X className="w-3.5 h-3.5 text-text-muted" aria-hidden="true" />
  </button>
  )}
  </div>

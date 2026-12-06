@@ -12,6 +12,9 @@ export const MUTED = "text-[13px] text-text-tertiary group-data-[img]/start:text
 /** Card look for the focus widgets (matches the to-do card). */
 export const CARD = "start-card rounded-2xl border border-border bg-surface-card/90 shadow-xs";
 
+/** Quiet header buttons: no frame until hovered, light text over dark backgrounds. */
+export const GHOST_BTN =
+  "inline-flex h-9 items-center gap-1.5 rounded-xl px-2.5 text-[13px] font-medium text-text-secondary transition-colors hover:bg-surface-card/80 hover:text-text-primary hover:shadow-xs focus-visible:shadow-focus focus-visible:outline-none aria-expanded:bg-surface-card/80 aria-expanded:text-text-primary touch:h-11 group-data-[img]/start:text-white/85 group-data-[img]/start:[text-shadow:0_1px_8px_rgb(0_0_0/0.45)] group-data-[img]/start:hover:bg-black/25 group-data-[img]/start:hover:text-white group-data-[img]/start:aria-expanded:bg-black/25";
 /** The search index, loaded once per page when something needs it. */
 export function useIndex(locale: string, need: boolean) {
   const [ix, setIx] = useState<PreparedIndex | null>(null);
@@ -31,7 +34,7 @@ export function Label({ icon, children, action, className }: { icon: ReactNode; 
         {icon}
         {children}
       </h2>
-      {action}
+      {action && <div className="start-reveal flex shrink-0 items-center gap-1">{action}</div>}
     </div>
   );
 }

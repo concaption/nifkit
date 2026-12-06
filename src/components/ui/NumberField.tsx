@@ -115,7 +115,7 @@ export function NumberField({
               nudge(e.key === 'ArrowUp' ? 1 : -1, e.shiftKey ? 10 : 1)
             } else if (e.key === 'Enter') commit((e.target as HTMLInputElement).value)
           }}
-          className="h-11 touch:min-h-11 min-w-[4ch] flex-1 bg-transparent text-sm touch:text-base tabular-nums text-text-primary placeholder:text-text-muted focus:outline-none"
+          className="h-10 touch:min-h-[42px] min-w-[4ch] flex-1 bg-transparent text-sm touch:text-base tabular-nums text-text-primary placeholder:text-text-muted focus:outline-none"
         />
         {suffix && <span className="flex-shrink-0 pe-1 text-sm text-text-tertiary">{suffix}</span>}
         <button type="button" tabIndex={-1} aria-hidden="true" className={btn} disabled={disabled || atMin} onClick={() => nudge(-1)}>

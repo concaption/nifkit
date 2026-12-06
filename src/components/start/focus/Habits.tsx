@@ -1,6 +1,7 @@
 "use client";
 // Habit tracker UI (Start page widget + habit-tracker tool). Data: lib/focus/habits.ts (IndexedDB, local only).
 // Rows are habits, columns the 7 days of a Monday-first week; each cell is a toggle button.
+import { intlLocale } from "@/lib/i18n";
 import { useRef, useState } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Download, Flame, Pencil, Plus, Trash2, Upload } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
@@ -82,10 +83,10 @@ export default function Habits({ s, locale, full = false }: { s: S; locale: stri
   const today = dayOf();
   const start = addDays(weekStart(today), week * 7);
   const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
-  const wd = new Intl.DateTimeFormat(locale, { weekday: full ? "short" : "narrow" });
-  const dm = new Intl.DateTimeFormat(locale, { day: "numeric" });
-  const longDay = new Intl.DateTimeFormat(locale, { weekday: "long", month: "long", day: "numeric" });
-  const range = new Intl.DateTimeFormat(locale, { month: "short", day: "numeric" });
+  const wd = new Intl.DateTimeFormat(intlLocale(locale), { weekday: full ? "short" : "narrow" });
+  const dm = new Intl.DateTimeFormat(intlLocale(locale), { day: "numeric" });
+  const longDay = new Intl.DateTimeFormat(intlLocale(locale), { weekday: "long", month: "long", day: "numeric" });
+  const range = new Intl.DateTimeFormat(intlLocale(locale), { month: "short", day: "numeric" });
 
   if (!data) return <div className="skeleton h-24 rounded-xl" aria-hidden="true" />;
   const { habits, done } = data;

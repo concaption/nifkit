@@ -1,4 +1,5 @@
 "use client";
+import { intlLocale } from "@/lib/i18n";
 /*
  * Month-grid calendar shared by DatePicker, DateTimePicker and DateRangePicker (ported from FoxReach).
  * No date library: days are local "YYYY-MM-DD" strings (src/lib/date-picker.ts). Range styling: a continuous
@@ -171,7 +172,7 @@ export function Calendar({ value, onSelect, month, onMonthChange, numberOfMonths
                                 isDisabled && "cursor-not-allowed opacity-40 hover:bg-transparent",
                               )}
                             >
-                              {new Intl.NumberFormat(locale).format(Number(d.iso.slice(8)))}
+                              {new Intl.NumberFormat(intlLocale(locale)).format(Number(d.iso.slice(8)))}
                             </button>
                           </div>
                         );
@@ -230,10 +231,10 @@ function MonthJump({ locale, month, min, max, onPick }: { locale: string; month:
       </div>
       <div className="mt-3 flex justify-between">
         <button type="button" onClick={() => setYear((y) => Math.max(1, y - 1))} className="h-8 rounded-lg px-2 text-[13px] text-text-secondary hover:bg-surface-section">
-          {new Intl.NumberFormat(locale, { useGrouping: false }).format(year - 1)}
+          {new Intl.NumberFormat(intlLocale(locale), { useGrouping: false }).format(year - 1)}
         </button>
         <button type="button" onClick={() => setYear((y) => Math.min(9999, y + 1))} className="h-8 rounded-lg px-2 text-[13px] text-text-secondary hover:bg-surface-section">
-          {new Intl.NumberFormat(locale, { useGrouping: false }).format(year + 1)}
+          {new Intl.NumberFormat(intlLocale(locale), { useGrouping: false }).format(year + 1)}
         </button>
       </div>
     </div>

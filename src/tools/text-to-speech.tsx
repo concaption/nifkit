@@ -10,6 +10,7 @@ import { concat, type Pcm } from "./_media/audio";
 import { AudioResult, ProgressBar } from "./_media/ui";
 import { chunks, wordEnd } from "./_media-2/text";
 import type { KokoroIn, KokoroOut } from "./_media-2/kokoro.worker";
+import { intlLocale } from "@/lib/i18n";
 
 const MODEL_MB = 92;
 const SAMPLE_TEXT =
@@ -46,7 +47,7 @@ function langName(code: string, ui: string) {
 }
 
 export default function TextToSpeech({ t, c }: ToolProps) {
-  const ui = (typeof document !== "undefined" && document.documentElement.lang) || "en";
+  const ui = (typeof document !== "undefined" && intlLocale(document.documentElement.lang)) || "en";
   const [mode, setMode] = useState<"browser" | "neural">("browser");
   const [text, setText] = useState("");
   const fileIn = useRef<HTMLInputElement>(null);

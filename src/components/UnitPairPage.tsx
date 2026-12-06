@@ -3,7 +3,7 @@
 // the reverse pair and nearby pairs. Rendered by src/app/[locale]/[tool]/page.tsx for slugs in UNIT_PAIRS.
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
-import { toolMsg, type Messages } from "@/lib/messages";
+import { toolAreaAttrs, toolMsg, type Messages } from "@/lib/messages";
 import { breadcrumbNode, jsonLd, orgNode, pageUrl, websiteNode } from "@/lib/seo";
 import { toolBySlug } from "@/lib/tools";
 import { convertPair, nearbyPairs, pairIn, presetQuery, reversePair, tableValues, type UnitPair } from "@/lib/unit-pairs";
@@ -22,6 +22,7 @@ export default async function UnitPairPage({ m, locale, pair }: { m: Messages; l
   const tx: PairText = await pairText(m, locale, pair);
   const base = toolBySlug(pair.base)!;
   const bm = toolMsg(m, pair.base);
+  const toolArea = await toolAreaAttrs(locale, pair.base);
   const n = numberFormat(locale);
   const rev = reversePair(pair);
   const revText = rev ? await pairText(m, locale, rev) : null;
@@ -66,7 +67,7 @@ export default async function UnitPairPage({ m, locale, pair }: { m: Messages; l
         </div>
       </section>
 
-      <div data-tool-panel className="contents">
+      <div data-tool-panel className="contents" {...toolArea}>
         <UnitPreset from={pair.from} to={pair.to}>
           <ToolLoader slug={pair.base} t={bm.t ?? {}} c={m.common} />
         </UnitPreset>
@@ -99,7 +100,7 @@ export default async function UnitPairPage({ m, locale, pair }: { m: Messages; l
           <h2 className="mb-3 text-[16px] font-semibold text-text-primary">{T ? fill(P.table, { name: tx.name }) : `${tx.fromSym} → ${tx.toSym}`}</h2>
           <div className="max-h-[28rem] overflow-auto rounded-xl border border-border">
             <table className="w-full text-[14px] tabular-nums">
-              <thead className="sticky top-0 bg-surface-section text-start text-[12.5px] text-text-secondary">
+              <thead className="sticky top-0 bg-surface-section text-start text-xs text-text-secondary">
                 <tr>
                   <th scope="col" className="px-3 py-2 text-start font-medium">
                     {tx.fromName} ({tx.fromSym})
@@ -127,7 +128,7 @@ export default async function UnitPairPage({ m, locale, pair }: { m: Messages; l
       </section>
 
       <section className="pt-10">
-        <h2 className="mb-3 text-[16px] font-semibold">{T ? P.more : m.ui.related}</h2>
+        <h2 className="mb-3 text-base font-semibold text-text-primary">{T ? P.more : m.ui.related}</h2>
         <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {rev && revText && (
             <li>

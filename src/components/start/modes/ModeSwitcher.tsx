@@ -2,28 +2,25 @@
 // Compact mode menu at the top of the Start page. Keyboard: Enter/Space/ArrowDown opens, arrows move,
 // Enter picks, Escape closes; Alt+Shift+M opens it from anywhere on the page.
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { BookOpen, Check, ChevronDown, LayoutDashboard, Moon, Settings2, SlidersHorizontal, Sparkles, Square, Target, User } from "@/components/icons";
+import { BookOpen, Check, ChevronDown, LayoutDashboard, LayoutGrid, Moon, Settings2, SlidersHorizontal, Sparkles, Square, Target, User } from "@/components/icons";
 import type { IconComponent } from "@/components/icons";
 import { setActive, type Mode, type ModesState } from "@/lib/focus/modes";
 import { cn } from "@/lib/utils";
-import type { Ui } from "../widgets/common";
+import { GHOST_BTN, type Ui } from "../widgets/common";
 
 export const MODE_ICON: Record<string, IconComponent> = { minimal: Square, focus: Target, study: BookOpen, relax: Sparkles, night: Moon, dashboard: LayoutDashboard };
 export const modeIcon = (m: Mode) => (m.builtin ? MODE_ICON[m.builtin] : User);
 export const modeName = (m: Mode, ui: Ui) => m.name || (m.builtin ? ui[`startMode_${m.builtin}`] : m.id === "mine" ? ui.startModeMine : "") || m.id;
 
-const BTN =
-  "inline-flex h-9 items-center gap-1.5 rounded-xl border border-border bg-surface-card/85 px-3 text-[13px] font-medium text-text-secondary shadow-xs backdrop-blur transition-colors hover:border-border-hover hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none touch:h-11";
-
-export default function ModeSwitcher({ ui, state, onCustomize, onManage }: { ui: Ui; state: ModesState; onCustomize: () => void; onManage: () => void }) {
+export default function ModeSwitcher({ ui, state, onCustomize, onManage, onEditLayout }: { ui: Ui; state: ModesState; onCustomize: () => void; onManage: () => void; onEditLayout: () => void }) {
   const [open, setOpen] = useState(false);
   const [hi, setHi] = useState(0);
   const btn = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   const active = state.modes.find((m) => m.id === state.active) ?? state.modes[0];
   const Icon = modeIcon(active);
-  // Items: every mode, then the two actions.
-  const count = state.modes.length + 2;
+  // Items: every mode, then the three actions (edit layout, customize, manage modes).
+  const count = state.modes.length + 3;
 
   useEffect(() => {
     if (!open) return;
@@ -54,8 +51,10 @@ export default function ModeSwitcher({ ui, state, onCustomize, onManage }: { ui:
     if (refocus) btn.current?.focus();
   };
   const choose = (i: number) => {
-    if (i < state.modes.length) setActive(state.modes[i].id);
-    else if (i === state.modes.length) onCustomize();
+    const n = state.modes.length;
+    if (i < n) setActive(state.modes[i].id);
+    else if (i === n) onEditLayout();
+    else if (i === n + 1) onCustomize();
     else onManage();
     close(i < state.modes.length);
   };
@@ -82,7 +81,7 @@ export default function ModeSwitcher({ ui, state, onCustomize, onManage }: { ui:
         onKeyDown={(e) => {
           if (e.key === "ArrowDown" && !open) (e.preventDefault(), setOpen(true));
         }}
-        className={BTN}
+        className={GHOST_BTN}
       >
         <Icon size={15} aria-hidden="true" />
         <span className="max-w-[9rem] truncate">{modeName(active, ui)}</span>
@@ -105,14 +104,19 @@ export default function ModeSwitcher({ ui, state, onCustomize, onManage }: { ui:
             );
           })}
           <div className="my-1 h-px bg-border" role="separator" />
-          <button type="button" role="menuitem" data-i={state.modes.length} tabIndex={hi === state.modes.length ? 0 : -1} onClick={() => choose(state.modes.length)} onMouseMove={() => setHi(state.modes.length)} className={item}>
-            <SlidersHorizontal size={16} aria-hidden="true" className="text-text-tertiary" />
-            {ui.startModeCustomize}
-          </button>
-          <button type="button" role="menuitem" data-i={state.modes.length + 1} tabIndex={hi === state.modes.length + 1 ? 0 : -1} onClick={() => choose(state.modes.length + 1)} onMouseMove={() => setHi(state.modes.length + 1)} className={item}>
-            <Settings2 size={16} aria-hidden="true" className="text-text-tertiary" />
-            {ui.startModeManage}
-          </button>
+          {([
+            [LayoutGrid, ui.startEditLayout],
+            [SlidersHorizontal, ui.startModeCustomize],
+            [Settings2, ui.startModeManage],
+          ] as const).map(([I, label], k) => {
+            const i = state.modes.length + k;
+            return (
+              <button key={i} type="button" role="menuitem" data-i={i} tabIndex={hi === i ? 0 : -1} onClick={() => choose(i)} onMouseMove={() => setHi(i)} className={item}>
+                <I size={16} aria-hidden="true" className="text-text-tertiary" />
+                {label}
+              </button>
+            );
+          })}
         </div>
       )}
     </div>

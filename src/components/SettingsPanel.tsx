@@ -32,7 +32,7 @@ function Row({ id, title, desc, children }: { id: string; title: string; desc: R
         <h3 id={id} className="text-[15px] font-semibold text-text-primary">
           {title}
         </h3>
-        <p className="mt-1 text-[13.5px] leading-6 text-text-secondary">{desc}</p>
+        <p className="mt-1 text-[13px] leading-6 text-text-secondary">{desc}</p>
       </div>
       <div className="flex shrink-0 flex-wrap items-center gap-2 sm:justify-end">{children}</div>
     </div>
@@ -41,7 +41,7 @@ function Row({ id, title, desc, children }: { id: string; title: string; desc: R
 function Group({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-20 pt-8">
-      <h2 className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-text-tertiary">{title}</h2>
+      <h2 className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-tertiary">{title}</h2>
       <div className="divide-y divide-border rounded-2xl border border-border bg-surface-card px-5 shadow-xs">{children}</div>
     </section>
   );
@@ -296,9 +296,12 @@ export default function SettingsPanel({ ui, clearLabel, locale, paletteNames }: 
           </div>
         </Row>
         <Row id="s-lang" title={ui.language} desc={ui.setLanguageDesc}>
-          <div className="w-[160px]">
+          {/* Same width as the Start page selects in this card (StartSettings), so the column lines up. */}
+          <div className="w-full sm:w-[220px]">
             <Select
               size="sm"
+              className="w-full"
+              containerClassName="block w-full"
               aria-label={ui.language}
               value={locale}
               options={LOCALES.map((l) => ({ value: l.code, label: l.name }))}

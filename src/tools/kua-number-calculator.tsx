@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { Info } from "@/components/icons";
 import { DatePicker } from "@/components/ui/DatePicker";
 import { cn } from "@/lib/utils";
-import { Segmented, fmt, type ToolProps } from "./kit";
+import { ErrorText, Segmented, fmt, type ToolProps } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { dayOf, parseIsoDay, ymdFromDay } from "./_faith/zone";
 import { dateLabel, pageLang } from "./_faith/format";
@@ -47,7 +47,7 @@ export default function KuaNumberCalculator({ t }: ToolProps) {
     const sy = day >= lc ? y : y - 1;
     return { sy, lc, before: day < lc, near: Math.abs(day - lc) <= 86400000 };
   }, [E, day]);
-  if (error) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (error) return <ErrorText variant="panel" msg={t.loadError} />;
   if (!E) return <div className="panel h-64 skeleton" aria-busy="true" />;
   const k = info ? kuaOf(info.sy, f) : 0;
   const east = [1, 3, 4, 9].includes(k);

@@ -2,6 +2,7 @@
 // Start page "News" widget (Dashboard mode, loaded on demand). Hacker News, dev.to, new GitHub repos and
 // Wikipedia's featured feed, fetched straight from each source (no proxy, no account) and cached for 15 min.
 // Settings: "nifkit:start-news" ({ on: {source: bool}, tab }).
+import { intlLocale } from "@/lib/i18n";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Globe, MessageSquare, RefreshCw, Settings2, Star, TrendingUp } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
@@ -23,7 +24,7 @@ const clean = (v: unknown): Prefs => {
 type Slot = { status: "loading" | "ok" | "error"; items: NewsItem[]; at: number };
 
 export function timeAgo(t: number, locale: string, now = Date.now()) {
-  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto", style: "short" });
+  const rtf = new Intl.RelativeTimeFormat(intlLocale(locale), { numeric: "auto", style: "short" });
   const s = Math.round((t - now) / 1000);
   const a = Math.abs(s);
   if (a < 60) return rtf.format(0, "minute");
@@ -40,7 +41,7 @@ export default function NewsWidget({ ui, locale, compact }: { ui: Ui; locale: st
   const [open, setOpen] = useState(false);
   const [more, setMore] = useState(false);
   const ctl = useRef<Partial<Record<SourceId, AbortController>>>({});
-  const nf = new Intl.NumberFormat(locale, { notation: "compact" });
+  const nf = new Intl.NumberFormat(intlLocale(locale), { notation: "compact" });
   const enabled = SOURCES.filter((x) => prefs.on[x]);
   const tab = enabled.includes(prefs.tab) ? prefs.tab : enabled[0];
 

@@ -7,7 +7,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const root = new URL("../src/messages/tools/", import.meta.url).pathname;
-const LOCALES = ["ar", "bho", "de", "es", "fr", "hi", "ja", "kn", "ko", "mai", "pl", "pt", "ta", "te", "ur", "vi", "zh"];
+const LOCALES = ["ar", "bho", "de", "es", "fr", "hi", "ja", "kn", "ko", "mai", "pl", "pt", "skr", "ta", "te", "ur", "vi", "zh"];
 const [onlyLocale, onlyPack] = process.argv.slice(2);
 
 function flat(o, pre = "", out = {}) {

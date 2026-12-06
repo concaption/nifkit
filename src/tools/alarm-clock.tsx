@@ -8,6 +8,7 @@ import { Bell, BellOff, Play, Plus, Trash2 } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Check, Controls, Panel, fmt, type ToolProps } from "./kit";
 import { SOUNDS, minutesUntil, playSound, type SoundId } from "./_media-device/alarm";
+import { intlLocale } from "@/lib/i18n";
 
 type Alarm = { id: string; time: string; label: string; on: boolean; sound: SoundId; days: number[] };
 const KEY = "nifkit.alarm-clock.v1";
@@ -31,7 +32,7 @@ export default function AlarmClock({ t }: ToolProps) {
 
   // Load and save alarms (per browser only).
   useEffect(() => {
-    setLocale(document.documentElement.lang || navigator.language || "en");
+    setLocale(intlLocale(document.documentElement.lang) || navigator.language || "en");
     setNow(new Date());
     try {
       const raw = localStorage.getItem(KEY);

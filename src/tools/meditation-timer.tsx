@@ -12,6 +12,7 @@ import { dayOf, saveFile } from "@/lib/focus/idb";
 import { cn } from "@/lib/utils";
 import { BELLS, strike, type BellKind } from "./_focus/bells";
 import { Stat, Stats, fmt, type ToolProps } from "./kit";
+import { intlLocale } from "@/lib/i18n";
 
 // Meditation timer: preparation countdown, synthesized bells (start, intervals, end), pause/resume, a session log
 // with streak and totals, JSON export. Bells are scheduled on the audio clock so they stay on time in a background
@@ -188,7 +189,7 @@ export default function MeditationTimer({ t }: ToolProps) {
   if (!perDay.get(today)) d.setDate(d.getDate() - 1);
   while (perDay.get(dayOf(d))) streak++, d.setDate(d.getDate() - 1);
   const weekAgo = Date.now() - 7 * 86400000;
-  const locale = typeof document !== "undefined" ? document.documentElement.lang || "en" : "en";
+  const locale = typeof document !== "undefined" ? intlLocale(document.documentElement.lang) || "en" : "en";
   const df = new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 
   return (

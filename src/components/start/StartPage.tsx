@@ -7,7 +7,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import { Bookmark, Check, LayoutGrid, SlidersHorizontal } from "@/components/icons";
+import { Bookmark, Check, SlidersHorizontal } from "@/components/icons";
 import { useStart, type WidgetId } from "@/lib/start";
 import { activeMode, applySchedule, updateMode, useModes } from "@/lib/focus/modes";
 import { anyOn, getMix, sameLevels, setMix, useMix } from "@/lib/focus/sounds";
@@ -21,11 +21,12 @@ import ToolShelf from "./widgets/ToolShelf";
 import QuickNote from "./widgets/Note";
 import Todo from "./widgets/Todo";
 import OneThing from "./widgets/OneThing";
-import Background, { NightLayer } from "./modes/Background";
+import Background, { NightLayer, clearPrePaint, isDarkBg } from "./modes/Background";
+import { useWallpaper } from "./modes/useWallpaper";
 import ModeSwitcher, { modeName } from "./modes/ModeSwitcher";
 import StartGrid, { widthClass } from "./StartGrid";
 import type { Cols } from "@/lib/focus/modes";
-import type { Ui } from "./widgets/common";
+import { GHOST_BTN, type Ui } from "./widgets/common";
 
 const Skel = ({ h }: { h: string }) => <div className={cn("skeleton rounded-2xl", h)} aria-hidden="true" />;
 const PomodoroWidget = dynamic(() => import("./widgets/PomodoroWidget"), { ssr: false, loading: () => <Skel h="h-80" /> });
@@ -40,10 +41,11 @@ const FlashcardsWidget = dynamic(() => import("./widgets/FlashcardsWidget"), { s
 const NewsWidget = dynamic(() => import("./widgets/NewsWidget"), { ssr: false, loading: () => <Skel h="h-80" /> });
 const RadioWidget = dynamic(() => import("./widgets/RadioWidget"), { ssr: false, loading: () => <Skel h="h-48" /> });
 const Customize = dynamic(() => import("./modes/Customize"), { ssr: false });
+const Effects = dynamic(() => import("./modes/Effects"), { ssr: false });
 const ManageModes = dynamic(() => import("./modes/ManageModes"), { ssr: false });
 
-const TOP_BTN =
-  "inline-flex h-9 items-center gap-1.5 rounded-xl border border-border bg-surface-card/85 px-3 text-[13px] font-medium text-text-secondary shadow-xs backdrop-blur transition-colors hover:border-border-hover hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none touch:h-11";
+/** Seconds without pointer movement before the header controls fade out (pointer devices only, see globals.css). */
+const IDLE_MS = 2500;
 
 export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
   const prefs = useStart();
@@ -54,6 +56,7 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
   const [customize, setCustomize] = useState(false);
   const [manage, setManage] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [idle, setIdle] = useState(false);
   // Load the sheets' code on first open, then keep them mounted so closing animates and restores focus.
   const [seen, setSeen] = useState({ c: false, m: false });
   useEffect(() => {
@@ -70,6 +73,7 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
       delete el.dataset.bare;
     };
   }, [prefs.chrome]);
+  useEffect(() => () => clearPrePaint(), []);
 
   // A mode's own accent colour applies to the whole page (and its sheets) while it is open, then the site's returns.
   useEffect(() => {
@@ -83,6 +87,24 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
       else delete el.dataset.palette;
     };
   }, [mounted, mode.accent]);
+  // The header controls fade out once the pointer rests, and come back when it moves (or on hover / keyboard focus).
+  useEffect(() => {
+    if (editing) return setIdle(false);
+    let t = 0;
+    const wake = () => {
+      setIdle(false);
+      clearTimeout(t);
+      t = window.setTimeout(() => setIdle(true), IDLE_MS);
+    };
+    wake();
+    window.addEventListener("pointermove", wake, { passive: true });
+    window.addEventListener("pointerdown", wake, { passive: true });
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("pointermove", wake);
+      window.removeEventListener("pointerdown", wake);
+    };
+  }, [editing]);
   // Escape leaves the layout editor.
   useEffect(() => {
     if (!editing) return;
@@ -114,7 +136,8 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mix.levels]);
 
-  const image = mode.bg === "image";
+  const wall = useWallpaper(mode);
+  const image = isDarkBg(mode, wall);
   const compact = mode.density === "compact";
   const still = mode.night;
   const h12 = prefs.clock === "auto" ? undefined : prefs.clock === "12";
@@ -122,7 +145,7 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
   const render = (id: WidgetId): ReactNode => {
     switch (id) {
       case "clock":
-        return <Greeting locale={locale} ui={ui} name={prefs.name} hour={prefs.clock} onImage={image || mode.bg === "night"} compact={compact} style={mode.clockStyle} still={still} />;
+        return <Greeting locale={locale} ui={ui} name={prefs.name} hour={prefs.clock} onImage={image} compact={compact} style={mode.clockStyle} still={still} />;
       case "search":
         return <StartSearch locale={locale} ui={ui} engine={prefs.engine} />;
       case "onething":
@@ -167,10 +190,11 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
 
   return (
     <>
-      {mounted && <Background bg={mode.bg} dim={mode.dim} still={still} />}
+      {mounted && <Background bg={mode.bg} dim={mode.dim} still={still} dark={image} wall={wall.view} />}
+      {mounted && mode.effect !== "none" && !still && <Effects kind={mode.effect} dark={image || (mode.bg !== "wallpaper" && document.documentElement.classList.contains("dark"))} />}
       {mounted && <NightLayer on={mode.night} />}
       <div
-        data-img={image || mode.bg === "night" || undefined}
+        data-img={image || undefined}
         data-cards={mode.cards}
         data-radius={mode.radius}
         style={font ? { fontFamily: font } : undefined}
@@ -182,24 +206,23 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
           still && "[&_*]:!animate-none [&_*]:!transition-none",
         )}
       >
-        <div className={cn("flex items-center justify-between gap-2", editing && "sticky top-2 z-40")}>
-          {mounted ? <ModeSwitcher ui={ui} state={modes} onCustomize={() => setCustomize(true)} onManage={() => setManage(true)} /> : <span className="h-9" />}
-          <div className="flex items-center gap-2">
-            {!editing && (
-              <Link href={`/${locale}/bookmarks/`} className={TOP_BTN} aria-label={ui.bmTitle}>
-                <Bookmark size={15} aria-hidden="true" />
-                <span className="hidden sm:inline">{ui.bmTitle}</span>
+        <div data-idle={idle || undefined} className={cn("start-chrome relative z-30 flex items-center justify-between gap-2", editing && "sticky top-2 z-40 -mx-2 rounded-2xl bg-surface-page/80 p-1.5 shadow-xs backdrop-blur")}>
+          {mounted ? <ModeSwitcher ui={ui} state={modes} onCustomize={() => setCustomize(true)} onManage={() => setManage(true)} onEditLayout={() => setEditing(true)} /> : <span className="h-9" />}
+          {editing ? (
+            <button type="button" onClick={() => setEditing(false)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand-primary px-3.5 text-[13px] font-semibold text-brand-on-primary shadow-xs transition-colors hover:bg-brand-primary-hover focus-visible:shadow-focus focus-visible:outline-none touch:h-11">
+              <Check size={15} aria-hidden="true" />
+              {ui.startEditDone}
+            </button>
+          ) : (
+            <div className="flex items-center gap-0.5">
+              <Link prefetch={false} href={`/${locale}/bookmarks/`} className={GHOST_BTN} aria-label={ui.bmTitle} title={ui.bmTitle}>
+                <Bookmark size={16} aria-hidden="true" />
               </Link>
-            )}
-            <button type="button" onClick={() => setEditing((v) => !v)} className={cn(TOP_BTN, editing && "border-brand-primary bg-brand-primary text-white hover:text-white")} aria-pressed={editing} aria-label={editing ? ui.startEditDone : ui.startEditLayout}>
-              {editing ? <Check size={15} aria-hidden="true" /> : <LayoutGrid size={15} aria-hidden="true" />}
-              <span className="hidden sm:inline">{editing ? ui.startEditDone : ui.startEditLayout}</span>
-            </button>
-            <button type="button" onClick={() => setCustomize(true)} className={TOP_BTN} aria-label={ui.startCustomize}>
-              <SlidersHorizontal size={15} aria-hidden="true" />
-              <span className="hidden sm:inline">{ui.startCustomize}</span>
-            </button>
-          </div>
+              <button type="button" onClick={() => setCustomize(true)} className={GHOST_BTN} aria-label={ui.startCustomize} title={ui.startCustomize}>
+                <SlidersHorizontal size={16} aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
         <h1 className="sr-only">{ui.startTitle}</h1>
         {mounted && editing && (

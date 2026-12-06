@@ -3,7 +3,7 @@
 // They are pages of existing tools, not tools: they are NOT in TOOLS, so they never change the "N tools" counts.
 //
 // Chosen by search demand (DataForSEO Google Ads monthly volume, global English and US, 2026-12-05; see
-// memory/discovery/2026-12-05-unit-pair-volumes.md). The first TOP_ALL pairs are built in all 18 locales, the
+// memory/discovery/2026-12-05-unit-pair-volumes.md). The first TOP_ALL pairs are built in all 19 locales, the
 // rest only in MAIN_LOCALES, to keep thin-content risk low. Add a pair = one RAW row (units must exist in the
 // family's converter); everything else (route, sitemaps, search, HTML sitemap, 404) follows from this list.
 // Plain data + math only: safe to import from server code and from the static sitemap/search routes.

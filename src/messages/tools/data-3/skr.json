@@ -1,0 +1,265 @@
+{
+  "env-to-json": {
+    "name": ".env کنوں JSON",
+    "desc": ".env فائل کوں JSON وچ بدلو۔ کمنٹ، کوٹس، export لائناں تے کئی لائناں آلیاں ویلیوز وی سنبھالیاں ویندیاں ہن۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ازماؤ",
+      "indent": "انڈینٹیشن",
+      "spaces": "اسپیس",
+      "tab": "Tab",
+      "minify": "منیفائی کرو",
+      "nest": "اندرلیاں کیز",
+      "nestNone": "کیز سدھیاں رہݨ ݙیو",
+      "nestDouble": "__ تے ونڈو (DB__HOST)",
+      "nestSingle": "_ تے ونڈو (DB_HOST)",
+      "nestDot": ". تے ونڈو (db.host)",
+      "types": "نمبر تے بولین پچھاݨو",
+      "expand": "${VAR} حوالے کھولو",
+      "sortKeys": "کیز ترتیب نال رکھو",
+      "badLine": "لائن {line} چھوڑ ݙتی ڳئی: {text}",
+      "dupe": "{key} ہک کنوں ودھ واری ݙتی ڳئی ہے؛ چھیکڑی ویلیو رکھی ویسی۔",
+      "conflict": "{key} کہیں ٻئی کی نال ٹکریندی ہئی، ایں سانگے چھوڑ ݙتی ڳئی۔",
+      "vars": "ویری ایبل",
+      "dupes": "ݙوہرے",
+      "skipped": "چھوڑیاں ڳیاں لائناں"
+    }
+  },
+  "json-to-env": {
+    "name": "JSON کنوں .env",
+    "desc": "JSON آبجیکٹ کوں .env لائناں وچ بدلو، اندرلیاں کیز DB__HOST ورگے ناں بݨ ویندیاں ہن۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ازماؤ",
+      "invalidJson": "لائن {line}، کالم {col} تے JSON غلط ہے",
+      "needObject": "JSON آبجیکٹ پیسٹ کرو۔",
+      "sep": "اندرلیاں کیز دا سیپریٹر",
+      "quote": "کوٹس",
+      "quoteAuto": "صرف لوڑ ویلے",
+      "quoteDouble": "ہمیشہ \"ڈبل\"",
+      "quoteSingle": "ہمیشہ 'سنگل'",
+      "quoteNone": "کݙاہیں نہ",
+      "upper": "UPPER_SNAKE_CASE ناں",
+      "arrays": "ایریز",
+      "arraysIndex": "ہر آئٹم کیتے ہک ویری ایبل (_0, _1)",
+      "arraysComma": "کاما نال وکھرے",
+      "arraysJson": "JSON ٹیکسٹ",
+      "prefix": "ناں دا سابقہ",
+      "exportPrefix": "\"export\" لاؤ",
+      "collision": "ݙو کیز ہکو ناں بݨیندیاں ہن:"
+    }
+  },
+  "properties-to-yaml": {
+    "name": "Properties کنوں YAML",
+    "desc": "Java یا Spring Boot دیاں .properties فائلاں کوں اندرلی ترتیب آلی application.yml YAML وچ بدلو۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ازماؤ",
+      "indent": "انڈینٹیشن",
+      "spaces": "اسپیس",
+      "types": "نمبر تے بولین پچھاݨو",
+      "sortKeys": "کیز ترتیب نال رکھو",
+      "badLine": "لائن {line} چھوڑ ݙتی ڳئی: {text}",
+      "conflict": "{key} اپݨی پیرنٹ کی نال ٹکریندی ہئی، ایں سانگے چھوڑ ݙتی ڳئی (YAML وچ ݙوہیں نئیں رہ سڳدیاں)۔"
+    }
+  },
+  "yaml-to-properties": {
+    "name": "YAML کنوں Properties",
+    "desc": "YAML (جیویں Spring Boot application.yml) کوں ڈاٹ آلیاں کیز نال .properties فائل وچ بدلو۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ازماؤ",
+      "invalidYaml": "YAML پڑھی نئیں ونڄ سڳی",
+      "needMap": "ہر YAML ڈاکیومنٹ کیز دا میپ ہووݨا چاہیدا ہے۔",
+      "arrays": "لسٹاں",
+      "arraysBracket": "انڈیکس نال: key[0]=a (Spring)",
+      "arraysDot": "ڈاٹ نال: key.0=a",
+      "arraysComma": "کاما نال: key=a,b",
+      "sep": "سیپریٹر",
+      "ascii": "غیر ASCII کوں ایسکیپ کرو (\\uXXXX)",
+      "spaces": "سیپریٹر دے آلے دوالے اسپیس",
+      "sortKeys": "کیز ترتیب نال رکھو"
+    }
+  },
+  "ini-to-json": {
+    "name": "INI کنوں JSON",
+    "desc": "INI تے .cfg کنفیگ فائلاں کوں JSON وچ بدلو، سیکشن، اندرلے سیکشن، ایریز تے کمنٹ سمیت۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ازماؤ",
+      "indent": "انڈینٹیشن",
+      "spaces": "اسپیس",
+      "tab": "Tab",
+      "minify": "منیفائی کرو",
+      "types": "نمبر تے بولین پچھاݨو",
+      "nested": "ڈاٹ آلے سیکشن اندرلے آبجیکٹ بݨاؤ",
+      "dupes": "ولدیاں آوݨ آلیاں کیز",
+      "dupesLast": "چھیکڑی ویلیو رکھو",
+      "dupesArray": "ہک ایرے وچ کٹھیاں کرو",
+      "badLine": "لائن {line} چھوڑ ݙتی ڳئی: {text}"
+    }
+  },
+  "json-to-ini": {
+    "name": "JSON کنوں INI",
+    "desc": "JSON آبجیکٹ کوں INI فائل وچ بدلو، آبجیکٹ [سیکشن] بݨسن تے ایریز ولدیاں کیز۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ازماؤ",
+      "invalidJson": "لائن {line}، کالم {col} تے JSON غلط ہے",
+      "needObject": "JSON آبجیکٹ پیسٹ کرو۔",
+      "nested": "اندرلے آبجیکٹ",
+      "nestedDotted": "ڈاٹ آلے سیکشن [a.b]",
+      "nestedFlatten": "سیکشن دے اندر ڈاٹ آلیاں کیز",
+      "arrays": "ایریز",
+      "arraysRepeat": "کی ولا ولا لکھو",
+      "arraysComma": "کاما نال وکھرے",
+      "spaces": "= دے آلے دوالے اسپیس",
+      "quote": "جنہاں سٹرنگز کوں لوڑ ہووے انہاں تے کوٹس لاؤ"
+    }
+  },
+  "plist-to-json": {
+    "name": "Plist کنوں JSON",
+    "desc": "Apple دیاں پراپرٹی لسٹاں JSON وچ بدلو: XML plist تے بائنری bplist فائلاں، جیویں Info.plist۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ازماؤ",
+      "indent": "انڈینٹیشن",
+      "spaces": "اسپیس",
+      "tab": "Tab",
+      "minify": "منیفائی کرو",
+      "plist": "پراپرٹی لسٹ",
+      "dataAs": "ڈیٹا ویلیوز کیویں ݙکھاوݨ",
+      "sortKeys": "کیز ترتیب نال رکھو",
+      "invalid": "ایہ plist پڑھی نئیں ونڄ سڳی",
+      "binary": "بائنری plist",
+      "placeholder": "XML plist پیسٹ کرو، یا .plist فائل (XML یا بائنری) کھولو یا اتھاں سٹو",
+      "tryBinary": "بائنری plist دی مثال ازماؤ"
+    }
+  },
+  "sql-to-json": {
+    "name": "SQL کنوں JSON",
+    "desc": "SQL INSERT سٹیٹمنٹاں تے ڈمپاں وچوں رووز کڈھ تے JSON بݨاؤ، ہر ٹیبل کیتے ہک ایرے۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ازماؤ",
+      "indent": "انڈینٹیشن",
+      "spaces": "اسپیس",
+      "tab": "Tab",
+      "minify": "منیفائی کرو",
+      "shape": "آؤٹ پٹ",
+      "shapeAuto": "رووز (کئی ٹیبل ہوون تاں گروپ تھیسن)",
+      "shapeGrouped": "ہمیشہ ٹیبل مطابق گروپ",
+      "shapeArrays": "ایریز (پہلے ہیڈر رو)",
+      "backslash": "سٹرنگز وچ بیک سلیش ایسکیپ (MySQL)",
+      "noInserts": "کوئی INSERT ... VALUES سٹیٹمنٹ نئیں لبھی۔",
+      "skippedStmt": "چھوڑ ݙتی ڳئی (صرف INSERT ... VALUES پڑھی ویندی ہے): {sql}",
+      "mismatch": "{table}: ہک رو وچ {got} ویلیوز ہن پر کالم {want} ہن۔",
+      "tables": "ٹیبل",
+      "rows": "رووز",
+      "skipped": "چھوڑیاں ڳیاں سٹیٹمنٹاں"
+    }
+  },
+  "sql-to-mongodb": {
+    "name": "SQL کنوں MongoDB",
+    "desc": "SQL دیاں SELECT، INSERT، UPDATE تے DELETE کوئریز کوں MongoDB دیاں find، aggregate تے update کالز وچ بدلو۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ازماؤ",
+      "style": "سنٹیکس",
+      "styleShell": "mongosh",
+      "styleNode": "Node.js ڈرائیور",
+      "pretty": "سوہݨا کر تے ݙکھاؤ",
+      "cannot": "ایہ کوئری بدلی نئیں ونڄ سڳی",
+      "supported": "WHERE (=, <>, <, >, IN, BETWEEN, LIKE, IS NULL, AND, OR, NOT)، COUNT، SUM، AVG، MIN تے MAX نال GROUP BY، HAVING، ORDER BY، LIMIT تے OFFSET چلدے ہن۔ JOIN تے سب کوئریز نئیں بدلیاں ویندیاں۔"
+    }
+  },
+  "docker-run-to-compose": {
+    "name": "Docker Run کنوں Compose",
+    "desc": "docker run کمانڈاں کوں docker compose فائل وچ بدلو، پورٹ، والیوم، env ویری ایبل تے ہیلتھ چیک سمیت۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ازماؤ",
+      "noRun": "کوئی docker run کمانڈ نئیں لبھی۔",
+      "env": "انوائرنمنٹ",
+      "keepName": "container_name رہݨ ݙیو",
+      "external": "والیوم تے نیٹ ورک external لکھو",
+      "version": "پراݨا version: فیلڈ لاؤ"
+    }
+  },
+  "compose-to-kubernetes": {
+    "name": "Compose کنوں Kubernetes",
+    "desc": "docker compose فائل کوں Kubernetes دے Deployments، Services تے PersistentVolumeClaims وچ بدلو۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ازماؤ",
+      "invalidYaml": "YAML پڑھی نئیں ونڄ سڳی",
+      "noServices": "ایں compose فائل وچ services: سیکشن نئیں لبھا۔",
+      "serviceType": "سروس دی قسم",
+      "namespace": "Namespace",
+      "configMap": "انوائرنمنٹ کوں ConfigMap بݨاؤ",
+      "storage": "والیوم دا سائز",
+      "probes": "ہیلتھ چیک کوں probes بݨاؤ"
+    }
+  },
+  "postman-to-openapi": {
+    "name": "Postman کنوں OpenAPI",
+    "desc": "Postman کلیکشن (v2.0 یا v2.1) کوں YAML یا JSON وچ OpenAPI 3.0 سپیک بݨاؤ۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ازماؤ",
+      "invalidJson": "لائن {line}، کالم {col} تے JSON غلط ہے",
+      "collection": "Postman کلیکشن",
+      "notCollection": "ایہ Postman کلیکشن کائنی (\"item\" لسٹ نئیں لبھی)۔",
+      "converted": "{n} ریکوئسٹاں بدل ڳیاں۔",
+      "format": "فارمیٹ",
+      "examples": "مثالاں شامل کرو",
+      "tags": "فولڈراں کوں ٹیگ بݨاؤ"
+    }
+  },
+  "json-to-graphql": {
+    "name": "JSON کنوں GraphQL سکیما",
+    "desc": "JSON دے نمونے کنوں GraphQL ٹائپ ڈیفینیشنز بݨاؤ، اندرلیاں ٹائپاں تے non-null فیلڈاں سمیت۔",
+    "t": {
+      "openFile": "فائل کھولو",
+      "example": "مثال ازماؤ",
+      "invalidJson": "لائن {line}، کالم {col} تے JSON غلط ہے",
+      "needObject": "JSON آبجیکٹ یا آبجیکٹاں دا ایرے پیسٹ کرو۔",
+      "root": "روٹ ٹائپ دا ناں",
+      "required": "ہمیشہ موجود فیلڈاں کوں non-null (!) لکھو",
+      "ids": "id فیلڈاں کیتے ID ورتو",
+      "dateTime": "ISO تاریخاں کیتے DateTime اسکیلر",
+      "inputs": "input ٹائپاں وی بݨاؤ",
+      "query": "Query ٹائپ لاؤ"
+    }
+  },
+  "protobuf-to-json": {
+    "name": "Protobuf کنوں JSON",
+    "desc": "بائنری Protocol Buffers میسج کوں اپݨے .proto سکیما نال JSON وچ ڈی کوڈ کرو، یا سکیما بغیر ݙیکھو۔",
+    "t": {
+      "mode": "ڈی کوڈ",
+      "withSchema": ".proto سکیما نال",
+      "withoutSchema": "سکیما بغیر",
+      "messageType": "میسج دی قسم",
+      "stream": "لمبائی نال وکھری سٹریم",
+      "enumNames": "Enum ناں",
+      "longs": "64-bit انٹیجر",
+      "longsString": "سٹرنگ بݨا تے",
+      "longsNumber": "نمبر بݨا تے",
+      "bytesAs": "بائٹس کیویں ݙکھاوݨ",
+      "bytesArray": "نمبراں دے ایرے",
+      "defaults": "ڈیفالٹ ویلیوز شامل کرو",
+      "schema": ".proto سکیما",
+      "openProto": ".proto کھولو",
+      "message": "میسج (hex یا base64)",
+      "messagePlaceholder": "0a 03 41 64 61 ... or CgNBZGE=",
+      "dropHint": "یا بائنری میسج فائل (.bin, .pb) اتھاں سٹو",
+      "binaryFile": "بائنری فائل",
+      "byteCount": "{n} بائٹس",
+      "badSchema": "سکیما دی غلطی",
+      "badBytes": "میسج hex یا base64 وچ لکھو، یا بائنری فائل سٹو۔",
+      "decodeFailed": "ڈی کوڈ نئیں تھی سڳا",
+      "messagesDecoded": "{n} میسج ڈی کوڈ تھی ڳئے۔",
+      "rawNote": "سکیما بغیر کیز فیلڈ نمبر ہوندیاں ہن۔ ٹیکسٹ ورگیاں ویلیوز سٹرنگ بݨ تے ݙسدیاں ہن تے اندرلے میسج اندازے نال ݙکھائے ویندے ہن، ایں سانگے نتیجہ اپݨے سکیما نال ملا تے ݙیکھو۔"
+    }
+  }
+}

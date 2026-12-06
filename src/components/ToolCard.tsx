@@ -28,7 +28,7 @@ export default function ToolCard({ href, name, desc, slug, category, tags }: { h
           <span className="mt-0.5 line-clamp-2 text-[13px] leading-[18px] text-text-secondary">{desc}</span>
           <ToolAttrBadges runtime={runtime} paid={paid} device={deviceOf(slug)?.d} />
           {tags && tags.length > 0 && (
-            <span className="mt-1.5 flex flex-wrap gap-x-2 gap-y-0.5 text-[11.5px] leading-4 text-text-tertiary">
+            <span className="mt-1.5 flex flex-wrap gap-x-2 gap-y-0.5 text-xs leading-4 text-text-tertiary">
               {tags.map((t) => (
                 <span key={t.id} className={t.on ? "font-medium text-brand-primary-ink" : undefined}>
                   #{t.name}

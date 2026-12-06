@@ -10,6 +10,7 @@ import { CopyButton, ErrorText, Segmented, fmt, type ToolProps } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Group, SettingsPanel, Toggle } from "./_pdf-3/ui";
 import { LANGS, defaultCur, langById, langForLocale, type Cur, type LangId, type Opts } from "./_business/amount-langs";
+import { intlLocale } from "@/lib/i18n";
 
 const NATIVE: Record<LangId, string> = { en: "English", hi: "हिन्दी", ur: "اردو", bn: "বাংলা", ar: "العربية", es: "Español", pt: "Português (Brasil)", id: "Bahasa Indonesia" };
 const NUM_LOCALE: Record<LangId, string> = { en: "en-US", hi: "hi-IN", ur: "ur-PK", bn: "bn-BD", ar: "ar-SA", es: "es-MX", pt: "pt-BR", id: "id-ID" };
@@ -60,7 +61,7 @@ export default function AmountInWords({ t, c }: ToolProps) {
   });
   const [amount, setAmount] = useState("1250.75");
   const [env, setEnv] = useState({ locale: "en", tz: "" });
-  useEffect(() => setEnv({ locale: document.documentElement.lang || navigator.language || "en", tz: Intl.DateTimeFormat().resolvedOptions().timeZone || "" }), []);
+  useEffect(() => setEnv({ locale: intlLocale(document.documentElement.lang) || navigator.language || "en", tz: Intl.DateTimeFormat().resolvedOptions().timeZone || "" }), []);
 
   const lang = langById(s.lang === "auto" ? langForLocale(env.locale) : s.lang);
   const curCode = s.cur === "custom" ? "custom" : lang.curs.some((x) => x.code === s.cur) ? s.cur : defaultCur(lang, env.tz);

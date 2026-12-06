@@ -5,6 +5,7 @@ import { Select } from "@/components/ui/Select";
 import { CopyButton, ErrorText, Field, Segmented, fmt, type ToolProps } from "./kit";
 import { CronError, RANGES, nextRuns, parseCron, type Cron, type Field as CronField, type FieldKind } from "./_developer/cron";
 import { Table, td } from "./_developer/ui";
+import { intlLocale } from "@/lib/i18n";
 
 const PRESETS: [string, string][] = [
   ["* * * * *", "prEveryMinute"],
@@ -21,7 +22,7 @@ const PRESETS: [string, string][] = [
   ["0 0 1 1 *", "prYearly"],
 ];
 
-const lang = () => (typeof document !== "undefined" ? document.documentElement.lang || undefined : undefined);
+const lang = () => (typeof document !== "undefined" ? intlLocale(document.documentElement.lang) || undefined : undefined);
 const monthName = (m: number) => new Intl.DateTimeFormat(lang(), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m - 1, 1)));
 const dayName = (d: number) => new Intl.DateTimeFormat(lang(), { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 1, 1 + (d % 7)))); // 2026-02-01 is a Sunday
 const list = (xs: string[]) => {

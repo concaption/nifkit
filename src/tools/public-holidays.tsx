@@ -11,6 +11,7 @@ import { Download } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Check, Controls, ErrorText, Stat, Stats, download, fmt, type ToolProps } from "./kit";
 import { toCsv } from "./_finance/num";
+import { intlLocale } from "@/lib/i18n";
 
 type Ctor = typeof HolidaysType;
 type HType = HolidaysTypes.HolidayType;
@@ -29,7 +30,7 @@ export default function PublicHolidays({ t, c }: ToolProps) {
   const [year, setYear] = useState(String(new Date().getFullYear()));
   const [types, setTypes] = useState<HType[]>(["public", "bank"]);
   const [check, setCheck] = useState("");
-  const lang = typeof document !== "undefined" ? (document.documentElement.lang || "en").split("-")[0] : "en";
+  const lang = typeof document !== "undefined" ? (intlLocale(document.documentElement.lang) || "en").split("-")[0] : "en";
 
   useEffect(() => {
     let live = true;

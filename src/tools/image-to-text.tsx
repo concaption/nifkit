@@ -18,6 +18,7 @@ import { useStoredSettings } from "./_pdf-3/settings";
 import { Group, SettingsPanel, Toggle } from "./_pdf-3/ui";
 import { LANGS, defaultLangs, forgetLangs, langOf, readyLangs, recognize, stop, toText, type OcrResult, type Progress } from "./_ocr/engine";
 import { loadSources, prepare, rotate, sampleFile } from "./_ocr/prep";
+import { intlLocale } from "@/lib/i18n";
 
 type Item = {
   id: number;
@@ -58,7 +59,7 @@ export default function ImageToText({ t, c }: ToolProps) {
     threshold: 60,
   });
   const [locale, setLocale] = useState("en");
-  useEffect(() => setLocale(document.documentElement.lang || navigator.language || "en"), []);
+  useEffect(() => setLocale(intlLocale(document.documentElement.lang) || navigator.language || "en"), []);
   const langs = useMemo(() => (s.langs ? s.langs.split(",").filter((x) => langOf(x)) : defaultLangs(locale)), [s.langs, locale]);
   const names = useMemo(() => {
     let dn: Intl.DisplayNames | null = null;

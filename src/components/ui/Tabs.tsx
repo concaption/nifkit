@@ -15,9 +15,11 @@ interface TabsProps {
  activeTab: string
  onChange: (tabId: string) => void
  className?: string
+ /** Accessible name of the tab strip; pass a translated one (defaults to the English "Tabs"). */
+ 'aria-label'?: string
 }
 
-export function Tabs({ tabs, activeTab, onChange, className }: TabsProps) {
+export function Tabs({ tabs, activeTab, onChange, className, 'aria-label': ariaLabel = 'Tabs' }: TabsProps) {
  const navRef = useRef<HTMLElement>(null)
  const [bar, setBar] = useState<{ x: number; w: number } | null>(null)
  const [ready, setReady] = useState(false)
@@ -53,7 +55,7 @@ export function Tabs({ tabs, activeTab, onChange, className }: TabsProps) {
 
  return (
  <div className={cn('border-b border-border', className)}>
- <nav ref={navRef} role="tablist" className="relative flex gap-1 -mb-px overflow-x-auto scrollbar-hide" aria-label="Tabs">
+ <nav ref={navRef} role="tablist" className="relative flex gap-1 -mb-px overflow-x-auto scrollbar-hide" aria-label={ariaLabel}>
  {tabs.map((tab) => {
  const isActive = tab.id === activeTab
  return (

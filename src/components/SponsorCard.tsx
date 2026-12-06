@@ -30,7 +30,7 @@ export default function SponsorCard({
           <span className="block text-[14px] font-semibold text-text-primary">{ui.openTitle}</span>
           <span className="mt-0.5 block text-[13px] leading-5 text-text-secondary">{ui.openBody}</span>
         </span>
-        <span className="inline-flex shrink-0 items-center gap-1 text-[12.5px] font-medium text-brand-primary-ink">
+        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-brand-primary-ink">
           {ui.openCta}
           <ArrowUpRight size={14} aria-hidden="true" className="rtl:-scale-x-100" />
         </span>
@@ -51,7 +51,7 @@ export default function SponsorCard({
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
           <span className="text-[14px] font-semibold text-text-primary">{sponsor.name}</span>
-          <span className="rounded border border-border px-1 py-px text-[10.5px] font-medium uppercase tracking-wide text-text-muted">{ui.sponsored}</span>
+          <span className="rounded-sm border border-border px-1 py-px text-[11px] font-medium uppercase tracking-wide text-text-muted">{ui.sponsored}</span>
         </span>
         <span className="mt-0.5 block text-[13px] leading-5 text-text-secondary">{ui.tagline[sponsor.id]}</span>
       </span>

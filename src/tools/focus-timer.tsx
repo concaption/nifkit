@@ -3,10 +3,11 @@ import FocusStats from "@/components/start/focus/FocusStats";
 import Mixer from "@/components/start/focus/Mixer";
 import Pomodoro from "@/components/start/focus/Pomodoro";
 import { type ToolProps } from "./kit";
+import { intlLocale } from "@/lib/i18n";
 
 // Pomodoro + ambient mixer + focus stats on one page. Shares its timer, mix and history with the Start page.
 export default function FocusTimer({ t }: ToolProps) {
-  const locale = typeof document !== "undefined" ? document.documentElement.lang || "en" : "en";
+  const locale = typeof document !== "undefined" ? intlLocale(document.documentElement.lang) || "en" : "en";
   return (
     <div className="space-y-4">
       <div className="grid gap-4 lg:grid-cols-2">

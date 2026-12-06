@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { ErrorText, Field, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { toInput } from "./dates";
 import { Headline, Num } from "./_converters-2/ui";
+import { intlLocale } from "@/lib/i18n";
 
 const DAY = 86400000;
 const isLeap = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
@@ -36,7 +37,7 @@ export default function DayOfYear({ t }: ToolProps) {
   const [year, setYear] = useState(() => String(new Date().getFullYear()));
   const [num, setNum] = useState("100");
   const d = parseDate(date);
-  const lang = typeof document !== "undefined" ? document.documentElement.lang || undefined : undefined;
+  const lang = typeof document !== "undefined" ? intlLocale(document.documentElement.lang) || undefined : undefined;
   const long = (x: Date) => x.toLocaleDateString(lang, { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
   let info: null | { doy: number; len: number; left: number; wk: { year: number; week: number }; q: number; leap: boolean; pct: number } = null;

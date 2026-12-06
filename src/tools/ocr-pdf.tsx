@@ -11,6 +11,7 @@ import { LANGS, defaultLangs, langOf, recognize, stop, toText, type Progress } f
 import { sampleFile } from "./_ocr/prep";
 import { addTextLayer, ocrFont, type OcrWord } from "./_pdf-6/textlayer";
 import { buildScanSample } from "./_pdf-6/samples";
+import { intlLocale } from "@/lib/i18n";
 
 const MAX_SIDE = 5000;
 
@@ -27,7 +28,7 @@ type Res = { blob: Blob; text: string; done: number; skipped: number; words: num
 export default function OcrPdf({ t, c }: ToolProps) {
   const pdf = usePdfFile();
   const [locale, setLocale] = useState("en");
-  useEffect(() => setLocale(document.documentElement.lang || navigator.language || "en"), []);
+  useEffect(() => setLocale(intlLocale(document.documentElement.lang) || navigator.language || "en"), []);
   const [langs, setLangs] = useState<string[] | null>(null);
   const chosen = langs ?? defaultLangs(locale);
   const names = useMemo(() => {

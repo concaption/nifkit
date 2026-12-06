@@ -5,7 +5,10 @@
 //   dateLabel(day, lang, "full")              // Gregorian day number in the page language
 //   duration(ms, t.hm)                        // "10 h 32 min" from a "{h} h {m} min" template
 //   toCsv(rows)                               // RFC 4180 text with a BOM for Excel
-export const pageLang = () => (typeof document !== "undefined" ? document.documentElement.lang || "en" : "en");
+import { pageIntlLocale } from "@/lib/i18n";
+
+/** The page language for Intl and data lookups (Saraiki -> Urdu, see intlLocale). */
+export const pageLang = () => pageIntlLocale();
 
 const cache = new Map<string, Intl.DateTimeFormat>();
 export function dtf(lang: string, o: Intl.DateTimeFormatOptions) {

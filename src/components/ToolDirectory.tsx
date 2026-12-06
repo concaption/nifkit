@@ -1,6 +1,7 @@
 "use client";
 // Tool browser: search, category chips, tag filters (AND, with live counts), sort, and active-filter pills.
 // State lives in the URL (?q, cat, tags, sort) so any filtered view can be shared or bookmarked.
+import { intlLocale } from "@/lib/i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, SlidersHorizontal, X } from "@/components/icons";
@@ -90,7 +91,7 @@ export default function ToolDirectory({
   const results = useMemo(() => {
     const list = cat === "all" ? withTags : withTags.filter((h) => h.category === cat);
     if (sort === "popular") return list;
-    const coll = new Intl.Collator(locale);
+    const coll = new Intl.Collator(intlLocale(locale));
     return [...list].sort((a, b) => coll.compare(a.name, b.name) * (sort === "az" ? 1 : -1));
   }, [withTags, cat, sort, locale]);
 
@@ -128,13 +129,13 @@ export default function ToolDirectory({
       .slice(0, 3)
       .map((id) => ({ id, name: tagNames[id] ?? id, on: tags.includes(id) }));
   const visibleTags = moreTags ? tagFacets : tagFacets.slice(0, TAGS_SHOWN);
-  const pill = "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none";
+  const pill = "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-[13px] font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none";
 
   return (
     <div>
       {quickTags && quickTags.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 pb-3 pt-2" role="group" aria-label={ui.quickFilters}>
-          <span className="me-1 text-[12.5px] text-text-tertiary">{ui.quickFilters}</span>
+          <span className="me-1 text-xs text-text-tertiary">{ui.quickFilters}</span>
           {quickTags.map((t) => {
             const on = tags.includes(t);
             return (
@@ -144,7 +145,7 @@ export default function ToolDirectory({
                 aria-pressed={on}
                 onClick={() => toggleTag(t)}
                 className={cn(
-                  "inline-flex h-8 items-center gap-1 rounded-full border px-3 text-[13px] font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none",
+                  "inline-flex h-8 items-center gap-1 rounded-lg border px-3 text-[13px] font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none",
                   on ? "border-brand-primary-strong bg-brand-primary-strong text-brand-on-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover hover:text-text-primary",
                 )}
               >
@@ -154,7 +155,7 @@ export default function ToolDirectory({
           })}
         </div>
       )}
-      <div className="sticky top-14 z-10 -mx-4 border-b border-border bg-surface-page/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+      <div className="sticky top-14 z-10 border-b border-border bg-surface-page/90 py-3 backdrop-blur">
         <div className="flex gap-2">
           <div className="min-w-0 flex-1">
             <SearchInput value={q} onChange={setQ} placeholder={ui.searchPlaceholder} debounceMs={80} />
@@ -166,7 +167,7 @@ export default function ToolDirectory({
             aria-controls="tool-filters"
             aria-label={ui.filters}
             className={cn(
-              "inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border px-3 text-sm font-medium shadow-xs transition-colors focus-visible:shadow-focus focus-visible:outline-none",
+              "inline-flex shrink-0 items-center gap-2 rounded-lg border px-3 text-sm font-medium shadow-xs transition-colors focus-visible:shadow-focus focus-visible:outline-none",
               open || active ? "border-brand-primary text-brand-primary-ink" : "border-border bg-surface-card text-text-secondary hover:border-border-hover hover:text-text-primary",
             )}
           >
@@ -217,7 +218,7 @@ export default function ToolDirectory({
                     aria-pressed={on}
                     onClick={() => toggleTag(t)}
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[12.5px] font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none",
+                      "inline-flex h-7 items-center gap-1 rounded-lg border px-2 text-xs font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none",
                       on ? "border-brand-primary-strong bg-brand-primary-strong text-brand-on-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover hover:text-text-primary",
                     )}
                   >
@@ -230,7 +231,7 @@ export default function ToolDirectory({
                 );
               })}
               {tagFacets.length > TAGS_SHOWN && (
-                <button type="button" onClick={() => setMoreTags((v) => !v)} className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[12.5px] font-medium text-brand-primary-ink hover:underline">
+                <button type="button" onClick={() => setMoreTags((v) => !v)} className="inline-flex h-7 items-center gap-1 rounded-lg px-2 text-xs font-medium text-brand-primary-ink hover:underline">
                   {moreTags ? ui.fewerTags : ui.moreTags.replace("{count}", String(tagFacets.length - TAGS_SHOWN))}
                   <ChevronDown size={14} className={cn("transition-transform", moreTags && "rotate-180")} aria-hidden="true" />
                 </button>
@@ -262,8 +263,8 @@ export default function ToolDirectory({
               ))}
             </div>
           ) : (
-            <div className="py-12 text-center">
-              <p className="text-text-secondary">{ui.noResults}</p>
+            <div className="rounded-2xl border border-dashed border-border px-4 py-10 text-center">
+              <p className="text-sm text-text-secondary">{ui.noResults}</p>
               {(active > 0 || searching) && (
                 <button type="button" onClick={clearAll} className="mt-3 text-sm font-medium text-brand-primary-ink hover:underline">
                   {ui.clearFilters}
@@ -302,9 +303,9 @@ export default function ToolDirectory({
 
 function ActivePill({ label, onRemove, removeLabel }: { label: string; onRemove: () => void; removeLabel: string }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-section py-0.5 pe-1 ps-2.5 text-[12.5px] font-medium text-text-primary">
+    <span className="inline-flex h-7 items-center gap-1 rounded-lg border border-border bg-surface-section pe-1 ps-2.5 text-xs font-medium text-text-primary">
       {label}
-      <button type="button" onClick={onRemove} aria-label={removeLabel.replace("{name}", label)} className="grid h-5 w-5 place-items-center rounded-full text-text-tertiary hover:bg-surface-card hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none">
+      <button type="button" onClick={onRemove} aria-label={removeLabel.replace("{name}", label)} className="grid h-5 w-5 place-items-center rounded-md text-text-tertiary hover:bg-surface-card hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none">
         <X size={12} aria-hidden="true" />
       </button>
     </span>

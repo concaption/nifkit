@@ -1,5 +1,6 @@
 "use client";
 // World clocks: cities / time zones via Intl, with the offset from here and day or night ("nifkit:start-clocks").
+import { intlLocale } from "@/lib/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { Globe, Moon, Sun, X } from "@/components/icons";
 import { IconButton } from "@/components/ui/IconButton";
@@ -40,7 +41,7 @@ export default function WorldClocks({ ui, locale, h12 }: { ui: Ui; locale: strin
           const diff = offsetMin(now, z) - hereOff;
           const day = w.hour >= 6 && w.hour < 18;
           const rel = w.day === hereDay ? "" : diff > 0 ? ui.startWcTomorrow : ui.startWcYesterday;
-          const time = new Intl.DateTimeFormat(locale, { timeZone: z, hour: "numeric", minute: "2-digit", ...(h12 === undefined ? {} : { hour12: h12 }) }).format(now);
+          const time = new Intl.DateTimeFormat(intlLocale(locale), { timeZone: z, hour: "numeric", minute: "2-digit", ...(h12 === undefined ? {} : { hour12: h12 }) }).format(now);
           return (
             <li key={z} className={cn(CARD, "group relative px-3 py-2.5")}>
               <div className="flex items-center gap-1.5 pe-6">

@@ -6,7 +6,7 @@ import { POPULAR_TAGS, TAGS, tagName, toolsTagged } from "@/lib/tags";
 import ToolDirectory from "@/components/ToolDirectory";
 import { buildDirectory } from "@/lib/directory";
 import TagChip from "@/components/TagChip";
-import { Tag } from "@/components/icons";
+import { ChevronRight, Tag } from "@/components/icons";
 
 type P = { params: Promise<{ locale: string; tag: string }> };
 
@@ -41,23 +41,27 @@ export default async function TagPage({ params }: P) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      <nav className="pt-6 text-[13px] text-text-secondary">
-        <Link href={`/${locale}/`} className="hover:text-text-primary">
+      <nav className="flex items-center gap-1.5 pt-6 text-[13px] text-text-secondary" aria-label={m.ui.allTools}>
+        <Link href={`/${locale}/`} prefetch={false} className="hover:text-text-primary">
           {m.ui.allTools}
         </Link>
+        <ChevronRight size={14} className="text-text-muted rtl:rotate-180" aria-hidden="true" />
+        <span className="text-text-primary" aria-current="page">
+          #{name}
+        </span>
       </nav>
       <section className="flex items-start gap-4 pb-6 pt-4">
         <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-border bg-surface-card text-brand-primary" aria-hidden="true">
           <Tag size={26} />
         </span>
-        <div className="min-w-0">
-          <h1 className="text-[28px] font-semibold leading-9 tracking-tight text-text-primary">{m.ui.tagTitle.replace("{tag}", name)}</h1>
-          <p className="mt-1 max-w-xl text-[15px] leading-6 text-text-secondary">{(tag === "web" ? m.ui.tagWebDesc : m.ui.tagDesc).replace("{tag}", name).replace("{count}", String(tools.length))}</p>
+        <div className="min-w-0 flex-1">
+          <h1 className="text-[24px] font-semibold leading-8 tracking-tight text-text-primary [overflow-wrap:anywhere] sm:text-[28px] sm:leading-9">{m.ui.tagTitle.replace("{tag}", name)}</h1>
+          <p className="mt-1 max-w-2xl text-[15px] leading-6 text-text-secondary">{(tag === "web" ? m.ui.tagWebDesc : m.ui.tagDesc).replace("{tag}", name).replace("{count}", String(tools.length))}</p>
         </div>
       </section>
       <ToolDirectory groups={groups} tagNames={tagNames} ui={m.ui} locale={locale} flat hideTag={tag} />
       <section className="pt-12">
-        <h2 className="mb-3 text-[16px] font-semibold">{m.ui.allTags}</h2>
+        <h2 className="mb-3 text-base font-semibold text-text-primary">{m.ui.allTags}</h2>
         <div className="flex flex-wrap gap-1.5">
           {POPULAR_TAGS.map((id) => (
             <TagChip key={id} href={`/${locale}/t/${id}/`} name={tagName(m, id)} active={id === tag} />

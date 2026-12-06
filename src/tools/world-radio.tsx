@@ -9,6 +9,7 @@ import { ExternalLink, Pause, Play, Radio, Search, Star } from "@/components/ico
 import { cn } from "@/lib/utils";
 import { Check, Controls, ErrorText, Segmented, fmt, type ToolProps } from "./kit";
 import { getJson, useSaved } from "./_life-sc/store";
+import { intlLocale } from "@/lib/i18n";
 
 type Station = {
   stationuuid: string;
@@ -92,7 +93,7 @@ export default function WorldRadio({ t }: ToolProps) {
 
   const regionName = useMemo(() => {
     try {
-      const dn = new Intl.DisplayNames([document.documentElement.lang || "en", "en"], { type: "region" });
+      const dn = new Intl.DisplayNames([intlLocale(document.documentElement.lang) || "en", "en"], { type: "region" });
       return (code: string, fallback: string) => dn.of(code) ?? fallback;
     } catch {
       return (_: string, f: string) => f;

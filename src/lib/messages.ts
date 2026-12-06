@@ -1,5 +1,5 @@
 import "server-only";
-import { LOCALE_CODES, type Locale } from "./i18n";
+import { LOCALE_CODES, localeDir, type Locale } from "./i18n";
 import enBase from "@/messages/en.json";
 import { PACKS } from "./tools";
 
@@ -41,12 +41,42 @@ export function toolMsg(m: Messages, slug: string): ToolMessages {
   return m.tools[slug] ?? { name: slug, desc: "" };
 }
 
+const rawCache = new Map<Locale, Record<string, ToolMessages>>();
+
+/** The tool strings a locale's own pack files carry, before any English fallback. */
 async function toolStrings(locale: Locale): Promise<Record<string, ToolMessages>> {
+  if (rawCache.has(locale)) return rawCache.get(locale)!;
   const out: Record<string, ToolMessages> = {};
   for (const { pack } of PACKS) {
     try {
       Object.assign(out, (await import(`@/messages/tools/${pack}/${locale}.json`)).default);
     } catch {}
   }
+  rawCache.set(locale, out);
   return out;
+}
+
+/**
+ * Whether a tool's strings exist in this locale or fell back to English. A tool counts as translated when its pack's
+ * <locale>.json has an entry for the slug and, if the English entry has tool strings (`t`), at least half of those
+ * keys. Checked at build time; English is always translated.
+ */
+export async function toolTranslated(locale: Locale, slug: string): Promise<boolean> {
+  if (locale === "en" || !LOCALE_CODES.includes(locale)) return true;
+  const own = (await toolStrings(locale))[slug];
+  if (!own) return false;
+  const enKeys = Object.keys((await toolStrings("en"))[slug]?.t ?? {});
+  if (!enKeys.length) return true;
+  const have = enKeys.filter((k) => own.t?.[k]).length;
+  return have * 2 >= enKeys.length;
+}
+
+/**
+ * Attributes for the element that wraps a tool component (owner decision 2026-12-06): in a right-to-left locale, a
+ * tool whose strings fell back to English renders as an English, left-to-right island, so its sentences, punctuation
+ * and numbers keep their order. The page shell (header, breadcrumbs, FAQ, footer) stays right to left.
+ */
+export async function toolAreaAttrs(locale: Locale, slug: string): Promise<{ dir?: "ltr"; lang?: "en" }> {
+  if (localeDir(locale) !== "rtl" || (await toolTranslated(locale, slug))) return {};
+  return { dir: "ltr", lang: "en" };
 }

@@ -2,6 +2,7 @@
 // Themed date range picker (ported from FoxReach): presets on the start side, two months (one on narrow
 // screens), the chosen range and Cancel/Apply in the footer. A preset applies at once; a custom range on Apply.
 // Values are local "YYYY-MM-DD" days. Use this instead of a pair of <input type="date">.
+import { intlLocale } from "@/lib/i18n";
 import { useRef, useState } from "react";
 import { CalendarDays, ChevronDown, X } from "@/components/icons";
 import { cn } from "@/lib/utils";
@@ -70,7 +71,7 @@ export function DateRangePicker({
           aria-label={`${name}: ${text || placeholder || t.anyDate}`}
           className={cn(
             "inline-flex w-full items-center gap-2 rounded-xl border bg-surface-card pe-2.5 ps-3 text-start text-sm transition-[border-color,box-shadow]",
-            size === "sm" ? "h-9" : "h-10 touch:min-h-11",
+            size === "sm" ? "h-8 touch:min-h-10" : "h-[42px] touch:min-h-11",
             open ? "border-brand-primary shadow-focus" : "border-border shadow-xs hover:border-border-hover",
           )}
         >
@@ -132,7 +133,7 @@ function RangePanel({ value, presets, min, max, maxSpanDays, clearable, twoMonth
   const span = draft.start && draft.end ? daysInclusive(draft.start, draft.end) : 0;
   const tooLong = !!maxSpanDays && span > maxSpanDays;
   const canApply = !!draft.start && !!draft.end && !tooLong;
-  const nf = new Intl.NumberFormat(locale);
+  const nf = new Intl.NumberFormat(intlLocale(locale));
   return (
     <>
       <div className="flex flex-col sm:flex-row">

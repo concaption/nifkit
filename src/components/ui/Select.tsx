@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import { Check, ChevronDown, Search } from '@/components/icons'
 import { cn } from '@/lib/utils'
 import { filterSelectOptions } from '@/lib/select-filter'
+import { usePickerUi } from './picker-ui'
 
 export interface SelectOption {
   value: string
@@ -47,6 +48,10 @@ export interface SelectProps {
    * as email addresses, sets this so they fit. Kept inside the window.
    */
   panelMinWidth?: number
+  /** Shown when the search matches nothing. Defaults to the locale's `ui.picker.noMatches`. */
+  noMatchesText?: string
+  /** Shown when there are no options at all. Defaults to the locale's `ui.picker.noOptions`. */
+  noOptionsText?: string
 }
 
 
@@ -88,9 +93,12 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
     searchable: searchableProp,
     searchPlaceholder = 'Search...',
     panelMinWidth,
+    noMatchesText,
+    noOptionsText,
   },
   ref,
 ) {
+  const { t: pickerUi } = usePickerUi()
   const reactId = useId()
   const triggerId = id ?? `select-${reactId}`
   const listboxId = `${triggerId}-listbox`
@@ -306,10 +314,10 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         onKeyDown={onTriggerKeyDown}
         onFocus={onFocus}
         className={cn(
-          'flex items-center justify-between gap-2 text-left bg-surface-card border border-border text-text-primary',
+          'flex items-center justify-between gap-2 text-start bg-surface-card border border-border text-text-primary',
           'shadow-xs transition-[border-color,box-shadow,background-color] duration-150 hover:border-border-hover focus:outline-none focus:border-brand-primary focus:shadow-focus',
           'disabled:opacity-60 disabled:cursor-not-allowed',
-          sm ? 'h-8 touch:h-10 w-auto rounded-lg px-2.5 text-sm' : 'w-full rounded-xl px-4 py-2.5 touch:min-h-11 touch:text-base',
+          sm ? 'h-8 touch:h-10 w-auto rounded-lg px-2.5 text-sm' : 'w-full rounded-xl px-4 py-2.5 text-sm touch:min-h-11 touch:text-base',
           open && 'border-brand-primary ring-2 ring-brand-primary/10',
           error && 'border-semantic-error hover:border-semantic-error focus:border-semantic-error focus:shadow-[0_0_0_3px_rgb(var(--fx-error)/0.18)]',
           className,
@@ -378,7 +386,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
             style={sheet ? undefined : { maxHeight: PANEL_MAX_HEIGHT }}
             className={cn('overflow-y-auto overscroll-contain py-1 focus:outline-none', sheet && 'min-h-0 flex-1 py-2')}
           >
-            {visible.length === 0 && <div className="px-3 py-2 text-sm text-text-muted">{query ? 'No matches' : 'No options'}</div>}
+            {visible.length === 0 && <div className="px-3 py-2 text-sm text-text-muted">{query ? (noMatchesText ?? pickerUi.noMatches) : (noOptionsText ?? pickerUi.noOptions)}</div>}
             {visible.map((option, i) => {
               const isSelected = option.value === value
               const isActive = i === activeIndex

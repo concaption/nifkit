@@ -75,7 +75,7 @@ function Field({
         ref={anchor}
         className={cn(
           "relative flex w-full items-center rounded-xl border bg-surface-card text-sm transition-[border-color,box-shadow]",
-          size === "sm" ? "h-9" : "h-10 touch:min-h-11",
+          size === "sm" ? "h-8 touch:min-h-10" : "h-[42px] touch:min-h-11",
           open ? "border-brand-primary shadow-focus" : "border-border shadow-xs hover:border-border-hover",
           disabled && "pointer-events-none opacity-50",
         )}
@@ -300,12 +300,12 @@ export function TimePicker({ value, onChange, seconds, step, ...f }: FieldBase &
                 key={q}
                 type="button"
                 onClick={() => onChange(seconds ? `${q}:00` : q)}
-                className={cn("h-8 rounded-lg text-[12.5px] tabular-nums transition-colors", value.startsWith(q) ? "bg-brand-primary/10 font-medium text-brand-primary-ink" : "text-text-secondary hover:bg-surface-section hover:text-text-primary")}
+                className={cn("h-8 rounded-lg text-[13px] tabular-nums transition-colors", value.startsWith(q) ? "bg-brand-primary/10 font-medium text-brand-primary-ink" : "text-text-secondary hover:bg-surface-section hover:text-text-primary")}
               >
                 {formatTime(locale, q)}
               </button>
             ))}
-            <button type="button" onClick={now} className="h-8 rounded-lg text-[12.5px] font-medium text-brand-primary-ink hover:bg-surface-section">
+            <button type="button" onClick={now} className="h-8 rounded-lg text-[13px] font-medium text-brand-primary-ink hover:bg-surface-section">
               {t.now}
             </button>
           </div>

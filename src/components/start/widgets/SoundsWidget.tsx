@@ -10,7 +10,7 @@ export default function SoundsWidget({ ui, compact, sleep }: { ui: Ui; compact: 
     <section>
       <Label icon={<Headphones size={13} aria-hidden="true" />}>{ui.startW_sounds}</Label>
       <div className={cn(CARD, compact ? "p-3" : "p-4")}>
-        <Mixer s={pick(ui, "startF_")} compact defaultSleep={sleep} />
+        <Mixer s={pick(ui, "startF_")} compact defaultSleep={sleep} collapse={6} />
       </div>
     </section>
   );

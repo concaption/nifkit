@@ -220,7 +220,7 @@ export default function StartGrid({
                 else cells.current.delete(w.id);
               }}
               className={cn(
-                "@container relative min-w-0",
+                "start-cell @container relative min-w-0",
                 spanClass(size, mode.cols),
                 editing ? show === "desktop" ? "max-md:opacity-50" : show === "mobile" ? "md:opacity-50" : "" : SHOW_CLASS[show],
                 editing && "start-cell-frame rounded-2xl outline-2 outline-offset-[6px] outline-dashed outline-border-hover",

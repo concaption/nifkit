@@ -5,6 +5,7 @@
 // Each has availability(options) -> "unavailable" | "downloadable" | "downloading" | "available" and
 // create({ ...options, monitor }) with "downloadprogress" events. Nothing leaves the device.
 import { useCallback, useEffect, useRef, useState } from "react";
+import { intlLocale } from "@/lib/i18n";
 
 export type AiName = "Summarizer" | "Rewriter" | "Writer" | "Proofreader" | "Translator" | "LanguageDetector" | "LanguageModel";
 
@@ -193,6 +194,6 @@ export function chunkText(text: string, maxChars: number): string[] {
 
 /** UI language for APIs that take an output language; falls back to English when not one the models support. */
 export function pageLang(supported = ["en", "es", "ja"]) {
-  const l = (typeof document !== "undefined" ? document.documentElement.lang : "en").slice(0, 2);
+  const l = (typeof document !== "undefined" ? intlLocale(document.documentElement.lang) : "en").slice(0, 2);
   return supported.includes(l) ? l : "en";
 }

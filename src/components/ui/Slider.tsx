@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useId, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import { clampToStep } from '@/lib/number-field'
 
@@ -37,6 +37,11 @@ export interface RangeSliderProps extends SliderBase {
  * dragging or focused. Each thumb is a `role="slider"` with arrow, Page
  * Up/Down (10 steps), Home and End keys; clicking the track moves the
  * nearest thumb. Range thumbs cannot cross.
+ *
+ * RTL (2026-12-06): in a right-to-left context (ar, ur) the track fills from
+ * the right, dragging follows, and Left/Right arrows follow reading direction.
+ * The direction is read from the track's computed style, so an LTR island
+ * inside an RTL page stays LTR.
  */
 export function Slider({ value, onChange, onChangeEnd, thumbLabel = 'Value', ...rest }: SliderProps) {
   return (
@@ -70,6 +75,11 @@ function SliderCore({
   const [active, setActive] = useState<number | null>(null)
   const latest = useRef(values)
   latest.current = values
+  const [rtl, setRtl] = useState(false)
+  useLayoutEffect(() => {
+    if (trackRef.current) setRtl(getComputedStyle(trackRef.current).direction === 'rtl')
+  }, [])
+  const isRtl = () => (trackRef.current ? getComputedStyle(trackRef.current).direction === 'rtl' : rtl)
 
   const pct = (v: number) => (max === min ? 0 : ((v - min) / (max - min)) * 100)
   const fmt = (v: number) => (formatValue ? formatValue(v) : v.toLocaleString())
@@ -94,7 +104,8 @@ function SliderCore({
   const fromPointer = (clientX: number) => {
     const rect = trackRef.current?.getBoundingClientRect()
     if (!rect || rect.width === 0) return min
-    return min + Math.min(Math.max((clientX - rect.left) / rect.width, 0), 1) * (max - min)
+    const from = isRtl() ? rect.right - clientX : clientX - rect.left
+    return min + Math.min(Math.max(from / rect.width, 0), 1) * (max - min)
   }
 
   const startDrag = (index: number, e: React.PointerEvent) => {
@@ -124,8 +135,9 @@ function SliderCore({
 
   const onKey = (index: number, e: React.KeyboardEvent) => {
     const v = values[index]
+    const fwd = isRtl() ? -1 : 1
     const map: Record<string, number> = {
-      ArrowRight: v + step, ArrowUp: v + step, ArrowLeft: v - step, ArrowDown: v - step,
+      ArrowRight: v + step * fwd, ArrowUp: v + step, ArrowLeft: v - step * fwd, ArrowDown: v - step,
       PageUp: v + step * 10, PageDown: v - step * 10, Home: min, End: max,
     }
     if (!(e.key in map)) return
@@ -150,7 +162,7 @@ function SliderCore({
         <span
           aria-hidden="true"
           className="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-brand-primary bg-[linear-gradient(180deg,rgb(255_255_255/0.22),rgb(255_255_255/0)_70%)]"
-          style={{ left: `${start}%`, right: `${100 - end}%` }}
+          style={{ insetInlineStart: `${start}%`, insetInlineEnd: `${100 - end}%` }}
         />
         {values.map((v, i) => (
           <div
@@ -168,9 +180,12 @@ function SliderCore({
             onKeyDown={(e) => onKey(i, e)}
             onFocus={() => setActive((a) => (a === null ? i : a))}
             onBlur={() => setActive(null)}
-            style={{ left: `${pct(v)}%`, zIndex: active === i ? 20 : 10 }}
+            style={{ insetInlineStart: `${pct(v)}%`, zIndex: active === i ? 20 : 10 }}
             className={cn(
-              'group/thumb absolute top-1/2 grid h-5 w-5 touch:h-7 touch:w-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-border bg-surface-card',
+              'group/thumb absolute top-1/2 grid h-5 w-5 touch:h-7 touch:w-7 -translate-y-1/2 place-items-center',
+              // Centre the thumb on its inline-start offset: back half its width toward the start side.
+              rtl ? 'translate-x-1/2' : '-translate-x-1/2',
+              'rounded-full border border-border bg-surface-card',
               'shadow-[0_2px_4px_rgb(0_0_0/0.12),inset_0_1px_0_rgb(255_255_255/0.8)] transition-[transform,box-shadow,border-color] duration-150',
               'focus-visible:outline-none focus-visible:shadow-focus',
               !disabled && 'cursor-grab hover:scale-105 active:cursor-grabbing',
@@ -186,7 +201,7 @@ function SliderCore({
                   'transition-[transform,box-shadow] duration-150',
                   // Centered on the thumb, but pinned to the thumb's edge near the track ends so a
                   // wide value never pokes past a narrow (390 px) page.
-                  pct(v) > 85 ? 'right-[-2px]' : pct(v) < 15 ? 'left-[-2px]' : 'left-1/2 -translate-x-1/2',
+                  pct(v) > 85 ? 'end-[-2px]' : pct(v) < 15 ? 'start-[-2px]' : 'left-1/2 -translate-x-1/2',
                   active === i && '-translate-y-0.5 shadow-md',
                 )}
               >

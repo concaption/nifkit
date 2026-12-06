@@ -1,7 +1,8 @@
 // Formatting helpers for the Islamic tools: page language, clock times in a zone, numbers, Hijri dates.
 import type { HDate } from "./hijri";
+import { intlLocale } from "@/lib/i18n";
 
-export const pageLang = () => (typeof document !== "undefined" ? document.documentElement.lang || "en" : "en");
+export const pageLang = () => (typeof document !== "undefined" ? intlLocale(document.documentElement.lang) || "en" : "en");
 
 const cache = new Map<string, Intl.DateTimeFormat>();
 function dtf(lang: string, o: Intl.DateTimeFormatOptions) {

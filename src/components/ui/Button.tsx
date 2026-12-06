@@ -27,8 +27,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
  danger: cn('bg-semantic-error text-semantic-error-foreground font-semibold shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_0_0_1px_rgb(var(--fx-error)/0.9),0_1px_2px_rgb(var(--fx-error)/0.3)] hover:bg-semantic-error/90', GLOSS),
  }
 
+ // Heights: sm 32 (matches Select sm, SearchInput sm, chips), md 42 (matches
+ // Input, Select md, NumberField, DatePicker), lg 48. Icons inside: 15 px in
+ // sm and md, 16 px in lg.
  const sizes = {
- sm: 'px-3 py-1.5 text-sm touch:min-h-10',
+ sm: 'h-8 px-3 text-sm touch:min-h-10',
  md: 'px-4 py-2.5 text-sm touch:min-h-11',
  lg: 'px-6 py-3 text-base touch:min-h-12',
  }

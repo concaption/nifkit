@@ -8,6 +8,7 @@ import { ErrorText, Panel, Segmented, baseName, download, fmt, type ToolProps } 
 import { conform, fmtTime, seconds } from "./_media/audio";
 import { AudioSource, FileRow, PlayButton, ProgressBar, Waveform, useAudioFile, usePcmPlayer } from "./_media/ui";
 import type { Segment, WhisperIn, WhisperOut } from "./_media-2/whisper.worker";
+import { intlLocale } from "@/lib/i18n";
 
 const MODELS = {
   tiny: { id: "onnx-community/whisper-tiny", mb: { wasm: 41, webgpu: 120 } },
@@ -80,7 +81,7 @@ function useRecorder(onDone: (f: File) => void) {
 }
 
 export default function SpeechToText({ t, c }: ToolProps) {
-  const ui = (typeof document !== "undefined" && document.documentElement.lang) || "en";
+  const ui = (typeof document !== "undefined" && intlLocale(document.documentElement.lang)) || "en";
   const a = useAudioFile();
   const [src, setSrc] = useState<"file" | "mic">("file");
   const mic = useRecorder((f) => a.load(f));
