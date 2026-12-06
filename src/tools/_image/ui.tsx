@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { Button } from "@/components/ui/Button";
-import { Check, FileDrop, fmt, formatBytes, type Common } from "../kit";
+import { Check, ChipGroup, ColorField, ErrorText, FileDrop, fmt, formatBytes, type Common } from "../kit";
 import type { Param, Values } from "./effects";
 import { usePasteImages } from "./hooks";
 import { imageFiles, openImage } from "./img";
@@ -14,24 +14,8 @@ import { sampleImage } from "./sample";
 
 export type T = Record<string, string>;
 
-export function ColorField({ label, value, onChange, className }: { label: string; value: string; onChange: (v: string) => void; className?: string }) {
-  return (
-    <div className={cn("min-w-0", className)}>
-      <span className="label">{label}</span>
-      <div className="flex items-center gap-2">
-        <input type="color" aria-label={label} className="color-input w-12 shrink-0" value={value} onChange={(e) => onChange(e.target.value)} />
-        <input
-          className="field w-28 font-mono text-[13px]"
-          dir="ltr"
-          aria-label={label}
-          value={value}
-          onChange={(e) => /^#[0-9a-f]{0,6}$/i.test(e.target.value) && onChange(e.target.value)}
-          spellCheck={false}
-        />
-      </div>
-    </div>
-  );
-}
+/** Colour swatch + hex box (kit ColorField; kept as a pack export for existing imports). */
+export { ColorField } from "../kit";
 
 /** Controls for an effect's parameters. Labels come from t[key]; select options from t[key_option]. */
 export function ParamControls({ params, values, set, t, wide }: { params: Param[]; values: Values; set: (k: string, v: number | string | boolean) => void; t: T; wide?: boolean }) {
@@ -157,15 +141,11 @@ export function ImageSlot({ c, t, loaded, take, err, extra }: { c: Common; t: T;
     return (
       <div className="space-y-2">
         <ImageDrop c={c} t={t} onFiles={take} />
-        {err && (
-          <p role="alert" className="text-sm text-semantic-error">
-            {t.badImage ?? c.error}
-          </p>
-        )}
+        {err && <ErrorText msg={t.badImage ?? c.error} className="mt-0" />}
       </div>
     );
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border bg-surface-card px-4 py-2.5 shadow-xs">
+    <div className="panel flex flex-wrap items-center justify-between gap-2 py-2.5">
       <div className="min-w-0 text-sm">
         <span className="font-medium text-text-primary [overflow-wrap:anywhere]">{loaded.file.name}</span>
         <span className="text-text-secondary tabular-nums" dir="ltr">
@@ -236,7 +216,7 @@ export function BeforeAfter({ before, after, labels, className }: { before: Reac
           else return;
           e.preventDefault();
         }}
-        className="absolute top-1/2 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-black/10 bg-white text-neutral-700 shadow-elevated focus-visible:shadow-focus focus-visible:outline-none"
+        className="absolute top-1/2 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-border bg-surface-card text-text-primary shadow-elevated focus-visible:shadow-focus focus-visible:outline-none"
         style={{ left: `${pos}%` }}
       >
         <ArrowLeftRight size={16} aria-hidden="true" />
@@ -280,25 +260,7 @@ export function ScaledNote({ t, w, h, ow, oh }: { t: T; w: number; h: number; ow
   return <p className="text-xs text-text-tertiary">{fmt(t.scaled, { size: `${w}×${h}` })}</p>;
 }
 
-/** Pill buttons for a handful of presets (ratios, angles, sizes). One is pressed at a time. */
+/** Chips for a handful of presets (ratios, angles, sizes). One is picked at a time (kit ChipGroup). */
 export function Chips<V extends string>({ value, options, onChange, label }: { value: V; options: { value: V; label: ReactNode }[]; onChange: (v: V) => void; label: string }) {
-  return (
-    <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-1.5">
-      {options.map((o) => (
-        <button
-          key={o.value}
-          type="button"
-          role="radio"
-          aria-checked={value === o.value}
-          onClick={() => onChange(o.value)}
-          className={cn(
-            "inline-flex h-9 items-center rounded-full border px-3.5 text-[13px] font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none",
-            value === o.value ? "border-brand-primary bg-brand-primary-light text-brand-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover hover:text-text-primary",
-          )}
-        >
-          {o.label}
-        </button>
-      ))}
-    </div>
-  );
+  return <ChipGroup value={value} options={options} onChange={onChange} label={label} />;
 }

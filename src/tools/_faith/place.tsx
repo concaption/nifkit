@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { cities, cityById, cityId, type City } from "./cities";
+import { ErrorText } from "../kit";
 
 export type Place = { name: string; cc: string; lat: number; lng: number; tz: string; gps: boolean };
 type Saved = { kind: "city"; id: string } | { kind: "gps"; lat: number; lng: number; tz: string; name: string; cc: string };
@@ -169,7 +170,7 @@ export function PlacePicker({ place, setCity, setPoint, tx, locale }: { place: P
           <MapPin size={13} aria-hidden="true" />
           {place.lat.toFixed(3)}, {place.lng.toFixed(3)} · {place.tz}
         </span>
-        <button type="button" className="text-brand-primary underline-offset-2 hover:underline" onClick={() => setManual((m) => !m)} aria-expanded={manual}>
+        <button type="button" className="rounded-sm text-brand-primary underline-offset-2 hover:underline focus-visible:shadow-focus focus-visible:outline-none" onClick={() => setManual((m) => !m)} aria-expanded={manual}>
           {tx.coordinates}
         </button>
       </div>
@@ -187,9 +188,7 @@ export function PlacePicker({ place, setCity, setPoint, tx, locale }: { place: P
         </div>
       )}
       {err && (
-        <p role="alert" className="text-xs text-semantic-error">
-          {err}
-        </p>
+        <ErrorText msg={err} className="mt-0 text-xs" />
       )}
     </div>
   );

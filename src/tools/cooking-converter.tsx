@@ -1,8 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Select } from "@/components/ui/Select";
-import { cn } from "@/lib/utils";
-import { Check, ErrorText, fmt, type ToolProps } from "./kit";
+import { Check, DataTable, ErrorText, fmt, type ToolProps } from "./kit";
 import { GAS, INGREDIENTS, KUNITS, cToF, density, fToC, nearestGas } from "./_converters-2/cooking";
 import { nf, parseNum } from "./_converters-2/num";
 import { KV, ModeSwitch, Num, ValueGrid } from "./_converters-2/ui";
@@ -160,33 +159,22 @@ function Oven({ t }: ToolProps) {
           ]}
         />
       )}
-      <div className="panel p-0">
-        <div className="border-b border-border px-4 py-3 text-sm font-medium text-text-primary">{t.chart}</div>
-        <div className="overflow-auto">
-          <table className="w-full text-sm tabular-nums">
-            <thead className="bg-surface-section text-text-secondary">
-              <tr>
-                <th className="px-4 py-2 text-start font-medium">{t.gasMark}</th>
-                <th className="px-4 py-2 text-end font-medium">°C</th>
-                <th className="px-4 py-2 text-end font-medium">{t.fanShort}</th>
-                <th className="px-4 py-2 text-end font-medium">°F</th>
-                <th className="px-4 py-2 text-start font-medium">{t.heat}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {GAS.map((g) => (
-                <tr key={g.mark} className={cn("border-t border-border", gas?.mark === g.mark && "bg-brand-primary-light/40")}>
-                  <td className="px-4 py-1.5 text-text-primary" dir="ltr">{g.mark}</td>
-                  <td className="px-4 py-1.5 text-end text-text-primary" dir="ltr">{g.c}</td>
-                  <td className="px-4 py-1.5 text-end text-text-primary" dir="ltr">{g.c - 20}</td>
-                  <td className="px-4 py-1.5 text-end text-text-primary" dir="ltr">{g.f}</td>
-                  <td className="px-4 py-1.5 text-text-secondary">{t["w_" + g.word]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <DataTable
+        title={t.chart}
+        caption={t.chart}
+        maxHeight={null}
+        dense
+        columns={[
+          { header: t.gasMark, mono: true, align: "start", render: (g: (typeof GAS)[number]) => g.mark },
+          { header: "°C", numeric: true, render: (g: (typeof GAS)[number]) => g.c },
+          { header: t.fanShort, numeric: true, render: (g: (typeof GAS)[number]) => g.c - 20 },
+          { header: "°F", numeric: true, render: (g: (typeof GAS)[number]) => g.f },
+          { header: t.heat, className: "text-text-secondary", render: (g: (typeof GAS)[number]) => t["w_" + g.word] },
+        ]}
+        rows={GAS}
+        rowKey={(g) => String(g.mark)}
+        rowClassName={(g) => (gas?.mark === g.mark ? "bg-brand-primary-light/40" : undefined)}
+      />
     </div>
   );
 }

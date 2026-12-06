@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Pause, Play } from "@/components/icons";
 import { DateTimePicker } from "@/components/ui/DatePicker";
-import { CopyButton, Controls, ErrorText, Panel, fmt, type ToolProps } from "./kit";
+import { Controls, CopyButton, Disclosure, ErrorText, fmt, Panel, type ToolProps } from "./kit";
 import { KVList } from "./_developer-3/ui";
 
 type Unit = "auto" | "s" | "ms" | "us" | "ns";
@@ -199,10 +199,9 @@ export default function UnixTimestamp({ t, c }: ToolProps) {
         )}
       </section>
 
-      <details className="panel">
-        <summary className="cursor-pointer text-sm font-medium text-text-primary">{t.snippets}</summary>
-        <KVList className="mt-3" c={c} rows={SNIPPETS.map(([l, v]) => ({ label: l, value: v }))} />
-      </details>
+      <Disclosure summary={t.snippets}>
+        <KVList c={c} rows={SNIPPETS.map(([l, v]) => ({ label: l, value: v }))} />
+      </Disclosure>
       <p className="text-xs text-text-tertiary">{t.note}</p>
     </div>
   );

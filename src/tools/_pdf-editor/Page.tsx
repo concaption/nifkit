@@ -3,6 +3,7 @@
 // by "edit existing text" and the markup tools, in-place form fields and the inline text editor.
 import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { Select } from "@/components/ui/Select";
 import { ASCENT, bounds, CSS_FONT, intersects, isLineLike, norm, rotatable, resizable, rotPt, shownSize, type Box, type EdObj, type PageRef } from "./model";
 import { pageRuns, words, type Run, type Source } from "./textlayer";
 
@@ -550,11 +551,14 @@ function Draft({ d, tool, zoom }: { d: { x: number; y: number; w: number; h: num
   return <rect x={d.x} y={d.y} width={d.w} height={d.h} fill={fill} fillOpacity={fill === "none" ? 0 : 0.5} stroke={BRAND} strokeWidth={sw} strokeDasharray={`${4 * sw} ${3 * sw}`} />;
 }
 
+/** In-place PDF form fields sit on the white page itself, so they keep a light "fillable field" look in every theme (content colours). */
+const FORM_FIELD = "rounded-sm border border-sky-500/50 bg-sky-100/40 text-black outline-none focus:border-sky-600 focus:bg-white/80 disabled:opacity-60";
+
 function FormWidget({ w, zoom, ctl }: { w: Widget; zoom: number; ctl: Ctl }) {
   const v = ctl.formValue(w.name);
   const style: CSSProperties = { position: "absolute", left: w.box.x * zoom, top: w.box.y * zoom, width: w.box.w * zoom, height: w.box.h * zoom };
   const fs = Math.max(8, Math.min(w.box.h * 0.65, 14)) * zoom;
-  const cls = "rounded-[2px] border border-sky-500/50 bg-sky-100/40 text-black outline-none focus:border-sky-600 focus:bg-white/80 disabled:opacity-60";
+  const cls = FORM_FIELD;
   if (w.type === "check" || w.type === "radio") {
     const on = w.type === "check" ? !!v : v === w.on;
     return (
@@ -569,14 +573,18 @@ function FormWidget({ w, zoom, ctl }: { w: Widget; zoom: number; ctl: Ctl }) {
   }
   if (w.type === "choice")
     return (
-      <select aria-label={w.name} title={w.name} disabled={w.readOnly} style={{ ...style, fontSize: fs }} className={cls} value={String(v ?? "")} onChange={(e) => ctl.setForm(w.name, e.target.value)}>
-        <option value="" />
-        {w.options.map((o) => (
-          <option key={o.v} value={o.v}>
-            {o.l}
-          </option>
-        ))}
-      </select>
+      <div style={{ ...style, fontSize: fs }} title={w.name}>
+        <Select
+          size="sm"
+          aria-label={w.name}
+          disabled={w.readOnly}
+          containerClassName="block h-full w-full"
+          className={cn(FORM_FIELD, "h-full w-full gap-0.5 px-1 text-[length:inherit] shadow-none touch:h-full [&>svg]:h-3 [&>svg]:w-3")}
+          value={String(v ?? "")}
+          options={[{ value: "", label: "" }, ...w.options.map((o) => ({ value: o.v, label: o.l }))]}
+          onChange={(nv) => ctl.setForm(w.name, nv)}
+        />
+      </div>
     );
   if (w.multiline) return <textarea aria-label={w.name} title={w.name} disabled={w.readOnly} dir="auto" style={{ ...style, fontSize: fs, resize: "none", padding: 2 * zoom }} className={cls} value={String(v ?? "")} onChange={(e) => ctl.setForm(w.name, e.target.value)} />;
   return <input aria-label={w.name} title={w.name} disabled={w.readOnly} dir="auto" style={{ ...style, fontSize: fs, padding: `0 ${2 * zoom}px` }} className={cls} value={String(v ?? "")} onChange={(e) => ctl.setForm(w.name, e.target.value)} />;

@@ -23,7 +23,7 @@ export default function ImageToBase64({ t, c }: ToolProps) {
     <div className="space-y-4">
       <ImageDrop c={c} t={t} onFiles={take} compact={!!file} sampleSize={[240, 160]} accept={`${IMAGE_ACCEPT},image/svg+xml,image/x-icon`} />
       {file && data && (
-        <div className="flex items-center gap-3 rounded-2xl border border-border bg-surface-card p-3 shadow-xs">
+        <div className="flex items-center gap-3 panel p-3">
           <img src={data} alt="" className="h-16 w-16 shrink-0 rounded-lg border border-border object-contain" />
           <div className="min-w-0 text-sm text-text-secondary tabular-nums">
             <div className="truncate font-medium text-text-primary">{file.name}</div>

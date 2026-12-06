@@ -1,6 +1,6 @@
 "use client";
 import { useDeferredValue, useMemo, useState } from "react";
-import { Check, Controls, Panel, fmt, type ToolProps } from "./kit";
+import { Check, Controls, Panel, ResultHero, fmt, type ToolProps } from "./kit";
 import { cosine, dice, graphemeList, jaccard, levenshtein, tokenize } from "./_text-3/logic";
 import { TextInput } from "./_text/TextInput";
 
@@ -69,17 +69,9 @@ export default function TextSimilarityChecker({ t, c }: ToolProps) {
         <TextInput id="sim-a" value={a} set={setA} c={c} label={t.textA} openLabel={t.openFile} example={A} exampleLabel={t.example} className="min-h-40" />
         <TextInput id="sim-b" value={b} set={setB} c={c} label={t.textB} openLabel={t.openFile} example={B} exampleLabel={t.example} className="min-h-40" />
       </div>
+      <ResultHero live label={t.overall} value={pct(overall)} sub={t.overallHint} />
       <Panel className="min-w-0">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <div className="text-sm text-text-secondary">{t.overall}</div>
-            <div className="text-3xl font-semibold tabular-nums text-text-primary" aria-live="polite">
-              {pct(overall)}
-            </div>
-          </div>
-          <p className="max-w-md text-xs text-text-tertiary">{t.overallHint}</p>
-        </div>
-        <ul className="mt-4 space-y-3">
+        <ul className="space-y-3">
           {metrics.map(([label, v, hint]) => (
             <li key={label}>
               <div className="flex items-baseline justify-between gap-2 text-sm">

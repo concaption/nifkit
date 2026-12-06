@@ -47,7 +47,7 @@ export default function BmrCalculator({ t, c }: ToolProps) {
         <WeightField t={t} units={units} kg={kg} setKg={setKg} />
         <NumIn label={t.bodyFat} value={fat} onChange={setFat} suffix="%" hint={t.bodyFatHint} className="w-[calc(50%-0.5rem)] sm:w-40" />
         <Field label={t.formula} className="w-full sm:w-auto">
-          <Segmented
+          <Segmented size="field"
             value={pick}
             onChange={setPick}
             label={t.formula}
@@ -59,7 +59,7 @@ export default function BmrCalculator({ t, c }: ToolProps) {
           />
         </Field>
         <Field label={t.energy} className="w-full sm:w-auto">
-          <Segmented
+          <Segmented size="field"
             value={energy}
             onChange={setEnergy}
             label={t.energy}

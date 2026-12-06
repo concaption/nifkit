@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { RefreshCw } from "@/components/icons";
 import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils";
-import { CopyButton, DownloadButton, PaneHeader, type Common } from "../kit";
+import { Chip, ChipGroup, CopyButton, DownloadButton, PaneHeader, type Common } from "../kit";
 
 export type StrengthLabels = { weak: string; fair: string; strong: string; veryStrong: string; bits: string };
 
@@ -66,44 +66,17 @@ export function Readout({ value, display, c, regenerate, regenerateLabel, empty,
   );
 }
 
-/** Preset pills. `multi` turns them into independent toggles (aria-pressed) instead of a radio group. */
+/** Preset chips: a single-choice kit ChipGroup. */
 export function Chips<T extends string | number>({ label, value, options, onChange, showLabel = true, className }: { label: string; value: T; options: { value: T; label: string; title?: string }[]; onChange: (v: T) => void; showLabel?: boolean; className?: string }) {
-  return (
-    <div className={cn("min-w-0", className)}>
-      {showLabel && (
-        <span className="label" aria-hidden="true">
-          {label}
-        </span>
-      )}
-      <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-1.5">
-        {options.map((o) => (
-          <Pill key={String(o.value)} role="radio" on={o.value === value} title={o.title} onClick={() => onChange(o.value)}>
-            {o.label}
-          </Pill>
-        ))}
-      </div>
-    </div>
-  );
+  return <ChipGroup label={label} showLabel={showLabel} className={className} value={value} onChange={onChange} options={options} />;
 }
 
-/** One pill button: a radio (role="radio") or a toggle (aria-pressed). */
+/** One chip (kit Chip): a radio (role="radio") or a toggle (aria-pressed). */
 export function Pill({ on, onClick, children, role, title, mono }: { on: boolean; onClick: () => void; children: ReactNode; role?: "radio"; title?: string; mono?: boolean }) {
   return (
-    <button
-      type="button"
-      role={role}
-      aria-checked={role ? on : undefined}
-      aria-pressed={role ? undefined : on}
-      title={title}
-      onClick={onClick}
-      className={cn(
-        "min-h-8 min-w-10 rounded-lg border px-2.5 text-[13px] font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none touch:min-h-10",
-        mono && "font-mono",
-        on ? "border-brand-primary bg-brand-primary-light text-text-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover hover:text-text-primary",
-      )}
-    >
+    <Chip active={on} role={role} aria-checked={role ? on : undefined} aria-pressed={role ? undefined : on} title={title} onClick={onClick} className={cn("min-w-10", mono && "font-mono")}>
       {children}
-    </button>
+    </Chip>
   );
 }
 

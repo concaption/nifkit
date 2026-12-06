@@ -21,13 +21,13 @@ export function HistoryPanel({ items, onClear, onRemove, onClose }: { items: His
         </IconButton>
       </div>
       {items.length === 0 ? (
-        <p className="p-3 text-[12.5px] text-text-tertiary">{t.historyEmpty}</p>
+        <p className="p-3 text-[13px] text-text-tertiary">{t.historyEmpty}</p>
       ) : (
         <ul className="min-h-0 flex-1 divide-y divide-border/70 overflow-y-auto">
           {items.map((h) => (
             <li key={h.id} className="group space-y-0.5 px-3 py-2">
               <div className="flex items-center gap-1">
-                <span className="me-auto rounded bg-surface-section px-1.5 text-[10.5px] text-text-tertiary">{t["mode_" + h.source]}</span>
+                <span className="me-auto rounded-sm bg-surface-section px-1.5 text-[11px] text-text-tertiary">{t["mode_" + h.source]}</span>
                 {["scientific", "equations", "units"].includes(h.source) && (
                 <IconButton
                   label={t.reuse}
@@ -47,7 +47,7 @@ export function HistoryPanel({ items, onClear, onRemove, onClose }: { items: His
                   <Trash2 size={14} aria-hidden="true" />
                 </IconButton>
               </div>
-              <p className="break-all font-mono text-[12.5px] text-text-secondary" dir="ltr">
+              <p className="break-all font-mono text-[13px] text-text-secondary" dir="ltr">
                 {h.expr}
               </p>
               <p className="break-all font-mono text-[13px] font-semibold text-text-primary" dir="ltr">

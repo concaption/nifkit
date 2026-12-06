@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { nf, parseNum, plain, toCsv } from "./_finance/num";
-import { Chips, DataTable, Headline, Num, SplitBar, statFit } from "./_finance/ui";
+import { Chips, DataTable, Headline, Num, SplitBar } from "./_finance/ui";
 import { pmt } from "./_finance-2/calc";
 import { CurrencySelect, Note, currencySymbol, useCurrency } from "./_finance-2/money";
 
@@ -51,7 +51,7 @@ export default function DownPaymentCalculator({ t, c }: ToolProps) {
         <CurrencySelect label={t.currency} value={cur.code} onChange={cur.setCode} />
         <Num label={t.price} value={price} onChange={setPrice} prefix={sym} />
         <Field label={t.downAs}>
-          <Segmented value={mode} onChange={setMode} label={t.downAs} options={[{ value: "pct", label: "%" }, { value: "amt", label: t.amount }]} />
+          <Segmented size="field" value={mode} onChange={setMode} label={t.downAs} options={[{ value: "pct", label: "%" }, { value: "amt", label: t.amount }]} />
         </Field>
         {mode === "pct" ? <Num label={t.down} value={pctIn} onChange={setPct} suffix="%" /> : <Num label={t.down} value={amtIn} onChange={setAmt} prefix={sym} />}
         <div className="col-span-2 lg:col-span-4">
@@ -67,7 +67,7 @@ export default function DownPaymentCalculator({ t, c }: ToolProps) {
       {r ? (
         <>
           <Headline label={fmt(t.downHead, { p: nf(r.pct, 2) })} value={cur.m(r.down)} sub={fmt(t.cashSub, { v: cur.m(r.cash) })} copy={plain(r.down)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.loan} value={cur.m(r.loan)} hint={fmt(t.ltv, { v: nf(r.ltv * 100, 1) })} />
             <Stat label={t.monthlyTotal} value={cur.m(r.total)} hint={fmt(t.piHint, { v: cur.m(r.pi) })} />
             <Stat label={t.pmi} value={r.pmi > 0 ? cur.m(r.pmi) : t.noPmi} hint={r.pmi > 0 ? t.pmiYes : t.pmiNo} />

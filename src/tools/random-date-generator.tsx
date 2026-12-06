@@ -171,7 +171,7 @@ export default function RandomDateGenerator({ t, c }: ToolProps) {
           <NumberField label={t.count} value={count} onChange={setCount} min={1} max={10000} />
         </div>
         <Field label={t.days}>
-          <Segmented
+          <Segmented size="field"
             value={days}
             onChange={setDays}
             label={t.days}
@@ -210,7 +210,7 @@ export default function RandomDateGenerator({ t, c }: ToolProps) {
         )}
         <MoreOptions c={c} className="w-full">
           <Field label={t.sort}>
-            <Segmented
+            <Segmented size="field"
               value={sort}
               onChange={setSort}
               label={t.sort}

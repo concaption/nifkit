@@ -144,18 +144,18 @@ export default function TimeCardCalculator({ t, c }: ToolProps) {
                     <input className="field w-28" value={r.day} onChange={(e) => set(i, "day", e.target.value)} aria-label={t.day} dir="auto" />
                   </td>
                   <td className="px-3 py-2">
-                    <TimePicker size="sm" className="w-32" value={r.inT} onChange={(v) => set(i, "inT", v)} aria-label={`${r.day} ${t.in}`} />
+                    <TimePicker className="w-32" value={r.inT} onChange={(v) => set(i, "inT", v)} aria-label={`${r.day} ${t.in}`} />
                   </td>
                   <td className="px-3 py-2">
-                    <TimePicker size="sm" className="w-32" value={r.outT} onChange={(v) => set(i, "outT", v)} aria-label={`${r.day} ${t.out}`} />
+                    <TimePicker className="w-32" value={r.outT} onChange={(v) => set(i, "outT", v)} aria-label={`${r.day} ${t.out}`} />
                   </td>
                   <td className="px-3 py-2">
                     <input inputMode="numeric" className="field w-20" value={r.brk} onChange={(e) => set(i, "brk", e.target.value)} aria-label={`${r.day} ${t.breakMin}`} dir="ltr" placeholder="0" />
                   </td>
                   <td className="px-3 py-2 text-end font-mono tabular-nums text-text-primary" dir="ltr">
                     {showH(hours[i].h)}
-                    {hours[i].overnight && <div className="text-[11px] font-sans text-text-tertiary">{t.overnight}</div>}
-                    {hours[i].bad && <div className="text-[11px] font-sans text-semantic-error">{t.breakTooLong}</div>}
+                    {hours[i].overnight && <div className="text-xs font-sans text-text-tertiary">{t.overnight}</div>}
+                    {hours[i].bad && <div role="alert" className="text-xs font-sans text-semantic-error">{t.breakTooLong}</div>}
                   </td>
                   <td className="px-2 py-2">
                     <IconButton label={c.remove} variant="danger" size="sm" onClick={() => setRows((rs) => rs.filter((_, j) => j !== i))} disabled={rows.length <= 1}>

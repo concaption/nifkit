@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Check, Segmented, fmt } from "../kit";
+import { Check, Segmented, fmt, ErrorText } from "../kit";
 import { Dialog } from "../_ed-code-editor/shell";
 import { formatTime, parseTime, type FixOpts } from "./formats";
 
@@ -144,7 +144,7 @@ export function StretchDialog({
           </Button>
         </fieldset>
       </div>
-      {bad && <p className="mt-2 text-xs text-semantic-error">{t.stretchSame}</p>}
+      {bad && <ErrorText msg={t.stretchSame} className="text-xs" />}
     </Dialog>
   );
 }

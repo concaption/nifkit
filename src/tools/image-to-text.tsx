@@ -11,11 +11,12 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
+import { Spinner } from "@/components/ui/Spinner";
 import { Switch } from "@/components/ui/Switch";
 import { cn } from "@/lib/utils";
-import { CopyButton, FileDrop, Segmented, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
+import { CopyButton, ErrorText, FileDrop, Segmented, SettingsCard, SettingsGroup, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
-import { Group, SettingsPanel, Toggle } from "./_pdf-3/ui";
+import { Toggle } from "./_pdf-3/ui";
 import { LANGS, defaultLangs, forgetLangs, langOf, readyLangs, recognize, stop, toText, type OcrResult, type Progress } from "./_ocr/engine";
 import { loadSources, prepare, rotate, sampleFile } from "./_ocr/prep";
 import { intlLocale } from "@/lib/i18n";
@@ -213,10 +214,10 @@ export default function ImageToText({ t, c }: ToolProps) {
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="me-1 text-sm font-semibold text-text-primary">{t.languages}</h2>
             {langs.map((l) => (
-              <span key={l} className="inline-flex h-8 items-center gap-1 rounded-full border border-brand-primary/40 bg-brand-primary-light ps-3 pe-1 text-sm font-medium text-brand-primary-ink">
+              <span key={l} className="inline-flex h-8 items-center gap-1 rounded-lg border border-brand-primary/40 bg-brand-primary/10 ps-3 pe-1 text-[13px] font-medium text-brand-primary-ink dark:text-brand-primary">
                 {names[l]}
                 {ready.includes(l) && <CheckIcon size={13} aria-label={t.saved} className="opacity-70" />}
-                <button type="button" aria-label={fmt(t.removeLang, { lang: names[l] })} onClick={() => setLangs(langs.filter((x) => x !== l))} className="grid h-6 w-6 place-items-center rounded-full hover:bg-brand-primary/15">
+                <button type="button" aria-label={fmt(t.removeLang, { lang: names[l] })} onClick={() => setLangs(langs.filter((x) => x !== l))} className="grid h-6 w-6 place-items-center rounded-md hover:bg-brand-primary/15 focus-visible:shadow-focus focus-visible:outline-none">
                   <X size={13} aria-hidden="true" />
                 </button>
               </span>
@@ -312,37 +313,37 @@ export default function ImageToText({ t, c }: ToolProps) {
                   <div className="ms-auto flex gap-2">
                     <CopyButton text={allText} c={c} />
                     <Button type="button" size="sm" variant="secondary" className="gap-1.5" onClick={() => download(allText, "ocr-text.txt")}>
-                      <DownloadIcon size={14} aria-hidden="true" />
+                      <DownloadIcon size={15} aria-hidden="true" />
                       {t.downloadTxt}
                     </Button>
                   </div>
                 </div>
-                <textarea readOnly value={allText} dir={rtl} rows={8} aria-label={t.allText} className="w-full resize-y rounded-xl border border-border bg-surface-section p-3 [unicode-bidi:plaintext] text-sm leading-relaxed text-text-primary outline-none" />
+                <textarea readOnly value={allText} dir={rtl} rows={8} aria-label={t.allText} className="w-full resize-y subpanel [unicode-bidi:plaintext] text-sm leading-relaxed text-text-primary outline-none" />
               </section>
             )}
           </>
         )}
       </div>
 
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
-        <Group title={t.layoutGroup}>
+      <SettingsCard title={t.settings} resetLabel={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+        <SettingsGroup label={t.layoutGroup}>
           <Select
             label={t.layout}
             value={s.layout}
             onChange={(v) => set({ layout: v })}
             options={["auto", "column", "block", "sparse", "line"].map((v) => ({ value: v, label: t[`layout_${v}`], description: t[`layoutHint_${v}`] }))}
           />
-        </Group>
-        <Group title={t.imageGroup}>
+        </SettingsGroup>
+        <SettingsGroup label={t.imageGroup}>
           <Toggle label={t.clean} hint={t.cleanHint} v={s.clean} set={(v) => set({ clean: v })} />
           <Toggle label={t.straighten} hint={t.straightenHint} v={s.straighten} set={(v) => set({ straighten: v })} />
-        </Group>
-        <Group title={t.outputGroup}>
+        </SettingsGroup>
+        <SettingsGroup label={t.outputGroup}>
           <Toggle label={t.keepLines} hint={t.keepLinesHint} v={s.keepLines} set={(v) => set({ keepLines: v })} />
           <Toggle label={t.separators} hint={t.separatorsHint} v={s.separators} set={(v) => set({ separators: v })} />
           <Slider label={t.threshold} value={s.threshold} onChange={(v) => set({ threshold: v })} min={0} max={95} step={5} showValue formatValue={(v) => `${v}%`} thumbLabel={t.threshold} />
-        </Group>
-        <Group title={t.storageGroup}>
+        </SettingsGroup>
+        <SettingsGroup label={t.storageGroup}>
           {ready.length ? (
             <ul className="space-y-1.5">
               {ready.map((l) => (
@@ -359,8 +360,8 @@ export default function ImageToText({ t, c }: ToolProps) {
           ) : (
             <p className="text-xs text-text-tertiary">{t.storageNone}</p>
           )}
-        </Group>
-      </SettingsPanel>
+        </SettingsGroup>
+      </SettingsCard>
     </div>
   );
 
@@ -410,7 +411,7 @@ export default function ImageToText({ t, c }: ToolProps) {
                               onMouseEnter={() => setHover(k)}
                               onMouseLeave={() => setHover(null)}
                               className={cn(
-                                "absolute rounded-[2px] border",
+                                "absolute rounded-sm border",
                                 hover === k ? "border-brand-primary bg-brand-primary/25" : lowW ? "border-semantic-warning bg-semantic-warning/25" : "border-brand-primary/35",
                               )}
                               style={{ left: `${(w.x0 / r.w) * 100}%`, top: `${(w.y0 / r.h) * 100}%`, width: `${((w.x1 - w.x0) / r.w) * 100}%`, height: `${((w.y1 - w.y0) / r.h) * 100}%` }}
@@ -423,8 +424,8 @@ export default function ImageToText({ t, c }: ToolProps) {
                 )}
                 {(it.status === "running" || it.status === "queued") && (
                   <div className="absolute inset-0 grid place-items-center bg-surface-card/55">
-                    <span className="flex items-center gap-2 rounded-full bg-surface-card px-3 py-1.5 text-sm text-text-secondary shadow" aria-live="polite">
-                      {it.status === "running" && <span className="h-4 w-4 animate-spin rounded-full border-2 border-brand-primary border-t-transparent" aria-hidden="true" />}
+                    <span className="flex items-center gap-2 rounded-full bg-surface-card px-3 py-1.5 text-sm text-text-secondary shadow-card" aria-live="polite">
+                      {it.status === "running" && <Spinner size="sm" label="" />}
                       {status(it)}
                     </span>
                   </div>
@@ -453,16 +454,16 @@ export default function ImageToText({ t, c }: ToolProps) {
                 <div className="ms-auto flex gap-2">
                   <CopyButton text={text} c={c} />
                   <Button type="button" size="sm" variant="secondary" className="gap-1.5" onClick={() => download(text, `${baseName(it.name)}${it.page ? `-p${it.page}` : ""}.txt`)}>
-                    <DownloadIcon size={14} aria-hidden="true" />
+                    <DownloadIcon size={15} aria-hidden="true" />
                     .txt
                   </Button>
                 </div>
               )}
             </div>
             {it.status === "error" ? (
-              <p className="rounded-xl bg-semantic-error-muted p-3 text-sm text-semantic-error-muted-foreground">{t.failed}</p>
+              <ErrorText variant="panel" msg={t.failed} className="mt-0" />
             ) : it.status === "done" && !text.trim() && it.edited === undefined ? (
-              <p className="rounded-xl bg-surface-section p-3 text-sm text-text-secondary">{t.noText}</p>
+              <p className="subpanel text-sm text-text-secondary">{t.noText}</p>
             ) : tab === "text" ? (
               <>
                 <textarea
@@ -475,9 +476,9 @@ export default function ImageToText({ t, c }: ToolProps) {
                   className="min-h-[18rem] w-full resize-y rounded-xl border border-border bg-surface-card p-3 [unicode-bidi:plaintext] text-[15px] leading-relaxed text-text-primary outline-none focus:border-brand-primary disabled:opacity-60"
                 />
                 {it.edited !== undefined && (
-                  <button type="button" onClick={() => patch(it.id, { edited: undefined })} className="text-xs font-medium text-brand-primary hover:underline">
+                  <Button type="button" size="sm" variant="ghost" onClick={() => patch(it.id, { edited: undefined })}>
                     {t.undoEdits}
-                  </button>
+                  </Button>
                 )}
               </>
             ) : (
@@ -499,7 +500,7 @@ export default function ImageToText({ t, c }: ToolProps) {
                                   onBlur={() => setHover(null)}
                                   tabIndex={w.conf < s.threshold ? 0 : -1}
                                   title={fmt(t.confidence, { n: Math.round(w.conf) })}
-                                  className={cn("rounded px-0.5", hover === k ? "bg-brand-primary/25" : w.conf < s.threshold && "bg-semantic-warning/30 underline decoration-semantic-warning decoration-wavy underline-offset-4")}
+                                  className={cn("rounded-sm px-0.5", hover === k ? "bg-brand-primary/25" : w.conf < s.threshold && "bg-semantic-warning/30 underline decoration-semantic-warning decoration-wavy underline-offset-4")}
                                 >
                                   {w.text}
                                 </span>{" "}

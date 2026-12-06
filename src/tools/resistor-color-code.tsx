@@ -6,7 +6,7 @@ import { Diagram } from "./eng-plot";
 import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { type ESeries, eNearest, fmtSI, inSeries } from "./_eng-electrical/num";
 import { type BandCount, type Colour, DIGIT_COLOURS, MULT_COLOURS, SWATCH, TEMPCO, TEMPCO_COLOURS, TOL, TOL_COLOURS, decode, encode, roles } from "./_eng-electrical/rcode";
-import { Headline, Note, Qty, U, qv, statFit } from "./_eng-electrical/ui";
+import { Headline, Note, Qty, U, qv } from "./_eng-electrical/ui";
 
 const DEFAULTS: Record<BandCount, Colour[]> = {
   4: ["yellow", "violet", "red", "gold"],
@@ -149,7 +149,7 @@ export default function ResistorColorCode({ t, c }: ToolProps) {
       {dec && (
         <>
           <Headline label={t.resistance} value={`${fmtSI(dec.ohms, "Ω")} ±${dec.tol}%`} copy={String(dec.ohms)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.min} value={fmtSI(dec.ohms * (1 - dec.tol / 100), "Ω")} />
             <Stat label={t.max} value={fmtSI(dec.ohms * (1 + dec.tol / 100), "Ω")} />
             {dec.tempco != null && <Stat label={t.tempco} value={`${dec.tempco} ppm/K`} hint={fmt(t.tempcoHint, { d: fmtSI((dec.ohms * dec.tempco * 1e-6) * 10, "Ω") })} />}

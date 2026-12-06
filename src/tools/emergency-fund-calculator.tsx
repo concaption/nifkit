@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { parseNum, plain, toCsv } from "./_finance/num";
-import { DataTable, Headline, LineChart, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, LineChart, Num } from "./_finance/ui";
 import { monthsToTarget } from "./_finance-2/calc";
 import { CurrencySelect, Note, RowsEditor, currencySymbol, newRow, useCurrency, type Row } from "./_finance-2/money";
 
@@ -56,7 +56,7 @@ export default function EmergencyFundCalculator({ t, c }: ToolProps) {
         <Num label={t.monthly} value={monthly} onChange={setMonthly} prefix={sym} hint={t.perMonth} />
         <Num label={t.rate} value={rate} onChange={setRate} suffix="%" hint={t.rateHint} />
         <Field label={t.months} className="col-span-2">
-          <Segmented
+          <Segmented size="field"
             value={months}
             onChange={setMonths}
             label={t.months}
@@ -75,7 +75,7 @@ export default function EmergencyFundCalculator({ t, c }: ToolProps) {
       {r ? (
         <>
           <Headline label={fmt(t.target, { n: r.n })} value={cur.m(r.target)} sub={fmt(t.targetSub, { e: cur.m(r.essentials) })} copy={plain(r.target)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.gap} value={cur.m(r.gap)} hint={r.gap === 0 ? t.done : undefined} />
             <Stat label={t.covered} value={fmt(t.monthsVal, { n: r.covered.toFixed(1) })} hint={t.coveredHint} />
             <Stat label={t.timeTo} value={r.m === 0 ? t.done : Number.isFinite(r.m) ? fmt(t.monthsVal, { n: r.m }) : t.never} hint={Number.isFinite(r.m) && r.m > 0 ? when(r.m) : undefined} />

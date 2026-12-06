@@ -9,7 +9,7 @@ import { DatePicker } from "@/components/ui/DatePicker";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Segmented, download, fmt, type ToolProps } from "./kit";
+import { Segmented, download, fmt, type ToolProps, ErrorText } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { CalendarGrid, type GridDay } from "./_faith/CalendarGrid";
 import { AYYAM_I_HA, BADI_MONTHS, weekStart } from "./_faith/calendar-system";
@@ -41,7 +41,7 @@ export default function BahaiCalendar({ t }: ToolProps) {
   const holy = useMemo(() => (B && year !== null ? B.holyDays(year) : []), [B, year]);
   const viewHoly = useMemo(() => (B && view ? B.holyDays(view.y) : []), [B, view]);
 
-  if (error) return <p className="panel text-sm text-semantic-error">{error}</p>;
+  if (error) return <ErrorText variant="panel" msg={error} />;
   if (!B || !view || today === null || year === null) return <div className="panel h-96 skeleton" aria-busy="true" />;
 
   const name = (h: HolyDay) => t[`h_${h.key}`];

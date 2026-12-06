@@ -4,7 +4,7 @@ import { Plot, sample } from "./eng-plot";
 import { Check, Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { fmtNum, parseNum } from "./_eng-systems/num";
 import { type PkParams, type PkRoute, pkMulti, pkSingle, pkSteady } from "./_eng-systems/sci";
-import { Headline, Note, Qty, Working, statFit } from "./_eng-systems/ui";
+import { Headline, Note, Qty, Working } from "./_eng-systems/ui";
 
 const n = parseNum;
 const LN2 = Math.LN2;
@@ -88,7 +88,7 @@ export default function Pharmacokinetics({ t, c }: ToolProps) {
       {res ? (
         <>
           <Headline label={t.cavg} value={`${fmtNum(res.ss.cavg)} mg/L`} sub={fmt(t.ssRange, { lo: fmtNum(res.ss.cmin), hi: fmtNum(res.ss.cmax) })} copy={String(res.ss.cavg)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label="k" value={`${fmtNum(k, 4)} 1/h`} hint={fmt(t.halfIs, { h: fmtNum(res.th) })} />
             <Stat label="CL" value={`${fmtNum(res.CL)} L/h`} />
             <Stat label={t.cmax1} value={`${fmtNum(res.cmax1)} mg/L`} hint={fmt(t.atH, { h: fmtNum(res.tmax1) })} />

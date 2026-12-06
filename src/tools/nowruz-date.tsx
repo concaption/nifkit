@@ -7,7 +7,7 @@ import { CalendarPlus, Info } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Stat, Stats, download, fmt, type ToolProps } from "./kit";
+import { Stat, Stats, download, fmt, type ToolProps, ErrorText } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { useNow } from "./_utilities-2/hooks";
 import { nawRuzTehran } from "./_faith/calendar-system";
@@ -49,7 +49,7 @@ export default function NowruzDate({ t }: ToolProps) {
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [astro, from, span]);
-  if (error) return <p className="panel text-sm text-semantic-error">{error}</p>;
+  if (error) return <ErrorText variant="panel" msg={error} />;
   if (!astro || from === null || !now) return <div className="panel h-96 skeleton" aria-busy="true" />;
 
   const nowMs = now.getTime();

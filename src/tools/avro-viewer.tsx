@@ -5,8 +5,8 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
 import { Tabs } from "@/components/ui/Tabs";
 import { ChevronLeft, ChevronRight, Download } from "@/components/icons";
-import { CopyButton, ErrorText, FileDrop, Stat, Stats, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
-import { FileLine, KV, TableBox, cell, jsonReplacer, td, th, toCsv } from "./_files-2/ui";
+import { CopyButton, DataTable, ErrorText, FileDrop, Stat, Stats, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
+import { FileLine, KV, cell, jsonReplacer, toCsv } from "./_files-2/ui";
 import { AvroError, SUPPORTED_CODECS, columnsOf, openAvro, readRecords, typeLabel, type AvroFile, type SchemaObj } from "./_files-2/avro";
 
 const MAX_BYTES = 1024 * 1024 * 1024;
@@ -130,61 +130,58 @@ export default function AvroViewer({ t, c }: ToolProps) {
                   <Select aria-label={t.perPageLabel} value={per} onChange={(v) => (setPer(v), setPage(0))} size="sm" options={["50", "100", "500", "1000"].map((v) => ({ value: v, label: fmt(t.perPage, { n: v }) }))} containerClassName="w-36" />
                 </div>
                 <div className="flex gap-2">
-                  <Button size="sm" variant="secondary" className="gap-1.5" disabled={busy} onClick={() => exportAll("json")}><Download size={14} aria-hidden="true" />JSON</Button>
-                  <Button size="sm" variant="secondary" className="gap-1.5" disabled={busy} onClick={() => exportAll("ndjson")}><Download size={14} aria-hidden="true" />NDJSON</Button>
-                  <Button size="sm" variant="secondary" className="gap-1.5" disabled={busy} onClick={() => exportAll("csv")}><Download size={14} aria-hidden="true" />CSV</Button>
+                  <Button size="sm" variant="secondary" className="gap-1.5" disabled={busy} onClick={() => exportAll("json")}><Download size={15} aria-hidden="true" />JSON</Button>
+                  <Button size="sm" variant="secondary" className="gap-1.5" disabled={busy} onClick={() => exportAll("ndjson")}><Download size={15} aria-hidden="true" />NDJSON</Button>
+                  <Button size="sm" variant="secondary" className="gap-1.5" disabled={busy} onClick={() => exportAll("csv")}><Download size={15} aria-hidden="true" />CSV</Button>
                 </div>
               </div>
               {rows && (
-                <TableBox>
-                  <thead>
-                    <tr>
-                      <th className={`${th} text-end`}>#</th>
-                      {columns.map((col) => <th key={col} className={th}>{col}</th>)}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {rows.map((r, i) => {
-                      const o = asRow(r);
-                      return (
-                        <tr key={i}>
-                          <td className={`${td} text-end tabular-nums text-text-muted`}>{(page * n + i + 1).toLocaleString()}</td>
-                          {columns.map((col) => {
-                            const v = o[col];
-                            return <td key={col} className={`${td} max-w-[360px] truncate font-mono text-[12.5px] ${v === null || v === undefined ? "italic text-text-muted" : ""}`} dir="auto" title={typeof v === "object" && v !== null ? cell(v, 2000) : undefined}>{v === null || v === undefined ? "null" : cell(v)}</td>;
-                          })}
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </TableBox>
+                <DataTable
+                  dense
+                  maxHeight="32.5rem"
+                  rows={rows.map(asRow)}
+                  columns={[
+                    { key: "#", header: "#", numeric: true, className: "text-text-muted", render: (_r, i) => (page * n + i + 1).toLocaleString() },
+                    ...columns.map((col) => ({
+                      key: col,
+                      header: col,
+                      render: (r: Record<string, unknown>) => {
+                        const v = r[col];
+                        return (
+                          <span className={`block max-w-[360px] truncate font-mono text-[13px] ${v === null || v === undefined ? "italic text-text-muted" : ""}`} dir="auto" title={typeof v === "object" && v !== null ? cell(v, 2000) : undefined}>
+                            {v === null || v === undefined ? "null" : cell(v)}
+                          </span>
+                        );
+                      },
+                    })),
+                  ]}
+                />
               )}
             </div>
           )}
           {tab === "schema" && (
             <div className="space-y-3">
               {fields.length > 0 && (
-                <TableBox maxH="max-h-[360px]">
-                  <thead><tr><th className={th}>{t.name}</th><th className={th}>{t.type}</th><th className={th}>{t.doc}</th></tr></thead>
-                  <tbody>
-                    {fields.map((f) => (
-                      <tr key={f.name}>
-                        <td className={`${td} font-mono text-[13px]`} dir="ltr">{f.name}</td>
-                        <td className={`${td} font-mono text-xs`} dir="ltr">{typeLabel(f.type)}</td>
-                        <td className={`${td} text-xs text-text-secondary`}>{f.doc ?? ""}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </TableBox>
+                <DataTable
+                  dense
+                  maxHeight="22.5rem"
+                  rows={fields}
+                  rowKey={(f) => f.name}
+                  columns={[
+                    { key: "name", header: t.name, mono: true },
+                    { key: "type", header: t.type, mono: true, className: "text-xs", render: (f) => typeLabel(f.type) },
+                    { key: "doc", header: t.doc, wrap: true, className: "text-xs text-text-secondary", render: (f) => f.doc ?? "" },
+                  ]}
+                />
               )}
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium text-text-primary">{t.schemaJson}</p>
                 <div className="flex gap-2">
                   <CopyButton text={schemaPretty} c={c} />
-                  <Button size="sm" variant="secondary" className="gap-1.5" onClick={() => download(schemaPretty, `${baseName(name)}.avsc`, "application/json")}><Download size={14} aria-hidden="true" />.avsc</Button>
+                  <Button size="sm" variant="secondary" className="gap-1.5" onClick={() => download(schemaPretty, `${baseName(name)}.avsc`, "application/json")}><Download size={15} aria-hidden="true" />.avsc</Button>
                 </div>
               </div>
-              <pre dir="ltr" className="max-h-[420px] overflow-auto rounded-xl border border-border bg-surface-section p-3 text-start font-mono text-xs text-text-primary">{schemaPretty}</pre>
+              <pre dir="ltr" className="max-h-[420px] overflow-auto subpanel text-start font-mono text-xs text-text-primary">{schemaPretty}</pre>
             </div>
           )}
           {tab === "meta" && (

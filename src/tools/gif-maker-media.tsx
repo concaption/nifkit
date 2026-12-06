@@ -6,7 +6,7 @@ import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { ArrowDown, ArrowUp, Trash2 } from "@/components/icons";
-import { Check, ErrorText, FileDrop, FileResult, MoreOptions, Segmented, fmt, type ToolProps } from "./kit";
+import { Check, ColorField, ErrorText, FileDrop, FileResult, fmt, MoreOptions, Segmented, type ToolProps } from "./kit";
 import { ProgressBar } from "./_media/ui";
 import { sampleFrames } from "./_media/sample";
 import { canvasOf } from "./_media/video";
@@ -174,10 +174,7 @@ export default function GifMakerMedia({ t, c }: ToolProps) {
                   ]}
                 />
               </div>
-              <label className="label">
-                {t.background}
-                <input type="color" className="color-input mt-1.5 block" value={bg} onChange={(e) => setBg(e.target.value)} aria-label={t.background} />
-              </label>
+              <ColorField label={t.background} value={bg} onChange={setBg} hideHex />
               <Select label={t.colors} value={colors} onChange={setColors} containerClassName="w-28" options={["256", "128", "64", "32", "16"].map((x) => ({ value: x, label: x }))} />
               <Select
                 label={t.loop}
@@ -206,7 +203,7 @@ export default function GifMakerMedia({ t, c }: ToolProps) {
       <ErrorText msg={err} />
       {out && (
         <div className="panel space-y-3">
-          <div className="grid place-items-center overflow-auto rounded-xl border border-border bg-surface-section p-3">
+          <div className="grid place-items-center overflow-auto subpanel">
             <img src={out.url} alt={t.result} className="block h-auto max-h-[60vh] max-w-full" />
           </div>
         </div>

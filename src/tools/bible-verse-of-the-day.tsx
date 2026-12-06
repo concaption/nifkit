@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { DatePicker } from "@/components/ui/DatePicker";
 import { IconButton } from "@/components/ui/IconButton";
 import { Switch } from "@/components/ui/Switch";
-import { CopyButton, download, type ToolProps } from "./kit";
+import { CopyButton, download, type ToolProps, ErrorText } from "./kit";
 import { verseImage, useScripture } from "./_faith/scripture";
 import { dateLabel, pageLang } from "./_faith/format";
 import { DAY, dayFromYmd, isoDay, parseIsoDay, todayIn, ymdFromDay } from "./_faith/zone";
@@ -74,7 +74,7 @@ export default function BibleVerseOfTheDay({ t, c }: ToolProps) {
           {dateLabel(day, lang, "full")}
         </p>
         {loading && <p className="text-sm text-text-tertiary">{t.loading}</p>}
-        {error && <p className="text-sm text-semantic-error">{t.loadError}</p>}
+        {error && <ErrorText msg={t.loadError} className="mt-0" />}
         {doc && sec && (
           <>
             <VerseBlock doc={doc} verses={sec.verses} numbers={false} size="lg" />

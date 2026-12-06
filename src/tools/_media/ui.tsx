@@ -5,7 +5,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNod
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { Download, Pause, Play, RefreshCw } from "@/components/icons";
-import { ErrorText, FileDrop, Stat, Stats, baseName, download, fmt, formatBytes, type Common } from "../kit";
+import { ChipGroup as KitChipGroup, ErrorText, ProgressBar, FileDrop, Stat, Stats, baseName, download, fmt, formatBytes, type Common } from "../kit";
 import { DecodeError, audioCtx, decodeAudio, fmtTime, frames, parseTime, peaks, seconds, toBuffer, type Pcm } from "./audio";
 import { CORE_SIZE_MB, type Status } from "./ffmpeg";
 import { sampleAudio, sampleVideo } from "./sample";
@@ -18,17 +18,8 @@ export const VIDEO_ACCEPT = "video/*,.mp4,.mov,.m4v,.webm,.mkv,.avi,.ogv,.3gp,.t
 
 /* ---------- small pieces ---------- */
 
-export function ProgressBar({ value, label }: { value: number; label?: string }) {
-  const pct = Math.round(Math.max(0, Math.min(1, value)) * 100);
-  return (
-    <div className="space-y-1.5">
-      {label && <div className="text-sm text-text-secondary tabular-nums">{label}</div>}
-      <div className="h-2 overflow-hidden rounded-full bg-surface-section" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
-        <div className="h-full rounded-full bg-brand-primary transition-[width] duration-200" style={{ width: `${pct}%` }} />
-      </div>
-    </div>
-  );
-}
+/** Progress bar (kit ProgressBar, value 0..1). */
+export { ProgressBar };
 
 /** Text for the converter's download/start state. */
 export function statusText(t: T, s: Status | null) {
@@ -122,7 +113,7 @@ export function MediaDrop({
       <FileDrop accept={accept} multiple={multiple} onFiles={onFiles} c={c} hint={hint} sample={sample} sampleLabel={label} />
       <p aria-live="polite" className="mt-2 text-center text-xs empty:mt-0">
         {state === "busy" && busyLabel && <span className="text-text-tertiary">{busyLabel}</span>}
-        {state === "failed" && failLabel && <span className="text-semantic-error">{failLabel}</span>}
+        {state === "failed" && failLabel && <span role="alert" className="text-semantic-error">{failLabel}</span>}
       </p>
     </div>
   );
@@ -179,39 +170,9 @@ function radioKeys<V>(e: React.KeyboardEvent, i: number, list: { value: V }[], o
   root?.querySelectorAll<HTMLButtonElement>("[role=radio]")[n]?.focus();
 }
 
-/** Small single-choice pills ("720p", "1080p"...), for a short list of values. */
+/** Small single-choice chips ("720p", "1080p"...), for a short list of values (kit ChipGroup). */
 export function ChipGroup<V extends string>({ label, value, onChange, options, className }: { label: string; value: V; onChange: (v: V) => void; options: { value: V; label: string }[]; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const id = useId();
-  return (
-    <div className={className}>
-      <span className="label" id={id}>
-        {label}
-      </span>
-      <div ref={ref} role="radiogroup" aria-labelledby={id} className="mt-1.5 flex flex-wrap gap-1.5">
-        {options.map((o, i) => {
-          const on = o.value === value;
-          return (
-            <button
-              key={o.value}
-              type="button"
-              role="radio"
-              aria-checked={on}
-              tabIndex={on || (i === 0 && !options.some((x) => x.value === value)) ? 0 : -1}
-              onClick={() => onChange(o.value)}
-              onKeyDown={(e) => radioKeys(e, i, options, onChange, ref.current)}
-              className={
-                "min-h-9 rounded-lg border px-3 text-sm font-medium tabular-nums transition-colors focus-visible:shadow-focus focus-visible:outline-none " +
-                (on ? "border-brand-primary bg-brand-primary-light text-brand-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover hover:text-text-primary")
-              }
-            >
-              {o.label}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
+  return <KitChipGroup label={label} showLabel value={value} onChange={onChange} options={options} className={className} />;
 }
 
 /** Aspect-ratio choice drawn as little frames in their real proportions ("9:16" is tall, "16:9" wide). */
@@ -244,7 +205,7 @@ export function AspectPicker({ label, value, onChange, options, customLabel }: {
               }
             >
               <span className="grid h-6 w-6 place-items-center" aria-hidden="true">
-                <span className={"block rounded-[3px] border-[1.5px] border-current " + (k ? "" : "border-dashed")} style={k ? { width: w * k, height: h * k } : { width: 18, height: 14 }} />
+                <span className={"block rounded-sm border-[1.5px] border-current " + (k ? "" : "border-dashed")} style={k ? { width: w * k, height: h * k } : { width: 18, height: 14 }} />
               </span>
               <span dir="ltr">{k ? o : customLabel}</span>
             </button>

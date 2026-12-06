@@ -134,8 +134,8 @@ export default function ColdEmailMetricsCalculator({ t, c }: ToolProps) {
                   <span className="text-text-secondary">{name}</span>
                   <span className="tabular-nums text-text-primary">{v.toLocaleString()}</span>
                 </div>
-                <div className="h-3 overflow-hidden rounded bg-surface-section">
-                  <div className="h-full rounded bg-brand-primary" style={{ width: `${Math.max(v ? 0.8 : 0, Math.sqrt(v / top) * 100)}%` }} />
+                <div className="h-3 overflow-hidden rounded-sm bg-surface-section">
+                  <div className="h-full rounded-sm bg-brand-primary" style={{ width: `${Math.max(v ? 0.8 : 0, Math.sqrt(v / top) * 100)}%` }} />
                 </div>
               </div>
             ))}

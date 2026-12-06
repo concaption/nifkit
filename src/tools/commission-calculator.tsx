@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Check, Controls, Field, Panel, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { money, nf, parseNum, plain } from "./_business/num";
-import { Headline, Num, statFit } from "./_business/ui";
+import { Headline, Num } from "./_business/ui";
 
 type Tier = { upTo: string; rate: string };
 
@@ -73,7 +73,7 @@ export default function CommissionCalculator({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Field label={t.structure} className="col-span-full">
-          <Segmented
+          <Segmented size="field"
             value={mode}
             onChange={setMode}
             label={t.structure}
@@ -117,7 +117,7 @@ export default function CommissionCalculator({ t, c }: ToolProps) {
       {res && Number.isFinite(res.total) ? (
         <>
           <Headline label={t.commission} value={money(res.total)} sub={fmt(t.totalPay, { v: money(res.total + B) })} copy={plain(res.total)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.earnings} value={money(res.total + B)} />
             <Stat label={t.effective} value={S > 0 ? `${nf((res.total / S) * 100, 2)}%` : "-"} />
             {B > 0 && <Stat label={t.commissionShare} value={`${nf((res.total / (res.total + B)) * 100, 1)}%`} />}

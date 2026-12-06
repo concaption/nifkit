@@ -158,7 +158,7 @@ export default function IslamicInheritanceCalculator({ t, c }: ToolProps) {
               {!!r.cases.length && (
                 <ul className="space-y-1">
                   {r.cases.map((k) => (
-                    <li key={k} className={cn("rounded-lg border border-border bg-surface-section p-2 text-xs text-text-secondary")}>
+                    <li key={k} className={"subpanel p-2 text-xs text-text-secondary"}>
                       <span className="font-semibold text-text-primary">{t[`c_${k}`]}</span> {t[`c_${k}Hint`]}
                     </li>
                   ))}
@@ -183,7 +183,7 @@ export default function IslamicInheritanceCalculator({ t, c }: ToolProps) {
           {(s.school === "maliki" || s.school === "shafii") && <Toggle label={t.raddMS} hint={t.raddMSHint} v={s.raddMS} set={(v) => set({ raddMS: v })} />}
         </Group>
         <Group title={t.clear}>
-          <button type="button" className="text-sm text-brand-primary underline-offset-2 hover:underline" onClick={() => set({ heirs: { ...NO_HEIRS } })}>
+          <button type="button" className="rounded-sm text-sm text-brand-primary underline-offset-2 hover:underline focus-visible:shadow-focus focus-visible:outline-none" onClick={() => set({ heirs: { ...NO_HEIRS } })}>
             {t.clearHeirs}
           </button>
         </Group>

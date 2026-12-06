@@ -1083,7 +1083,7 @@ function Overlay({ clock, cues }: { clock: ReturnType<typeof createClock>; cues:
   return (
     <div className="pointer-events-none absolute inset-x-2 bottom-3 flex flex-col items-center gap-1" aria-live="off">
       {active.map((c) => (
-        <span key={c.id} dir="auto" className="whitespace-pre-line rounded bg-black/70 px-2 py-0.5 text-center text-[13px] font-medium leading-snug text-white sm:text-[15px]">
+        <span key={c.id} dir="auto" className="whitespace-pre-line rounded-sm bg-black/70 px-2 py-0.5 text-center text-[13px] font-medium leading-snug text-white sm:text-[15px]">
           {plainText(c.text)}
         </span>
       ))}

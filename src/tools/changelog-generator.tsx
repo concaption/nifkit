@@ -148,7 +148,7 @@ export default function ChangelogGenerator({ t, c }: ToolProps) {
             </div>
             <textarea id="cl-in" rows={10} className="code-field" dir="ltr" spellCheck={false} value={input} onChange={(e) => setInput(e.target.value)} placeholder="a1b2c3d feat(api): add pagination" />
             <p className="mt-1 text-xs text-text-tertiary" dir="auto">
-              {t.hint} <code dir="ltr" className="rounded bg-surface-section px-1 font-mono">git log v1.3.2..HEAD --oneline</code>
+              {t.hint} <code dir="ltr" className="rounded-sm bg-surface-section px-1 font-mono">git log v1.3.2..HEAD --oneline</code>
             </p>
           </div>
           <Panel className="space-y-4">

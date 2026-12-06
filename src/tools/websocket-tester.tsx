@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Textarea } from "@/components/ui/Textarea";
-import { Check, ErrorText, Field, MoreOptions, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Check, Chip, ErrorText, Field, fmt, MoreOptions, Segmented, Stat, Stats, type ToolProps } from "./kit";
 import { LiveLog, byteLen, duration, entry, pushLog, useTicker, type LogEntry } from "./_network/log";
 
 type State = "idle" | "connecting" | "open" | "closing" | "closed";
@@ -252,11 +252,11 @@ export default function WebsocketTester({ t, c }: ToolProps) {
           {history.length > 0 && (
             <div className="space-y-1.5">
               <p className="text-xs font-medium text-text-secondary">{t.history}</p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5">
                 {history.map((h) => (
-                  <button key={h} type="button" onClick={() => setMsg(h)} className="max-w-[16rem] truncate rounded-lg border border-border bg-surface-section px-2 py-1 text-start font-mono text-xs text-text-secondary hover:border-border-hover hover:text-text-primary" dir="ltr" title={h}>
-                    {h}
-                  </button>
+                  <Chip key={h} size="sm" onClick={() => setMsg(h)} className="max-w-[16rem] font-mono" dir="ltr" title={h}>
+                    <span className="truncate">{h}</span>
+                  </Chip>
                 ))}
               </div>
             </div>

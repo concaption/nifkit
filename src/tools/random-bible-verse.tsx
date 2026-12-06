@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { Shuffle } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
-import { Check, CopyButton, fmt, type ToolProps } from "./kit";
+import { Check, CopyButton, fmt, type ToolProps, ErrorText, Chip } from "./kit";
 import { pageLang } from "./_faith/format";
 import { BibleAttribution, TranslationSelect, VerseText, defaultTranslation, displayBook, plainVerse, refLabel, useBibleBook, useBibleIndex, type IndexBook, type TrId } from "./_christian/bible";
 import { BOOK } from "./_christian/books";
@@ -95,7 +95,7 @@ export default function RandomBibleVerse({ t, c }: ToolProps) {
       {cur && (
         <section className="panel space-y-3" aria-live="polite">
           {loading && <p className="text-sm text-text-tertiary">{t.loading}</p>}
-          {error && <p className="text-sm text-semantic-error">{t.loadError}</p>}
+          {error && <ErrorText msg={t.loadError} className="mt-0" />}
           {doc && main && (
             <>
               <div lang={doc.lang} dir={doc.dir ?? "auto"} className="space-y-1">
@@ -121,12 +121,10 @@ export default function RandomBibleVerse({ t, c }: ToolProps) {
       {hist.length > 1 && (
         <section className="panel space-y-2" aria-label={t.history}>
           <h2 className="text-sm font-semibold text-text-primary">{t.history}</h2>
-          <ul className="flex flex-wrap gap-2 text-sm">
+          <ul className="flex flex-wrap gap-1.5">
             {hist.slice(1).map((h, i) => (
               <li key={i}>
-                <button type="button" onClick={() => setCur(h)} className="rounded-full border border-border px-3 py-1 text-text-secondary hover:bg-surface-section">
-                  {refLabel(displayBook(h.book, lang, idx), h.ch, h.v)}
-                </button>
+                <Chip onClick={() => setCur(h)}>{refLabel(displayBook(h.book, lang, idx), h.ch, h.v)}</Chip>
               </li>
             ))}
           </ul>

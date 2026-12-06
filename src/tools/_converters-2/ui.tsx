@@ -4,7 +4,7 @@
 import { useId, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Select } from "@/components/ui/Select";
-import { CopyButton, Segmented, type Common } from "../kit";
+import { CopyButton, KeyValue, ResultHero, Segmented, type Common } from "../kit";
 import { PRECISION_VALUES } from "./num";
 
 /** Segmented tabs from 640 px up, a full-width select on phones where tabs would clip. */
@@ -79,20 +79,9 @@ export function Num({
   );
 }
 
-/** The headline answer: label, big value, optional sub line and copy. */
+/** The headline answer: label, big value, optional sub line and copy. Kit ResultHero. */
 export function Headline({ label, value, sub, copy, c }: { label: ReactNode; value: ReactNode; sub?: ReactNode; copy?: string; c?: Common }) {
-  return (
-    <div className="panel flex flex-wrap items-start justify-between gap-3 border-brand-primary/30 bg-brand-primary-light/30" aria-live="polite">
-      <div className="min-w-0">
-        <div className="text-sm text-text-secondary">{label}</div>
-        <div className="mt-1 break-words text-[28px] font-semibold leading-9 tracking-tight text-text-primary tabular-nums [overflow-wrap:anywhere]" dir="ltr">
-          {value}
-        </div>
-        {sub != null && <div className="mt-1 text-sm text-text-secondary">{sub}</div>}
-      </div>
-      {copy != null && c && <CopyButton text={copy} c={c} />}
-    </div>
-  );
+  return <ResultHero live label={label} value={value} sub={sub} action={copy != null && c ? <CopyButton text={copy} c={c} /> : undefined} />;
 }
 
 /** Precision select used by every converter. t needs: precision, pAuto, pSci, pDecimals ("{n} decimals"). */
@@ -116,7 +105,7 @@ export function Steps({ title, steps }: { title: ReactNode; steps: { label?: Rea
             <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-primary-light text-xs font-semibold text-brand-primary">{i + 1}</span>
             <div className="min-w-0">
               {s.label != null && <div className="text-sm text-text-secondary">{s.label}</div>}
-              <div className="overflow-x-auto font-mono text-[13.5px] leading-6 text-text-primary" dir="ltr">
+              <div className="overflow-x-auto font-mono text-[13px] leading-6 text-text-primary" dir="ltr">
                 {s.math}
               </div>
             </div>
@@ -146,24 +135,7 @@ export function ValueGrid({ items, c }: { items: { label: ReactNode; value: stri
   );
 }
 
-/** Small key/value table (results). */
+/** Small key/value list (results). Kit KeyValue, values monospace and left-to-right. */
 export function KV({ rows, className }: { rows: [ReactNode, ReactNode][]; className?: string }) {
-  return (
-    <div className={cn("panel p-0", className)}>
-      <table className="w-full text-sm">
-        <tbody>
-          {rows.map(([k, v], i) => (
-            <tr key={i} className={cn(i > 0 && "border-t border-border")}>
-              <th scope="row" className="px-4 py-2 text-start font-normal text-text-secondary">
-                {k}
-              </th>
-              <td className="px-4 py-2 text-end font-mono tabular-nums text-text-primary" dir="ltr">
-                {v}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+  return <KeyValue mono framed items={rows} className={className} />;
 }

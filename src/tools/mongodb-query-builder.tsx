@@ -184,7 +184,7 @@ export default function MongodbQueryBuilder({ t, c }: ToolProps) {
           value={paste}
           onChange={(e) => importFilter(e.target.value)}
           placeholder='{ status: "active", age: { $gte: 18 } }'
-          className="w-full resize-y rounded-xl border border-border bg-surface-card px-4 py-3 font-mono text-sm text-text-primary placeholder:text-text-muted hover:border-border-hover focus:border-brand-primary focus:shadow-focus focus:outline-none"
+          className="field resize-y font-mono"
         />
         <ErrorText msg={pasteErr} />
       </div>

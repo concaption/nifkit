@@ -4,7 +4,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Select } from "@/components/ui/Select";
 import { fmtEng } from "../eng-plot";
-import { Field, Panel, Segmented } from "../kit";
+import { DataTable as KitTable, Field, Panel, Segmented } from "../kit";
 import { defaultUnit, fromSI, toSI, UNITS, type GroupKey, type Sys, type Unit } from "./units";
 
 export { fmtEng };
@@ -186,39 +186,19 @@ export function Working({ title, lines, children }: { title: string; lines: Work
   );
 }
 
-/** Simple responsive key/value table with optional copy-friendly layout. */
+/** Simple responsive inset table; first cell of each row is its header. Kit DataTable. */
 export function DataTable({ head, rows, caption }: { head: ReactNode[]; rows: ReactNode[][]; caption?: string }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-border">
-      <table className="w-full min-w-max text-sm" aria-label={caption}>
-        <thead className="bg-surface-section text-text-secondary">
-          <tr>
-            {head.map((h, i) => (
-              <th key={i} scope="col" className="px-3 py-2 text-start font-medium">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-t border-border">
-              {r.map((c, j) =>
-                j === 0 ? (
-                  <th key={j} scope="row" className="px-3 py-1.5 text-start font-medium text-text-primary">
-                    {c}
-                  </th>
-                ) : (
-                  <td key={j} className="px-3 py-1.5 tabular-nums text-text-primary" dir="ltr">
-                    {c}
-                  </td>
-                ),
-              )}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <KitTable
+      framed={false}
+      dense
+      rowHeader
+      maxHeight={null}
+      caption={caption}
+      className="overflow-hidden rounded-xl border border-border"
+      columns={head.map((h, i) => (i === 0 ? { header: h } : { header: h, numeric: true, align: "start" as const }))}
+      rows={rows}
+    />
   );
 }
 

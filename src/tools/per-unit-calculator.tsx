@@ -8,7 +8,7 @@ import { Diagram } from "./eng-plot";
 import { Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { fmtNum, parseNum } from "./_eng-systems/num";
 import { type PuItem, type PuKind, puChangeBase, puSystem } from "./_eng-systems/machines";
-import { Headline, Note, Qty, Table, Working, statFit } from "./_eng-systems/ui";
+import { Headline, Note, Qty, Table, Working } from "./_eng-systems/ui";
 import { Txt } from "./_eng-systems/draw";
 
 const n = parseNum;
@@ -61,7 +61,7 @@ function Convert({ t, c }: ToolProps) {
         <Qty label={t.vBase} value={vb} onChange={setVb} suffix="kV" />
       </Controls>
       {ok2 && (
-        <Stats className={statFit}>
+        <Stats>
           <Stat label={t.zPu} value={`${fmtNum(n(ohm) / zb)} pu`} />
           <Stat label={t.zBase} value={`${fmtNum(zb)} Ω`} hint="V² / S" />
           <Stat label={t.iBase} value={`${fmtNum(ib)} A`} hint="S / (√3 V)" />

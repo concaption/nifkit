@@ -2,10 +2,10 @@
 import { useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Check, DownloadButton, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, DataTable, DownloadButton, fmt, formatBytes, type ToolProps } from "./kit";
 import { detect, sniffFile, type Detected } from "./_files/sniff";
 import { extOf, tick, toCsv, type Entry } from "./_files/entries";
-import { FolderDrop, Progress, TableBox, td, th, Stat, Stats } from "./_files/ui";
+import { FolderDrop, Progress, Stat, Stats } from "./_files/ui";
 import { sampleFolder } from "./_files/sample";
 
 type Row = { path: string; size: number; ext: string; browser: string; det: Detected | null; match: boolean | null };
@@ -59,49 +59,52 @@ export default function FileTypeDetector({ t, c }: ToolProps) {
               <DownloadButton data={csv} filename="file-types.csv" type="text/csv" c={c} label={t.exportCsv} />
             </div>
           </div>
-          <TableBox>
-            <table className="w-full min-w-[640px]">
-              <thead className="border-b border-border bg-surface-section">
-                <tr>
-                  <th className={th}>{t.colFile}</th>
-                  <th className={th}>{t.colDetected}</th>
-                  <th className={th}>{t.colMime}</th>
-                  <th className={th}>{t.colMatch}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {shown.slice(0, 2000).map((r, k) => (
-                  <tr key={k}>
-                    <td className={`${td} max-w-xs`}>
-                      <div className="truncate font-medium" dir="auto" title={r.path}>
-                        {r.path}
-                      </div>
-                      <div className="text-xs text-text-tertiary tabular-nums">
-                        {formatBytes(r.size)}
-                        {r.browser && ` · ${t.browserSays} ${r.browser}`}
-                      </div>
-                    </td>
-                    <td className={td}>
-                      {r.det ? r.det.label : <span className="text-text-tertiary">{t.unknown}</span>}
-                      {r.det?.encoding && <div className="text-xs text-text-tertiary">{r.det.encoding}</div>}
-                    </td>
-                    <td className={`${td} font-mono text-xs`} dir="ltr">
-                      {r.det?.mime ?? "application/octet-stream"}
-                    </td>
-                    <td className={td}>
-                      {r.match === null ? (
-                        <span className="text-text-tertiary">-</span>
-                      ) : r.match ? (
-                        <Badge variant="success">{t.ok}</Badge>
-                      ) : (
-                        <Badge variant="warning">{fmt(t.shouldBe, { ext: r.det!.ext.filter(Boolean).map((e) => "." + e).join(" / ") || "-" })}</Badge>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </TableBox>
+          <DataTable
+            caption={t.colFile}
+            maxHeight={null}
+            rows={shown.slice(0, 2000)}
+            columns={[
+              {
+                key: "path",
+                header: t.colFile,
+                className: "max-w-xs",
+                render: (r) => (
+                  <>
+                    <div className="truncate font-medium" dir="auto" title={r.path}>
+                      {r.path}
+                    </div>
+                    <div className="text-xs text-text-tertiary tabular-nums">
+                      {formatBytes(r.size)}
+                      {r.browser && ` · ${t.browserSays} ${r.browser}`}
+                    </div>
+                  </>
+                ),
+              },
+              {
+                key: "det",
+                header: t.colDetected,
+                render: (r) => (
+                  <>
+                    {r.det ? r.det.label : <span className="text-text-tertiary">{t.unknown}</span>}
+                    {r.det?.encoding && <div className="text-xs text-text-tertiary">{r.det.encoding}</div>}
+                  </>
+                ),
+              },
+              { key: "mime", header: t.colMime, mono: true, className: "text-xs", render: (r) => r.det?.mime ?? "application/octet-stream" },
+              {
+                key: "match",
+                header: t.colMatch,
+                render: (r) =>
+                  r.match === null ? (
+                    <span className="text-text-tertiary">-</span>
+                  ) : r.match ? (
+                    <Badge variant="success">{t.ok}</Badge>
+                  ) : (
+                    <Badge variant="warning">{fmt(t.shouldBe, { ext: r.det!.ext.filter(Boolean).map((e) => "." + e).join(" / ") || "-" })}</Badge>
+                  ),
+              },
+            ]}
+          />
           {shown.length > 2000 && <p className="text-xs text-text-tertiary">{fmt(t.truncated, { n: 2000 })}</p>}
         </>
       )}

@@ -116,7 +116,7 @@ export default function PaymentReminderGenerator({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.tone}>
-          <Segmented
+          <Segmented size="field"
             value={tone}
             onChange={setTone}
             label={t.tone}
@@ -128,7 +128,7 @@ export default function PaymentReminderGenerator({ t, c }: ToolProps) {
           />
         </Field>
         <Field label={t.format}>
-          <Segmented value={format} onChange={setFormat} label={t.format} options={[{ value: "email", label: t.email }, { value: "letter", label: t.letter }]} />
+          <Segmented size="field" value={format} onChange={setFormat} label={t.format} options={[{ value: "email", label: t.email }, { value: "letter", label: t.letter }]} />
         </Field>
         <Check label={t.includeSummary} v={summary} set={setSummary} />
       </Controls>

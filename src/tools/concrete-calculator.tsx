@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Controls, Field, Stat, Stats, type ToolProps } from "./kit";
+import { Controls, Field, Stat, Stats, type ToolProps, ErrorText } from "./kit";
 import { Headline, ModeSwitch, Num, DataTable } from "./_utilities/ui";
 import { nf } from "./_utilities/num";
 import { BAGS, concreteVolume, M3_PER_FT3, M3_PER_YD3, type Shape, type Sys } from "./_home-life/calc";
@@ -71,7 +71,7 @@ export default function ConcreteCalculator({ t, c }: ToolProps) {
         <Num label={met ? t.priceM3 : t.priceYd3} value={price} onChange={setPrice} className="w-[calc(50%-0.5rem)] sm:w-32" />
       </Controls>
       {!ok ? (
-        <p className="text-sm text-semantic-error">{t.invalid}</p>
+        <ErrorText variant="panel" msg={t.invalid} />
       ) : (
         <>
           <Headline label={t.volume} value={met ? `${nf(total, 3)} m³` : `${nf(total / M3_PER_YD3, 2)} yd³`} sub={met ? `${nf(total / M3_PER_YD3, 2)} yd³ · ${nf(total / M3_PER_FT3, 1)} ft³` : `${nf(total / M3_PER_FT3, 1)} ft³ · ${nf(total, 3)} m³`} copy={met ? `${nf(total, 3)} m³` : `${nf(total / M3_PER_YD3, 2)} yd³`} c={c} />

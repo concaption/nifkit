@@ -109,10 +109,10 @@ export default function HtpasswdGenerator({ t, c }: ToolProps) {
       <ErrorText msg={err} />
 
       {line && (
-        <div className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-surface-card p-4 shadow-xs">
+        <div className="panel flex min-w-0 items-center gap-3">
           <div className="min-w-0 flex-1">
             <div className="text-xs text-text-secondary">{t.line}</div>
-            <output className="block break-all font-mono text-[14px] text-text-primary" dir="ltr" aria-live="polite">
+            <output className="block break-all font-mono text-sm text-text-primary" dir="ltr" aria-live="polite">
               {line}
             </output>
           </div>
@@ -126,14 +126,14 @@ export default function HtpasswdGenerator({ t, c }: ToolProps) {
             <DownloadButton data={file} filename=".htpasswd" c={c} />
             <CopyButton text={file} c={c} />
           </PaneHeader>
-          <ul className="divide-y divide-border rounded-xl border border-border bg-surface-section">
+          <ul className="panel divide-y divide-border p-0">
             {entries.map((e) => (
               <li key={e.user} className="flex items-center gap-2 px-3 py-2">
                 <span className="min-w-0 flex-1 break-all font-mono text-[13px] text-text-primary" dir="ltr">
                   {e.user}:{e.hash}
                 </span>
                 <IconButton label={fmt(t.removeUser, { u: e.user })} size="sm" variant="ghost" onClick={() => setEntries((l) => l.filter((x) => x.user !== e.user))}>
-                  <Trash2 size={14} />
+                  <Trash2 size={14} aria-hidden="true" />
                 </IconButton>
               </li>
             ))}
@@ -154,7 +154,7 @@ export default function HtpasswdGenerator({ t, c }: ToolProps) {
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <Badge>{t["kind_" + kind] ?? kind}</Badge>
             {vRes === true && <span className="text-semantic-success">{t.verifyOk}</span>}
-            {vRes === false && <span className="text-semantic-error">{t.verifyNo}</span>}
+            {vRes === false && <ErrorText className="mt-0" msg={t.verifyNo} />}
             {vRes === null && vPass && <span className="text-semantic-warning">{t.verifyUnsupported}</span>}
           </div>
         )}

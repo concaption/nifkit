@@ -131,7 +131,7 @@ export default function HebrewKeyboard({ t, c }: ToolProps) {
     insert(h);
   };
 
-  const keyCls = "flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center rounded-lg border border-border bg-surface-card px-1 py-1.5 text-text-primary transition-colors hover:border-border-hover active:bg-surface-section";
+  const keyCls = "flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center rounded-lg border border-border bg-surface-card px-1 py-1.5 text-text-primary transition-colors hover:border-border-hover active:bg-surface-section focus-visible:shadow-focus focus-visible:outline-none";
   const size = s.size === "md" ? "text-lg" : s.size === "xl" ? "text-4xl" : "text-2xl";
   const plain = stripNiqqud(text);
 

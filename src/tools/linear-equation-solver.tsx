@@ -276,9 +276,7 @@ export default function LinearEquationSolver({ t, c }: ToolProps) {
       </Controls>
 
       {r.error ? (
-        <Panel>
-          <ErrorText msg={r.error} />
-        </Panel>
+        <ErrorText variant="panel" msg={r.error} />
       ) : (
         <Panel className="space-y-3" aria-live="polite">
           <div className="flex flex-wrap items-center justify-between gap-2">

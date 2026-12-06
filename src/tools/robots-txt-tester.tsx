@@ -103,7 +103,7 @@ export default function RobotsTxtTester({ t, c }: ToolProps) {
                   {r.url}
                 </code>
                 {r.rule ? (
-                  <button type="button" className="font-mono text-xs text-brand-primary hover:underline" dir="ltr" onClick={() => jumpTo("robots-in", r.rule!.line)}>
+                  <button type="button" className="font-mono text-xs text-brand-primary hover:underline rounded-sm focus-visible:shadow-focus focus-visible:outline-none" dir="ltr" onClick={() => jumpTo("robots-in", r.rule!.line)}>
                     {r.rule.allow ? "Allow" : "Disallow"}: {r.rule.path} ({fmt(t.lineN, { n: r.rule.line })})
                   </button>
                 ) : (

@@ -199,12 +199,12 @@ export default function GitCommandExplainer({ t, c }: ToolProps) {
           {ch.sep && <p className="text-xs font-medium text-text-tertiary">{t["sep_" + (ch.sep === "&&" ? "and" : ch.sep === "||" ? "or" : ch.sep === "|" ? "pipe" : "then")]}</p>}
           <div className="panel overflow-auto font-mono text-[15px]" dir="ltr">
             {ch.parts.map((p, i) => (
-              <span key={i} className={cn("me-2", color[p.kind], p.danger && "rounded bg-semantic-error/15 px-1 text-semantic-error")}>
+              <span key={i} className={cn("me-2", color[p.kind], p.danger && "rounded-sm bg-semantic-error/15 px-1 text-semantic-error")}>
                 {p.text}
               </span>
             ))}
           </div>
-          <ul className="overflow-hidden rounded-2xl border border-border bg-surface-card">
+          <ul className="overflow-hidden rounded-2xl border border-border bg-surface-card shadow-card">
             {ch.parts.map((p, i) => (
               <li key={i} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-border px-3 py-2 text-sm last:border-0">
                 <code className={cn("min-w-28 break-all font-mono text-[13px] font-semibold", color[p.kind])} dir="ltr">{p.text}</code>

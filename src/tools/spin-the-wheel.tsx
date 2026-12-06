@@ -167,7 +167,7 @@ export default function SpinTheWheel({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.colors}>
-          <Segmented
+          <Segmented size="field"
             value={palette}
             onChange={setPalette}
             label={t.colors}

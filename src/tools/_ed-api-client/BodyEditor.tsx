@@ -5,7 +5,7 @@ import { Upload, Wand2, X } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { formatBytes } from "../kit";
+import { ChipGroup, formatBytes, ErrorText } from "../kit";
 import { CodeArea } from "./CodeArea";
 import type { VarLookup } from "./cmx";
 import { KvTable } from "./KvTable";
@@ -57,19 +57,8 @@ export function BodyEditor({ body, method, onChange, t, vars, varsKey }: { body:
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
-      <div role="radiogroup" aria-label={t.bodyType} className="flex flex-wrap items-center gap-1">
-        {modes.map((m) => (
-          <button
-            key={m.id}
-            type="button"
-            role="radio"
-            aria-checked={body.mode === m.id}
-            onClick={() => set({ mode: m.id })}
-            className={cn("rounded-lg px-2.5 py-1 text-xs font-medium transition-colors", body.mode === m.id ? "bg-brand-primary-light text-text-primary" : "text-text-secondary hover:bg-surface-section hover:text-text-primary")}
-          >
-            {m.label}
-          </button>
-        ))}
+      <div className="flex flex-wrap items-center gap-1">
+        <ChipGroup size="sm" label={t.bodyType} value={body.mode} onChange={(mode) => set({ mode })} options={modes.map((m) => ({ value: m.id, label: m.label }))} />
         {(body.mode === "json" || body.mode === "graphql" || (body.mode === "raw" && (body.rawLang === "xml" || body.rawLang === "html"))) && (
           <Button size="sm" variant="ghost" className="ms-auto gap-1.5" onClick={format}>
             <Wand2 size={14} aria-hidden="true" />
@@ -120,7 +109,7 @@ export function BodyEditor({ body, method, onChange, t, vars, varsKey }: { body:
           {body.binary ? (
             <span className="flex items-center gap-1 text-sm text-text-secondary" dir="auto">
               {body.binaryName} ({formatBytes(body.binary.size)})
-              <button type="button" aria-label={t.removeFile} onClick={() => set({ binary: null, binaryName: "" })} className="rounded p-0.5 hover:bg-surface-section">
+              <button type="button" aria-label={t.removeFile} onClick={() => set({ binary: null, binaryName: "" })} className="rounded-sm p-0.5 hover:bg-surface-section">
                 <X size={14} aria-hidden="true" />
               </button>
             </span>
@@ -148,7 +137,7 @@ export function BodyEditor({ body, method, onChange, t, vars, varsKey }: { body:
           <div className="flex min-h-0 flex-col gap-1">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-text-tertiary">{t.gqlVars}</span>
             <CodeArea className="min-h-32 flex-1" lang="json" value={body.gqlVars} onChange={(v) => set({ gqlVars: v })} label={t.gqlVars} vars={vars} varsKey={varsKey} labels={labels} />
-            {gqlErr && <p className="text-xs text-semantic-error">{`${t.invalidJson}: ${gqlErr}`}</p>}
+            <ErrorText msg={gqlErr && `${t.invalidJson}: ${gqlErr}`} className="mt-0 text-xs" />
           </div>
         </div>
       )}

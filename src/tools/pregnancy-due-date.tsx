@@ -60,7 +60,7 @@ export default function PregnancyDueDate({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.method} className="w-full sm:w-auto">
-          <Segmented
+          <Segmented size="field"
             value={method}
             onChange={setMethod}
             label={t.method}
@@ -76,7 +76,7 @@ export default function PregnancyDueDate({ t, c }: ToolProps) {
         {method === "lmp" && <NumIn label={t.cycle} value={cycle} onChange={setCycle} decimals={0} suffix={t.days} hint={t.cycleHint} className="w-[calc(50%-0.5rem)] sm:w-40" />}
         {method === "ivf" && (
           <Field label={t.embryo} className="w-full sm:w-auto">
-            <Segmented value={embryo} onChange={setEmbryo} label={t.embryo} options={[{ value: "3", label: t.day3 }, { value: "5", label: t.day5 }]} />
+            <Segmented size="field" value={embryo} onChange={setEmbryo} label={t.embryo} options={[{ value: "3", label: t.day3 }, { value: "5", label: t.day5 }]} />
           </Field>
         )}
         {method === "ultrasound" && (

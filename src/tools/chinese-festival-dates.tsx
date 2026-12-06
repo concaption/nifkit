@@ -8,7 +8,7 @@ import { CalendarPlus, Download, Info } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { cn } from "@/lib/utils";
-import { Segmented, download, fmt, type ToolProps } from "./kit";
+import { Segmented, download, fmt, type ToolProps, ErrorText } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { ICS_MIME, toIcs } from "./_faith/events";
 import { DAY, isoDay, todayIn, ymdFromDay } from "./_faith/zone";
@@ -37,7 +37,7 @@ export default function ChineseFestivalDates({ t }: ToolProps) {
     for (const ly of [year - 1, year]) for (const h of festivalsOfYear(E.astro, L, CAL_ZONE.zh, CHINESE_FESTIVALS, ly)) if (ymdFromDay(h.day).y === year) hits.push(h);
     return hits.sort((a, b) => a.day - b.day);
   }, [E, year]);
-  if (error) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (error) return <ErrorText variant="panel" msg={t.loadError} />;
   if (!E) return <div className="panel h-96 skeleton" aria-busy="true" />;
   const L = E.cal("zh");
   const shown = list.filter((h) => filter === "all" || h.f.tags.includes(filter));

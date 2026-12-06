@@ -864,7 +864,7 @@ export default function PdfEditor({ t, c }: ToolProps) {
     return (
       <div className="space-y-4">
         {offer && (
-          <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-surface-card p-4 shadow-xs">
+          <div className="panel flex flex-wrap items-center gap-3">
             <div className="min-w-0 flex-1 text-sm">
               <p className="font-medium text-text-primary">{t.restoreTitle}</p>
               <p className="text-text-secondary" dir="auto">
@@ -888,7 +888,7 @@ export default function PdfEditor({ t, c }: ToolProps) {
         </div>
         {pw && (
           <form
-            className="flex flex-wrap items-end gap-2 rounded-2xl border border-border bg-surface-card p-4"
+            className="panel flex flex-wrap items-end gap-2"
             onSubmit={(e) => {
               e.preventDefault();
               pick(pw.file, pw.value);
@@ -984,9 +984,9 @@ export default function PdfEditor({ t, c }: ToolProps) {
         <IconButton size="sm" label={t.zoomOut} onClick={() => zoomStep(-1)}>
           <ZoomOut aria-hidden="true" />
         </IconButton>
-        <button type="button" className="w-14 flex-shrink-0 rounded-lg py-1 text-center text-sm tabular-nums hover:bg-surface-section" title={t.actualSize} onClick={() => zoomTo(1)} dir="ltr">
+        <Button type="button" variant="ghost" size="sm" className="w-14 flex-shrink-0 rounded-lg px-0 font-normal tabular-nums text-text-primary" title={t.actualSize} onClick={() => zoomTo(1)} dir="ltr">
           {Math.round(zoom * 100)}%
-        </button>
+        </Button>
         <IconButton size="sm" label={t.zoomIn} onClick={() => zoomStep(1)}>
           <ZoomIn aria-hidden="true" />
         </IconButton>
@@ -1015,16 +1015,14 @@ export default function PdfEditor({ t, c }: ToolProps) {
           {toolList.map(({ k, icon, key }, i) => (
             <span key={k} className="contents">
               {(i === 3 || i === 6 || i === 10 || i === 14 || i === 16) && <span className="mx-1 h-6 w-px bg-border" />}
-              <button
-                type="button"
-                aria-pressed={tool === k}
-                aria-label={`${t[`tool_${k}`]} (${key})`}
-                title={`${t[`tool_${k}`]} (${key})`}
+              <IconButton
+                label={`${t[`tool_${k}`]} (${key})`}
+                active={tool === k}
                 onClick={() => chooseTool(k)}
-                className={cn("grid h-9 w-9 flex-shrink-0 place-items-center rounded-lg transition-colors focus-visible:shadow-focus focus-visible:outline-none [&_svg]:h-[18px] [&_svg]:w-[18px]", tool === k ? "bg-text-primary text-surface-card" : "text-text-secondary hover:bg-surface-section hover:text-text-primary")}
+                className={cn("rounded-lg", tool === k ? "bg-text-primary text-surface-card hover:bg-text-primary hover:text-surface-card" : "text-text-secondary")}
               >
                 {icon}
-              </button>
+              </IconButton>
             </span>
           ))}
           <span className="mx-1 h-6 w-px bg-border" />
@@ -1207,7 +1205,7 @@ export default function PdfEditor({ t, c }: ToolProps) {
             {toolList.map((x) => (
               <div key={x.k} className="flex justify-between gap-3">
                 <span>{t[`tool_${x.k}`]}</span>
-                <kbd className="rounded border border-border px-1.5 text-xs">{x.key}</kbd>
+                <kbd className="rounded-sm border border-border px-1.5 text-xs">{x.key}</kbd>
               </div>
             ))}
             {[
@@ -1228,7 +1226,7 @@ export default function PdfEditor({ t, c }: ToolProps) {
             ].map(([a, b]) => (
               <div key={a} className="flex justify-between gap-3">
                 <span>{a}</span>
-                <kbd className="rounded border border-border px-1.5 text-xs" dir="ltr">
+                <kbd className="rounded-sm border border-border px-1.5 text-xs" dir="ltr">
                   {kbd(b)}
                 </kbd>
               </div>

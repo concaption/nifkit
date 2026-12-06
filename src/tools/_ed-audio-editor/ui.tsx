@@ -183,7 +183,7 @@ export function MiniFader({
         aria-valuenow={value}
         aria-valuetext={text}
         title={`${label}: ${text}`}
-        className="relative h-5 min-w-0 flex-1 cursor-pointer touch-none rounded focus-visible:shadow-focus focus-visible:outline-none"
+        className="relative h-5 min-w-0 flex-1 cursor-pointer touch-none rounded-sm focus-visible:shadow-focus focus-visible:outline-none"
         onPointerDown={(e) => {
           e.preventDefault();
           (e.currentTarget as HTMLElement).focus();

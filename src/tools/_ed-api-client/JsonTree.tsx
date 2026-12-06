@@ -75,7 +75,7 @@ const Row = memo(function Row({ k, v, depth, q, path, more }: { k: string | null
         {keyEl}
         <span className="text-text-muted">
           {isArr ? "[" : "{"}
-          {!expanded && <span className="mx-1 rounded bg-surface-section px-1 text-[11px]">{entries.length}</span>}
+          {!expanded && <span className="mx-1 rounded-sm bg-surface-section px-1 text-[11px]">{entries.length}</span>}
           {!expanded && (isArr ? "]" : "}")}
         </span>
       </button>
@@ -100,7 +100,7 @@ const Row = memo(function Row({ k, v, depth, q, path, more }: { k: string | null
 
 export function JsonTree({ data, query, more, className }: { data: unknown; query: string; more: string; className?: string }) {
   return (
-    <div dir="ltr" className={cn("overflow-auto font-mono text-[12.5px] text-text-secondary", className)}>
+    <div dir="ltr" className={cn("overflow-auto font-mono text-[13px] text-text-secondary", className)}>
       <Row k={null} v={data} depth={0} q={query.toLowerCase()} path="$" more={more} />
     </div>
   );

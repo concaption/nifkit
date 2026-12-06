@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { ExternalLink, RefreshCw, RotateCw } from "@/components/icons";
-import { Check, Controls, ErrorText, Field, Segmented, fmt, type ToolProps } from "./kit";
+import { Check, Chip, Controls, ErrorText, Field, fmt, Segmented, type ToolProps } from "./kit";
 import { Sl } from "./_frontend/ui";
 
 type Dev = { id: string; name: string; w: number; h: number; kind: "phone" | "tablet" | "desktop" };
@@ -85,9 +85,9 @@ export default function ResponsiveScreenTester({ t }: ToolProps) {
           <Segmented label={t.filter} value={filter} onChange={setFilter} options={[{ value: "all", label: t.all }, { value: "phone", label: t.phones }, { value: "tablet", label: t.tablets }, { value: "desktop", label: t.desktops }]} />
           <div className="flex flex-wrap gap-1.5">
             {DEVICES.filter((d) => filter === "all" || d.kind === filter).map((d) => (
-              <button key={d.id} type="button" aria-pressed={picked.includes(d.id)} onClick={() => toggle(d.id)} className={`rounded-lg border px-2.5 py-1 text-[13px] transition-colors focus-visible:shadow-focus focus-visible:outline-none ${picked.includes(d.id) ? "border-brand-primary bg-brand-primary-light text-brand-primary" : "border-border text-text-secondary hover:border-border-hover"}`}>
+              <Chip key={d.id} active={picked.includes(d.id)} onClick={() => toggle(d.id)}>
                 {d.name} <span className="font-mono text-[11px] opacity-70" dir="ltr">{d.w}x{d.h}</span>
-              </button>
+              </Chip>
             ))}
           </div>
         </div>

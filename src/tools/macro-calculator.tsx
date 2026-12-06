@@ -52,7 +52,7 @@ export default function MacroCalculator({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.energy} className="w-full sm:w-auto">
-          <Segmented value={energy} onChange={(v) => { setCal(cal === null ? null : Math.round(v === "kj" ? cal * 4.184 : cal / 4.184)); setEnergy(v); }} label={t.energy} options={[{ value: "kcal", label: "kcal" }, { value: "kj", label: "kJ" }]} />
+          <Segmented size="field" value={energy} onChange={(v) => { setCal(cal === null ? null : Math.round(v === "kj" ? cal * 4.184 : cal / 4.184)); setEnergy(v); }} label={t.energy} options={[{ value: "kcal", label: "kcal" }, { value: "kj", label: "kJ" }]} />
         </Field>
         <NumIn label={t.calories} value={cal} onChange={setCal} decimals={0} suffix={energy === "kcal" ? t.kcalDay : t.kjDay} className="w-full sm:w-48" hint={t.caloriesHint} />
         <div className="w-full sm:w-60">

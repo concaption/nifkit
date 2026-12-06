@@ -66,7 +66,7 @@ export function PromptCard({ eyebrow, children, tone = "brand", className }: { e
     plain: "border-border bg-surface-card",
   };
   return (
-    <div aria-live="polite" className={cn("rounded-2xl border px-5 py-8 text-center shadow-xs sm:px-8 sm:py-10", tones[tone], className)}>
+    <div aria-live="polite" className={cn("panel px-5 py-8 text-center sm:px-8 sm:py-10", tones[tone], className)}>
       {eyebrow && <div className="mb-3 text-xs font-semibold uppercase tracking-wide text-text-secondary">{eyebrow}</div>}
       <div className="text-balance text-xl font-semibold leading-8 text-text-primary sm:text-2xl sm:leading-9" dir="auto">
         {children}

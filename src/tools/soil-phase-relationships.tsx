@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
-import { Controls, ErrorText, Panel, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, Disclosure, ErrorText, Panel, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { Diagram, fmtEng } from "./eng-plot";
 import { CodeNote, NumIn, Working } from "./_eng-civil-industrial/ui";
 import { type PhaseIn, solvePhase } from "./_eng-civil-industrial/soil";
@@ -128,13 +128,12 @@ export default function SoilPhaseRelationships({ t }: ToolProps) {
             </>
           )}
         </div>
-        <details className="text-sm">
-          <summary className="cursor-pointer text-text-secondary">{t.relDensity}</summary>
-          <div className="mt-3 grid max-w-md grid-cols-2 gap-3">
+        <Disclosure variant="plain" summary={t.relDensity}>
+          <div className="mt-1 grid max-w-md grid-cols-2 gap-3">
             <NumIn label="emax" value={emax} onChange={setEmax} min={0} />
             <NumIn label="emin" value={emin} onChange={setEmin} min={0} />
           </div>
-        </details>
+        </Disclosure>
       </Panel>
 
       <ErrorText msg={!r.ok ? (r.err === "oversat" ? fmt(t.errOversat, { s: p(r.S * 100, 1) }) : t.errRange) : null} />

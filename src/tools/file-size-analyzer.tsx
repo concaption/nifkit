@@ -2,10 +2,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, File as FileIcon, Folder } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
-import { DownloadButton, Panel, Segmented, fmt, formatBytes, type ToolProps } from "./kit";
+import { DataTable, DownloadButton, Panel, ProgressBar, Segmented, fmt, formatBytes, type ToolProps } from "./kit";
 import { extOf, toCsv, type Entry } from "./_files/entries";
 import { buildTree, countDirs, squarify, type TreeNode } from "./_files/tree";
-import { Bar, FolderDrop, Progress, TableBox, fmtDate, td, th, Stat, Stats } from "./_files/ui";
+import { Bar, FolderDrop, TableBox, fmtDate, td, th, Stat, Stats } from "./_files/ui";
 import { sampleFolder } from "./_files/sample";
 
 function TreeRow({ node, total, depth, open, toggle, t }: { node: TreeNode; total: number; depth: number; open: Set<string>; toggle: (p: string) => void; t: Record<string, string> }) {
@@ -17,7 +17,7 @@ function TreeRow({ node, total, depth, open, toggle, t }: { node: TreeNode; tota
         <td className={`${td} max-w-0`}>
           <div className="flex min-w-0 items-center gap-1.5" style={{ paddingInlineStart: depth * 16 }}>
             {node.dir ? (
-              <button type="button" className="grid h-5 w-5 shrink-0 place-items-center text-text-tertiary hover:text-text-primary" aria-expanded={isOpen} aria-label={node.name} onClick={() => toggle(node.path)}>
+              <button type="button" className="grid h-5 w-5 shrink-0 place-items-center rounded-sm text-text-tertiary transition-colors hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none" aria-expanded={isOpen} aria-label={node.name} onClick={() => toggle(node.path)}>
                 {isOpen ? <ChevronDown size={14} aria-hidden="true" /> : <ChevronRight size={14} className="rtl:rotate-180" aria-hidden="true" />}
               </button>
             ) : (
@@ -91,7 +91,7 @@ export default function FileSizeAnalyzer({ t, c }: ToolProps) {
   return (
     <div className="space-y-4">
       <FolderDrop sample={{ label: t.trySample, load: () => sampleFolder() }} c={c} onEntries={add} filesLabel={t.addFiles} folderLabel={t.addFolder} hint={t.dropHint} compact={!!root} onBusy={setLoading} title={t.dropTitle} />
-      {loading && <Progress value={50} label={t.reading} />}
+      {loading && <ProgressBar value={null} label={t.reading} />}
       {root && (
         <>
           <Stats>
@@ -176,58 +176,47 @@ export default function FileSizeAnalyzer({ t, c }: ToolProps) {
           )}
 
           <div className="grid gap-4 lg:grid-cols-2">
-            <Panel className="space-y-3">
-              <h2 className="text-sm font-semibold text-text-primary">{t.biggestFiles}</h2>
-              <TableBox className="max-h-96">
-                <table className="w-full">
-                  <tbody className="divide-y divide-border">
-                    {largest.map((e) => (
-                      <tr key={e.path}>
-                        <td className={`${td} max-w-0`}>
-                          <div className="truncate" dir="auto" title={e.path}>
-                            {e.path.split("/").pop()}
-                          </div>
-                          <div className="truncate text-xs text-text-tertiary" dir="auto" title={e.path}>
-                            {e.path.includes("/") ? `${e.path.slice(0, e.path.lastIndexOf("/"))} · ` : ""}
-                            {fmtDate(e.file.lastModified)}
-                          </div>
-                        </td>
-                        <td className={`${td} w-24 whitespace-nowrap text-end tabular-nums`}>{formatBytes(e.file.size)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </TableBox>
-            </Panel>
-            <Panel className="space-y-3">
-              <h2 className="text-sm font-semibold text-text-primary">{t.byType}</h2>
-              <TableBox className="max-h-96">
-                <table className="w-full">
-                  <thead className="sticky top-0 border-b border-border bg-surface-section">
-                    <tr>
-                      <th className={th}>{t.extension}</th>
-                      <th className={`${th} text-end`}>{t.count}</th>
-                      <th className={`${th} text-end`}>{t.size}</th>
-                      <th className={`${th} w-28`}>{t.share}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {byExt.map(([k, v]) => (
-                      <tr key={k}>
-                        <td className={`${td} font-mono text-xs`} dir="ltr">
-                          {k === "-" ? t.noExt : `.${k}`}
-                        </td>
-                        <td className={`${td} text-end tabular-nums`}>{v.n.toLocaleString()}</td>
-                        <td className={`${td} whitespace-nowrap text-end tabular-nums`}>{formatBytes(v.size)}</td>
-                        <td className={td}>
-                          <Bar pct={root.size ? (v.size / root.size) * 100 : 0} />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </TableBox>
-            </Panel>
+            <DataTable
+              title={<h2 className="text-sm font-semibold text-text-primary">{t.biggestFiles}</h2>}
+              caption={t.biggestFiles}
+              dense
+              maxHeight="24rem"
+              rows={largest}
+              rowKey={(e) => e.path}
+              columns={[
+                {
+                  key: "name",
+                  header: t.name,
+                  render: (e) => (
+                    <div className="grid min-w-0">
+                      <span className="truncate" dir="auto" title={e.path}>
+                        {e.path.split("/").pop()}
+                      </span>
+                      <span className="truncate text-xs text-text-tertiary" dir="auto" title={e.path}>
+                        {e.path.includes("/") ? `${e.path.slice(0, e.path.lastIndexOf("/"))} · ` : ""}
+                        {fmtDate(e.file.lastModified)}
+                      </span>
+                    </div>
+                  ),
+                  className: "w-full max-w-0",
+                },
+                { key: "size", header: t.size, numeric: true, render: (e) => formatBytes(e.file.size) },
+              ]}
+            />
+            <DataTable
+              title={<h2 className="text-sm font-semibold text-text-primary">{t.byType}</h2>}
+              caption={t.byType}
+              dense
+              maxHeight="24rem"
+              rows={byExt.map(([ext, v]) => ({ ext, ...v }))}
+              rowKey={(r) => r.ext}
+              columns={[
+                { key: "ext", header: t.extension, mono: true, render: (r) => (r.ext === "-" ? t.noExt : `.${r.ext}`) },
+                { key: "n", header: t.count, numeric: true, render: (r) => r.n.toLocaleString() },
+                { key: "size", header: t.size, numeric: true, render: (r) => formatBytes(r.size) },
+                { key: "share", header: t.share, width: "7rem", render: (r) => <Bar pct={root.size ? (r.size / root.size) * 100 : 0} /> },
+              ]}
+            />
           </div>
         </>
       )}

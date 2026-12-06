@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Select } from "@/components/ui/Select";
-import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { DataTable, Headline, Num } from "./_utilities/ui";
 import { nf, parseNum } from "./_utilities/num";
 
@@ -55,7 +55,7 @@ export default function DownloadTimeCalculator({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.mode}>
-          <Segmented
+          <Segmented size="field"
             value={mode}
             onChange={setMode}
             label={t.mode}
@@ -100,7 +100,7 @@ export default function DownloadTimeCalculator({ t, c }: ToolProps) {
             <DataTable c={c} title={fmt(t.atSpeeds, { s: bytesStr(bytes) })} head={[t.speed, t.downloadTime]} rows={SPEEDS.map((s) => [speedStr(s), dur((bytes * 8) / (s * eff), t)])} />
           </>
         ) : (
-          <p className="text-sm text-semantic-error">{t.invalid}</p>
+          <ErrorText variant="panel" msg={t.invalid} />
         ))}
       {mode === "speed" &&
         (Number.isFinite(needBps) && target > 0 && bytes > 0 ? (
@@ -108,7 +108,7 @@ export default function DownloadTimeCalculator({ t, c }: ToolProps) {
             <Headline label={t.speedNeeded} value={speedStr(needBps)} sub={`${nf(needBps / 8 / 1e6, 2)} MB/s`} copy={speedStr(needBps)} c={c} />
           </>
         ) : (
-          <p className="text-sm text-semantic-error">{t.invalid}</p>
+          <ErrorText variant="panel" msg={t.invalid} />
         ))}
       {mode === "usage" &&
         (Number.isFinite(perHour) && perHour > 0 ? (
@@ -122,7 +122,7 @@ export default function DownloadTimeCalculator({ t, c }: ToolProps) {
             </Stats>
           </>
         ) : (
-          <p className="text-sm text-semantic-error">{t.invalid}</p>
+          <ErrorText variant="panel" msg={t.invalid} />
         ))}
       <p className="text-sm text-text-tertiary">{t.note}</p>
     </div>

@@ -8,7 +8,7 @@ import { ChevronLeft, ChevronRight, Info } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Check, CopyButton, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Check, CopyButton, Segmented, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Attribution, useScripture, type Verse } from "./_faith/scripture";
@@ -66,7 +66,7 @@ export default function JapjiSahib({ t, c }: ToolProps) {
     return () => window.removeEventListener("keydown", on);
   }, [s.mode, go]);
 
-  if (error) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (error) return <ErrorText variant="panel" msg={t.loadError} />;
   if (loading || !doc) return <div className="panel h-96 skeleton" aria-busy="true" />;
 
   const label = (v: Verse) => {

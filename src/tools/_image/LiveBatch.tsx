@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Download, X } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
-import { Controls, FileResult, MoreOptions, download, fmt, formatBytes, type Common } from "../kit";
+import { Controls, download, ErrorText, FileResult, fmt, formatBytes, MoreOptions, type Common } from "../kit";
 import { usePasteImages, useObjectUrl } from "./hooks";
 import { imageFiles, zipBlobs } from "./img";
 import { BeforeAfter, ImageDrop, Stage, type T } from "./ui";
@@ -41,9 +41,7 @@ function Single({ t, c, item, busy, compare, onClear }: { t: T; c: Common; item:
         </IconButton>
       </div>
       {item.error ? (
-        <p role="alert" className="text-sm text-semantic-error">
-          {item.error}
-        </p>
+        <ErrorText msg={item.error} className="mt-0" />
       ) : (
         <FileResult c={c} blob={item.out} filename={item.name ?? item.file.name} before={item.file.size} />
       )}
@@ -171,7 +169,7 @@ export default function LiveBatch({
               </Button>
             </div>
           </div>
-          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface-card shadow-xs">
+          <ul className="panel divide-y divide-border overflow-hidden p-0">
             {items.map((i) => {
               const pct = i.out ? Math.round((1 - i.out.size / i.file.size) * 100) : 0;
               return (

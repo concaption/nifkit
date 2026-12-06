@@ -154,12 +154,12 @@ export default function AiTranslator({ t, c }: ToolProps) {
 
       <div className="flex flex-wrap items-center gap-2">
         <Button type="button" variant="primary" className="gap-1.5" isLoading={busy} disabled={!text.trim() || busy || apiMissing} onClick={run}>
-          <Globe size={16} aria-hidden="true" />
+          <Globe size={15} aria-hidden="true" />
           {t.translate}
         </Button>
         {busy && (
           <Button type="button" variant="secondary" className="gap-1.5" onClick={() => abort.current?.abort()}>
-            <Square size={14} aria-hidden="true" />
+            <Square size={15} aria-hidden="true" />
             {t.stop}
           </Button>
         )}

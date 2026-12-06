@@ -188,7 +188,7 @@ export function Compressor({ t, c, formats, ext }: { t: Record<string, string>; 
           {fileOut?.preview && (
             <div>
               <PaneHeader label={t.preview} />
-              <pre className="max-h-72 overflow-auto rounded-xl border border-border bg-surface-section p-3 font-mono text-[13px] whitespace-pre-wrap break-all" dir="auto">
+              <pre className="subpanel max-h-72 overflow-auto whitespace-pre-wrap break-all font-mono text-[13px]" dir="auto">
                 {fileOut.preview}
               </pre>
             </div>

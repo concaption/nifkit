@@ -311,7 +311,7 @@ export function OverlayShell({ page, setPage, total, t, children, selected, onDe
             <ChevronRight aria-hidden="true" />
           </IconButton>
         </div>
-        <div className="rounded-2xl border border-border bg-surface-section p-3">{children}</div>
+        <div className="subpanel">{children}</div>
       </div>
       {side && <div className="space-y-4 self-start lg:sticky lg:top-20">{side}</div>}
     </div>

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Check, Controls, DownloadButton, fmt, Panel, Stat, Stats, type ToolProps } from "./kit";
+import { Check, Chip, Controls, DownloadButton, fmt, Panel, Stat, Stats, type ToolProps } from "./kit";
 import { LogInput, useLog } from "./_debug/LogInput";
 import { fmtTs, LEVEL_CLASS, LEVELS, parseLog, parseTs, type Entry, type Format, type Level } from "./_debug/logs";
 import { APP_LOG } from "./_debug/samples";
@@ -133,7 +133,7 @@ export default function LogViewer({ t, c }: ToolProps) {
       let k = 0;
       while ((m = re.exec(s)) && k < 50) {
         if (!m[0]) break;
-        parts.push(s.slice(last, m.index), <mark key={k++} className="rounded bg-semantic-warning-muted text-text-primary">{m[0]}</mark>);
+        parts.push(s.slice(last, m.index), <mark key={k++} className="rounded-sm bg-semantic-warning-muted text-text-primary">{m[0]}</mark>);
         last = m.index + m[0].length;
       }
       parts.push(s.slice(last));
@@ -161,9 +161,9 @@ export default function LogViewer({ t, c }: ToolProps) {
             {([...LEVELS, "NONE"] as const)
               .filter((l) => counts[l])
               .map((l) => (
-                <button key={l} type="button" aria-pressed={levels.has(l)} onClick={() => toggle(l)} className={cn("rounded-full border px-3 py-1 text-[13px] font-medium transition-colors", levels.has(l) ? "border-brand-primary bg-brand-primary-light text-text-primary" : "border-border text-text-tertiary line-through")}>
+                <Chip key={l} active={levels.has(l)} onClick={() => toggle(l)} className={cn(!levels.has(l) && "text-text-tertiary line-through")}>
                   <span className={l !== "NONE" ? LEVEL_CLASS[l] : ""}>{l === "NONE" ? t.noLevel : l}</span> <span className="tabular-nums text-text-secondary">{counts[l]}</span>
-                </button>
+                </Chip>
               ))}
             <Button size="sm" variant="ghost" onClick={() => only(["WARN", "ERROR", "FATAL"])}>
               {t.problems}

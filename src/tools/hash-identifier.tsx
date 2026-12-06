@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { CopyButton, PaneHeader, fmt, type ToolProps } from "./kit";
+import { CopyButton, DataTable, PaneHeader, fmt, type ToolProps } from "./kit";
 import { analyse } from "./_hashes-crypto/identify";
 
 const SAMPLE = [
@@ -44,7 +44,7 @@ export default function HashIdentifier({ t, c }: ToolProps) {
 
       <div className="space-y-3" aria-live="polite">
         {rows.map((r, i) => (
-          <div key={i} className="rounded-xl border border-border bg-surface-card p-4 shadow-xs">
+          <div key={i} className="panel">
             <div className="break-all font-mono text-[13px] text-text-primary" dir="ltr">
               {r.input}
             </div>
@@ -55,36 +55,29 @@ export default function HashIdentifier({ t, c }: ToolProps) {
               {r.bits && r.charset === "hex" && <Badge>{fmt(t.bits, { n: r.bits })}</Badge>}
             </div>
             {r.candidates.length ? (
-              <div className="mt-3 overflow-x-auto">
-                <table className="w-full text-start text-sm">
-                  <thead>
-                    <tr className="text-xs text-text-tertiary">
-                      <th className="py-1 pe-3 text-start font-medium">{t.algorithm}</th>
-                      <th className="py-1 pe-3 text-start font-medium">{t.hashcat}</th>
-                      <th className="py-1 text-start font-medium">{t.john}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {r.candidates.map((cand, j) => (
-                      <tr key={j} className="border-t border-border">
-                        <td className="py-1.5 pe-3 text-text-primary">
-                          <span className="inline-flex flex-wrap items-center gap-1.5">
-                            {cand.name}
-                            {j === 0 && r.candidates.length > 1 && <Badge variant="brand">{t.mostLikely}</Badge>}
-                            {cand.note === "kdf" && <Badge variant="success">{t.slowHash}</Badge>}
-                          </span>
-                        </td>
-                        <td className="py-1.5 pe-3 font-mono text-text-secondary" dir="ltr">
-                          {cand.hashcat ?? "-"}
-                        </td>
-                        <td className="py-1.5 font-mono text-text-secondary" dir="ltr">
-                          {cand.john ?? "-"}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <DataTable
+                framed={false}
+                dense
+                maxHeight={null}
+                className="mt-3 overflow-hidden rounded-xl border border-border"
+                rows={r.candidates.map((cand, j) => ({ cand, j }))}
+                columns={[
+                  {
+                    key: "name",
+                    header: t.algorithm,
+                    wrap: true,
+                    render: ({ cand, j }) => (
+                      <span className="inline-flex flex-wrap items-center gap-1.5">
+                        {cand.name}
+                        {j === 0 && r.candidates.length > 1 && <Badge variant="brand">{t.mostLikely}</Badge>}
+                        {cand.note === "kdf" && <Badge variant="success">{t.slowHash}</Badge>}
+                      </span>
+                    ),
+                  },
+                  { key: "hc", header: t.hashcat, mono: true, className: "text-text-secondary", render: ({ cand }) => cand.hashcat ?? "-" },
+                  { key: "john", header: t.john, mono: true, className: "text-text-secondary", render: ({ cand }) => cand.john ?? "-" },
+                ]}
+              />
             ) : (
               <p className="mt-3 text-sm text-text-secondary">{t.unknownHelp}</p>
             )}

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { CopyButton, Segmented, fmt, type ToolProps } from "./kit";
+import { CopyButton, Segmented, fmt, type ToolProps, ErrorText, Chip, Disclosure } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Group, Note, SettingsPanel, Toggle } from "./_pdf-3/ui";
 import { num, pageLang } from "./_faith/format";
@@ -144,7 +144,7 @@ export default function QuranSearch({ t, c }: ToolProps) {
               </div>
             </div>
           )}
-          {err && <p className="text-sm text-semantic-error">{fmt(t.loadError, { e: err })}</p>}
+          {err && <ErrorText msg={fmt(t.loadError, { e: err })} className="mt-0" />}
           {!q.trim() && (
             <div className="flex items-start gap-3 text-sm text-text-secondary">
               <Search size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-text-tertiary" />
@@ -171,18 +171,17 @@ export default function QuranSearch({ t, c }: ToolProps) {
                 {res.hits.length > 0 && <CopyButton text={plain} c={c} label={t.copyResults} />}
               </div>
               {res.perSurah.size > 1 && (
-                <details className="group rounded-xl border border-border bg-surface-section p-3" open={res.perSurah.size <= 12}>
-                  <summary className="cursor-pointer text-xs font-semibold uppercase tracking-wide text-text-tertiary">{t.perSurah}</summary>
-                  <ul className="mt-2 flex flex-wrap gap-1.5">
+                <Disclosure summary={t.perSurah} defaultOpen={res.perSurah.size <= 12}>
+                  <ul className="flex flex-wrap gap-1.5">
                     {[...res.perSurah.entries()].map(([sn, p]) => (
                       <li key={sn}>
-                        <button type="button" onClick={() => setSurah(String(sn))} className="rounded-full border border-border bg-surface-card px-2.5 py-1 text-xs text-text-secondary hover:border-border-hover hover:text-text-primary" title={fmt(t.ayahsWith, { n: num(p.ayahs, lang) })}>
+                        <Chip size="sm" onClick={() => setSurah(String(sn))} title={fmt(t.ayahsWith, { n: num(p.ayahs, lang) })}>
                           {num(sn, lang)}. {surahMeta(sn).name} <span className="font-semibold tabular-nums text-brand-primary">{num(p.count, lang)}</span>
-                        </button>
+                        </Chip>
                       </li>
                     ))}
                   </ul>
-                </details>
+                </Disclosure>
               )}
               {surah && (
                 <Button type="button" size="sm" variant="ghost" onClick={() => setSurah("")}>

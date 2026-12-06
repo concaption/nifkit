@@ -12,7 +12,7 @@ export default function HabitTracker({ t }: ToolProps) {
       <section className="panel" aria-label={t.title}>
         <Habits s={t} locale={locale} full />
       </section>
-      <p className="text-[12.5px] leading-5 text-text-tertiary">{t.localNote}</p>
+      <p className="text-[13px] leading-5 text-text-tertiary">{t.localNote}</p>
     </div>
   );
 }

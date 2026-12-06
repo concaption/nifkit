@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Controls, Check, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, Check, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { Headline, Num } from "./_utilities/ui";
 import { nf } from "./_utilities/num";
 import { cans, paint, L_PER_GAL, M2_PER_FT2, type Sys } from "./_home-life/calc";
@@ -76,7 +76,7 @@ export default function PaintCalculator({ t, c }: ToolProps) {
         <Num label={t.waste} value={waste} onChange={setWaste} suffix="%" hint={t.wasteHint} className="w-[calc(50%-0.5rem)] sm:w-32" />
       </Controls>
       {!ok ? (
-        <p className="text-sm text-semantic-error">{t.invalid}</p>
+        <ErrorText variant="panel" msg={t.invalid} />
       ) : (
         <>
           <Headline label={t.paintNeeded} value={`${nf(res.amount, 2)} ${d.vol}`} sub={other} copy={`${nf(res.amount, 2)} ${d.vol}`} c={c} />
@@ -88,10 +88,10 @@ export default function PaintCalculator({ t, c }: ToolProps) {
           </Stats>
           <div className="panel space-y-1 text-sm text-text-secondary">
             <p className="font-medium text-text-primary">{t.working}</p>
-            <p dir="ltr" className="font-mono text-[12.5px]">
+            <p dir="ltr" className="font-mono text-[13px]">
               walls = 2 x ({nf(L, 2)} + {nf(W, 2)}) x {nf(H, 2)} = {nf(wallArea, 2)} {au}
             </p>
-            <p dir="ltr" className="font-mono text-[12.5px]">
+            <p dir="ltr" className="font-mono text-[13px]">
               ({nf(wallArea, 2)} - {nf(res.openings, 2)}{ceiling ? ` + ${nf(L * W, 2)}` : ""}) x {pos(coats) || 1} / {pos(cov)} x {1 + (pos(waste) || 0) / 100} = {nf(res.amount, 2)} {d.vol}
             </p>
           </div>

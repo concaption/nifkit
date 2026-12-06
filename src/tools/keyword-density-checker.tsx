@@ -2,7 +2,7 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Textarea } from "@/components/ui/Textarea";
-import { Check, Controls, DownloadButton, fmt, Panel, Segmented, type ToolProps } from "./kit";
+import { Check, Controls, DataTable, DownloadButton, fmt, Panel, Segmented, type ToolProps } from "./kit";
 import { FreqTable } from "./_ai-writing/FreqTable";
 import { MiniStats } from "./_ai-writing/MiniStats";
 import { ARTICLE } from "./_ai-writing/samples";
@@ -106,53 +106,33 @@ export default function KeywordDensityChecker({ t, c }: ToolProps) {
             <p className="text-sm font-medium text-text-primary">{t.targetTitle}</p>
             <DownloadButton data={csv} filename="keyword-density.csv" type="text/csv;charset=utf-8" c={c} label="CSV" />
           </div>
-          <div className="overflow-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border text-xs text-text-secondary">
-                  <th className="py-2 pe-3 text-start font-medium">{t.keyword}</th>
-                  <th className="py-2 pe-3 text-end font-medium">{t.count}</th>
-                  <th className="py-2 pe-3 text-end font-medium">{t.density}</th>
-                  <th className="py-2 pe-3 text-start font-medium">{t.status}</th>
-                  <th className="py-2 pe-3 text-start font-medium">{t.first100}</th>
-                  {isHtml && (
-                    <>
-                      <th className="py-2 pe-3 text-start font-medium">{t.inTitle}</th>
-                      <th className="py-2 pe-3 text-start font-medium">{t.inH1}</th>
-                      <th className="py-2 pe-3 text-start font-medium">{t.inDesc}</th>
-                    </>
-                  )}
-                </tr>
-              </thead>
-              <tbody>
-                {keywords.map((k) => {
+          <DataTable
+            framed={false}
+            maxHeight={null}
+            rowKey={(k) => k.k}
+            rows={keywords}
+            columns={[
+              { key: "k", header: t.keyword, wrap: true, className: "font-medium", render: (k) => <span dir="auto">{k.k}</span> },
+              { key: "count", header: t.count, numeric: true, render: (k) => k.count },
+              { key: "density", header: t.density, numeric: true, render: (k) => `${(k.density * 100).toFixed(2)}%` },
+              {
+                key: "status",
+                header: t.status,
+                render: (k) => {
                   const s = status(k.density, k.count);
-                  return (
-                    <tr key={k.k} className="border-b border-border last:border-0">
-                      <td className="py-2 pe-3 font-medium text-text-primary" dir="auto">
-                        {k.k}
-                      </td>
-                      <td className="py-2 pe-3 text-end tabular-nums">{k.count}</td>
-                      <td className="py-2 pe-3 text-end tabular-nums" dir="ltr">
-                        {(k.density * 100).toFixed(2)}%
-                      </td>
-                      <td className="py-2 pe-3">
-                        <Badge variant={s.v}>{s.l}</Badge>
-                      </td>
-                      <td className="py-2 pe-3">{yes(k.first)}</td>
-                      {isHtml && (
-                        <>
-                          <td className="py-2 pe-3">{yes(k.title)}</td>
-                          <td className="py-2 pe-3">{yes(k.h1)}</td>
-                          <td className="py-2 pe-3">{yes(k.desc)}</td>
-                        </>
-                      )}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                  return <Badge variant={s.v}>{s.l}</Badge>;
+                },
+              },
+              { key: "first", header: t.first100, render: (k) => yes(k.first) },
+              ...(isHtml
+                ? [
+                    { key: "title", header: t.inTitle, render: (k: (typeof keywords)[number]) => yes(k.title) },
+                    { key: "h1", header: t.inH1, render: (k: (typeof keywords)[number]) => yes(k.h1) },
+                    { key: "desc", header: t.inDesc, render: (k: (typeof keywords)[number]) => yes(k.desc) },
+                  ]
+                : []),
+            ]}
+          />
           <p className="mt-2 text-xs text-text-tertiary">{t.densityNote}</p>
         </Panel>
       )}

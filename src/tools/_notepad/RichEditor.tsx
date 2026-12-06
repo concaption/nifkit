@@ -9,14 +9,19 @@ import { sanitizeHtml, type PStyle, type ListType } from "../_ed-word-editor/mod
 import { textToHtml } from "../_ed-word-editor/io";
 import { toText } from "../_ed-word-editor/text";
 import { Bold, Code, Italic, Link, List, ListChecks, ListOrdered, Minus, Quote, Strikethrough, Type, Underline, Check } from "@/components/icons";
+import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils";
+
+// Bubble toolbar buttons: 32 px (40 on touch) so the floating bar stays compact; active marks use the brand ink.
+const BTN = "h-8 w-8 text-text-secondary touch:h-10 touch:w-10";
+const ON = "bg-surface-section text-brand-primary-ink";
 
 export type EditorHandle = { flush: () => void; focus: () => void; html: () => string; text: () => string };
 type T = Record<string, string>;
 type Cmd = { id: string; label: string; hint: string; icon: ReactNode; keys: string };
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-const glyph = (s: string) => <span className="text-[12px] font-semibold">{s}</span>;
+const glyph = (s: string) => <span className="text-xs font-semibold">{s}</span>;
 
 export const RichEditor = forwardRef<EditorHandle, { initial: string; onChange: (html: string, text: string) => void; t: T; spell: boolean; className?: string; autoFocus?: boolean }>(function RichEditor(
   { initial, onChange, t, spell, className, autoFocus },
@@ -449,7 +454,7 @@ export const RichEditor = forwardRef<EditorHandle, { initial: string; onChange: 
             style={{ insetInlineStart: undefined, left: Math.max(8, Math.min(slash.x, vw - 288)), top: slash.y + 6 }}
             className="animate-dropdown-in fixed z-[70] max-h-80 w-[17rem] overflow-y-auto rounded-xl border border-border bg-surface-card p-1 shadow-elevated"
           >
-            <p className="px-2.5 pb-1 pt-1.5 text-[11.5px] font-medium text-text-tertiary">{t.blocks}</p>
+            <p className="px-2.5 pb-1 pt-1.5 text-xs font-medium text-text-tertiary">{t.blocks}</p>
             {filtered.map((c, i) => (
               <button
                 key={c.id}
@@ -462,8 +467,8 @@ export const RichEditor = forwardRef<EditorHandle, { initial: string; onChange: 
               >
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-border bg-surface-page text-text-secondary">{c.icon}</span>
                 <span className="min-w-0">
-                  <span className="block text-[13.5px] font-medium text-text-primary">{c.label}</span>
-                  <span className="block truncate text-[12px] text-text-tertiary">{c.hint}</span>
+                  <span className="block text-sm font-medium text-text-primary">{c.label}</span>
+                  <span className="block truncate text-xs text-text-tertiary">{c.hint}</span>
                 </span>
               </button>
             ))}
@@ -495,36 +500,21 @@ export const RichEditor = forwardRef<EditorHandle, { initial: string; onChange: 
                   dir="ltr"
                   className="h-8 w-48 rounded-lg bg-surface-section px-2 text-[13px] text-text-primary outline-none"
                 />
-                <button type="submit" aria-label={t.linkApply} title={t.linkApply} className="grid h-8 w-8 place-items-center rounded-lg text-text-secondary hover:bg-surface-section hover:text-text-primary">
+                <IconButton type="submit" label={t.linkApply} size="sm" className={BTN}>
                   <Check size={15} />
-                </button>
+                </IconButton>
               </form>
             ) : (
               <>
                 {BUBBLE.map(([label, k, icon]) => (
-                  <button
-                    key={k}
-                    type="button"
-                    aria-label={label}
-                    title={label}
-                    aria-pressed={!!bubble.marks[k]}
-                    onClick={() => mark(k)}
-                    className={cn("grid h-8 w-8 place-items-center rounded-lg transition-colors touch:h-10 touch:w-10", bubble.marks[k] ? "bg-surface-section text-brand-primary-ink" : "text-text-secondary hover:bg-surface-section hover:text-text-primary")}
-                  >
+                  <IconButton key={k} label={label} size="sm" active={!!bubble.marks[k]} onClick={() => mark(k)} className={cn(BTN, !!bubble.marks[k] && ON)}>
                     {icon}
-                  </button>
+                  </IconButton>
                 ))}
                 <span className="mx-0.5 h-5 w-px bg-border" aria-hidden="true" />
-                <button
-                  type="button"
-                  aria-label={t.link}
-                  title={`${t.link} (Ctrl+K)`}
-                  aria-pressed={!!bubble.marks.href}
-                  onClick={openLink}
-                  className={cn("grid h-8 w-8 place-items-center rounded-lg transition-colors touch:h-10 touch:w-10", bubble.marks.href ? "bg-surface-section text-brand-primary-ink" : "text-text-secondary hover:bg-surface-section hover:text-text-primary")}
-                >
+                <IconButton label={t.link} title={`${t.link} (Ctrl+K)`} size="sm" active={!!bubble.marks.href} onClick={openLink} className={cn(BTN, !!bubble.marks.href && ON)}>
                   <Link size={15} />
-                </button>
+                </IconButton>
               </>
             )}
           </div>,

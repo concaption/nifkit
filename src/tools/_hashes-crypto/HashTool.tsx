@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { Check, Controls, CopyButton, DownloadButton, ErrorText, Field, FileDrop, Segmented, Stat, Stats, fmt, formatBytes, type ToolProps } from "../kit";
+import { Check, Controls, CopyButton, DataTable, DownloadButton, ErrorText, Field, FileDrop, Segmented, Stat, Stats, fmt, formatBytes, type ToolProps } from "../kit";
 import { ALGOS, create, fromB64, fromHex, toB64, toHex, utf16le, type AlgoId } from "./hashers";
 
 type Enc = "utf8" | "hex" | "b64";
@@ -154,7 +154,7 @@ export function HashTool({ t, c, variants, sample = "Hello, world!", checksum = 
       <ErrorText msg={err} />
 
       {res && !many && (
-        <div className={`flex min-w-0 items-center gap-3 rounded-xl border bg-surface-card p-4 shadow-xs ${matchAny ? "border-semantic-success" : "border-border"}`}>
+        <div className={`panel flex min-w-0 items-center gap-3 ${matchAny ? "border-semantic-success" : ""}`}>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2 text-xs text-text-secondary">
               {label}
@@ -177,22 +177,16 @@ export function HashTool({ t, c, variants, sample = "Hello, world!", checksum = 
               <CopyButton text={values.join("\n")} c={c} />
             </div>
           </div>
-          <div className="max-h-96 overflow-auto rounded-xl border border-border bg-surface-section">
-            <table className="w-full text-start text-[13px]">
-              <tbody>
-                {values.map((v, i) => (
-                  <tr key={i} className={`border-b border-border last:border-0 ${same(v) ? "bg-brand-primary-light" : ""}`}>
-                    <td className="max-w-40 truncate px-3 py-1.5 text-text-secondary" dir="auto">
-                      {res.lines[i]}
-                    </td>
-                    <td className="break-all px-3 py-1.5 font-mono text-text-primary" dir="ltr">
-                      {v}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            dense
+            caption={label}
+            rows={values.map((v, i) => ({ v, line: res.lines[i] }))}
+            rowClassName={({ v }) => (same(v) ? "bg-brand-primary-light" : undefined)}
+            columns={[
+              { key: "line", header: c.input, className: "text-text-secondary", render: ({ line }) => <span dir="auto" className="block max-w-40 truncate">{line}</span> },
+              { key: "v", header: label, mono: true, wrap: true },
+            ]}
+          />
         </div>
       )}
 
@@ -207,7 +201,7 @@ export function HashTool({ t, c, variants, sample = "Hello, world!", checksum = 
 
       <div className="panel">
         <Input label={t.compare} value={expected} onChange={(e) => setExpected(e.target.value)} placeholder={t.comparePlaceholder} dir="ltr" className="font-mono" spellCheck={false} />
-        {exp && res && <p className={`mt-2 text-sm ${matchAny ? "text-semantic-success" : "text-semantic-error"}`}>{matchAny ? t.compareOk : t.compareNo}</p>}
+        {exp && res && (matchAny ? <p className="mt-2 text-sm text-semantic-success">{t.compareOk}</p> : <ErrorText msg={t.compareNo} />)}
       </div>
 
       {t.note && <p className="text-xs text-text-tertiary">{ntlm && t.ntlmNote ? t.ntlmNote : t.note}</p>}

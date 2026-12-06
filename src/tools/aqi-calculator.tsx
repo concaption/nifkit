@@ -4,7 +4,7 @@ import { Diagram } from "./eng-plot";
 import { Controls, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { fmtNum, parseNum } from "./_eng-systems/num";
 import { AQI_CATS, AQI_DIGITS, AQI_TABLE, type Pollutant, aqiCat, aqiFor } from "./_eng-systems/sci";
-import { Headline, Note, Qty, Table, Working, statFit } from "./_eng-systems/ui";
+import { Headline, Note, Qty, Table, Working } from "./_eng-systems/ui";
 import { Txt } from "./_eng-systems/draw";
 
 const POLS: { p: Pollutant; unit: string; def: string }[] = [
@@ -63,7 +63,7 @@ export default function AqiCalc({ t, c }: ToolProps) {
             </Diagram>
             <p className="text-sm text-text-secondary">{t["m_" + cat.key]}</p>
           </div>
-          <Stats className={statFit}>
+          <Stats>
             {valid.map((r) => (
               <Stat key={r.p} label={t["l_" + r.p]} value={String(r.r!.aqi)} hint={t["c_" + aqiCat(r.r!.aqi).key]} />
             ))}

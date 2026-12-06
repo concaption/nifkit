@@ -6,7 +6,7 @@ import { Sparkles, Upload } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Check, Controls, CopyButton, Segmented, DownloadButton, ErrorText, JsonFixButton, MoreOptions as KitMoreOptions, PaneHeader, fmt, formatBytes, type Common } from "../kit";
+import { Check, Controls, CopyButton, DataTable as KitDataTable, Segmented, DownloadButton, ErrorText, JsonFixButton, MoreOptions as KitMoreOptions, PaneHeader, ProgressBar, fmt, formatBytes, type Common, type DataColumn } from "../kit";
 import { guessDelim, parseCsv, toTable, type Table } from "./csv";
 
 type T = Record<string, string>;
@@ -244,58 +244,54 @@ export function CsvInput({ csv, t, c, label, rows = 10, extra, compact }: { csv:
   );
 }
 
-/** Read-only preview table. Renders at most `max` rows. */
+/**
+ * Read-only preview table (kit DataTable, dense, 32rem tall). Renders at most `max` rows. `highlight` returns a class
+ * for one cell (a tint); `onHeaderClick` makes headers buttons (sort, pick a column).
+ */
 export function DataTable({ headers, rows, t, max = 200, highlight, className, rowNumbers = true, onHeaderClick, headerExtra }: { headers: string[]; rows: string[][]; t: T; max?: number; highlight?: (r: number, c: number) => string | undefined; className?: string; rowNumbers?: boolean; onHeaderClick?: (i: number) => void; headerExtra?: (i: number) => ReactNode }) {
   const shown = rows.slice(0, max);
+  const columns: DataColumn<string[]>[] = [
+    ...(rowNumbers ? [{ key: "#", header: "#", numeric: true, className: "w-px text-xs text-text-muted", render: (_: string[], i: number) => i + 1 }] : []),
+    ...headers.map(
+      (h, ci): DataColumn<string[]> => ({
+        key: String(ci),
+        header: onHeaderClick ? (
+          <button type="button" className="inline-flex items-center gap-1 rounded-md hover:text-brand-primary focus-visible:shadow-focus focus-visible:outline-none" onClick={() => onHeaderClick(ci)}>
+            {h}
+            {headerExtra?.(ci)}
+          </button>
+        ) : (
+          <>
+            {h}
+            {headerExtra?.(ci)}
+          </>
+        ),
+        render: (r, ri) => <PreviewCell value={r[ci]} max="24rem" tint={highlight?.(ri, ci)} />,
+      }),
+    ),
+  ];
   return (
     <div className={cn("min-w-0", className)}>
-      <div className="max-h-[32rem] overflow-auto rounded-xl border border-border bg-surface-card">
-        <table className="w-full border-collapse text-sm" dir="auto">
-          <thead className="sticky top-0 z-[1] bg-surface-section">
-            <tr>
-              {rowNumbers && <th className="border-b border-border px-2 py-2 text-end text-xs font-medium text-text-muted">#</th>}
-              {headers.map((h, i) => (
-                <th key={i} scope="col" className="whitespace-nowrap border-b border-border px-3 py-2 text-start font-medium text-text-primary">
-                  {onHeaderClick ? (
-                    <button type="button" className="inline-flex items-center gap-1 hover:text-brand-primary" onClick={() => onHeaderClick(i)}>
-                      {h}
-                      {headerExtra?.(i)}
-                    </button>
-                  ) : (
-                    <>
-                      {h}
-                      {headerExtra?.(i)}
-                    </>
-                  )}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {shown.map((r, ri) => (
-              <tr key={ri} className="border-b border-border last:border-0">
-                {rowNumbers && <td className="px-2 py-1.5 text-end text-xs tabular-nums text-text-muted">{ri + 1}</td>}
-                {headers.map((_, ci) => (
-                  <td key={ci} className={cn("max-w-[24rem] truncate whitespace-nowrap px-3 py-1.5 text-text-secondary", highlight?.(ri, ci))} title={r[ci]}>
-                    {r[ci]}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <KitDataTable columns={columns} rows={shown} dense maxHeight="32rem" />
       {rows.length > max && <p className="mt-1.5 text-xs text-text-tertiary">{fmt(t.rowsShown, { shown: max, total: rows.length })}</p>}
     </div>
   );
 }
 
-/** Small horizontal bar used in column summaries. */
-export function Bar({ value, max, className }: { value: number; max: number; className?: string }) {
-  const pct = max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
+/** One preview cell: truncated with the full value as a tooltip; `tint` fills the whole cell (dense padding). */
+function PreviewCell({ value, max, tint }: { value: string; max: string; tint?: string }) {
   return (
-    <div className={cn("h-2 w-full overflow-hidden rounded-full bg-surface-section", className)}>
-      <div className="h-full rounded-full bg-brand-primary" style={{ width: `${pct}%` }} />
+    <span dir="auto" title={value} style={{ maxWidth: max }} className={cn("block truncate text-text-secondary", tint && cn("-mx-3 -my-1.5 px-3 py-1.5", tint))}>
+      {value}
+    </span>
+  );
+}
+
+/** Small horizontal bar used in column summaries. Decorative: the number is always printed beside it. */
+export function Bar({ value, max, className }: { value: number; max: number; className?: string }) {
+  return (
+    <div aria-hidden="true" className={cn("w-full min-w-0", className)}>
+      <ProgressBar value={value} max={max} />
     </div>
   );
 }
@@ -316,12 +312,7 @@ export function CsvPreview({ text, delim, header = true, t }: { text: string; de
   );
 }
 
-/** Segmented control with a visible label above it (the kit one only sets aria-label). */
+/** Segmented control with a visible label above it (kit Segmented `showLabel`, 42 px field size). */
 export function Seg<V extends string>({ label, value, options, onChange }: { label: string; value: V; options: { value: V; label: string }[]; onChange: (v: V) => void }) {
-  return (
-    <div className="min-w-0">
-      <p className="label">{label}</p>
-      <Segmented label={label} value={value} options={options} onChange={onChange} />
-    </div>
-  );
+  return <Segmented showLabel label={label} value={value} options={options} onChange={onChange} />;
 }

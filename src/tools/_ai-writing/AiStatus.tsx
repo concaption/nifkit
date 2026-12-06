@@ -5,7 +5,7 @@ import { AlertTriangle, Cpu, Download, Info } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Spinner } from "@/components/ui/Spinner";
 import { cn } from "@/lib/utils";
-import { fmt } from "../kit";
+import { ProgressBar, fmt } from "../kit";
 import type { AiName, AiState } from "./ai";
 
 const LABEL: Record<AiName, string> = {
@@ -77,7 +77,7 @@ export function AiStatus({
           <span>{state === "downloading" ? fmt(t.aiDownloading, { pct: `${pctNum}%` }) : t.aiDownloadable}</span>
         </p>
         {state === "downloading" ? (
-          <div className="h-2 overflow-hidden rounded-full bg-surface-section" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pctNum} aria-label={t.aiProgress}>
+          <div className="h-2 overflow-hidden rounded-full bg-surface-muted" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pctNum} aria-label={t.aiProgress}>
             <div className="h-full rounded-full bg-brand-primary transition-[width] duration-300" style={{ width: `${Math.max(2, pctNum)}%` }} />
           </div>
         ) : (
@@ -111,13 +111,9 @@ export function AiStatus({
 
 /** Thin progress line + text while a long job runs in chunks. */
 export function JobProgress({ label, value }: { label: string; value: number }) {
-  const pct = Math.round(value * 100);
   return (
-    <div className="space-y-1" aria-live="polite">
-      <p className="text-xs text-text-tertiary">{label}</p>
-      <div className="h-1.5 overflow-hidden rounded-full bg-surface-section" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={label}>
-        <div className="h-full rounded-full bg-brand-primary transition-[width] duration-300" style={{ width: `${Math.max(2, pct)}%` }} />
-      </div>
+    <div aria-live="polite">
+      <ProgressBar label={label} value={value} size="sm" />
     </div>
   );
 }

@@ -135,7 +135,7 @@ export default function BookOfMormonReadingPlan({ t }: ToolProps) {
                           else n.add(d.day);
                           save(n);
                         }}
-                        className={cn("grid h-7 w-7 shrink-0 place-items-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary", on ? "border-semantic-success bg-semantic-success text-white" : "border-border text-transparent hover:border-border-hover")}
+                        className={cn("grid h-7 w-7 shrink-0 place-items-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary", on ? "border-semantic-success bg-semantic-success text-semantic-success-foreground" : "border-border text-transparent hover:border-border-hover")}
                       >
                         <Check size={14} aria-hidden="true" />
                       </button>

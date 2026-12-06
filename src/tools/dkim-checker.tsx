@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Input } from "@/components/ui/Input";
 import { Check, CopyButton, ErrorText, Panel, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
@@ -81,9 +82,9 @@ export default function DkimChecker({ t, c }: ToolProps) {
             {t.recordLabel}
           </label>
           <textarea id="dkim-record" className="code-field min-h-28" value={record} onChange={(e) => checkPasted(e.target.value)} spellCheck={false} dir="ltr" placeholder="v=DKIM1; k=rsa; p=MIIB..." />
-          <button type="button" className="text-sm font-medium text-brand-primary hover:underline" onClick={() => checkPasted(SAMPLE)}>
+          <Button type="button" size="sm" variant="secondary" className="self-start" onClick={() => checkPasted(SAMPLE)}>
             {t.sample}
-          </button>
+          </Button>
         </Panel>
       )}
       <p className="text-xs text-text-tertiary">{t.selectorHint}</p>
@@ -108,9 +109,7 @@ export default function DkimChecker({ t, c }: ToolProps) {
           <Panel className="space-y-1.5">
             {f.info.revoked && <p className="text-sm text-semantic-warning">{t.w_revoked}</p>}
             {f.info.errors.map((e) => (
-              <p key={e} className="text-sm text-semantic-error">
-                {t[`e_${e}`]}
-              </p>
+              <ErrorText key={e} msg={t[`e_${e}`]} className="mt-0" />
             ))}
             {f.info.warnings.map((w) => (
               <p key={w} className="text-sm text-semantic-warning">

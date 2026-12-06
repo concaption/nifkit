@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { SearchInput } from "@/components/ui/SearchInput";
-import { CopyButton, FileDrop, Panel, fmt, formatBytes, type ToolProps } from "./kit";
+import { CopyButton, Disclosure, ErrorText, FileDrop, fmt, formatBytes, Panel, type ToolProps } from "./kit";
 import type { ReactNode } from "react";
 
 /** One fact in the compact summary grid. */
@@ -90,7 +90,7 @@ export default function ImageMetadata({ t, c }: ToolProps) {
   return (
     <div className="space-y-4">
       <FileDrop c={c} accept="image/jpeg,image/png,image/webp,image/heic,image/tiff,image/avif,.heic,.heif,.tif,.tiff" onFiles={take} hint={t.pasteHint} compact={!!info} sample={info ? undefined : async () => [await sampleExifPhoto()]} />
-      {err && <p className="text-sm text-semantic-error">{c.error}</p>}
+      {err && <ErrorText msg={c.error} className="mt-0" />}
       {info && f && (
         <>
           <div className="flex flex-wrap items-center gap-2">
@@ -150,7 +150,7 @@ export default function ImageMetadata({ t, c }: ToolProps) {
                 </div>
                 <CopyButton text={json} c={c} />
               </div>
-              <div className="overflow-auto rounded-2xl border border-border bg-surface-card shadow-xs">
+              <div className="panel overflow-auto p-0">
                 <table className="w-full text-sm">
                   <thead className="bg-surface-section text-xs text-text-secondary">
                     <tr>
@@ -177,12 +177,11 @@ export default function ImageMetadata({ t, c }: ToolProps) {
             <p className="text-sm text-text-secondary">{t.noTags}</p>
           )}
           {info.meta.xmp && (
-            <details className="panel">
-              <summary className="cursor-pointer text-sm font-medium text-text-primary">XMP</summary>
-              <pre className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap break-all font-mono text-xs text-text-secondary" dir="ltr">
+            <Disclosure summary="XMP">
+              <pre className="max-h-80 overflow-auto whitespace-pre-wrap break-all font-mono text-xs text-text-secondary" dir="ltr">
                 {info.meta.xmp}
               </pre>
-            </details>
+            </Disclosure>
           )}
         </>
       )}

@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { nf, parseNum } from "./_finance/num";
-import { DataTable, Headline, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, Num } from "./_finance/ui";
 import { balanceAfter, pmt } from "./_finance-2/calc";
 import { CurrencySelect, Note, currencySymbol, useCurrency } from "./_finance-2/money";
 
@@ -81,7 +81,7 @@ export default function LeaseVsBuyCarCalculator({ t, c }: ToolProps) {
         <div className="panel space-y-4">
           <div className="text-sm font-medium text-text-primary">{t.lease}</div>
           <Field label={t.leasePayment}>
-            <Segmented value={leaseMode} onChange={setLeaseMode} label={t.leasePayment} options={[{ value: "estimate", label: t.estimate }, { value: "known", label: t.known }]} />
+            <Segmented size="field" value={leaseMode} onChange={setLeaseMode} label={t.leasePayment} options={[{ value: "estimate", label: t.estimate }, { value: "known", label: t.known }]} />
           </Field>
           <div className="grid grid-cols-2 gap-4">
             {leaseMode === "known" ? (
@@ -113,7 +113,7 @@ export default function LeaseVsBuyCarCalculator({ t, c }: ToolProps) {
       {r ? (
         <>
           <Headline label={leaseWins ? t.leaseCheaper : t.buyCheaper} value={cur.m(Math.abs(r.leaseTotal - r.buyAdj))} sub={fmt(t.overTerm, { n: r.n })} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.leaseMonthly} value={cur.m(r.monthly)} hint={r.parts ? fmt(t.leaseParts, { d: cur.m(r.parts.dep), f: cur.m(r.parts.fin) }) : undefined} />
             <Stat label={t.loanMonthly} value={cur.m(r.loanPay)} hint={fmt(t.loanHint, { v: cur.m(r.financed), n: r.lm })} />
             <Stat label={t.leaseCost} value={cur.m(r.leaseTotal)} />

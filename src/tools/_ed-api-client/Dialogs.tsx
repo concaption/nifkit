@@ -91,7 +91,7 @@ export function CodeDialog({ open, onClose, t, c, spec, lang, setLang }: { open:
             </Button>
           </div>
         </div>
-        {spec ? <CodeArea className="h-[50vh]" lang={meta.cm as never} readOnly value={code} label={t.codeTitle} labels={{ unresolved: t.varUnresolved, secret: t.secretValue }} wrap={false} /> : <p className="text-sm text-semantic-error">{t.codeError}</p>}
+        {spec ? <CodeArea className="h-[50vh]" lang={meta.cm as never} readOnly value={code} label={t.codeTitle} labels={{ unresolved: t.varUnresolved, secret: t.secretValue }} wrap={false} /> : <ErrorText variant="panel" msg={t.codeError} />}
         <p className="text-xs text-text-tertiary">{t.codeNote}</p>
       </div>
     </Dialog>

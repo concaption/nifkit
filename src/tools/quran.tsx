@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { cn } from "@/lib/utils";
-import { Segmented, copyText, fmt, type ToolProps } from "./kit";
+import { Segmented, copyText, fmt, type ToolProps, ErrorText } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Group, Note, SettingsPanel, Toggle } from "./_pdf-3/ui";
 import { num, pageLang } from "./_faith/format";
@@ -426,7 +426,7 @@ export default function Quran({ t, c }: ToolProps) {
 
         <section ref={readerRef} className="panel space-y-4 [overflow-wrap:anywhere]" aria-label={pageInfo} aria-busy={!ready && !error} style={style}>
           <div style={{ fontSize: "1rem" }}>{prevNext(false)}</div>
-          {error && <p className="text-sm text-semantic-error">{fmt(t.loadError, { e: error })}</p>}
+          {error && <ErrorText msg={fmt(t.loadError, { e: error })} className="mt-0" />}
           {!ready && !error && <div className="h-96 skeleton rounded-xl" />}
           {ready && (s.view === "page" ? renderPage() : renderScroll())}
           {ready && <div style={{ fontSize: "1rem" }}>{prevNext(true)}</div>}

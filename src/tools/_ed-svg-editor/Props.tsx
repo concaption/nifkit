@@ -231,7 +231,7 @@ export function Props({ ed, t }: { ed: Editor; t: T }) {
       {ed.tool === "direct" && single && first.localName === "path" && <NodeProps ed={ed} t={t} />}
       {ed.tool === "direct" && single && first.localName !== "path" && shapeCmds(first) && (
         <Section title={t.nodes}>
-          <p className="text-[12px] text-text-secondary">{t.nodesNeedPath}</p>
+          <p className="text-xs text-text-secondary">{t.nodesNeedPath}</p>
           <Button size="sm" variant="secondary" onClick={() => ed.convertToPaths()}>
             {t.convertToPath}
           </Button>
@@ -292,14 +292,14 @@ function DocProps({ ed, t }: { ed: Editor; t: T }) {
       </Section>
       <Section title={t.newShapes}>
         <div className="space-y-1.5">
-          <span className="text-[12px] text-text-secondary">{t.fill}</span>
+          <span className="text-xs text-text-secondary">{t.fill}</span>
           <ColorField label={t.fill} pickLabel={t.pickScreen} value={ed.defaults.fill === "none" ? "#000000" : ed.defaults.fill} onChange={(v) => ((ed.defaults.fill = v), ed.emit())} />
-          <span className="text-[12px] text-text-secondary">{t.stroke}</span>
+          <span className="text-xs text-text-secondary">{t.stroke}</span>
           <ColorField label={t.stroke} pickLabel={t.pickScreen} value={ed.defaults.stroke} onChange={(v) => ((ed.defaults.stroke = v), ed.emit())} />
           <Num label={t.widthShort} title={t.strokeWidth} value={ed.defaults.strokeWidth} min={0} step={0.5} onChange={(v) => ((ed.defaults.strokeWidth = v), ed.emit())} />
         </div>
       </Section>
-      <p className="px-3 py-3 text-[12px] text-text-tertiary">{t.nothingSelected}</p>
+      <p className="px-3 py-3 text-xs text-text-tertiary">{t.nothingSelected}</p>
     </div>
   );
 }
@@ -373,7 +373,7 @@ function PaintEditor({ ed, t, els, which }: { ed: Editor; t: T; els: Element[]; 
         </div>
       )}
       {paint.kind === "other" && (
-        <p className="text-[12px] text-text-tertiary" dir="ltr">
+        <p className="text-xs text-text-tertiary" dir="ltr">
           {paint.value}
         </p>
       )}
@@ -435,7 +435,7 @@ function GradientEditor({ ed, t, paint, idx, setIdx }: { ed: Editor; t: T; paint
               key={i}
               type="button"
               aria-label={`${t.stop} ${i + 1}`}
-              className={cn("absolute top-1/2 h-7 w-3.5 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize rounded border-2 shadow-xs focus-visible:shadow-focus focus-visible:outline-none", i === idx ? "border-brand-primary" : "border-surface-card")}
+              className={cn("absolute top-1/2 h-7 w-3.5 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize rounded-sm border-2 shadow-xs focus-visible:shadow-focus focus-visible:outline-none", i === idx ? "border-brand-primary" : "border-surface-card")}
               style={{ left: `${s.offset * 100}%`, background: s.color }}
               onPointerDown={(e) => {
                 e.stopPropagation();
@@ -530,7 +530,7 @@ function StrokeProps({ ed, t, els }: { ed: Editor; t: T; els: Element[] }) {
         aria-label={t.dashPattern}
         placeholder={t.dashPattern}
         dir="ltr"
-        className="h-8 w-full rounded-lg border border-border bg-surface-card px-2 font-mono text-[12px] shadow-xs outline-none focus:border-brand-primary focus:shadow-focus touch:h-10"
+        className="h-8 w-full rounded-lg border border-border bg-surface-card px-2 font-mono text-xs shadow-xs outline-none focus:border-brand-primary focus:shadow-focus touch:h-10"
         defaultValue={dash}
         key={dash}
         onKeyDown={(e) => {
@@ -627,7 +627,7 @@ function NodeProps({ ed, t }: { ed: Editor; t: T }) {
   const total = subs?.reduce((a, s) => a + s.nodes.length, 0) ?? 0;
   return (
     <Section title={t.nodes}>
-      <p className="text-[12px] text-text-secondary">{`${n} / ${total}`}</p>
+      <p className="text-xs text-text-secondary">{`${n} / ${total}`}</p>
       <div className="flex flex-wrap gap-1.5">
         <Button size="sm" variant="secondary" disabled={!n} onClick={() => ed.nodeAction("corner")}>
           {t.nodeCorner}

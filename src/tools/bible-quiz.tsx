@@ -5,7 +5,7 @@
 import { useState } from "react";
 import { Check as CheckIcon, RotateCcw, Trophy, X } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
-import { Segmented, fmt, type ToolProps } from "./kit";
+import { Segmented, fmt, type ToolProps, ErrorText } from "./kit";
 import { num, pageLang } from "./_faith/format";
 import { useLocaleData, useStored } from "./_christian/ui";
 
@@ -41,7 +41,7 @@ export default function BibleQuiz({ t }: ToolProps) {
     setRound({ items, i: 0, answers: items.map(() => null) });
   };
 
-  if (error) return <p className="text-sm text-semantic-error">{t.loadError}</p>;
+  if (error) return <ErrorText msg={t.loadError} className="mt-0" />;
 
   if (!round) {
     return (

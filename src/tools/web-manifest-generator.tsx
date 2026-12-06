@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
 import { Plus, Trash2 } from "@/components/icons";
-import { Panel, Segmented, type ToolProps } from "./kit";
+import { Chip, Panel, Segmented, type ToolProps } from "./kit";
 import { CodeTabs } from "./_design/w2";
 import { ColorField } from "./_design/ui";
 
@@ -92,9 +92,9 @@ export default function WebManifestGenerator({ t, c }: ToolProps) {
               <span className="label">{t.categories}</span>
               <div className="flex flex-wrap gap-1.5">
                 {CATS.map((k) => (
-                  <button key={k} type="button" aria-pressed={cats.includes(k)} onClick={() => setCats(cats.includes(k) ? cats.filter((x) => x !== k) : [...cats, k])} className={"rounded-lg border px-2 py-1 text-xs transition-colors " + (cats.includes(k) ? "border-brand-primary bg-brand-primary-light text-brand-primary" : "border-border text-text-secondary hover:border-border-hover")}>
+                  <Chip key={k} size="sm" active={cats.includes(k)} onClick={() => setCats(cats.includes(k) ? cats.filter((x) => x !== k) : [...cats, k])}>
                     {k}
-                  </button>
+                  </Chip>
                 ))}
               </div>
             </div>

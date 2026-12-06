@@ -223,7 +223,7 @@ export default function JpgToPdf({ t, c }: ToolProps) {
           <div className="grid grid-cols-2 gap-3 rounded-2xl bg-surface-section p-3 sm:grid-cols-3">
             {pages.slice(0, 24).map((pg, k) => (
               <figure key={k} className="space-y-1">
-                <div className="relative w-full overflow-hidden rounded-sm bg-white shadow ring-1 ring-black/5" style={{ aspectRatio: `${pg.w} / ${pg.h}` }}>
+                <div className="relative w-full overflow-hidden rounded-sm bg-white shadow-card ring-1 ring-black/5" style={{ aspectRatio: `${pg.w} / ${pg.h}` }}>
                   {pg.items.map((it) => (
                     <div key={it.photo.id} className="absolute overflow-hidden" style={{ left: `${(it.cell.x / pg.w) * 100}%`, top: `${(it.cell.y / pg.h) * 100}%`, width: `${(it.cell.w / pg.w) * 100}%`, height: `${(it.cell.h / pg.h) * 100}%` }}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}

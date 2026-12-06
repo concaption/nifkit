@@ -217,7 +217,7 @@ export default function CrosswordPuzzle({ t }: ToolProps) {
       )}
 
       <div className="grid gap-4 lg:grid-cols-[auto_1fr] lg:items-start">
-        <div className="overflow-auto rounded-xl border border-border bg-surface-section p-2">
+        <div className="subpanel overflow-auto p-2">
           <div ref={gridRef} dir="ltr" role="grid" aria-label={t.board} className="mx-auto grid w-max" style={{ gridTemplateColumns: `repeat(${cols}, ${cellPx}px)`, gridAutoRows: `${cellPx}px` }}>
             {Array.from({ length: rows * cols }, (_, i) => {
               if (!sol[i]) return <div key={i} aria-hidden="true" />;

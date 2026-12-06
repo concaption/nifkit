@@ -49,7 +49,7 @@ export default function PaceCalculator({ t }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.solveFor}>
-          <Segmented
+          <Segmented size="field"
             value={solve}
             onChange={setSolve}
             label={t.solveFor}
@@ -61,7 +61,7 @@ export default function PaceCalculator({ t }: ToolProps) {
           />
         </Field>
         <Field label={t.units}>
-          <Segmented
+          <Segmented size="field"
             value={unit}
             onChange={setUnit}
             label={t.units}

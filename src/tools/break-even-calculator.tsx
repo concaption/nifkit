@@ -1,8 +1,8 @@
 "use client";
-import { Controls, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { useState } from "react";
 import { money, nf, parseNum } from "./_business/num";
-import { Headline, LineChart, Num, statFit } from "./_business/ui";
+import { Headline, LineChart, Num } from "./_business/ui";
 
 export default function BreakEvenCalculator({ t, c }: ToolProps) {
   const [fixed, setFixed] = useState("5000");
@@ -40,11 +40,11 @@ export default function BreakEvenCalculator({ t, c }: ToolProps) {
       {!valid ? (
         <p className="text-sm text-text-tertiary">{t.enterValues}</p>
       ) : cm <= 0 ? (
-        <p className="text-sm text-semantic-error">{t.never}</p>
+        <ErrorText variant="panel" msg={t.never} />
       ) : (
         <>
           <Headline label={t.beUnits} value={nf(beUnitsWhole, 0)} sub={fmt(t.beSub, { rev: money(beRevenue), exact: nf(beUnits, 2) })} copy={String(beUnitsWhole)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.beRevenue} value={money(beRevenue)} />
             <Stat label={t.cm} value={money(cm)} />
             <Stat label={t.cmRatio} value={`${nf(cmRatio * 100, 2)}%`} />

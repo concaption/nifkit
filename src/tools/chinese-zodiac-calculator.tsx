@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { Info } from "@/components/icons";
 import { DatePicker, TimePicker } from "@/components/ui/DatePicker";
 import { cn } from "@/lib/utils";
-import { Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Segmented, Stat, Stats, fmt, type ToolProps, ErrorText, Chip } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { ANIMALS, BRANCHES, STEMS } from "./_faith/lunisolar";
 import { DAY, parseIsoDay, ymdFromDay } from "./_faith/zone";
@@ -52,7 +52,7 @@ export default function ChineseZodiacCalculator({ t }: ToolProps) {
     const c = yearCycle(zy);
     return { zy, c, stem: c % 10, branch: c % 12, boundary, boundaryTimed, lny: L.newYear(zy), lnyNext: L.newYear(zy + 1) };
   }, [E, day, rule, time]);
-  if (error) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (error) return <ErrorText variant="panel" msg={t.loadError} />;
   if (!E) return <div className="panel h-96 skeleton" aria-busy="true" />;
   const nearBoundary = day !== null && res && Math.abs(day - (res.boundaryTimed ? Math.floor(res.boundary / DAY) * DAY : res.boundary)) <= 2 * DAY;
 
@@ -156,18 +156,12 @@ function AnimalYears({ t, lang, browse, setBrowse }: { t: Record<string, string>
       <h3 className="text-sm font-semibold text-text-primary">{t.yearsOf}</h3>
       <div className="flex flex-wrap gap-1.5" role="group" aria-label={t.pickAnimal}>
         {ANIMALS.map((a, b) => (
-          <button
-            key={a}
-            type="button"
-            aria-pressed={b === browse}
-            onClick={() => setBrowse(b)}
-            className={cn("rounded-full border px-3 py-1 text-sm transition-colors", b === browse ? "border-brand-primary bg-brand-primary-light text-brand-primary" : "border-border text-text-secondary hover:border-border-hover")}
-          >
-            <span lang="zh-Hans" style={{ fontFamily: CJK_FONT }} className="me-1">
+          <Chip key={a} active={b === browse} onClick={() => setBrowse(b)}>
+            <span lang="zh-Hans" style={{ fontFamily: CJK_FONT }}>
               {BRANCHES[b]}
             </span>
             {t[`a_${a}`]}
-          </button>
+          </Chip>
         ))}
       </div>
       <ul className="grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">

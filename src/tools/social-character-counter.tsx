@@ -51,7 +51,7 @@ export default function SocialCharacterCounter({ t, c }: ToolProps) {
           const over = n > p.limit;
           const near = !over && n >= p.limit * 0.9;
           return (
-            <div key={p.id} className="rounded-2xl border border-border bg-surface-card p-4 shadow-xs">
+            <div key={p.id} className="panel">
               <div className="flex items-baseline justify-between gap-2">
                 <p className="text-sm font-medium text-text-primary">
                   {p.name} <span className="text-text-tertiary">{t[p.key]}</span>

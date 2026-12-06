@@ -3,7 +3,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
-import { Check, Controls, CopyButton, DownloadButton, fmt, Panel, Segmented, type ToolProps } from "./kit";
+import { Check, Controls, CopyButton, DownloadButton, fmt, Panel, Segmented, EmptyState, type ToolProps } from "./kit";
 import { langName } from "./_ai-writing/detect";
 import { blend, dedupe, rake, tfidf } from "./_ai-writing/keywords";
 import { ARTICLE } from "./_ai-writing/samples";
@@ -72,7 +72,7 @@ export default function KeywordExtractor({ t, c }: ToolProps) {
           </div>
         </div>
         {list.length === 0 ? (
-          <p className="py-6 text-center text-sm text-text-tertiary">{t.empty}</p>
+          <EmptyState compact bare icon={null} title={t.empty} />
         ) : (
           <>
             <div className="flex flex-wrap gap-1.5" dir="auto">

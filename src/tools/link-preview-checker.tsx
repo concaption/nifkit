@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { CopyButton, Field, PaneHeader, fmt, type ToolProps } from "./kit";
+import { ColorField, CopyButton, ErrorText, Field, PaneHeader, fmt, type ToolProps } from "./kit";
 import { LSeg, fileImage } from "./_creator/ui";
 import { SANS, canvas, gradient, wrap } from "./_creator/draw";
 
@@ -85,6 +85,21 @@ const SAMPLE_HTML = `<!doctype html>
 <body></body>
 </html>`;
 
+/**
+ * Colours and shapes of the third-party share cards (X, LinkedIn, Facebook, Slack, Discord, Google). These are
+ * previews of other sites' UIs, so they are content, not Nifkit chrome: they keep each platform's own hexes and
+ * radii and do not follow the theme or style tokens.
+ */
+const MOCK = {
+  noImage: "bg-[#e5e7eb] text-[#6b7280]",
+  x: { card: "rounded-2xl border border-[#cfd9de] bg-white", divider: "border-e border-[#cfd9de]", badge: "rounded bg-black/70 text-white", muted: "text-[#536471]", text: "text-[#0f1419]" },
+  linkedin: { card: "rounded-lg border border-[#e0e0e0] bg-white", foot: "bg-[#eef3f8]", title: "text-[#191919]", muted: "text-[#666666]" },
+  facebook: { card: "border border-[#dadde1] bg-white", foot: "border-t border-[#dadde1] bg-[#f0f2f5]", muted: "text-[#65676b]", title: "text-[#050505]" },
+  slack: { card: "rounded bg-white", bar: "rounded bg-[#dddddd]", text: "text-[#1d1c1d]", link: "text-[#1264a3]" },
+  discord: { card: "rounded bg-[#2b2d31]", barFallback: "#1e1f22", muted: "text-[#b5bac1]", link: "text-[#00a8fc]", text: "text-[#dbdee1]", img: "rounded" },
+  google: { card: "rounded-lg bg-white", favicon: "bg-[#f1f3f4] text-[#4d5156]", name: "text-[#202124]", muted: "text-[#4d5156]", link: "text-[#1a0dab]" },
+} as const;
+
 type Status = "ok" | "warn" | "err";
 function Preview({ icon, name, children }: { icon: ReactNode; name: string; children: ReactNode }) {
   return (
@@ -102,7 +117,7 @@ function Pic({ img, ratio, className, label }: { img: Img | null; ratio: string;
     // eslint-disable-next-line @next/next/no-img-element
     <img src={img.src} alt="" className={cn("block w-full object-cover", className)} style={{ aspectRatio: ratio }} />
   ) : (
-    <div className={cn("grid w-full place-items-center bg-[#e5e7eb] text-[#6b7280]", className)} style={{ aspectRatio: ratio }} aria-label={label} role="img">
+    <div className={cn("grid w-full place-items-center", MOCK.noImage, className)} style={{ aspectRatio: ratio }} aria-label={label} role="img">
       <ImageOff size={22} aria-hidden="true" />
     </div>
   );
@@ -266,12 +281,7 @@ export default function LinkPreviewChecker({ t, c }: ToolProps) {
                     { value: "summary", label: t.cardSmall },
                   ]}
                 />
-                <div>
-                  <label className="label" htmlFor="lp-color">
-                    {t.themeColor}
-                  </label>
-                  <input id="lp-color" type="color" className="color-input w-14" value={/^#[0-9a-f]{6}$/i.test(f.themeColor) ? f.themeColor : "#4f46e5"} onChange={(e) => set("themeColor", e.target.value)} />
-                </div>
+                <ColorField label={t.themeColor} value={/^#[0-9a-f]{6}$/i.test(f.themeColor) ? f.themeColor : "#4f46e5"} onChange={(v) => set("themeColor", v)} />
               </div>
             </div>
           )}
@@ -304,7 +314,7 @@ export default function LinkPreviewChecker({ t, c }: ToolProps) {
                 }
               }}
             />
-            <p className="w-full text-xs text-text-tertiary">{imgErr ? t.imageFailed : t.imageHint}</p>
+            {imgErr ? <ErrorText msg={t.imageFailed} className="mt-0 w-full text-xs" /> : <p className="w-full text-xs text-text-tertiary">{t.imageHint}</p>}
           </div>
         </div>
         <div className="panel min-w-0 space-y-3" aria-live="polite">
@@ -324,7 +334,7 @@ export default function LinkPreviewChecker({ t, c }: ToolProps) {
             <PaneHeader label={t.tags}>
               <CopyButton text={tags} c={c} variant="primary" />
             </PaneHeader>
-            <pre dir="ltr" className="max-h-72 overflow-auto whitespace-pre-wrap break-all rounded-xl border border-border bg-surface-section p-3 font-mono text-[12px] leading-5 text-text-primary">
+            <pre dir="ltr" className="max-h-72 overflow-auto whitespace-pre-wrap break-all subpanel font-mono text-xs leading-5 text-text-primary">
               <code>{tags}</code>
             </pre>
           </div>
@@ -334,43 +344,43 @@ export default function LinkPreviewChecker({ t, c }: ToolProps) {
       <div className="grid gap-6 rounded-2xl border border-border bg-surface-section p-4 sm:p-6 md:grid-cols-2 xl:grid-cols-3" style={font}>
         <Preview icon={<XLogo size={16} aria-hidden="true" />} name="X">
           {large ? (
-            <div className="overflow-hidden rounded-2xl border border-[#cfd9de] bg-white">
+            <div className={cn("overflow-hidden", MOCK.x.card)}>
               <div className="relative">
                 <Pic img={shown} ratio="1.91/1" label={t.noImage} />
-                <span className="absolute bottom-2 start-2 max-w-[80%] truncate rounded bg-black/70 px-1.5 py-0.5 text-[13px] text-white" dir="ltr">
+                <span className={cn("absolute bottom-2 start-2 max-w-[80%] truncate px-1.5 py-0.5 text-[13px]", MOCK.x.badge)} dir="ltr">
                   {domain}
                 </span>
               </div>
             </div>
           ) : (
-            <div className="flex overflow-hidden rounded-2xl border border-[#cfd9de] bg-white">
-              <Pic img={shown} ratio="1/1" className="w-32 shrink-0 border-e border-[#cfd9de]" label={t.noImage} />
+            <div className={cn("flex overflow-hidden", MOCK.x.card)}>
+              <Pic img={shown} ratio="1/1" className={cn("w-32 shrink-0", MOCK.x.divider)} label={t.noImage} />
               <div className="min-w-0 self-center px-3 py-2 text-[15px]">
-                <div className="truncate text-[#536471]" dir="ltr">
+                <div className={cn("truncate", MOCK.x.muted)} dir="ltr">
                   {domain}
                 </div>
-                <div className="truncate text-[#0f1419]">{m.title}</div>
-                <div className="text-[#536471]" style={clamp(2)}>
+                <div className={cn("truncate", MOCK.x.text)}>{m.title}</div>
+                <div className={MOCK.x.muted} style={clamp(2)}>
                   {m.description}
                 </div>
               </div>
             </div>
           )}
           {large && (
-            <p className="mt-1 truncate text-[13px] text-[#536471]" dir="ltr">
+            <p className="mt-1 truncate text-[13px] text-text-tertiary" dir="ltr">
               {fmt(t.fromDomain, { d: domain })}
             </p>
           )}
         </Preview>
 
         <Preview icon={<Linkedin size={16} aria-hidden="true" />} name="LinkedIn">
-          <div className="overflow-hidden rounded-lg border border-[#e0e0e0] bg-white">
+          <div className={cn("overflow-hidden", MOCK.linkedin.card)}>
             <Pic img={shown} ratio="1.91/1" label={t.noImage} />
-            <div className="bg-[#eef3f8] px-3 py-2">
-              <div className="text-[14px] font-semibold text-[#191919]" style={clamp(2)}>
+            <div className={cn("px-3 py-2", MOCK.linkedin.foot)}>
+              <div className={cn("text-[14px] font-semibold", MOCK.linkedin.title)} style={clamp(2)}>
                 {m.title}
               </div>
-              <div className="truncate text-[12px] text-[#666666]" dir="ltr">
+              <div className={cn("truncate text-[12px]", MOCK.linkedin.muted)} dir="ltr">
                 {domain}
               </div>
             </div>
@@ -378,27 +388,27 @@ export default function LinkPreviewChecker({ t, c }: ToolProps) {
         </Preview>
 
         <Preview icon={<Facebook size={16} aria-hidden="true" />} name="Facebook">
-          <div className="overflow-hidden border border-[#dadde1] bg-white">
+          <div className={cn("overflow-hidden", MOCK.facebook.card)}>
             <Pic img={shown} ratio="1.91/1" label={t.noImage} />
-            <div className="border-t border-[#dadde1] bg-[#f0f2f5] px-3 py-2">
-              <div className="truncate text-[12px] uppercase text-[#65676b]" dir="ltr">
+            <div className={cn("px-3 py-2", MOCK.facebook.foot)}>
+              <div className={cn("truncate text-[12px] uppercase", MOCK.facebook.muted)} dir="ltr">
                 {domain}
               </div>
-              <div className="truncate text-[16px] font-semibold text-[#050505]">{m.title}</div>
-              <div className="truncate text-[14px] text-[#65676b]">{m.description}</div>
+              <div className={cn("truncate text-[16px] font-semibold", MOCK.facebook.title)}>{m.title}</div>
+              <div className={cn("truncate text-[14px]", MOCK.facebook.muted)}>{m.description}</div>
             </div>
           </div>
         </Preview>
 
         <Preview icon={<Slack size={16} aria-hidden="true" />} name="Slack">
-          <div className="flex gap-3 rounded bg-white p-3">
-            <span className="w-1 shrink-0 rounded bg-[#dddddd]" aria-hidden="true" />
+          <div className={cn("flex gap-3 p-3", MOCK.slack.card)}>
+            <span className={cn("w-1 shrink-0", MOCK.slack.bar)} aria-hidden="true" />
             <div className="min-w-0 flex-1 text-[15px]">
-              <div className="truncate font-bold text-[#1d1c1d]">{m.siteName || domain}</div>
-              <div className="font-bold text-[#1264a3]" style={clamp(2)}>
+              <div className={cn("truncate font-bold", MOCK.slack.text)}>{m.siteName || domain}</div>
+              <div className={cn("font-bold", MOCK.slack.link)} style={clamp(2)}>
                 {m.title}
               </div>
-              <div className="text-[#1d1c1d]" style={clamp(3)}>
+              <div className={MOCK.slack.text} style={clamp(3)}>
                 {m.description}
               </div>
               <div className="mt-2 max-w-[360px] overflow-hidden rounded-lg">
@@ -409,17 +419,17 @@ export default function LinkPreviewChecker({ t, c }: ToolProps) {
         </Preview>
 
         <Preview icon={<Discord size={16} aria-hidden="true" />} name="Discord">
-          <div className="flex overflow-hidden rounded bg-[#2b2d31]">
-            <span className="w-1 shrink-0" style={{ background: m.themeColor || "#1e1f22" }} aria-hidden="true" />
+          <div className={cn("flex overflow-hidden", MOCK.discord.card)}>
+            <span className="w-1 shrink-0" style={{ background: m.themeColor || MOCK.discord.barFallback }} aria-hidden="true" />
             <div className="min-w-0 flex-1 p-3 text-[14px]">
-              {m.siteName && <div className="truncate text-[12px] text-[#b5bac1]">{m.siteName}</div>}
-              <div className="font-semibold text-[#00a8fc]" style={clamp(2)}>
+              {m.siteName && <div className={cn("truncate text-[12px]", MOCK.discord.muted)}>{m.siteName}</div>}
+              <div className={cn("font-semibold", MOCK.discord.link)} style={clamp(2)}>
                 {m.title}
               </div>
-              <div className="mt-1 text-[#dbdee1]" style={clamp(3)}>
+              <div className={cn("mt-1", MOCK.discord.text)} style={clamp(3)}>
                 {m.description}
               </div>
-              <div className="mt-3 max-w-[400px] overflow-hidden rounded">
+              <div className={cn("mt-3 max-w-[400px] overflow-hidden", MOCK.discord.img)}>
                 <Pic img={shown} ratio="1.91/1" label={t.noImage} />
               </div>
             </div>
@@ -427,18 +437,18 @@ export default function LinkPreviewChecker({ t, c }: ToolProps) {
         </Preview>
 
         <Preview icon={<Search size={16} aria-hidden="true" />} name="Google">
-          <div className="rounded-lg bg-white p-4">
+          <div className={cn("p-4", MOCK.google.card)}>
             <div className="flex items-center gap-3">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#f1f3f4] text-[12px] font-semibold text-[#4d5156]">{(m.siteName || domain).slice(0, 1).toUpperCase()}</span>
+              <span className={cn("grid h-7 w-7 shrink-0 place-items-center rounded-full text-[12px] font-semibold", MOCK.google.favicon)}>{(m.siteName || domain).slice(0, 1).toUpperCase()}</span>
               <div className="min-w-0">
-                <div className="truncate text-[14px] text-[#202124]">{m.siteName || domain}</div>
-                <div className="truncate text-[12px] text-[#4d5156]" dir="ltr">
+                <div className={cn("truncate text-[14px]", MOCK.google.name)}>{m.siteName || domain}</div>
+                <div className={cn("truncate text-[12px]", MOCK.google.muted)} dir="ltr">
                   {crumbs(m.url)}
                 </div>
               </div>
             </div>
-            <div className="mt-1 truncate text-[20px] leading-7 text-[#1a0dab]">{Array.from(m.title).length > 60 ? Array.from(m.title).slice(0, 58).join("") + " ..." : m.title}</div>
-            <div className="text-[14px] leading-[22px] text-[#4d5156]" style={clamp(2)}>
+            <div className={cn("mt-1 truncate text-[20px] leading-7", MOCK.google.link)}>{Array.from(m.title).length > 60 ? Array.from(m.title).slice(0, 58).join("") + " ..." : m.title}</div>
+            <div className={cn("text-[14px] leading-[22px]", MOCK.google.muted)} style={clamp(2)}>
               {m.description}
             </div>
           </div>

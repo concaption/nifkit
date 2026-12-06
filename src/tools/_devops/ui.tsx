@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Field, Output, type Common } from "../kit";
+import { Chip as KitChip, ChipGroup, ErrorText, Field, Output, type Common } from "../kit";
 
 /** Form on the start side, sticky output on the end side (stacked on phones). */
 export function GenLayout({ form, code }: { form: ReactNode; code: ReactNode }) {
@@ -74,7 +74,7 @@ export function Txt({
         autoComplete="off"
         onChange={(e) => set(e.target.value)}
       />
-      {error && <p className="mt-1 text-xs text-semantic-error">{error}</p>}
+      <ErrorText msg={error} className="mt-1 text-xs" />
     </Field>
   );
 }
@@ -94,21 +94,12 @@ export function Pick<T extends string>({ label, value, set, options, className, 
   return <Select label={label} value={value} onChange={(v) => set(v as T)} options={options} containerClassName={className} searchable={searchable} />;
 }
 
-/** Toggle chip. */
+/** Toggle chip (kit Chip). */
 export function Chip({ on, onClick, children, title }: { on: boolean; onClick: () => void; children: ReactNode; title?: string }) {
   return (
-    <button
-      type="button"
-      aria-pressed={on}
-      title={title}
-      onClick={onClick}
-      className={cn(
-        "inline-flex h-8 items-center rounded-lg border px-2.5 text-[13px] transition-colors focus-visible:shadow-focus focus-visible:outline-none",
-        on ? "border-brand-primary bg-brand-primary-light text-text-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover hover:text-text-primary",
-      )}
-    >
+    <KitChip active={on} title={title} onClick={onClick}>
       {children}
-    </button>
+    </KitChip>
   );
 }
 
@@ -129,18 +120,11 @@ export function ChipSet({ label, all, value, set, mono }: { label?: ReactNode; a
   );
 }
 
-/** Row of preset buttons. */
+/** Row of preset chips (kit ChipGroup quick picks). */
 export function Presets({ label, items, onPick }: { label: string; items: { id: string; label: string }[]; onPick: (id: string) => void }) {
   return (
     <div className="panel">
-      <span className="label">{label}</span>
-      <div className="flex flex-wrap gap-1.5">
-        {items.map((p) => (
-          <Button key={p.id} type="button" size="sm" variant="secondary" onClick={() => onPick(p.id)}>
-            {p.label}
-          </Button>
-        ))}
-      </div>
+      <ChipGroup label={label} showLabel options={items.map((p) => ({ value: p.id, label: p.label }))} onPick={onPick} />
     </div>
   );
 }
@@ -175,7 +159,7 @@ export function Rows<T>({
   return (
     <div className="space-y-2">
       {items.map((it, i) => (
-        <div key={i} className="flex items-start gap-2 rounded-xl border border-border bg-surface-section p-3">
+        <div key={i} className="subpanel flex items-start gap-2">
           <div className="min-w-0 flex-1">{render(it, (patch) => set(items.map((x, k) => (k === i ? { ...x, ...patch } : x))), i)}</div>
           <div className="flex shrink-0 flex-col gap-1">
             {reorder && (
@@ -238,7 +222,7 @@ export function CodeOut({ value, c, label, filename, rows = 22, warnings, note }
     <>
       <Output value={value} c={c} label={label} filename={filename} rows={rows} />
       {warnings && warnings.length > 0 && (
-        <ul className="space-y-1 rounded-xl border border-semantic-warning/40 bg-surface-section p-3 text-xs text-semantic-warning">
+        <ul className="space-y-1 rounded-xl border border-semantic-warning/30 bg-semantic-warning-muted p-3 text-xs text-semantic-warning-muted-foreground">
           {warnings.map((w) => (
             <li key={w}>{w}</li>
           ))}

@@ -7,7 +7,7 @@ import { CalendarPlus, Download, Info, Print } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { cn } from "@/lib/utils";
-import { download, fmt, type ToolProps } from "./kit";
+import { ChipGroup, EmptyState, ErrorText, download, fmt, type ToolProps } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Note } from "./_pdf-3/ui";
 import { LUNISOLAR, makeLunisolar } from "./_faith/lunisolar";
@@ -26,7 +26,8 @@ import { zEventsInYear } from "./_faith-misc/zoroastrian";
 const FAITHS = ["christian", "jewish", "muslim", "hindu", "buddhist", "sikh", "jain", "bahai", "zoroastrian", "chinese"] as const;
 type Faith = (typeof FAITHS)[number];
 type Ev = { faith: Faith; key: string; day: number; days?: number; eve?: boolean; est?: boolean };
-const TONE: Record<Faith, string> = {
+// Legend dot per faith: 10 categorical colours (data, like a chart series), not UI chrome, so not tokens.
+const FAITH_DOT: Record<Faith, string> = {
   christian: "bg-sky-500", jewish: "bg-indigo-500", muslim: "bg-emerald-500", hindu: "bg-orange-500", buddhist: "bg-amber-500",
   sikh: "bg-yellow-500", jain: "bg-rose-500", bahai: "bg-fuchsia-500", zoroastrian: "bg-red-500", chinese: "bg-red-700",
 };
@@ -117,7 +118,7 @@ export default function InterfaithCalendar({ t }: ToolProps) {
     setGy(new Date(d).getUTCFullYear());
   }, []);
   const all = useMemo(() => (astro && gy !== null ? eventsFor(gy, astro) : []), [astro, gy]);
-  if (error) return <p className="panel text-sm text-semantic-error">{error}</p>;
+  if (error) return <ErrorText variant="panel" msg={error} />;
   if (!astro || gy === null) return <div className="panel h-96 skeleton" aria-busy="true" />;
 
   const list = all.filter((x) => !s.off.includes(x.faith));
@@ -149,17 +150,13 @@ export default function InterfaithCalendar({ t }: ToolProps) {
             </Button>
           </div>
         </div>
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label={t.filters}>
-          {FAITHS.map((f) => {
-            const on = !s.off.includes(f);
-            return (
-              <Button key={f} type="button" size="sm" variant={on ? "secondary" : "ghost"} aria-pressed={on} className={cn("gap-1.5", !on && "opacity-60")} onClick={() => set({ off: on ? [...s.off, f] : s.off.filter((x) => x !== f) })}>
-                <span className={cn("h-2.5 w-2.5 rounded-full", TONE[f])} aria-hidden="true" />
-                {t[`f_${f}`]}
-              </Button>
-            );
-          })}
-        </div>
+        <ChipGroup
+          multi
+          label={t.filters}
+          value={FAITHS.filter((f) => !s.off.includes(f))}
+          onChange={(on) => set({ off: FAITHS.filter((f) => !on.includes(f)) })}
+          options={FAITHS.map((f) => ({ value: f, label: t[`f_${f}`], icon: <span className={cn("h-2.5 w-2.5 rounded-full", FAITH_DOT[f], s.off.includes(f) && "opacity-50")} aria-hidden="true" /> }))}
+        />
       </section>
       <section className="panel" aria-label={fmt(t.printTitle, { y: gy })}>
         <ol>
@@ -173,7 +170,7 @@ export default function InterfaithCalendar({ t }: ToolProps) {
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-1.5">
                   <span className="w-36 shrink-0 text-sm tabular-nums text-text-secondary">{when(x)}</span>
                   <span className="flex min-w-0 flex-1 items-center gap-2 text-sm text-text-primary">
-                    <span className={cn("h-2.5 w-2.5 shrink-0 rounded-full", TONE[x.faith])} aria-hidden="true" />
+                    <span className={cn("h-2.5 w-2.5 shrink-0 rounded-full", FAITH_DOT[x.faith])} aria-hidden="true" />
                     {name(x)}
                     {x.eve && <span className="text-xs text-text-tertiary" title={t.eveNote}>*</span>}
                     {x.est && <span className="text-xs text-text-tertiary" title={t.estNote}>†</span>}
@@ -184,7 +181,7 @@ export default function InterfaithCalendar({ t }: ToolProps) {
             );
           })}
         </ol>
-        {!list.length && <p className="text-sm text-text-tertiary">{t.none}</p>}
+        {!list.length && <EmptyState bare compact title={t.none} />}
         <p className="mt-3 text-xs text-text-tertiary">
           * {t.eveNote} † {t.estNote}
         </p>

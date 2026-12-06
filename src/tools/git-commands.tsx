@@ -33,7 +33,7 @@ export default function GitCommands({ t, c }: ToolProps) {
       {groups.map(([g, items]) => (
         <section key={g} className="space-y-2">
           <h2 className="text-sm font-semibold text-text-primary">{t[`c_${g}`]}</h2>
-          <div className="overflow-hidden rounded-2xl border border-border bg-surface-card">
+          <div className="overflow-hidden rounded-2xl border border-border bg-surface-card shadow-card">
             {items.map(([k, , cmd]) => (
               <div key={k} className="flex flex-col gap-1 border-b border-border px-4 py-3 last:border-0 sm:flex-row sm:items-center sm:gap-4">
                 <code dir="ltr" className="min-w-0 break-all font-mono text-[13px] text-text-primary sm:w-[46%] sm:shrink-0">{cmd}</code>

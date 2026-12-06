@@ -155,9 +155,7 @@ export default function CurveFitting({ t, c }: ToolProps) {
       </Controls>
 
       {!ok ? (
-        <Panel>
-          <ErrorText msg={t[(fit as { error: string }).error]} />
-        </Panel>
+        <ErrorText variant="panel" msg={t[(fit as { error: string }).error]} />
       ) : (
         <>
           <Panel className="space-y-2">

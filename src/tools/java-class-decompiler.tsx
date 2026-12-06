@@ -87,7 +87,7 @@ export default function JavaClassDecompiler({ t, c }: ToolProps) {
             ]}
           />
           {tab === "outline" && (
-            <pre className="max-h-[600px] overflow-auto rounded-xl border border-border bg-surface-section p-3 font-mono text-[13px] leading-5 text-text-primary" dir="ltr">
+            <pre className="max-h-[600px] overflow-auto subpanel font-mono text-[13px] leading-5 text-text-primary" dir="ltr">
               {declaration(cf)}
             </pre>
           )}
@@ -130,7 +130,7 @@ export default function JavaClassDecompiler({ t, c }: ToolProps) {
           {tab === "code" && (
             <div className="space-y-3">
               <Select label={t.method} value={method} onChange={setMethod} searchable options={[{ value: "all", label: t.allMethods }, ...cf.methods.map((m, i) => ({ value: String(i), label: `${m.name}${m.desc}` }))]} containerClassName="max-w-xl" />
-              <pre className="max-h-[640px] overflow-auto rounded-xl border border-border bg-surface-section p-3 font-mono text-[12.5px] leading-5 text-text-primary" dir="ltr">
+              <pre className="max-h-[640px] overflow-auto subpanel font-mono text-[13px] leading-5 text-text-primary" dir="ltr">
                 {code}
               </pre>
             </div>

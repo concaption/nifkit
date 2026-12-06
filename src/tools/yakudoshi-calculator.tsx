@@ -8,7 +8,7 @@ import { Info } from "@/components/icons";
 import { DatePicker } from "@/components/ui/DatePicker";
 import { NumberField } from "@/components/ui/NumberField";
 import { cn } from "@/lib/utils";
-import { Segmented, fmt, type ToolProps } from "./kit";
+import { Segmented, fmt, type ToolProps, ErrorText } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { parseIsoDay, todayIn, ymdFromDay } from "./_faith/zone";
 import { dateLabel, pageLang } from "./_faith/format";
@@ -39,7 +39,7 @@ export default function YakudoshiCalculator({ t }: ToolProps) {
     }
     return { birthYear, setsubun, list: yakuYears(birthYear, f) };
   }, [E, day, f, from]);
-  if (error) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (error) return <ErrorText variant="panel" msg={t.loadError} />;
   if (!E) return <div className="panel h-64 skeleton" aria-busy="true" />;
   const y = year ?? ymdFromDay(todayIn("Asia/Tokyo")).y;
   const age = r ? kazoe(y, r.birthYear) : 0;

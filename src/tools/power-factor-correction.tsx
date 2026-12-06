@@ -4,7 +4,7 @@ import { Plot } from "./eng-plot";
 import { Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { fmtNum, fmtSI } from "./_eng-electrical/num";
 import { pfcCap, pfcKvar } from "./_eng-electrical/circuits";
-import { Headline, Note, Qty, U, Working, qv, statFit } from "./_eng-electrical/ui";
+import { Headline, Note, Qty, U, Working, qv } from "./_eng-electrical/ui";
 
 type Sys = "1ph" | "3ph-delta" | "3ph-star";
 
@@ -60,7 +60,7 @@ export default function PowerFactorCorrection({ t, c }: ToolProps) {
       ) : (
         <>
           <Headline label={t.qc} value={fmtSI(Qc, "var")} sub={fmt(three ? t.capEach : t.capOne, { c: fmtSI(Cap, "F") })} copy={String(Qc / 1e3)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={three ? t.capPerPhase : t.capacitance} value={fmtSI(Cap, "F")} hint={three ? fmt(t.atV, { v: fmtSI(capV, "V") }) : undefined} />
             <Stat label={t.capCurrent} value={fmtSI(capI, "A")} hint={three ? t.perUnit : undefined} />
             <Stat label={t.sBefore} value={fmtSI(S1, "VA")} />

@@ -6,7 +6,7 @@ import { ArrowDown, ArrowUp, Trash2, X } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { sampleFile, type SampleKind } from "./sample";
 import { IMG_ACCEPT } from "./ui";
-import { FileDrop, formatBytes, type Common } from "../kit";
+import { ErrorText, FileDrop, formatBytes, type Common } from "../kit";
 import { dims, loadImg } from "./canvas";
 
 export type Loaded = { id: number; file: File; img: HTMLImageElement; w: number; h: number; url: string };
@@ -62,7 +62,7 @@ export function ImageListView({ list, c, sample }: { list: ReturnType<typeof use
         sample={!list.items.length && sample?.label ? () => Promise.all(sample.kinds.map(sampleFile)) : undefined}
         sampleLabel={sample?.label}
       />
-      {list.failed > 0 && <p className="text-sm text-semantic-error">{c.error}</p>}
+      {list.failed > 0 && <ErrorText msg={c.error} className="mt-0" />}
       {list.items.length > 1 && (
         <div className="flex justify-end">
           <Button size="sm" variant="ghost" className="gap-1.5" onClick={list.clear}>
@@ -72,7 +72,7 @@ export function ImageListView({ list, c, sample }: { list: ReturnType<typeof use
         </div>
       )}
       {list.items.length > 0 && (
-        <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface-card shadow-xs">
+        <ul className="panel divide-y divide-border overflow-hidden p-0">
           {list.items.map((it, i) => (
             <li key={it.id} className="flex items-center gap-3 p-2.5">
               <span className="w-6 text-center text-xs text-text-tertiary tabular-nums">{i + 1}</span>

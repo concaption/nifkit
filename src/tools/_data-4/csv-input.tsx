@@ -4,7 +4,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Check, FileDrop, PaneHeader, fmt, formatBytes, type Common } from "../kit";
+import { Check, DataTable, FileDrop, PaneHeader, fmt, formatBytes, type Common } from "../kit";
 import { guessDelim, parseCsv } from "../csv";
 
 export type CsvState = {
@@ -97,35 +97,23 @@ export function CsvInput({ csv, t, c, sample, extra, className, noHeader }: { cs
   );
 }
 
-/** Small, scrollable preview table. */
+/** Small, scrollable preview table (kit DataTable, dense). Without `head` the header row is hidden. */
 export function MiniTable({ head, rows, max = 50, className }: { head?: string[]; rows: (string | number)[][]; max?: number; className?: string }) {
+  const width = head?.length ?? rows.reduce((m, r) => Math.max(m, r.length), 0);
   return (
-    <div className={cn("max-h-96 overflow-auto rounded-xl border border-border", className)}>
-      <table className="w-full border-collapse text-[13px]">
-        {head && (
-          <thead className="sticky top-0 bg-surface-section">
-            <tr>
-              {head.map((h, i) => (
-                <th key={i} className="whitespace-nowrap border-b border-border px-3 py-2 text-start font-semibold text-text-primary" dir="auto">
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-        )}
-        <tbody>
-          {rows.slice(0, max).map((r, i) => (
-            <tr key={i} className="border-b border-border last:border-0">
-              {r.map((v, j) => (
-                <td key={j} className="max-w-72 truncate px-3 py-1.5 text-text-secondary" dir="auto" title={String(v)}>
-                  {v}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <DataTable
+      dense
+      className={cn(!head && "[&_thead]:hidden", className)}
+      rows={rows.slice(0, max).map((r) => ({ r }))}
+      columns={Array.from({ length: width }, (_, j) => ({
+        key: String(j),
+        header: head ? <span dir="auto">{head[j]}</span> : String(j + 1),
+        render: ({ r }: { r: (string | number)[] }) => (
+          <span dir="auto" title={String(r[j] ?? "")} className="block max-w-72 truncate text-text-secondary">
+            {r[j]}
+          </span>
+        ),
+      }))}
+    />
   );
 }
-

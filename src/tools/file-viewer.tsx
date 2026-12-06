@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { FileText, X } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { Check, CopyButton, ErrorText, FileDrop, Segmented, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, ChipGroup, CopyButton, EmptyState, ErrorText, FileDrop, Segmented, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
 import { openPdfjs, renderPageWidth, type PdfjsDoc } from "./_pdf/core";
 import { docxToHtml, htmlDocument } from "./_docs/docx-read";
 import { readBook, type ReadSheet } from "./_data-2/sheet";
@@ -151,15 +151,9 @@ function SheetView({ file, t, onInfo }: { file: File; t: Record<string, string>;
   return (
     <div className="space-y-3">
       {sheets.length > 1 && (
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label={t.sheets}>
-          {sheets.map((sh, i) => (
-            <Button key={i} role="tab" aria-selected={i === open} variant={i === open ? "primary" : "secondary"} size="sm" onClick={() => setOpen(i)}>
-              <span dir="auto">{sh.name}</span>
-            </Button>
-          ))}
-        </div>
+        <ChipGroup label={t.sheets} value={open} onChange={setOpen} options={sheets.map((sh, i) => ({ value: i, label: <span dir="auto">{sh.name}</span> }))} />
       )}
-      {s.aoa.length ? <DataTable headers={Array.from({ length: width }, (_, i) => colName(i))} rows={s.aoa} t={t} max={500} /> : <p className="text-sm text-text-secondary">{t.emptySheet}</p>}
+      {s.aoa.length ? <DataTable headers={Array.from({ length: width }, (_, i) => colName(i))} rows={s.aoa} t={t} max={500} /> : <EmptyState title={t.emptySheet} compact />}
     </div>
   );
 }
@@ -361,7 +355,7 @@ export default function FileViewer({ t, c }: ToolProps) {
           {cur.kind === "binary" && (
             <div className="space-y-2">
               <p className="text-sm text-text-secondary">{fmt(t.binaryNote, { n: formatBytes(Math.min(4096, cur.bytes.length)) })}</p>
-              <pre className="max-h-[60vh] overflow-auto rounded-xl border border-border bg-surface-section p-3 font-mono text-[12px] leading-5 text-text-primary" dir="ltr" tabIndex={0} aria-label={t.hex}>
+              <pre className="subpanel max-h-[60vh] overflow-auto font-mono text-xs leading-5 text-text-primary" dir="ltr" tabIndex={0} aria-label={t.hex}>
                 {hexDump(cur.bytes)}
               </pre>
             </div>

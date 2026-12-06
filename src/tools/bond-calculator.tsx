@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { nf, parseNum, plain, toCsv } from "./_finance/num";
-import { DataTable, Headline, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, Num } from "./_finance/ui";
 import { bondPrice, bondRisk, bondYtm } from "./_finance-2/calc";
 import { CurrencySelect, Note, currencySymbol, useCurrency } from "./_finance-2/money";
 
@@ -52,7 +52,7 @@ export default function BondCalculator({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Field label={t.solve} className="col-span-2">
-          <Segmented value={mode} onChange={setMode} label={t.solve} options={[{ value: "price", label: t.solvePrice }, { value: "ytm", label: t.solveYtm }]} />
+          <Segmented size="field" value={mode} onChange={setMode} label={t.solve} options={[{ value: "price", label: t.solvePrice }, { value: "ytm", label: t.solveYtm }]} />
         </Field>
         <CurrencySelect label={t.currency} value={cur.code} onChange={cur.setCode} />
         <Num label={t.face} value={face} onChange={setFace} prefix={sym} />
@@ -68,7 +68,7 @@ export default function BondCalculator({ t, c }: ToolProps) {
           ) : (
             <Headline label={t.ytmOut} value={`${nf(r.y * 100, 4)}%`} sub={fmt(t.ytmSub, { s: tag })} copy={plain(r.y * 100, 8)} c={c} />
           )}
-          <Stats className={statFit}>
+          <Stats>
             {mode === "ytm" ? <Stat label={t.priceOut} value={cur.m(r.P)} /> : <Stat label={t.ytmOut} value={`${nf(r.y * 100, 4)}%`} />}
             <Stat label={t.cy} value={`${nf(r.cy * 100, 3)}%`} hint={t.cyHint} />
             <Stat label={t.mac} value={fmt(t.yearsVal, { n: nf(r.risk.macaulay, 3) })} />

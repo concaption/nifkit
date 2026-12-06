@@ -2,12 +2,16 @@
 // Sidebar: the collection tree (rename, duplicate, delete, move, drag and drop, per-row menu) and request history.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, ChevronRight, Close, Folder, FolderOpen, FolderPlus, History as HistoryIcon, Import, Layers, MoreHorizontal, Plus, Search, Trash2 } from "@/components/icons";
+import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils";
-import { fmt, Segmented } from "../kit";
+import { EmptyState, fmt, Segmented } from "../kit";
 import { statusTone } from "./format";
 import { containsId, countRequests, findPath } from "./tree";
 import { methodColor, type Collection, type HistoryEntry, type Node } from "./types";
+
+/** Row actions in the tree: 24 px, shown on hover or focus (always on touch). */
+const ROW_BTN = "h-6 w-6 rounded-md opacity-0 focus-visible:opacity-100 group-hover:opacity-100 touch:h-9 touch:w-9 touch:opacity-100 [&_svg]:h-3.5 [&_svg]:w-3.5";
 
 const TONE = { success: "text-semantic-success", info: "text-text-secondary", warning: "text-semantic-warning", error: "text-semantic-error", default: "text-text-secondary" } as const;
 
@@ -216,18 +220,19 @@ export function Sidebar(p: Props) {
   };
 
   const MoreBtn = ({ col, node }: { col: Collection; node: Node | null }) => (
-    <button
-      type="button"
-      aria-label={fmt(t.actionsFor, { name: node?.name ?? col.name })}
+    <IconButton
+      label={fmt(t.actionsFor, { name: node?.name ?? col.name })}
+      title=""
+      size="sm"
       aria-haspopup="menu"
       onClick={(e) => {
         e.stopPropagation();
         setMenu({ anchor: e.currentTarget, col: col.id, node });
       }}
-      className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-text-tertiary opacity-0 hover:bg-surface-elevated hover:text-text-primary focus-visible:opacity-100 group-hover:opacity-100 touch:opacity-100"
+      className={ROW_BTN}
     >
       <MoreHorizontal size={14} aria-hidden="true" />
-    </button>
+    </IconButton>
   );
 
   const renderNode = (col: Collection, n: Node, depth: number): ReactNode => {
@@ -274,7 +279,7 @@ export function Sidebar(p: Props) {
           )}
           style={{ paddingInlineStart: 8 + depth * 14 + 18 }}
         >
-          <span className={cn("w-9 shrink-0 font-mono text-[10px] font-bold", methodColor[n.method] ?? "text-text-secondary")}>{n.method === "DELETE" ? "DEL" : n.method === "OPTIONS" ? "OPT" : n.method}</span>
+          <span className={cn("w-9 shrink-0 font-mono text-[11px] font-bold", methodColor[n.method] ?? "text-text-secondary")}>{n.method === "DELETE" ? "DEL" : n.method === "OPTIONS" ? "OPT" : n.method}</span>
           {renamingThis ? <RenameInput value={n.name} label={t.rename} onDone={(v) => (p.setRenaming(null), v !== null && p.onRename(col.id, n.id, v))} /> : <span className="min-w-0 flex-1 truncate" dir="auto">{n.name || n.url || t.untitled}</span>}
           <MoreBtn col={col} node={n} />
         </div>
@@ -350,10 +355,7 @@ export function Sidebar(p: Props) {
       <div className="min-h-0 flex-1 overflow-y-auto px-1.5 pb-3">
         {p.view === "collections" ? (
           p.collections.length === 0 ? (
-            <div className="space-y-2 p-3 text-center text-xs text-text-tertiary">
-              <Layers size={22} className="mx-auto" aria-hidden="true" />
-              <p>{t.noCollections}</p>
-            </div>
+            <EmptyState bare compact icon={<Layers size={18} aria-hidden="true" />} title={t.noCollections} />
           ) : (
             <ul role="tree" aria-label={t.collections} className="space-y-0.5">
               {p.collections.map((col) => {
@@ -370,7 +372,7 @@ export function Sidebar(p: Props) {
                       {open ? <ChevronDown size={13} className="shrink-0 text-text-muted" aria-hidden="true" /> : <ChevronRight size={13} className="shrink-0 text-text-muted rtl:rotate-180" aria-hidden="true" />}
                       <Layers size={14} className="shrink-0 text-brand-primary" aria-hidden="true" />
                       {renamingThis ? <RenameInput value={col.name} label={t.rename} onDone={(v) => (p.setRenaming(null), v !== null && p.onRename(col.id, null, v))} /> : <span className="min-w-0 flex-1 truncate" dir="auto">{col.name}</span>}
-                      <span className="shrink-0 text-[10px] font-normal text-text-muted">{countRequests(col.items)}</span>
+                      <span className="shrink-0 text-[11px] font-normal text-text-muted">{countRequests(col.items)}</span>
                       <MoreBtn col={col} node={null} />
                     </div>
                     {open && (
@@ -378,14 +380,14 @@ export function Sidebar(p: Props) {
                         {col.items.map((n) => renderNode(col, n, 1))}
                         {col.items.length === 0 && (
                           <li className="flex items-center gap-2 py-1 ps-8 text-xs text-text-tertiary">
-                            <button type="button" className="inline-flex items-center gap-1 text-brand-primary hover:underline" onClick={() => p.onAction("addRequest", col.id, null)}>
+                            <Button type="button" variant="ghost" size="sm" className="h-6 gap-1 rounded-md px-1.5 text-xs text-brand-primary hover:text-brand-primary touch:min-h-8" onClick={() => p.onAction("addRequest", col.id, null)}>
                               <Plus size={12} aria-hidden="true" />
                               {t.addRequest}
-                            </button>
-                            <button type="button" className="inline-flex items-center gap-1 text-brand-primary hover:underline" onClick={() => p.onAction("addFolder", col.id, null)}>
+                            </Button>
+                            <Button type="button" variant="ghost" size="sm" className="h-6 gap-1 rounded-md px-1.5 text-xs text-brand-primary hover:text-brand-primary touch:min-h-8" onClick={() => p.onAction("addFolder", col.id, null)}>
                               <FolderPlus size={12} aria-hidden="true" />
                               {t.addFolder}
-                            </button>
+                            </Button>
                           </li>
                         )}
                       </ul>
@@ -396,10 +398,7 @@ export function Sidebar(p: Props) {
             </ul>
           )
         ) : groups.length === 0 ? (
-          <div className="space-y-2 p-3 text-center text-xs text-text-tertiary">
-            <HistoryIcon size={22} className="mx-auto" aria-hidden="true" />
-            <p>{t.noHistory}</p>
-          </div>
+          <EmptyState bare compact icon={<HistoryIcon size={18} aria-hidden="true" />} title={t.noHistory} />
         ) : (
           groups.map((g) => (
             <div key={g.label} className="mb-2">
@@ -408,21 +407,21 @@ export function Sidebar(p: Props) {
                 {g.items.map((h) => (
                   <li key={h.id} className="group flex items-center rounded-lg hover:bg-surface-section">
                     <button type="button" onClick={() => p.onOpenHistory(h)} className="flex min-w-0 flex-1 items-center gap-2 px-2 py-1.5 text-start" title={h.req.url}>
-                      <span className={cn("w-9 shrink-0 font-mono text-[10px] font-bold", methodColor[h.req.method] ?? "text-text-secondary")}>{h.req.method === "DELETE" ? "DEL" : h.req.method === "OPTIONS" ? "OPT" : h.req.method}</span>
+                      <span className={cn("w-9 shrink-0 font-mono text-[11px] font-bold", methodColor[h.req.method] ?? "text-text-secondary")}>{h.req.method === "DELETE" ? "DEL" : h.req.method === "OPTIONS" ? "OPT" : h.req.method}</span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-mono text-[12px] text-text-primary" dir="ltr">
+                        <span className="block truncate font-mono text-xs text-text-primary" dir="ltr">
                           {h.req.url.replace(/^https?:\/\//, "") || t.untitled}
                         </span>
-                        <span className="flex gap-2 text-[10px] text-text-tertiary">
+                        <span className="flex gap-2 text-[11px] text-text-tertiary">
                           <span className={TONE[h.status ? statusTone(h.status) : "error"]}>{h.status || t.failed}</span>
                           <span>{h.ms} ms</span>
                           <span>{new Date(h.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
                         </span>
                       </span>
                     </button>
-                    <button type="button" aria-label={t.removeFromHistory} onClick={() => p.onDeleteHistory(h.id)} className="me-1 grid h-6 w-6 shrink-0 place-items-center rounded-md text-text-tertiary opacity-0 hover:text-semantic-error focus-visible:opacity-100 group-hover:opacity-100 touch:opacity-100">
+                    <IconButton label={t.removeFromHistory} title="" size="sm" variant="danger" onClick={() => p.onDeleteHistory(h.id)} className={cn(ROW_BTN, "me-1")}>
                       <Close size={13} aria-hidden="true" />
-                    </button>
+                    </IconButton>
                   </li>
                 ))}
               </ul>

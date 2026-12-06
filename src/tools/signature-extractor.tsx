@@ -193,7 +193,7 @@ export default function SignatureExtractor({ t, c }: ToolProps) {
       </Controls>
       <Controls>
         <Field label={t.color}>
-          <Segmented
+          <Segmented size="field"
             value={mode}
             onChange={setMode}
             label={t.color}

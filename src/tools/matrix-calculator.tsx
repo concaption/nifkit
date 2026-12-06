@@ -341,9 +341,7 @@ export default function MatrixCalculator({ t, c }: ToolProps) {
       </div>
 
       {res.error && (
-        <Panel>
-          <ErrorText msg={res.error} />
-        </Panel>
+        <ErrorText variant="panel" msg={res.error} />
       )}
       {!res.error && (
         <Panel className="space-y-4" aria-live="polite">

@@ -2,7 +2,9 @@
 // Find and replace over the document's linear text. Matches are painted with the CSS Custom Highlight API
 // (no DOM changes), so the document and its undo history stay untouched until a replace.
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ChevronUp, Close } from "@/components/icons";
+import { ChevronDown, ChevronUp } from "@/components/icons";
+import { Button } from "@/components/ui/Button";
+import { CloseButton, IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils";
 import { fmt } from "../kit";
 import type { Engine } from "./engine";
@@ -19,6 +21,9 @@ export function clearFindHighlights() {
   h?.delete("wd-find");
   h?.delete("wd-find-cur");
 }
+
+/** Icon buttons in the find bar match its 32 px fields (40 on touch). */
+const BAR_BTN = "h-8 w-8 text-text-secondary touch:h-10 touch:w-10";
 
 export function FindBar({ t, eng, ver, replace, onClose, reveal, seed }: { t: T; eng: Engine; ver: number; replace: boolean; onClose: () => void; reveal: (r: Range) => void; seed: string }) {
   const [q, setQ] = useState(seed);
@@ -95,16 +100,9 @@ export function FindBar({ t, eng, ver, replace, onClose, reveal, seed }: { t: T;
   };
 
   const opt = (on: boolean, set: (b: boolean) => void, label: string, glyph: string) => (
-    <button
-      type="button"
-      aria-pressed={on}
-      title={label}
-      aria-label={label}
-      onClick={() => set(!on)}
-      className={cn("grid h-8 min-w-8 place-items-center rounded-lg px-1.5 font-mono text-xs text-text-secondary hover:bg-surface-section touch:h-10", on && "bg-brand-primary-light text-brand-primary")}
-    >
+    <IconButton label={label} size="sm" active={on} onClick={() => set(!on)} className={cn(BAR_BTN, "w-auto min-w-8 px-1.5 font-mono text-xs touch:w-auto touch:min-w-10", on && "bg-brand-primary-light text-brand-primary hover:bg-brand-primary-light hover:text-brand-primary")}>
       {glyph}
-    </button>
+    </IconButton>
   );
   const field = "h-8 min-w-0 flex-1 rounded-lg border border-border bg-surface-card px-2.5 text-sm text-text-primary outline-none focus:border-brand-primary focus:shadow-focus touch:h-10";
   const count = q ? (badRx ? t.badRegex : matches.length ? fmt(t.matchOf, { i: idx + 1, n: matches.length }) : t.noMatches) : "";
@@ -123,9 +121,9 @@ export function FindBar({ t, eng, ver, replace, onClose, reveal, seed }: { t: T;
       }}
     >
       <div className="flex flex-wrap items-center gap-1">
-        <button type="button" aria-label={t.toggleReplace} title={t.toggleReplace} aria-expanded={showRepl} onClick={() => setShowRepl(!showRepl)} className="grid h-8 w-6 place-items-center rounded text-text-tertiary hover:text-text-primary">
+        <IconButton label={t.toggleReplace} size="sm" aria-expanded={showRepl} onClick={() => setShowRepl(!showRepl)} className="h-8 w-6 rounded-md touch:w-8 [&_svg]:h-3.5 [&_svg]:w-3.5">
           <ChevronDown size={14} className={cn("transition-transform", !showRepl && "-rotate-90 rtl:rotate-90")} aria-hidden="true" />
-        </button>
+        </IconButton>
         <input
           ref={input}
           className={cn(field, "max-w-80", badRx && "border-semantic-error")}
@@ -146,15 +144,13 @@ export function FindBar({ t, eng, ver, replace, onClose, reveal, seed }: { t: T;
         {opt(cs, setCs, t.matchCase, "Aa")}
         {opt(ww, setWw, t.wholeWord, "ab")}
         {opt(rx, setRx, t.useRegex, ".*")}
-        <button type="button" aria-label={t.prevMatch} title={t.prevMatch} onClick={() => go(-1)} className="grid h-8 w-8 place-items-center rounded-lg text-text-secondary hover:bg-surface-section">
+        <IconButton label={t.prevMatch} size="sm" onClick={() => go(-1)} className={BAR_BTN}>
           <ChevronUp size={16} aria-hidden="true" />
-        </button>
-        <button type="button" aria-label={t.nextMatch} title={t.nextMatch} onClick={() => go(1)} className="grid h-8 w-8 place-items-center rounded-lg text-text-secondary hover:bg-surface-section">
+        </IconButton>
+        <IconButton label={t.nextMatch} size="sm" onClick={() => go(1)} className={BAR_BTN}>
           <ChevronDown size={16} aria-hidden="true" />
-        </button>
-        <button type="button" aria-label={t.close} title={t.close} onClick={close} className="ms-auto grid h-8 w-8 place-items-center rounded-lg text-text-secondary hover:bg-surface-section">
-          <Close size={16} aria-hidden="true" />
-        </button>
+        </IconButton>
+        <CloseButton label={t.close} size="sm" onClick={close} className={cn(BAR_BTN, "ms-auto")} />
       </div>
       {showRepl && (
         <div className="flex flex-wrap items-center gap-1 ps-7">
@@ -172,12 +168,12 @@ export function FindBar({ t, eng, ver, replace, onClose, reveal, seed }: { t: T;
               }
             }}
           />
-          <button type="button" onClick={replaceOne} disabled={!matches.length} className="h-8 rounded-lg border border-border px-2.5 text-sm text-text-primary hover:bg-surface-section disabled:opacity-40">
+          <Button type="button" variant="secondary" size="sm" onClick={replaceOne} disabled={!matches.length}>
             {t.replace}
-          </button>
-          <button type="button" onClick={replaceAll} disabled={!matches.length} className="h-8 rounded-lg border border-border px-2.5 text-sm text-text-primary hover:bg-surface-section disabled:opacity-40">
+          </Button>
+          <Button type="button" variant="secondary" size="sm" onClick={replaceAll} disabled={!matches.length}>
             {t.replaceAll}
-          </button>
+          </Button>
           {rx && <span className="text-xs text-text-tertiary">{t.regexHint}</span>}
           {msg && (
             <span className="text-xs text-text-secondary" aria-live="polite">

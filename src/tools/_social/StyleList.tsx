@@ -60,7 +60,7 @@ export default function StyleList({ t, c, styles, combo = false, search = false,
 
       <ul className={rows.length > 6 ? "grid gap-2 lg:grid-cols-2" : "space-y-2"}>
         {rows.map((r) => (
-          <li key={r.id} className="flex min-w-0 items-center gap-3 rounded-2xl border border-border bg-surface-card px-4 py-3 shadow-xs">
+          <li key={r.id} className="flex min-w-0 items-center gap-3 panel py-3">
             <div className="min-w-0 flex-1">
               <p className="text-xs font-medium text-text-tertiary">{r.label}</p>
               <p className="mt-0.5 whitespace-pre-wrap break-words text-lg leading-snug text-text-primary" dir="auto">

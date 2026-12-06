@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { nf, parseNum, plain } from "./_finance/num";
-import { DataTable, Headline, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, Num } from "./_finance/ui";
 import { CurrencySelect, Note, currencySymbol, useCurrency } from "./_finance-2/money";
 
 export default function RentAffordabilityCalculator({ t, c }: ToolProps) {
@@ -42,7 +42,7 @@ export default function RentAffordabilityCalculator({ t, c }: ToolProps) {
         <CurrencySelect label={t.currency} value={cur.code} onChange={cur.setCode} />
         <Num label={t.income} value={income} onChange={setIncome} prefix={sym} hint={t.incomeHint} />
         <Field label={t.per}>
-          <Segmented value={period} onChange={setPeriod} label={t.per} options={[{ value: "year", label: t.year }, { value: "month", label: t.month }]} />
+          <Segmented size="field" value={period} onChange={setPeriod} label={t.per} options={[{ value: "year", label: t.year }, { value: "month", label: t.month }]} />
         </Field>
         <Num label={t.net} value={net} onChange={setNet} prefix={sym} hint={t.netHint} />
         <Num label={t.debts} value={debts} onChange={setDebts} prefix={sym} hint={t.debtsHint} />
@@ -53,7 +53,7 @@ export default function RentAffordabilityCalculator({ t, c }: ToolProps) {
       {r ? (
         <>
           <Headline label={t.rec} value={cur.m(r.rec)} sub={fmt(t.recSub, { v: cur.m(r.max) })} copy={plain(r.rec)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.grossMonth} value={cur.m(r.gm)} />
             <Stat label={t.yearRent} value={cur.m(r.rec * 12)} hint={t.yearRentHint} />
           </Stats>

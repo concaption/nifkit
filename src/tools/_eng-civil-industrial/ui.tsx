@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils";
 import { fmtEng } from "../eng-plot";
+import { DataTable } from "../kit";
 
 /** Parse a user-typed number: "1,5" -> 1.5, "2x10^3" -> 2000, blanks -> null. */
 export function parseNum(s: string): number | null {
@@ -90,7 +91,7 @@ export function Working({ title, lines }: { title: ReactNode; lines: string[] })
     <div className="panel space-y-2">
       <h3 className="text-sm font-semibold text-text-primary">{title}</h3>
       <div className="overflow-x-auto rounded-xl bg-surface-section p-3" dir="ltr">
-        <ul className="space-y-1.5 font-mono text-[12.5px] leading-5 text-text-primary">
+        <ul className="space-y-1.5 font-mono text-[13px] leading-5 text-text-primary">
           {lines.map((l, i) => (
             <li key={i} className={cn("whitespace-pre", l.startsWith("#") && "pt-1 font-sans font-semibold text-text-secondary")}>
               {l.startsWith("#") ? l.slice(1).trim() : l}
@@ -105,7 +106,7 @@ export function Working({ title, lines }: { title: ReactNode; lines: string[] })
 /** Note that results depend on a design code or standard, or are typical values. */
 export function CodeNote({ children }: { children: ReactNode }) {
   return (
-    <p className="flex items-start gap-2 rounded-xl border border-border bg-surface-section p-3 text-xs text-text-secondary">
+    <p className="flex items-start gap-2 subpanel text-xs text-text-secondary">
       <Info size={14} aria-hidden="true" className="mt-0.5 shrink-0" />
       <span>{children}</span>
     </p>
@@ -122,33 +123,18 @@ export const fx = (v: number, d = 3) => {
   return /^-0\.?0*$/.test(s) ? s.slice(1) : s;
 };
 
-/** Small table used for result listings. `highlight` marks rows (e.g. critical activities, violations). */
+/** Small inset table used for result listings. `highlight` marks rows (e.g. critical activities, violations). Kit DataTable. */
 export function ResultTable({ head, rows, className, highlight }: { head: ReactNode[]; rows: ReactNode[][]; className?: string; highlight?: boolean[] }) {
   return (
-    <div className={cn("overflow-x-auto rounded-xl border border-border", className)}>
-      <table className="w-full text-sm tabular-nums">
-        <thead className="bg-surface-section text-xs text-text-secondary">
-          <tr>
-            {head.map((h, i) => (
-              <th key={i} className="px-3 py-2 text-start font-medium whitespace-nowrap">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className={cn("border-t border-border", highlight?.[i] && "bg-brand-primary-light")}>
-              {r.map((cell, j) => (
-                <td key={j} className="px-3 py-1.5 text-start whitespace-nowrap text-text-primary" dir={j > 0 ? "ltr" : "auto"}>
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <DataTable
+      framed={false}
+      dense
+      maxHeight={null}
+      className={cn("overflow-hidden rounded-xl border border-border", className)}
+      columns={head.map((h, i) => (i === 0 ? { header: h } : { header: h, numeric: true, align: "start" as const }))}
+      rows={rows}
+      rowClassName={highlight ? (_, i) => (highlight[i] ? "bg-brand-primary-light" : undefined) : undefined}
+    />
   );
 }
 

@@ -5,7 +5,7 @@ import { Check, Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./
 import { type C, cabs, carg, cinv, cpolar, cscale, cx, deg, fmtC, fmtNum, fmtSI, rad } from "./_eng-electrical/num";
 import { gammaOf, lMatch, stubMatch, zOfGamma } from "./_eng-electrical/circuits";
 import { ACC, INK, SUB } from "./_eng-electrical/draw";
-import { Headline, Note, Qty, Table, U, Working, qv, statFit } from "./_eng-electrical/ui";
+import { Headline, Note, Qty, Table, U, Working, qv } from "./_eng-electrical/ui";
 
 const S = 500,
   CEN = 250,
@@ -193,7 +193,7 @@ export default function SmithChart({ t, c }: ToolProps) {
       {ok ? (
         <>
           <Headline label="Γ" value={`${fmtNum(m, 4)} ∠ ${deg(carg(G)).toFixed(2)}°`} sub={`ZL = ${fmtC(Z, "Ω")} · z = ${fmtC(zn)}`} copy={`${G.re} ${G.im >= 0 ? "+" : "-"} j${Math.abs(G.im)}`} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label="VSWR" value={Number.isFinite(vswr) ? fmtNum(vswr, 4) : "∞"} />
             <Stat label={t.returnLoss} value={Number.isFinite(rl) ? `${rl.toFixed(2)} dB` : "∞"} />
             <Stat label={t.mismatch} value={Number.isFinite(ml) ? `${ml.toFixed(3)} dB` : "∞"} hint={fmt(t.delivered, { p: ((1 - m * m) * 100).toFixed(1) })} />

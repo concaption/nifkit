@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { Wand2 } from "@/components/icons";
-import { Check, Controls, CopyButton, DownloadButton, ErrorText, FileDrop, MoreOptions, Panel, Segmented, Stat, Stats, baseName, formatBytes, type ToolProps } from "./kit";
+import { baseName, Check, ChipGroup, Controls, CopyButton, DownloadButton, ErrorText, FileDrop, formatBytes, MoreOptions, Panel, Segmented, Stat, Stats, type ToolProps } from "./kit";
 import { CHECKER, Sl, imagePixels, loadImage, useObjectUrl } from "./_frontend/ui";
 import type { TraceJob, TraceResult } from "./_frontend/trace.worker";
 
@@ -128,14 +128,7 @@ export default function PngToSvg({ t, c }: ToolProps) {
       {img && (
         <>
           <Panel>
-            <span className="label">{t.presets}</span>
-            <div className="flex flex-wrap gap-1.5">
-              {Object.keys(PRESETS).map((k) => (
-                <button key={k} type="button" aria-pressed={preset === k} onClick={() => (setPreset(k), setP(PRESETS[k]))} className={`rounded-lg border px-2.5 py-1 text-[13px] font-medium ${preset === k ? "border-brand-primary bg-brand-primary-light text-brand-primary" : "border-border text-text-secondary hover:border-border-hover"}`}>
-                  {t[k]}
-                </button>
-              ))}
-            </div>
+            <ChipGroup label={t.presets} showLabel value={preset} onChange={(k) => (setPreset(k), setP(PRESETS[k]))} options={Object.keys(PRESETS).map((k) => ({ value: k, label: t[k] }))} />
           </Panel>
           <Controls>
             <Segmented label={t.mode} showLabel value={p.mode} onChange={(mode) => (setP({ ...p, mode }), setPreset(""))} options={[{ value: "color", label: t.color }, { value: "gray", label: t.gray }, { value: "bw", label: t.bw }]} />

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
 import { Spinner } from "@/components/ui/Spinner";
-import { Check, Controls, copyText, fmt, type ToolProps } from "./kit";
+import { Check, Controls, copyText, EmptyState, fmt, type ToolProps } from "./kit";
 
 type Ent = { names: string[]; cps: number[]; cat: string; uname: string; h4: boolean; ch: string };
 type Kind = "named" | "dec" | "hex" | "char" | "css" | "js";
@@ -109,7 +109,7 @@ export default function HtmlEntityReference({ t, c }: ToolProps) {
               const f = forms(e);
               const visible = e.cps[0] > 32 && e.cps[0] !== 0x7f && !(e.cps[0] >= 0x2000 && e.cps[0] <= 0x200f) && e.cps[0] !== 0xa0 && e.cps[0] !== 0xad;
               return (
-                <div key={f.hex} className="flex min-w-0 gap-3 rounded-xl border border-border bg-surface-card p-3 shadow-xs">
+                <div key={f.hex} className="flex min-w-0 gap-3 panel p-3">
                   <button
                     type="button"
                     onClick={() => copy(e.ch)}
@@ -147,7 +147,7 @@ export default function HtmlEntityReference({ t, c }: ToolProps) {
               </Button>
             </div>
           )}
-          {rows.length === 0 && <p className="py-6 text-center text-sm text-text-tertiary">{t.none}</p>}
+          {rows.length === 0 && <EmptyState title={t.none} compact bare />}
           <p className="text-xs text-text-tertiary">{t.legend}</p>
         </>
       )}

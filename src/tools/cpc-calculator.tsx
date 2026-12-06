@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Controls, Stat, Stats, type ToolProps } from "./kit";
 import { money, nf, parseNum } from "./_business/num";
-import { Num, statFit } from "./_business/ui";
+import { Num } from "./_business/ui";
 import { Solver, fmtInt } from "./_business/Solver";
 
 export default function CpcCalculator({ t, c }: ToolProps) {
@@ -29,7 +29,7 @@ export default function CpcCalculator({ t, c }: ToolProps) {
         }}
         extra={(v) =>
           I > 0 || K > 0 ? (
-            <Stats className={statFit}>
+            <Stats>
               {I > 0 && <Stat label={t.ctr} value={`${nf((v.clicks / I) * 100, 2)}%`} />}
               {I > 0 && <Stat label={t.cpm} value={money((v.cost / I) * 1000)} />}
               {K > 0 && <Stat label={t.cpa} value={money(v.cost / K)} />}

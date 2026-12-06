@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
 import { cn } from "@/lib/utils";
-import { baseName, FileDrop, fmt, type ToolProps } from "./kit";
+import { baseName, ErrorText, FileDrop, fmt, type ToolProps } from "./kit";
 import { PngActions, Sl, canvasBlob, fileImage } from "./_creator/ui";
 import { SANS, rr } from "./_creator/draw";
 
@@ -415,11 +415,7 @@ export default function ScreenshotAnnotator({ t, c }: ToolProps) {
     <div className="space-y-4">
       <div>
         <FileDrop c={c} accept="image/*" onFiles={(f) => load(f[0])} hint={t.dropHint} compact />
-        {err && (
-          <p role="alert" className="mt-2 text-sm text-semantic-error">
-            {err}
-          </p>
-        )}
+        <ErrorText msg={err} />
       </div>
       <div className="panel space-y-3">
         <div className="flex flex-wrap items-center gap-1.5" role="toolbar" aria-label={t.tools}>

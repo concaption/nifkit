@@ -114,7 +114,7 @@ export default function ColorExtractor({ t, c }: ToolProps) {
                 />
                 {hover && (
                   <div className="pointer-events-none absolute end-2 top-2 flex items-center gap-2 rounded-lg border border-border bg-surface-card px-2 py-1 font-mono text-xs shadow-card" dir="ltr">
-                    <span className="h-4 w-4 rounded border border-border" style={{ background: hex(hover) }} />
+                    <span className="h-4 w-4 rounded-sm border border-border" style={{ background: hex(hover) }} />
                     {show(hover, f)}
                   </div>
                 )}

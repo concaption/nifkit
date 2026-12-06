@@ -10,7 +10,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { cn } from "@/lib/utils";
-import { CopyButton, Segmented, copyText, fmt, type ToolProps } from "./kit";
+import { CopyButton, DataTable, Segmented, copyText, fmt, type ToolProps } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Group, SettingsPanel, Toggle } from "./_pdf-3/ui";
 import { analyze, fmtNum, type Kind } from "./_graph/math";
@@ -472,7 +472,7 @@ export default function GraphingCalculator({ t, c }: ToolProps) {
                   <div key={i} className="pointer-events-none absolute" style={{ left: q.X, top: q.Y }}>
                     <span className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow" style={{ background: q.color }} />
                     <span
-                      className={cn("absolute whitespace-nowrap rounded-md bg-surface-elevated px-2 py-1 font-mono text-xs text-text-primary shadow-md ring-1 ring-border", left ? "right-2" : "left-2", up ? "bottom-2" : "top-2")}
+                      className={cn("absolute whitespace-nowrap rounded-md bg-surface-elevated px-2 py-1 font-mono text-xs text-text-primary shadow-md ring-1 ring-border", left ? "end-2" : "start-2", up ? "bottom-2" : "top-2")}
                     >
                       {q.kind && <span className="me-1.5 font-sans text-text-tertiary">{poiName(q.kind)}</span>}
                       {`(${fmtNum(q.x, 5)}, ${fmtNum(q.y, 5)})`}
@@ -510,7 +510,7 @@ export default function GraphingCalculator({ t, c }: ToolProps) {
         </div>
 
         {tableRow && table && (
-          <section aria-label={t.table} className="rounded-xl border border-border">
+          <section aria-label={t.table} className="panel overflow-hidden p-0">
             <div className="flex flex-wrap items-center gap-2 border-b border-border bg-surface-section px-3 py-2 text-sm">
               <span className="size-2.5 rounded-full" style={{ background: tableRow.color }} aria-hidden="true" />
               <span dir="ltr" className="min-w-0 flex-1 truncate font-mono text-text-primary">
@@ -518,40 +518,38 @@ export default function GraphingCalculator({ t, c }: ToolProps) {
               </span>
               <label className="flex items-center gap-1 text-xs text-text-secondary">
                 {t.tableStart}
-                <input dir="ltr" value={tStart} onChange={(e) => setTStart(e.target.value)} inputMode="decimal" className="w-16 rounded-md border border-border bg-surface-card px-2 py-1 font-mono text-text-primary" />
+                <input dir="ltr" value={tStart} onChange={(e) => setTStart(e.target.value)} inputMode="decimal" className="h-8 w-16 rounded-lg border border-border bg-surface-card px-2 font-mono text-text-primary shadow-xs focus:border-brand-primary focus:shadow-focus focus:outline-none touch:h-10" />
               </label>
               <label className="flex items-center gap-1 text-xs text-text-secondary">
                 {t.tableStep}
-                <input dir="ltr" value={tStep} onChange={(e) => setTStep(e.target.value)} inputMode="decimal" className="w-14 rounded-md border border-border bg-surface-card px-2 py-1 font-mono text-text-primary" />
+                <input dir="ltr" value={tStep} onChange={(e) => setTStep(e.target.value)} inputMode="decimal" className="h-8 w-14 rounded-lg border border-border bg-surface-card px-2 font-mono text-text-primary shadow-xs focus:border-brand-primary focus:shadow-focus focus:outline-none touch:h-10" />
               </label>
               <CopyButton text={["x,y", ...table.map((r) => `${r.x},${Number.isFinite(r.y) ? r.y : ""}`)].join("\n")} c={c} variant="ghost" />
               <IconButton label={t.closeTable} size="sm" onClick={() => upd(tableRow.id, { table: false })}>
                 <Close />
               </IconButton>
             </div>
-            <table dir="ltr" className="w-full font-mono text-sm">
-              <thead>
-                <tr className="text-text-tertiary">
-                  <th className="px-3 py-1.5 text-start font-medium">x</th>
-                  <th className="px-3 py-1.5 text-start font-medium">y</th>
-                </tr>
-              </thead>
-              <tbody>
-                {table.map((r) => (
-                  <tr key={r.x} className="border-t border-border/60">
-                    <td className="px-3 py-1 tabular-nums">{fmtNum(r.x, 6)}</td>
-                    <td className="px-3 py-1 tabular-nums">{fmtNum(r.y, 6)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div dir="ltr">
+              <DataTable
+                framed={false}
+                dense
+                maxHeight={null}
+                caption={t.table}
+                columns={[
+                  { header: "x", mono: true, align: "start", render: (r: { x: number; y: number }) => fmtNum(r.x, 6) },
+                  { header: "y", mono: true, align: "start", render: (r: { x: number; y: number }) => fmtNum(r.y, 6) },
+                ]}
+                rows={table}
+                rowKey={(r) => r.x}
+              />
+            </div>
           </section>
         )}
       </div>
 
       {/* expressions + settings */}
       <div className="min-w-0 space-y-4 lg:order-1">
-        <section aria-label={t.expressions} className="overflow-hidden rounded-xl border border-border">
+        <section aria-label={t.expressions} className="panel overflow-hidden p-0">
           <div className="flex items-center gap-2 border-b border-border bg-surface-section px-2 py-1.5">
             <IconButton label={t.addRow} size="sm" onClick={() => insertAfter(rows[rows.length - 1]?.id ?? 0)}>
               <Plus />
@@ -695,7 +693,7 @@ export default function GraphingCalculator({ t, c }: ToolProps) {
                         >
                           {playing.has(r.id) ? <Pause /> : <Play />}
                         </IconButton>
-                        <input dir="ltr" aria-label={t.sliderMin} value={r.min} onChange={(e) => Number.isFinite(Number(e.target.value)) && upd(r.id, { min: Number(e.target.value) })} inputMode="decimal" className="w-12 rounded border border-border bg-surface-card px-1 py-0.5 text-center font-mono text-xs" />
+                        <input dir="ltr" aria-label={t.sliderMin} value={r.min} onChange={(e) => Number.isFinite(Number(e.target.value)) && upd(r.id, { min: Number(e.target.value) })} inputMode="decimal" className="w-12 rounded-md border border-border bg-surface-card px-1 py-0.5 text-center font-mono text-xs" />
                         <div dir="ltr" className="min-w-0 flex-1">
                           <Slider
                             value={Math.min(r.max, Math.max(r.min, k.value))}
@@ -707,7 +705,7 @@ export default function GraphingCalculator({ t, c }: ToolProps) {
                             onChange={(v) => upd(r.id, { text: `${k.name} = ${roundTo(v, r.step)}` })}
                           />
                         </div>
-                        <input dir="ltr" aria-label={t.sliderMax} value={r.max} onChange={(e) => Number.isFinite(Number(e.target.value)) && upd(r.id, { max: Number(e.target.value) })} inputMode="decimal" className="w-12 rounded border border-border bg-surface-card px-1 py-0.5 text-center font-mono text-xs" />
+                        <input dir="ltr" aria-label={t.sliderMax} value={r.max} onChange={(e) => Number.isFinite(Number(e.target.value)) && upd(r.id, { max: Number(e.target.value) })} inputMode="decimal" className="w-12 rounded-md border border-border bg-surface-card px-1 py-0.5 text-center font-mono text-xs" />
                       </div>
                     )}
 
@@ -730,9 +728,9 @@ export default function GraphingCalculator({ t, c }: ToolProps) {
                         {k.kind !== "point" && <Segmented value={r.style} onChange={(v) => upd(r.id, { style: v })} label={t.lineStyle} options={[{ value: "solid", label: t.solid }, { value: "dash", label: t.dashed }, { value: "dot", label: t.dotted }]} />}
                         {(k.kind === "polar" || k.kind === "param") && (
                           <div dir="ltr" className="flex items-center gap-1.5 font-mono">
-                            <input aria-label={t.rangeFrom} defaultValue={fmtNum(r.tmin, 6)} onBlur={(e) => upd(r.id, { tmin: evalNum(e.target.value) ?? r.tmin })} className="w-20 rounded border border-border bg-surface-card px-1.5 py-1" />
+                            <input aria-label={t.rangeFrom} defaultValue={fmtNum(r.tmin, 6)} onBlur={(e) => upd(r.id, { tmin: evalNum(e.target.value) ?? r.tmin })} className="w-20 rounded-md border border-border bg-surface-card px-1.5 py-1" />
                             <span>≤ {k.kind === "polar" ? "θ" : "t"} ≤</span>
-                            <input aria-label={t.rangeTo} defaultValue={fmtNum(r.tmax, 6)} onBlur={(e) => upd(r.id, { tmax: evalNum(e.target.value) ?? r.tmax })} className="w-20 rounded border border-border bg-surface-card px-1.5 py-1" />
+                            <input aria-label={t.rangeTo} defaultValue={fmtNum(r.tmax, 6)} onBlur={(e) => upd(r.id, { tmax: evalNum(e.target.value) ?? r.tmax })} className="w-20 rounded-md border border-border bg-surface-card px-1.5 py-1" />
                           </div>
                         )}
                         {(k.kind === "fx" || k.kind === "fndef") && (

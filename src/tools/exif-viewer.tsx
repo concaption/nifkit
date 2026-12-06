@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { cn } from "@/lib/utils";
 import { samplePhoto } from "./_security/sample";
-import { baseName, DownloadButton, FileDrop, fmt, formatBytes, type ToolProps } from "./kit";
+import { baseName, Disclosure, DownloadButton, ErrorText, FileDrop, fmt, formatBytes, type ToolProps } from "./kit";
 import { readMeta, type Meta } from "./_security/meta";
 import { pretty } from "./_security/exif-format";
 import { fileBitmap } from "./kit-image";
@@ -86,7 +86,7 @@ export default function ExifViewer({ t, c }: ToolProps) {
     return (
       <div className="space-y-4">
         <FileDrop accept={ACCEPT} onFiles={take} c={c} hint={t.dropHint} sample={async () => [await samplePhoto()]} sampleLabel={t.trySample} />
-        {err && <p className="text-sm text-semantic-error">{err}</p>}
+        <ErrorText msg={err} className="mt-0" />
       </div>
     );
 
@@ -180,12 +180,11 @@ export default function ExifViewer({ t, c }: ToolProps) {
           ))
         )}
         {info.meta.xmp && (
-          <details>
-            <summary className="cursor-pointer text-sm font-medium text-text-primary">XMP</summary>
+          <Disclosure summary="XMP">
             <pre className="max-h-80 overflow-auto rounded-xl border border-border bg-surface-section p-3 font-mono text-xs text-text-primary" dir="ltr">
               {info.meta.xmp}
             </pre>
-          </details>
+          </Disclosure>
         )}
       </div>
       <p className="text-xs text-text-tertiary">{t.note}</p>

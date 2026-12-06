@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
-import { Controls, Panel, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, Panel, Segmented, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { Plot, fmtEng } from "./eng-plot";
 import { type Col, CodeNote, NumIn, ResultTable, type Row, RowsEditor, Working, mkRows, num } from "./_eng-civil-industrial/ui";
 import { type Beam, type PointLoad, type Qty, envelope, ilArea, ilPoints, ordinate, trainExtreme, udlExtreme } from "./_eng-civil-industrial/influence";
@@ -148,7 +148,7 @@ export default function InfluenceLineDiagram({ t }: ToolProps) {
             <NumIn label={t.supportA} value={xA} onChange={setXA} unit="m" min={0} />
             <NumIn label={t.supportB} value={xB} onChange={setXB} unit="m" min={0} />
           </div>
-          {!valid && <p className="text-sm text-semantic-error">{t.errGeometry}</p>}
+          {!valid && <ErrorText className="mt-0" msg={t.errGeometry} />}
           <h3 className="pt-1 text-sm font-semibold text-text-primary">{t.udl}</h3>
           <div className="grid grid-cols-2 gap-3">
             <NumIn label="w" value={w} onChange={setW} unit="kN/m" />

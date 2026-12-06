@@ -126,7 +126,7 @@ export default function WordUnscrambler({ t, c }: ToolProps) {
                 {list.slice(0, 400).map((w) => (
                   <span key={w} className="rounded-lg border border-border bg-surface-section px-2 py-1 font-mono text-sm text-text-primary">
                     {w}
-                    {sort === "score" && <sub className="ms-1 text-[10px] text-text-tertiary">{scrabbleScore(w, r.rack)}</sub>}
+                    {sort === "score" && <sub className="ms-1 text-[11px] text-text-tertiary">{scrabbleScore(w, r.rack)}</sub>}
                   </span>
                 ))}
                 {list.length > 400 && <span className="px-2 py-1 text-sm text-text-tertiary">{fmt(t.more, { n: (list.length - 400).toLocaleString() })}</span>}

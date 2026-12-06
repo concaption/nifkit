@@ -13,7 +13,7 @@ export function BodyInputs({ t, units, setUnits, cm, setCm, kg, setKg }: { t: Re
   return (
     <>
       <Field label={t.units} className="w-full sm:w-auto">
-        <Segmented
+        <Segmented size="field"
           value={units}
           onChange={setUnits}
           label={t.units}

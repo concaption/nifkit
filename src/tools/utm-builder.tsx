@@ -148,7 +148,7 @@ export default function UtmBuilder({ t, c }: ToolProps) {
             </span>
           </div>
         </div>
-        <p className="break-all rounded-xl border border-border bg-surface-section p-3 font-mono text-[13px] leading-5 text-text-primary" dir="ltr">
+        <p className="break-all subpanel font-mono text-[13px] leading-5 text-text-primary" dir="ltr">
           {out || <span className="text-text-tertiary">{t.empty}</span>}
         </p>
       </Panel>

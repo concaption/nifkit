@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Select } from "@/components/ui/Select";
-import { Controls, type ToolProps } from "./kit";
+import { Controls, type ToolProps, ErrorText } from "./kit";
 import { DataTable, Headline, Num } from "./_utilities/ui";
 import { sig } from "./_utilities/num";
 import { AREA, LEN, shapeArea, type AreaShape } from "./_home-life/calc";
@@ -48,16 +48,16 @@ export default function AreaCalculator({ t, c }: ToolProps) {
         ))}
       </Controls>
       {!ok ? (
-        <p className="text-sm text-semantic-error">{shape === "heron" ? t.badTriangle : shape === "annulus" ? t.badAnnulus : t.invalid}</p>
+        <ErrorText variant="panel" msg={shape === "heron" ? t.badTriangle : shape === "annulus" ? t.badAnnulus : t.invalid} />
       ) : (
         <>
           <Headline label={t.area} value={`${sig(a, 8)} ${unit}²`} copy={`${sig(a, 8)} ${unit}²`} c={c} />
           <div className="panel space-y-1 text-sm text-text-secondary">
             <p className="font-medium text-text-primary">{t.formula}</p>
-            <p dir="ltr" className="font-mono text-[12.5px]">
+            <p dir="ltr" className="font-mono text-[13px]">
               {def.formula}
             </p>
-            <p dir="ltr" className="font-mono text-[12.5px]">
+            <p dir="ltr" className="font-mono text-[13px]">
               {def.f.map((k) => `${k === "angle" ? "θ" : k} = ${v[k]}${scalar(k) ? (k === "angle" ? "°" : "") : " " + unit}`).join(", ")}
             </p>
           </div>

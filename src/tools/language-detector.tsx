@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Search } from "@/components/icons";
-import { Check, Controls, CopyButton, ErrorText, fmt, Panel, Segmented, type ToolProps } from "./kit";
+import { Check, Controls, CopyButton, DataTable, ErrorText, fmt, Panel, Segmented, type ToolProps } from "./kit";
 import { classifyError, isReady, useAiModel } from "./_ai-writing/ai";
 import { AiStatus } from "./_ai-writing/AiStatus";
 import { detectOffline, langName, scriptCounts, type Guess } from "./_ai-writing/detect";
@@ -100,7 +100,7 @@ export default function LanguageDetector({ t, c }: ToolProps) {
 
       {eff === "ai" && ai.state !== "available" && (
         <Button type="button" variant="primary" className="gap-1.5" isLoading={busy} disabled={!text.trim() || busy} onClick={() => detectAi(text, perLine)}>
-          <Search size={16} aria-hidden="true" />
+          <Search size={15} aria-hidden="true" />
           {t.detect}
         </Button>
       )}
@@ -154,33 +154,26 @@ export default function LanguageDetector({ t, c }: ToolProps) {
             <p className="text-sm font-medium text-text-primary">{fmt(t.lines, { n: lines.length })}</p>
             <CopyButton text={lineCsv} c={c} />
           </div>
-          <div className="max-h-96 overflow-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border text-start text-xs text-text-secondary">
-                  <th className="py-1.5 pe-3 text-start font-medium">{t.language}</th>
-                  <th className="py-1.5 pe-3 text-start font-medium">%</th>
-                  <th className="py-1.5 text-start font-medium">{t.line}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {lines.map((l, i) => {
-                  const g = lineRes[i]?.[0];
-                  return (
-                    <tr key={i} className="border-b border-border last:border-0">
-                      <td className="whitespace-nowrap py-1.5 pe-3 text-text-primary">{g ? langName(g.lang) : "?"}</td>
-                      <td className="py-1.5 pe-3 tabular-nums text-text-secondary" dir="ltr">
-                        {g ? Math.round(g.confidence * 100) : 0}
-                      </td>
-                      <td className="max-w-0 truncate py-1.5 text-text-primary" dir="auto" title={l}>
-                        {l}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            framed={false}
+            dense
+            maxHeight="24rem"
+            rows={lines.map((l, i) => ({ l, g: lineRes[i]?.[0] }))}
+            columns={[
+              { key: "lang", header: t.language, render: (r) => (r.g ? langName(r.g.lang) : "?") },
+              { key: "pct", header: "%", numeric: true, align: "start", className: "text-text-secondary", render: (r) => (r.g ? Math.round(r.g.confidence * 100) : 0) },
+              {
+                key: "line",
+                header: t.line,
+                className: "w-full max-w-0 truncate",
+                render: (r) => (
+                  <span dir="auto" title={r.l}>
+                    {r.l}
+                  </span>
+                ),
+              },
+            ]}
+          />
         </Panel>
       )}
     </div>

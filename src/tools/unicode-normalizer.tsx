@@ -1,6 +1,6 @@
 "use client";
 import { useDeferredValue, useMemo, useState } from "react";
-import { Controls, Panel, Segmented, fmt, type ToolProps } from "./kit";
+import { Controls, DataTable, Panel, Segmented, fmt, type ToolProps } from "./kit";
 import { cps, normalizationChanges, type NormForm } from "./_text-3/logic";
 import { TwoPane } from "./_text-3/ui";
 import { MiniStats } from "./_text/MiniStats";
@@ -36,32 +36,36 @@ export default function UnicodeNormalizer({ t, c }: ToolProps) {
       <Panel className="min-w-0">
         <h2 className="text-sm font-medium text-text-primary">{fmt(t.diffTitle, { form })}</h2>
         {r.changes.length ? (
-          <div className="mt-2 max-h-96 overflow-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border text-start text-xs text-text-secondary">
-                  <th className="py-1.5 pe-3 text-start font-medium">{t.before}</th>
-                  <th className="py-1.5 pe-3 text-start font-medium">{t.after}</th>
-                  <th className="py-1.5 text-end font-medium">{t.times}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {r.changes.slice(0, 500).map((x, i) => (
-                  <tr key={i} className="border-b border-border last:border-0">
-                    <td className="py-1.5 pe-3 align-top">
-                      <span className="text-base text-text-primary">{x.from}</span>
-                      <span dir="ltr" className="block font-mono text-xs text-text-tertiary">{cps(x.from)}</span>
-                    </td>
-                    <td className="py-1.5 pe-3 align-top">
-                      <span className="text-base text-text-primary">{x.to}</span>
-                      <span dir="ltr" className="block font-mono text-xs text-text-tertiary">{cps(x.to)}</span>
-                    </td>
-                    <td className="py-1.5 text-end align-top tabular-nums text-text-secondary">{x.count}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            framed={false}
+            dense
+            maxHeight="24rem"
+            className="mt-2"
+            rows={r.changes.slice(0, 500)}
+            columns={[
+              {
+                key: "from",
+                header: t.before,
+                render: (x) => (
+                  <>
+                    <span className="text-base text-text-primary">{x.from}</span>
+                    <span dir="ltr" className="block font-mono text-xs text-text-tertiary">{cps(x.from)}</span>
+                  </>
+                ),
+              },
+              {
+                key: "to",
+                header: t.after,
+                render: (x) => (
+                  <>
+                    <span className="text-base text-text-primary">{x.to}</span>
+                    <span dir="ltr" className="block font-mono text-xs text-text-tertiary">{cps(x.to)}</span>
+                  </>
+                ),
+              },
+              { key: "count", header: t.times, numeric: true, className: "text-text-secondary", render: (x) => x.count },
+            ]}
+          />
         ) : (
           <p className="mt-2 text-sm text-text-tertiary">{t.noChanges}</p>
         )}

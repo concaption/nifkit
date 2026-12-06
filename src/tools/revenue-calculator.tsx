@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { Controls, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { money, nf, parseNum, plain, toCsv } from "./_business/num";
-import { DataTable, Headline, LineChart, Num, statFit } from "./_business/ui";
+import { DataTable, Headline, LineChart, Num } from "./_business/ui";
 
 export default function RevenueCalculator({ t, c }: ToolProps) {
   const [units, setUnits] = useState("120");
@@ -55,7 +55,7 @@ export default function RevenueCalculator({ t, c }: ToolProps) {
       {r ? (
         <>
           <Headline label={t.monthly} value={money(r.monthly)} sub={fmt(t.runRate, { v: money(r.monthly * 12) })} copy={plain(r.monthly)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={fmt(t.totalOver, { n: r.rows.length })} value={money(r.total)} />
             <Stat label={fmt(t.lastMonth, { n: r.rows.length })} value={money(r.last)} />
             <Stat label={t.annualGrowth} value={`${nf(r.annualGrowth * 100, 1)}%`} />

@@ -193,7 +193,7 @@ export default function BatchZip({
             </div>
           )}
           {showPattern && !controls && !more && <MoreOptions c={c}>{patternField}</MoreOptions>}
-          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface-card shadow-xs">
+          <ul className="panel divide-y divide-border overflow-hidden p-0">
             {items.map((i, k) => {
               const pct = i.out ? Math.round((1 - i.out.size / i.file.size) * 100) : 0;
               return (

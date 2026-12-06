@@ -206,7 +206,7 @@ export default function SchoolTimetableGenerator({ t, c }: ToolProps) {
           <input id="tt-title" className="field" value={st.title} placeholder={t.titlePh} onChange={(e) => set({ title: e.target.value })} dir="auto" />
         </Field>
         <Field label={t.week}>
-          <Segmented value={st.week} onChange={(w) => set({ week: w })} label={t.week} options={[{ value: "mon-fri", label: t.monFri }, { value: "mon-sat", label: t.monSat }, { value: "sun-thu", label: t.sunThu }]} />
+          <Segmented size="field" value={st.week} onChange={(w) => set({ week: w })} label={t.week} options={[{ value: "mon-fri", label: t.monFri }, { value: "mon-sat", label: t.monSat }, { value: "sun-thu", label: t.sunThu }]} />
         </Field>
       </Controls>
 

@@ -4,7 +4,7 @@ import { Download, FolderOpen } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { SearchInput } from "@/components/ui/SearchInput";
-import { ErrorText, FileDrop, Panel, download, fmt, formatBytes, type ToolProps } from "./kit";
+import { ErrorText, FileDrop, Panel, download, fmt, formatBytes, type ToolProps, ProgressBar, EmptyState } from "./kit";
 import { mimeOf, type ArcEntry } from "./_files/archive";
 import { ArchivePreview, safeSegments } from "./_files/ArchivePreview";
 import { ARCHIVE_ACCEPT, useArchive } from "./_files/useArchive";
@@ -111,7 +111,7 @@ export default function ZipTool({ t, c }: ToolProps) {
   return (
     <div className="space-y-4">
       <FileDrop c={c} compact={!!arc} accept={ARCHIVE_ACCEPT} onFiles={(f) => onOpen(f[0])} hint={t.dropHint} sample={arc || busy ? undefined : async () => [await sampleZip()]} sampleLabel={t.trySample} />
-      {busy && <Progress value={50} label={c.processing} />}
+      {busy && <ProgressBar value={null} label={c.processing} />}
       <ErrorText msg={err} />
       {arc && file && (
         <>
@@ -169,7 +169,7 @@ export default function ZipTool({ t, c }: ToolProps) {
                         </td>
                         <td className={`${td} max-w-0`}>
                           {/* File name first, folder below: long shared prefixes no longer hide the names. */}
-                          <button type="button" className="block w-full text-start hover:text-brand-primary" dir="auto" title={f.path} onClick={() => setPreview(f)}>
+                          <button type="button" className="block w-full rounded-sm text-start transition-colors hover:text-brand-primary focus-visible:shadow-focus focus-visible:outline-none" dir="auto" title={f.path} onClick={() => setPreview(f)}>
                             <span className="block truncate">{f.path.split("/").pop()}</span>
                             {f.path.includes("/") && <span className="block truncate text-xs text-text-tertiary">{f.path.slice(0, f.path.lastIndexOf("/"))}</span>}
                           </button>
@@ -187,7 +187,7 @@ export default function ZipTool({ t, c }: ToolProps) {
               {preview ? (
                 <ArchivePreview entry={preview} c={c} labels={{ prev: t.prev, next: t.next, goto: t.goto, range: t.range, truncated: t.previewTruncated, failed: t.previewFailed }} />
               ) : (
-                <p className="text-sm text-text-tertiary">{t.pickFile}</p>
+                <EmptyState bare compact title={t.pickFile} />
               )}
             </Panel>
           </div>

@@ -4,7 +4,7 @@ import { Plot } from "./eng-plot";
 import { Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { fmtNum, fmtSI, parseNum } from "./_eng-systems/num";
 import { type DcParams, type DcType, dcAtIa, dcConstant, dcIaForTorque } from "./_eng-systems/machines";
-import { Headline, Note, Qty, Table, Working, statFit } from "./_eng-systems/ui";
+import { Headline, Note, Qty, Table, Working } from "./_eng-systems/ui";
 
 const n = parseNum;
 
@@ -84,7 +84,7 @@ export default function DcMotor({ t, c }: ToolProps) {
       {res ? (
         <>
           <Headline label={t.speed} value={`${fmtNum(res.op.n)} rpm`} sub={fmt(t.speedSub, { t: fmtNum(res.op.tInd), ia: fmtNum(res.op.ia) })} copy={String(res.op.n)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.ea} value={`${fmtNum(res.op.ea)} V`} />
             <Stat label={t.tInd} value={`${fmtNum(res.op.tInd)} N·m`} />
             <Stat label={t.tOut} value={`${fmtNum(res.op.tOut)} N·m`} />

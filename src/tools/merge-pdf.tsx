@@ -72,7 +72,7 @@ export default function MergePdf({ t, c }: ToolProps) {
     <div className="space-y-4">
       <PdfDrop c={c} multiple compact={items.length > 0} hint={items.length ? undefined : t.dropHint} onFiles={add} />
       {items.length > 0 && (
-        <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface-card shadow-xs">
+        <ul className="panel divide-y divide-border overflow-hidden p-0">
           {items.map((it, i) => (
             <li key={it.id} className="space-y-2 p-3">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">

@@ -6,7 +6,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { ErrorText, Field, Panel, download, fmt, type ToolProps, MoreOptions } from "./kit";
+import { ColorField, ErrorText, Field, Panel, download, fmt, type ToolProps, MoreOptions } from "./kit";
 import { buildZip } from "./_files/archive";
 import { tick, type Entry } from "./_files/entries";
 import { FolderDrop, Progress } from "./_files/ui";
@@ -259,12 +259,8 @@ export default function ContactSheet({ t, c }: ToolProps) {
             ]}
           />
           <NumberField label={t.fontSize} value={fontSize} onChange={setFontSize} min={8} max={48} suffix="px" className="w-32" />
-          <Field label={t.background}>
-            <input type="color" className="color-input" value={bg} onChange={(e) => setBg(e.target.value)} aria-label={t.background} />
-          </Field>
-          <Field label={t.textColor}>
-            <input type="color" className="color-input" value={fg} onChange={(e) => setFg(e.target.value)} aria-label={t.textColor} />
-          </Field>
+          <ColorField label={t.background} value={bg} onChange={setBg} />
+          <ColorField label={t.textColor} value={fg} onChange={setFg} />
           <NumberField label={t.rowsPerPage} value={perPage} onChange={setPerPage} min={0} max={200} className="w-36" hint={t.rowsHint} />
           <Select
             label={t.order}

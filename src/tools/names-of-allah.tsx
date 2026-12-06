@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { CopyButton, Segmented, fmt, type ToolProps } from "./kit";
+import { CopyButton, Segmented, fmt, type ToolProps, EmptyState } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { num, pageLang } from "./_faith/format";
 import { useArabicFont } from "./_islamic-2/arabic-font";
@@ -86,14 +86,14 @@ export default function NamesOfAllah({ t, c }: ToolProps) {
                     else s.add(n.i);
                     saveKnown(s);
                   }}
-                  className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary", known.has(n.i) ? "border-semantic-success bg-semantic-success text-white" : "border-border text-text-tertiary hover:border-border-hover")}
+                  className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary", known.has(n.i) ? "border-semantic-success bg-semantic-success text-semantic-success-foreground" : "border-border text-text-tertiary hover:border-border-hover")}
                 >
                   <Check size={15} aria-hidden="true" />
                 </button>
               </li>
             ))}
           </ol>
-          {!shown.length && <p className="panel text-sm text-text-tertiary">{t.noMatch}</p>}
+          {!shown.length && <EmptyState compact title={t.noMatch} />}
         </>
       ) : (
         <Cards t={t} lang={lang} all={all} known={known} saveKnown={saveKnown} />

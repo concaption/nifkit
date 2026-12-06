@@ -4,7 +4,7 @@ import { type Pt, Plot } from "./eng-plot";
 import { Check, Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { eNearest, fmtNum, fmtSI } from "./_eng-electrical/num";
 import { astable, astableDesign, monostable } from "./_eng-electrical/circuits";
-import { Headline, Note, Qty, U, Working, qv, statFit } from "./_eng-electrical/ui";
+import { Headline, Note, Qty, U, Working, qv } from "./_eng-electrical/ui";
 
 function astableWave(vcc: number, r1: number, r2: number, c: number, diode: boolean, cycles = 3) {
   const t1 = (diode ? r1 : r1 + r2) * c,
@@ -74,7 +74,7 @@ export default function Timer555({ t, c }: ToolProps) {
       body = (
         <>
           <Headline label={t.freq} value={fmtSI(a.f, "Hz")} sub={fmt(t.dutyIs, { d: (a.duty * 100).toFixed(2) })} copy={String(a.f)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.period} value={fmtSI(a.T, "s")} />
             <Stat label={t.high} value={fmtSI(a.tH, "s")} />
             <Stat label={t.low} value={fmtSI(a.tL, "s")} />
@@ -149,7 +149,7 @@ export default function Timer555({ t, c }: ToolProps) {
         body = (
           <>
             <Headline label={t.exactR} value={`R1 = ${fmtSI(d.r1, "Ω")}, R2 = ${fmtSI(d.r2, "Ω")}`} />
-            <Stats className={statFit}>
+            <Stats>
               <Stat label={t.stdR1} value={fmtSI(s1, "Ω")} />
               <Stat label={t.stdR2} value={fmtSI(s2, "Ω")} />
               <Stat label={t.actualF} value={fmtSI(a.f, "Hz")} hint={`${(((a.f - F) / F) * 100).toFixed(2)}%`} />

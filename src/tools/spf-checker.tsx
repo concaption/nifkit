@@ -22,20 +22,18 @@ function TermList({ node, t, depth }: { node: SpfNode; t: Record<string, string>
       {node.terms.map((term, i) => (
         <li key={i} className="space-y-1 py-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <code dir="ltr" className="rounded bg-surface-section px-1.5 py-0.5 font-mono text-[13px] text-text-primary">
+            <code dir="ltr" className="rounded-sm bg-surface-section px-1.5 py-0.5 font-mono text-[13px] text-text-primary">
               {term.raw}
             </code>
             {term.kind !== "exp" && term.kind !== "redirect" && <Badge variant={QUAL[term.qualifier]}>{t[`r${term.qualifier === "+" ? "pass" : term.qualifier === "-" ? "fail" : term.qualifier === "~" ? "soft" : "neutral"}`]}</Badge>}
             {term.lookups > 0 && <Badge variant="info">{fmt(t.lookupN, { n: term.lookups + (term.child?.lookups ?? 0) })}</Badge>}
           </div>
           <p className="text-sm text-text-secondary">{explain(term, t)}</p>
-          {term.error && <p className="text-sm text-semantic-error">{t[`e_${term.error}`]}</p>}
+          {term.error && <ErrorText msg={t[`e_${term.error}`]} className="mt-0" />}
           {term.child && (
             <div className="mt-1">
               {term.child.errors.map((e) => (
-                <p key={e} className="text-sm text-semantic-error">
-                  {fmt(t[`e_${e}`], { d: term.child!.domain })}
-                </p>
+                <ErrorText key={e} msg={fmt(t[`e_${e}`], { d: term.child!.domain })} className="mt-0" />
               ))}
               {term.child.record && (
                 <p dir="ltr" className="ms-4 font-mono text-xs text-text-tertiary [overflow-wrap:anywhere]">

@@ -44,7 +44,7 @@ function highlight(text: string, q: string) {
   return (
     <>
       {text.slice(0, i)}
-      <mark className="rounded bg-brand-primary-light px-0.5 text-text-primary">{text.slice(i, i + q.length)}</mark>
+      <mark className="rounded-sm bg-brand-primary-light px-0.5 text-text-primary">{text.slice(i, i + q.length)}</mark>
       {text.slice(i + q.length)}
     </>
   );
@@ -63,7 +63,7 @@ const Node = memo(function Node({ k, v, path, depth }: { k: string | number | nu
     k === null ? null : (
       <button
         type="button"
-        className="shrink-0 font-medium text-text-primary hover:underline"
+        className="shrink-0 rounded-sm font-medium text-text-primary hover:underline focus-visible:shadow-focus focus-visible:outline-none"
         title={ctx.t.copyPath}
         onClick={() => ctx.onCopyPath?.(path)}
       >
@@ -85,18 +85,18 @@ const Node = memo(function Node({ k, v, path, depth }: { k: string | number | nu
       <div className="flex min-w-0 items-center gap-1.5 py-0.5">
         <button
           type="button"
-          className="grid h-5 w-5 touch:h-8 touch:w-8 shrink-0 place-items-center rounded text-text-tertiary hover:bg-surface-section hover:text-text-primary disabled:opacity-40"
+          className="grid h-5 w-5 shrink-0 place-items-center rounded-md text-text-tertiary hover:bg-surface-section hover:text-text-primary disabled:opacity-40 touch:h-8 touch:w-8 focus-visible:shadow-focus focus-visible:outline-none"
           aria-label={isOpen ? ctx.t.collapse : ctx.t.expand}
           disabled={searching || !count}
           onClick={() => ctx.setOpen(path, !isOpen)}
         >
-          {isOpen ? <ChevronDown size={14} aria-hidden="true" /> : <ChevronRight size={14} aria-hidden="true" className="rtl:rotate-180" />}
+          {isOpen ? <ChevronDown size={14} aria-hidden="true" /> : <ChevronRight size={14} aria-hidden="true" />}
         </button>
         {keyLabel}
         {keyLabel && <span className="text-text-muted">:</span>}
         <span className="text-text-muted">{ty === "array" ? "[" : "{"}</span>
         {!isOpen && (
-          <button type="button" className="text-xs text-text-tertiary hover:text-text-primary" onClick={() => ctx.setOpen(path, true)}>
+          <button type="button" className="rounded-sm text-xs text-text-tertiary hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none" onClick={() => ctx.setOpen(path, true)}>
             {fmt(ty === "array" ? ctx.t.nItems : ctx.t.nKeys, { n: count })}
           </button>
         )}
@@ -109,7 +109,7 @@ const Node = memo(function Node({ k, v, path, depth }: { k: string | number | nu
             <Node key={String(ck)} k={ck} v={cv} path={pathJoin(path, ck)} depth={depth + 1} />
           ))}
           {count > shown.length && (
-            <button type="button" className="py-1 ps-5 text-xs font-medium text-brand-primary hover:underline" onClick={() => setPages((p) => p + 1)}>
+            <button type="button" className="rounded-sm py-1 ps-5 text-xs font-medium text-brand-primary hover:underline focus-visible:shadow-focus focus-visible:outline-none" onClick={() => setPages((p) => p + 1)}>
               {fmt(ctx.t.showMore, { n: Math.min(PAGE, count - shown.length), left: count - shown.length })}
             </button>
           )}

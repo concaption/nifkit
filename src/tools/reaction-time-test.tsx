@@ -84,12 +84,12 @@ export default function ReactionTimeTest({ t, c }: ToolProps) {
   const avg = Math.round(mean(times));
   const fastest = times.length ? Math.min(...times) : 0;
   const face: Record<Phase, { cls: string; big: string; small: string }> = {
-    idle: { cls: "bg-brand-primary text-white", big: t.startBig, small: t.startSmall },
+    idle: { cls: "bg-brand-primary text-brand-on-primary", big: t.startBig, small: t.startSmall },
     wait: { cls: "bg-semantic-error text-white", big: t.waitBig, small: t.waitSmall },
     go: { cls: "bg-semantic-success text-white", big: t.goBig, small: "" },
     early: { cls: "bg-semantic-warning text-white", big: t.earlyBig, small: t.again },
-    shown: { cls: "bg-brand-primary text-white", big: `${last} ms`, small: fmt(t.progress, { n: times.length, total }) + " · " + t.again },
-    done: { cls: "bg-brand-primary text-white", big: fmt(t.avgBig, { ms: avg }), small: t.restart },
+    shown: { cls: "bg-brand-primary text-brand-on-primary", big: `${last} ms`, small: fmt(t.progress, { n: times.length, total }) + " · " + t.again },
+    done: { cls: "bg-brand-primary text-brand-on-primary", big: fmt(t.avgBig, { ms: avg }), small: t.restart },
   };
   const f = face[phase];
   const summary = times.length ? fmt(t.summary, { avg, best: fastest, n: times.length, list: times.join(", ") }) : "";
@@ -145,7 +145,7 @@ export default function ReactionTimeTest({ t, c }: ToolProps) {
               {times.map((ms, i) => (
                 <div key={i} className="flex flex-1 flex-col items-center justify-end gap-1">
                   <div className={cn("w-full rounded-t", ms === fastest ? "bg-semantic-success" : "bg-brand-primary/70")} style={{ height: `${Math.max(6, Math.min(80, (ms / Math.max(...times)) * 80))}px` }} />
-                  <span className="text-[10px] text-text-tertiary tabular-nums">{ms}</span>
+                  <span className="text-[11px] text-text-tertiary tabular-nums">{ms}</span>
                 </div>
               ))}
             </div>

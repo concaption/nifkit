@@ -103,7 +103,7 @@ export default function DecryptFile({ t, c }: ToolProps) {
       />
 
       {items.length > 0 && (
-        <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface-card shadow-xs">
+        <ul className="panel divide-y divide-border overflow-hidden p-0">
           {items.map((i, k) => (
             <li key={k} className="flex items-center gap-3 p-3">
               <div className="min-w-0 flex-1">

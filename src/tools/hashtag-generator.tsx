@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { Shuffle } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { Check, Controls, CopyButton, Panel, PaneHeader, Segmented, fmt, type ToolProps } from "./kit";
+import { Chip, Check, Controls, CopyButton, Panel, PaneHeader, Segmented, fmt, type ToolProps } from "./kit";
 import { shuffle } from "./_random/rng";
 import { TOPICS, fromWords, keywordsOf, matchTopics } from "./_random-2/hashtags";
 
@@ -69,19 +69,9 @@ export default function HashtagGenerator({ t, c }: ToolProps) {
         </div>
         <div className="flex flex-wrap gap-1.5">
           {tags.map((h) => (
-            <button
-              key={h}
-              type="button"
-              aria-pressed={picked.has(h)}
-              onClick={() => toggle(h)}
-              className={cn(
-                "min-h-8 rounded-full border px-3 text-sm transition-colors focus-visible:shadow-focus focus-visible:outline-none",
-                picked.has(h) ? "border-brand-primary bg-brand-primary-light font-medium text-brand-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover hover:text-text-primary",
-              )}
-              dir="auto"
-            >
+            <Chip key={h} active={picked.has(h)} onClick={() => toggle(h)} dir="auto">
               #{h}
-            </button>
+            </Chip>
           ))}
         </div>
       </Panel>

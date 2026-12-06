@@ -1,7 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { CopyButton, type Common } from "../kit";
+import { CopyButton, DataTable as KitTable, type Common } from "../kit";
 
 /** A labelled monospace textarea (LTR) that the home page's paste feature can fill. */
 export function CodeArea({
@@ -50,35 +50,9 @@ export function CodeArea({
   );
 }
 
-/** Simple striped data table with a horizontal scroll at narrow widths. */
+/** Simple data table with a horizontal scroll at narrow widths. Kit DataTable; `ltrCols` are monospace, left-to-right. */
 export function DataTable({ head, rows, caption, ltrCols = [] }: { head: ReactNode[]; rows: ReactNode[][]; caption?: string; ltrCols?: number[] }) {
-  return (
-    <div className="panel overflow-x-auto p-0">
-      <table className="w-full text-sm">
-        {caption && <caption className="sr-only">{caption}</caption>}
-        <thead>
-          <tr className="border-b border-border text-text-secondary">
-            {head.map((h, i) => (
-              <th key={i} className="whitespace-nowrap px-3 py-2 text-start font-medium">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-b border-border align-top last:border-0">
-              {r.map((cell, j) => (
-                <td key={j} className={cn("px-3 py-2", ltrCols.includes(j) && "font-mono text-xs")} dir={ltrCols.includes(j) ? "ltr" : undefined}>
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+  return <KitTable caption={caption} maxHeight={null} columns={head.map((h, i) => (ltrCols.includes(i) ? { header: h, mono: true, wrap: true } : { header: h, wrap: true }))} rows={rows} />;
 }
 
 /** Label / value rows, each value with its own copy button. */

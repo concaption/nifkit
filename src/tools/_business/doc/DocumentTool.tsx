@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
 import { cn } from "@/lib/utils";
-import { Check, ErrorText, Field, Panel, Segmented, download, fmt, formatBytes, type ToolProps } from "../../kit";
+import { Check, ColorField, ErrorText, Field, Panel, Segmented, download, fmt, formatBytes, type ToolProps } from "../../kit";
 import { addDays, blankItem, currencyOptions, docText, guessCurrency, isoToday, lineAmount, money, nextNumber, resolveDir, totals, type Col, type DocConfig, type DocState, type Item } from "./model";
 import { fontPlan, planCached } from "./fonts";
 import { PAGE, Preview, colLabel } from "./Preview";
@@ -377,7 +377,7 @@ export default function DocumentTool({ t, c, cfg }: ToolProps & { cfg: DocConfig
                 </div>
               )}
               <Field label={t.paper}>
-                <Segmented
+                <Segmented size="field"
                   value={s.paper}
                   onChange={(v) => set("paper", v)}
                   label={t.paper}
@@ -388,7 +388,7 @@ export default function DocumentTool({ t, c, cfg }: ToolProps & { cfg: DocConfig
                 />
               </Field>
               <Field label={t.dir}>
-                <Segmented
+                <Segmented size="field"
                   value={s.dir ?? "auto"}
                   onChange={(v) => set("dir", v)}
                   label={t.dir}
@@ -399,9 +399,7 @@ export default function DocumentTool({ t, c, cfg }: ToolProps & { cfg: DocConfig
                   ]}
                 />
               </Field>
-              <Field label={t.accent} htmlFor={`${cfg.kind}-accent`}>
-                <input id={`${cfg.kind}-accent`} type="color" className="color-input w-16" value={s.accent} onChange={(e) => set("accent", e.target.value)} />
-              </Field>
+              <ColorField label={t.accent} value={s.accent} onChange={(v) => set("accent", v)} />
               <Field label={t.logo}>
                 <div className="flex items-center gap-2">
                   {s.logo && <img src={s.logo} alt="" className="h-10 max-w-28 rounded-lg border border-border bg-white object-contain p-0.5" />}
@@ -447,7 +445,7 @@ export default function DocumentTool({ t, c, cfg }: ToolProps & { cfg: DocConfig
               )}
             </div>
             {s.items.map((it, i) => (
-              <div key={it.id} data-line className="rounded-xl border border-border bg-surface-section/50 p-3">
+              <div key={it.id} data-line className="subpanel">
                 <div className="flex flex-wrap items-start gap-2">
                   {editCols.map((col) => (
                     <div key={col} className={cn("min-w-0", col === "desc" ? "flex-[3_1_220px]" : col === "date" ? "flex-[1_1_140px]" : col === "category" || col === "sku" ? "flex-[1_1_120px]" : "flex-[1_1_80px] sm:max-w-40")}>
@@ -455,13 +453,13 @@ export default function DocumentTool({ t, c, cfg }: ToolProps & { cfg: DocConfig
                         {colLabel(t, col)}
                       </label>
                       {col === "desc" ? (
-                        <textarea id={`${it.id}-${col}`} rows={1} dir="auto" className="field h-10 min-h-10 resize-y py-2" value={it.desc} placeholder={t.descPlaceholder} onChange={(e) => setItem(it.id, { desc: e.target.value })} />
+                        <textarea id={`${it.id}-${col}`} rows={1} dir="auto" className="field min-h-[42px] resize-y" value={it.desc} placeholder={t.descPlaceholder} onChange={(e) => setItem(it.id, { desc: e.target.value })} />
                       ) : col === "date" ? (
                         <DatePicker id={`${it.id}-${col}`} value={it.date} onChange={(v) => setItem(it.id, { date: v })} />
                       ) : (
                         <input
                           id={`${it.id}-${col}`}
-                          className="field h-10 py-2"
+                          className="field"
                           onKeyDown={(e) => onItemKey(e, i)}
                           dir={NUM_COLS.includes(col) ? "ltr" : "auto"}
                           inputMode={NUM_COLS.includes(col) ? "decimal" : undefined}

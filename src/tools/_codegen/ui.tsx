@@ -163,7 +163,7 @@ export function CodeIO({
           <ErrorText msg={error} />
           {error && jsonFix && <JsonFixButton input={input} onFix={setInput} c={c} />}
           {out.notes.length > 0 && !error && (
-            <div className="mt-3 rounded-xl border border-border bg-surface-section p-3">
+            <div className="subpanel mt-3">
               <p className="mb-1.5 text-sm font-medium text-text-primary">{t.notes}</p>
               <ul className="space-y-1 text-[13px] text-text-secondary">
                 {out.notes.map((n, i) => (

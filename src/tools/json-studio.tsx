@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/Input";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
 import { Tabs } from "@/components/ui/Tabs";
-import { Check, Controls, ErrorText, Output, PaneHeader, Panel, Stat, Stats, copyText, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, Controls, EmptyState, ErrorText, Output, PaneHeader, Panel, Stat, Stats, copyText, fmt, formatBytes, type ToolProps } from "./kit";
 import { toCsv } from "./_data/csv";
 import { byteSize, errorSnippet, flattenJson, jsonStats, sortKeysDeep, validateJson } from "./_data/json";
 import { PathError, queryJson } from "./_data/jsonpath";
@@ -108,7 +108,7 @@ export default function JsonStudio({ t, c }: ToolProps) {
   };
 
   const notReady = (
-    <Panel className="text-sm text-text-tertiary">{err ? t.fixFirst : t.empty}</Panel>
+    <EmptyState compact title={err ? t.fixFirst : t.empty} />
   );
 
   return (
@@ -203,16 +203,21 @@ export default function JsonStudio({ t, c }: ToolProps) {
             (!s.trim() ? (
               notReady
             ) : err ? (
-              <Panel className="space-y-3">
-                <p className="font-semibold text-semantic-error">{t[err.code] ?? t.invalid}</p>
-                <p className="text-sm text-text-secondary">
-                  {fmt(t.invalidAt, { line: err.line, col: err.col })}{" "}
-                  <button type="button" className="font-medium text-brand-primary hover:underline" onClick={() => jump(err.line, err.col)}>
-                    {t.jump}
-                  </button>
-                </p>
-                <pre dir="ltr" className="overflow-auto rounded-lg bg-surface-section p-3 font-mono text-xs leading-5">{errorSnippet(s, err.line, err.col)}</pre>
-              </Panel>
+              <ErrorText
+                variant="panel"
+                title={t[err.code] ?? t.invalid}
+                msg={
+                  <div className="space-y-3">
+                    <p className="text-text-secondary">
+                      {fmt(t.invalidAt, { line: err.line, col: err.col })}{" "}
+                      <button type="button" className="rounded-sm font-medium text-brand-primary hover:underline focus-visible:shadow-focus focus-visible:outline-none" onClick={() => jump(err.line, err.col)}>
+                        {t.jump}
+                      </button>
+                    </p>
+                    <pre dir="ltr" className="overflow-auto rounded-lg bg-surface-card p-3 font-mono text-xs leading-5 text-text-primary">{errorSnippet(s, err.line, err.col)}</pre>
+                  </div>
+                }
+              />
             ) : (
               <div className="space-y-3">
                 <Panel className="flex items-center gap-2 font-semibold text-semantic-success">

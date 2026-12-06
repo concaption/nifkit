@@ -3,7 +3,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Check, Controls, CopyButton, fmt, Panel, Stat, Stats, type ToolProps } from "./kit";
+import { Check, Chip, Controls, CopyButton, fmt, Panel, Stat, Stats, type ToolProps } from "./kit";
 import { LogInput, useLog } from "./_debug/LogInput";
 import { detect, LANG_NAME, likelyCause, parseAny, type Lang } from "./_debug/stack";
 import { DOTNET_TRACE, GO_TRACE, JAVA_TRACE, NODE_TRACE, PY_TRACE } from "./_debug/samples";
@@ -28,9 +28,9 @@ export default function StackTraceAnalyzer({ t, c }: ToolProps) {
         <div className="flex flex-wrap items-center gap-2 text-sm text-text-secondary">
           {t.samples}
           {Object.keys(SAMPLES).map((k) => (
-            <button key={k} type="button" className="rounded-lg border border-border px-2 py-1 text-[13px] hover:border-border-hover hover:text-text-primary" onClick={() => setLog({ text: SAMPLES[k] })}>
+            <Chip key={k} size="sm" onClick={() => setLog({ text: SAMPLES[k] })}>
               {LANG_NAME[k as Lang]}
-            </button>
+            </Chip>
           ))}
         </div>
       )}

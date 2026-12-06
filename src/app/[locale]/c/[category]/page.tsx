@@ -13,7 +13,8 @@ import CategoryArt from "@/components/CategoryArt";
 import CategoryCard from "@/components/CategoryCard";
 import SponsorCard, { sponsorUi } from "@/components/SponsorCard";
 import { sponsorForCategory } from "@/lib/sponsors";
-import { ChevronRight, Gift, Lock, UserX } from "@/components/icons";
+import { SITE } from "@/lib/site";
+import { ChevronRight, Gift, Github, Lock, UserX } from "@/components/icons";
 
 type P = { params: Promise<{ locale: string; category: string }> };
 
@@ -59,10 +60,11 @@ export default async function CategoryPage({ params }: P) {
     orgNode(),
   );
 
-  const perks = [
+  const perks: { icon: typeof Gift; label: string; href?: string; title?: string }[] = [
     { icon: Gift, label: m.ui.perkFree },
     { icon: Lock, label: m.ui.perkPrivate },
     { icon: UserX, label: m.ui.perkNoSignup },
+    { icon: Github, label: m.ui.perkOpenSource, href: SITE.repo, title: m.ui.footerOpenSourceTip },
   ];
 
   return (
@@ -95,10 +97,16 @@ export default async function CategoryPage({ params }: P) {
             <h1 className="mt-1 text-[30px] font-semibold leading-9 tracking-tight text-text-primary sm:text-[36px] sm:leading-[44px]">{m.ui.categoryTitle.replace("{name}", c.name)}</h1>
             <p className="mt-2 max-w-2xl text-[15px] leading-6 text-text-secondary">{c.desc}</p>
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-text-secondary">
-              {perks.map(({ icon: Icon, label }) => (
+              {perks.map(({ icon: Icon, label, href, title }) => (
                 <li key={label} className="inline-flex items-center gap-1.5">
                   <Icon size={15} aria-hidden="true" style={{ color: accent }} />
-                  {label}
+                  {href ? (
+                    <a href={href} target="_blank" rel="noopener" title={title} className="underline-offset-2 hover:text-text-primary hover:underline">
+                      {label}
+                    </a>
+                  ) : (
+                    label
+                  )}
                 </li>
               ))}
             </ul>

@@ -38,7 +38,7 @@ export function JsonNode({ k, v, depth, open: initial }: { k: string | null; v: 
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex w-full items-center gap-0.5 rounded py-px text-start hover:bg-surface-section focus-visible:shadow-focus focus-visible:outline-none"
+        className="flex w-full items-center gap-0.5 rounded-sm py-px text-start hover:bg-surface-section focus-visible:shadow-focus focus-visible:outline-none"
         style={{ paddingInlineStart: depth * 16 }}
       >
         <ChevronRight size={14} aria-hidden="true" className={cn("shrink-0 text-text-tertiary transition-transform", open && "rotate-90")} />
@@ -55,7 +55,7 @@ export function JsonNode({ k, v, depth, open: initial }: { k: string | null; v: 
 
 export function JsonTree({ value, className }: { value: unknown; className?: string }) {
   return (
-    <div className={cn("overflow-auto rounded-2xl border border-border bg-surface-card p-3 font-mono text-[12.5px] leading-5", className)} dir="ltr">
+    <div className={cn("overflow-auto rounded-2xl border border-border bg-surface-card p-3 font-mono text-[13px] leading-5 shadow-card", className)} dir="ltr">
       <JsonNode k={null} v={value} depth={0} open />
     </div>
   );

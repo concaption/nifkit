@@ -7,7 +7,7 @@ import { Minus, Plus, RotateCcw } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils";
-import { Check, Segmented, fmt, type ToolProps } from "./kit";
+import { Check, Segmented, fmt, type ToolProps, ErrorText } from "./kit";
 import { Attribution, useScripture } from "./_faith/scripture";
 import { num, pageLang } from "./_faith/format";
 import { useStoredSettings } from "./_pdf-3/settings";
@@ -28,7 +28,7 @@ export default function HanumanChalisa({ t }: ToolProps) {
     return () => clearTimeout(id);
   }, [flash]);
 
-  if (error) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (error) return <ErrorText variant="panel" msg={t.loadError} />;
   if (loading || !doc) return <div className="panel h-96 skeleton" aria-busy="true" />;
   const add = (n: number) => {
     const done = Math.max(0, s.done + n);

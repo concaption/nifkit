@@ -51,7 +51,7 @@ export default function IckTest({ t, c }: ToolProps) {
   if (done)
     return (
       <div className="space-y-4">
-        <div aria-live="polite" className="rounded-2xl border border-brand-primary/30 bg-brand-primary-light/40 px-5 py-10 text-center shadow-xs">
+        <div aria-live="polite" className="panel border-brand-primary/30 bg-brand-primary-light/40 px-5 py-10 text-center">
           <div className="text-xs font-semibold uppercase tracking-wide text-text-secondary">{t.yourScore}</div>
           <div className="mt-2 text-7xl font-bold tabular-nums text-brand-primary">{score}%</div>
           <div className="mt-3 text-xl font-semibold text-text-primary">{t[`b${band}`]}</div>
@@ -72,12 +72,12 @@ export default function IckTest({ t, c }: ToolProps) {
               if (blob) await shareOrDownload(blob, "ick-score.png", shareText, (b, f) => download(b, f));
             }}
           >
-            <ImageIcon size={16} aria-hidden="true" />
+            <ImageIcon size={15} aria-hidden="true" />
             {t.image}
           </Button>
           <CopyButton text={shareText} c={c} size="md" />
           <Button variant="ghost" className="gap-1.5" onClick={() => setAnswers([])}>
-            <RotateCcw size={16} aria-hidden="true" />
+            <RotateCcw size={15} aria-hidden="true" />
             {t.restart}
           </Button>
         </div>
@@ -91,7 +91,7 @@ export default function IckTest({ t, c }: ToolProps) {
       <div
         {...swipe}
         aria-live="polite"
-        className="touch-pan-y select-none rounded-2xl border border-border bg-surface-card px-5 py-12 text-center shadow-card sm:px-10"
+        className="touch-pan-y select-none panel px-5 py-12 text-center sm:px-10"
       >
         <div className="mb-3 text-xs font-semibold uppercase tracking-wide text-text-tertiary">{t[`cat_${cur.cat}`] ?? ""}</div>
         <div className="text-balance text-2xl font-semibold leading-9 text-text-primary" dir="auto">
@@ -100,18 +100,18 @@ export default function IckTest({ t, c }: ToolProps) {
       </div>
       <div className="grid grid-cols-2 gap-3">
         <Button variant="secondary" size="lg" className="gap-2 border-semantic-error/40 text-semantic-error" onClick={() => answer(true)}>
-          <ThumbsDown size={18} aria-hidden="true" />
+          <ThumbsDown size={16} aria-hidden="true" />
           {t.ick}
         </Button>
         <Button variant="secondary" size="lg" className="gap-2 border-semantic-success/40 text-semantic-success" onClick={() => answer(false)}>
-          <ThumbsUp size={18} aria-hidden="true" />
+          <ThumbsUp size={16} aria-hidden="true" />
           {t.fine}
         </Button>
       </div>
       <div className="flex items-center justify-between gap-2 text-xs text-text-tertiary">
         <span>{t.keys}</span>
         <Button size="sm" variant="ghost" className="gap-1.5" disabled={!i} onClick={() => setAnswers((a) => a.slice(0, -1))}>
-          <Undo2 size={14} aria-hidden="true" />
+          <Undo2 size={15} aria-hidden="true" />
           {t.undo}
         </Button>
       </div>

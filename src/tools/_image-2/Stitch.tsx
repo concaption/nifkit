@@ -147,7 +147,7 @@ export default function Stitch({ t, c, vertical }: ToolProps & { vertical: boole
       )}
       {items.length > 0 && size && (
         <div className="panel space-y-3">
-          <div className="grid place-items-center overflow-auto rounded-xl border border-border bg-surface-section p-3">
+          <div className="grid place-items-center overflow-auto subpanel">
             <canvas ref={view} className="block h-auto max-h-[70vh] max-w-full object-contain" style={CHECKER} role="img" aria-label={t.preview} />
           </div>
           <div className="flex flex-wrap items-center gap-3">

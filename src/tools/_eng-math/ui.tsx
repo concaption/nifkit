@@ -3,36 +3,23 @@
 import { type ReactNode, useMemo } from "react";
 import { NumberField } from "@/components/ui/NumberField";
 import { cn } from "@/lib/utils";
-import { fmt } from "../kit";
+import { DataTable as KitTable, ErrorText, fmt } from "../kit";
 import { compile, exprErrorParts, parse, type Node } from "./expr";
 
-/** Scrollable monospace table for iterations and steps. Numbers stay left-to-right. */
+/** Scrollable monospace table for iterations and steps (inset). Kit DataTable; numbers stay left-to-right. */
 export function DataTable({ head, rows, highlight, maxHeight = 420, caption }: { head: ReactNode[]; rows: ReactNode[][]; highlight?: (i: number) => boolean; maxHeight?: number; caption?: string }) {
   return (
-    <div className="overflow-auto rounded-xl border border-border" style={{ maxHeight }} dir="ltr">
-      <table className="w-full border-collapse text-[13px] tabular-nums">
-        {caption && <caption className="sr-only">{caption}</caption>}
-        <thead className="sticky top-0 z-[1] bg-surface-section">
-          <tr>
-            {head.map((h, i) => (
-              <th key={i} scope="col" className="whitespace-nowrap border-b border-border px-3 py-2 text-start font-medium text-text-secondary">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="font-mono">
-          {rows.map((r, i) => (
-            <tr key={i} className={cn("border-b border-border last:border-b-0", highlight?.(i) && "bg-brand-primary-light")}>
-              {r.map((c, j) => (
-                <td key={j} className="whitespace-nowrap px-3 py-1.5 text-text-primary">
-                  {c}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="min-w-0" dir="ltr">
+      <KitTable
+        framed={false}
+        dense
+        maxHeight={`${maxHeight}px`}
+        caption={caption}
+        className="overflow-hidden rounded-xl border border-border"
+        columns={head.map((h) => ({ header: h, mono: true, align: "start" as const, className: "tabular-nums" }))}
+        rows={rows}
+        rowClassName={highlight ? (_, i) => (highlight(i) ? "bg-brand-primary-light" : undefined) : undefined}
+      />
     </div>
   );
 }
@@ -108,8 +95,8 @@ export function MatrixEditor({
   };
   return (
     <div className="min-w-0 space-y-3">
+      <div className="text-sm font-medium text-text-primary">{label}</div>
       <div className="flex flex-wrap items-end gap-3">
-        <span className="me-auto text-sm font-medium text-text-primary">{label}</span>
         <div className="w-32">
           <NumberField label={rowsLabel} value={rows} min={1} max={maxSize} onChange={(v) => v && resize(v, square ? v : cols)} />
         </div>
@@ -165,11 +152,7 @@ export function ExprField({ label, value, onChange, error, placeholder, classNam
           <input value={value} onChange={(e) => onChange(e.target.value)} spellCheck={false} autoCapitalize="off" autoComplete="off" placeholder={placeholder} className={cn("field font-mono", error && "border-semantic-error")} style={prefix ? { paddingInlineStart: `${prefix.length * 0.62 + 1}rem` } : undefined} />
         </div>
       </label>
-      {error && (
-        <p role="alert" className="mt-1 text-xs text-semantic-error">
-          {error}
-        </p>
-      )}
+      <ErrorText msg={error} className="mt-1 text-xs" />
     </div>
   );
 }

@@ -56,7 +56,7 @@ export default function AspectRatio({ t, c }: ToolProps) {
 
   const thumb = (a: number, b: number) => {
     const k = 14 / Math.max(a, b);
-    return <span aria-hidden="true" className="inline-block rounded-[3px] border-[1.5px] border-current" style={{ width: Math.max(5, a * k), height: Math.max(5, b * k) }} />;
+    return <span aria-hidden="true" className="inline-block rounded-sm border-[1.5px] border-current" style={{ width: Math.max(5, a * k), height: Math.max(5, b * k) }} />;
   };
   const preset = COMMON.find(([a, b]) => rw === a && rh === b);
 

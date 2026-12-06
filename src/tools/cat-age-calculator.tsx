@@ -32,7 +32,7 @@ export default function CatAgeCalculator({ t, c }: ToolProps) {
           </Stats>
           <div className="panel space-y-1 text-sm text-text-secondary">
             <p className="font-medium text-text-primary">{t.working}</p>
-            <p dir="ltr" className="font-mono text-[12.5px]">
+            <p dir="ltr" className="font-mono text-[13px]">
               {age <= 1 ? `15 x ${age.toFixed(2)}` : age <= 2 ? `15 + 9 x ${(age - 1).toFixed(2)}` : `24 + 4 x ${(age - 2).toFixed(2)}`} = {human.toFixed(1)}
             </p>
           </div>

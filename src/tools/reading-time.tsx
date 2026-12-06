@@ -2,7 +2,7 @@
 import { useDeferredValue, useState } from "react";
 import { Slider } from "@/components/ui/Slider";
 import { NumberField } from "@/components/ui/NumberField";
-import { MoreOptions, Panel, Segmented, type ToolProps } from "./kit";
+import { MoreOptions, ResultHero, Segmented, type ToolProps } from "./kit";
 import { PROSE_SAMPLE } from "./_text/samples";
 import { TextInput } from "./_text/TextInput";
 import { countWords, duration } from "./_text/text";
@@ -25,14 +25,7 @@ export default function ReadingTime({ t, c }: ToolProps) {
   return (
     <div className="space-y-4">
       {/* One big answer, the rest as quiet secondary numbers. */}
-      <Panel className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3" aria-live="polite">
-        <div className="min-w-0">
-          <div className="text-sm text-text-secondary">{t.readingTime}</div>
-          <div className="text-4xl font-semibold tabular-nums tracking-tight text-text-primary sm:text-5xl" dir="ltr">
-            {reading}
-          </div>
-          {imgSec > 0 && <div className="mt-1 text-xs text-text-tertiary">{t.inclImages}</div>}
-        </div>
+      <ResultHero live label={t.readingTime} value={reading} sub={imgSec > 0 ? t.inclImages : undefined}>
         <dl className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           {(
             [
@@ -49,7 +42,7 @@ export default function ReadingTime({ t, c }: ToolProps) {
             </div>
           ))}
         </dl>
-      </Panel>
+      </ResultHero>
       <div className="flex flex-wrap items-end gap-4">
         <Segmented
           label={t.source}

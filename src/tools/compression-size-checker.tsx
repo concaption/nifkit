@@ -149,7 +149,7 @@ export default function CompressionSizeChecker({ t, c }: ToolProps) {
                     <td className={`${td} text-end`}>
                       {r.blob && (
                         <Button size="sm" variant="ghost" className="gap-1" onClick={() => download(r.blob!, `${mode === "file" ? name : baseName(name)}${f.ext}`)}>
-                          <Download size={14} aria-hidden="true" />
+                          <Download size={15} aria-hidden="true" />
                           {f.ext}
                         </Button>
                       )}

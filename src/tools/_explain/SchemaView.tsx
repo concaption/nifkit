@@ -34,7 +34,7 @@ function Row({ doc, name, schema, required, depth, seen, t }: { doc: Obj; name: 
     <li>
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-1" style={{ paddingInlineStart: depth * 14 }}>
         {has ? (
-          <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="inline-flex items-center gap-1 rounded focus-visible:shadow-focus focus-visible:outline-none">
+          <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="inline-flex items-center gap-1 rounded-sm focus-visible:shadow-focus focus-visible:outline-none">
             <ChevronRight size={13} aria-hidden="true" className={cn("transition-transform rtl:rotate-180", open && "rotate-90 rtl:rotate-90")} />
             <span className="font-mono font-medium text-text-primary">{name}</span>
           </button>

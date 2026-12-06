@@ -3,7 +3,7 @@ import { useState, type ReactNode } from "react";
 import { MailCheck } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { Controls, CopyButton, ErrorText, Field, Panel, fmt, type ToolProps } from "./kit";
+import { Controls, CopyButton, ErrorText, Field, Panel, fmt, type ToolProps, Disclosure } from "./kit";
 import { normalizeDomain, orgDomain, pool, records, txt } from "./_outreach/doh";
 import { evaluateSpf, type SpfNode, type SpfReport } from "./_outreach/spf";
 import { parseTags, rsaBits } from "./_outreach/records";
@@ -277,12 +277,9 @@ export default function EmailDeliverabilityChecker({ t, c }: ToolProps) {
             <Section title="SPF" level={worst(g.items.spf)} record={report.spf.root.record} c={c}>
               <CheckList items={g.items.spf} />
               {report.spf.root.children.length > 0 && (
-                <details className="text-sm">
-                  <summary className="cursor-pointer text-text-secondary">{t.spfTree}</summary>
-                  <div className="mt-2">
-                    <Tree node={report.spf.root} />
-                  </div>
-                </details>
+                <Disclosure variant="plain" summary={t.spfTree}>
+                  <Tree node={report.spf.root} />
+                </Disclosure>
               )}
             </Section>
             <Section title="DKIM" level={worst(g.items.dkim)} c={c}>

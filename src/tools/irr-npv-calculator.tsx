@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { Controls, Field, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { nf, parseNum, plain, toCsv } from "./_finance/num";
-import { DataTable, Headline, LineChart, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, LineChart, Num } from "./_finance/ui";
 import { irr, mirr, npv, payback, signChanges } from "./_finance-2/calc";
 import { CurrencySelect, Note, useCurrency } from "./_finance-2/money";
 
@@ -79,7 +79,7 @@ export default function IrrNpvCalculator({ t, c }: ToolProps) {
       {r ? (
         <>
           <Headline label={fmt(t.npvHead, { r: nf(parseNum(rate) || 0, 2) })} value={cur.m(r.v)} sub={r.v >= 0 ? t.npvPos : t.npvNeg} copy={plain(r.v)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.irr} value={Number.isFinite(r.ir) ? `${nf(r.ir * 100, 3)}%` : t.noIrr} hint={Number.isFinite(r.ir) && r.ppy > 1 ? fmt(t.perPeriod, { v: nf(r.irAnnual * 100, 3) }) : undefined} />
             <Stat label={t.mirr} value={Number.isFinite(r.mi) ? `${nf(r.mi * 100, 3)}%` : "-"} hint={t.mirrHint} />
             <Stat label={t.pb} value={pbText(r.pb)} />

@@ -177,7 +177,7 @@ export default function ImagesToVideo({ t, c }: ToolProps) {
       ) : (
         <div className="grid items-start gap-4 lg:grid-cols-2">
           <div className="min-w-0 space-y-3">
-            <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface-card shadow-xs">
+            <ul className="panel divide-y divide-border overflow-hidden p-0">
               {imgs.map((im, i) => (
                 <li key={im.id} className="flex items-center gap-3 p-2.5">
                   <span className="w-6 text-center text-xs text-text-tertiary tabular-nums">{i + 1}</span>

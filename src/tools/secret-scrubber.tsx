@@ -45,7 +45,7 @@ export default function SecretScrubber({ t, c }: ToolProps) {
       parts.push(deferred.slice(at, h.start));
       const value = deferred.slice(h.start, h.end);
       parts.push(
-        <mark key={i} title={`${t[`r_${h.rule}`] ?? h.rule}: ${replacement(value, h.rule, style)}`} className="rounded bg-semantic-error/15 px-0.5 text-semantic-error underline decoration-dotted underline-offset-2">
+        <mark key={i} title={`${t[`r_${h.rule}`] ?? h.rule}: ${replacement(value, h.rule, style)}`} className="rounded-sm bg-semantic-error/15 px-0.5 text-semantic-error underline decoration-dotted underline-offset-2">
           {value}
         </mark>,
       );
@@ -110,7 +110,7 @@ export default function SecretScrubber({ t, c }: ToolProps) {
           {byRule.length > 0 && (
             <ul className="flex flex-wrap gap-1.5" aria-label={t.types}>
               {byRule.map(([rule, n]) => (
-                <li key={rule} className="rounded-full border border-border bg-surface-card px-2.5 py-1 text-xs text-text-secondary">
+                <li key={rule} className="rounded-md border border-border bg-surface-card px-2.5 py-1 text-xs text-text-secondary">
                   {ruleIds.has(rule) ? t[`r_${rule}`] ?? rule : rule} <span className="font-medium text-text-primary tabular-nums">{n}</span>
                 </li>
               ))}

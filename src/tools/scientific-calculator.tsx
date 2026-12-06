@@ -233,7 +233,7 @@ export default function ScientificCalculator({ t, c }: ToolProps) {
             <CopyButton text={preview || expr} c={c} />
           </div>
         </div>
-        <div className="rounded-xl border border-border bg-surface-section p-3" dir="ltr">
+        <div className="subpanel" dir="ltr">
           <div className="min-h-5 truncate text-end font-mono text-[13px] text-text-tertiary" aria-hidden={!last}>
             {last && justEvaluated ? `${last} =` : ""}
           </div>

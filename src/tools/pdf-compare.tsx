@@ -12,6 +12,9 @@ import { TextDiff } from "./_hyp-gap/TextDiff";
 
 type Mode = "side" | "overlay" | "blink" | "diff" | "text";
 const W = 1000;
+/** Difference-image paint colours (data, not UI chrome): the legend swatches use the same values. */
+const ADDED = "#16a34a";
+const REMOVED = "#dc2626";
 
 /** Render page n (1-based) of doc at a fixed width onto a canvas of exactly w x h (letterboxed), or a blank one. */
 async function pageCanvas(doc: PdfjsDoc, n: number, w: number, h?: number) {
@@ -185,11 +188,11 @@ export default function PdfCompare({ t, c }: ToolProps) {
             {mode === "diff" && (
               <p className="flex flex-wrap items-center gap-3 text-xs text-text-secondary">
                 <span className="inline-flex items-center gap-1">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-[#dc2626]" />
+                  <span className="h-2.5 w-2.5 rounded-sm" style={{ background: REMOVED }} />
                   {t.removed}
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-[#16a34a]" />
+                  <span className="h-2.5 w-2.5 rounded-sm" style={{ background: ADDED }} />
                   {t.added}
                 </span>
               </p>
@@ -209,7 +212,7 @@ export default function PdfCompare({ t, c }: ToolProps) {
                 </li>
               ))}
             </ul>
-            <div className="min-w-0 rounded-2xl border border-border bg-surface-section p-3">
+            <div className="subpanel min-w-0">
               {view &&
                 (mode === "side" ? (
                   <div className="grid grid-cols-2 gap-3">

@@ -144,7 +144,7 @@ export default function CloudCostEstimator({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
-      <p className="rounded-xl border border-semantic-warning/40 bg-surface-section p-3 text-sm text-text-secondary">{fmt(t.disclaimer, { date: PRICES_AS_OF })}</p>
+      <p className="rounded-xl border border-semantic-warning/30 bg-semantic-warning-muted p-3 text-sm text-semantic-warning-muted-foreground">{fmt(t.disclaimer, { date: PRICES_AS_OF })}</p>
       <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
         <div className="min-w-0 space-y-4">
           <Section title={t.ec2}>

@@ -14,7 +14,7 @@ import { SPONSORS } from "@/lib/sponsors";
 import HeroSearch from "@/components/home/HeroSearch";
 import PasteAnything from "@/components/home/PasteAnything";
 import HomeShelf from "@/components/home/HomeShelf";
-import { Gift, Lock, UserX } from "@/components/icons";
+import { Gift, Github, Lock, UserX } from "@/components/icons";
 import { POPULAR_TAGS, tagCount, tagName } from "@/lib/tags";
 import { buildDirectory } from "@/lib/directory";
 
@@ -40,10 +40,11 @@ export default async function Home({ params }: P) {
   const m = await getMessages(locale);
   const { groups, tagNames } = await buildDirectory(m, locale);
   const count = String(TOOLS.length);
-  const perks = [
+  const perks: { icon: typeof Gift; label: string; href?: string; title?: string }[] = [
     { icon: Gift, label: m.ui.perkFree },
     { icon: Lock, label: m.ui.perkPrivate },
     { icon: UserX, label: m.ui.perkNoSignup },
+    { icon: Github, label: m.ui.perkOpenSource, href: SITE.repo, title: m.ui.footerOpenSourceTip },
   ];
   const ui = m.ui as unknown as Record<string, string>;
   const faq = [1, 2, 3, 4, 5].map((i) => ({ q: ui[`homeFaq${i}Q`], a: ui[`homeFaq${i}A`].replace("{count}", count) }));
@@ -88,10 +89,16 @@ export default async function Home({ params }: P) {
             }}
           />
           <ul className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] text-text-secondary">
-            {perks.map(({ icon: Icon, label }) => (
+            {perks.map(({ icon: Icon, label, href, title }) => (
               <li key={label} className="inline-flex items-center gap-1.5">
                 <Icon size={15} aria-hidden="true" className="text-brand-primary" />
-                {label}
+                {href ? (
+                  <a href={href} target="_blank" rel="noopener" title={title} className="underline-offset-2 hover:text-text-primary hover:underline">
+                    {label}
+                  </a>
+                ) : (
+                  label
+                )}
               </li>
             ))}
           </ul>

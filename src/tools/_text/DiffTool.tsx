@@ -155,11 +155,11 @@ export function DiffTool({
             s.k === "eq" ? (
               <span key={i}>{s.s}</span>
             ) : s.k === "add" ? (
-              <ins key={i} className="rounded bg-semantic-success/20 text-text-primary no-underline">
+              <ins key={i} className="rounded-sm bg-semantic-success/20 text-text-primary no-underline">
                 {s.s}
               </ins>
             ) : (
-              <del key={i} className="rounded bg-semantic-error/20 text-text-secondary">
+              <del key={i} className="rounded-sm bg-semantic-error/20 text-text-secondary">
                 {s.s}
               </del>
             ),
@@ -173,13 +173,13 @@ export function DiffTool({
                 <div className={cn("flex min-w-0 border-e border-border", (r.k === "del" || r.k === "chg") && "bg-semantic-error/10")}>
                   <Num n={r.ln} />
                   <span className="min-w-0 flex-1 whitespace-pre-wrap break-words pe-2" dir="auto">
-                    {r.k === "chg" ? inlineDiff(r.l!, r.r!, "words").map((s, j) => (s.k === "add" ? null : <span key={j} className={s.k === "del" ? "rounded bg-semantic-error/25" : ""}>{s.s}</span>)) : r.l}
+                    {r.k === "chg" ? inlineDiff(r.l!, r.r!, "words").map((s, j) => (s.k === "add" ? null : <span key={j} className={s.k === "del" ? "rounded-sm bg-semantic-error/25" : ""}>{s.s}</span>)) : r.l}
                   </span>
                 </div>
                 <div className={cn("flex min-w-0", (r.k === "add" || r.k === "chg") && "bg-semantic-success/10")}>
                   <Num n={r.rn} />
                   <span className="min-w-0 flex-1 whitespace-pre-wrap break-words pe-2" dir="auto">
-                    {r.k === "chg" ? inlineDiff(r.l!, r.r!, "words").map((s, j) => (s.k === "del" ? null : <span key={j} className={s.k === "add" ? "rounded bg-semantic-success/25" : ""}>{s.s}</span>)) : r.r}
+                    {r.k === "chg" ? inlineDiff(r.l!, r.r!, "words").map((s, j) => (s.k === "del" ? null : <span key={j} className={s.k === "add" ? "rounded-sm bg-semantic-success/25" : ""}>{s.s}</span>)) : r.r}
                   </span>
                 </div>
               </div>

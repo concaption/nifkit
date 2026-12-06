@@ -6,7 +6,7 @@ import { cabs, carg, cpolar, csub, cx, deg, fmtC, fmtNum, fmtSI, rad } from "./_
 import { deltaToStar, starToDelta } from "./_eng-electrical/circuits";
 import { type Phasor, PhasorPlot } from "./_eng-electrical/phasor";
 import { INK, Part, Txt, Wire, Dot } from "./_eng-electrical/draw";
-import { Headline, Note, Qty, Table, U, Working, qv, statFit } from "./_eng-electrical/ui";
+import { Headline, Note, Qty, Table, U, Working, qv } from "./_eng-electrical/ui";
 
 const S3 = Math.sqrt(3);
 
@@ -163,7 +163,7 @@ export default function ThreePhase({ t, c }: ToolProps) {
           {ok ? (
             <>
               <Headline label={mode === "power" ? t.lineCurrent : t.realPower} value={mode === "power" ? fmtSI(IL, "A") : fmtSI(P, "W")} copy={String(mode === "power" ? IL : P)} c={c} />
-              <Stats className={statFit}>
+              <Stats>
                 <Stat label={t.realPower} value={fmtSI(P, "W")} />
                 <Stat label={t.reactive} value={fmtSI(Q, "var")} />
                 <Stat label={t.apparent} value={fmtSI(S, "VA")} />

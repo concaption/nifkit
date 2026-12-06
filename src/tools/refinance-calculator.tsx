@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { parseNum, toCsv } from "./_finance/num";
-import { DataTable, Headline, LineChart, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, LineChart, Num } from "./_finance/ui";
 import { pmt } from "./_finance-2/calc";
 import { CurrencySelect, Note, currencySymbol, useCurrency } from "./_finance-2/money";
 
@@ -72,7 +72,7 @@ export default function RefinanceCalculator({ t, c }: ToolProps) {
         <Num label={t.points} value={points} onChange={setPoints} suffix="%" hint={t.pointsHint} />
         <Num label={t.cashOut} value={cashOut} onChange={setCashOut} prefix={sym} hint={t.cashOutHint} />
         <Field label={t.how} className="col-span-2">
-          <Segmented value={how} onChange={setHow} label={t.how} options={[{ value: "cash", label: t.payCash }, { value: "roll", label: t.roll }]} />
+          <Segmented size="field" value={how} onChange={setHow} label={t.how} options={[{ value: "cash", label: t.payCash }, { value: "roll", label: t.roll }]} />
         </Field>
       </Controls>
       {r ? (
@@ -82,7 +82,7 @@ export default function RefinanceCalculator({ t, c }: ToolProps) {
             value={cur.m(Math.abs(r.save))}
             sub={r.breakEven ? fmt(t.beSub, { t: ym(r.breakEven) }) : t.noBe}
           />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.oldPay} value={cur.m(r.p1)} hint={t.piOnly} />
             <Stat label={t.newPay} value={cur.m(r.p2)} hint={fmt(t.newBalHint, { v: cur.m(r.newBal) })} />
             <Stat label={t.intOld} value={cur.m(r.int1)} hint={fmt(t.overLeft, { n: r.n1 })} />

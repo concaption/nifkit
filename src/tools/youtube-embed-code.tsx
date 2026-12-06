@@ -3,8 +3,12 @@ import { useEffect, useMemo, useState } from "react";
 import { Play } from "@/components/icons";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { Check, MoreOptions, Output, Panel, Segmented, fmt, type ToolProps } from "./kit";
+import { Check, EmptyState, MoreOptions, Output, Panel, Segmented, fmt, type ToolProps } from "./kit";
+import { cn } from "@/lib/utils";
 import { formatTime, parseTime, parseYouTube } from "./_social-2/yt";
+
+/** The video player being previewed (content colours, fixed in every theme; the radius is the user's setting). */
+const PLAYER = { frame: "bg-[#0f0f0f] text-white/80", button: "bg-[#ff0033]" } as const;
 
 type Size = "responsive" | "fixed";
 type Ratio = "16/9" | "4/3" | "9/16" | "1/1" | "21/9";
@@ -196,7 +200,7 @@ export default function YoutubeEmbedCode({ t, c }: ToolProps) {
         </div>
         <div className="flex justify-center rounded-xl border border-dashed border-border bg-surface-section p-4">
           <div
-            className="relative grid w-full place-items-center overflow-hidden bg-[#0f0f0f] text-white/80"
+            className={cn("relative grid w-full place-items-center overflow-hidden", PLAYER.frame)}
             style={
               size === "fixed"
                 ? { maxWidth: Math.min(+w || 560, 640), aspectRatio: `${+w || 560}/${+h || 315}`, borderRadius: +radius || 0 }
@@ -204,7 +208,7 @@ export default function YoutubeEmbedCode({ t, c }: ToolProps) {
             }
             aria-hidden="true"
           >
-            <span className="grid h-12 w-16 place-items-center rounded-xl bg-[#ff0033]">
+            <span className={cn("grid h-12 w-16 place-items-center rounded-xl", PLAYER.button)}>
               <Play size={22} />
             </span>
             <span className="absolute bottom-2 start-3 font-mono text-[11px] opacity-70" dir="ltr">
@@ -225,7 +229,7 @@ export default function YoutubeEmbedCode({ t, c }: ToolProps) {
           </div>
         </>
       ) : (
-        <p className="text-sm text-text-tertiary">{t.empty}</p>
+        <EmptyState icon={<Play size={20} aria-hidden="true" />} title={t.empty} compact />
       )}
     </div>
   );

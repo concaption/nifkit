@@ -2,13 +2,14 @@
 // The response: status line, Body (tree / pretty / raw / preview with search), Headers, Test results and Console.
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { EditorView } from "@codemirror/view";
-import { AlertTriangle, CheckCircle2, ChevronDown, ChevronUp, Copy, Download, Search, Terminal, XCircle } from "@/components/icons";
+import { CheckCircle2, ChevronDown, ChevronUp, Copy, Download, Search, Terminal, XCircle } from "@/components/icons";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
+import { Segmented } from "@/components/ui/Segmented";
 import { Spinner } from "@/components/ui/Spinner";
 import { cn } from "@/lib/utils";
-import { copyText, download, fmt, formatBytes } from "../kit";
+import { EmptyState, copyText, download, fmt, formatBytes, ErrorText } from "../kit";
 import { CodeArea, loadCmx, type CodeLang } from "./CodeArea";
 import { extFor, kindOf, prettyJson, prettyMarkup, statusTone, type Kind } from "./format";
 import { JsonTree } from "./JsonTree";
@@ -103,13 +104,13 @@ export function ResponsePane({
 
   const tabs: { id: ResTab; label: string; extra?: React.ReactNode }[] = [
     { id: "body", label: t.body },
-    { id: "headers", label: t.headers, extra: res ? <span className="rounded-full bg-surface-section px-1.5 text-[10px]">{res.headers.length}</span> : null },
+    { id: "headers", label: t.headers, extra: res ? <span className="rounded-full bg-surface-section px-1.5 text-[11px]">{res.headers.length}</span> : null },
     {
       id: "tests",
       label: t.testResults,
-      extra: total ? <span className={cn("rounded-full px-1.5 text-[10px]", passed === total ? "bg-semantic-success/15 text-semantic-success" : "bg-semantic-error/15 text-semantic-error")}>{`${passed}/${total}`}</span> : null,
+      extra: total ? <span className={cn("rounded-full px-1.5 text-[11px]", passed === total ? "bg-semantic-success/15 text-semantic-success" : "bg-semantic-error/15 text-semantic-error")}>{`${passed}/${total}`}</span> : null,
     },
-    { id: "console", label: t.console, extra: result?.logs.length ? <span className="rounded-full bg-surface-section px-1.5 text-[10px]">{result.logs.length}</span> : null },
+    { id: "console", label: t.console, extra: result?.logs.length ? <span className="rounded-full bg-surface-section px-1.5 text-[11px]">{result.logs.length}</span> : null },
   ];
 
   return (
@@ -153,31 +154,15 @@ export function ResponsePane({
         {tab === "body" && (
           <div className="flex h-full min-h-0 flex-col">
             {!result && !busy && (
-              <div className="grid h-full place-items-center p-6 text-center text-sm text-text-tertiary">
-                <div className="space-y-1">
-                  <p>{t.emptyResponse}</p>
-                  <p className="text-xs">{t.emptyResponseHint}</p>
-                </div>
-              </div>
+              <EmptyState bare icon={null} title={t.emptyResponse} className="h-full">
+                {t.emptyResponseHint}
+              </EmptyState>
             )}
             {result?.error && <ErrorPanel error={result.error} t={t} onCopyCurl={onCopyCurl} />}
             {res && (
               <>
                 <div className="flex shrink-0 flex-wrap items-center gap-2 px-3 py-2">
-                  <div role="radiogroup" aria-label={t.bodyView} className="flex items-center gap-0.5 rounded-lg bg-surface-section p-0.5">
-                    {views.map((v) => (
-                      <button
-                        key={v}
-                        type="button"
-                        role="radio"
-                        aria-checked={curView === v}
-                        onClick={() => setView(v)}
-                        className={cn("rounded-md px-2 py-0.5 text-xs font-medium", curView === v ? "bg-surface-card text-text-primary shadow-xs" : "text-text-secondary hover:text-text-primary")}
-                      >
-                        {t[`view_${v}`]}
-                      </button>
-                    ))}
-                  </div>
+                  <Segmented size="sm" label={t.bodyView} value={curView} onChange={setView} options={views.map((v) => ({ value: v, label: t[`view_${v}`] }))} />
                   {curView !== "preview" && (
                     <div className="flex min-w-0 flex-1 items-center gap-1 sm:max-w-72">
                       <div className="relative min-w-0 flex-1">
@@ -229,7 +214,7 @@ export function ResponsePane({
                 {!res.body && res.size > 0 && <p className="px-3 pb-1 text-[11px] text-text-tertiary">{t.bodyNotKept}</p>}
                 <div className="min-h-0 flex-1 px-3 pb-3">
                   {curView === "tree" && parsed && <JsonTree className="h-full rounded-xl border border-border p-2" data={parsed.v} query={query} more={t.showMore} />}
-                  {curView === "tree" && !parsed && <p className="text-sm text-semantic-error">{t.invalidJson}</p>}
+                  {curView === "tree" && !parsed && <ErrorText msg={t.invalidJson} className="mt-0" />}
                   {(curView === "pretty" || curView === "raw") &&
                     (kind === "binary" || kind === "image" || kind === "pdf" || kind === "audio" || kind === "video" ? (
                       curView === "raw" && res.size > 2_000_000 ? (
@@ -350,27 +335,30 @@ export function ResponsePane({
 function ErrorPanel({ error, t, onCopyCurl }: { error: NonNullable<RunResult["error"]>; t: Record<string, string>; onCopyCurl: () => void }) {
   const title = { cors: t.errCorsTitle, timeout: t.errTimeout, cancelled: t.errCancelled, url: t.errUrl, script: t.errScript, other: t.errOther }[error.kind];
   return (
-    <div className="m-3 space-y-2 rounded-xl border border-semantic-error/30 bg-semantic-error/5 p-4 text-sm">
-      <p className="flex items-center gap-2 font-semibold text-semantic-error">
-        <AlertTriangle size={16} aria-hidden="true" />
-        {title}
-      </p>
-      {error.kind === "cors" && (
-        <>
-          <p className="text-text-secondary">{t.errCorsBody}</p>
-          <ul className="list-disc space-y-1 ps-5 text-text-secondary">
-            <li>{t.errCors1}</li>
-            <li>{t.errCors2}</li>
-            <li>{t.errCors3}</li>
-            <li>{t.errCors4}</li>
-          </ul>
-          <Button size="sm" variant="secondary" className="gap-1.5" onClick={onCopyCurl}>
-            <Copy size={14} aria-hidden="true" />
-            {t.copyAsCurl}
-          </Button>
-        </>
-      )}
-      {error.kind !== "cors" && error.kind !== "cancelled" && <p className="break-all font-mono text-xs text-text-secondary" dir="ltr">{error.message}</p>}
-    </div>
+    <ErrorText
+      variant="panel"
+      className="m-3"
+      title={title}
+      msg={
+        <div className="space-y-2">
+          {error.kind === "cors" && (
+            <>
+              <p className="text-text-secondary">{t.errCorsBody}</p>
+              <ul className="list-disc space-y-1 ps-5 text-text-secondary">
+                <li>{t.errCors1}</li>
+                <li>{t.errCors2}</li>
+                <li>{t.errCors3}</li>
+                <li>{t.errCors4}</li>
+              </ul>
+              <Button size="sm" variant="secondary" className="gap-1.5" onClick={onCopyCurl}>
+                <Copy size={15} aria-hidden="true" />
+                {t.copyAsCurl}
+              </Button>
+            </>
+          )}
+          {error.kind !== "cors" && error.kind !== "cancelled" && <p className="break-all font-mono text-xs text-text-secondary" dir="ltr">{error.message}</p>}
+        </div>
+      }
+    />
   );
 }

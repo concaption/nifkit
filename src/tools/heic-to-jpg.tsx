@@ -157,7 +157,7 @@ export default function HeicToJpg({ t, c }: ToolProps) {
               )}
             </div>
           </div>
-          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface-card shadow-xs">
+          <ul className="panel divide-y divide-border overflow-hidden p-0">
             {items.map((i) => (
               <li key={i.id} className="flex items-center gap-3 p-3">
                 {i.out ? <Thumb file={i.out} /> : <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg border border-border bg-surface-section text-[11px] font-semibold text-text-tertiary">HEIC</span>}
@@ -170,7 +170,7 @@ export default function HeicToJpg({ t, c }: ToolProps) {
                     {i.out && ` → ${formatBytes(i.out.size)} · ${i.size}`}
                   </div>
                   {i.state === "busy" && <div className="text-xs text-text-tertiary">{c.processing}</div>}
-                  {i.error && <div className="text-xs text-semantic-error">{i.error}</div>}
+                  <ErrorText msg={i.error} className="mt-0 text-xs" />
                 </div>
                 <IconButton label={c.download} variant="secondary" size="sm" disabled={!i.out} onClick={() => download(i.out!, i.name!)}>
                   <Download aria-hidden="true" />

@@ -6,9 +6,9 @@ import { useEffect, useMemo, useState } from "react";
 import { CalendarDays, Moon } from "@/components/icons";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Segmented, fmt, type ToolProps } from "./kit";
+import { Segmented, fmt, type ToolProps, ErrorText, SettingsCard, SettingsGroup } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
-import { Group, Note, SettingsPanel, Toggle } from "./_pdf-3/ui";
+import { Note, Toggle } from "./_pdf-3/ui";
 import { DateInput } from "./_utilities-2/ui";
 import { CalendarGrid, type DotTone, type GridDay } from "./_faith/CalendarGrid";
 import { PlacePicker, placeTx } from "./_faith/place";
@@ -168,17 +168,17 @@ export default function HebrewCalendar({ t }: ToolProps) {
         <RabbiNote>{t.rabbiNote}</RabbiNote>
       </div>
 
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
-        <Group title={t.place}>
+      <SettingsCard title={t.settings} resetLabel={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+        <SettingsGroup label={t.place}>
           <PlacePicker place={place} setCity={setCity} setPoint={setPoint} tx={placeTx(t)} locale={lang} />
           <p className="text-xs text-text-tertiary">{t.placeHint}</p>
-        </Group>
-        <Group title={t.display}>
+        </SettingsGroup>
+        <SettingsGroup label={t.display}>
           <ScheduleSwitch israel={israel} set={(v) => set({ israel: v, israelSet: true })} t={t} />
           <Toggle label={t.letters} hint={t.lettersHint} v={s.letters} set={(v) => set({ letters: v })} />
           <Toggle label={t.showMinor} v={s.minor} set={(v) => set({ minor: v })} />
-        </Group>
-      </SettingsPanel>
+        </SettingsGroup>
+      </SettingsCard>
     </div>
   );
 }
@@ -257,7 +257,7 @@ function Converter({ t, lang, israel }: { t: Record<string, string>; lang: strin
                 {ev(gres).length > 0 && <p className="text-sm text-brand-primary">{ev(gres).join(" · ")}</p>}
               </div>
             ) : (
-              <p className="text-sm text-semantic-error">{fmt(t.noSuchDay, { n: num(hd ?? 0, lang), month: monthName(y, mm, lang), len: num(monthLength(y, mm), lang) })}</p>
+              <ErrorText msg={fmt(t.noSuchDay, { n: num(hd ?? 0, lang), month: monthName(y, mm, lang), len: num(monthLength(y, mm), lang) })} className="mt-0" />
             )}
           </div>
         </div>

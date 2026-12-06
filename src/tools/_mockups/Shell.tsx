@@ -117,7 +117,7 @@ export function MockupShell({
       ) : (
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="panel space-y-3 lg:sticky lg:top-20">
-            <div className="grid place-items-center overflow-auto rounded-xl border border-border bg-surface-section p-3">
+            <div className="grid place-items-center overflow-auto subpanel">
               <canvas ref={view} className="block h-auto max-h-[68vh] max-w-full rounded-sm object-contain" style={CHECKER} role="img" aria-label={t.preview} />
             </div>
             <p className="text-xs text-text-secondary tabular-nums" dir="ltr">

@@ -4,7 +4,8 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { toCsv } from "../csv";
-import { CopyButton, DownloadButton, fmt, type Common } from "../kit";
+import { cn } from "@/lib/utils";
+import { CopyButton, DataTable, DownloadButton, fmt, type Common } from "../kit";
 
 export type GridData = { columns: string[]; rows: unknown[][] };
 
@@ -35,59 +36,58 @@ export function ResultGrid({ grid, t, c, name = "result", title }: { grid: GridD
   const [shown, setShown] = useState(PAGE);
   const rows = grid.rows.slice(0, shown);
   return (
-    <div className="panel min-w-0 space-y-3 p-0">
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4">
-        <p className="text-sm font-medium text-text-primary">
-          {title && <span className="me-2 font-mono text-text-secondary" dir="ltr">{title}</span>}
-          {fmt(t.gridRows, { n: grid.rows.length.toLocaleString(), cols: grid.columns.length })}
-        </p>
-        <div className="flex flex-wrap gap-1.5">
-          <CopyButton text={grid.rows.length ? gridToCsv(grid) : ""} c={c} />
-          <DownloadButton data={gridToCsv(grid)} filename={`${name}.csv`} type="text/csv;charset=utf-8" c={c} label="CSV" />
-          <DownloadButton data={gridToJson(grid)} filename={`${name}.json`} type="application/json" c={c} label="JSON" />
-        </div>
-      </div>
-      <div className="max-h-[480px] overflow-auto border-t border-border">
-        <table className="w-full border-collapse text-[13px]" dir="ltr">
-          <thead className="sticky top-0 z-10 bg-surface-section">
-            <tr>
-              <th className="w-10 border-b border-border px-2 py-2 text-end font-normal text-text-muted">#</th>
-              {grid.columns.map((col, i) => (
-                <th key={i} className="whitespace-nowrap border-b border-border px-3 py-2 text-start font-semibold text-text-primary">
-                  {col}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r, i) => (
-              <tr key={i} className="odd:bg-surface-card even:bg-surface-section/40 hover:bg-brand-primary-light/30">
-                <td className="border-b border-border px-2 py-1.5 text-end font-mono text-text-muted">{i + 1}</td>
-                {grid.columns.map((_, j) => {
-                  const v = r[j];
-                  const isNull = v === null || v === undefined;
-                  const num = typeof v === "number" || typeof v === "bigint";
-                  return (
-                    <td key={j} className={`max-w-[360px] truncate border-b border-border px-3 py-1.5 font-mono ${num ? "text-end tabular-nums" : "text-start"} ${isNull ? "italic text-text-muted" : "text-text-primary"}`} title={isNull ? "NULL" : cellText(v)}>
-                      {isNull ? "NULL" : cellText(v)}
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {!grid.rows.length && <p className="px-4 py-6 text-center text-sm text-text-tertiary">{t.gridEmpty}</p>}
-      </div>
+    <div className="min-w-0 space-y-2">
+      <DataTable
+        dense
+        striped
+        maxHeight="30rem"
+        title={
+          <>
+            {title && (
+              <span className="me-2 font-mono text-text-secondary" dir="ltr">
+                {title}
+              </span>
+            )}
+            {fmt(t.gridRows, { n: grid.rows.length.toLocaleString(), cols: grid.columns.length })}
+          </>
+        }
+        actions={
+          <>
+            <CopyButton text={grid.rows.length ? gridToCsv(grid) : ""} c={c} />
+            <DownloadButton data={gridToCsv(grid)} filename={`${name}.csv`} type="text/csv;charset=utf-8" c={c} label="CSV" />
+            <DownloadButton data={gridToJson(grid)} filename={`${name}.json`} type="application/json" c={c} label="JSON" />
+          </>
+        }
+        empty={t.gridEmpty}
+        rows={rows.map((r) => ({ r }))}
+        rowClassName={() => "hover:bg-brand-primary-light/30"}
+        columns={[
+          { key: "#", header: "#", numeric: true, className: "w-px text-text-muted", render: (_, i) => i + 1 },
+          ...grid.columns.map((col, j) => ({
+            key: String(j),
+            header: <span dir="ltr">{col}</span>,
+            render: ({ r }: { r: unknown[] }) => {
+              const v = r[j];
+              const isNull = v === null || v === undefined;
+              const num = typeof v === "number" || typeof v === "bigint";
+              const text = isNull ? "NULL" : cellText(v);
+              return (
+                <span dir="ltr" title={text} className={cn("block max-w-[360px] truncate font-mono text-[13px]", num && "text-end tabular-nums", isNull ? "italic text-text-muted" : "text-text-primary")}>
+                  {text}
+                </span>
+              );
+            },
+          })),
+        ]}
+      />
       {grid.rows.length > shown && (
-        <div className="flex flex-wrap items-center justify-between gap-2 px-4 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs text-text-tertiary">{fmt(t.gridShowing, { n: shown.toLocaleString(), total: grid.rows.length.toLocaleString() })}</p>
           <Button size="sm" variant="secondary" onClick={() => setShown((s) => s + PAGE * 4)}>
             {t.gridMore}
           </Button>
         </div>
       )}
-      {grid.rows.length <= shown && <div className="pb-1" />}
     </div>
   );
 }

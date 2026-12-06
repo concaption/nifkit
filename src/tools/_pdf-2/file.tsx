@@ -98,7 +98,7 @@ export type PickerText = { pages: string; badPdf: string; locked: string; passwo
 
 export function FileCard({ c, name, size, detail, onChange, error, bytes }: { c: Common; name: string; size: number; detail?: string; onChange: () => void; error?: boolean; bytes?: Uint8Array | null }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-border bg-surface-card p-3 shadow-xs">
+    <div className="panel flex items-center gap-3">
       {bytes !== undefined ? (
         <Cover bytes={bytes} className="h-12 w-9" />
       ) : (

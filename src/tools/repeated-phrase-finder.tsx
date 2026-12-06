@@ -2,7 +2,7 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { NumberField } from "@/components/ui/NumberField";
 import { RangeSlider } from "@/components/ui/Slider";
-import { Check, Controls, DownloadButton, Panel, type ToolProps } from "./kit";
+import { Check, Controls, DataTable, DownloadButton, type ToolProps } from "./kit";
 import { TextInput } from "./_text/TextInput";
 import { MiniStats } from "./_text/MiniStats";
 import { PHRASES_SAMPLE } from "./_text/samples";
@@ -66,30 +66,20 @@ export default function RepeatedPhraseFinder({ t, c }: ToolProps) {
       />
       <TextInput value={s} set={setS} c={c} openLabel={t.openFile} placeholder={t.placeholder} example={PHRASES_SAMPLE} exampleLabel={t.example} />
       {list.length > 0 && (
-        <Panel className="overflow-auto p-0">
-          <div className="flex items-center justify-between gap-2 p-3">
-            <h2 className="text-sm font-medium text-text-primary">{t.results}</h2>
-            <DownloadButton data={csv([[t.phrase, t.words, t.count], ...list.map((x) => [x.p, x.len, x.n])])} filename="repeated-phrases.csv" type="text/csv;charset=utf-8" c={c} label="CSV" />
-          </div>
-          <table className="w-full text-sm">
-            <thead className="bg-surface-section text-text-secondary">
-              <tr>
-                <th className="px-3 py-2 text-start font-medium">{t.phrase}</th>
-                <th className="px-3 py-2 text-end font-medium">{t.words}</th>
-                <th className="px-3 py-2 text-end font-medium">{t.count}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {shown.map((x) => (
-                <tr key={x.p} className="border-t border-border">
-                  <td className="break-words px-3 py-1.5 text-text-primary" dir="auto">{x.p}</td>
-                  <td className="px-3 py-1.5 text-end tabular-nums text-text-secondary">{x.len}</td>
-                  <td className="px-3 py-1.5 text-end font-medium tabular-nums text-text-primary">{x.n}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Panel>
+        <DataTable
+          dense
+          maxHeight={null}
+          title={<h2 className="text-sm font-medium text-text-primary">{t.results}</h2>}
+          caption={t.results}
+          actions={<DownloadButton data={csv([[t.phrase, t.words, t.count], ...list.map((x) => [x.p, x.len, x.n])])} filename="repeated-phrases.csv" type="text/csv;charset=utf-8" c={c} label="CSV" />}
+          rowKey={(x) => x.p}
+          rows={shown}
+          columns={[
+            { key: "p", header: t.phrase, wrap: true, render: (x) => <span dir="auto">{x.p}</span> },
+            { key: "len", header: t.words, numeric: true, className: "text-text-secondary", render: (x) => x.len },
+            { key: "n", header: t.count, numeric: true, className: "font-medium", render: (x) => x.n },
+          ]}
+        />
       )}
     </div>
   );

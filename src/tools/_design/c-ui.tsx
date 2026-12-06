@@ -1,35 +1,11 @@
 "use client";
 // Group C helpers: simple data table, size presets and image export for generated art.
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { DataTable as KitTable } from "../kit";
 
+/** Plain header + array rows table (kit DataTable, dense, no height cap). */
 export function DataTable({ head, rows, className }: { head: ReactNode[]; rows: ReactNode[][]; className?: string }) {
-  return (
-    <div className={cn("overflow-x-auto rounded-2xl border border-border bg-surface-card", className)}>
-      <table className="w-full text-[13px] tabular-nums">
-        <thead className="bg-surface-section text-text-secondary">
-          <tr>
-            {head.map((h, i) => (
-              <th key={i} className="whitespace-nowrap px-3 py-2 text-start font-medium">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-t border-border">
-              {r.map((cell, j) => (
-                <td key={j} className="px-3 py-1.5 align-middle">
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+  return <KitTable columns={head} rows={rows} dense maxHeight={null} className={className} />;
 }
 
 /** Common canvas sizes for wallpapers and backgrounds. */

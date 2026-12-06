@@ -105,7 +105,7 @@ function ImageCard({ item, index, t, c }: { item: Found; index: number; t: Recor
   }
   return (
     <div className="panel space-y-3">
-      <div className="grid min-h-40 place-items-center overflow-auto rounded-xl border border-border bg-surface-section p-3">
+      <div className="subpanel grid min-h-40 place-items-center overflow-auto">
         {url && !failed && (
           // eslint-disable-next-line @next/next/no-img-element
           <img ref={img} src={url} alt={fmt(t.previewAlt, { n: index + 1 })} className="max-h-96 max-w-full" onLoad={(e) => setDims({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })} onError={() => setFailed(true)} />

@@ -5,6 +5,9 @@ import { Check, Controls, Panel, Segmented, fmt, type ToolProps } from "./kit";
 import { CodeTabs } from "./_design/w2";
 import { Presets, Sl } from "./_design/a-ui";
 
+// Sample fill for the shape preview (content, not chrome): a fixed gradient so the clipped shape reads on any theme.
+const PREVIEW_FILL = "bg-gradient-to-br from-orange-500 to-violet-500";
+
 type P = [number, number];
 type Shape = "polygon" | "circle" | "ellipse" | "inset";
 
@@ -117,8 +120,8 @@ export default function ClipPathGenerator({ t, c }: ToolProps) {
               onPointerUp={() => (drag.current = null)}
               onPointerCancel={() => (drag.current = null)}
             >
-              {showOutside && <div className="absolute inset-0 rounded-md bg-gradient-to-br from-orange-500 to-violet-500 opacity-15" />}
-              <div className="absolute inset-0 bg-gradient-to-br from-orange-500 to-violet-500" style={{ clipPath: value }} />
+              {showOutside && <div className={"absolute inset-0 rounded-md opacity-15 " + PREVIEW_FILL} />}
+              <div className={"absolute inset-0 " + PREVIEW_FILL} style={{ clipPath: value }} />
               <div className="pointer-events-none absolute inset-0 rounded-md border border-dashed border-border-hover" />
               {shape === "polygon" &&
                 pts.map(([x, y], i) => (

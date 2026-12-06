@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { Check, Controls, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { nf, parseNum, plain, toCsv } from "./_finance/num";
-import { DataTable, Headline, LineChart, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, LineChart, Num } from "./_finance/ui";
 import { depDeclining, depStraight, depSyd, type DepRow } from "./_finance-2/calc";
 import { CurrencySelect, Note, currencySymbol, useCurrency } from "./_finance-2/money";
 
@@ -50,7 +50,7 @@ export default function DepreciationCalculator({ t, c }: ToolProps) {
       {r ? (
         <>
           <Headline label={fmt(t.firstYear, { m: names[method] })} value={cur.m(r.rows[0].dep)} sub={fmt(t.firstSub, { p: nf((r.rows[0].dep / r.C) * 100, 2) })} copy={plain(r.rows[0].dep)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.depreciable} value={cur.m(r.C - r.S)} hint={t.depreciableHint} />
             <Stat label={t.finalBook} value={cur.m(r.rows[r.rows.length - 1].end)} />
             {method === "sl" && <Stat label={t.rate} value={`${nf(100 / r.L, 2)}%`} hint={t.slRate} />}

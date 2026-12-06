@@ -5,12 +5,12 @@ import { useEffect, useState, type ReactNode } from "react";
 import { CalendarPlus, Download } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { download } from "../kit";
+import { ResultHero, download } from "../kit";
 import { ICS_MIME, googleCalendarUrl, toIcs, type IcsEvent } from "../_faith/events";
 
 export function Note({ icon, children }: { icon?: ReactNode; children: ReactNode }) {
   return (
-    <p className="flex items-start gap-2 rounded-xl border border-border bg-surface-section p-3 text-[13px] text-text-secondary">
+    <p className="subpanel flex items-start gap-2 text-[13px] text-text-secondary">
       {icon && <span className="mt-0.5 shrink-0 text-brand-primary">{icon}</span>}
       <span>{children}</span>
     </p>
@@ -36,18 +36,9 @@ export function ColorChip({ color, label, className }: { color: string; label: s
   );
 }
 
-/** A large headline result: a small label, the value, and an optional line under it. */
+/** A large headline result: the kit ResultHero (label, value, optional line under it, action at the end). */
 export function BigResult({ label, value, sub, action }: { label: ReactNode; value: ReactNode; sub?: ReactNode; action?: ReactNode }) {
-  return (
-    <div className="flex flex-wrap items-start justify-between gap-3">
-      <div className="min-w-0" aria-live="polite">
-        <p className="text-xs text-text-tertiary">{label}</p>
-        <p className="text-2xl font-semibold text-text-primary sm:text-3xl">{value}</p>
-        {sub && <p className="mt-0.5 text-sm text-text-secondary">{sub}</p>}
-      </div>
-      {action}
-    </div>
-  );
+  return <ResultHero label={label} value={value} sub={sub} action={action} valueDir="auto" live className="shadow-none" />;
 }
 
 const jsonCache = new Map<string, Promise<unknown>>();
@@ -111,7 +102,7 @@ export function CalendarButtons({ events, filename, calName, icsLabel, googleLab
         {icsLabel}
       </Button>
       {googleLabel && events.length === 1 && (
-        <a href={googleCalendarUrl(events[0])} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-border px-3 text-sm text-text-primary hover:bg-surface-section">
+        <a href={googleCalendarUrl(events[0])} target="_blank" rel="noopener noreferrer" className={cn("inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface-card px-3 text-sm font-medium text-text-primary shadow-xs transition-colors hover:border-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary", size === "md" ? "py-2.5 touch:min-h-11" : "h-8 touch:min-h-10")}>
           <CalendarPlus size={15} aria-hidden="true" />
           {googleLabel}
         </a>

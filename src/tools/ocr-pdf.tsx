@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Play, X } from "@/components/icons";
@@ -137,11 +138,11 @@ export default function OcrPdf({ t, c }: ToolProps) {
               <span className="label">{t.languages}</span>
               <div className="mt-1.5 flex flex-wrap items-center gap-2">
                 {chosen.map((code) => (
-                  <span key={code} className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-section py-1 ps-3 pe-1 text-sm text-text-primary">
+                  <span key={code} className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface-section py-0.5 ps-3 pe-0.5 text-sm text-text-primary">
                     {names[code]}
-                    <button type="button" className="rounded-full p-1 text-text-tertiary hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none" aria-label={fmt(t.removeLang, { lang: names[code] })} onClick={() => setLangs(chosen.filter((x) => x !== code))}>
+                    <IconButton label={fmt(t.removeLang, { lang: names[code] })} size="sm" className="h-6 w-6 rounded-md touch:h-8 touch:w-8 [&_svg]:h-3 [&_svg]:w-3" onClick={() => setLangs(chosen.filter((x) => x !== code))}>
                       <X size={12} aria-hidden="true" />
-                    </button>
+                    </IconButton>
                   </span>
                 ))}
                 <Select

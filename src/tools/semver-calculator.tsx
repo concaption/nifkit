@@ -39,7 +39,7 @@ function Compare({ t, c }: ToolProps) {
         <VersionInput id="sv-b" label={t.versionB} value={b} set={setB} t={t} />
       </div>
       {r !== null && va && vb && (
-        <div className="rounded-xl border border-border bg-surface-section p-4">
+        <div className="subpanel">
           <p className="font-mono text-lg text-text-primary" dir="ltr">
             {format(va, true)} {r < 0 ? "<" : r > 0 ? ">" : "="} {format(vb, true)}
           </p>
@@ -107,7 +107,7 @@ function RangeCheck({ t, c }: ToolProps) {
       </div>
       {!r && range.trim() && <ErrorText msg={t.badRange} />}
       {r && (
-        <div className="rounded-xl border border-border bg-surface-section p-3">
+        <div className="subpanel">
           <span className="text-xs text-text-tertiary">{t.means}</span>
           <p className="break-all font-mono text-[13px] text-text-primary" dir="ltr">{rangeToString(r)}</p>
         </div>

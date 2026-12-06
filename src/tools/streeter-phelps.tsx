@@ -4,7 +4,7 @@ import { Plot, sample } from "./eng-plot";
 import { Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { fmtNum, parseNum } from "./_eng-systems/num";
 import { doSat, spCritical, spDeficit } from "./_eng-systems/sci";
-import { Headline, Note, Qty, Working, statFit } from "./_eng-systems/ui";
+import { Headline, Note, Qty, Working } from "./_eng-systems/ui";
 
 const n = parseNum;
 
@@ -106,7 +106,7 @@ export default function StreeterPhelps({ t, c }: ToolProps) {
             copy={String(sat - res.cr.dc)}
             c={c}
           />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.dc} value={`${fmtNum(res.cr.dc)} mg/L`} />
             <Stat label="L0" value={`${fmtNum(L0)} mg/L`} hint={t.mixed} />
             <Stat label="D0" value={`${fmtNum(D0)} mg/L`} hint={fmt(t.doMix, { d: fmtNum(DOmix) })} />

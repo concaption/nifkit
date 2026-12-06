@@ -110,7 +110,7 @@ export default function ArchiveConverter({ t, c }: ToolProps) {
       {!file ? (
         <FileDrop c={c} accept=".zip,.tar,.tgz,.gz,application/zip,application/x-tar,application/gzip" hint={t.hint} sample={sample} onFiles={(f) => setFile(f[0] ?? null)} />
       ) : (
-        <div className="flex items-center gap-3 rounded-xl border border-border bg-surface-card p-3 shadow-xs">
+        <div className="panel flex items-center gap-3">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-primary-light text-brand-primary">
             <Archive size={18} aria-hidden="true" />
           </span>

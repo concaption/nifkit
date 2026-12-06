@@ -59,7 +59,7 @@ export default function SpreadsheetEditor({ t, c }: ToolProps) {
   };
 
   const busyBar = busy && (
-    <div className="flex items-center gap-2 rounded-xl border border-border bg-surface-section px-3 py-2 text-[13px] text-text-secondary" role="status">
+    <div className="subpanel flex items-center gap-2 py-2 text-[13px] text-text-secondary" role="status">
       <Spinner size="sm" />
       {busy}
     </div>

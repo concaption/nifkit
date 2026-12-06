@@ -220,7 +220,7 @@ export function VarInput({
                     e.preventDefault();
                     pick(s);
                   }}
-                  className={cn("flex w-full items-center justify-between gap-3 rounded-lg px-2 py-1 text-start font-mono text-[12px]", i === sel ? "bg-brand-primary-light text-text-primary" : "text-text-secondary hover:bg-surface-section")}
+                  className={cn("flex w-full items-center justify-between gap-3 rounded-lg px-2 py-1 text-start font-mono text-xs", i === sel ? "bg-brand-primary-light text-text-primary" : "text-text-secondary hover:bg-surface-section")}
                 >
                   <span className="truncate">{s}</span>
                   {varCtx && v && <span className="max-w-[50%] truncate text-text-muted">{v.source === "dynamic" ? t.dynamicVar : v.secret ? mask(v.value) : v.value}</span>}

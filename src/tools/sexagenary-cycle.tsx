@@ -7,7 +7,7 @@ import { Info } from "@/components/icons";
 import { DatePicker, TimePicker } from "@/components/ui/DatePicker";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Check, fmt, type ToolProps } from "./kit";
+import { Check, fmt, type ToolProps, ErrorText } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { ZoneSelect } from "./_sky-calendar/ZoneSelect";
 import { ANIMALS } from "./_faith/lunisolar";
@@ -34,7 +34,7 @@ export default function SexagenaryCycle({ t }: ToolProps) {
     const instant = localMidnight(day, tz) + (h * 60 + mi) * 60000;
     return pillarsOf(E.astro, E.cal("zh"), instant, { y, m, d, h, mi }, { yearRule: rule, ziChangesDay: zi });
   }, [E, day, time, tz, rule, zi]);
-  if (error) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (error) return <ErrorText variant="panel" msg={t.loadError} />;
   if (!E) return <div className="panel h-96 skeleton" aria-busy="true" />;
   const rows = res ? ([["year", res.year], ["month", res.month], ["day", res.day], ["hour", res.hour]] as const) : [];
   const thisYear = new Date().getFullYear();

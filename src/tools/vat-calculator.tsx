@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Check, Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { money, nf, parseNum, plain } from "./_business/num";
-import { Chips, Headline, Num, statFit } from "./_business/ui";
+import { Chips, Headline, Num } from "./_business/ui";
 
 const RATES = [5, 7, 8, 10, 12, 13, 15, 16, 18, 19, 20, 21, 23, 25];
 
@@ -30,7 +30,7 @@ export default function VatCalculator({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls className="grid items-start gap-4 sm:grid-cols-3">
         <Field label={t.mode} className="col-span-full">
-          <Segmented
+          <Segmented size="field"
             value={mode}
             onChange={setMode}
             label={t.mode}
@@ -63,7 +63,7 @@ export default function VatCalculator({ t, c }: ToolProps) {
       {ok ? (
         <>
           <Headline label={mode === "add" ? t.gross : t.net} value={money(mode === "add" ? gross : net)} sub={fmt(t.taxSub, { v: money(tax1 + tax2) })} copy={plain(mode === "add" ? gross : net)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.net} value={money(net)} />
             <Stat label={second ? fmt(t.taxN, { n: 1, r: nf(r1 * 100, 3) }) : fmt(t.taxR, { r: nf(r1 * 100, 3) })} value={money(tax1)} />
             {second && <Stat label={fmt(t.taxN, { n: 2, r: nf(r2 * 100, 3) })} value={money(tax2)} />}

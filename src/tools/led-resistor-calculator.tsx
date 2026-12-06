@@ -7,7 +7,7 @@ import { Controls, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { type ESeries, eNearest, fmtNum, fmtSI } from "./_eng-electrical/num";
 import { ledResistor, ratingFor } from "./_eng-electrical/circuits";
 import { Part, Txt, Wire, Dot, SUB } from "./_eng-electrical/draw";
-import { Headline, Note, Qty, U, Working, qv, statFit } from "./_eng-electrical/ui";
+import { Headline, Note, Qty, U, Working, qv } from "./_eng-electrical/ui";
 
 const PRESETS: { id: string; vf: string; i: string }[] = [
   { id: "red", vf: "2.0", i: "20" },
@@ -121,7 +121,7 @@ export default function LedResistor({ t, c }: ToolProps) {
             copy={String(rStd)}
             c={c}
           />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.pR} value={fmtSI(pStd, "W")} hint={Number.isFinite(rating) ? fmt(t.rating, { w: rating >= 1 ? `${rating} W` : `1/${Math.round(1 / rating)} W` }) : t.tooHot} />
             <Stat label={t.total} value={fmtSI(iStd * M, "A")} hint={fmt(t.resistorsNeeded, { n: M })} />
             <Stat label={t.pTotal} value={fmtSI(pTot, "W")} />

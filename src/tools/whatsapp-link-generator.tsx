@@ -7,6 +7,10 @@ import { Select } from "@/components/ui/Select";
 import { Check, CopyButton, DownloadButton, ErrorText, Output, Panel, PaneHeader, Segmented, download, fmt, type ToolProps } from "./kit";
 import { DIAL } from "./_social-2/dial";
 import { intlLocale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+
+/** Colours of the chat app being previewed (content, not Nifkit chrome: they stay fixed in every theme). */
+const CHAT = { wall: "#efeae2", bubble: "#d9fdd3", meta: "text-[#54656f]", text: "text-[#111b21]", muted: "text-[#667781]" } as const;
 
 /** Render chat formatting: *bold*, _italic_, ~strike~, ```mono```, `code`. Returns React nodes, never HTML. */
 function formatChat(s: string): ReactNode[] {
@@ -165,7 +169,7 @@ export default function WhatsappLinkGenerator({ t, c }: ToolProps) {
                 </a>
                 <CopyButton text={link} c={c} variant="primary" />
               </PaneHeader>
-              <p className="break-all rounded-xl border border-border bg-surface-section p-3 font-mono text-[13px] text-text-primary" dir="ltr">
+              <p className="subpanel break-all font-mono text-[13px] text-text-primary" dir="ltr">
                 {link}
               </p>
             </div>
@@ -176,12 +180,12 @@ export default function WhatsappLinkGenerator({ t, c }: ToolProps) {
       <div className="min-w-0 space-y-4 lg:sticky lg:top-20 lg:self-start">
         <Panel className="space-y-3">
           <p className="text-sm font-medium text-text-primary">{t.preview}</p>
-          <div className="rounded-xl p-3" style={{ background: "#efeae2" }}>
-            <p className="mb-2 text-center text-[11px] text-[#54656f]" dir="ltr">
+          <div className="rounded-xl p-3" style={{ background: CHAT.wall }}>
+            <p className={cn("mb-2 text-center text-[11px]", CHAT.meta)} dir="ltr">
               {shown || t.anyContact}
             </p>
-            <div className="ms-auto w-fit max-w-[90%] whitespace-pre-wrap break-words rounded-lg rounded-se-none px-2.5 py-1.5 text-[14px] text-[#111b21] shadow-xs" style={{ background: "#d9fdd3" }} dir="auto">
-              {msg ? formatChat(msg) : <span className="text-[#667781]">{t.emptyMessage}</span>}
+            <div className={cn("ms-auto w-fit max-w-[90%] whitespace-pre-wrap break-words rounded-lg rounded-se-none px-2.5 py-1.5 text-[14px] shadow-xs", CHAT.text)} style={{ background: CHAT.bubble }} dir="auto">
+              {msg ? formatChat(msg) : <span className={CHAT.muted}>{t.emptyMessage}</span>}
             </div>
           </div>
         </Panel>

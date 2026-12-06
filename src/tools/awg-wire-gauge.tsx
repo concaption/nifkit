@@ -1,11 +1,10 @@
 "use client";
 import { useState } from "react";
 import { Select } from "@/components/ui/Select";
-import { cn } from "@/lib/utils";
-import { Controls, CopyButton, PaneHeader, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, CopyButton, DataTable, PaneHeader, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { fmtNum } from "./_eng-electrical/num";
 import { MM2, SWG_IN, areaMm2, awgDiameter, awgName, rhoAt, swgName } from "./_eng-electrical/circuits";
-import { Headline, Note, Qty, statFit } from "./_eng-electrical/ui";
+import { Headline, Note, Qty } from "./_eng-electrical/ui";
 
 type From = "awg" | "swg" | "mm2" | "dmm" | "din";
 const AWGS = Array.from({ length: 44 }, (_, i) => i - 3); // 4/0 .. 40
@@ -85,7 +84,7 @@ export default function AwgWireGauge({ t, c }: ToolProps) {
       {ok ? (
         <>
           <Headline label={t.area} value={`${fmtNum(A, 4)} mm²`} sub={fmt(t.diam, { mm: fmtNum(d, 4), inch: fmtNum(d / 25.4, 4) })} copy={String(A)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.nearAwg} value={`${awgName(nAwg)} AWG`} hint={`${fmtNum(areaMm2(awgDiameter(nAwg)), 4)} mm²`} />
             <Stat label={t.nearSwg} value={`${swgName(nSwg)} SWG`} hint={`${fmtNum(areaMm2(SWG_IN[nSwg] * 25.4), 4)} mm²`} />
             <Stat label={t.nearMm2} value={`${nMm2} mm²`} hint={t.nearMm2Hint} />
@@ -109,31 +108,25 @@ export default function AwgWireGauge({ t, c }: ToolProps) {
           />
           <CopyButton text={csv} c={{ ...c, copy: t.copyCsv }} />
         </PaneHeader>
-        <div className="max-h-[480px] overflow-auto rounded-xl border border-border" dir="ltr">
-          <table className="w-full text-sm tabular-nums">
-            <thead className="sticky top-0 bg-surface-section text-text-secondary">
-              <tr>
-                {[table.toUpperCase(), "mm", "in", "mm²", "kcmil", `Ω/km`, `Ω/1000 ft`].map((h) => (
-                  <th key={h} className="px-3 py-2 text-start font-medium whitespace-nowrap">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.name} className={cn("border-t border-border", r.hit && "bg-brand-primary-light/40 font-semibold")}>
-                  <td className="px-3 py-1.5 whitespace-nowrap">{r.name}</td>
-                  <td className="px-3 py-1.5">{r.d.toFixed(3)}</td>
-                  <td className="px-3 py-1.5">{(r.d / 25.4).toFixed(4)}</td>
-                  <td className="px-3 py-1.5">{fmtNum(r.a, 4)}</td>
-                  <td className="px-3 py-1.5">{fmtNum((r.d / 0.0254) ** 2 / 1000, 4)}</td>
-                  <td className="px-3 py-1.5">{fmtNum(r.r, 4)}</td>
-                  <td className="px-3 py-1.5">{fmtNum(r.r * 0.3048, 4)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div dir="ltr">
+          <DataTable
+            framed={false}
+            dense
+            maxHeight="480px"
+            className="overflow-hidden rounded-xl border border-border"
+            columns={[
+              { header: table.toUpperCase(), render: (r: (typeof rows)[number]) => r.name },
+              { header: "mm", numeric: true, align: "start", render: (r: (typeof rows)[number]) => r.d.toFixed(3) },
+              { header: "in", numeric: true, align: "start", render: (r: (typeof rows)[number]) => (r.d / 25.4).toFixed(4) },
+              { header: "mm²", numeric: true, align: "start", render: (r: (typeof rows)[number]) => fmtNum(r.a, 4) },
+              { header: "kcmil", numeric: true, align: "start", render: (r: (typeof rows)[number]) => fmtNum((r.d / 0.0254) ** 2 / 1000, 4) },
+              { header: "Ω/km", numeric: true, align: "start", render: (r: (typeof rows)[number]) => fmtNum(r.r, 4) },
+              { header: "Ω/1000 ft", numeric: true, align: "start", render: (r: (typeof rows)[number]) => fmtNum(r.r * 0.3048, 4) },
+            ]}
+            rows={rows}
+            rowKey={(r) => r.name}
+            rowClassName={(r) => (r.hit ? "bg-brand-primary-light/40 font-semibold" : undefined)}
+          />
         </div>
       </div>
       <Note>{t.note}</Note>

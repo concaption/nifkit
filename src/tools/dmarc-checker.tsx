@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { CopyButton, ErrorText, Panel, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { LookupBar } from "./_network/ui";
@@ -134,14 +135,14 @@ export default function DmarcChecker({ t, c }: ToolProps) {
             {t.recordLabel}
           </label>
           <textarea id="dmarc-record" className="code-field min-h-24" value={record} onChange={(e) => setRecord(e.target.value)} spellCheck={false} dir="ltr" placeholder="v=DMARC1; p=reject; rua=mailto:..." />
-          <button type="button" className="text-sm font-medium text-brand-primary hover:underline" onClick={() => setRecord(SAMPLE)}>
+          <Button type="button" size="sm" variant="secondary" className="self-start" onClick={() => setRecord(SAMPLE)}>
             {t.sample}
-          </button>
+          </Button>
         </Panel>
       )}
       <ErrorText msg={err} />
-      {mode === "domain" && res && !res.record && <Panel className="text-sm text-semantic-error">{fmt(t.noRecord, { d: res.domain })}</Panel>}
-      {mode === "domain" && res?.multiple && <Panel className="text-sm text-semantic-error">{t.multiple}</Panel>}
+      {mode === "domain" && res && !res.record && <ErrorText variant="panel" msg={fmt(t.noRecord, { d: res.domain })} />}
+      {mode === "domain" && res?.multiple && <ErrorText variant="panel" msg={t.multiple} />}
       {mode === "domain" && res?.inherited && <Panel className="text-sm text-text-secondary">{fmt(t.inherited, { d: res.domain, org: res.queried })}</Panel>}
       {rec && a && (
         <div className="space-y-4" aria-live="polite">

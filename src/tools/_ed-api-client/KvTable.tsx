@@ -4,10 +4,14 @@
 import { useMemo, useRef, useState } from "react";
 import { Eye, EyeOff, File as FileIcon, Trash2, Upload } from "@/components/icons";
 import { Checkbox } from "@/components/ui/Checkbox";
+import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { formatBytes } from "../kit";
+import { Chip, formatBytes } from "../kit";
+
+/** Small text actions in the table header ("Bulk edit", "Show description"). */
+const LINK_BTN = "h-6 rounded-md px-2 text-xs font-normal touch:min-h-8";
 import { VarInput } from "./VarInput";
 import { kv, type KV } from "./types";
 
@@ -84,22 +88,24 @@ export function KvTable({
         <span className="text-[11px] font-semibold uppercase tracking-wider text-text-tertiary">{label}</span>
         <div className="flex items-center gap-1">
           {!bulk && (
-            <button type="button" onClick={() => setDescOn((v) => !v)} className="rounded-md px-2 py-0.5 text-xs text-text-secondary hover:bg-surface-section hover:text-text-primary">
+            <Button type="button" variant="ghost" size="sm" onClick={() => setDescOn((v) => !v)} className={LINK_BTN}>
               {descOn ? t.hideDesc : t.showDesc}
-            </button>
+            </Button>
           )}
           {mode !== "fixed" && mode !== "form" && (
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={() => {
                 if (!bulk) setBulkText(toBulk(rows));
                 else onChange(fromBulk(bulkText, rows));
                 setBulk((b) => !b);
               }}
-              className="rounded-md px-2 py-0.5 text-xs text-text-secondary hover:bg-surface-section hover:text-text-primary"
+              className={LINK_BTN}
             >
               {bulk ? t.keyValueEdit : t.bulkEdit}
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -159,17 +165,17 @@ export function KvTable({
                     <td className="px-1 py-1">
                       {mode === "form" && r.type === "file" ? (
                         <div className="flex items-center gap-2 px-1 py-1">
-                          <button
-                            type="button"
+                          <Chip
+                            size="sm"
                             onClick={() => {
                               fileRow.current = r.id;
                               fileInput.current?.click();
                             }}
-                            className="inline-flex min-w-0 items-center gap-1.5 rounded-lg border border-border px-2 py-1 text-xs text-text-secondary hover:border-border-hover hover:text-text-primary"
+                            icon={r.file ? <FileIcon size={13} aria-hidden="true" /> : <Upload size={13} aria-hidden="true" />}
+                            className="min-w-0 font-normal"
                           >
-                            {r.file ? <FileIcon size={13} aria-hidden="true" /> : <Upload size={13} aria-hidden="true" />}
                             <span className="truncate">{r.file ? `${r.fileName} (${formatBytes(r.file.size)})` : r.fileName ? `${t.chooseFile}: ${r.fileName}` : t.chooseFile}</span>
-                          </button>
+                          </Chip>
                         </div>
                       ) : (
                         <div className="flex items-center gap-0.5">
@@ -195,7 +201,7 @@ export function KvTable({
                           {mode === "vars" && r.secret && !isGhost && (
                             <button
                               type="button"
-                              className="shrink-0 rounded px-1 text-[11px] text-text-tertiary hover:text-text-primary"
+                              className="shrink-0 rounded-sm px-1 text-[11px] text-text-tertiary hover:text-text-primary"
                               onClick={() =>
                                 setReveal((s) => {
                                   const n = new Set(s);

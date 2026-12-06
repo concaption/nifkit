@@ -4,7 +4,7 @@ import { Plot, sample } from "./eng-plot";
 import { Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { fmtNum, fmtSI } from "./_eng-systems/num";
 import { C0, fresnel, fspl, noiseFloor, solveMonotone } from "./_eng-systems/comms";
-import { Headline, Note, Qty, Table, U, Working, qv, statFit, type Unit } from "./_eng-systems/ui";
+import { Headline, Note, Qty, Table, U, Working, qv, type Unit } from "./_eng-systems/ui";
 
 const PWR: Unit[] = [
   { id: "dBm", label: "dBm", f: 1 },
@@ -100,7 +100,7 @@ export default function LinkBudget({ t, c }: ToolProps) {
       {res ? (
         <>
           <Headline label={t.margin} value={`${fmtNum(res.margin)} dB`} sub={res.margin >= 0 ? t.closes : t.fails} copy={String(res.margin)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.pr} value={`${fmtNum(res.Pr)} dBm`} hint={mw(res.Pr)} />
             <Stat label="EIRP" value={`${fmtNum(res.eirp)} dBm`} hint={mw(res.eirp)} />
             <Stat label="FSPL" value={`${fmtNum(res.L)} dB`} />

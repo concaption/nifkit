@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { CopyButton, Field, Segmented, download, fmt, type ToolProps } from "./kit";
+import { CopyButton, Field, Segmented, download, fmt, type ToolProps, ErrorText } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Group, SettingsPanel, Toggle } from "./_pdf-3/ui";
 import { Attribution, useScripture, verseImage, type Verse } from "./_faith/scripture";
@@ -98,7 +98,7 @@ export default function Dhammapada({ t, c }: ToolProps) {
         </div>
 
         {loading && <div className="panel h-48 skeleton" aria-busy="true" />}
-        {error && <p className="text-sm text-semantic-error">{t.loadError}</p>}
+        {error && <ErrorText msg={t.loadError} className="mt-0" />}
 
         {doc && mode === "day" && cur && (
           <section className="panel space-y-4" aria-live="polite" aria-label={t.modeDay}>

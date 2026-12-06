@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Slider } from "@/components/ui/Slider";
-import { Check, MoreOptions, type ToolProps } from "./kit";
+import { Check, Chip, MoreOptions, type ToolProps } from "./kit";
 import Studio from "./_image-2/Studio";
 import { ctx2d, newCanvas, roundRect } from "./_image-2/canvas";
 import { BASIC, ColorField, Grow, Swatches } from "./_image-2/ui";
@@ -81,10 +81,8 @@ export default function ImageBorder({ t, c }: ToolProps) {
         <>
           <div className="flex w-full flex-wrap gap-2">
             {PRESETS.map((p) => (
-              <button
+              <Chip
                 key={p.key}
-                type="button"
-                className="min-h-8 rounded-lg border border-border bg-surface-card px-2.5 text-[13px] font-medium text-text-secondary transition-colors hover:border-border-hover hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none touch:min-h-10"
                 onClick={() => {
                   setPad(p.v[0]);
                   setBorder(p.v[1]);
@@ -94,7 +92,7 @@ export default function ImageBorder({ t, c }: ToolProps) {
                 }}
               >
                 {t[p.key]}
-              </button>
+              </Chip>
             ))}
           </div>
           <Grow>

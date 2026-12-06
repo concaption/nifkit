@@ -5,10 +5,11 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { Download, FolderOpen, ImagePlus, Layers as LayersIcon, Maximize, Minimize, MousePointer, PanelLeft, PanelRight, PenTool, Redo, Sliders, Square, Type, Undo, ZoomIn, ZoomOut } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
+import { IconButton } from "@/components/ui/IconButton";
 import { Kbd } from "@/components/ui/Kbd";
 import { Segmented } from "@/components/ui/Segmented";
 import { cn } from "@/lib/utils";
-import { FileDrop, baseName, copyText, download, fmt, type ToolProps } from "./kit";
+import { Chip, FileDrop, baseName, copyText, download, fmt, type ToolProps, ErrorText } from "./kit";
 import { Canvas } from "./_ed-svg-editor/Canvas";
 import { CodeView } from "./_ed-svg-editor/CodeView";
 import { ExportDialog } from "./_ed-svg-editor/ExportDialog";
@@ -460,9 +461,9 @@ export default function SvgEditor({ t, c }: ToolProps) {
             <IconBtn label={t.zoomOut} onClick={() => ed.zoomBy(0.8)}>
               <ZoomOut aria-hidden="true" />
             </IconBtn>
-            <button type="button" title={t.zoomFit} onClick={() => ed.fit()} className="h-8 min-w-[52px] shrink-0 rounded-lg px-1 text-[12px] tabular-nums text-text-secondary hover:bg-surface-section hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none" dir="ltr">
+            <Button type="button" variant="ghost" size="sm" title={t.zoomFit} onClick={() => ed.fit()} className="min-w-[52px] shrink-0 rounded-lg px-1 text-xs font-normal tabular-nums" dir="ltr">
               {Math.round(ed.view.zoom * 100)}%
-            </button>
+            </Button>
             <IconBtn label={t.zoomIn} onClick={() => ed.zoomBy(1.25)}>
               <ZoomIn aria-hidden="true" />
             </IconBtn>
@@ -512,7 +513,7 @@ export default function SvgEditor({ t, c }: ToolProps) {
           </div>
           <span className="mx-0.5 h-5 w-px shrink-0 bg-border" />
           <ToolOptions ed={ed} t={t} />
-          <span className="hidden min-w-0 shrink truncate ps-2 text-[12px] text-text-tertiary xl:inline">{activeHint}</span>
+          <span className="hidden min-w-0 shrink truncate ps-2 text-xs text-text-tertiary xl:inline">{activeHint}</span>
           <div className="ms-auto flex shrink-0 items-center">
             <IconBtn label={t.propertiesPanel} active={right} onClick={() => setRight(!right)}>
               <PanelRight aria-hidden="true" />
@@ -545,7 +546,7 @@ export default function SvgEditor({ t, c }: ToolProps) {
                   <LayersIcon size={13} aria-hidden="true" />
                   <span className="flex-1">{t.layers}</span>
                   {ed.scope && (
-                    <button type="button" className="rounded px-1 text-[11px] normal-case tracking-normal text-brand-primary hover:underline" onClick={() => (ed.enterScope(null), ed.select([]))}>
+                    <button type="button" className="rounded-sm px-1 text-[11px] normal-case tracking-normal text-brand-primary hover:underline" onClick={() => (ed.enterScope(null), ed.select([]))}>
                       {t.exitGroup}
                     </button>
                   )}
@@ -586,7 +587,7 @@ export default function SvgEditor({ t, c }: ToolProps) {
       </div>
 
       {/* Status bar */}
-      <div className="flex shrink-0 items-center gap-3 overflow-x-auto whitespace-nowrap border-t border-border px-3 py-1 text-[11.5px] text-text-tertiary [scrollbar-width:none]" aria-live="polite">
+      <div className="flex shrink-0 items-center gap-3 overflow-x-auto whitespace-nowrap border-t border-border px-3 py-1 text-xs text-text-tertiary [scrollbar-width:none]" aria-live="polite">
         {has ? (
           <>
             <CursorPos ed={ed} />
@@ -644,20 +645,19 @@ export default function SvgEditor({ t, c }: ToolProps) {
 
 function IconBtn({ label, onClick, children, active, disabled }: { label: string; onClick: () => void; children: React.ReactNode; active?: boolean; disabled?: boolean }) {
   return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      aria-pressed={active}
+    <IconButton
+      label={label}
+      size="sm"
+      active={active}
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "grid h-8 w-8 shrink-0 place-items-center rounded-lg text-text-secondary transition-colors hover:bg-surface-section hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none disabled:opacity-35 touch:h-10 touch:w-10 [&_svg]:h-[17px] [&_svg]:w-[17px]",
+        "h-8 w-8 text-text-secondary touch:h-10 touch:w-10 [&_svg]:h-[17px] [&_svg]:w-[17px]",
         active && "bg-brand-primary-light text-brand-primary hover:bg-brand-primary-light hover:text-brand-primary",
       )}
     >
       {children}
-    </button>
+    </IconButton>
   );
 }
 
@@ -700,9 +700,9 @@ function ToolOptions({ ed, t }: { ed: Editor; t: Record<string, string> }) {
       {tool === "polygon" && (
         <>
           <Num label={t.sides} value={d.sides} min={3} max={40} digits={0} onChange={(v) => set("sides", Math.round(v))} className="w-[92px]" />
-          <button type="button" aria-pressed={d.star} onClick={() => set("star", !d.star)} className={cn("h-7 rounded-md border border-border px-2 text-[12px] touch:h-10", d.star ? "bg-brand-primary-light text-brand-primary" : "text-text-secondary")}>
+          <Chip size="sm" active={d.star} onClick={() => set("star", !d.star)}>
             {t.star}
-          </button>
+          </Chip>
           {d.star && <Num label={t.innerShort} title={t.innerRadius} value={Math.round(d.inner * 100)} min={5} max={95} digits={0} suffix="%" onChange={(v) => set("inner", v / 100)} className="w-[96px]" />}
         </>
       )}
@@ -735,14 +735,14 @@ function StartScreen({ t, c, recovery, err, onFiles, onNew, onRestore, onDiscard
           </div>
         )}
         <FileDrop c={c} accept={ACCEPT} onFiles={onFiles} hint={t.dropHint} sample={() => [new File([SAMPLE_SVG], SAMPLE_NAME, { type: "image/svg+xml" })]} />
-        {err && <p className="text-sm text-semantic-error">{err}</p>}
+        <ErrorText msg={err} className="mt-0" />
         <div>
           <p className="label">{t.startBlank}</p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {PRESETS.map((p) => (
               <button key={p.key} type="button" onClick={() => onNew(p.w, p.h)} className="flex items-center gap-2.5 rounded-xl border border-border bg-surface-card px-3 py-2.5 text-start shadow-xs transition-colors hover:border-brand-primary/60 hover:bg-brand-primary-light/30 focus-visible:shadow-focus focus-visible:outline-none">
                 <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center">
-                  <span className="block rounded-[3px] border-2 border-text-tertiary" style={{ width: 28 * Math.min(1, p.w / p.h), height: 28 * Math.min(1, p.h / p.w) }} />
+                  <span className="block rounded-sm border-2 border-text-tertiary" style={{ width: 28 * Math.min(1, p.w / p.h), height: 28 * Math.min(1, p.h / p.w) }} />
                 </span>
                 <span className="min-w-0">
                   <span className="block truncate text-[13px] font-medium text-text-primary">{t[p.key]}</span>

@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { nf, parseNum, plain } from "./_finance/num";
-import { DataTable, Headline, LineChart, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, LineChart, Num } from "./_finance/ui";
 import { yearsToFi } from "./_finance-2/calc";
 import { CurrencySelect, Note, currencySymbol, useCurrency } from "./_finance-2/money";
 
@@ -46,7 +46,7 @@ export default function SavingsRateCalculator({ t, c }: ToolProps) {
         <CurrencySelect label={t.currency} value={cur.code} onChange={cur.setCode} />
         <Num label={t.income} value={income} onChange={setIncome} prefix={sym} hint={t.incomeHint} />
         <Field label={t.enter}>
-          <Segmented value={mode} onChange={setMode} label={t.enter} options={[{ value: "save", label: t.savings }, { value: "spend", label: t.spending }]} />
+          <Segmented size="field" value={mode} onChange={setMode} label={t.enter} options={[{ value: "save", label: t.savings }, { value: "spend", label: t.spending }]} />
         </Field>
         {mode === "save" ? <Num label={t.save} value={save} onChange={setSave} prefix={sym} hint={t.perMonth} /> : <Num label={t.spend} value={spend} onChange={setSpend} prefix={sym} hint={t.perMonth} />}
         <Num label={t.have} value={have} onChange={setHave} prefix={sym} />
@@ -56,7 +56,7 @@ export default function SavingsRateCalculator({ t, c }: ToolProps) {
       {r ? (
         <>
           <Headline label={t.rate} value={`${nf(r.rate * 100, 1)}%`} sub={fmt(t.rateSub, { s: cur.m(r.S), i: cur.m(r.I) })} copy={plain(r.rate * 100, 6)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.fiYears} value={Number.isFinite(r.yrs) ? fmt(t.yearsVal, { n: nf(r.yrs, 1) }) : t.never} hint={t.fiHint} />
             <Stat label={t.target} value={cur.m(r.target)} hint={fmt(t.targetHint, { e: cur.m(r.spendY) })} />
             <Stat label={t.yearly} value={cur.m(r.S * 12)} />

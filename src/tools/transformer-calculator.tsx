@@ -16,7 +16,6 @@ import {
   Qty,
   Table,
   Working,
-  statFit,
 } from "./_eng-systems/ui";
 
 const n = parseNum;
@@ -217,7 +216,7 @@ export default function TransformerCalc({ t, c }: ToolProps) {
           copy={String(reg.vr)}
           c={c}
         />
-        <Stats className={statFit}>
+        <Stats>
           <Stat label={t.eff} value={`${fmtNum(eff.eff * 100)} %`} />
           <Stat
             label={t.effMax}

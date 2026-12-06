@@ -2,7 +2,7 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Panel, PaneHeader, fmt, type ToolProps } from "./kit";
+import { EmptyState, Panel, PaneHeader, fmt, type ToolProps } from "./kit";
 import { CheckList, type CheckItem } from "./_outreach-2/Highlight";
 import { SAMPLE_SUBJECTS } from "./_outreach-2/samples";
 import { capsWords, countSpin, findSpam, parseSpin, spinAll, VAR_RE, varKey } from "./_outreach-2/text";
@@ -110,7 +110,7 @@ export default function SubjectLineTester({ t, c }: ToolProps) {
             <CheckList items={r.items} />
           </Panel>
         ))}
-        {!results.length && <p className="text-sm text-text-tertiary">{t.empty}</p>}
+        {!results.length && <EmptyState compact title={t.empty} />}
       </div>
     </div>
   );

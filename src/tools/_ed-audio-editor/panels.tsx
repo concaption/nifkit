@@ -11,7 +11,10 @@ import { Slider } from "@/components/ui/Slider";
 import { Switch } from "@/components/ui/Switch";
 import { Tabs } from "@/components/ui/Tabs";
 import { cn } from "@/lib/utils";
-import { fmt, type Common } from "../kit";
+import { Chip, fmt, type Common } from "../kit";
+
+/** Effect buttons in the 2-column grid: full-width chips with start-aligned text. */
+const FX_CHIP = "w-full min-w-0 justify-start font-normal text-text-primary";
 import { fmtTime } from "../_media/audio";
 import { EFFECTS, defaults, type EffectId, type Params } from "./dsp";
 import type { Entry } from "./history";
@@ -147,23 +150,13 @@ export function Inspector(props: {
           <Section title={t.effects}>
             <div className="grid grid-cols-2 gap-1.5">
               {EFFECT_ORDER.map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  disabled={!props.end}
-                  onClick={() => props.setActive(id)}
-                  className="truncate rounded-lg border border-border bg-surface-card px-2 py-1.5 text-start text-xs text-text-primary hover:border-border-hover hover:bg-surface-section focus-visible:shadow-focus focus-visible:outline-none disabled:opacity-40 touch:min-h-10"
-                >
-                  {t["fx_" + id]}
-                </button>
+                <Chip key={id} size="sm" disabled={!props.end} onClick={() => props.setActive(id)} className={FX_CHIP}>
+                  <span className="truncate">{t["fx_" + id]}</span>
+                </Chip>
               ))}
-              <button
-                type="button"
-                onClick={() => props.setActive("insertSilence")}
-                className="truncate rounded-lg border border-border bg-surface-card px-2 py-1.5 text-start text-xs text-text-primary hover:border-border-hover hover:bg-surface-section focus-visible:shadow-focus focus-visible:outline-none touch:min-h-10"
-              >
-                {t.insertSilence}
-              </button>
+              <Chip size="sm" onClick={() => props.setActive("insertSilence")} className={FX_CHIP}>
+                <span className="truncate">{t.insertSilence}</span>
+              </Chip>
             </div>
           </Section>
         )}

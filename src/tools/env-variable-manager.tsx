@@ -92,7 +92,7 @@ export default function EnvVariableManager({ t, c }: ToolProps) {
             <Stat label={t.differ} value={data.rows.filter((r) => r.diff).length} />
           </Stats>
           {(dupes.length > 0 || errors.length > 0) && (
-            <ul className="space-y-1 rounded-xl border border-semantic-warning/40 bg-surface-section p-3 text-xs text-semantic-warning">
+            <ul className="space-y-1 rounded-xl border border-semantic-warning/30 bg-semantic-warning-muted p-3 text-xs text-semantic-warning-muted-foreground">
               {dupes.length > 0 && <li>{fmt(t.dupes, { list: dupes.join(", ") })}</li>}
               {errors.length > 0 && <li>{fmt(t.errors, { list: errors.join(", ") })}</li>}
             </ul>

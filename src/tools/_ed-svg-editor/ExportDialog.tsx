@@ -84,7 +84,7 @@ export function ExportDialog({ ed, t, c, onClose, initial = "svg" }: { ed: Edito
       wide
       footer={
         <>
-          <span className="me-auto text-[12px] text-text-tertiary" aria-live="polite">
+          <span className="me-auto text-xs text-text-tertiary" aria-live="polite">
             {done || (format === "svg" ? formatBytes(new Blob([markup]).size) : raster || format === "pdf" ? `${px.w} x ${px.h} px` : "")}
           </span>
           <Button variant="secondary" size="sm" onClick={async () => (await copyText(markup), flash(c.copied))}>
@@ -143,7 +143,7 @@ export function ExportDialog({ ed, t, c, onClose, initial = "svg" }: { ed: Edito
                 <Segmented label={t.scale} value={scaleKey} onChange={setScaleKey} options={[{ value: "1", label: "1x" }, { value: "2", label: "2x" }, { value: "4", label: "4x" }, ...(raster ? [{ value: "custom" as const, label: t.custom }] : [])]} />
                 {scaleKey === "custom" && raster && <Num label={t.widthPx} value={customW} min={1} max={16384} digits={0} onChange={(v) => setCustomW(Math.round(v))} className="w-36" />}
               </div>
-              {px.clamped && <p className="mt-1 text-[12px] text-semantic-warning">{t.sizeClamped}</p>}
+              {px.clamped && <p className="mt-1 text-xs text-semantic-warning">{t.sizeClamped}</p>}
             </div>
             {raster && (
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -156,7 +156,7 @@ export function ExportDialog({ ed, t, c, onClose, initial = "svg" }: { ed: Edito
               </div>
             )}
             {(format === "jpg" || format === "webp") && <Slider label={t.quality} value={quality} min={40} max={100} onChange={setQuality} formatValue={(v) => `${v}%`} />}
-            {format === "pdf" && <p className="text-[12px] text-text-tertiary">{t.pdfNote}</p>}
+            {format === "pdf" && <p className="text-xs text-text-tertiary">{t.pdfNote}</p>}
           </div>
         )}
 

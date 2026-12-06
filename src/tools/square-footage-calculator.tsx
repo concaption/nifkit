@@ -44,7 +44,7 @@ export default function SquareFootageCalculator({ t, c }: ToolProps) {
       </Stats>
       <Controls>
         <Field label={t.priceIs}>
-          <Segmented
+          <Segmented size="field"
             value={priceUnit}
             onChange={setPriceUnit}
             label={t.priceIs}

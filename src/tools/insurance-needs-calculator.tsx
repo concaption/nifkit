@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { money, parseNum } from "./_finance/num";
-import { DataTable, Headline, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, Num } from "./_finance/ui";
 
 const n = (s: string) => Math.max(0, parseNum(s) || 0);
 
@@ -34,7 +34,7 @@ export default function InsuranceNeedsCalculator({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.method}>
-          <Segmented value={method} onChange={setMethod} label={t.method} options={[{ value: "dime", label: t.dime }, { value: "multiple", label: t.multiple }]} />
+          <Segmented size="field" value={method} onChange={setMethod} label={t.method} options={[{ value: "dime", label: t.dime }, { value: "multiple", label: t.multiple }]} />
         </Field>
         <p className="basis-full text-xs text-text-tertiary">{method === "dime" ? t.dimeHint : t.multipleHint}</p>
         <Num label={t.income} value={income} onChange={setIncome} className="w-full sm:w-44" />
@@ -55,7 +55,7 @@ export default function InsuranceNeedsCalculator({ t, c }: ToolProps) {
         <Num label={t.savings} value={savings} onChange={setSavings} hint={t.savingsHint} className="w-full sm:w-44" />
       </Controls>
       <Headline label={t.recommended} value={money(r.gap)} sub={fmt(t.recommendedSub, { need: money(r.need), have: money(r.have) })} copy={r.gap.toFixed(0)} c={c} />
-      <Stats className={statFit}>
+      <Stats>
         <Stat label={t.dime} value={money(r.dime)} hint={t.dimeTotal} />
         <Stat label={t.multiple} value={money(r.mult)} hint={fmt(t.multTotal, { x: n(multiple) })} />
         <Stat label={t.coverYears} value={n(income) > 0 ? (r.need / n(income)).toFixed(1) : "-"} hint={t.coverYearsHint} />

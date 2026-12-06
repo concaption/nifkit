@@ -255,7 +255,7 @@ export default function MeditationTimer({ t }: ToolProps) {
             </IconButton>
           </div>
           <Slider label={t.volume} value={p.volume} min={0} max={100} step={1} onChange={(v) => set({ volume: v })} thumbLabel={t.volume} formatValue={(v) => `${v}%`} />
-          <p className="text-[12.5px] leading-5 text-text-tertiary">{t.note}</p>
+          <p className="text-[13px] leading-5 text-text-tertiary">{t.note}</p>
         </section>
       </div>
       <section className="panel space-y-3" aria-labelledby="mt-log">

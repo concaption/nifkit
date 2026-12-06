@@ -6,10 +6,10 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Info } from "@/components/icons";
 import { Select } from "@/components/ui/Select";
-import { cn } from "@/lib/utils";
-import { fmt } from "../kit";
+import { SettingsCard, SettingsGroup, fmt } from "../kit";
+import { Badge, type BadgeVariant } from "@/components/ui/Badge";
 import { useStoredSettings } from "../_pdf-3/settings";
-import { Group, Note, SettingsPanel } from "../_pdf-3/ui";
+import { Note } from "../_pdf-3/ui";
 import { DateInput } from "../_utilities-2/ui";
 import type { Ayanamsa } from "../_faith/astro";
 import { clock, dtf, num, pageLang, type ClockMode } from "../_faith/format";
@@ -38,8 +38,8 @@ export function useHindu(key: string, o: { fallback?: string; defaults?: Partial
 /** The method settings sidebar. `months` shows the amanta / purnimanta choice. */
 export function MethodSettings({ t, s, set, reset, changed, months = true, sunrise = true, ayanamsa = true, children }: { t: T; s: HinduSettings; set: (p: Partial<HinduSettings>) => void; reset: () => void; changed: boolean; months?: boolean; sunrise?: boolean; ayanamsa?: boolean; children?: ReactNode }) {
   return (
-    <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
-      <Group title={t.method}>
+    <SettingsCard title={t.settings} resetLabel={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsGroup label={t.method}>
         {months && (
           <Select
             label={t.monthSystem}
@@ -79,8 +79,8 @@ export function MethodSettings({ t, s, set, reset, changed, months = true, sunri
             ]}
           />
         )}
-      </Group>
-      <Group title={t.display}>
+      </SettingsGroup>
+      <SettingsGroup label={t.display}>
         <Select
           label={t.clock}
           value={s.clock}
@@ -93,8 +93,8 @@ export function MethodSettings({ t, s, set, reset, changed, months = true, sunri
           ]}
         />
         {children}
-      </Group>
-    </SettingsPanel>
+      </SettingsGroup>
+    </SettingsCard>
   );
 }
 
@@ -109,7 +109,7 @@ export function PlaceDate({ t, h, date, setDate, label }: { t: T; h: ReturnType<
       <div className="space-y-1">
         <DateInput label={label ?? t.date} value={date} onChange={(v) => v && setDate(v)} />
         {parseIsoDay(date) !== today && (
-          <button type="button" className="text-xs text-brand-primary underline-offset-2 hover:underline" onClick={() => setDate(isoDay(today))}>
+          <button type="button" className="rounded-sm text-xs text-brand-primary underline-offset-2 hover:underline focus-visible:shadow-focus focus-visible:outline-none" onClick={() => setDate(isoDay(today))}>
             {t.today}
           </button>
         )}
@@ -304,20 +304,13 @@ export function MethodNote({ t, s, extra }: { t: T; s: HinduSettings; extra?: Re
   );
 }
 
-/** Small pill. */
+/** Small status badge (shared semantic tones). */
+const PILL: Record<"muted" | "good" | "bad" | "brand", BadgeVariant> = { muted: "default", good: "success", bad: "error", brand: "brand" };
 export function Pill({ children, tone = "muted" }: { children: ReactNode; tone?: "muted" | "good" | "bad" | "brand" }) {
   return (
-    <span
-      className={cn(
-        "inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium",
-        tone === "good" && "border-semantic-success/40 bg-semantic-success/10 text-semantic-success",
-        tone === "bad" && "border-semantic-error/40 bg-semantic-error/10 text-semantic-error",
-        tone === "brand" && "border-brand-primary/40 bg-brand-primary/10 text-brand-primary",
-        tone === "muted" && "border-border bg-surface-section text-text-secondary",
-      )}
-    >
+    <Badge variant={PILL[tone]} bordered>
       {children}
-    </span>
+    </Badge>
   );
 }
 

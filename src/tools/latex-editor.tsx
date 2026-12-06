@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Download, FilePlus, FileText, Image as ImageIcon, Play, Star, Trash2, Upload, ZoomIn, ZoomOut } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { Check, ErrorText, Panel, Segmented, download, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, Disclosure, download, ErrorText, fmt, formatBytes, Panel, Segmented, type ToolProps } from "./kit";
 import { pdfBlob } from "./pdf";
 import { ENGINE_BYTES, FORMAT_BYTES, TexEngine, parseLog, type LogIssue } from "./_latex/engine";
 import { loadProject, saveProject, type StoredFile } from "./_latex/idb";
@@ -350,7 +350,7 @@ export default function LatexEditor({ t, c }: ToolProps) {
               </Button>
             )}
           </div>
-          <div className="h-[60vh] min-h-80 overflow-hidden rounded-2xl border border-border bg-surface-card" dir="ltr">
+          <div className="h-[60vh] min-h-80 overflow-hidden rounded-2xl border border-border bg-surface-card shadow-card" dir="ltr">
             <div ref={host} className={cn("h-full", !isText(activeFile) && "hidden")} />
             {!isText(activeFile) && activeFile && (
               <div className="flex h-full flex-col items-center justify-center gap-3 p-4 text-sm text-text-secondary">
@@ -414,12 +414,11 @@ export default function LatexEditor({ t, c }: ToolProps) {
                   ))}
               </ul>
               {log && (
-                <details>
-                  <summary className="cursor-pointer text-sm text-text-secondary">{t.rawLog}</summary>
-                  <pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap break-all rounded-lg bg-surface-section p-2 font-mono text-xs text-text-secondary" dir="ltr">
+                <Disclosure variant="plain" summary={t.rawLog}>
+                  <pre className="max-h-96 overflow-auto whitespace-pre-wrap break-all rounded-lg bg-surface-section p-2 font-mono text-xs text-text-secondary" dir="ltr">
                     {log}
                   </pre>
-                </details>
+                </Disclosure>
               )}
             </Panel>
           )}

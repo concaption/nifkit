@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Check, DownloadButton, Output, Panel, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, DownloadButton, Output, Panel, Stat, Stats, fmt, formatBytes, type ToolProps, ProgressBar } from "./kit";
 import { sha256File } from "./_files/hash";
 import { toCsv, type Entry } from "./_files/entries";
 import { FolderDrop, Progress, fmtDate } from "./_files/ui";
@@ -89,7 +89,7 @@ export default function DuplicateFiles({ t, c }: ToolProps) {
   return (
     <div className="space-y-4">
       <FolderDrop sample={{ label: t.trySample, load: () => sampleFolder() }} c={c} onEntries={add} filesLabel={t.addFiles} folderLabel={t.addFolder} hint={t.dropHint} compact={entries.length > 0} onBusy={setLoading} />
-      {loading && <Progress value={50} label={t.reading} />}
+      {loading && <ProgressBar value={null} label={t.reading} />}
 
       {entries.length > 0 && (
         <Panel className="space-y-4">

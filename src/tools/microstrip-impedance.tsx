@@ -5,7 +5,7 @@ import { Diagram, Plot, sample } from "./eng-plot";
 import { Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { fmtNum, fmtSI, parseNum } from "./_eng-systems/num";
 import { C0, coax, microstrip, solveMonotone, stripline, twinWire } from "./_eng-systems/comms";
-import { Headline, Note, Qty, Working, statFit } from "./_eng-systems/ui";
+import { Headline, Note, Qty, Working } from "./_eng-systems/ui";
 import { Txt } from "./_eng-systems/draw";
 
 type Line = "micro" | "strip" | "coax" | "twin";
@@ -180,7 +180,7 @@ export default function LineImpedance({ t, c }: ToolProps) {
           ) : (
             <Headline label={t.z0} value={`${fmtNum(res.z0)} Ω`} sub={kind === "micro" || kind === "strip" ? fmt(t.ratioIs, { r: fmtNum(x / (kind === "micro" ? L(h) : L(b))) }) : undefined} copy={String(res.z0)} c={c} />
           )}
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.eeff} value={fmtNum(res.eeff)} />
             <Stat label={t.vf} value={`${fmtNum(res.vf * 100)} %`} hint={t.vfHint} />
             <Stat label={t.delay} value={`${fmtNum(res.delayPsMm * k)} ps/${unit}`} hint={fmt(t.perInch, { p: fmtNum(res.delayPsMm * 25.4) })} />

@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { CheckCircle, Lightbulb, TriangleAlert } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
-import { CopyButton, PaneHeader, fmt, type ToolProps } from "./kit";
+import { CopyButton, EmptyState, PaneHeader, fmt, type ToolProps } from "./kit";
 import { advise, type AdvDialect } from "./_database/advisor";
 import { parseDDL } from "./_database/ddl";
 
@@ -83,7 +83,7 @@ export default function IndexAdvisor({ t, c }: ToolProps) {
         </div>
       </div>
 
-      {advice && advice.suggestions.length === 0 && <p className="panel text-sm text-text-secondary">{advice.tables.length ? t.nothing : t.noTables}</p>}
+      {advice && advice.suggestions.length === 0 && <EmptyState compact title={advice.tables.length ? t.nothing : t.noTables} />}
 
       {advice?.suggestions.map((s, i) => (
         <div key={i} className="panel space-y-2">

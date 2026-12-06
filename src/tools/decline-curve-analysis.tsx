@@ -5,7 +5,7 @@ import { Plot, type Pt } from "./eng-plot";
 import { Check, Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { fmtNum, parseNum } from "./_eng-systems/num";
 import { arpsEffective, arpsFit, arpsNp, arpsQ, arpsTimeTo } from "./_eng-systems/sci";
-import { Headline, Note, Qty, Table, Working, statFit } from "./_eng-systems/ui";
+import { Headline, Note, Qty, Table, Working } from "./_eng-systems/ui";
 
 const DAYS = { day: 1, month: 30.4375, year: 365.25 } as const;
 type TU = keyof typeof DAYS;
@@ -149,7 +149,7 @@ export default function DeclineCurve({ t, c }: ToolProps) {
       {res ? (
         <>
           <Headline label={t.eur} value={`${fmtNum(res.eur)} ${unit}`} sub={fmt(t.eurSub, { q: fmtNum(QL), r: rateLbl, t: fmtNum(res.tLim), u: tuName })} copy={String(res.eur)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label="qi" value={`${fmtNum(Qi)} ${rateLbl}`} />
             <Stat label="Di" value={`${fmtNum(Di, 4)} 1/${t["u_" + tu]}`} hint={t.nominal} />
             <Stat label="b" value={fmtNum(B, 3)} hint={kindName} />

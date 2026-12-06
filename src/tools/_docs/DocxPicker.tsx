@@ -39,7 +39,7 @@ export const DOCX_ACCEPT = ".docx,application/vnd.openxmlformats-officedocument.
 export function DocxPicker({ file, onFile, c, hint }: { file: File | null; onFile: (f: File | null) => void; c: Common; hint?: string }) {
   if (!file) return <FileDrop c={c} accept={DOCX_ACCEPT} hint={hint} sample={sampleDocx} onFiles={(f) => onFile(f[0] ?? null)} />;
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-border bg-surface-card p-3 shadow-xs">
+    <div className="panel flex items-center gap-3">
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-primary-light text-brand-primary">
         <FileText size={18} aria-hidden="true" />
       </span>

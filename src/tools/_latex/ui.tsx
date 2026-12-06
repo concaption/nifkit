@@ -2,7 +2,7 @@
 // Small UI pieces shared by the latex pack: KaTeX hook, rendered math, the symbol palette and caret insertion.
 import { memo, useEffect, useMemo, useState, type RefObject } from "react";
 import { cn } from "@/lib/utils";
-import { Segmented } from "../kit";
+import { ColorField, Segmented } from "../kit";
 import { loadKatex } from "./katex";
 import { CATS, STRUCTURES, SYMBOLS, type Cat } from "./symbols";
 
@@ -92,17 +92,7 @@ export function Palette({ k, t, onInsert, cats }: { k: Katex | null; t: Record<s
   );
 }
 
-/** Colour swatch input (native picker styled by the shared `color-input` class). */
+/** Colour field: the kit ColorField (swatch + hex box). */
 export function ColorInput({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {
-  return (
-    <div className="min-w-0">
-      <label className="label">{label}</label>
-      <div className="flex items-center gap-2">
-        <input type="color" className="color-input" value={value} onChange={(e) => onChange(e.target.value)} aria-label={label} />
-        <span className="font-mono text-xs text-text-tertiary" dir="ltr">
-          {value}
-        </span>
-      </div>
-    </div>
-  );
+  return <ColorField label={label} value={value} onChange={onChange} />;
 }

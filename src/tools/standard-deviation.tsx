@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Output, Panel, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { DataTable, KeyValue, Output, Panel, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { NumbersInput } from "./_data/numbers";
 import { mean, nice, parseNumbers } from "./_data/stats";
 import { Seg, useDeferredText } from "./_data/ui";
@@ -55,7 +55,7 @@ export default function StandardDeviation({ t, c }: ToolProps) {
           <div className="grid gap-4 lg:grid-cols-2">
             <Panel className="min-w-0 space-y-3">
               <h2 className="text-sm font-medium text-text-primary">{t.formula}</h2>
-              <p className="rounded-xl bg-surface-section px-3 py-2 font-mono text-sm text-text-primary" dir="ltr">
+              <p className="subpanel px-3 py-2 font-mono text-sm text-text-primary" dir="ltr">
                 {sample ? "s = √( Σ(xᵢ − x̄)² / (n − 1) )" : "σ = √( Σ(xᵢ − μ)² / N )"}
               </p>
               <ol className="list-decimal space-y-1.5 ps-5 text-sm text-text-secondary">
@@ -63,57 +63,33 @@ export default function StandardDeviation({ t, c }: ToolProps) {
                   <li key={i}>{s}</li>
                 ))}
               </ol>
-              <table className="w-full text-sm">
-                <tbody>
-                  {[
-                    [t.sdSample, sdLabel(Math.sqrt(varS))],
-                    [t.sdPop, sdLabel(Math.sqrt(varP))],
-                    [t.varSample, sdLabel(varS)],
-                    [t.varPop, sdLabel(varP)],
-                    [t.sumSquares, sdLabel(ss)],
-                  ].map(([k, val]) => (
-                    <tr key={k} className="border-b border-border last:border-0">
-                      <th scope="row" className="py-1.5 pe-3 text-start font-normal text-text-secondary">
-                        {k}
-                      </th>
-                      <td className="py-1.5 text-end font-mono tabular-nums text-text-primary" dir="ltr">
-                        {val}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <KeyValue
+                mono
+                items={[
+                  [t.sdSample, sdLabel(Math.sqrt(varS))],
+                  [t.sdPop, sdLabel(Math.sqrt(varP))],
+                  [t.varSample, sdLabel(varS)],
+                  [t.varPop, sdLabel(varP)],
+                  [t.sumSquares, sdLabel(ss)],
+                ]}
+              />
             </Panel>
             <Panel className="min-w-0 space-y-2">
               <h2 className="text-sm font-medium text-text-primary">{t.table}</h2>
-              <div className="max-h-[28rem] overflow-auto rounded-xl border border-border">
-                <table className="w-full text-sm" dir="ltr">
-                  <thead className="sticky top-0 bg-surface-section">
-                    <tr>
-                      <th className="px-3 py-2 text-end font-medium">#</th>
-                      <th className="px-3 py-2 text-end font-medium">x</th>
-                      <th className="px-3 py-2 text-end font-medium">x − x̄</th>
-                      <th className="px-3 py-2 text-end font-medium">(x − x̄)²</th>
-                    </tr>
-                  </thead>
-                  <tbody className="font-mono tabular-nums">
-                    {nums.slice(0, MAX_ROWS).map((x, i) => (
-                      <tr key={i} className="border-t border-border">
-                        <td className="px-3 py-1 text-end text-text-muted">{i + 1}</td>
-                        <td className="px-3 py-1 text-end">{nice(x)}</td>
-                        <td className="px-3 py-1 text-end">{nice(x - mu)}</td>
-                        <td className="px-3 py-1 text-end">{nice((x - mu) ** 2)}</td>
-                      </tr>
-                    ))}
-                    <tr className="border-t border-border font-semibold">
-                      <td className="px-3 py-1.5 text-end">Σ</td>
-                      <td className="px-3 py-1.5 text-end">{nice(nums.reduce((s, x) => s + x, 0))}</td>
-                      <td className="px-3 py-1.5 text-end">0</td>
-                      <td className="px-3 py-1.5 text-end">{nice(ss)}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+              <DataTable
+                framed={false}
+                dense
+                maxHeight="28rem"
+                className="overflow-hidden rounded-xl border border-border"
+                rows={[...nums.slice(0, MAX_ROWS).map((x, i) => ({ k: String(i + 1), x, d: x - mu, total: false })), { k: "Σ", x: nums.reduce((s, x) => s + x, 0), d: 0, total: true }]}
+                rowClassName={(r) => (r.total ? "font-semibold" : undefined)}
+                columns={[
+                  { key: "k", header: "#", numeric: true, render: (r) => <span className={r.total ? undefined : "text-text-muted"}>{r.k}</span> },
+                  { key: "x", header: "x", numeric: true, mono: true, render: (r) => nice(r.x) },
+                  { key: "d", header: "x − x̄", numeric: true, mono: true, render: (r) => (r.total ? "0" : nice(r.d)) },
+                  { key: "d2", header: "(x − x̄)²", numeric: true, mono: true, render: (r) => (r.total ? nice(ss) : nice(r.d ** 2)) },
+                ]}
+              />
               {n > MAX_ROWS && <p className="text-xs text-text-tertiary">{fmt(t.rowsShown, { shown: MAX_ROWS, total: n })}</p>}
             </Panel>
           </div>

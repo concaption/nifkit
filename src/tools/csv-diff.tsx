@@ -2,7 +2,7 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Select } from "@/components/ui/Select";
-import { Check, Controls, DownloadButton, Segmented, fmt, type ToolProps } from "./kit";
+import { Check, Controls, DataTable, DownloadButton, Segmented, fmt, type ToolProps } from "./kit";
 import { DiffStats } from "./_text-2/DiffView";
 import { TwoPanes } from "./_text-2/TwoPanes";
 import { guessDelim, parseCsv, toCsv } from "./csv";
@@ -149,45 +149,43 @@ export default function CsvDiff({ t, c }: ToolProps) {
       {visible.length === 0 ? (
         <p className="panel text-sm text-semantic-success">{t.dvNoDiff}</p>
       ) : (
-        <div className="max-h-[70vh] overflow-auto rounded-2xl border border-border bg-surface-card">
-          <table className="w-full text-sm">
-            <thead className="sticky top-0 bg-surface-section text-xs text-text-secondary">
-              <tr>
-                <th scope="col" className="px-3 py-2 text-start font-medium">{t.status}</th>
-                {res.cols.map((h, i) => (
-                  <th key={i} scope="col" className="whitespace-nowrap px-3 py-2 text-start font-medium" dir="auto">{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {visible.slice(0, 2000).map((r, ri) => {
+        <DataTable
+          dense
+          maxHeight="70vh"
+          rows={visible.slice(0, 2000)}
+          rowClassName={(r) => (r.k === "add" ? "bg-semantic-success/10" : r.k === "del" ? "bg-semantic-error/10" : undefined)}
+          columns={[
+            {
+              key: "k",
+              header: t.status,
+              render: (r) => (
+                <Badge variant={r.k === "add" ? "success" : r.k === "del" ? "error" : r.k === "chg" ? "warning" : "default"}>{r.k === "add" ? t.dvAdded : r.k === "del" ? t.dvRemoved : r.k === "chg" ? t.dvChanged : t.dvSame}</Badge>
+              ),
+            },
+            ...res.cols.map((h, i) => ({
+              key: `c${i}`,
+              header: <span dir="auto">{h}</span>,
+              wrap: true,
+              className: "max-w-xs",
+              render: (r: (typeof visible)[number]) => {
                 const bb = r.b ? res.bAligned(r.b) : undefined;
+                const changed = r.k === "chg" && r.changed?.has(i);
                 return (
-                  <tr key={ri} className={r.k === "add" ? "border-t border-border bg-semantic-success/10" : r.k === "del" ? "border-t border-border bg-semantic-error/10" : "border-t border-border"}>
-                    <td className="px-3 py-1.5">
-                      <Badge variant={r.k === "add" ? "success" : r.k === "del" ? "error" : r.k === "chg" ? "warning" : "default"}>{r.k === "add" ? t.dvAdded : r.k === "del" ? t.dvRemoved : r.k === "chg" ? t.dvChanged : t.dvSame}</Badge>
-                    </td>
-                    {res.cols.map((_, i) => {
-                      const changed = r.k === "chg" && r.changed?.has(i);
-                      return (
-                        <td key={i} className="max-w-xs px-3 py-1.5 align-top" dir="auto">
-                          {changed ? (
-                            <>
-                              <span className="block text-semantic-error line-through">{r.a?.[i] ?? ""}</span>
-                              <span className="block font-medium text-semantic-success">{bb?.[i] ?? ""}</span>
-                            </>
-                          ) : (
-                            (r.k === "add" ? bb?.[i] : r.a?.[i]) ?? ""
-                          )}
-                        </td>
-                      );
-                    })}
-                  </tr>
+                  <span dir="auto">
+                    {changed ? (
+                      <>
+                        <span className="block text-semantic-error line-through">{r.a?.[i] ?? ""}</span>
+                        <span className="block font-medium text-semantic-success">{bb?.[i] ?? ""}</span>
+                      </>
+                    ) : (
+                      ((r.k === "add" ? bb?.[i] : r.a?.[i]) ?? "")
+                    )}
+                  </span>
                 );
-              })}
-            </tbody>
-          </table>
-        </div>
+              },
+            })),
+          ]}
+        />
       )}
     </div>
   );

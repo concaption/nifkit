@@ -92,7 +92,7 @@ export default function SplitPdf({ t, c }: ToolProps) {
               <p className="text-sm text-text-secondary" aria-live="polite">{fmt(t.willCreate, { n: groups.length })}</p>
               <ul className="grid max-h-[26rem] grid-cols-2 gap-3 overflow-auto sm:grid-cols-3 lg:grid-cols-4">
                 {groups.slice(0, 120).map((g, i) => (
-                  <li key={i} className="rounded-xl border border-border bg-surface-section p-2.5">
+                  <li key={i} className="subpanel p-2.5">
                     <div className="flex h-24 items-center justify-center">
                       {g.slice(0, 4).map((p, k) => (
                         <span

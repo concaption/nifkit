@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
-import { CopyButton } from "../kit";
+import { CopyButton, ErrorText } from "../kit";
 import { useCalc, useEvaluated } from "./ctx";
 import { loadPart, savePart } from "./store";
 import { Tex } from "./Tex";
@@ -144,7 +144,7 @@ export function EquationsPanel() {
           options={ops}
           containerClassName="w-full sm:w-64"
         />
-        <p className="min-w-0 flex-1 text-[12.5px] text-text-tertiary">{t["ehint_" + st.op]}</p>
+        <p className="min-w-0 flex-1 text-[13px] text-text-tertiary">{t["ehint_" + st.op]}</p>
       </div>
 
       {st.op === "system" ? (
@@ -175,9 +175,9 @@ export function EquationsPanel() {
       )}
 
       {r && (
-        <section className="space-y-2 rounded-xl border border-border bg-surface-card p-3" aria-live="polite">
+        <section className="panel space-y-2" aria-live="polite">
           {r.kind === "error" ? (
-            <p className="text-[13px] text-semantic-error">{r.error}</p>
+            <ErrorText msg={r.error} className="mt-0" />
           ) : r.kind === "cas" && r.pending ? (
             <p className="animate-pulse text-[13px] text-text-tertiary">{t.working}</p>
           ) : (
@@ -187,13 +187,13 @@ export function EquationsPanel() {
                   r.items.map((it, k) => (
                     <div key={k} className="flex flex-wrap items-baseline gap-2">
                       <Tex tex={it.tex} fallback={it.text} display={false} />
-                      {it.note && <span className="font-mono text-[12px] text-text-tertiary">{it.note}</span>}
+                      {it.note && <span className="font-mono text-xs text-text-tertiary">{it.note}</span>}
                     </div>
                   ))}
                 {r.kind === "value" && <Tex tex={r.shown.tex} fallback={r.shown.text} />}
                 {r.kind === "func" && <Tex tex={r.tex} fallback={r.text} />}
               </div>
-              {r.kind === "cas" && r.note && <p className="text-[11.5px] text-text-tertiary">{r.note}</p>}
+              {r.kind === "cas" && r.note && <p className="text-xs text-text-tertiary">{r.note}</p>}
               <div className="flex flex-wrap gap-1.5 pt-1">
                 <CopyButton text={text} c={c} />
                 <Button size="sm" variant="ghost" onClick={() => sendToSheet(submitted[0]?.src ?? line)}>
@@ -204,7 +204,7 @@ export function EquationsPanel() {
           )}
         </section>
       )}
-      <p className="text-[11.5px] text-text-tertiary">{t.casNote}</p>
+      <p className="text-xs text-text-tertiary">{t.casNote}</p>
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
 import { ChevronRight } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { CopyButton, ErrorText, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Chip, CopyButton, ErrorText, fmt, Stat, Stats, type ToolProps } from "./kit";
 import { SourceInput } from "./_explain/SourceInput";
 import { SchemaView } from "./_explain/SchemaView";
 import { analyze, curlFor, example, typeLabel, type Obj, type Op, type Spec } from "./_explain/openapi";
@@ -140,7 +140,7 @@ const MCOLOR: Record<string, "success" | "info" | "warning" | "error" | "brand" 
 function OpDetail({ spec, op, server, t, c }: { spec: Spec; op: Op; server: string; t: Record<string, string>; c: Record<string, string> }) {
   const [code, setCode] = useState(op.responses[0]?.code ?? "");
   const resp = op.responses.find((r) => r.code === code);
-  const pre = "max-h-72 overflow-auto whitespace-pre-wrap break-all rounded-xl bg-surface-section p-3 font-mono text-[12.5px]";
+  const pre = "max-h-72 overflow-auto whitespace-pre-wrap break-all rounded-xl bg-surface-section p-3 font-mono text-[13px]";
   const curl = curlFor(spec, op, server || "https://api.example.com");
   return (
     <div className="space-y-4 border-t border-border p-3 sm:p-4">
@@ -212,15 +212,9 @@ function OpDetail({ spec, op, server, t, c }: { spec: Spec; op: Op; server: stri
             <h4 className="text-sm font-semibold">{t.responses}</h4>
             <div className="flex flex-wrap gap-1.5">
               {op.responses.map((r) => (
-                <button
-                  key={r.code}
-                  type="button"
-                  onClick={() => setCode(r.code)}
-                  aria-pressed={r.code === code}
-                  className={cn("rounded-lg border px-2 py-0.5 font-mono text-xs focus-visible:shadow-focus focus-visible:outline-none", r.code === code ? "border-brand-primary bg-brand-primary-light text-text-primary" : "border-border text-text-secondary hover:bg-surface-section", r.code.startsWith("2") ? "" : r.code.startsWith("4") || r.code.startsWith("5") ? "text-semantic-error" : "")}
-                >
+                <Chip key={r.code} size="sm" active={r.code === code} onClick={() => setCode(r.code)} className={cn("font-mono", (r.code.startsWith("4") || r.code.startsWith("5")) && "text-semantic-error")}>
                   {r.code}
-                </button>
+                </Chip>
               ))}
             </div>
           </div>
@@ -364,7 +358,7 @@ export default function OpenapiViewer({ t, c }: ToolProps) {
                       const id = g.name + o.id;
                       const isOpen = open.has(id);
                       return (
-                        <li key={id} className={cn("overflow-hidden rounded-2xl border bg-surface-card", o.deprecated ? "border-border opacity-80" : "border-border")}>
+                        <li key={id} className={cn("overflow-hidden rounded-2xl border border-border bg-surface-card shadow-card", o.deprecated ? "border-border opacity-80" : "border-border")}>
                           <button type="button" onClick={() => toggle(id)} aria-expanded={isOpen} className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2.5 text-start hover:bg-surface-section focus-visible:shadow-focus focus-visible:outline-none">
                             <ChevronRight size={14} aria-hidden="true" className={cn("shrink-0 transition-transform rtl:rotate-180", isOpen && "rotate-90 rtl:rotate-90")} />
                             <Badge variant={MCOLOR[o.method]} className="w-16 justify-center font-mono uppercase">{o.method}</Badge>

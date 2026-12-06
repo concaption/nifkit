@@ -4,7 +4,7 @@ import { RefreshCw, Shuffle } from "@/components/icons";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
-import { Controls, ErrorText, fmt, Panel, type ToolProps } from "./kit";
+import { Chip, Controls, ErrorText, fmt, Panel, type ToolProps } from "./kit";
 
 const MAX_N = 1023;
 
@@ -186,9 +186,9 @@ export default function ShorAlgorithmSimulator({ t }: ToolProps) {
         </Button>
         <div className="flex flex-wrap gap-1.5">
           {[15, 21, 35, 91, 143, 221, 323, 899].map((x) => (
-            <button key={x} type="button" onClick={() => { setN(x); setA(2); setSeed((v) => v + 1); }} className="rounded-lg border border-border px-2 py-1 text-[13px] text-text-secondary hover:border-border-hover hover:text-text-primary">
+            <Chip key={x} size="sm" className="tabular-nums" onClick={() => { setN(x); setA(2); setSeed((v) => v + 1); }}>
               {x}
-            </button>
+            </Chip>
           ))}
         </div>
       </Controls>

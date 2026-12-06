@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Check as CheckIcon, Copy } from "@/components/icons";
-import { Check, Controls, DownloadButton, Field, Output, Panel, PaneHeader, Segmented, copyText, type ToolProps } from "./kit";
+import { Check, ColorField, Controls, DownloadButton, Field, Output, Panel, PaneHeader, Segmented, copyText, type ToolProps } from "./kit";
 
 type Sig = {
   name: string; title: string; company: string; phone: string; mobile: string; email: string; website: string; address: string;
@@ -165,9 +165,7 @@ export default function EmailSignatureGenerator({ t, c }: ToolProps) {
                 { value: "minimal", label: t.minimal },
               ]}
             />
-            <Field label={t.accent}>
-              <input type="color" className="color-input" value={s.accent} onChange={(e) => set("accent", e.target.value)} aria-label={t.accent} />
-            </Field>
+            <ColorField label={t.accent} value={s.accent} onChange={(v) => set("accent", v)} />
             <Select label={t.font} options={FONTS.map((f) => ({ value: f, label: f.split(",")[0].replace(/'/g, "") }))} value={s.font} onChange={(v) => set("font", v)} containerClassName="w-full sm:w-48" />
             <Select label={t.size} options={["12", "13", "14", "15", "16"].map((v) => ({ value: v, label: `${v} px` }))} value={s.size} onChange={(v) => set("size", v)} containerClassName="w-28" />
             <Check label={t.divider} v={s.divider} set={(v) => set("divider", v)} />

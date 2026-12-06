@@ -155,7 +155,7 @@ export function RequestTabs({
             className={cn("relative flex shrink-0 items-center gap-1.5 px-2.5 py-2 text-[13px] font-medium transition-colors", tab === x.id ? "text-text-primary" : "text-text-tertiary hover:text-text-primary")}
           >
             {x.label}
-            {!!x.n && <span className="rounded-full bg-surface-section px-1.5 text-[10px] text-text-secondary">{x.n}</span>}
+            {!!x.n && <span className="rounded-full bg-surface-section px-1.5 text-[11px] text-text-secondary">{x.n}</span>}
             {x.dot && <span className="h-1.5 w-1.5 rounded-full bg-brand-primary" aria-hidden="true" />}
             {tab === x.id && <span className="absolute inset-x-1.5 bottom-0 h-0.5 rounded-full bg-brand-primary" aria-hidden="true" />}
           </button>

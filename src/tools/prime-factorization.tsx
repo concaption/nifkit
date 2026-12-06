@@ -178,7 +178,7 @@ export default function PrimeFactorization({ t, c }: ToolProps) {
                 <DownloadButton data={divisors.join("\n")} filename={`divisors-${res.n.toString().slice(0, 20)}.txt`} c={c} />
                 <CopyButton text={divisors.join(", ")} c={c} />
               </PaneHeader>
-              <div className="max-h-56 overflow-auto rounded-xl border border-border bg-surface-section p-3 font-mono text-[13px] leading-6 text-text-primary" dir="ltr">
+              <div className="max-h-56 overflow-auto subpanel font-mono text-[13px] leading-6 text-text-primary" dir="ltr">
                 {divisors.join(", ")}
               </div>
             </div>

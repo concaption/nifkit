@@ -47,7 +47,7 @@ export default function FlooringCalculator({ t, c }: ToolProps) {
           }}
         />
         <Field label={t.waste}>
-          <Segmented value={WASTE.includes(waste) ? waste : ""} onChange={setWaste} label={t.waste} options={WASTE.map((x) => ({ value: x, label: `${x}%` }))} />
+          <Segmented size="field" value={WASTE.includes(waste) ? waste : ""} onChange={setWaste} label={t.waste} options={WASTE.map((x) => ({ value: x, label: `${x}%` }))} />
         </Field>
         <Num label={t.customWaste} value={waste} onChange={setWaste} suffix="%" hint={t.wasteHint} className="w-[calc(50%-0.5rem)] sm:w-32" />
       </Controls>

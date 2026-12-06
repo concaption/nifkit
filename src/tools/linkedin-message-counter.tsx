@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Check, Controls, CopyButton, Panel, PaneHeader, fmt, type ToolProps } from "./kit";
+import { Check, Controls, CopyButton, Panel, PaneHeader, fmt, type ToolProps, ErrorText } from "./kit";
 import { cn } from "@/lib/utils";
 import { VAR_RE } from "./_outreach-2/text";
 
@@ -88,7 +88,7 @@ export default function LinkedinMessageCounter({ t, c }: ToolProps) {
               <p className="mt-2 text-xs text-text-tertiary">{t.seeMoreNote}</p>
             </div>
           ) : (
-            <div className="rounded-xl border border-border bg-surface-section p-3">
+            <div className="subpanel">
               {kind === "inmail" && subject && <p className="mb-1 text-sm font-semibold text-text-primary" dir="auto">{subject}</p>}
               <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-ss-sm bg-surface-card px-3 py-2 text-sm leading-6 text-text-primary shadow-xs" dir="auto">
                 {left < 0 ? (
@@ -100,7 +100,7 @@ export default function LinkedinMessageCounter({ t, c }: ToolProps) {
                   shown || " "
                 )}
               </div>
-              {left < 0 && <p className="mt-2 text-xs text-semantic-error">{t.cutNote}</p>}
+              {left < 0 && <ErrorText msg={t.cutNote} className="text-xs" />}
             </div>
           )}
         </Panel>

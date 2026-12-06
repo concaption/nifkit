@@ -98,7 +98,7 @@ export default function TruthOrDare({ t }: ToolProps) {
             <p className="py-10 text-sm text-text-tertiary">{t.needTwo}</p>
           )}
           <Button variant="primary" size="lg" className="gap-2" onClick={spin} disabled={names.length < 2 || spinning}>
-            <RotateCw size={18} aria-hidden="true" />
+            <RotateCw size={16} aria-hidden="true" />
             {t.spin}
           </Button>
         </div>

@@ -9,12 +9,13 @@ import { dayNumber, hashSeed, randInt, seeded, shuffle, todayKey } from "./_game
 import { Banner, load, save, useSaved } from "./_games-sc/ui";
 
 const MAX_MISTAKES = 4;
+// Group colours are game data (the four difficulty tiers), not UI chrome.
 const TONES = [
-  "bg-[#f9df6d] text-[#3b2f00]",
-  "bg-[#a0c35a] text-[#1f2b00]",
-  "bg-[#b0c4ef] text-[#0b1d45]",
-  "bg-[#ba81c5] text-[#2c0b33]",
-];
+  { backgroundColor: "#f9df6d", color: "#3b2f00" },
+  { backgroundColor: "#a0c35a", color: "#1f2b00" },
+  { backgroundColor: "#b0c4ef", color: "#0b1d45" },
+  { backgroundColor: "#ba81c5", color: "#2c0b33" },
+] as const;
 
 type Mode = "daily" | "random" | "custom";
 
@@ -143,7 +144,7 @@ export default function WordGroups({ t, c }: ToolProps) {
 
       <div className="mx-auto max-w-xl space-y-2">
         {shownGroups.map((gi) => (
-          <div key={gi} className={cn("rounded-xl px-4 py-3 text-center", TONES[gi])}>
+          <div key={gi} className="rounded-xl px-4 py-3 text-center" style={TONES[gi]}>
             <p className="text-sm font-bold uppercase tracking-wide">{puzzle.groups[gi].name || fmt(t.groupN, { n: gi + 1 })}</p>
             <p className="text-sm">{puzzle.groups[gi].words.join(", ")}</p>
           </div>

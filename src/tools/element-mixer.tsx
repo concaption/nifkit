@@ -1,10 +1,10 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
-import { FlaskConical, Minus, Plus, Shuffle, Trash2 } from "@/components/icons";
+import { ChevronRight, FlaskConical, Minus, Plus, Shuffle, Trash2 } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { fmt, type ToolProps } from "./kit";
 import { BY_SYM, COMPOUNDS, ELEMENTS, mix, suggestions, type Cat, type Compound } from "./_life-sc/chem";
@@ -22,6 +22,26 @@ const CAT_CLS: Record<Cat, string> = {
   ln: "bg-pink-500/15 border-pink-500/30",
   ac: "bg-fuchsia-500/15 border-fuchsia-500/30",
 };
+/** Whether the periodic table still hides columns past the end edge (phones), for the scroll hint. */
+function useMoreEnd() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState(false);
+  const measure = useCallback(() => {
+    const el = ref.current;
+    if (el) setMore(el.scrollWidth - el.clientWidth - el.scrollLeft > 2);
+  }, []);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [measure]);
+  return { ref, more, measure };
+}
+
+// Element category tints are data colours (the periodic table key), not UI chrome.
 const CATS: Cat[] = ["am", "ae", "tm", "pt", "ml", "nm", "hg", "ng", "ln", "ac"];
 
 /** "C6H12O6" with subscript digits. */
@@ -35,6 +55,7 @@ function Formula({ f, className }: { f: string; className?: string }) {
 
 export default function ElementMixer({ t }: ToolProps) {
   const [lab, setLab] = useState<Record<string, number>>({ H: 2, O: 1 });
+  const table = useMoreEnd();
   const add = (s: string, d = 1) => setLab((l) => {
     const n = Math.max(0, Math.min(20, (l[s] ?? 0) + d));
     const next = { ...l, [s]: n };
@@ -131,8 +152,9 @@ export default function ElementMixer({ t }: ToolProps) {
             {t.surprise}
           </Button>
         </div>
-        <div className="overflow-x-auto pb-1">
-          <div className="grid min-w-[680px] grid-cols-[repeat(18,minmax(0,1fr))] gap-0.5" dir="ltr" role="group" aria-label={t.table}>
+        <div className="relative" dir="ltr">
+          <div ref={table.ref} onScroll={table.measure} className="overflow-x-auto overscroll-x-contain pb-1">
+          <div className="grid min-w-[680px] grid-cols-[repeat(18,minmax(0,1fr))] gap-0.5" role="group" aria-label={t.table}>
             {ELEMENTS.map((e) => (
               <button
                 key={e.z}
@@ -142,19 +164,30 @@ export default function ElementMixer({ t }: ToolProps) {
                 onClick={() => add(e.sym)}
                 style={{ gridRow: e.row, gridColumn: e.col }}
                 className={cn(
-                  "flex aspect-square flex-col items-center justify-center rounded border text-[11px] font-semibold leading-none text-text-primary transition-transform hover:z-10 hover:scale-110 focus-visible:shadow-focus focus-visible:outline-none",
+                  "flex aspect-square flex-col items-center justify-center rounded-sm border text-[11px] font-semibold leading-none text-text-primary transition-transform hover:z-10 hover:scale-110 focus-visible:shadow-focus focus-visible:outline-none",
                   CAT_CLS[e.cat],
                   lab[e.sym] && "ring-2 ring-brand-primary",
                 )}
               >
-                <span className="text-[8px] font-normal text-text-tertiary">{e.z}</span>
+                <span className="text-[10px] font-normal text-text-tertiary">{e.z}</span>
                 {e.sym}
               </button>
             ))}
             <div style={{ gridRow: 8, gridColumn: "1 / span 18" }} className="h-2" />
           </div>
+          </div>
+          {/* Scroll hint on phones: fade and chevron while the table hides columns past the right edge. */}
+          <div
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute inset-y-0 end-0 flex w-10 items-center justify-end bg-linear-to-l from-surface-card via-surface-card/80 to-transparent text-text-tertiary transition-opacity duration-150",
+              table.more ? "opacity-100" : "opacity-0",
+            )}
+          >
+            <ChevronRight size={16} />
+          </div>
         </div>
-        <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-text-secondary">
+        <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-text-secondary">
           {CATS.map((k) => (
             <span key={k} className="inline-flex items-center gap-1">
               <span className={cn("h-2.5 w-2.5 rounded-sm border", CAT_CLS[k])} aria-hidden="true" />
@@ -198,7 +231,7 @@ export default function ElementMixer({ t }: ToolProps) {
         <p className="mt-2 text-xs text-text-tertiary">{t.limits}</p>
       </div>
 
-      <div aria-live="polite" className="rounded-2xl border border-brand-primary/30 bg-brand-primary-light/30 px-5 py-8 text-center shadow-xs">
+      <div aria-live="polite" className="panel border-brand-primary/30 bg-brand-primary-light/30 px-5 py-8 text-center">
         {result()}
       </div>
 

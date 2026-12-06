@@ -6,7 +6,7 @@ import { Image as ImageIcon, Info } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { cn } from "@/lib/utils";
-import { CopyButton, download, fmt, type ToolProps } from "./kit";
+import { CopyButton, download, fmt, type ToolProps, ErrorText, EmptyState } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { num, pageLang } from "./_faith/format";
 import { Attribution, useScripture, verseImage } from "./_faith/scripture";
@@ -62,7 +62,7 @@ export default function QuranicDuas({ t, c }: ToolProps) {
           ))}
         </div>
       </div>
-      {(ar.error || en.error) && <p className="panel text-sm text-semantic-error">{fmt(t.loadError, { e: ar.error || en.error })}</p>}
+      {(ar.error || en.error) && <ErrorText variant="panel" msg={fmt(t.loadError, { e: ar.error || en.error })} />}
       {(ar.loading || en.loading) && <div className="panel h-64 skeleton" aria-busy="true" />}
       <ol className="space-y-3">
         {shown.map((d) => (
@@ -88,7 +88,7 @@ export default function QuranicDuas({ t, c }: ToolProps) {
           </li>
         ))}
       </ol>
-      {!!list.length && !shown.length && <p className="panel text-sm text-text-tertiary">{t.noMatch}</p>}
+      {!!list.length && !shown.length && <EmptyState compact title={t.noMatch} />}
       {ar.doc && en.doc && (
         <div className="space-y-1">
           <Attribution doc={ar.doc} label={t.source} />

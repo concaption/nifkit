@@ -194,9 +194,7 @@ export default function RootFinder({ t, c }: ToolProps) {
         <DecimalsField label={t.decimals} value={dec} onChange={setDec} />
       </Controls>
       {bracketBad && (
-        <Panel>
-          <ErrorText msg={t.e_bracket} />
-        </Panel>
+        <ErrorText variant="panel" msg={t.e_bracket} />
       )}
 
       {current && (

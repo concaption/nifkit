@@ -2,11 +2,11 @@
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
-import { Check, DownloadButton, Output, Panel, Segmented, formatBytes, type ToolProps } from "./kit";
+import { Check, DataTable, DownloadButton, Output, Panel, Segmented, formatBytes, type ToolProps, ProgressBar } from "./kit";
 import { extOf, fileNameOf, toCsv, type Entry } from "./_files/entries";
 import { CATEGORIES, categoryOfExt, type Category } from "./_files/sniff";
 import { buildTree, countDirs, maxDepth, treeText } from "./_files/tree";
-import { Bar, FolderDrop, Progress, TableBox, fmtDate, td, th, Stat, Stats } from "./_files/ui";
+import { Bar, FolderDrop, fmtDate, Stat, Stats } from "./_files/ui";
 import { sampleFolder } from "./_files/sample";
 
 export default function FolderInspector({ t, c }: ToolProps) {
@@ -61,7 +61,7 @@ export default function FolderInspector({ t, c }: ToolProps) {
   return (
     <div className="space-y-4">
       <FolderDrop sample={{ label: t.trySample, load: () => sampleFolder() }} c={c} onEntries={(l) => setEntries((cur) => [...cur, ...l])} filesLabel={t.addFiles} folderLabel={t.addFolder} hint={t.dropHint} title={t.dropTitle} compact={!!root} onBusy={setLoading} />
-      {loading && <Progress value={50} label={t.reading} />}
+      {loading && <ProgressBar value={null} label={t.reading} />}
       {root && (
         <>
           <Stats>
@@ -97,9 +97,10 @@ export default function FolderInspector({ t, c }: ToolProps) {
                   })}
               </ul>
             </Panel>
-            <Panel className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-semibold text-text-primary">{t.byExtension}</h2>
+            <DataTable
+              title={<h2 className="text-sm font-semibold text-text-primary">{t.byExtension}</h2>}
+              caption={t.byExtension}
+              actions={
                 <Segmented
                   label={t.sortBy}
                   value={extSort}
@@ -110,33 +111,28 @@ export default function FolderInspector({ t, c }: ToolProps) {
                     { value: "name", label: t.name },
                   ]}
                 />
-              </div>
-              <TableBox className="max-h-80">
-                <table className="w-full">
-                  <thead className="sticky top-0 border-b border-border bg-surface-section">
-                    <tr>
-                      <th className={th}>{t.extension}</th>
-                      <th className={`${th} text-end`}>{t.count}</th>
-                      <th className={`${th} text-end`}>{t.size}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {extRows.map(([k, v]) => (
-                      <tr key={k}>
-                        <td className={td}>
-                          <span className="font-mono text-xs" dir="ltr">
-                            {k ? `.${k}` : t.noExt}
-                          </span>
-                          <span className="ms-2 text-xs text-text-tertiary">{t[`cat_${v.cat}`]}</span>
-                        </td>
-                        <td className={`${td} text-end tabular-nums`}>{v.n.toLocaleString()}</td>
-                        <td className={`${td} whitespace-nowrap text-end tabular-nums`}>{formatBytes(v.size)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </TableBox>
-            </Panel>
+              }
+              dense
+              maxHeight="20rem"
+              rows={extRows.map(([ext, v]) => ({ ext, ...v }))}
+              rowKey={(r) => r.ext}
+              columns={[
+                {
+                  key: "ext",
+                  header: t.extension,
+                  render: (r) => (
+                    <>
+                      <span className="font-mono text-xs" dir="ltr">
+                        {r.ext ? `.${r.ext}` : t.noExt}
+                      </span>
+                      <span className="ms-2 text-xs text-text-tertiary">{t[`cat_${r.cat}`]}</span>
+                    </>
+                  ),
+                },
+                { key: "n", header: t.count, numeric: true, render: (r) => r.n.toLocaleString() },
+                { key: "size", header: t.size, numeric: true, render: (r) => formatBytes(r.size) },
+              ]}
+            />
           </div>
 
           <Panel className="space-y-3">

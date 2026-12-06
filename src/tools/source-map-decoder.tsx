@@ -3,6 +3,7 @@ import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { X } from "@/components/icons";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { IconButton } from "@/components/ui/IconButton";
 import type { RawSourceMap, SourceMapConsumer as SMC } from "source-map-js";
 import { Check, Controls, ErrorText, FileDrop, fmt, formatBytes, Output, Panel, PaneHeader, Segmented, Stat, Stats, type ToolProps } from "./kit";
 import { SAMPLE_MAP, SAMPLE_TRACE } from "./_debug/sourcemapSample";
@@ -154,9 +155,9 @@ export default function SourceMapDecoder({ t, c }: ToolProps) {
                     {f.name}
                   </span>
                   <span className="text-text-tertiary">{formatBytes(f.raw.length)}</span>
-                  <button type="button" aria-label={c.clear} onClick={() => setFiles(files.filter((x) => x !== f))} className="text-text-tertiary hover:text-text-primary">
-                    <X size={14} />
-                  </button>
+                  <IconButton size="sm" variant="ghost" label={c.clear} onClick={() => setFiles(files.filter((x) => x !== f))}>
+                    <X size={14} aria-hidden="true" />
+                  </IconButton>
                 </li>
               ))}
             </ul>

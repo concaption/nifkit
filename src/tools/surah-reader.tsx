@@ -7,7 +7,7 @@ import { BookOpen, ChevronLeft, ChevronRight, Info, Minus, Plus, RotateCcw } fro
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { CopyButton, Segmented, fmt, type ToolProps } from "./kit";
+import { CopyButton, Segmented, fmt, type ToolProps, ErrorText } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Group, Note, SettingsPanel, Toggle } from "./_pdf-3/ui";
 import { num, pageLang } from "./_faith/format";
@@ -136,7 +136,7 @@ export default function SurahReader({ t, c }: ToolProps) {
               {docs && <CopyButton text={plain + attr} c={c} />}
             </div>
           </div>
-          {err && <p className="text-sm text-semantic-error">{fmt(t.loadError, { e: err })}</p>}
+          {err && <ErrorText msg={fmt(t.loadError, { e: err })} className="mt-0" />}
           {!docs && !err && <div className="h-64 skeleton rounded-xl" />}
           {verses.map((b) => (
             <div key={b.sura} className="space-y-4">

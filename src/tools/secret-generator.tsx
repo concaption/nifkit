@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { Refresh } from "@/components/icons";
-import { Check, Controls, Field, Output, Segmented, Stat, Stats, type ToolProps } from "./kit";
+import { Check, Controls, Disclosure, Field, Output, Segmented, Stat, Stats, type ToolProps } from "./kit";
 import { KVList } from "./_developer-3/ui";
 import { randomBytes, toB64, toB64Url, toBase32, toHex } from "./_developer-3/bytes";
 
@@ -125,10 +125,8 @@ export default function SecretGenerator({ t, c }: ToolProps) {
           />
         </section>
       )}
-      <details className="panel">
-        <summary className="cursor-pointer text-sm font-medium text-text-primary">{t.cli}</summary>
+      <Disclosure summary={t.cli}>
         <KVList
-          className="mt-3"
           c={c}
           rows={[
             { label: "OpenSSL (hex)", value: `openssl rand -hex ${bytes}` },
@@ -138,7 +136,7 @@ export default function SecretGenerator({ t, c }: ToolProps) {
             { label: "Linux", value: `head -c ${bytes} /dev/urandom | base64` },
           ]}
         />
-      </details>
+      </Disclosure>
       <p className="text-xs text-text-tertiary">{t.note}</p>
     </div>
   );

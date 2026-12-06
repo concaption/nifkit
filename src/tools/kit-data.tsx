@@ -307,7 +307,7 @@ export function ResultHero({
   className,
   children,
 }: {
-  label: ReactNode;
+  label?: ReactNode;
   value: ReactNode;
   sub?: ReactNode;
   action?: ReactNode;
@@ -324,8 +324,8 @@ export function ResultHero({
       className={cn("panel flex flex-wrap items-start justify-between gap-3", tone === "brand" && "border-brand-primary/30 bg-brand-primary-light/30", className)}
     >
       <div className="min-w-0 flex-1">
-        <div className="text-sm text-text-secondary">{label}</div>
-        <div className="mt-1 text-[24px] font-semibold leading-8 tracking-tight text-text-primary tabular-nums [overflow-wrap:anywhere] sm:text-[28px] sm:leading-9">
+        {label != null && label !== "" && <div className="mb-1 text-sm text-text-secondary">{label}</div>}
+        <div className="text-[24px] font-semibold leading-8 tracking-tight text-text-primary tabular-nums [overflow-wrap:anywhere] sm:text-[28px] sm:leading-9">
           <span dir={valueDir}>{value}</span>
         </div>
         {sub != null && <div className="mt-1 text-[13px] text-text-secondary">{sub}</div>}

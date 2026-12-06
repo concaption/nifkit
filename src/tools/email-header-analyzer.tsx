@@ -2,7 +2,7 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { SearchInput } from "@/components/ui/SearchInput";
-import { FileDrop, Panel, PaneHeader, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { FileDrop, Panel, PaneHeader, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { aligned, decodeWords, emailDomain, get, getAll, isPrivateIp, parseAuthResults, parseHeaders, parseReceived, semicolonPairs, tagList } from "./_outreach/headers";
 import { CheckList, LevelBadge, Table, type Level } from "./_outreach/ui";
 
@@ -246,7 +246,7 @@ export default function EmailHeaderAnalyzer({ t, c }: ToolProps) {
                     <span key="t" className="whitespace-nowrap">{h.date ? h.date.toLocaleString() : "-"}</span>,
                     <div key="d" className="flex min-w-28 items-center gap-2">
                       <span className="w-16 tabular-nums">{dur(h.delay)}</span>
-                      {h.delay != null && h.delay > 0 && <span className={`h-2 rounded ${h.delay > 300 ? "bg-semantic-warning" : "bg-brand-primary"}`} style={{ width: `${Math.max(4, (h.delay / maxDelay) * 80)}px` }} />}
+                      {h.delay != null && h.delay > 0 && <span className={`h-2 rounded-sm ${h.delay > 300 ? "bg-semantic-warning" : "bg-brand-primary"}`} style={{ width: `${Math.max(4, (h.delay / maxDelay) * 80)}px` }} />}
                     </div>,
                   ];
                 })}
@@ -319,7 +319,7 @@ export default function EmailHeaderAnalyzer({ t, c }: ToolProps) {
           </Panel>
         </>
       )}
-      {raw.trim() && !a && <p className="text-sm text-semantic-error">{t.noHeaders}</p>}
+      {raw.trim() && !a && <ErrorText msg={t.noHeaders} className="mt-0" />}
     </div>
   );
 }

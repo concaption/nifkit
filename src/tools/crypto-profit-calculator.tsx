@@ -6,7 +6,7 @@ import { Plus, Trash2 } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Controls, Field, Panel, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { money, nf, parseNum, plain, toCsv } from "./_finance/num";
-import { DataTable, Headline, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, Num } from "./_finance/ui";
 
 type Buy = { id: number; price: string; qty: string };
 const SCEN = [-75, -50, -25, -10, 0, 10, 25, 50, 100, 200, 500, 1000];
@@ -80,10 +80,10 @@ export default function CryptoProfitCalculator({ t, c }: ToolProps) {
           <input className="field" value={symbol} onChange={(e) => setSymbol(e.target.value)} dir="ltr" aria-label={t.coin} />
         </Field>
         <Field label={t.enterBy} className="w-full sm:w-auto">
-          <Segmented value={mode} onChange={setMode} label={t.enterBy} options={[{ value: "invest", label: t.byInvest }, { value: "qty", label: t.byQty }]} />
+          <Segmented size="field" value={mode} onChange={setMode} label={t.enterBy} options={[{ value: "invest", label: t.byInvest }, { value: "qty", label: t.byQty }]} />
         </Field>
         <Field label={t.feeType} className="w-full sm:w-auto">
-          <Segmented value={feeType} onChange={setFeeType} label={t.feeType} options={[{ value: "pct", label: "%" }, { value: "flat", label: t.flat }]} />
+          <Segmented size="field" value={feeType} onChange={setFeeType} label={t.feeType} options={[{ value: "pct", label: "%" }, { value: "flat", label: t.flat }]} />
         </Field>
       </Controls>
       <Panel className="space-y-3">
@@ -117,7 +117,7 @@ export default function CryptoProfitCalculator({ t, c }: ToolProps) {
             copy={plain(r.profit)}
             c={c}
           />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.totalSpent} value={money(r.spent)} hint={t.inclFees} />
             <Stat label={t.proceeds} value={money(r.proceeds)} hint={t.afterFee} />
             <Stat label={fmt(t.holding, { s: sym })} value={nf(r.coins, 8)} />

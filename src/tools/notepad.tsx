@@ -145,7 +145,7 @@ export default function Notepad({ t, c }: ToolProps) {
     setMenu("");
   };
   const toggle = (m: typeof menu) => setMenu((cur) => (cur === m ? "" : m));
-  const menuItem = "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-[13.5px] text-text-primary transition-colors hover:bg-surface-section touch:py-3";
+  const menuItem = "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm text-text-primary transition-colors hover:bg-surface-section focus-visible:shadow-focus focus-visible:outline-none touch:py-3";
 
   return (
     <div className="grid gap-4 md:grid-cols-[13.5rem_minmax(0,1fr)]">
@@ -162,12 +162,12 @@ export default function Notepad({ t, c }: ToolProps) {
                 type="button"
                 onClick={() => n.id !== note.id && switchTo(n.id)}
                 aria-current={n.id === note.id ? "true" : undefined}
-                className={cn("w-full rounded-lg px-2.5 py-2 text-start transition-colors", n.id === note.id ? "bg-surface-section" : "hover:bg-surface-section/60")}
+                className={cn("w-full rounded-lg px-2.5 py-2 text-start transition-colors focus-visible:shadow-focus focus-visible:outline-none", n.id === note.id ? "bg-surface-section" : "hover:bg-surface-section/60")}
               >
-                <span className={cn("block truncate text-[13.5px]", n.id === note.id ? "font-medium text-text-primary" : "text-text-secondary")} dir="auto">
+                <span className={cn("block truncate text-sm", n.id === note.id ? "font-medium text-text-primary" : "text-text-secondary")} dir="auto">
                   {titleOf(n.text, t.untitled)}
                 </span>
-                <span className="block text-[11.5px] text-text-tertiary">{ago(n.updated, lang)}</span>
+                <span className="block text-xs text-text-tertiary">{ago(n.updated, lang)}</span>
               </button>
             </li>
           ))}
@@ -182,7 +182,7 @@ export default function Notepad({ t, c }: ToolProps) {
           <IconButton label={t.newNote} variant="secondary" className="md:hidden" onClick={() => add()}>
             <Plus />
           </IconButton>
-          <span className="hidden min-w-0 flex-1 truncate text-[12.5px] text-text-tertiary md:block" aria-live="polite">
+          <span className="hidden min-w-0 flex-1 truncate text-[13px] text-text-tertiary md:block" aria-live="polite">
             {saved ? fmt(t.savedAgo, { when: ago(note.updated, lang) }) : t.saving}
           </span>
           <div className="flex shrink-0 items-center gap-1">
@@ -210,7 +210,7 @@ export default function Notepad({ t, c }: ToolProps) {
                           <span className="block text-[15px] font-semibold leading-none">Aa</span>
                           <span className="mt-1.5 block h-1 w-8 rounded-full" style={{ background: th.accent }} />
                         </span>
-                        <span className="block truncate border-t border-border bg-surface-card px-2 py-1 text-[11.5px] text-text-secondary">{t[`theme_${th.id}`]}</span>
+                        <span className="block truncate border-t border-border bg-surface-card px-2 py-1 text-xs text-text-secondary">{t[`theme_${th.id}`]}</span>
                       </button>
                     ))}
                   </div>
@@ -235,7 +235,7 @@ export default function Notepad({ t, c }: ToolProps) {
                   ] as const
                 ).map(([k, label]) => (
                   <button key={k} type="button" className={menuItem} onClick={() => exportAs(k)}>
-                    <FileText size={16} className="text-text-tertiary" aria-hidden="true" />
+                    <FileText size={15} className="text-text-tertiary" aria-hidden="true" />
                     {label}
                   </button>
                 ))}
@@ -247,15 +247,15 @@ export default function Notepad({ t, c }: ToolProps) {
               </IconButton>
               <Popover open={menu === "more"} onClose={() => setMenu("")} label={t.more} className="p-1.5 sm:w-56">
                 <button type="button" className={menuItem} onClick={() => (setMenu(""), fileInput.current?.click())}>
-                  <Upload size={16} className="text-text-tertiary" aria-hidden="true" />
+                  <Upload size={15} className="text-text-tertiary" aria-hidden="true" />
                   {t.open}
                 </button>
                 <button type="button" className={cn(menuItem, "sm:hidden")} onClick={() => (navigator.clipboard?.writeText(note.text).catch(() => {}), setMenu(""))}>
-                  <FileText size={16} className="text-text-tertiary" aria-hidden="true" />
+                  <FileText size={15} className="text-text-tertiary" aria-hidden="true" />
                   {c.copy}
                 </button>
                 <button type="button" className={cn(menuItem, "text-semantic-error")} onClick={remove}>
-                  <Trash2 size={16} aria-hidden="true" />
+                  <Trash2 size={15} aria-hidden="true" />
                   {t.delete}
                 </button>
               </Popover>
@@ -289,7 +289,7 @@ export default function Notepad({ t, c }: ToolProps) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-text-secondary">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-text-secondary">
           <span dir="auto">
             {fmt(t.counts, { words: stats.words.toLocaleString(lang), chars: stats.chars.toLocaleString(lang) })}
             <span className="md:hidden">

@@ -52,7 +52,7 @@ export default function MoonriseMoonsetTimes({ t }: ToolProps) {
           <div className="space-y-1">
             <DateInput label={t.date} value={date} onChange={(v) => v && setDate(v)} />
             {day !== todayIn(place.tz) && (
-              <button type="button" className="text-xs text-brand-primary underline-offset-2 hover:underline" onClick={() => setDate(isoDay(todayIn(place.tz)))}>
+              <button type="button" className="rounded-sm text-xs text-brand-primary underline-offset-2 hover:underline focus-visible:shadow-focus focus-visible:outline-none" onClick={() => setDate(isoDay(todayIn(place.tz)))}>
                 {t.today}
               </button>
             )}

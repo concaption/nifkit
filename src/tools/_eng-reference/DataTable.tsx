@@ -125,7 +125,7 @@ export function DataTable({
                     aria-sort={active ? (sort!.dir === 1 ? "ascending" : "descending") : "none"}
                     className={cn("whitespace-nowrap px-3 py-2 font-medium", col.num ? "text-end" : "text-start")}
                   >
-                    <button type="button" onClick={() => clickSort(col.key)} className="inline-flex items-center gap-1 rounded hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none">
+                    <button type="button" onClick={() => clickSort(col.key)} className="inline-flex items-center gap-1 rounded-sm hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none">
                       {col.label}
                       {active ? sort!.dir === 1 ? <ArrowUp size={12} aria-hidden="true" /> : <ArrowDown size={12} aria-hidden="true" /> : <ChevronsUpDown size={12} className="opacity-40 print:hidden" aria-hidden="true" />}
                     </button>

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { CopyButton, type ToolProps, fmt } from "./kit";
+import { CopyButton, type ToolProps, fmt, ErrorText } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Group, Note, SettingsPanel, Toggle } from "./_pdf-3/ui";
 import { useAstro } from "./_faith/useAstro";
@@ -124,7 +124,7 @@ function DateFields({ t, lang, sys, id, day, setDay }: { t: Record<string, strin
   const p = safe ? sys.toParts(day) : null;
   const [yText, setYText] = useState<number | null>(p?.y ?? null);
   useEffect(() => setYText(p?.y ?? null), [p?.y, id]);
-  if (!p) return <p className="text-sm text-semantic-error">{t.outOfRange}</p>;
+  if (!p) return <ErrorText msg={t.outOfRange} className="mt-0" />;
   const months = sys.months(p.y);
   const mi = months[p.m - 1];
   const go = (y: number, m: number, d: number) => {

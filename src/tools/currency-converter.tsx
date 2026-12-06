@@ -6,7 +6,7 @@ import { Select } from "@/components/ui/Select";
 import { ArrowLeftRight, Globe, Refresh } from "@/components/icons";
 import { Check, Controls, ErrorText, Panel, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { nf, parseNum, plain } from "./_finance/num";
-import { DataTable, Headline, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, Num } from "./_finance/ui";
 
 // Currencies with ECB daily reference rates.
 const CODES = ["USD", "EUR", "GBP", "JPY", "CHF", "CAD", "AUD", "NZD", "CNY", "HKD", "SGD", "INR", "KRW", "SEK", "NOK", "DKK", "PLN", "CZK", "HUF", "RON", "BGN", "ISK", "TRY", "ILS", "ZAR", "BRL", "MXN", "IDR", "MYR", "PHP", "THB"];
@@ -144,7 +144,7 @@ export default function CurrencyConverter({ t, c }: ToolProps) {
       {ok ? (
         <>
           <Headline label={`${money(amt, from)} =`} value={money(out, to)} sub={fmt(t.rateLine, { a: from, b: to, r: nf(rate, 6), ir: nf(1 / rate, 6) })} copy={plain(out, 10)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={fmt(t.oneOf, { a: from })} value={`${nf(rate, 6)} ${to}`} />
             <Stat label={fmt(t.oneOf, { a: to })} value={`${nf(1 / rate, 6)} ${from}`} />
             <Stat label={t.rateDate} value={manual ? t.manual : dateStr || "-"} hint={manual ? t.manualSource : "ECB via Frankfurter"} />

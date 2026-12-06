@@ -213,12 +213,12 @@ export default function GrammarChecker({ t, c }: ToolProps) {
       {eff === "ai" && (
         <div className="flex flex-wrap items-center gap-2">
           <Button type="button" variant="primary" className="gap-1.5" isLoading={busy} disabled={!text.trim() || busy} onClick={runAi}>
-            <Sparkles size={16} aria-hidden="true" />
+            <Sparkles size={15} aria-hidden="true" />
             {t.check}
           </Button>
           {busy && (
             <Button type="button" variant="secondary" className="gap-1.5" onClick={() => abort.current?.abort()}>
-              <Square size={14} aria-hidden="true" />
+              <Square size={15} aria-hidden="true" />
               {t.stop}
             </Button>
           )}
@@ -259,7 +259,7 @@ export default function GrammarChecker({ t, c }: ToolProps) {
                         type="button"
                         onClick={() => focusIssue(s.n)}
                         title={msg(s.issue)}
-                        className={cn("rounded px-0.5 transition-colors hover:bg-brand-primary-light focus-visible:shadow-focus focus-visible:outline-none", active === s.n && "bg-brand-primary-light")}
+                        className={cn("rounded-sm px-0.5 transition-colors hover:bg-brand-primary-light focus-visible:shadow-focus focus-visible:outline-none", active === s.n && "bg-brand-primary-light")}
                       >
                         {s.issue.replacement === null ? (
                           <span className="underline decoration-semantic-warning decoration-wavy decoration-2 underline-offset-4">{s.issue.original}</span>
@@ -301,7 +301,7 @@ export default function GrammarChecker({ t, c }: ToolProps) {
                             </Button>
                           )}
                           <Button type="button" size="sm" variant="ghost" className="gap-1" onClick={() => setIgnored((p) => new Set(p).add(keyOf(i)))}>
-                            <X size={14} aria-hidden="true" />
+                            <X size={15} aria-hidden="true" />
                             {t.ignore}
                           </Button>
                         </div>

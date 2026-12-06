@@ -64,7 +64,7 @@ export default function PrimeChecker({ t, c }: ToolProps) {
         <>
           <Panel className={r.prime ? "border-semantic-success/40" : undefined}>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="break-all text-[26px] font-semibold tabular-nums text-text-primary" dir="ltr">
+              <span className="break-all text-[24px] font-semibold tabular-nums text-text-primary sm:text-[28px]" dir="ltr">
                 {n.toLocaleString()}
               </span>
               <Badge variant={r.prime ? "success" : "default"}>{r.prime ? (isDeterministic(n) ? t.prime : t.probablePrime) : n < 2n ? t.neither : t.composite}</Badge>
@@ -100,11 +100,11 @@ export default function PrimeChecker({ t, c }: ToolProps) {
             listPrimes();
           }}
         >
-          <Field label={t.from} htmlFor="pr-from">
-            <input id="pr-from" className="field w-32 tabular-nums sm:w-36" dir="ltr" inputMode="numeric" value={from} onChange={(e) => setFrom(e.target.value)} />
+          <Field label={t.from} htmlFor="prime-from">
+            <input id="prime-from" className="field w-32 tabular-nums sm:w-36" dir="ltr" inputMode="numeric" value={from} onChange={(e) => setFrom(e.target.value)} />
           </Field>
-          <Field label={t.to} htmlFor="pr-to">
-            <input id="pr-to" className="field w-32 tabular-nums sm:w-36" dir="ltr" inputMode="numeric" value={to} onChange={(e) => setTo(e.target.value)} />
+          <Field label={t.to} htmlFor="prime-to">
+            <input id="prime-to" className="field w-32 tabular-nums sm:w-36" dir="ltr" inputMode="numeric" value={to} onChange={(e) => setTo(e.target.value)} />
           </Field>
           <Button type="submit" variant="secondary">
             {t.list}

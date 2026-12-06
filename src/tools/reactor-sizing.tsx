@@ -114,7 +114,7 @@ export default function ReactorSizing({ t }: ToolProps) {
               )}
               <Plot series={series} xDomain={[0, mode === "data" ? model!.xmax : curveTo]} yDomain={[0, yMax]} xLabel={t.xAxis} yLabel={mode === "kinetic" ? t.yAxis : t.yAxisData} height={380} legend={false} overlay={overlay} exportName="levenspiel-plot" ariaLabel={t.chart} />
               <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-secondary">
-                <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-4 rounded bg-brand-primary" aria-hidden="true" /><span dir="ltr">FA0 / (-rA)</span></span>
+                <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-4 rounded-sm bg-brand-primary" aria-hidden="true" /><span dir="ltr">FA0 / (-rA)</span></span>
                 <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-[#22c55e]/30" aria-hidden="true" />{t.pfrArea}</span>
                 <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border-2 border-dashed border-[#ef4444]" aria-hidden="true" />{t.cstrArea}</span>
                 {N > 1 && <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-[#a855f7] bg-[#a855f7]/15" aria-hidden="true" />{t.seriesArea}</span>}

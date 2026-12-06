@@ -3,7 +3,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
-import { Controls, CopyButton, ErrorText, Field, PaneHeader, Segmented, fmt, type ToolProps } from "./kit";
+import { Controls, CopyButton, EmptyState, ErrorText, Field, fmt, PaneHeader, Segmented, type ToolProps } from "./kit";
 
 const XML = `<?xml version="1.0"?>
 <library xmlns:dc="http://purl.org/dc/elements/1.1/">
@@ -171,16 +171,16 @@ export default function XpathTester({ t, c }: ToolProps) {
               <p className="mt-2 break-all font-mono text-lg text-text-primary" dir="ltr">{res.scalar}</p>
             </div>
           )}
-          {"hits" in res && res.hits && res.hits.length === 0 && <p className="panel text-sm text-text-secondary">{t.noMatch}</p>}
+          {"hits" in res && res.hits && res.hits.length === 0 && <EmptyState compact title={t.noMatch} />}
           {"hits" in res && res.hits && res.hits.length > 0 && (
             <ul className="max-h-[32rem] space-y-2 overflow-auto">
               {res.hits.map((h, i) => (
-                <li key={i} className="rounded-xl border border-border bg-surface-card p-3">
+                <li key={i} className="panel p-3">
                   <div className="mb-1 flex flex-wrap items-center gap-2 text-xs">
                     <Badge variant="brand">{h.kind}</Badge>
                     <code className="break-all font-mono text-text-tertiary" dir="ltr">{h.path}</code>
                   </div>
-                  <pre className="max-h-48 overflow-auto whitespace-pre-wrap break-all font-mono text-[12.5px] text-text-primary" dir="ltr">{h.value}</pre>
+                  <pre className="max-h-48 overflow-auto whitespace-pre-wrap break-all font-mono text-[13px] text-text-primary" dir="ltr">{h.value}</pre>
                 </li>
               ))}
             </ul>

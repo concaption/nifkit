@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { Headline, Num } from "./_utilities/ui";
 import { nf } from "./_utilities/num";
 import { tiles, M2_PER_FT2, type Sys } from "./_home-life/calc";
@@ -50,7 +50,7 @@ export default function TileCalculator({ t, c }: ToolProps) {
           }}
         />
         <Field label={t.areaFrom}>
-          <Segmented
+          <Segmented size="field"
             value={mode}
             onChange={setMode}
             label={t.areaFrom}
@@ -76,14 +76,14 @@ export default function TileCalculator({ t, c }: ToolProps) {
       </Controls>
       <Controls>
         <Field label={t.waste}>
-          <Segmented value={WASTE.includes(waste) ? waste : ""} onChange={setWaste} label={t.waste} options={WASTE.map((x) => ({ value: x, label: `${x}%` }))} />
+          <Segmented size="field" value={WASTE.includes(waste) ? waste : ""} onChange={setWaste} label={t.waste} options={WASTE.map((x) => ({ value: x, label: `${x}%` }))} />
         </Field>
         <Num label={t.customWaste} value={waste} onChange={setWaste} suffix="%" hint={t.wasteHint} className="w-[calc(50%-0.5rem)] sm:w-32" />
         <Num label={t.perBox} value={perBox} onChange={setPerBox} className="w-[calc(50%-0.5rem)] sm:w-28" />
         <Num label={t.pricePerBox} value={price} onChange={setPrice} className="w-[calc(50%-0.5rem)] sm:w-32" />
       </Controls>
       {!ok ? (
-        <p className="text-sm text-semantic-error">{t.invalid}</p>
+        <ErrorText variant="panel" msg={t.invalid} />
       ) : (
         <>
           <Headline label={t.tilesNeeded} value={nf(r.withWaste, 0)} sub={fmt(t.withWaste, { exact: nf(Math.ceil(r.exact - 1e-9), 0), w: pos(waste) || 0 })} copy={String(r.withWaste)} c={c} />
@@ -95,10 +95,10 @@ export default function TileCalculator({ t, c }: ToolProps) {
           </Stats>
           <div className="panel space-y-1 text-sm text-text-secondary">
             <p className="font-medium text-text-primary">{t.working}</p>
-            <p dir="ltr" className="font-mono text-[12.5px]">
+            <p dir="ltr" className="font-mono text-[13px]">
               ({tw} + gap) x ({th} + gap) = {showArea(r.unit)}
             </p>
-            <p dir="ltr" className="font-mono text-[12.5px]">
+            <p dir="ltr" className="font-mono text-[13px]">
               {showArea(areaM2)} / {showArea(r.unit)} = {nf(r.exact, 2)} x {1 + (pos(waste) || 0) / 100} = {nf(r.exact * (1 + (pos(waste) || 0) / 100), 2)} → {r.withWaste}
             </p>
           </div>

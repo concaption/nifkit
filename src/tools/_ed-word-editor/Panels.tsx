@@ -6,6 +6,7 @@ import { ExternalLink, Trash, Unlink } from "@/components/icons";
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
+import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils";
 import { fmt } from "../kit";
 import { isLandscape, Marks, PAGE_SIZES, pageSizeName, type PageSettings } from "./dom";
@@ -54,21 +55,21 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 const keep = (e: React.MouseEvent) => e.preventDefault();
 function Mini({ label, onClick, children, active, danger }: { label: string; onClick: () => void; children: React.ReactNode; active?: boolean; danger?: boolean }) {
   return (
-    <button
-      type="button"
-      title={label}
-      aria-label={label}
-      aria-pressed={active}
+    <IconButton
+      label={label}
+      variant="secondary"
+      size="sm"
+      active={active}
       onMouseDown={keep}
       onClick={onClick}
       className={cn(
-        "inline-flex h-8 min-w-8 items-center justify-center gap-1 rounded-lg border border-border px-2 text-xs text-text-secondary hover:bg-surface-section hover:text-text-primary touch:h-10 [&_svg]:h-4 [&_svg]:w-4",
-        active && "border-brand-primary bg-brand-primary-light text-brand-primary",
+        "inline-flex h-8 w-auto min-w-8 items-center justify-center gap-1 rounded-lg px-2 text-xs shadow-none touch:h-10 touch:w-auto",
+        active && "border-brand-primary bg-brand-primary-light text-brand-primary hover:text-brand-primary",
         danger && "hover:text-semantic-error",
       )}
     >
       {children}
-    </button>
+    </IconButton>
   );
 }
 
@@ -268,7 +269,7 @@ export function Properties({ t, eng, ui, page, setPage, img, contentWidth, chang
           </div>
           <div className="flex items-center justify-between gap-2">
             <span className="text-text-secondary">{t.cellBg}</span>
-            <Pop label={t.cellBg} open={bgOpen} setOpen={setBgOpen} align="end" button={<span className="h-4 w-4 rounded border border-border bg-surface-card" />}>
+            <Pop label={t.cellBg} open={bgOpen} setOpen={setBgOpen} align="end" button={<span className="h-4 w-4 rounded-sm border border-border bg-surface-card" />}>
               <ColorGrid
                 noneLabel={t.noColor}
                 customLabel={t.customColor}

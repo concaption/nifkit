@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Controls, Field, Segmented, Stat, Stats, type ToolProps } from "./kit";
 import { money, nf, parseNum, plain, toCsv } from "./_business/num";
-import { Chips, DataTable, Headline, Num, statFit } from "./_business/ui";
+import { Chips, DataTable, Headline, Num } from "./_business/ui";
 
 type Mode = "price" | "markup" | "cost";
 
@@ -31,7 +31,7 @@ export default function MarkupCalculator({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Field label={t.solveFor} className="col-span-full">
-          <Segmented
+          <Segmented size="field"
             value={mode}
             onChange={setMode}
             label={t.solveFor}
@@ -55,7 +55,7 @@ export default function MarkupCalculator({ t, c }: ToolProps) {
       {ok ? (
         <>
           <Headline label={mode === "price" ? t.price : mode === "markup" ? t.markup : t.cost} value={main} copy={plain(mainRaw)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             {mode !== "cost" && <Stat label={t.cost} value={money(C)} />}
             {mode !== "price" && <Stat label={t.price} value={money(P)} />}
             <Stat label={t.profit} value={money(profit)} />

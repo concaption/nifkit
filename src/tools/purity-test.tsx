@@ -32,7 +32,7 @@ export default function PurityTest({ t, c }: ToolProps) {
   if (done)
     return (
       <div className="space-y-4">
-        <div aria-live="polite" className="rounded-2xl border border-brand-primary/30 bg-brand-primary-light/40 px-5 py-10 text-center shadow-xs">
+        <div aria-live="polite" className="panel border-brand-primary/30 bg-brand-primary-light/40 px-5 py-10 text-center">
           <div className="text-xs font-semibold uppercase tracking-wide text-text-secondary">{t.yourScore}</div>
           <div className="mt-2 text-7xl font-bold tabular-nums text-brand-primary">{score}</div>
           <div className="mt-3 text-xl font-semibold text-text-primary">{t[`b${band}`]}</div>
@@ -41,7 +41,7 @@ export default function PurityTest({ t, c }: ToolProps) {
         </div>
         <div className="flex flex-wrap justify-center gap-2">
           <Button variant="primary" className="gap-1.5" onClick={image}>
-            <ImageIcon size={16} aria-hidden="true" />
+            <ImageIcon size={15} aria-hidden="true" />
             {t.image}
           </Button>
           <CopyButton text={shareText} c={c} size="md" />
@@ -56,7 +56,7 @@ export default function PurityTest({ t, c }: ToolProps) {
               setDone(false);
             }}
           >
-            <RotateCcw size={16} aria-hidden="true" />
+            <RotateCcw size={15} aria-hidden="true" />
             {t.restart}
           </Button>
         </div>

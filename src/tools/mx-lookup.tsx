@@ -103,8 +103,8 @@ export default function MxLookup({ t, c }: ToolProps) {
                         <code dir="ltr" className="font-mono text-[13px] text-text-primary [overflow-wrap:anywhere]">
                           {m.host}
                         </code>
-                        {parseIp(m.host) && <p className="text-xs text-semantic-error">{t.mxIsIp}</p>}
-                        {resolveHosts && !m.ips.length && !parseIp(m.host) && <p className="text-xs text-semantic-error">{t.noAddress}</p>}
+                        {parseIp(m.host) && <ErrorText msg={t.mxIsIp} className="mt-0 text-xs" />}
+                        {resolveHosts && !m.ips.length && !parseIp(m.host) && <ErrorText msg={t.noAddress} className="mt-0 text-xs" />}
                       </td>
                       {resolveHosts && (
                         <td className="px-3 py-2 font-mono text-[13px] text-text-secondary [overflow-wrap:anywhere]" dir="ltr">

@@ -399,15 +399,15 @@ export default function TrussSolver({ t }: ToolProps) {
           </svg>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-text-secondary">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-1 w-4 rounded bg-[#2563eb]" aria-hidden="true" />
+              <span className="h-1 w-4 rounded-sm bg-[#2563eb]" aria-hidden="true" />
               {t.tension}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-1 w-4 rounded bg-[#dc2626]" aria-hidden="true" />
+              <span className="h-1 w-4 rounded-sm bg-[#dc2626]" aria-hidden="true" />
               {t.compression}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-1 w-4 rounded bg-[#16a34a]" aria-hidden="true" />
+              <span className="h-1 w-4 rounded-sm bg-[#16a34a]" aria-hidden="true" />
               {t.reactions}
             </span>
             <div className="ms-auto">

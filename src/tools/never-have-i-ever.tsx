@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { ArrowRight } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { Controls, Field, Segmented, fmt, type ToolProps } from "./kit";
+import { ChipGroup, Controls, Field, Segmented, fmt, type ToolProps } from "./kit";
 import { PlayersBox, PromptCard, lines, parsePlayers, useDeck } from "./_party-sc/deck";
 
 const CATS = ["all", "clean", "friends", "travel", "school", "food", "bold"] as const;
@@ -65,26 +65,7 @@ export default function NeverHaveIEver({ t }: ToolProps) {
 
       {deck.card && names.length > 0 && !over && (
         <div className="panel">
-          <div className="mb-2 text-sm font-medium text-text-primary">{t.whoHas}</div>
-          <div className="flex flex-wrap gap-2">
-            {alive.map((n) => {
-              const on = have.includes(n);
-              return (
-                <button
-                  key={n}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setHave((h) => (on ? h.filter((x) => x !== n) : [...h, n]))}
-                  className={cn(
-                    "rounded-xl border px-3 py-2 text-sm shadow-xs transition-colors focus-visible:shadow-focus focus-visible:outline-none touch:min-h-11",
-                    on ? "border-brand-primary bg-brand-primary text-white" : "border-border bg-surface-card text-text-secondary hover:border-border-hover",
-                  )}
-                >
-                  <span dir="auto">{n}</span>
-                </button>
-              );
-            })}
-          </div>
+          <ChipGroup multi label={t.whoHas} showLabel value={have} onChange={setHave} options={alive.map((n) => ({ value: n, label: <span dir="auto">{n}</span> }))} />
           <p className="mt-2 text-xs text-text-tertiary">{mode === "points" ? t.pointsHint : t.livesHint}</p>
         </div>
       )}

@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Controls, MoreOptions, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { parseNum, toCsv } from "./_finance/num";
-import { DataTable, Headline, LineChart, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, LineChart, Num } from "./_finance/ui";
 import { balanceAfter, pmt } from "./_finance-2/calc";
 import { CurrencySelect, Note, currencySymbol, useCurrency } from "./_finance-2/money";
 
@@ -112,7 +112,7 @@ export default function RentVsBuyCalculator({ t, c }: ToolProps) {
             value={cur.m(Math.abs(diff))}
             sub={r.breakEven ? fmt(t.breakEven, { y: r.breakEven }) : t.noBreakEven}
           />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.buyWorth} value={cur.m(r.last.buyWorth)} hint={t.buyWorthHint} />
             <Stat label={t.rentWorth} value={cur.m(r.last.rentWorth)} hint={t.rentWorthHint} />
             <Stat label={t.mortgagePay} value={cur.m(r.pay)} hint={t.perMonth} />

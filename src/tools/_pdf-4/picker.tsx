@@ -19,7 +19,7 @@ export type PdfPick = ReturnType<typeof usePdf>;
 export function PdfPicker({ pdf, c, hint, detail, sample }: { pdf: PdfPick; c: Common; hint?: string; detail?: string; sample?: () => Promise<File[]> }) {
   if (!pdf.file) return <FileDrop c={c} accept="application/pdf,.pdf" hint={hint} sample={sample} onFiles={(f) => pdf.pick(f[0] ?? null)} />;
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-border bg-surface-card p-3 shadow-xs">
+    <div className="panel flex items-center gap-3">
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-primary-light text-brand-primary">
         <FileText size={18} aria-hidden="true" />
       </span>

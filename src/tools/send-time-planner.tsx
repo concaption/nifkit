@@ -164,16 +164,16 @@ export default function SendTimePlanner({ t, c }: ToolProps) {
                   <span className="w-26 shrink-0 truncate text-xs text-text-secondary sm:w-38" title={r.z}>
                     {r.z.split("/").pop()!.replace(/_/g, " ")}
                   </span>
-                  <div className="relative h-5 flex-1 rounded bg-surface-section">
+                  <div className="relative h-5 flex-1 rounded-sm bg-surface-section">
                     {seg(r.sMin, r.eMin).map(([s, l], i) => (
-                      <div key={i} className="absolute inset-y-0 rounded bg-brand-primary/70" style={{ left: `${(s / 1440) * 100}%`, width: `${(l / 1440) * 100}%` }} />
+                      <div key={i} className="absolute inset-y-0 rounded-sm bg-brand-primary/70" style={{ left: `${(s / 1440) * 100}%`, width: `${(l / 1440) * 100}%` }} />
                     ))}
                   </div>
                 </div>
               ))}
               <div className="flex items-center gap-2">
                 <span className="w-26 shrink-0 text-xs font-medium text-text-primary sm:w-38">{t.overlap}</span>
-                <div className="flex h-5 flex-1 overflow-hidden rounded bg-surface-section">
+                <div className="flex h-5 flex-1 overflow-hidden rounded-sm bg-surface-section">
                   {coverage.map((n, i) => (
                     <div key={i} className="h-full flex-1" style={{ background: n ? `rgb(var(--fx-brand-primary) / ${0.15 + (0.85 * n) / Math.max(1, rows.length)})` : undefined }} title={`${hhmm(SLOTS[i])}: ${n}/${rows.length}`} />
                   ))}

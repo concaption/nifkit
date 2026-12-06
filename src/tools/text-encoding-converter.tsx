@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
-import { Controls, FileDrop, PaneHeader, download, fmt, formatBytes, type ToolProps } from "./kit";
+import { Controls, DataTable, FileDrop, PaneHeader, download, fmt, formatBytes, type ToolProps } from "./kit";
 import { ENCODINGS, decode, detect, encLabel, encode, setLineEndings, type Detection } from "./_docs/encoding";
 
 type Item = { file: File; bytes: Uint8Array; det: Detection; enc: string };
@@ -99,55 +99,60 @@ export default function TextEncodingConverter({ t, c }: ToolProps) {
               />
             </div>
             <Button variant="primary" className="gap-1.5" isLoading={busy} onClick={() => (items.length === 1 ? downloadOne(items[0]) : downloadAll())}>
-              <Download size={16} aria-hidden="true" />
+              <Download size={15} aria-hidden="true" />
               {items.length === 1 ? c.download : c.downloadAll}
             </Button>
           </Controls>
-          <div className="panel overflow-x-auto p-0">
-            <table className="w-full min-w-[560px] text-sm">
-              <thead>
-                <tr className="border-b border-border text-xs text-text-tertiary">
-                  <th className="px-4 py-2 text-start font-medium">{t.file}</th>
-                  <th className="px-4 py-2 text-start font-medium">{t.detected}</th>
-                  <th className="px-4 py-2 text-start font-medium">{t.readAs}</th>
-                  <th className="px-4 py-2 text-end font-medium">
-                    <span className="sr-only">{c.download}</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {items.map((it, i) => (
-                  <tr key={i} className={`border-b border-border last:border-0 ${i === sel ? "bg-brand-primary-light/40" : ""}`}>
-                    <td className="max-w-[220px] px-4 py-2">
-                      <button type="button" className="block w-full truncate text-start font-medium text-text-primary hover:text-brand-primary" dir="auto" onClick={() => setSel(i)}>
-                        {it.file.name}
-                      </button>
-                      <span className="text-xs text-text-tertiary">{formatBytes(it.file.size)}</span>
-                    </td>
-                    <td className="px-4 py-2">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-text-secondary">{encLabel(it.det.id)}</span>
-                        <Badge variant={it.det.confidence === "guess" ? "warning" : "success"}>{it.det.bom ? "BOM" : it.det.confidence === "guess" ? t.guess : t.likely}</Badge>
-                      </div>
-                    </td>
-                    <td className="w-60 px-4 py-2">
-                      <Select size="sm" aria-label={t.readAs} value={it.enc} onChange={(v) => (setItems((p) => p.map((x, j) => (j === i ? { ...x, enc: v } : x))), setSel(i))} options={encOptions} searchable />
-                    </td>
-                    <td className="px-4 py-2">
-                      <div className="flex justify-end gap-1">
-                        <IconButton label={c.download} size="sm" variant="ghost" onClick={() => downloadOne(it)}>
-                          <Download size={16} />
-                        </IconButton>
-                        <IconButton label={c.remove} size="sm" variant="ghost" onClick={() => (setItems((p) => p.filter((_, j) => j !== i)), setSel(0))}>
-                          <Trash2 size={16} />
-                        </IconButton>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            maxHeight={null}
+            rows={items.map((it, i) => ({ it, i }))}
+            rowClassName={({ i }) => (i === sel ? "bg-brand-primary-light/40" : undefined)}
+            columns={[
+              {
+                key: "file",
+                header: t.file,
+                render: ({ it, i }) => (
+                  <div className="max-w-[220px]">
+                    <button type="button" className="block w-full truncate rounded-sm text-start font-medium text-text-primary hover:text-brand-primary focus-visible:shadow-focus focus-visible:outline-none" dir="auto" onClick={() => setSel(i)}>
+                      {it.file.name}
+                    </button>
+                    <span className="text-xs text-text-tertiary">{formatBytes(it.file.size)}</span>
+                  </div>
+                ),
+              },
+              {
+                key: "det",
+                header: t.detected,
+                render: ({ it }) => (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-text-secondary">{encLabel(it.det.id)}</span>
+                    <Badge variant={it.det.confidence === "guess" ? "warning" : "success"}>{it.det.bom ? "BOM" : it.det.confidence === "guess" ? t.guess : t.likely}</Badge>
+                  </div>
+                ),
+              },
+              {
+                key: "enc",
+                header: t.readAs,
+                width: "15rem",
+                render: ({ it, i }) => <Select size="sm" aria-label={t.readAs} value={it.enc} onChange={(v) => (setItems((p) => p.map((x, j) => (j === i ? { ...x, enc: v } : x))), setSel(i))} options={encOptions} searchable />,
+              },
+              {
+                key: "act",
+                header: <span className="sr-only">{c.download}</span>,
+                align: "end",
+                render: ({ it, i }) => (
+                  <div className="flex justify-end gap-1">
+                    <IconButton label={c.download} size="sm" variant="ghost" onClick={() => downloadOne(it)}>
+                      <Download size={16} aria-hidden="true" />
+                    </IconButton>
+                    <IconButton label={c.remove} size="sm" variant="ghost" onClick={() => (setItems((p) => p.filter((_, j) => j !== i)), setSel(0))}>
+                      <Trash2 size={16} aria-hidden="true" />
+                    </IconButton>
+                  </div>
+                ),
+              },
+            ]}
+          />
           {cur && (
             <div>
               <PaneHeader label={fmt(t.previewOf, { name: cur.file.name, enc: encLabel(cur.enc) })} />

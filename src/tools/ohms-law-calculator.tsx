@@ -5,7 +5,7 @@ import { Diagram } from "./eng-plot";
 import { Controls, Stat, Stats, type ToolProps } from "./kit";
 import { fmtNum, fmtSI } from "./_eng-electrical/num";
 import { ACC, INK, SUB } from "./_eng-electrical/draw";
-import { Note, Qty, U, Working, qv, statFit } from "./_eng-electrical/ui";
+import { Note, Qty, U, Working, qv } from "./_eng-electrical/ui";
 
 type Q = "V" | "I" | "R" | "P";
 const PAIRS = ["VI", "VR", "VP", "IR", "IP", "RP"] as const;
@@ -124,7 +124,7 @@ export default function OhmsLaw({ t }: ToolProps) {
       </Controls>
       {r ? (
         <>
-          <Stats className={statFit}>
+          <Stats>
             {(["V", "I", "R", "P"] as Q[]).map((q) => (
               <Stat key={q} label={names[q]} value={fmtSI(r[q], UNIT[q])} hint={pair.includes(q) ? t.given : t.calculated} />
             ))}

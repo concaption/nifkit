@@ -2,8 +2,9 @@
 // Small UI pieces for the word editor: menu bar, toolbar buttons, popovers, colour picker, table size picker, modal.
 // Every control that acts on the document prevents mousedown default so the editor keeps its selection.
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { Check, ChevronDown, Close as X } from "@/components/icons";
+import { Check, ChevronDown } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
+import { CloseButton, IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils";
 
 const keep = (e: React.MouseEvent) => e.preventDefault();
@@ -141,22 +142,21 @@ export function MenuBar({ menus, label }: { menus: MenuDef[]; label: string }) {
 /** Icon toggle for the toolbar. */
 export function TB({ label, onClick, active, disabled, children, className }: { label: string; onClick: () => void; active?: boolean; disabled?: boolean; children: ReactNode; className?: string }) {
   return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      aria-pressed={active}
+    <IconButton
+      label={label}
+      size="sm"
+      active={active}
       disabled={disabled}
       onMouseDown={keep}
       onClick={onClick}
       className={cn(
-        "inline-grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg text-text-secondary transition-colors hover:bg-surface-section hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40 touch:h-10 touch:w-10 [&_svg]:h-[18px] [&_svg]:w-[18px]",
+        "h-8 w-8 text-text-secondary touch:h-10 touch:w-10 [&_svg]:h-[18px] [&_svg]:w-[18px]",
         active && "bg-brand-primary-light text-brand-primary hover:bg-brand-primary-light hover:text-brand-primary",
         className,
       )}
     >
       {children}
-    </button>
+    </IconButton>
   );
 }
 export const Sep = () => <span aria-hidden="true" className="mx-1 h-5 w-px flex-shrink-0 bg-border" />;
@@ -241,7 +241,7 @@ export function ColorGrid({ value, onPick, noneLabel, customLabel }: { value?: s
   return (
     <div className="space-y-2">
       <button type="button" onMouseDown={keep} onClick={() => onPick("")} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-text-primary hover:bg-surface-section">
-        <span className="relative h-4 w-4 rounded border border-border bg-white">
+        <span className="relative h-4 w-4 rounded-sm border border-border bg-white">
           <span className="absolute inset-0 m-auto h-px w-5 -rotate-45 bg-semantic-error" />
         </span>
         {noneLabel}
@@ -288,7 +288,7 @@ export function TablePicker({ onPick, label }: { onPick: (r: number, c: number) 
               onMouseEnter={() => setHover([r, c])}
               onFocus={() => setHover([r, c])}
               onClick={() => onPick(r, c)}
-              className={cn("aspect-square rounded-[3px] border", on ? "border-brand-primary bg-brand-primary-light" : "border-border bg-surface-section")}
+              className={cn("aspect-square rounded-sm border", on ? "border-brand-primary bg-brand-primary-light" : "border-border bg-surface-section")}
             />
           );
         })}
@@ -323,9 +323,7 @@ export function Modal({ title, onClose, children, footer, wide, closeLabel }: { 
       <div ref={box} role="dialog" aria-modal="true" aria-label={title} className={cn("max-h-full w-full overflow-auto rounded-2xl border border-border bg-surface-card p-5 shadow-elevated", wide ? "max-w-xl" : "max-w-md")}>
         <div className="mb-3 flex items-center justify-between gap-2">
           <h2 className="text-base font-semibold text-text-primary">{title}</h2>
-          <button type="button" data-close aria-label={closeLabel} onClick={onClose} className="grid h-8 w-8 place-items-center rounded-lg text-text-tertiary hover:bg-surface-section hover:text-text-primary">
-            <X size={16} aria-hidden="true" />
-          </button>
+          <CloseButton data-close label={closeLabel} size="sm" onClick={onClose} className="h-8 w-8" />
         </div>
         {children}
         {footer && <div className="mt-4 flex flex-wrap justify-end gap-2">{footer}</div>}

@@ -192,7 +192,7 @@ export default function PdfFormFiller({ t, c }: ToolProps) {
   return (
     <div className="space-y-4">
       <PdfPicker pdf={pdf} c={c} hint={t.hint} sample={formSample} detail={pages ? fmt(t.pagesFields, { p: pages, f: fields.length }) : undefined} />
-      {note && <p className="rounded-xl border border-border bg-surface-section px-4 py-3 text-sm text-text-secondary">{note}</p>}
+      {note && <p className="subpanel text-sm text-text-secondary">{note}</p>}
       <ErrorText msg={err} />
       {fields.length > 0 && (
         <>

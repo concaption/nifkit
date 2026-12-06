@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AlertTriangle, Sparkles, Upload } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { Controls, CopyButton, DownloadButton, ErrorText, JsonFixButton, PaneHeader, fmt, formatBytes, type Common } from "../kit";
+import { Controls, CopyButton, DataTable as KitDataTable, DownloadButton, ErrorText, JsonFixButton, PaneHeader, fmt, formatBytes, type Common, type DataColumn } from "../kit";
 
 type T = Record<string, string>;
 
@@ -97,7 +97,7 @@ export function ClearOrExample({ empty, sample, t, c, onClear, onSample }: { emp
 export function Notes({ notes }: { notes?: string[] }) {
   if (!notes?.length) return null;
   return (
-    <ul className="mt-2 space-y-1 rounded-xl border border-border bg-surface-section px-3 py-2 text-[13px] text-text-secondary" aria-live="polite">
+    <ul className="subpanel mt-2 space-y-1 text-[13px] text-text-secondary" aria-live="polite">
       {notes.slice(0, 50).map((n, i) => (
         <li key={i} className="flex gap-2">
           <AlertTriangle size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-semantic-warning" />
@@ -198,38 +198,30 @@ export function TextIO({
   );
 }
 
-/** Read-only preview table. Renders at most `max` rows. */
+/** Read-only preview table (kit DataTable, dense, 28rem tall). Renders at most `max` rows. */
 export function DataTable({ headers, rows, t, max = 100 }: { headers: string[]; rows: unknown[][]; t: T; max?: number }) {
   const shown = rows.slice(0, max);
   const show = (v: unknown) => (v === null || v === undefined ? "" : v instanceof Date ? v.toLocaleString() : typeof v === "object" ? JSON.stringify(v) : String(v));
+  const columns: DataColumn<{ r: unknown[] }>[] = [
+    { key: "#", header: "#", numeric: true, className: "w-px text-xs text-text-muted", render: (_, i) => i + 1 },
+    ...headers.map(
+      (h, ci): DataColumn<{ r: unknown[] }> => ({
+        key: String(ci),
+        header: h,
+        render: ({ r }) => {
+          const v = show(r[ci]);
+          return (
+            <span dir="auto" title={v} className="block max-w-[20rem] truncate text-text-secondary">
+              {v}
+            </span>
+          );
+        },
+      }),
+    ),
+  ];
   return (
     <div className="min-w-0">
-      <div className="max-h-[28rem] overflow-auto rounded-xl border border-border bg-surface-card">
-        <table className="w-full border-collapse text-sm" dir="auto">
-          <thead className="sticky top-0 z-[1] bg-surface-section">
-            <tr>
-              <th className="border-b border-border px-2 py-2 text-end text-xs font-medium text-text-muted">#</th>
-              {headers.map((h, i) => (
-                <th key={i} scope="col" className="whitespace-nowrap border-b border-border px-3 py-2 text-start font-medium text-text-primary">
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {shown.map((r, ri) => (
-              <tr key={ri} className="border-b border-border last:border-0">
-                <td className="px-2 py-1.5 text-end text-xs tabular-nums text-text-muted">{ri + 1}</td>
-                {headers.map((_, ci) => (
-                  <td key={ci} className="max-w-[20rem] truncate whitespace-nowrap px-3 py-1.5 text-text-secondary" title={show(r[ci])}>
-                    {show(r[ci])}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <KitDataTable columns={columns} rows={shown.map((r) => ({ r }))} dense maxHeight="28rem" />
       {rows.length > max && <p className="mt-1.5 text-xs text-text-tertiary">{fmt(t.rowsShown, { shown: max, total: rows.length })}</p>}
     </div>
   );

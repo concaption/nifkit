@@ -5,7 +5,7 @@ import { SearchInput } from "@/components/ui/SearchInput";
 import { Tabs } from "@/components/ui/Tabs";
 import { ChevronRight } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { CopyButton, DownloadButton, ErrorText, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { CopyButton, Disclosure, DownloadButton, ErrorText, fmt, Stat, Stats, type ToolProps } from "./kit";
 import { SourceInput } from "./_explain/SourceInput";
 import { curlOf, parseCollection, resolve, type Collection, type KV, type PmFolder, type PmRequest } from "./_explain/postman";
 
@@ -150,7 +150,7 @@ export default function PostmanCollectionViewer({ t, c }: ToolProps) {
     ) : (
       <p className="text-sm text-text-tertiary">{t.none}</p>
     );
-  const pre = "max-h-80 overflow-auto whitespace-pre-wrap break-all rounded-xl bg-surface-section p-3 font-mono text-[12.5px]";
+  const pre = "max-h-80 overflow-auto whitespace-pre-wrap break-all rounded-xl bg-surface-section p-3 font-mono text-[13px]";
   return (
     <div className="space-y-4">
       <SourceInput
@@ -182,9 +182,8 @@ export default function PostmanCollectionViewer({ t, c }: ToolProps) {
             <Stat label={t.withExamples} value={col.requests.filter((r) => r.examples.length).length} />
           </Stats>
           {varNames.length > 0 && (
-            <details className="panel" open={varNames.some((v) => !vars.has(v.key))}>
-              <summary className="cursor-pointer text-sm font-semibold">{t.variables}</summary>
-              <p className="mt-1 text-xs text-text-tertiary">{t.varsHint}</p>
+            <Disclosure defaultOpen={varNames.some((v) => !vars.has(v.key))} summary={t.variables}>
+              <p className="text-xs text-text-tertiary">{t.varsHint}</p>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 {varNames.map((v) => (
                   <div key={v.key} className="min-w-0">
@@ -196,7 +195,7 @@ export default function PostmanCollectionViewer({ t, c }: ToolProps) {
                   </div>
                 ))}
               </div>
-            </details>
+            </Disclosure>
           )}
           <div className="flex flex-wrap justify-end gap-2">
             <DownloadButton data={script} filename={`${(col.name || "collection").replace(/[^\w.-]+/g, "-")}.sh`} c={c} label={t.exportAll} />

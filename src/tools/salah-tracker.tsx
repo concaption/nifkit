@@ -20,7 +20,7 @@ const NEXT: Record<Mark, Mark> = { 0: 1, 1: 2, 2: 3, 3: 4, 4: 0 };
 const STYLE: Record<Mark, string> = {
   0: "border-border bg-surface-card text-text-tertiary",
   1: "border-semantic-success bg-semantic-success/15 text-semantic-success",
-  2: "border-semantic-success bg-semantic-success text-white",
+  2: "border-semantic-success bg-semantic-success text-semantic-success-foreground",
   3: "border-semantic-warning bg-semantic-warning/15 text-semantic-warning",
   4: "border-semantic-error bg-semantic-error/10 text-semantic-error",
 };
@@ -162,7 +162,7 @@ export default function SalahTracker({ t }: ToolProps) {
         <ul className="flex flex-wrap gap-3 text-xs text-text-secondary">
           {([1, 2, 3, 4] as Mark[]).map((m) => (
             <li key={m} className="flex items-center gap-1.5">
-              <span className={cn("grid h-5 min-w-5 place-items-center rounded border px-0.5 text-[10px] font-semibold", STYLE[m])}>{SYMBOL[m]}</span>
+              <span className={cn("grid h-5 min-w-5 place-items-center rounded-sm border px-0.5 text-[10px] font-semibold", STYLE[m])}>{SYMBOL[m]}</span>
               {t[`m${m}`]}
             </li>
           ))}

@@ -8,7 +8,7 @@ import { AlertCircle, CheckCircle, Info, Sparkles, Upload, Warning } from "@/com
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { CopyButton, DownloadButton, PaneHeader, Panel, Segmented, Stat, Stats, fmt, type Common } from "../kit";
+import { CopyButton, DataTable, DownloadButton, EmptyState, ErrorText, KeyValue, PaneHeader, Panel, Segmented, Stat, Stats, fmt, type Common, type DataColumn } from "../kit";
 
 type T = Record<string, string>;
 
@@ -195,7 +195,7 @@ export function IssuesPanel({
         .join("\n"),
     [issues, t],
   );
-  if (!issues) return <Panel className="text-sm text-text-tertiary">{t.empty}</Panel>;
+  if (!issues) return <EmptyState compact title={t.empty} />;
   const shown = filter === "all" ? issues : issues.filter((i) => i.severity === filter);
   const ok = counts.error === 0;
   return (
@@ -230,7 +230,7 @@ export function IssuesPanel({
               ]}
             />
           )}
-          <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface-card">
+          <ul className="panel divide-y divide-border overflow-hidden p-0">
             {shown.slice(0, 500).map((i, k) => {
               const Icon = SEV_ICON[i.severity];
               return (
@@ -247,7 +247,7 @@ export function IssuesPanel({
                     <div className="flex flex-wrap items-center gap-1.5 text-xs text-text-tertiary">
                       {i.line != null &&
                         (targetId ? (
-                          <button type="button" className="font-medium text-brand-primary hover:underline" onClick={() => jumpTo(targetId, i.line!, i.col)}>
+                          <button type="button" className="rounded-sm font-medium text-brand-primary hover:underline focus-visible:shadow-focus focus-visible:outline-none" onClick={() => jumpTo(targetId, i.line!, i.col)}>
                             {fmt(t.lineCol, { line: i.line, col: i.col ?? 1 })}
                           </button>
                         ) : (
@@ -259,7 +259,7 @@ export function IssuesPanel({
                         </Badge>
                       )}
                       {i.path && (
-                        <code dir="ltr" className="rounded bg-surface-section px-1.5 py-0.5 font-mono text-[12px] text-text-secondary [overflow-wrap:anywhere]">
+                        <code dir="ltr" className="rounded-md bg-surface-section px-1.5 py-0.5 font-mono text-xs text-text-secondary [overflow-wrap:anywhere]">
                           {i.path}
                         </code>
                       )}
@@ -271,24 +271,8 @@ export function IssuesPanel({
           </ul>
         </>
       )}
-      {issues.length === 0 && <p className="text-sm text-text-tertiary">{t.noIssues}</p>}
+      {issues.length === 0 && <EmptyState compact icon={null} title={t.noIssues} />}
     </div>
-  );
-}
-
-/** Key/value rows. */
-export function KV({ rows }: { rows: [ReactNode, ReactNode][] }) {
-  return (
-    <dl className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface-card text-sm">
-      {rows.map(([k, v], i) => (
-        <div key={i} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3 px-3 py-2">
-          <dt className="text-text-secondary">{k}</dt>
-          <dd className="font-mono text-[13px] text-text-primary [overflow-wrap:anywhere]" dir="ltr">
-            {v === "" || v == null ? <span className="text-text-muted">-</span> : v}
-          </dd>
-        </div>
-      ))}
-    </dl>
   );
 }
 
@@ -351,12 +335,31 @@ export function ListValidator({
     () => [[t.colInput, t.colStatus, ...headers, t.details].map(csvCell).join(","), ...rows.map((r) => [r.input, r.ok ? t.statusValid : t.statusInvalid, ...r.cells, r.reason ?? ""].map(csvCell).join(","))].join("\n"),
     [rows, headers, t],
   );
+  const columns: DataColumn<{ r: ListRow; i: number }>[] = [
+    { key: "input", header: t.colInput, mono: true, wrap: true, className: "max-w-[18rem]", render: ({ r }) => r.input },
+    {
+      key: "status",
+      header: t.colStatus,
+      wrap: true,
+      render: ({ r }) => (
+        <>
+          <Badge variant={r.ok ? (r.warn ? "warning" : "success") : "error"}>{r.ok ? t.statusValid : t.statusInvalid}</Badge>
+          {r.reason && (
+            <p className="mt-1 max-w-[16rem] text-xs text-text-tertiary" dir="auto">
+              {r.reason}
+            </p>
+          )}
+        </>
+      ),
+    },
+    ...headers.map((h, j): DataColumn<{ r: ListRow; i: number }> => ({ key: `c${j}`, header: h, mono: true, wrap: true, className: "text-text-secondary", render: ({ r }) => r.cells[j] })),
+  ];
   return (
     <div className="space-y-4">
       {controls}
       <CodeInput id={id} value={text} onChange={setText} label={inputLabel ?? c.input} sample={sample} t={t} c={c} accept=".txt,.csv,text/plain" placeholder={placeholder ?? t.entryPlaceholder} className="min-h-40" />
       {rows.length === 0 ? (
-        <Panel className="text-sm text-text-tertiary">{t.empty}</Panel>
+        <EmptyState compact title={t.empty} />
       ) : (
         <>
           <Stats>
@@ -373,12 +376,15 @@ export function ListValidator({
                 </code>
                 <Badge variant={current.ok ? (current.warn ? "warning" : "success") : "error"}>{current.ok ? t.statusValid : t.statusInvalid}</Badge>
               </div>
-              {current.reason && (
-                <p className={cn("text-sm", current.ok ? "text-semantic-warning" : "text-semantic-error")} dir="auto">
-                  {current.reason}
-                </p>
-              )}
-              <KV rows={current.details} />
+              {current.reason &&
+                (current.ok ? (
+                  <p className="text-sm text-semantic-warning" dir="auto">
+                    {current.reason}
+                  </p>
+                ) : (
+                  <ErrorText className="mt-0" msg={<span dir="auto">{current.reason}</span>} />
+                ))}
+              <KeyValue items={current.details} mono layout="grid" framed />
             </div>
           )}
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -397,44 +403,21 @@ export function ListValidator({
               <DownloadButton data={csv} filename={`${filename}.csv`} type="text/csv;charset=utf-8" c={c} label={t.exportCsv} />
             </div>
           </div>
-          <div className="overflow-auto rounded-xl border border-border bg-surface-card">
-            <table className="w-full text-sm">
-              <thead className="bg-surface-section text-xs text-text-secondary">
-                <tr>
-                  {[t.colInput, t.colStatus, ...headers].map((h, i) => (
-                    <th key={i} className="whitespace-nowrap px-3 py-2 text-start font-medium">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {shown.slice(0, 1000).map(([r, i]) => (
-                  <tr
-                    key={i}
-                    onClick={() => setSel(i)}
-                    className={cn("cursor-pointer align-top hover:bg-surface-section", i === sel && current?.details && "bg-brand-primary-light/40")}
-                  >
-                    <td className="max-w-[18rem] px-3 py-2 font-mono text-[13px] text-text-primary [overflow-wrap:anywhere]" dir="ltr">
-                      {r.input}
-                    </td>
-                    <td className="px-3 py-2">
-                      <Badge variant={r.ok ? (r.warn ? "warning" : "success") : "error"}>{r.ok ? t.statusValid : t.statusInvalid}</Badge>
-                      {r.reason && (
-                        <p className="mt-1 max-w-[16rem] text-xs text-text-tertiary" dir="auto">
-                          {r.reason}
-                        </p>
-                      )}
-                    </td>
-                    {r.cells.map((cell, j) => (
-                      <td key={j} className="px-3 py-2 font-mono text-[13px] text-text-secondary [overflow-wrap:anywhere]" dir="ltr">
-                        {cell}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          {/* Click a row to show its details card (delegated: the kit table has no row handler). */}
+          <div
+            onClick={(e) => {
+              const tr = (e.target as Element).closest("tbody tr") as HTMLTableRowElement | null;
+              const hit = tr ? shown[tr.sectionRowIndex] : undefined;
+              if (hit) setSel(hit[1]);
+            }}
+          >
+            <DataTable
+              columns={columns}
+              rows={shown.slice(0, 1000).map(([r, i]) => ({ r, i }))}
+              maxHeight={null}
+              rowKey={({ i }) => i}
+              rowClassName={({ i }) => cn("cursor-pointer hover:bg-surface-section", i === sel && current?.details && "bg-brand-primary-light/40")}
+            />
           </div>
         </>
       )}

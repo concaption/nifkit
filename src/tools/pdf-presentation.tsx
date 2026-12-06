@@ -263,9 +263,9 @@ export default function PdfPresentation({ t, c }: ToolProps) {
                   {n} / {total}
                 </span>
                 {start !== null && <span dir="ltr">· {clock}</span>}
-                <button type="button" aria-label={t.exit} title={t.exit} className="ms-1 rounded-lg p-1 hover:bg-white/20" onClick={toggleFull}>
+                <IconButton label={t.exit} size="sm" className="ms-1 text-white hover:bg-white/20 hover:text-white" onClick={toggleFull}>
                   <FullscreenExit size={16} aria-hidden="true" />
-                </button>
+                </IconButton>
               </div>
             )}
           </div>

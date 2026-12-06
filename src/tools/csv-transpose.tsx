@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { toCsv } from "./csv";
-import { Check, Output, Panel, PaneHeader, Stat, Stats, baseName, fmt, type ToolProps } from "./kit";
+import { Check, EmptyState, Output, Panel, PaneHeader, Stat, Stats, baseName, fmt, type ToolProps } from "./kit";
 import { CsvInput, MiniTable, useCsv } from "./_data-4/csv-input";
 
 const SAMPLE = "Metric,Jan,Feb,Mar,Apr\nVisitors,1200,1350,1610,1580\nSignups,85,97,120,114\nRevenue,4200,4800,5650,5400";
@@ -67,7 +67,7 @@ export default function CsvTranspose({ t, c }: ToolProps) {
         <Output value={text} c={c} label={t.result} rows={14} filename={`${state.fileName ? baseName(state.fileName) : "data"}-transposed.${ext}`} />
         <div className="min-w-0">
           <PaneHeader label={t.preview} />
-          {result.length > 0 ? <MiniTable rows={result} max={60} /> : <p className="text-sm text-text-tertiary">{t.empty}</p>}
+          {result.length > 0 ? <MiniTable rows={result} max={60} /> : <EmptyState compact title={t.empty} />}
         </div>
       </div>
     </div>

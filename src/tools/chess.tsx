@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { ArrowUpDown, RefreshCw, Undo2 } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { Controls, CopyButton, ErrorText, Segmented, fmt, type ToolProps } from "./kit";
+import { Controls, CopyButton, EmptyState, ErrorText, Segmented, fmt, type ToolProps } from "./kit";
 import { B, Chess, K, N, P, Q, R, sqName, type Move } from "./_games-sc/chess";
 import { Banner } from "./_games-sc/ui";
 
@@ -15,6 +15,23 @@ const PIECE_KEY: Record<number, string> = { [K]: "king", [Q]: "queen", [R]: "roo
 const VALUE: Record<number, number> = { [P]: 1, [N]: 3, [B]: 3, [R]: 5, [Q]: 9, [K]: 0 };
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 
+// Board and piece colours are game data (classic wood board), not UI chrome: they stay fixed across themes.
+const BOARD = {
+  light: "#f0d9b5",
+  dark: "#b58863",
+  lastLight: "#cdd26a",
+  lastDark: "#aaa23a",
+  selected: "#829769",
+  check: "#e5484d",
+  focus: "#2563eb",
+} as const;
+const PIECE = {
+  white: "#fff",
+  black: "#111",
+  whiteOutline: "0 0 1px #000, 0 0 1px #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000",
+  blackOutline: "0 0 1px #fff8",
+} as const;
+
 function PieceGlyph({ v, className }: { v: number; className?: string }) {
   const white = v > 0;
   return (
@@ -22,8 +39,8 @@ function PieceGlyph({ v, className }: { v: number; className?: string }) {
       aria-hidden="true"
       className={cn("pointer-events-none select-none leading-none", className)}
       style={{
-        color: white ? "#fff" : "#111",
-        textShadow: white ? "0 0 1px #000, 0 0 1px #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000" : "0 0 1px #fff8",
+        color: white ? PIECE.white : PIECE.black,
+        textShadow: white ? PIECE.whiteOutline : PIECE.blackOutline,
         fontFamily: '"Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", "Apple Symbols", serif',
       }}
     >
@@ -220,8 +237,11 @@ export default function ChessTool({ t, c }: ToolProps) {
             {material.whiteLost.map((p, i) => <PieceGlyph key={i} v={p} />)}
             {material.diff < 0 && <span className="ms-1 text-xs text-text-tertiary">+{-material.diff}</span>}
           </div>
-          <div className="relative">
-            <div ref={boardRef} dir="ltr" role="grid" aria-label={t.board} onKeyDown={onKey} className="grid aspect-square w-full grid-cols-8 overflow-hidden rounded-lg border border-border shadow-card">
+          {/* Square board that always fits: capped by the column width and by 70% of the viewport height, rows and
+              columns are minmax(0,1fr) so a tall glyph can never stretch a rank, and glyphs scale with the board
+              (container query units), not the viewport. */}
+          <div className="relative mx-auto aspect-square w-full max-w-[min(100%,70vh)] @container">
+            <div ref={boardRef} dir="ltr" role="grid" aria-label={t.board} onKeyDown={onKey} className="grid h-full w-full grid-cols-8 grid-rows-8 overflow-hidden rounded-lg border border-border shadow-card">
               {ranks.map((r) =>
                 files.map((f) => {
                   const s = r * 16 + f;
@@ -239,25 +259,23 @@ export default function ChessTool({ t, c }: ToolProps) {
                       onClick={() => clickSquare(s)}
                       aria-label={`${sqName(s)}${v ? ", " + pieceName(v) : ""}${target ? ", " + t.canMoveHere : ""}`}
                       aria-selected={sel === s}
-                      className={cn(
-                        "relative grid aspect-square place-items-center focus:outline-none focus-visible:z-10 focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#2563eb]",
-                        dark ? "bg-[#b58863]" : "bg-[#f0d9b5]",
-                        isLast && (dark ? "bg-[#aaa23a]" : "bg-[#cdd26a]"),
-                        sel === s && "bg-[#829769]",
-                        checkSq === s && "bg-[#e5484d]",
-                      )}
+                      className="relative grid min-h-0 min-w-0 place-items-center overflow-hidden focus:outline-none focus-visible:z-10 focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-(--sq-focus)"
+                      style={{
+                        backgroundColor: checkSq === s ? BOARD.check : sel === s ? BOARD.selected : isLast ? (dark ? BOARD.lastDark : BOARD.lastLight) : dark ? BOARD.dark : BOARD.light,
+                        ["--sq-focus" as string]: BOARD.focus,
+                      }}
                     >
-                      {v !== 0 && <PieceGlyph v={v} className="text-[min(9vw,3.4rem)]" />}
+                      {v !== 0 && <PieceGlyph v={v} className="text-[length:9.5cqw]" />}
                       {target && (v ? <span className="absolute inset-0.5 rounded-full border-4 border-black/25" /> : <span className="absolute h-1/4 w-1/4 rounded-full bg-black/25" />)}
-                      {f === files[0] && <span className={cn("absolute start-0.5 top-0 text-[10px] font-semibold", dark ? "text-[#f0d9b5]" : "text-[#b58863]")}>{r + 1}</span>}
-                      {r === ranks[7] && <span className={cn("absolute bottom-0 end-1 text-[10px] font-semibold", dark ? "text-[#f0d9b5]" : "text-[#b58863]")}>{String.fromCharCode(97 + f)}</span>}
+                      {f === files[0] && <span className="absolute start-0.5 top-0 text-[10px] font-semibold" style={{ color: dark ? BOARD.light : BOARD.dark }}>{r + 1}</span>}
+                      {r === ranks[7] && <span className="absolute bottom-0 end-1 text-[10px] font-semibold" style={{ color: dark ? BOARD.light : BOARD.dark }}>{String.fromCharCode(97 + f)}</span>}
                     </button>
                   );
                 }),
               )}
             </div>
             {promo && (
-              <div className="absolute inset-0 grid place-items-center bg-black/40" role="dialog" aria-label={t.promoteTo}>
+              <div className="absolute inset-0 grid place-items-center rounded-lg bg-black/40" role="dialog" aria-label={t.promoteTo}>
                 <div className="panel flex gap-2">
                   {[Q, R, B, N].map((p) => (
                     <Button key={p} variant="secondary" size="lg" aria-label={t[PIECE_KEY[p]]} onClick={() => { const m = targets.find((x) => x.to === promo.to && Math.abs(x.promo) === p); if (m) play(m); }}>
@@ -303,7 +321,7 @@ export default function ChessTool({ t, c }: ToolProps) {
                 </li>
               ))}
             </ol>
-            {!sans.length && <p className="text-sm text-text-tertiary">{t.noMoves}</p>}
+            {!sans.length && <EmptyState bare compact icon={null} title={t.noMoves} className="py-4" />}
           </div>
           <div className="panel space-y-2">
             <div className="flex items-center justify-between gap-2">

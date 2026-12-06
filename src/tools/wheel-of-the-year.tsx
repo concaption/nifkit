@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { download, fmt, type ToolProps } from "./kit";
+import { download, fmt, type ToolProps, ErrorText } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Group, Note, SettingsPanel } from "./_pdf-3/ui";
 import { ICS_MIME, toIcs } from "./_faith/events";
@@ -55,7 +55,7 @@ export default function WheelOfTheYear({ t }: ToolProps) {
       return { key: name, lon, quarter, ms, day };
     });
   }, [astro, year, s, tz]);
-  if (error) return <p className="panel text-sm text-semantic-error">{error}</p>;
+  if (error) return <ErrorText variant="panel" msg={error} />;
   if (!astro || year === null) return <div className="panel h-96 skeleton" aria-busy="true" />;
 
   const next = list.find((x) => x.day >= today);

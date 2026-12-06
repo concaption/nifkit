@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Spinner } from "@/components/ui/Spinner";
-import { CopyButton, Panel, Segmented, copyText, fmt, type ToolProps } from "./kit";
+import { CopyButton, copyText, EmptyState, fmt, Panel, Segmented, type ToolProps } from "./kit";
 
 type E = { emoji: string; name: string; slug: string; skin_tone_support: boolean; emoji_version: string; unicode_version: string };
 type G = { name: string; slug: string; emojis: E[] };
@@ -130,9 +130,9 @@ export default function EmojiPicker({ t, c }: ToolProps) {
             </div>
           </div>
         )}
-        <div className="max-h-[560px] overflow-y-auto rounded-2xl border border-border bg-surface-card p-2">
+        <div className="max-h-[560px] panel overflow-y-auto p-2">
           {list.length === 0 ? (
-            <p className="p-6 text-center text-sm text-text-tertiary">{t.none}</p>
+            <EmptyState title={t.none} compact bare />
           ) : (
             <div className="grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] gap-0.5">
               {list.map((e) => (

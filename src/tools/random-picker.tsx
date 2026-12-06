@@ -59,7 +59,7 @@ export default function RandomPicker({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.mode}>
-          <Segmented
+          <Segmented size="field"
             value={mode}
             onChange={(m) => (setMode(m), setResult([]))}
             label={t.mode}

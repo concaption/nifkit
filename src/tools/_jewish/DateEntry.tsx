@@ -7,7 +7,7 @@
 import { useMemo, useState } from "react";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Segmented, fmt } from "../kit";
+import { Segmented, fmt, ErrorText } from "../kit";
 import { Toggle } from "../_pdf-3/ui";
 import { DateInput } from "../_utilities-2/ui";
 import { DAY, parseIsoDay } from "../_faith/zone";
@@ -79,7 +79,7 @@ export function EventDateFields({ e, t, lang, dateLabel }: { e: EventDate; t: Re
             <He className="text-base text-text-primary">{hebrewDateHe(e.hdate)}</He>
           </p>
         ) : (
-          <p className="text-sm text-semantic-error">{e.mode === "h" ? fmt(t.noSuchDay, { n: num(e.hd ?? 0, lang), month: monthName(y, mm, lang), len: num(monthLength(y, mm), lang) }) : t.badDate}</p>
+          <ErrorText msg={e.mode === "h" ? fmt(t.noSuchDay, { n: num(e.hd ?? 0, lang), month: monthName(y, mm, lang), len: num(monthLength(y, mm), lang) }) : t.badDate} className="mt-0" />
         )}
       </div>
     </div>

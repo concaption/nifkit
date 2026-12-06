@@ -7,7 +7,7 @@ import { Info, Shuffle } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { CopyButton, Segmented, fmt, type ToolProps } from "./kit";
+import { CopyButton, Segmented, fmt, type ToolProps, ErrorText } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { Attribution, useScripture, type ScriptureDoc } from "./_faith/scripture";
 import { CJK_FONT, CJK_SERIF } from "./_east-asian/cycle";
@@ -95,7 +95,7 @@ export default function IChing({ t, c }: ToolProps) {
   const toss = () => setValues((v) => (v.length >= 6 ? [castLine(method, rand)] : [...v, castLine(method, rand)]));
   const castAll = () => setValues(Array.from({ length: 6 }, () => castLine(method, rand)));
   const copy = r && zh.doc && en.doc ? [`${r.primary}. ${zh.doc.sections[r.primary - 1].title} / ${en.doc.sections[r.primary - 1].title}`, r.changing.length ? `${t.changingLines}: ${r.changing.join(", ")}` : t.noChanging, r.relating ? `${t.relating}: ${r.relating}. ${zh.doc.sections[r.relating - 1].title} / ${en.doc.sections[r.relating - 1].title}` : ""].filter(Boolean).join("\n") : "";
-  if (zh.error || en.error) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (zh.error || en.error) return <ErrorText variant="panel" msg={t.loadError} />;
 
   return (
     <div className="space-y-4">

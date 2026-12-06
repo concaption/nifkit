@@ -1,5 +1,5 @@
 "use client";
-// Copied from _text (text pack) so this pack owns its copy. Labelled textarea with Open file + Clear, and drop-a-file-onto-it support.
+// Labelled textarea with Open file + Clear, and drop-a-file-onto-it support.
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Sparkles, Upload } from "@/components/icons";

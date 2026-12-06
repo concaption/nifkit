@@ -58,7 +58,7 @@ export default function ProteinIntakeCalculator({ t, c }: ToolProps) {
           <Select label={t.activity} value={act} onChange={setAct} options={Object.keys(ACTIVITY).map((k) => ({ value: k, label: t[k], description: t[k + "Desc"] }))} />
         </div>
         <Field label={t.goal} className="w-full sm:w-auto">
-          <Segmented value={goal} onChange={setGoal} label={t.goal} options={(["maintain", "lose", "gain"] as Goal[]).map((g) => ({ value: g, label: t[g] }))} />
+          <Segmented size="field" value={goal} onChange={setGoal} label={t.goal} options={(["maintain", "lose", "gain"] as Goal[]).map((g) => ({ value: g, label: t[g] }))} />
         </Field>
         <Check label={t.older} v={older} set={setOlder} />
         <Check label={t.pregnant} v={pregnant} set={setPregnant} />

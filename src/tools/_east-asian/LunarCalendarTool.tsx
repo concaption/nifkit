@@ -10,7 +10,7 @@ import { DatePicker } from "@/components/ui/DatePicker";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { CopyButton, Segmented, Stat, Stats, download, fmt, type ToolProps } from "../kit";
+import { CopyButton, Segmented, Stat, Stats, download, fmt, type ToolProps, ErrorText } from "../kit";
 import { useStoredSettings } from "../_pdf-3/settings";
 import { Group, Note, SettingsPanel } from "../_pdf-3/ui";
 import { ganzhiDay, type LunarDate } from "../_faith/lunisolar";
@@ -51,7 +51,7 @@ export function LunarCalendarTool({ t, c, cfg }: ToolProps & { cfg: LunarToolCon
   const [today, setToday] = useState<number | null>(null);
   const [view, setView] = useState<"month" | "convert" | "year">("month");
   useEffect(() => setToday(todayIn()), []);
-  if (error) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (error) return <ErrorText variant="panel" msg={t.loadError} />;
   if (!E || today === null) return <div className="panel h-96 skeleton" aria-busy="true" />;
   const script = (cfg.scripts.includes(s.script as Script) ? s.script : cfg.scripts[0]) as Script;
   const ctx: Ctx = { t, c, E, cfg, script, lang, today };
@@ -268,13 +268,13 @@ function Convert(ctx: Ctx) {
           {lunarOut && okSolar ? (
             <ConvertResult ctx={ctx} day={solarDay!} p={lunarOut} copy={outLine(solarDay!, lunarOut)} c={c} />
           ) : (
-            <p className="text-sm text-semantic-error">{fmt(t.rangeError, { min: YEAR_MIN, max: YEAR_MAX })}</p>
+            <ErrorText msg={fmt(t.rangeError, { min: YEAR_MIN, max: YEAR_MAX })} className="mt-0" />
           )}
         </>
       ) : (
         <>
           <LunarDateInput L={L} script={script} value={lv} onChange={setLv} labels={{ year: t.lunarYear, month: t.lunarMonth, day: t.lunarDay, leapMonth: t.leapMonth }} />
-          {solarOut !== null ? <ConvertResult ctx={ctx} day={solarOut} p={L.fromDay(solarOut)} copy={outLine(solarOut, L.fromDay(solarOut))} c={c} /> : <p className="text-sm text-semantic-error">{t.noSuchDate}</p>}
+          {solarOut !== null ? <ConvertResult ctx={ctx} day={solarOut} p={L.fromDay(solarOut)} copy={outLine(solarOut, L.fromDay(solarOut))} c={c} /> : <ErrorText msg={t.noSuchDate} className="mt-0" />}
           <p className="text-xs text-text-tertiary">{fmt(t.leapHint, { n: L.leapMonth(lv.year) ? num(L.leapMonth(lv.year), lang) : "-" })}</p>
         </>
       )}
@@ -286,7 +286,7 @@ function ConvertResult({ ctx, day, p, copy, c }: { ctx: Ctx; day: number; p: Lun
   const { t, script, lang } = ctx;
   const pp = parts(ctx, day, p);
   return (
-    <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-border bg-surface-section p-4">
+    <div className="subpanel flex flex-wrap items-start justify-between gap-3">
       <LunarBadge native={nativeDate(script, p)} nativeLang={scriptLang(script)} line={dateLabel(day, lang, "full")} sub={`${t.yearPillar} ${pp.txt(pp.y)} · ${t.monthPillar} ${pp.txt(pp.m)} · ${t.dayPillar} ${pp.txt(pp.d)} · ${animalName(ctx, pp.y % 12)}`} />
       <CopyButton text={copy} c={c} />
     </div>

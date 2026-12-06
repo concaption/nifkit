@@ -3,56 +3,30 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
-import { FileResult, Segmented } from "../kit";
+import { DataTable as KitDataTable, FileResult, KeyValue, Segmented } from "../kit";
 import type { PdfState } from "./file";
 import { analyze, type Report } from "./inspect";
 
+/**
+ * Pack adapter over the kit DataTable (UI consistency pass 2026-12-06): `head` labels, array `rows`, `numeric` column
+ * indexes. Cells wrap like before; a `max-h-[..]` in `className` becomes the scroll cap, otherwise the table grows.
+ */
 export function DataTable({ head, rows, className, numeric = [] }: { head: ReactNode[]; rows: ReactNode[][]; className?: string; numeric?: number[] }) {
+  const cap = /(?:^|\s)max-h-\[([^\]]+)\]/.exec(className ?? "");
   return (
-    <div className={cn("overflow-auto rounded-xl border border-border bg-surface-card", className)}>
-      <table className="w-full min-w-max border-collapse text-sm">
-        <thead>
-          <tr className="border-b border-border bg-surface-section">
-            {head.map((h, i) => (
-              <th key={i} scope="col" className={cn("px-3 py-2 text-start text-xs font-medium text-text-secondary", numeric.includes(i) && "text-end")}>
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-b border-border last:border-0">
-              {r.map((cell, j) => (
-                <td key={j} className={cn("px-3 py-2 align-top text-text-primary", numeric.includes(j) && "text-end tabular-nums")}>
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <KitDataTable
+      columns={head.map((h, i) => ({ header: h, numeric: numeric.includes(i), wrap: true }))}
+      rows={rows}
+      maxHeight={cap ? cap[1] : null}
+      dense
+      className={className?.replace(/(?:^|\s)max-h-\[[^\]]+\]/, "").trim() || undefined}
+    />
   );
 }
 
-/** Label/value list in a card. */
+/** Label/value list in a card (the kit KeyValue grid; free text values keep their own direction). */
 export function KeyValues({ title, items }: { title?: ReactNode; items: [ReactNode, ReactNode][] }) {
-  return (
-    <div className="panel">
-      {title && <h2 className="mb-3 text-sm font-semibold text-text-primary">{title}</h2>}
-      <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[minmax(9rem,auto)_1fr]">
-        {items.map(([k, v], i) => (
-          <div key={i} className="contents">
-            <dt className="text-text-secondary">{k}</dt>
-            <dd className="min-w-0 break-words text-text-primary" dir="auto">
-              {v === "" || v == null ? <span className="text-text-muted">-</span> : v}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  );
+  return <KeyValue layout="grid" framed title={title} items={items.map(([k, v]) => [k, v === "" || v == null || typeof v !== "string" ? v : <span dir="auto">{v}</span>] as const)} />;
 }
 
 export function YesNo({ v, yes, no, good = true }: { v: boolean; yes: string; no: string; good?: boolean }) {

@@ -6,7 +6,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, RotateCcw } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { fmt } from "../kit";
+import { fmt, chipClass } from "../kit";
 import { num } from "../_faith/format";
 import { prayer, type PrayerId, type PrayerLang } from "./prayers";
 
@@ -63,7 +63,7 @@ export function PrayerStepper({ steps, pos, setPos, plang, lang, tx, groups, asi
           {groups.map((g, k) => {
             const active = steps[g.first]?.group === s.group;
             return (
-              <button key={k} type="button" onClick={() => go(g.first)} aria-current={active ? "step" : undefined} className={cn("rounded-full border px-3 py-1 text-xs", active ? "border-brand-primary bg-brand-primary/10 text-text-primary" : "border-border text-text-secondary hover:bg-surface-section")}>
+              <button key={k} type="button" onClick={() => go(g.first)} aria-current={active ? "step" : undefined} className={chipClass({ active, size: "sm" })}>
                 {g.label}
               </button>
             );

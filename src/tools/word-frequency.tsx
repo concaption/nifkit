@@ -5,7 +5,7 @@ import { NumberField } from "@/components/ui/NumberField";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
 import { Download } from "@/components/icons";
-import { Check, Controls, CopyButton, download, DownloadButton, Panel, Segmented, type ToolProps } from "./kit";
+import { Check, Controls, CopyButton, download, DownloadButton, Panel, Segmented, EmptyState, type ToolProps } from "./kit";
 import { cloudPng, cloudSvg, layoutCloud, type Placed } from "./_ai-writing/cloud";
 import { langName } from "./_ai-writing/detect";
 import { FreqTable } from "./_ai-writing/FreqTable";
@@ -127,7 +127,7 @@ export default function WordFrequency({ t, c }: ToolProps) {
             <img src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`} alt={t.cloudAlt} className="h-auto w-full" />
           </div>
         ) : (
-          <p className="py-6 text-center text-sm text-text-tertiary">{t.empty}</p>
+          <EmptyState compact bare icon={null} title={t.empty} />
         )}
       </Panel>
     </div>

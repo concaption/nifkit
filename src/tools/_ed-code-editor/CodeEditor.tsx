@@ -899,9 +899,9 @@ export default function CodeEditor({ t, c }: ToolProps) {
                       {f.name}
                     </button>
                     {f.dirty && <span aria-label={t.unsaved} className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary" />}
-                    <button type="button" aria-label={fmt(t.closeTabNamed, { name: f.name })} onClick={() => closeTab(id)} className="grid h-6 w-6 place-items-center rounded text-text-tertiary hover:bg-surface-elevated hover:text-text-primary">
+                    <IconButton label={fmt(t.closeTabNamed, { name: f.name })} title="" size="sm" onClick={() => closeTab(id)} className="h-6 w-6 rounded-md hover:bg-surface-elevated touch:h-8 touch:w-8 [&_svg]:h-[13px] [&_svg]:w-[13px]">
                       <Close size={13} aria-hidden="true" />
-                    </button>
+                    </IconButton>
                   </div>
                 );
               })}

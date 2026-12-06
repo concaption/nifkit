@@ -192,7 +192,7 @@ export default function MarkdownEditor({ t, c }: ToolProps) {
         {view !== "preview" && (
           <textarea
             ref={ta}
-            className="code-field min-h-[60vh] text-[14px] leading-6"
+            className="code-field min-h-[60vh] text-sm leading-6"
             value={src}
             onChange={(e) => setSrc(e.target.value)}
             onKeyDown={onKey}

@@ -3,7 +3,7 @@ import { MonthPicker } from "@/components/ui/DatePicker";
 import { useMemo, useState } from "react";
 import { Controls, Field, Panel, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { money, nf, parseNum, plain, toCsv } from "./_business/num";
-import { DataTable, Headline, Num, SplitBar, StackedBars, statFit } from "./_business/ui";
+import { DataTable, Headline, Num, SplitBar, StackedBars } from "./_business/ui";
 
 type Row = { n: number; interest: number; principal: number; balance: number; pmi: number };
 
@@ -102,7 +102,7 @@ export default function MortgageCalculator({ t, c }: ToolProps) {
       {r ? (
         <>
           <Headline label={t.monthly} value={money(r.total)} sub={fmt(t.piSub, { v: money(r.pay) })} copy={plain(r.total)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.loan} value={money(r.loan)} hint={fmt(t.ltv, { v: nf(r.ltv * 100, 1) })} />
             <Stat label={t.totalInterest} value={money(r.interest)} />
             <Stat label={t.payoff} value={label(r.rows.length)} hint={fmt(t.payments, { n: r.rows.length })} />

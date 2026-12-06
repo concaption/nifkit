@@ -6,7 +6,7 @@
 import { useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { NumberField } from "@/components/ui/NumberField";
-import { Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Segmented, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { intlCalendar } from "./_faith/calendar-system";
 import { dateLabel, num, weekdayName } from "./_faith/format";
 import { isoDay, parseIsoDay, todayIn } from "./_faith/zone";
@@ -110,12 +110,12 @@ export default function VikramSamvatConverter({ t }: ToolProps) {
                   </p>
                   <p className="text-sm text-text-tertiary">{fmt(t.tithiSpan, { from: timeAt(rev.span.start, tz, s.clock, lang, rev.day), to: timeAt(rev.span.end, tz, s.clock, lang, rev.day) })}</p>
                   {rev.skipped && <p className="text-sm text-text-secondary">{t.skippedNote}</p>}
-                  <button type="button" className="mt-2 text-sm text-brand-primary underline-offset-2 hover:underline" onClick={() => (setDate(isoDay(rev.day)), setDir("toVs"))}>
+                  <button type="button" className="rounded-sm mt-2 text-sm text-brand-primary underline-offset-2 hover:underline focus-visible:shadow-focus focus-visible:outline-none" onClick={() => (setDate(isoDay(rev.day)), setDir("toVs"))}>
                     {t.openDay}
                   </button>
                 </>
               ) : (
-                <p className="text-sm text-semantic-error">{rev ? t[`err_${rev.error}`] : ""}</p>
+                <ErrorText msg={rev ? t[`err_${rev.error}`] : ""} className="mt-0" />
               )}
             </section>
             <p className="text-sm text-text-secondary">{fmt(t.placeUsed, { place: place.name })}</p>

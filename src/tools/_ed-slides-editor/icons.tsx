@@ -64,7 +64,7 @@ export function LayoutIcon({ layout }: { layout: LayoutId }) {
     blank: [],
   };
   return (
-    <svg width="64" height="36" viewBox="0 0 64 36" aria-hidden="true" className="rounded border border-border bg-surface-card">
+    <svg width="64" height="36" viewBox="0 0 64 36" aria-hidden="true" className="rounded-sm border border-border bg-surface-card">
       {parts[layout]}
     </svg>
   );

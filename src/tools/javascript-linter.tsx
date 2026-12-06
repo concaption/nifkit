@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
 import { Spinner } from "@/components/ui/Spinner";
-import { Check, Controls, Panel, Segmented, fmt, type ToolProps } from "./kit";
+import { Check, Controls, ErrorText, Panel, Segmented, fmt, type ToolProps } from "./kit";
 import { CodeInput, IssuesPanel, useDeferred, type Issue } from "./_dev-validate/ui";
 import { BROWSER_GLOBALS, JEST_GLOBALS, NODE_GLOBALS, STRICT_EXTRA, WORKER_GLOBALS } from "./_dev-validate/js-globals";
 
@@ -188,7 +188,7 @@ export default function JavascriptLinter({ t, c }: ToolProps) {
               {t.loading}
             </Panel>
           )}
-          {loadErr && <Panel className="text-sm text-semantic-error">{loadErr}</Panel>}
+          <ErrorText variant="panel" msg={loadErr} />
           {ready && <IssuesPanel issues={result?.issues ?? null} t={t} c={c} targetId="js-linter-in" reportName="eslint-report.txt" okText={t.clean} />}
         </div>
       </div>

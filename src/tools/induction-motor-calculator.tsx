@@ -4,7 +4,7 @@ import { Plot } from "./eng-plot";
 import { Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { carg, deg, fmtNum, fmtSI, parseNum } from "./_eng-systems/num";
 import { type IMParams, imMaxTorque, imPoint, imSyncRpm, imThevenin, imVph } from "./_eng-systems/machines";
-import { Headline, Note, Qty, Table, Working, statFit } from "./_eng-systems/ui";
+import { Headline, Note, Qty, Table, Working } from "./_eng-systems/ui";
 
 const n = parseNum;
 
@@ -67,7 +67,7 @@ export default function InductionMotor({ t, c }: ToolProps) {
       {res ? (
         <>
           <Headline label={t.pout} value={fmtSI(res.op.pOut, "W")} sub={fmt(t.hp, { hp: fmtNum(res.op.pOut / 745.7) })} copy={String(res.op.pOut)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.speed} value={`${fmtNum(res.op.nr)} rpm`} hint={fmt(t.syncIs, { n: fmtNum(res.ns) })} />
             <Stat label={t.iLine} value={`${fmtNum(lineI(res.op.i1mag))} A`} hint={`${fmtNum(deg(-carg(res.op.zin)))}°`} />
             <Stat label={t.pf} value={fmtNum(res.op.pf, 3)} hint={t.lagging} />

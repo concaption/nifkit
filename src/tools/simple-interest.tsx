@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { money, nf, parseNum, plain, toCsv } from "./_business/num";
-import { DataTable, Headline, Num, statFit } from "./_business/ui";
+import { DataTable, Headline, Num } from "./_business/ui";
 
 type Mode = "interest" | "principal" | "rate" | "time";
 
@@ -36,7 +36,7 @@ export default function SimpleInterest({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Field label={t.solveFor} className="col-span-full">
-          <Segmented
+          <Segmented size="field"
             value={mode}
             onChange={setMode}
             label={t.solveFor}
@@ -76,7 +76,7 @@ export default function SimpleInterest({ t, c }: ToolProps) {
       {ok ? (
         <>
           <Headline label={main[0] as string} value={main[1] as string} sub={fmt(t.formula, { p: money(P), r: nf(R * 100, 4), y: nf(Y, 4) })} copy={plain(main[2] as number)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             {mode !== "interest" && <Stat label={t.interest} value={money(I)} />}
             <Stat label={t.amount} value={money(total)} />
             <Stat label={t.perYearInterest} value={money(P * R)} />

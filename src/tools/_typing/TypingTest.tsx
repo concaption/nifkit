@@ -514,7 +514,7 @@ function Word({ target, typed, state, perLetter, caret, ref }: { target: string;
 }
 
 function Caret({ end }: { end?: boolean }) {
-  return <span aria-hidden="true" className={cn("pointer-events-none absolute top-[0.2em] bottom-[0.2em] w-[2px] animate-pulse rounded bg-brand-primary", end ? "end-0" : "-start-[1px]")} />;
+  return <span aria-hidden="true" className={cn("pointer-events-none absolute top-[0.2em] bottom-[0.2em] w-[2px] animate-pulse rounded-sm bg-brand-primary", end ? "end-0" : "-start-[1px]")} />;
 }
 
 /** Vowel signs and other marks are shown on a dotted circle, as on printed keyboards. */
@@ -603,7 +603,7 @@ function Results({ r, t, c, words, lang, unit, best, onNext, onRepeat }: { r: Re
           {t.nextTest}
         </Button>
         <Button type="button" variant="secondary" className="gap-1.5" onClick={onRepeat}>
-          <RotateCw size={16} aria-hidden="true" />
+          <RotateCw size={15} aria-hidden="true" />
           {t.repeat}
         </Button>
         <CopyButton text={summary} c={c} />
@@ -643,8 +643,8 @@ function Chart({ wpm, raw, err, t }: { wpm: number[]; raw: number[]; err: number
         </text>
       </svg>
       <figcaption className="flex flex-wrap gap-4 text-xs text-text-secondary">
-        <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 rounded bg-brand-primary" />{t.wpm}</span>
-        <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 rounded bg-text-tertiary" />{t.raw}</span>
+        <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 rounded-sm bg-brand-primary" />{t.wpm}</span>
+        <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 rounded-sm bg-text-tertiary" />{t.raw}</span>
         <span className="flex items-center gap-1.5"><span className="font-bold text-semantic-error">×</span>{t.errorsLegend}</span>
       </figcaption>
     </figure>

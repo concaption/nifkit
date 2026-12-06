@@ -117,7 +117,7 @@ export default function PaletteGenerator({ t, c }: ToolProps) {
                 <div className="bg-surface-card px-2 py-1">
                   <div className="text-[12px] font-medium text-text-primary">{s.step}</div>
                   <div className="font-mono text-[11px] text-text-tertiary" dir="ltr">{s.hex}</div>
-                  <div className="font-mono text-[10px] text-text-muted" dir="ltr">L {(o.l * 100).toFixed(0)}</div>
+                  <div className="font-mono text-[11px] text-text-muted" dir="ltr">L {(o.l * 100).toFixed(0)}</div>
                 </div>
               </button>
             );

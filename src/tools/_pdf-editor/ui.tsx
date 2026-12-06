@@ -2,7 +2,7 @@
 // Small UI pieces for the PDF editor: menu bar, dialog, colour field, panel section.
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Check as CheckIcon } from "@/components/icons";
-import { CloseButton } from "@/components/ui/IconButton";
+import { CloseButton, IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils";
 import { hexOk } from "./model";
 
@@ -131,11 +131,11 @@ export function ColorField({ label, value, onChange, none, noneLabel }: { label:
         {label}
       </label>
       <div className="flex items-center gap-2">
-        <input type="color" className="color-input h-10 w-12 flex-shrink-0" aria-label={label} value={value && hexOk(value) ? value : "#ffffff"} onChange={(e) => onChange(e.target.value)} />
+        <input type="color" className="color-input w-12 flex-shrink-0" aria-label={label} value={value && hexOk(value) ? value : "#ffffff"} onChange={(e) => onChange(e.target.value)} />
         <input
           id={id}
           dir="ltr"
-          className="field h-10 min-w-0 flex-1 font-mono uppercase"
+          className="field min-w-0 flex-1 font-mono uppercase"
           value={text}
           placeholder={none ? noneLabel : "#000000"}
           onChange={(e) => {
@@ -168,9 +168,9 @@ export function ToggleRow({ items, label }: { items: { key: string; label: strin
   return (
     <div role="group" aria-label={label} className="flex flex-wrap gap-1">
       {items.map((it) => (
-        <button key={it.key} type="button" aria-pressed={it.on} aria-label={it.label} title={it.label} onClick={it.onClick} className={cn("grid h-9 w-9 place-items-center rounded-lg border text-text-secondary transition-colors focus-visible:shadow-focus focus-visible:outline-none [&_svg]:h-[18px] [&_svg]:w-[18px]", it.on ? "border-text-primary bg-text-primary text-surface-card" : "border-border bg-surface-card hover:border-border-hover hover:text-text-primary")}>
+        <IconButton key={it.key} label={it.label} variant="secondary" active={it.on} onClick={it.onClick} className={cn("rounded-lg shadow-none", it.on && "border-text-primary bg-text-primary text-surface-card hover:border-text-primary hover:text-surface-card active:bg-text-primary")}>
           {it.icon}
-        </button>
+        </IconButton>
       ))}
     </div>
   );

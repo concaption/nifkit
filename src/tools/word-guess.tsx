@@ -284,7 +284,7 @@ export default function WordGuess({ t, c }: ToolProps) {
         {stats.dist.map((n, i) => (
           <div key={i} className="flex items-center gap-2 text-xs">
             <span className="w-3 text-text-tertiary">{i + 1}</span>
-            <div className="h-5 min-w-6 rounded bg-brand-primary px-1.5 text-end font-semibold leading-5 text-brand-on-primary" style={{ width: `${Math.max(6, (n / maxDist) * 100)}%` }}>
+            <div className="h-5 min-w-6 rounded-sm bg-brand-primary px-1.5 text-end font-semibold leading-5 text-brand-on-primary" style={{ width: `${Math.max(6, (n / maxDist) * 100)}%` }}>
               {n}
             </div>
           </div>

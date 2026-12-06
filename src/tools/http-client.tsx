@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Tabs } from "@/components/ui/Tabs";
-import { Check, CopyButton, DownloadButton, ErrorText, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, CopyButton, DownloadButton, EmptyState, ErrorText, fmt, formatBytes, Stat, Stats, type ToolProps } from "./kit";
 import { RequestForm, Table } from "./_developer-2/ui";
 import { active, defaultReq, finalHeaders, formEncoded, fullUrl, hasBody, toCurl, type Req } from "./_developer-2/request";
 
@@ -140,8 +140,8 @@ export default function HttpClient({ t, c }: ToolProps) {
       <p className="text-xs text-text-tertiary">{t.corsNote}</p>
       <ErrorText msg={err} />
       {!res && (
-        <div className="flex min-h-40 items-center justify-center rounded-xl border border-dashed border-border bg-surface-section p-6 text-center text-sm text-text-tertiary" aria-live="polite">
-          {busy ? t.waiting : t.emptyState}
+        <div aria-live="polite">
+          <EmptyState title={busy ? t.waiting : t.emptyState} />
         </div>
       )}
       {res && (

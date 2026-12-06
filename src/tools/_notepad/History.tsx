@@ -4,11 +4,10 @@
 import { useMemo, useState } from "react";
 import Modal from "@/components/Modal";
 import { Button } from "@/components/ui/Button";
-import { Segmented } from "../kit";
+import { EmptyState, Segmented } from "../kit";
 import { ago, countWords, loadTrash, titleOf, versionsOf, type Note, type Version } from "./store";
 import { fmt } from "../kit";
 import { History as HistoryIcon, RotateCcw } from "@/components/icons";
-import { cn } from "@/lib/utils";
 
 type T = Record<string, string>;
 
@@ -73,23 +72,23 @@ export function HistoryDialog({ open, onClose, note, t, lang, onRestore, onUndel
         {tab === "versions" &&
           (picked ? (
             <div>
-              <p className="mb-2 text-[12.5px] text-text-secondary">
+              <p className="mb-2 text-[13px] text-text-secondary">
                 {new Date(picked.t).toLocaleString(lang, { dateStyle: "medium", timeStyle: "short" })} · {fmt(t.wordsN, { n: countWords(picked.text).toLocaleString(lang) })}
               </p>
-              <div className="np-doc max-h-[50dvh] overflow-y-auto rounded-xl border border-border bg-surface-section/50 p-4 text-[14px] leading-6 text-text-primary" dangerouslySetInnerHTML={{ __html: picked.html }} />
+              <div className="np-doc max-h-[50dvh] overflow-y-auto rounded-xl border border-border bg-surface-section/50 p-4 text-sm leading-6 text-text-primary" dangerouslySetInnerHTML={{ __html: picked.html }} />
             </div>
           ) : versions.length ? (
             <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border">
               {versions.map((v, i) => (
                 <li key={v.t}>
-                  <button type="button" onClick={() => setSel(i)} className="flex w-full items-start gap-3 px-3.5 py-3 text-start transition-colors hover:bg-surface-section">
+                  <button type="button" onClick={() => setSel(i)} className="flex w-full items-start gap-3 px-3.5 py-3 text-start transition-colors hover:bg-surface-section focus-visible:bg-surface-section focus-visible:outline-none">
                     <HistoryIcon size={16} className="mt-0.5 shrink-0 text-text-tertiary" aria-hidden="true" />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-baseline justify-between gap-3">
-                        <span className="text-[13.5px] font-medium text-text-primary">{ago(v.t, lang)}</span>
-                        <span className="shrink-0 text-[12px] text-text-tertiary">{fmt(t.wordsN, { n: countWords(v.text).toLocaleString(lang) })}</span>
+                        <span className="text-sm font-medium text-text-primary">{ago(v.t, lang)}</span>
+                        <span className="shrink-0 text-xs text-text-tertiary">{fmt(t.wordsN, { n: countWords(v.text).toLocaleString(lang) })}</span>
                       </span>
-                      <span className="mt-0.5 line-clamp-2 block text-[12.5px] text-text-secondary" dir="auto">
+                      <span className="mt-0.5 line-clamp-2 block text-[13px] text-text-secondary" dir="auto">
                         {v.text.trim().slice(0, 160)}
                       </span>
                     </span>
@@ -98,7 +97,7 @@ export function HistoryDialog({ open, onClose, note, t, lang, onRestore, onUndel
               ))}
             </ul>
           ) : (
-            <p className="rounded-xl border border-dashed border-border px-4 py-8 text-center text-[13px] text-text-secondary">{t.noVersions}</p>
+            <EmptyState compact icon={<HistoryIcon size={18} aria-hidden="true" />} title={t.noVersions} />
           ))}
         {tab === "deleted" &&
           (trash.length ? (
@@ -106,22 +105,22 @@ export function HistoryDialog({ open, onClose, note, t, lang, onRestore, onUndel
               {trash.map((x) => (
                 <li key={x.note.id} className="flex items-center gap-3 px-3.5 py-2.5">
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[13.5px] font-medium text-text-primary" dir="auto">
+                    <span className="block truncate text-sm font-medium text-text-primary" dir="auto">
                       {titleOf(x.note.text, t.untitled)}
                     </span>
-                    <span className="block text-[12px] text-text-tertiary">{fmt(t.deletedAgo, { when: ago(x.at, lang) })}</span>
+                    <span className="block text-xs text-text-tertiary">{fmt(t.deletedAgo, { when: ago(x.at, lang) })}</span>
                   </span>
-                  <Button variant="secondary" size="sm" className={cn("shrink-0 gap-1.5")} onClick={() => onUndelete(x.note.id)}>
-                    <RotateCcw size={14} aria-hidden="true" />
+                  <Button variant="secondary" size="sm" className="shrink-0 gap-1.5" onClick={() => onUndelete(x.note.id)}>
+                    <RotateCcw size={15} aria-hidden="true" />
                     {t.restore}
                   </Button>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="rounded-xl border border-dashed border-border px-4 py-8 text-center text-[13px] text-text-secondary">{t.noDeleted}</p>
+            <EmptyState compact title={t.noDeleted} />
           ))}
-        <p className="text-[12px] text-text-tertiary">{t.historyNote}</p>
+        <p className="text-xs text-text-tertiary">{t.historyNote}</p>
       </div>
     </Modal>
   );

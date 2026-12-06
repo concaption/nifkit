@@ -5,9 +5,8 @@ import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
 import { Tabs } from "@/components/ui/Tabs";
 import { ChevronRight } from "@/components/icons";
-import { CopyButton, ErrorText, FileDrop, Panel, PaneHeader, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
+import { CopyButton, DataTable, Disclosure, ErrorText, FileDrop, Panel, PaneHeader, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
 import { buildTree, packageOf, parseStats, squarify, type Node, type Parsed } from "./_files-2/bundle";
-import { TableBox, td, th } from "./_files-2/ui";
 
 const HUES = [24, 210, 150, 270, 0, 45, 190, 320, 100, 240];
 const hue = (s: string) => HUES[[...s].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % HUES.length];
@@ -93,10 +92,9 @@ export default function BundleSizeAnalyzer({ t, c }: ToolProps) {
         </div>
       )}
       <ErrorText msg={err} />
-      <details className="text-xs text-text-tertiary">
-        <summary className="cursor-pointer">{t.howTo}</summary>
-        <pre className="mt-2 whitespace-pre-wrap rounded-lg bg-surface-section p-3 font-mono" dir="ltr">{t.howToBody}</pre>
-      </details>
+      <Disclosure variant="plain" summary={t.howTo}>
+        <pre className="whitespace-pre-wrap rounded-lg bg-surface-section p-3 font-mono text-xs text-text-secondary" dir="ltr">{t.howToBody}</pre>
+      </Disclosure>
       {data && (
         <>
           <p className="text-sm text-text-secondary">{fmt(t.loaded, { name, format: data.format })}</p>
@@ -114,11 +112,11 @@ export default function BundleSizeAnalyzer({ t, c }: ToolProps) {
           {tab === "map" && (
             <div className="space-y-2">
               <nav className="flex flex-wrap items-center gap-1 text-sm" aria-label={t.path}>
-                <button type="button" className="rounded px-1.5 py-0.5 font-medium text-brand-primary hover:bg-brand-primary-light" onClick={() => setZoom([])}>{t.all}</button>
+                <Button size="sm" variant="ghost" className="px-2 text-brand-primary" onClick={() => setZoom([])}>{t.all}</Button>
                 {zoom.map((z, i) => (
                   <span key={i} className="inline-flex items-center gap-1">
                     <ChevronRight size={14} className="text-text-tertiary rtl:rotate-180" aria-hidden="true" />
-                    <button type="button" className="rounded px-1.5 py-0.5 font-mono text-[13px] text-text-primary hover:bg-surface-section" dir="ltr" onClick={() => setZoom(zoom.slice(0, i + 1))}>{z}</button>
+                    <Button size="sm" variant="ghost" className="px-2 font-mono text-[13px] text-text-primary" dir="ltr" onClick={() => setZoom(zoom.slice(0, i + 1))}>{z}</Button>
                   </span>
                 ))}
                 <span className="ms-2 text-text-tertiary" dir="ltr">{formatBytes(node.size)}</span>
@@ -162,59 +160,49 @@ export default function BundleSizeAnalyzer({ t, c }: ToolProps) {
                 </Panel>
               )}
               <div className="flex justify-end"><CopyButton text={report} c={c} /></div>
-              <TableBox>
-                <thead>
-                  <tr>
-                    <th className={th}>{t.package}</th>
-                    <th className={`${th} text-end`}>{t.size}</th>
-                    <th className={`${th} min-w-40`}>{t.share}</th>
-                    <th className={`${th} text-end`}>{t.modules}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {pkgs.map((p) => {
-                    const pct = (p.size / Math.max(1, total)) * 100;
-                    return (
-                      <tr key={p.name}>
-                        <td className={`${td} break-all font-mono text-[13px]`} dir="ltr">{p.name}</td>
-                        <td className={`${td} whitespace-nowrap text-end tabular-nums`} dir="ltr">{formatBytes(p.size)}</td>
-                        <td className={td}>
-                          <div className="flex items-center gap-2">
-                            <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-section"><div className="h-full rounded-full" style={{ width: `${pct}%`, background: `hsl(${hue(p.name)} 65% 48%)` }} /></div>
-                            <span className="w-12 text-end text-xs tabular-nums text-text-secondary" dir="ltr">{pct.toFixed(1)}%</span>
-                          </div>
-                        </td>
-                        <td className={`${td} text-end tabular-nums`}>{p.count}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </TableBox>
+              <DataTable
+                caption={t.packages}
+                maxHeight="32.5rem"
+                dense
+                rows={pkgs}
+                rowKey={(p) => p.name}
+                columns={[
+                  { key: "name", header: t.package, mono: true, wrap: true, className: "break-all" },
+                  { key: "size", header: t.size, numeric: true, render: (p) => formatBytes(p.size) },
+                  {
+                    key: "share",
+                    header: t.share,
+                    width: "10rem",
+                    render: (p) => {
+                      const pct = (p.size / Math.max(1, total)) * 100;
+                      return (
+                        <div className="flex items-center gap-2">
+                          <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-muted"><div className="h-full rounded-full" style={{ width: `${pct}%`, background: `hsl(${hue(p.name)} 65% 48%)` }} /></div>
+                          <span className="w-12 text-end text-xs tabular-nums text-text-secondary" dir="ltr">{pct.toFixed(1)}%</span>
+                        </div>
+                      );
+                    },
+                  },
+                  { key: "count", header: t.modules, numeric: true },
+                ]}
+              />
             </div>
           )}
           {tab === "mods" && (
             <div className="space-y-3">
               <SearchInput value={q} onChange={setQ} placeholder={t.search} ariaLabel={t.search} />
-              <TableBox>
-                <thead>
-                  <tr>
-                    <th className={th}>{t.module}</th>
-                    <th className={th}>{t.chunk}</th>
-                    <th className={`${th} text-end`}>{t.size}</th>
-                    <th className={`${th} text-end`}>%</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {top.slice(0, 2000).map((m, i) => (
-                    <tr key={i}>
-                      <td className={`${td} break-all font-mono text-[13px]`} dir="ltr">{m.path}</td>
-                      <td className={`${td} font-mono text-xs text-text-tertiary`} dir="ltr">{m.chunk}</td>
-                      <td className={`${td} whitespace-nowrap text-end tabular-nums`} dir="ltr">{formatBytes(m.size)}</td>
-                      <td className={`${td} text-end tabular-nums text-text-secondary`} dir="ltr">{((m.size / Math.max(1, total)) * 100).toFixed(2)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </TableBox>
+              <DataTable
+                caption={t.modules}
+                maxHeight="32.5rem"
+                dense
+                rows={top.slice(0, 2000)}
+                columns={[
+                  { key: "path", header: t.module, mono: true, wrap: true, className: "break-all" },
+                  { key: "chunk", header: t.chunk, mono: true, className: "text-xs text-text-tertiary" },
+                  { key: "size", header: t.size, numeric: true, render: (m) => formatBytes(m.size) },
+                  { key: "pct", header: "%", numeric: true, className: "text-text-secondary", render: (m) => ((m.size / Math.max(1, total)) * 100).toFixed(2) },
+                ]}
+              />
             </div>
           )}
         </>

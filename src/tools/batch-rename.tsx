@@ -7,10 +7,10 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Check, DownloadButton, ErrorText, Field, Output, Panel, Segmented, download, fmt, type ToolProps, MoreOptions } from "./kit";
+import { Check, DataTable, DownloadButton, ErrorText, Field, Output, Panel, Segmented, download, fmt, type ToolProps, MoreOptions } from "./kit";
 import { buildZip } from "./_files/archive";
 import { dirOf, fileNameOf, toCsv, type Entry } from "./_files/entries";
-import { FolderDrop, Progress, TableBox, td, th } from "./_files/ui";
+import { FolderDrop, Progress } from "./_files/ui";
 import { sampleImages } from "./_files/sample";
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
@@ -263,50 +263,57 @@ export default function BatchRename({ t, c }: ToolProps) {
             </div>
           </div>
           {zipPct !== null && <Progress value={zipPct} label={`${Math.round(zipPct)}%`} />}
-          <TableBox className="max-h-[32rem]">
-            <table className="w-full min-w-[560px]">
-              <thead className="sticky top-0 border-b border-border bg-surface-section">
-                <tr>
-                  <th className={th}>{t.colOld}</th>
-                  <th className={th}>{t.colNew}</th>
-                  <th className={`${th} w-28`} />
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {items.slice(0, 2000).map((e, i) => {
+          <DataTable
+            dense
+            maxHeight="32rem"
+            rows={items.slice(0, 2000)}
+            columns={[
+              {
+                key: "old",
+                header: t.colOld,
+                className: "max-w-0 text-text-secondary",
+                width: "45%",
+                render: (e) => (
+                  <div className="truncate" dir="auto" title={e.path}>
+                    {e.path}
+                  </div>
+                ),
+              },
+              {
+                key: "new",
+                header: t.colNew,
+                className: "max-w-0",
+                width: "45%",
+                render: (e, i) => {
                   const dup = (dupes.get(finalPath(i).toLowerCase()) ?? 0) > 1;
                   return (
-                    <tr key={i}>
-                      <td className={`${td} max-w-0 text-text-secondary`}>
-                        <div className="truncate" dir="auto" title={e.path}>
-                          {e.path}
-                        </div>
-                      </td>
-                      <td className={`${td} max-w-0`}>
-                        <div className={`truncate font-medium ${dup ? "text-semantic-warning" : e.file.name !== names[i] ? "text-text-primary" : "text-text-tertiary"}`} dir="auto" title={finalPath(i)}>
-                          {names[i]}
-                          {RESERVED.test(names[i]) && <span className="ms-2 text-xs text-semantic-warning">{t.reserved}</span>}
-                        </div>
-                      </td>
-                      <td className="px-2">
-                        <div className="flex justify-end gap-0.5">
-                          <IconButton label={c.moveUp} size="sm" disabled={i === 0} onClick={() => move(i, -1)}>
-                            <ArrowUp aria-hidden="true" />
-                          </IconButton>
-                          <IconButton label={c.moveDown} size="sm" disabled={i === items.length - 1} onClick={() => move(i, 1)}>
-                            <ArrowDown aria-hidden="true" />
-                          </IconButton>
-                          <IconButton label={c.remove} variant="danger" size="sm" onClick={() => setItems(items.filter((_, j) => j !== i))}>
-                            <X aria-hidden="true" />
-                          </IconButton>
-                        </div>
-                      </td>
-                    </tr>
+                    <div className={`truncate font-medium ${dup ? "text-semantic-warning" : e.file.name !== names[i] ? "text-text-primary" : "text-text-tertiary"}`} dir="auto" title={finalPath(i)}>
+                      {names[i]}
+                      {RESERVED.test(names[i]) && <span className="ms-2 text-xs text-semantic-warning">{t.reserved}</span>}
+                    </div>
                   );
-                })}
-              </tbody>
-            </table>
-          </TableBox>
+                },
+              },
+              {
+                key: "act",
+                header: <span className="sr-only">{c.remove}</span>,
+                className: "w-28 px-2 py-1",
+                render: (_e, i) => (
+                  <div className="flex justify-end gap-0.5">
+                    <IconButton label={c.moveUp} size="sm" disabled={i === 0} onClick={() => move(i, -1)}>
+                      <ArrowUp aria-hidden="true" />
+                    </IconButton>
+                    <IconButton label={c.moveDown} size="sm" disabled={i === items.length - 1} onClick={() => move(i, 1)}>
+                      <ArrowDown aria-hidden="true" />
+                    </IconButton>
+                    <IconButton label={c.remove} variant="danger" size="sm" onClick={() => setItems(items.filter((_, j) => j !== i))}>
+                      <X aria-hidden="true" />
+                    </IconButton>
+                  </div>
+                ),
+              },
+            ]}
+          />
 
           <Panel className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">

@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import { Hash } from "@/components/icons";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { CopyButton, Field, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { CopyButton, Field, Stat, Stats, fmt, type ToolProps, Chip } from "./kit";
 import { NumberField } from "@/components/ui/NumberField";
 import { gematria, hebrewNumeral, stripNiqqud } from "./_faith/translit";
 import { HEBREW_FONT, He } from "./_jewish/ui";
@@ -68,11 +68,11 @@ export default function GematriaCalculator({ t, c }: ToolProps) {
         <Field label={t.input} htmlFor="gm-in" hint={t.inputHint}>
           <textarea id="gm-in" className="field min-h-24 text-xl leading-relaxed" dir="auto" value={text} onChange={(e) => setText(e.target.value)} style={{ fontFamily: heb ? HEBREW_FONT : undefined }} placeholder={t.placeholder} />
         </Field>
-        <div className="flex flex-wrap gap-2 text-xs">
+        <div className="flex flex-wrap gap-1.5">
           {["שלום", "חי", "אהבה", "תורה", "ישראל"].map((w) => (
-            <button key={w} type="button" className="rounded-full border border-border px-3 py-1 text-text-secondary hover:border-border-hover hover:text-text-primary" onClick={() => setText(w)}>
+            <Chip key={w} size="sm" onClick={() => setText(w)}>
               <He>{w}</He>
-            </button>
+            </Chip>
           ))}
         </div>
       </div>

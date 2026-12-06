@@ -119,7 +119,7 @@ export default function ImageOptimizer({ t, c }: ToolProps) {
                 <Stat label={t.saved} value={`${Math.max(0, saved)}%`} />
                 <Stat label={t.files} value={outs.length} />
               </Stats>
-              <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface-card shadow-xs">
+              <ul className="panel divide-y divide-border overflow-hidden p-0">
                 {outs.map((o) => (
                   <li key={o.name} className="flex items-center gap-3 px-3 py-2 text-sm">
                     <div className="min-w-0 flex-1">

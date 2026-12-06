@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { Headline, Num } from "./_utilities/ui";
 import { parseNum, sig } from "./_utilities/num";
 
@@ -28,7 +28,7 @@ export default function PercentErrorCalculator({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.mode}>
-          <Segmented
+          <Segmented size="field"
             value={mode}
             onChange={setMode}
             label={t.mode}
@@ -51,7 +51,7 @@ export default function PercentErrorCalculator({ t, c }: ToolProps) {
         </div>
       )}
       {!ok ? (
-        <p className="text-sm text-semantic-error">{A === 0 ? t.zero : t.invalid}</p>
+        <ErrorText variant="panel" msg={A === 0 ? t.zero : t.invalid} />
       ) : (
         <>
           <Headline label={t.percentError} value={`${sig(pct, 6)}%`} sub={signed > 0 ? t.over : signed < 0 ? t.under : t.exact} copy={`${sig(pct, 6)}%`} c={c} />
@@ -65,10 +65,10 @@ export default function PercentErrorCalculator({ t, c }: ToolProps) {
           </Stats>
           <div className="panel space-y-1 text-sm text-text-secondary">
             <p className="font-medium text-text-primary">{t.working}</p>
-            <p dir="ltr" className="font-mono text-[12.5px]">
+            <p dir="ltr" className="font-mono text-[13px]">
               % error = |measured - accepted| / |accepted| x 100
             </p>
-            <p dir="ltr" className="font-mono text-[12.5px]">
+            <p dir="ltr" className="font-mono text-[13px]">
               = |{sig(M, 10)} - {sig(A, 10)}| / |{sig(A, 10)}| x 100 = {sig(pct, 6)}%
             </p>
           </div>

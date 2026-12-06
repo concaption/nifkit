@@ -5,9 +5,9 @@ import { Badge } from "@/components/ui/Badge";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Tabs } from "@/components/ui/Tabs";
 import { Button } from "@/components/ui/Button";
-import { DownloadButton, ErrorText, FileDrop, Panel, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
+import { DataTable, DownloadButton, EmptyState, ErrorText, FileDrop, Panel, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
 import { declaration, javaVersion, parseClass } from "./_files-2/classfile";
-import { FileLine, KV, Progress, TableBox, td, th } from "./_files-2/ui";
+import { FileLine, KV, Progress } from "./_files-2/ui";
 
 type Ent = { path: string; size: number; obj: JSZip.JSZipObject };
 type Dep = { group: string; artifact: string; version: string; scope: string; source: string };
@@ -206,79 +206,60 @@ export default function JarInspector({ t, c }: ToolProps) {
             </div>
           )}
           {tab === "packages" && (
-            <TableBox>
-              <thead>
-                <tr>
-                  <th className={th}>{t.package}</th>
-                  <th className={`${th} text-end`}>{t.classes}</th>
-                  <th className={`${th} text-end`}>{t.size}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {info.packages.map((p) => (
-                  <tr key={p.name}>
-                    <td className={`${td} break-all font-mono text-[13px]`} dir="ltr">{p.name}</td>
-                    <td className={`${td} text-end tabular-nums`}>{p.count}</td>
-                    <td className={`${td} whitespace-nowrap text-end tabular-nums`} dir="ltr">{formatBytes(p.size)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableBox>
+            <DataTable
+              dense
+              maxHeight="32.5rem"
+              rows={info.packages}
+              rowKey={(p) => p.name}
+              columns={[
+                { key: "name", header: t.package, mono: true, wrap: true, className: "break-all" },
+                { key: "count", header: t.classes, numeric: true },
+                { key: "size", header: t.size, numeric: true, render: (p) => formatBytes(p.size) },
+              ]}
+            />
           )}
           {tab === "deps" &&
             (info.deps.length ? (
-              <TableBox>
-                <thead>
-                  <tr>
-                    <th className={th}>{t.group}</th>
-                    <th className={th}>{t.artifact}</th>
-                    <th className={th}>{t.version}</th>
-                    <th className={th}>{t.scope}</th>
-                    <th className={th}>{t.from}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {info.deps.map((d, i) => (
-                    <tr key={i}>
-                      <td className={`${td} break-all font-mono text-xs`} dir="ltr">{d.group}</td>
-                      <td className={`${td} break-all font-mono text-[13px]`} dir="ltr">{d.artifact}</td>
-                      <td className={`${td} font-mono text-xs`} dir="ltr">{d.version}</td>
-                      <td className={`${td} text-text-secondary`}>{d.scope}</td>
-                      <td className={`${td} font-mono text-xs text-text-tertiary`} dir="ltr">{d.source}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </TableBox>
+              <DataTable
+                dense
+                maxHeight="32.5rem"
+                rows={info.deps}
+                columns={[
+                  { key: "group", header: t.group, mono: true, className: "text-xs" },
+                  { key: "artifact", header: t.artifact, mono: true },
+                  { key: "version", header: t.version, mono: true, className: "text-xs" },
+                  { key: "scope", header: t.scope, className: "text-text-secondary" },
+                  { key: "source", header: t.from, mono: true, className: "text-xs text-text-tertiary" },
+                ]}
+              />
             ) : (
-              <p className="text-sm text-text-tertiary">{t.noDeps}</p>
+              <EmptyState compact title={t.noDeps} />
             ))}
           {tab === "files" && (
             <div className="space-y-3">
               <SearchInput value={q} onChange={setQ} placeholder={t.search} ariaLabel={t.search} />
-              <TableBox>
-                <thead>
-                  <tr>
-                    <th className={th}>{t.path}</th>
-                    <th className={`${th} text-end`}>{t.size}</th>
-                    <th className={th} />
-                  </tr>
-                </thead>
-                <tbody>
-                  {filtered.slice(0, 3000).map((e) => (
-                    <tr key={e.path}>
-                      <td className={`${td} break-all font-mono text-[13px]`} dir="ltr">{e.path}</td>
-                      <td className={`${td} whitespace-nowrap text-end tabular-nums`} dir="ltr">{formatBytes(e.size)}</td>
-                      <td className={`${td} text-end`}>
-                        {e.path.endsWith(".class") ? (
-                          <Button size="sm" variant="ghost" onClick={() => showClass(e)}>{t.inspect}</Button>
-                        ) : /\.(MF|properties|xml|txt|json|ya?ml|SF|factories|imports|conf|html?|md)$|services\//i.test(e.path) ? (
-                          <Button size="sm" variant="ghost" onClick={() => showText(e)}>{t.view}</Button>
-                        ) : null}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </TableBox>
+              <DataTable
+                dense
+                maxHeight="32.5rem"
+                rows={filtered.slice(0, 3000)}
+                rowKey={(e) => e.path}
+                columns={[
+                  { key: "path", header: t.path, mono: true, wrap: true, className: "break-all" },
+                  { key: "size", header: t.size, numeric: true, render: (e) => formatBytes(e.size) },
+                  {
+                    key: "act",
+                    header: <span className="sr-only">{t.view}</span>,
+                    align: "end",
+                    className: "py-1",
+                    render: (e) =>
+                      e.path.endsWith(".class") ? (
+                        <Button size="sm" variant="ghost" onClick={() => showClass(e)}>{t.inspect}</Button>
+                      ) : /\.(MF|properties|xml|txt|json|ya?ml|SF|factories|imports|conf|html?|md)$|services\//i.test(e.path) ? (
+                        <Button size="sm" variant="ghost" onClick={() => showText(e)}>{t.view}</Button>
+                      ) : null,
+                  },
+                ]}
+              />
               {filtered.length > 3000 && <p className="text-xs text-text-tertiary">{fmt(t.moreRows, { n: filtered.length - 3000 })}</p>}
             </div>
           )}

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Check, CopyButton, Segmented, fmt, type ToolProps } from "./kit";
+import { Check, CopyButton, Segmented, fmt, type ToolProps, ErrorText } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { Attribution, useScripture } from "./_faith/scripture";
 import { DAY, localZone, todayIn } from "./_faith/zone";
@@ -28,7 +28,7 @@ export default function TaoTeChing({ t, c }: ToolProps) {
     setToday(d);
     setCh(d);
   }, []);
-  if (zh.error || en.error) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (zh.error || en.error) return <ErrorText variant="panel" msg={t.loadError} />;
   if (!zh.doc || !en.doc) return <div className="panel h-96 skeleton" aria-busy="true" />;
   const zs = zh.doc.sections[ch - 1];
   const es = en.doc.sections[ch - 1];

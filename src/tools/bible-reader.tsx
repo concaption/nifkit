@@ -8,7 +8,7 @@ import { ChevronLeft, ChevronRight, Search } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { CopyButton, fmt, type ToolProps } from "./kit";
+import { CopyButton, fmt, type ToolProps, ErrorText } from "./kit";
 import { num, pageLang } from "./_faith/format";
 import { BibleAttribution, TranslationSelect, VerseText, chaptersOf, defaultTranslation, displayBook, plainVerse, refLabel, useBibleBook, useBibleIndex, type TrId } from "./_christian/bible";
 import { parseRef } from "./_christian/books";
@@ -96,8 +96,8 @@ export default function BibleReader({ t, c }: ToolProps) {
             {t.go}
           </Button>
         </form>
-        {goErr && <p className="text-sm text-semantic-error">{goErr}</p>}
-        {idxErr && <p className="text-sm text-semantic-error">{t.loadError}</p>}
+        {goErr && <ErrorText msg={goErr} className="mt-0" />}
+        {idxErr && <ErrorText msg={t.loadError} className="mt-0" />}
       </div>
 
       <section className="panel space-y-4" aria-label={refLabel(name, ch)}>
@@ -109,7 +109,7 @@ export default function BibleReader({ t, c }: ToolProps) {
           </div>
         </div>
         {loading && <p className="text-sm text-text-tertiary">{t.loading}</p>}
-        {error && <p className="text-sm text-semantic-error">{t.loadError}</p>}
+        {error && <ErrorText msg={t.loadError} className="mt-0" />}
         {doc && sec && (
           <div lang={doc.lang} dir={doc.dir ?? "auto"} className="space-y-1.5 text-lg leading-relaxed text-text-primary">
             {sec.verses.map((v) => (

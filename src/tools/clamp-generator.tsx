@@ -5,7 +5,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { NumberField } from "@/components/ui/NumberField";
 import { Slider } from "@/components/ui/Slider";
 import { Plus, Trash2 } from "@/components/icons";
-import { Controls, Segmented, type ToolProps } from "./kit";
+import { Controls, ErrorText, Segmented, type ToolProps } from "./kit";
 import { CodeOut } from "./_design/ui";
 import { fluid } from "./_design/c-clamp";
 import { num } from "./_design/c-ui";
@@ -44,7 +44,7 @@ export default function ClampGenerator({ t, c }: ToolProps) {
           <Segmented label={t.outputUnit} value={outUnit} onChange={setOutUnit} options={[{ value: "rem", label: "rem" }, { value: "px", label: "px" }]} />
         </div>
       </Controls>
-      {vwMin >= vwMax && <p role="alert" className="text-sm text-semantic-error">{t.vwError}</p>}
+      {vwMin >= vwMax && <ErrorText msg={t.vwError} className="mt-0" />}
       <div className="panel space-y-3">
         {rows.map((r, i) => (
           <div key={i} className="grid grid-cols-[1fr_1fr_auto] items-end gap-3 border-b border-border pb-3 last:border-0 last:pb-0 sm:grid-cols-[1fr_170px_170px_auto]">
@@ -71,7 +71,7 @@ export default function ClampGenerator({ t, c }: ToolProps) {
         <Slider label={t.previewWidth} value={vw} onChange={setVw} min={320} max={1920} showValue formatValue={(v) => `${v}px`} thumbLabel={t.previewWidth} />
         <div className="grid gap-2 sm:grid-cols-3">
           {rows.map((r, i) => (
-            <div key={i} className="rounded-xl border border-border bg-surface-section p-3">
+            <div key={i} className="subpanel">
               <div className="font-mono text-[12px] text-text-tertiary" dir="ltr">{r.prop}</div>
               <div className="text-lg font-semibold tabular-nums text-text-primary" dir="ltr">{num(res[i].at(vw), 2)}px</div>
             </div>

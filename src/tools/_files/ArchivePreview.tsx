@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Download } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Spinner } from "@/components/ui/Spinner";
-import { download, formatBytes, type Common } from "../kit";
+import { download, formatBytes, type Common, ErrorText } from "../kit";
 import { IMAGE_EXT, looksText, mimeOf, type ArcEntry } from "./archive";
 import { HexView } from "./HexView";
 
@@ -54,20 +54,20 @@ export function ArchivePreview({ entry, c, labels }: { entry: ArcEntry; c: Commo
           {c.download}
         </Button>
       </div>
-      {err && <p className="text-sm text-semantic-error">{labels.failed}</p>}
+      {err && <ErrorText msg={labels.failed} className="mt-0" />}
       {!blob && !err && (
         <div className="grid h-32 place-items-center">
           <Spinner label={c.processing} />
         </div>
       )}
       {img && (
-        <div className="grid place-items-center rounded-xl border border-border bg-surface-section p-3">
+        <div className="grid place-items-center subpanel">
           <img src={img} alt={name} className="max-h-96 max-w-full object-contain" />
         </div>
       )}
       {text !== null && (
         <>
-          <pre className="max-h-[28rem] overflow-auto whitespace-pre-wrap break-words rounded-xl border border-border bg-surface-section p-3 font-mono text-[12px] leading-5 text-text-primary" dir="auto">
+          <pre className="max-h-[28rem] overflow-auto whitespace-pre-wrap break-words subpanel font-mono text-xs leading-5 text-text-primary" dir="auto">
             {text}
           </pre>
           {blob && blob.size > TEXT_LIMIT && <p className="text-xs text-text-tertiary">{labels.truncated}</p>}

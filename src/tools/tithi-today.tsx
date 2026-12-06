@@ -64,7 +64,7 @@ export default function TithiToday({ t }: ToolProps) {
             </div>
           </div>
           <div>
-            <div className="h-2.5 overflow-hidden rounded-full bg-surface-section" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label={t.progress}>
+            <div className="h-2 overflow-hidden rounded-full bg-surface-muted" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label={t.progress}>
               <div className="h-full rounded-full bg-brand-primary" style={{ width: `${pct}%` }} />
             </div>
             <div className="mt-1 flex justify-between gap-2 text-xs text-text-tertiary tabular-nums">

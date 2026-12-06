@@ -58,7 +58,7 @@ export default function UmrahChecklist({ t }: ToolProps) {
     const lap = Math.min(n + 1, 7);
     const sub = k === "sai" ? (n >= 7 ? t.saiDone : fmt(lap % 2 ? t.saiOdd : t.saiEven, { n: num(lap, lang) })) : n >= 7 ? t.tawafDone : fmt(t.tawafRound, { n: num(lap, lang) });
     return (
-      <div className="mt-3 flex flex-col items-center gap-2 rounded-xl border border-border bg-surface-section p-3">
+      <div className="subpanel mt-3 flex flex-col items-center gap-2">
         <div className="flex gap-1.5" aria-hidden="true">
           {Array.from({ length: 7 }, (_, i) => (
             <span key={i} className={cn("h-3 w-3 rounded-full border", i < n ? "border-brand-primary bg-brand-primary" : "border-border")} />
@@ -114,7 +114,7 @@ export default function UmrahChecklist({ t }: ToolProps) {
                     aria-pressed={on}
                     aria-label={fmt(t.markDone, { step: t[`r_${r}`] })}
                     onClick={() => toggle("rites", r)}
-                    className={cn("mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary", on ? "border-semantic-success bg-semantic-success text-white" : "border-border text-text-tertiary hover:border-border-hover")}
+                    className={cn("mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary", on ? "border-semantic-success bg-semantic-success text-semantic-success-foreground" : "border-border text-text-tertiary hover:border-border-hover")}
                   >
                     {on ? <Check size={14} aria-hidden="true" /> : num(i + 1, lang)}
                   </button>
@@ -152,7 +152,7 @@ export default function UmrahChecklist({ t }: ToolProps) {
                     onClick={() => toggle("pack", x.id)}
                     className="flex min-w-0 flex-1 items-center gap-2 rounded-lg px-2 py-1.5 text-start text-sm hover:bg-surface-section focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
                   >
-                    <span className={cn("grid h-5 w-5 shrink-0 place-items-center rounded border", on ? "border-semantic-success bg-semantic-success text-white" : "border-border")}>{on && <Check size={12} aria-hidden="true" />}</span>
+                    <span className={cn("grid h-5 w-5 shrink-0 place-items-center rounded-sm border", on ? "border-semantic-success bg-semantic-success text-semantic-success-foreground" : "border-border")}>{on && <Check size={12} aria-hidden="true" />}</span>
                     <span className={cn("truncate text-text-primary", on && "text-text-tertiary line-through")}>{x.label}</span>
                   </button>
                   {x.custom && (

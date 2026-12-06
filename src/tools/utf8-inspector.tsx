@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
 import { analyse, decodeUtf8, formatBytes as fmtBytes, parseBytes, type ByteStyle, type InputStyle } from "./_encode/utf8";
-import { Check, Controls, CopyButton, ErrorText, Output, PaneHeader, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Check, Controls, CopyButton, DataTable, ErrorText, Output, PaneHeader, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 
 const hex = (n: number, w = 2) => n.toString(16).toUpperCase().padStart(w, "0");
 const uplus = (cp: number) => "U+" + hex(cp, 4);
@@ -86,39 +86,40 @@ function TextMode({ t, c }: Pick<ToolProps, "t" | "c">) {
       </Controls>
       <Output value={fmtBytes(allBytes, style, upper)} c={c} label={t.utf8Bytes} rows={4} filename="bytes.txt" />
       {rows.length > 0 && (
-        <div className="overflow-auto rounded-2xl border border-border bg-surface-card shadow-card">
-          <table className="w-full text-sm">
-            <thead className="bg-surface-section text-text-secondary">
-              <tr>
-                {[t.colChar, t.colCodePoint, t.colOffset, t.colUtf8, t.colBits, t.colUtf16].map((h) => (
-                  <th key={h} className="whitespace-nowrap px-3 py-2 text-start font-medium">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {rows.map((r, i) => (
-                <tr key={i}>
-                  <td className="px-3 py-2 text-base">{/^\s$/.test(r.ch) ? <span className="font-mono text-xs text-text-tertiary">{r.ch === " " ? "SP" : uplus(r.cp)}</span> : r.ch}</td>
-                  <td className="whitespace-nowrap px-3 py-2 font-mono" dir="ltr">{uplus(r.cp)}</td>
-                  <td className="px-3 py-2 font-mono">{r.offset}</td>
-                  <td className="whitespace-nowrap px-3 py-2 font-mono" dir="ltr">
+        <div className="min-w-0 space-y-1.5">
+          <DataTable
+            maxHeight="36rem"
+            rows={rows.map((r) => ({ r }))}
+            columns={[
+              { key: "ch", header: t.colChar, className: "text-base", render: ({ r }) => (/^\s$/.test(r.ch) ? <span className="font-mono text-xs text-text-tertiary">{r.ch === " " ? "SP" : uplus(r.cp)}</span> : r.ch) },
+              { key: "cp", header: t.colCodePoint, mono: true, render: ({ r }) => uplus(r.cp) },
+              { key: "off", header: t.colOffset, mono: true, render: ({ r }) => r.offset },
+              {
+                key: "utf8",
+                header: t.colUtf8,
+                mono: true,
+                render: ({ r }) => (
+                  <>
                     {r.utf8.map((b) => hex(b)).join(" ")} <span className="text-text-tertiary">({r.utf8.length})</span>
-                  </td>
-                  <td className="px-3 py-2 text-xs" dir="ltr">
-                    <span className="flex flex-wrap gap-x-2">
-                      {r.utf8.map((b, k) => (
-                        <Bits key={k} b={b} first={k === 0} len={r.utf8.length} />
-                      ))}
-                    </span>
-                  </td>
-                  <td className="whitespace-nowrap px-3 py-2 font-mono" dir="ltr">{r.utf16.map((u) => hex(u, 4)).join(" ")}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {rows.length >= 5000 && <p className="p-3 text-xs text-text-tertiary">{t.truncated}</p>}
+                  </>
+                ),
+              },
+              {
+                key: "bits",
+                header: t.colBits,
+                className: "text-xs",
+                render: ({ r }) => (
+                  <span className="flex flex-wrap gap-x-2" dir="ltr">
+                    {r.utf8.map((b, k) => (
+                      <Bits key={k} b={b} first={k === 0} len={r.utf8.length} />
+                    ))}
+                  </span>
+                ),
+              },
+              { key: "utf16", header: t.colUtf16, mono: true, render: ({ r }) => r.utf16.map((u) => hex(u, 4)).join(" ") },
+            ]}
+          />
+          {rows.length >= 5000 && <p className="text-xs text-text-tertiary">{t.truncated}</p>}
         </div>
       )}
     </div>
@@ -173,30 +174,18 @@ function BytesMode({ t, c }: Pick<ToolProps, "t" | "c">) {
       <Output value={dec.text} c={c} label={t.decoded} rows={3} mono={false} filename="decoded.txt" />
       {problems.length > 0 && <p className="text-sm text-semantic-warning">{t.replacementNote}</p>}
       {dec.seqs.length > 0 && (
-        <div className="overflow-auto rounded-2xl border border-border bg-surface-card shadow-card">
-          <table className="w-full text-sm">
-            <thead className="bg-surface-section text-text-secondary">
-              <tr>
-                {[t.colOffset, t.colBytes, t.colChar, t.colCodePoint, t.colStatus].map((h) => (
-                  <th key={h} className="whitespace-nowrap px-3 py-2 text-start font-medium">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {dec.seqs.slice(0, 5000).map((s, i) => (
-                <tr key={i} className={s.problem ? "bg-semantic-error/5" : undefined}>
-                  <td className="px-3 py-2 font-mono">{s.offset}</td>
-                  <td className="whitespace-nowrap px-3 py-2 font-mono" dir="ltr">{s.bytes.map((b) => hex(b)).join(" ")}</td>
-                  <td className="px-3 py-2 text-base">{s.cp === null ? "�" : s.cp < 32 || s.cp === 127 ? <span className="font-mono text-xs text-text-tertiary">{uplus(s.cp)}</span> : String.fromCodePoint(s.cp)}</td>
-                  <td className="whitespace-nowrap px-3 py-2 font-mono" dir="ltr">{s.cp === null ? "-" : uplus(s.cp)}</td>
-                  <td className="px-3 py-2">{s.problem ? <Badge variant="error">{t[`problem_${s.problem}`]}</Badge> : <Badge variant="success">{fmt(t.okLen, { n: s.bytes.length })}</Badge>}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DataTable
+          maxHeight="36rem"
+          rows={dec.seqs.slice(0, 5000).map((q) => ({ q }))}
+          rowClassName={({ q }) => (q.problem ? "bg-semantic-error/5" : undefined)}
+          columns={[
+            { key: "off", header: t.colOffset, mono: true, render: ({ q }) => q.offset },
+            { key: "bytes", header: t.colBytes, mono: true, render: ({ q }) => q.bytes.map((b) => hex(b)).join(" ") },
+            { key: "ch", header: t.colChar, className: "text-base", render: ({ q }) => (q.cp === null ? "\uFFFD" : q.cp < 32 || q.cp === 127 ? <span className="font-mono text-xs text-text-tertiary">{uplus(q.cp)}</span> : String.fromCodePoint(q.cp)) },
+            { key: "cp", header: t.colCodePoint, mono: true, render: ({ q }) => (q.cp === null ? "-" : uplus(q.cp)) },
+            { key: "st", header: t.colStatus, render: ({ q }) => (q.problem ? <Badge variant="error">{t[`problem_${q.problem}`]}</Badge> : <Badge variant="success">{fmt(t.okLen, { n: q.bytes.length })}</Badge>) },
+          ]}
+        />
       )}
       <div className="flex justify-end">
         <CopyButton text={dec.seqs.map((s) => `${s.offset}\t${s.bytes.map((b) => hex(b)).join(" ")}\t${s.cp === null ? "-" : uplus(s.cp)}\t${s.problem ?? "ok"}`).join("\n")} c={c} />

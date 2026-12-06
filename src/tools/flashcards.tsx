@@ -45,7 +45,7 @@ function CardRow({ c, t }: { c: Card; t: Record<string, string> }) {
   const due = isNew(c) ? t.statusNew : c.due <= Date.now() ? t.statusDue : fmt(t.statusNext, { d: new Intl.DateTimeFormat(locale, { month: "short", day: "numeric" }).format(new Date(c.due)) });
   if (edit)
     return (
-      <li className="space-y-2 rounded-xl border border-border bg-surface-section p-3">
+      <li className="space-y-2 subpanel">
         <div className="grid gap-2 sm:grid-cols-2">
           <Textarea label={t.front} value={front} onChange={(e) => setFront(e.target.value)} rows={3} dir="auto" maxLength={MAX_TEXT} />
           <Textarea label={t.back} value={back} onChange={(e) => setBack(e.target.value)} rows={3} dir="auto" maxLength={MAX_TEXT} />
@@ -63,10 +63,10 @@ function CardRow({ c, t }: { c: Card; t: Record<string, string> }) {
   return (
     <li className="flex items-start gap-2 rounded-xl border border-border bg-surface-card p-3">
       <div className="grid min-w-0 flex-1 gap-1 sm:grid-cols-2 sm:gap-4">
-        <MdLite text={c.front} className="min-w-0 break-words text-[13.5px] text-text-primary" />
-        <MdLite text={c.back} className="min-w-0 break-words text-[13.5px] text-text-secondary" />
+        <MdLite text={c.front} className="min-w-0 break-words text-[13px] text-text-primary" />
+        <MdLite text={c.back} className="min-w-0 break-words text-[13px] text-text-secondary" />
       </div>
-      <span className="shrink-0 pt-0.5 text-[11.5px] text-text-tertiary">{due}</span>
+      <span className="shrink-0 pt-0.5 text-xs text-text-tertiary">{due}</span>
       <IconButton label={t.edit} size="sm" onClick={() => setEdit(true)}>
         <Pencil aria-hidden="true" />
       </IconButton>
@@ -181,7 +181,7 @@ function ImportExport({ t, c, data, deck, onDeck }: { t: Record<string, string>;
         </h2>
         <p className="text-[13px] leading-5 text-text-secondary">{t.importHelp}</p>
         <FileDrop accept=".csv,.tsv,.txt,.json,text/csv,text/plain,application/json" onFiles={(f) => f[0] && void load(f[0])} c={c} compact />
-        <Textarea label={t.paste} value={text} onChange={(e) => setText(e.target.value)} rows={5} dir="auto" placeholder={t.pastePh} className="font-mono text-[12.5px]" />
+        <Textarea label={t.paste} value={text} onChange={(e) => setText(e.target.value)} rows={5} dir="auto" placeholder={t.pastePh} className="font-mono text-[13px]" />
         <div className="flex flex-wrap items-center gap-4">
           <Check label={t.hasHeader} v={header} set={setHeader} />
           <Segmented
@@ -201,7 +201,7 @@ function ImportExport({ t, c, data, deck, onDeck }: { t: Record<string, string>;
           </p>
         )}
         {parsed && parsed.pairs.length > 0 && (
-          <ul className="max-h-48 space-y-1 overflow-auto rounded-xl border border-border p-2 text-[12.5px]">
+          <ul className="max-h-48 space-y-1 overflow-auto rounded-xl border border-border p-2 text-[13px]">
             {parsed.pairs.slice(0, 5).map(([f, b], i) => (
               <li key={i} className="grid grid-cols-2 gap-3" dir="auto">
                 <span className="truncate text-text-primary">{f}</span>
@@ -240,7 +240,7 @@ function ImportExport({ t, c, data, deck, onDeck }: { t: Record<string, string>;
             </Button>
           ))}
         </div>
-        <p className="text-[12.5px] leading-5 text-text-tertiary">{t.exportHelp}</p>
+        <p className="text-[13px] leading-5 text-text-tertiary">{t.exportHelp}</p>
       </section>
     </div>
   );

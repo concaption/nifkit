@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { ArrowRight, Crown } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { Controls, CopyButton, fmt, type ToolProps } from "./kit";
+import { Chip, Controls, CopyButton, fmt, type ToolProps } from "./kit";
 import { PlayersBox, PromptCard, lines, parsePlayers, useDeck } from "./_party-sc/deck";
 
 const CATS = ["all", "friends", "family", "work", "party", "funny"] as const;
@@ -58,23 +58,19 @@ export default function MostLikelyTo({ t, c }: ToolProps) {
           <div className="mb-2 text-sm font-medium text-text-primary">{t.vote}</div>
           <div className="flex flex-wrap gap-2" aria-live="polite">
             {names.map((n) => (
-              <button
+              <Chip
                 key={n}
-                type="button"
                 onClick={() => setRound((r) => ({ ...r, [n]: (r[n] ?? 0) + 1 }))}
                 onContextMenu={(e) => {
                   e.preventDefault();
                   setRound((r) => ({ ...r, [n]: Math.max(0, (r[n] ?? 0) - 1) }));
                 }}
-                className={cn(
-                  "inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm shadow-xs transition-colors focus-visible:shadow-focus focus-visible:outline-none touch:min-h-11",
-                  round[n] && round[n] === top ? "border-brand-primary bg-brand-primary-light/50 text-text-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover",
-                )}
+                className={cn("touch:min-h-11", round[n] && round[n] === top && "border-brand-primary/40 bg-brand-primary/10 text-brand-primary-ink dark:text-brand-primary")}
                 aria-label={fmt(t.voteFor, { n, v: round[n] ?? 0 })}
               >
                 <span dir="auto">{n}</span>
                 {round[n] ? <span className="rounded-md bg-surface-section px-1.5 text-xs tabular-nums text-text-primary">{round[n]}</span> : null}
-              </button>
+              </Chip>
             ))}
           </div>
           <p className="mt-2 text-xs text-text-tertiary">{t.voteHint}</p>

@@ -25,7 +25,7 @@ function View({ src, type, severity, t, onSave }: { src: HTMLCanvasElement; type
     return () => clearTimeout(id);
   }, [src, type, severity]);
   return (
-    <figure className="min-w-0 rounded-2xl border border-border bg-surface-card p-3 shadow-xs">
+    <figure className="min-w-0 panel p-3">
       <figcaption className="mb-2 flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="text-sm font-medium text-text-primary">{t[type]}</div>

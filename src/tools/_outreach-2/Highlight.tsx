@@ -17,10 +17,10 @@ const MARK: Record<string, string> = {
 
 export function Highlighted({ text, hits, catLabel }: { text: string; hits: SpamHit[]; catLabel: (c: SpamCat) => string }) {
   return (
-    <div className="max-h-[28rem] overflow-auto whitespace-pre-wrap break-words rounded-xl border border-border bg-surface-section p-3 text-sm leading-6 text-text-primary" dir="auto">
+    <div className="subpanel max-h-[28rem] overflow-auto whitespace-pre-wrap break-words text-sm leading-6 text-text-primary" dir="auto">
       {segments(text, hits).map((s, i) =>
         s.hit ? (
-          <mark key={i} className={cn("rounded px-0.5", MARK[CAT_TONE[s.hit.cat]])} title={`${catLabel(s.hit.cat)}${s.hit.alt ? ` -> ${s.hit.alt}` : ""}`}>
+          <mark key={i} className={cn("rounded-sm px-0.5", MARK[CAT_TONE[s.hit.cat]])} title={`${catLabel(s.hit.cat)}${s.hit.alt ? ` -> ${s.hit.alt}` : ""}`}>
             {s.s}
           </mark>
         ) : (
@@ -46,7 +46,7 @@ export function Meter({ value, label, sub, good = true }: { value: number; label
         <span className="text-sm font-medium text-text-secondary">{label}</span>
         <span className="text-3xl font-semibold tabular-nums text-text-primary">{Math.round(v)}</span>
       </div>
-      <div className="h-2 w-full overflow-hidden rounded-full bg-surface-section" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v)}>
+      <div className="h-2 w-full overflow-hidden rounded-full bg-surface-muted" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v)}>
         <div className={cn("h-full rounded-full transition-[width] duration-300", tone)} style={{ width: `${v}%` }} />
       </div>
       {sub && <p className="text-sm text-text-secondary">{sub}</p>}

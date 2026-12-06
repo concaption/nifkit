@@ -4,14 +4,15 @@
 // custom scale. Semesters of courses by letter or by marks, cumulative CGPA (with a previous CGPA),
 // a planner for the GPA needed next term, and CGPA to percentage. Saved on this device.
 import { useEffect, useMemo, useState } from "react";
-import { Plus, Trash2 } from "@/components/icons";
+import { Plus, Trash2, X } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
+import { Checkbox } from "@/components/ui/Checkbox";
 import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { CopyButton, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { CopyButton, DataTable, Disclosure, ErrorText, Segmented, SettingsCard, SettingsGroup, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
-import { Group, SettingsPanel, Toggle } from "./_pdf-3/ui";
+import { Toggle } from "./_pdf-3/ui";
 import { SCALES, defaultScale, gradeByLetter, gradeFromMarks, letterFor, scaleOf, type Grade, type Scale } from "./_gpa/scales";
 
 type Course = { id: number; name: string; credits: string; grade: string; marks: string; level: "std" | "honors" | "ap"; fourth: boolean };
@@ -162,7 +163,7 @@ export default function GpaCalculator({ t, c }: ToolProps) {
             <div>
               <div className="text-sm text-text-secondary">{scale.ssc ? t.gpa : scale.lowerBetter ? t.gwa : t.cgpa}</div>
               <div className="text-5xl font-bold tabular-nums text-brand-primary">
-                {shown !== null ? f(shown) : "-"}
+                {shown !== null ? f(shown) : <span className="text-text-muted">-</span>}
                 {!scale.lowerBetter && <span className="ms-1.5 text-xl font-semibold text-text-tertiary">/ {f(maxP)}</span>}
               </div>
               {scale.lowerBetter && <div className="text-xs text-text-tertiary">{t.lowerBetter}</div>}
@@ -213,14 +214,14 @@ export default function GpaCalculator({ t, c }: ToolProps) {
                   {scale.ssc ? t.gpa : scale.lowerBetter ? t.gwa : t.termGpa} <b className="text-lg text-text-primary">{r.gpa !== null ? f(r.gpa) : "-"}</b>
                 </span>
                 {data.terms.length > 1 && (
-                  <IconButton label={t.removeTerm} size="sm" onClick={() => update((d) => ({ ...d, terms: d.terms.filter((x) => x.id !== tm.id) }))}>
-                    <Trash2 size={15} />
+                  <IconButton label={t.removeTerm} onClick={() => update((d) => ({ ...d, terms: d.terms.filter((x) => x.id !== tm.id) }))}>
+                    <Trash2 aria-hidden="true" />
                   </IconButton>
                 )}
               </div>
-              {r.failed && <p className="text-sm text-semantic-error">{t.sscFail}</p>}
+              {r.failed && <ErrorText className="mt-0" msg={t.sscFail} />}
               <div className="space-y-2">
-                <div className="hidden grid-cols-[minmax(0,1fr)_5.5rem_8rem_2rem] gap-2 px-1 text-xs text-text-tertiary sm:grid">
+                <div className="hidden grid-cols-[minmax(0,1fr)_5.5rem_8rem_2.625rem] gap-2 px-1 text-xs text-text-tertiary sm:grid">
                   <span>{scale.ssc ? t.subject : t.course}</span>
                   <span>{scale.ssc ? "" : t.credits}</span>
                   <span>{s.mode === "marks" ? t.marks : t.grade}</span>
@@ -230,17 +231,17 @@ export default function GpaCalculator({ t, c }: ToolProps) {
                   const p = points(co, scale, s.mode, s.weighted);
                   const markGrade = s.mode === "marks" && Number.isFinite(num(co.marks)) ? gradeFromMarks(scale, num(co.marks)).g : null;
                   return (
-                    <div key={co.id} className="grid grid-cols-[minmax(0,1fr)_5.5rem_8rem_2rem] items-center gap-2 max-sm:grid-cols-[minmax(0,1fr)_4.5rem_6.5rem_2rem]">
+                    <div key={co.id} className="grid grid-cols-[minmax(0,1fr)_5.5rem_8rem_2.625rem] items-center gap-2 max-sm:grid-cols-[minmax(0,1fr)_4.5rem_6.5rem_2.625rem]">
                       <input
                         value={co.name}
                         placeholder={fmt(scale.ssc ? t.subjectN : t.courseN, { n: ci + 1 })}
                         onChange={(e) => setCourse(tm.id, co.id, { name: e.target.value })}
                         aria-label={t.course}
-                        className="h-10 min-w-0 rounded-lg border border-border bg-surface-card px-3 text-sm text-text-primary outline-none focus:border-brand-primary"
+                        className="field min-w-0 px-3"
                       />
                       {scale.ssc ? (
-                        <label className="flex h-10 items-center justify-center gap-1 text-xs text-text-secondary" title={t.fourthHint}>
-                          <input type="checkbox" className="accent-[var(--color-brand-primary)]" checked={co.fourth} onChange={(e) => setCourse(tm.id, co.id, { fourth: e.target.checked })} />
+                        <label className="flex h-[42px] cursor-pointer items-center justify-center gap-1.5 text-xs text-text-secondary" title={t.fourthHint}>
+                          <Checkbox wrapper="span" checked={co.fourth} onChange={(v) => setCourse(tm.id, co.id, { fourth: v })} />
                           {t.fourth}
                         </label>
                       ) : (
@@ -249,7 +250,7 @@ export default function GpaCalculator({ t, c }: ToolProps) {
                           value={co.credits}
                           onChange={(e) => setCourse(tm.id, co.id, { credits: e.target.value })}
                           aria-label={t.credits}
-                          className="h-10 min-w-0 rounded-lg border border-border bg-surface-card px-3 text-center text-sm tabular-nums text-text-primary outline-none focus:border-brand-primary"
+                          className="field min-w-0 px-3 text-center tabular-nums"
                         />
                       )}
                       {s.mode === "marks" ? (
@@ -260,15 +261,15 @@ export default function GpaCalculator({ t, c }: ToolProps) {
                             placeholder="%"
                             onChange={(e) => setCourse(tm.id, co.id, { marks: e.target.value })}
                             aria-label={t.marks}
-                            className="h-10 w-full rounded-lg border border-border bg-surface-card ps-3 pe-12 text-sm tabular-nums text-text-primary outline-none focus:border-brand-primary"
+                            className="field ps-3 pe-12 tabular-nums"
                           />
-                          {markGrade && <span className="pointer-events-none absolute end-2 top-1/2 -translate-y-1/2 rounded bg-surface-section px-1.5 text-xs font-semibold text-text-secondary">{markGrade}</span>}
+                          {markGrade && <span className="pointer-events-none absolute end-2 top-1/2 -translate-y-1/2 rounded-md bg-surface-section px-1.5 text-xs font-semibold text-text-secondary">{markGrade}</span>}
                         </div>
                       ) : (
-                        <Select size="sm" aria-label={t.grade} value={co.grade} placeholder={t.pick} onChange={(v) => setCourse(tm.id, co.id, { grade: v })} options={scale.grades.map((g) => ({ value: g.g, label: g.g, description: String(g.p) }))} panelMinWidth={150} />
+                        <Select aria-label={t.grade} value={co.grade} placeholder={t.pick} onChange={(v) => setCourse(tm.id, co.id, { grade: v })} options={scale.grades.map((g) => ({ value: g.g, label: g.g, description: String(g.p) }))} panelMinWidth={150} />
                       )}
-                      <IconButton label={t.removeCourse} size="sm" onClick={() => update((d) => ({ ...d, terms: d.terms.map((x) => (x.id === tm.id ? { ...x, courses: x.courses.filter((y) => y.id !== co.id) } : x)) }))}>
-                        <Trash2 size={14} />
+                      <IconButton label={t.removeCourse} size="lg" onClick={() => update((d) => ({ ...d, terms: d.terms.map((x) => (x.id === tm.id ? { ...x, courses: x.courses.filter((y) => y.id !== co.id) } : x)) }))}>
+                        <Trash2 aria-hidden="true" />
                       </IconButton>
                       {scale.weighted && s.weighted && (
                         <div className="col-span-4 -mt-1 flex items-center gap-2 ps-1">
@@ -298,7 +299,7 @@ export default function GpaCalculator({ t, c }: ToolProps) {
         })}
         <div className="flex flex-wrap gap-2">
           <Button type="button" variant="secondary" className="gap-1.5" onClick={() => update((d) => ({ ...d, terms: [...d.terms, newTerm(scale, 4)] }))}>
-            <Plus size={16} aria-hidden="true" />
+            <Plus size={15} aria-hidden="true" />
             {scale.ssc ? t.addExam : t.addTerm}
           </Button>
           <Button
@@ -340,32 +341,26 @@ export default function GpaCalculator({ t, c }: ToolProps) {
           </div>
         )}
 
-        <details className="panel text-sm">
-          <summary className="cursor-pointer font-semibold text-text-primary">{fmt(t.scaleTable, { scale: scaleName(scaleId) })}</summary>
-          <table className="mt-3 w-full tabular-nums">
-            <thead>
-              <tr className="text-xs text-text-tertiary">
-                <th className="py-1 text-start font-medium">{t.grade}</th>
-                <th className="py-1 text-start font-medium">{t.pointsCol}</th>
-                <th className="py-1 text-start font-medium">{t.marksCol}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {scale.grades.map((g, i) => (
-                <tr key={g.g} className="border-t border-border">
-                  <td className="py-1.5 font-semibold text-text-primary">{g.g}</td>
-                  <td className="py-1.5 text-text-secondary">{g.p}</td>
-                  <td className="py-1.5 text-text-secondary">{i === 0 ? `${g.min}+` : `${g.min} - ${scale.grades[i - 1].min - 1}`}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="mt-2 text-xs text-text-tertiary">{t.scaleNote}</p>
-        </details>
+        <Disclosure summary={fmt(t.scaleTable, { scale: scaleName(scaleId) })} className="rounded-2xl shadow-card" bodyClassName="space-y-2 p-0 pb-3">
+          <DataTable
+            framed={false}
+            dense
+            maxHeight={null}
+            caption={fmt(t.scaleTable, { scale: scaleName(scaleId) })}
+            columns={[
+              { key: "g", header: t.grade, className: "font-semibold" },
+              { key: "p", header: t.pointsCol, numeric: true, align: "start" },
+              { key: "m", header: t.marksCol, numeric: true, align: "start" },
+            ]}
+            rows={scale.grades.map((g, i) => ({ g: g.g, p: g.p, m: i === 0 ? `${g.min}+` : `${g.min} - ${scale.grades[i - 1].min - 1}` }))}
+            rowKey={(r) => String(r.g)}
+          />
+          <p className="px-4 text-xs text-text-tertiary">{t.scaleNote}</p>
+        </Disclosure>
       </div>
 
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
-        <Group title={t.scaleGroup}>
+      <SettingsCard title={t.settings} resetLabel={t.reset} changed={changed} onReset={reset}>
+        <SettingsGroup label={t.scaleGroup}>
           <Select
             label={t.scaleLabel}
             value={s.scale}
@@ -375,7 +370,8 @@ export default function GpaCalculator({ t, c }: ToolProps) {
           <Button
             type="button"
             size="sm"
-            variant="ghost"
+            variant="secondary"
+            className="w-full"
             onClick={() => {
               const base = { ...scaleOf(scaleId === "custom" ? "us" : scaleId), id: "custom" };
               set({ custom: JSON.stringify(base), scale: "custom" });
@@ -384,11 +380,10 @@ export default function GpaCalculator({ t, c }: ToolProps) {
             {t.makeCustom}
           </Button>
           {scaleId === "custom" && custom && <CustomEditor scale={custom} t={t} onChange={(sc) => set({ custom: JSON.stringify(sc) })} />}
-        </Group>
-        <Group title={t.inputGroup}>
-          <div className="space-y-1.5">
-            <span className="label">{t.enterBy}</span>
-            <Segmented
+        </SettingsGroup>
+        <SettingsGroup label={t.inputGroup}>
+          <Segmented
+              showLabel
               label={t.enterBy}
               value={s.mode}
               onChange={(v) => set({ mode: v })}
@@ -397,23 +392,19 @@ export default function GpaCalculator({ t, c }: ToolProps) {
                 { value: "marks", label: t.byMarks },
               ]}
             />
-          </div>
           {scale.weighted && <Toggle label={t.weighted} hint={t.weightedHint} v={s.weighted} set={(v) => set({ weighted: v })} />}
-          <div className="space-y-1.5">
-            <span className="label">{t.decimals}</span>
-            <Segmented label={t.decimals} value={s.decimals} onChange={(v) => set({ decimals: v })} options={["1", "2", "3"].map((v) => ({ value: v, label: v }))} />
-          </div>
-        </Group>
-      </SettingsPanel>
+          <Segmented showLabel label={t.decimals} value={s.decimals} onChange={(v) => set({ decimals: v })} options={["1", "2", "3"].map((v) => ({ value: v, label: v }))} />
+        </SettingsGroup>
+      </SettingsCard>
     </div>
   );
 }
 
 function Field({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
-    <label className="space-y-1">
+    <label className="block min-w-0">
       <span className="label">{label}</span>
-      <input inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} className="h-10 w-full rounded-lg border border-border bg-surface-card px-3 text-sm tabular-nums text-text-primary outline-none focus:border-brand-primary" />
+      <input inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} className="field px-3 tabular-nums" />
     </label>
   );
 }
@@ -421,35 +412,36 @@ function Field({ label, value, onChange }: { label: string; value: string; onCha
 /** Edit a custom scale: grade label, points and lowest mark, one row each. */
 function CustomEditor({ scale, t, onChange }: { scale: Scale; t: Record<string, string>; onChange: (s: Scale) => void }) {
   const setRow = (i: number, patch: Partial<Grade>) => onChange({ ...scale, grades: scale.grades.map((g, k) => (k === i ? { ...g, ...patch } : g)) });
-  const cell = "h-8 w-full min-w-0 rounded-md border border-border bg-surface-card px-2 text-xs tabular-nums text-text-primary outline-none focus:border-brand-primary";
+  const cell = "h-8 w-full min-w-0 rounded-lg border border-border bg-surface-card px-2 text-[13px] tabular-nums text-text-primary shadow-xs outline-none hover:border-border-hover focus:border-brand-primary focus:shadow-focus touch:h-10";
   return (
     <div className="space-y-2">
-      <div className="grid grid-cols-[1fr_1fr_1fr_1.5rem] gap-1.5 text-[11px] text-text-tertiary">
+      <div className="grid grid-cols-[1fr_1fr_1fr_1.75rem] gap-1.5 text-xs text-text-tertiary">
         <span>{t.grade}</span>
         <span>{t.pointsCol}</span>
         <span>{t.minMark}</span>
         <span />
       </div>
       {scale.grades.map((g, i) => (
-        <div key={i} className="grid grid-cols-[1fr_1fr_1fr_1.5rem] items-center gap-1.5">
+        <div key={i} className="grid grid-cols-[1fr_1fr_1fr_1.75rem] items-center gap-1.5">
           <input className={cell} value={g.g} aria-label={t.grade} onChange={(e) => setRow(i, { g: e.target.value })} />
           <input className={cell} inputMode="decimal" value={g.p} aria-label={t.pointsCol} onChange={(e) => setRow(i, { p: num(e.target.value) || 0 })} />
           <input className={cell} inputMode="decimal" value={g.min} aria-label={t.minMark} onChange={(e) => setRow(i, { min: num(e.target.value) || 0 })} />
-          <button type="button" aria-label={t.removeCourse} className="text-text-tertiary hover:text-semantic-error" onClick={() => onChange({ ...scale, grades: scale.grades.filter((_, k) => k !== i) })}>
-            ×
-          </button>
+          <IconButton label={t.removeCourse} size="sm" onClick={() => onChange({ ...scale, grades: scale.grades.filter((_, k) => k !== i) })}>
+            <X aria-hidden="true" />
+          </IconButton>
         </div>
       ))}
-      <Button type="button" size="sm" variant="ghost" onClick={() => onChange({ ...scale, grades: [...scale.grades, { g: "", p: 0, min: 0 }] })}>
+      <Button type="button" size="sm" variant="ghost" className="gap-1.5" onClick={() => onChange({ ...scale, grades: [...scale.grades, { g: "", p: 0, min: 0 }] })}>
+        <Plus size={15} aria-hidden="true" />
         {t.addRow}
       </Button>
       <div className="grid grid-cols-2 gap-2">
-        <label className="space-y-1">
-          <span className="text-[11px] text-text-tertiary">{t.maxPoints}</span>
+        <label className="block space-y-1">
+          <span className="block text-xs text-text-tertiary">{t.maxPoints}</span>
           <input className={cell} inputMode="decimal" value={scale.max} onChange={(e) => onChange({ ...scale, max: num(e.target.value) || 4 })} />
         </label>
-        <label className="flex items-end gap-1.5 pb-1.5 text-[11px] text-text-secondary">
-          <input type="checkbox" className="accent-[var(--color-brand-primary)]" checked={!!scale.lowerBetter} onChange={(e) => onChange({ ...scale, lowerBetter: e.target.checked })} />
+        <label className="flex cursor-pointer items-end gap-2 pb-1.5 text-xs text-text-secondary">
+          <Checkbox wrapper="span" checked={!!scale.lowerBetter} onChange={(v) => onChange({ ...scale, lowerBetter: v })} />
           {t.lowerBetter}
         </label>
       </div>

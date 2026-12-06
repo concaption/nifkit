@@ -5,7 +5,7 @@ import { Diagram } from "./eng-plot";
 import { Controls, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { fmtNum, parseNum } from "./_eng-systems/num";
 import { C0, patch, yagi } from "./_eng-systems/comms";
-import { Headline, Note, Qty, Table, U, Working, qv, statFit } from "./_eng-systems/ui";
+import { Headline, Note, Qty, Table, U, Working, qv } from "./_eng-systems/ui";
 import { Txt } from "./_eng-systems/draw";
 
 type Ant = "dipole" | "monopole" | "patch" | "yagi";
@@ -83,7 +83,7 @@ export default function AntennaCalc({ t, c }: ToolProps) {
       {res && head ? (
         <>
           <Headline label={head.label} value={head.value} sub={head.sub} copy={head.copy} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.lambda} value={fmtLen(lambda)} hint="λ = c / f" />
             <Stat label="λ/2" value={fmtLen(lambda / 2)} />
             <Stat label="λ/4" value={fmtLen(lambda / 4)} />

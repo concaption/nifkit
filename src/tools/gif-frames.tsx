@@ -148,7 +148,7 @@ export default function GifFrames({ t, c }: ToolProps) {
           </Controls>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {picked.slice(0, 600).map(({ f, i }) => (
-              <li key={i} className="rounded-2xl border border-border bg-surface-card p-2 shadow-xs">
+              <li key={i} className="panel p-2">
                 <Thumb cv={f.cv} />
                 <div className="mt-2 flex items-center justify-between gap-2 text-xs text-text-secondary tabular-nums">
                   <span>

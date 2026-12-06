@@ -1,13 +1,13 @@
 "use client";
 // Small UI pieces shared by the creator pack.
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Segmented as FxSegmented } from "@/components/ui/Segmented";
 import { Slider } from "@/components/ui/Slider";
 import { Check as CheckIcon, Copy, Download, ImagePlus, Trash2 } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { download, ErrorText, type Common } from "../kit";
+import { ColorField, download, ErrorText, type Common } from "../kit";
 
 /** Segmented control with its label visible; scrolls inside its own box on narrow screens. */
 export function LSeg<T extends string>({ label, value, options, onChange, className }: { label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; className?: string }) {
@@ -33,17 +33,9 @@ export function Sl({ label, v, set, min, max, step = 1, unit = "", className }: 
   );
 }
 
-/** Colour swatch with label. */
+/** Colour swatch with label (kit ColorField, swatch only). */
 export function ColorPick({ label, value, onChange, className }: { label: string; value: string; onChange: (v: string) => void; className?: string }) {
-  const id = useId();
-  return (
-    <div className={cn("min-w-0", className)}>
-      <label className="label" htmlFor={id}>
-        {label}
-      </label>
-      <input id={id} type="color" className="color-input w-14" value={value} onChange={(e) => onChange(e.target.value)} />
-    </div>
-  );
+  return <ColorField label={label} value={value} onChange={onChange} className={className} hideHex />;
 }
 
 /** Load an image (also SVG) from a File into an HTMLImageElement. The object URL stays alive while the image is used. */
@@ -107,7 +99,7 @@ export function ImagePick({ label, img, onPick, onClear, change, remove, error, 
           }}
         />
       </div>
-      {bad && <p role="alert" className="mt-1 text-xs text-semantic-error">{error}</p>}
+      {bad && <ErrorText msg={error} className="mt-1 text-xs" />}
     </div>
   );
 }

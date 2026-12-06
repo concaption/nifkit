@@ -5,7 +5,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Plus, Trash2 } from "@/components/icons";
 import { Controls, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { nf, parseNum, plain, toCsv } from "./_finance/num";
-import { DataTable, Headline, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, Num } from "./_finance/ui";
 import { sharesForTarget } from "./_finance-2/calc";
 import { CurrencySelect, Note, currencySymbol, useCurrency } from "./_finance-2/money";
 
@@ -64,7 +64,7 @@ export default function StockAverageCalculator({ t, c }: ToolProps) {
       {r ? (
         <>
           <Headline label={t.avg} value={cur.m(r.avg)} sub={fmt(t.avgSub, { s: nf(r.shares, 6), v: cur.m(r.cost) })} copy={plain(r.avg)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.shares} value={nf(r.shares, 6)} />
             <Stat label={t.invested} value={cur.m(r.cost)} hint={t.investedHint} />
             <Stat label={t.value} value={cur.m(r.value)} />

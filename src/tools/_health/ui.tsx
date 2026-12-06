@@ -3,7 +3,7 @@
 // and shown in the unit system the user picks.
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { Field, Segmented, type Common, CopyButton } from "../kit";
+import { CopyButton, DataTable, Field, ResultHero, Segmented, type Common } from "../kit";
 
 export type Units = "metric" | "imperial";
 export type Sex = "male" | "female";
@@ -96,7 +96,7 @@ type T = Record<string, string>;
 export function UnitsField({ t, units, setUnits }: { t: T; units: Units; setUnits: (u: Units) => void }) {
   return (
     <Field label={t.units} className="w-full sm:w-auto">
-      <Segmented
+      <Segmented size="field"
         value={units}
         onChange={setUnits}
         label={t.units}
@@ -112,7 +112,7 @@ export function UnitsField({ t, units, setUnits }: { t: T; units: Units; setUnit
 export function SexField({ t, sex, setSex }: { t: T; sex: Sex; setSex: (s: Sex) => void }) {
   return (
     <Field label={t.sex} className="w-full sm:w-auto">
-      <Segmented
+      <Segmented size="field"
         value={sex}
         onChange={setSex}
         label={t.sex}
@@ -176,20 +176,9 @@ export function nf(x: number, max = 1, min = 0) {
   return x.toLocaleString(undefined, { maximumFractionDigits: max, minimumFractionDigits: Math.min(min, max) });
 }
 
-/** The headline answer: label, big value, sub line, optional copy. */
+/** The headline answer: label, big value, optional sub line and copy. Kit ResultHero. */
 export function Headline({ label, value, sub, copy, c }: { label: ReactNode; value: ReactNode; sub?: ReactNode; copy?: string; c?: Common }) {
-  return (
-    <div className="panel flex flex-wrap items-start justify-between gap-3 border-brand-primary/30 bg-brand-primary-light/30" aria-live="polite">
-      <div className="min-w-0">
-        <div className="text-sm text-text-secondary">{label}</div>
-        <div className="mt-1 break-words text-[30px] font-semibold leading-9 tracking-tight text-text-primary tabular-nums" dir="ltr">
-          {value}
-        </div>
-        {sub != null && <div className="mt-1 text-sm text-text-secondary">{sub}</div>}
-      </div>
-      {copy != null && c && <CopyButton text={copy} c={c} />}
-    </div>
-  );
+  return <ResultHero live label={label} value={value} sub={sub} action={copy != null && c ? <CopyButton text={copy} c={c} /> : undefined} />;
 }
 
 /** Names the formula used, with the equation in monospace. */
@@ -198,7 +187,7 @@ export function FormulaNote({ title, lines }: { title: string; lines: string[] }
     <div className="panel space-y-1.5 text-sm">
       <p className="font-medium text-text-primary">{title}</p>
       {lines.map((l, i) => (
-        <p key={i} className="overflow-x-auto whitespace-pre-wrap font-mono text-[12.5px] leading-5 text-text-secondary" dir="ltr">
+        <p key={i} className="overflow-x-auto whitespace-pre-wrap font-mono text-[13px] leading-5 text-text-secondary" dir="ltr">
           {l}
         </p>
       ))}
@@ -211,36 +200,16 @@ export function Disclaimer({ t }: { t: T }) {
   return <p className="text-sm text-text-tertiary">{t.disclaimer}</p>;
 }
 
-/** Simple table; first column start-aligned, others end-aligned. `hl` highlights a row index. */
+/** Simple table; first column start-aligned, others end-aligned. `hl` highlights a row index. Kit DataTable. */
 export function Table({ head, rows, hl, caption }: { head: ReactNode[]; rows: ReactNode[][]; hl?: number; caption?: ReactNode }) {
   return (
-    <div className="panel p-0">
-      {caption != null && <div className="border-b border-border px-4 py-3 text-sm font-medium text-text-primary">{caption}</div>}
-      <div className="max-h-[28rem] overflow-auto">
-        <table className="w-full text-sm tabular-nums">
-          <thead className="sticky top-0 bg-surface-section text-text-secondary">
-            <tr>
-              {head.map((h, i) => (
-                <th key={i} scope="col" className={cn("whitespace-nowrap px-4 py-2 font-medium", i === 0 ? "text-start" : "text-end")}>
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r, i) => (
-              <tr key={i} className={cn("border-t border-border", i === hl && "bg-brand-primary-light font-medium")}>
-                {r.map((v, j) => (
-                  <td key={j} className={cn("px-4 py-1.5 text-text-primary", j === 0 ? "text-start" : "whitespace-nowrap text-end")}>
-                    {v}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
+    <DataTable
+      title={caption ?? undefined}
+      maxHeight="28rem"
+      columns={head.map((h, i) => (i === 0 ? { header: h, wrap: true } : { header: h, numeric: true }))}
+      rows={rows}
+      rowClassName={(_, i) => (i === hl ? "bg-brand-primary-light font-medium" : undefined)}
+    />
   );
 }
 

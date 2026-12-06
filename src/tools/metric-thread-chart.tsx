@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { NumberField } from "@/components/ui/NumberField";
-import { CopyButton, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { CopyButton, DataTable as KitTable, Segmented, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { DataTable, tableStrings, type Col, type Row } from "./_eng-reference/DataTable";
 import { BOLT_CLASSES, CLEARANCE, THREADS, threadDims } from "./_eng-reference/threads";
 
@@ -85,37 +85,26 @@ export default function MetricThreadChart({ t, c }: ToolProps) {
               <Stat label={`${t.minorInt} D₁`} value={<span dir="ltr">{f3(k.D1)} mm</span>} />
               <Stat label={t.tpi} value={<span dir="ltr">{k.tpi.toFixed(2)}</span>} />
             </Stats>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <caption className="mb-2 text-start text-sm font-medium text-text-primary">{t.loads}</caption>
-                <thead>
-                  <tr className="border-b border-border text-text-secondary">
-                    <th className="px-3 py-1.5 text-start font-medium">{t.propertyClass}</th>
-                    <th className="px-3 py-1.5 text-end font-medium">{t.proofStress}</th>
-                    <th className="px-3 py-1.5 text-end font-medium">{t.proofLoad}</th>
-                    <th className="px-3 py-1.5 text-end font-medium">{t.minTensile}</th>
-                    <th className="px-3 py-1.5 text-end font-medium">{t.minBreaking}</th>
-                  </tr>
-                </thead>
-                <tbody dir="ltr">
-                  {BOLT_CLASSES.map((b) => (
-                    <tr key={b.cls} className="border-b border-border last:border-0">
-                      <td className="px-3 py-1.5 text-start font-medium">{b.cls}</td>
-                      <td className="px-3 py-1.5 text-end tabular-nums">{b.sp[big]} MPa</td>
-                      <td className="px-3 py-1.5 text-end tabular-nums">{((b.sp[big] * k.As) / 1000).toFixed(1)} kN</td>
-                      <td className="px-3 py-1.5 text-end tabular-nums">{b.rm[big]} MPa</td>
-                      <td className="px-3 py-1.5 text-end tabular-nums">{((b.rm[big] * k.As) / 1000).toFixed(1)} kN</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <KitTable
+              title={t.loads}
+              maxHeight={null}
+              rowHeader
+              columns={[
+                { header: t.propertyClass, mono: true, align: "start", render: (b: (typeof BOLT_CLASSES)[number]) => b.cls },
+                { header: t.proofStress, numeric: true, render: (b: (typeof BOLT_CLASSES)[number]) => `${b.sp[big]} MPa` },
+                { header: t.proofLoad, numeric: true, render: (b: (typeof BOLT_CLASSES)[number]) => `${((b.sp[big] * k.As) / 1000).toFixed(1)} kN` },
+                { header: t.minTensile, numeric: true, render: (b: (typeof BOLT_CLASSES)[number]) => `${b.rm[big]} MPa` },
+                { header: t.minBreaking, numeric: true, render: (b: (typeof BOLT_CLASSES)[number]) => `${((b.rm[big] * k.As) / 1000).toFixed(1)} kN` },
+              ]}
+              rows={BOLT_CLASSES}
+              rowKey={(b) => b.cls}
+            />
             <div className="flex justify-end">
               <CopyButton text={summary} c={c} />
             </div>
           </>
         ) : (
-          <p className="text-sm text-semantic-error">{t.badInput}</p>
+          <ErrorText variant="panel" msg={t.badInput} />
         )}
       </div>
 

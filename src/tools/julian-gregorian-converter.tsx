@@ -7,7 +7,7 @@ import { ArrowLeftRight, History } from "@/components/icons";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { CopyButton, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { CopyButton, Segmented, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { gregMonthName } from "./_faith/calendar-system";
 import { dayFromJdn, gregorianToJdn, jdnToGregorian, jdnToJulian, jdnToRevisedJulian, julianToJdn, monthLength, type YMD } from "./_faith/computus";
@@ -71,7 +71,7 @@ export default function JulianGregorianConverter({ t, c }: ToolProps) {
       </section>
 
       {jdn === null ? (
-        <p className="panel text-sm text-semantic-error">{t.badDate}</p>
+        <ErrorText variant="panel" msg={t.badDate} />
       ) : (
         <Result t={t} c={c} lang={lang} jdn={jdn} dir={dir} label={label} />
       )}

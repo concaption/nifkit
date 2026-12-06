@@ -26,7 +26,7 @@ export default function DogAgeCalculator({ t, c }: ToolProps) {
         <Num label={t.years} value={years} onChange={setYears} className="w-[calc(50%-0.5rem)] sm:w-28" />
         <Num label={t.months} value={months} onChange={setMonths} className="w-[calc(50%-0.5rem)] sm:w-28" />
         <Field label={t.size}>
-          <Segmented value={size} onChange={setSize} label={t.size} options={SIZES.map((s) => ({ value: s, label: t[s] }))} />
+          <Segmented size="field" value={size} onChange={setSize} label={t.size} options={SIZES.map((s) => ({ value: s, label: t[s] }))} />
         </Field>
       </Controls>
       <p className="text-xs text-text-tertiary">{t[`${size}Hint`]}</p>
@@ -40,10 +40,10 @@ export default function DogAgeCalculator({ t, c }: ToolProps) {
           </Stats>
           <div className="panel space-y-1 text-sm text-text-secondary">
             <p className="font-medium text-text-primary">{t.working}</p>
-            <p dir="ltr" className="font-mono text-[12.5px]">
+            <p dir="ltr" className="font-mono text-[13px]">
               {age <= 1 ? `15 x ${age.toFixed(2)}` : age <= 2 ? `15 + 9 x ${(age - 1).toFixed(2)}` : `24 + ${{ small: 4, medium: 5, large: 6, giant: 7 }[size]} x ${(age - 2).toFixed(2)}`} = {human.toFixed(1)}
             </p>
-            <p dir="ltr" className="font-mono text-[12.5px]">
+            <p dir="ltr" className="font-mono text-[13px]">
               16 x ln({age.toFixed(2)}) + 31 = {epi.toFixed(1)}
             </p>
           </div>

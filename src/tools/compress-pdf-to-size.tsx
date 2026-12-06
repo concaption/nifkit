@@ -5,8 +5,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check as CheckIcon, Info } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
-import { cn } from "@/lib/utils";
-import { ErrorText, FileResult, Segmented, baseName, fmt, formatBytes, type ToolProps } from "./kit";
+import { Spinner } from "@/components/ui/Spinner";
+import { Disclosure, Chip, ErrorText, FileResult, ProgressBar, Segmented, baseName, fmt, formatBytes, type ToolProps } from "./kit";
 import { openPdfjs, pdfBlob, renderPageWidth } from "./_pdf/core";
 import { PdfInput, usePdfFile } from "./_pdf/PdfFile";
 import { pdfSample } from "./_pdf/sample";
@@ -118,15 +118,9 @@ export default function CompressPdfToSize({ t, c }: ToolProps) {
                 {PRESETS.map((p) => {
                   const on = s.value === p.v && s.unit === p.u;
                   return (
-                    <button
-                      key={`${p.v}${p.u}`}
-                      type="button"
-                      aria-pressed={on}
-                      onClick={() => set({ value: p.v, unit: p.u })}
-                      className={cn("h-10 rounded-xl border px-4 text-sm font-semibold tabular-nums transition-colors", on ? "border-brand-primary bg-brand-primary-light text-brand-primary-ink" : "border-border bg-surface-card text-text-primary hover:border-border-hover")}
-                    >
+                    <Chip key={`${p.v}${p.u}`} active={on} onClick={() => set({ value: p.v, unit: p.u })} className="font-semibold tabular-nums">
                       {label(p.v, p.u)}
-                    </button>
+                    </Chip>
                   );
                 })}
               </div>
@@ -139,11 +133,12 @@ export default function CompressPdfToSize({ t, c }: ToolProps) {
                     onChange={(e) => setDraft(e.target.value)}
                     onBlur={applyDraft}
                     onKeyDown={(e) => e.key === "Enter" && applyDraft()}
-                    className="h-10 w-28 rounded-xl border border-border bg-surface-card px-3 text-sm tabular-nums text-text-primary outline-none focus:border-brand-primary"
+                    className="field w-28 tabular-nums"
                   />
                 </label>
                 <Segmented
                   label={t.unit}
+                  size="field"
                   value={s.unit}
                   onChange={(u) => set({ unit: u })}
                   options={[
@@ -157,7 +152,7 @@ export default function CompressPdfToSize({ t, c }: ToolProps) {
 
             {busy && (
               <div className="panel flex items-center gap-3 text-sm text-text-secondary" aria-live="polite">
-                <span className="h-4 w-4 animate-spin rounded-full border-2 border-brand-primary border-t-transparent" aria-hidden="true" />
+                <Spinner size="sm" label={busy} />
                 {busy}
               </div>
             )}
@@ -181,9 +176,7 @@ export default function CompressPdfToSize({ t, c }: ToolProps) {
                     <span className="font-semibold text-text-primary">{formatBytes(size)}</span>
                     <span className="text-text-tertiary">{fmt(t.ofLimit, { limit: label(s.value, s.unit) })}</span>
                   </div>
-                  <div className="h-2.5 overflow-hidden rounded-full bg-surface-section" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
-                    <div className={cn("h-full rounded-full", res.fits ? "bg-semantic-success" : "bg-semantic-warning")} style={{ width: `${pct}%` }} />
-                  </div>
+                  <ProgressBar value={pct} max={100} tone={res.fits ? "success" : "warning"} />
                 </div>
                 <FileResult c={c} blob={blob} filename={`${baseName(pdf.file!.name)}-${label(s.value, s.unit).replace(" ", "").toLowerCase()}.pdf`} before={before} />
                 {res.step.kind === "flatten" && <Note icon={<Info size={16} aria-hidden="true" />}>{t.flattenNote}</Note>}
@@ -209,14 +202,13 @@ export default function CompressPdfToSize({ t, c }: ToolProps) {
                     <figcaption className="text-xs font-medium text-text-secondary">{t.preview}</figcaption>
                     <div className="max-h-[32rem] overflow-auto rounded-xl bg-surface-section p-3">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={preview} alt={t.preview} className="mx-auto w-full max-w-xl bg-white shadow ring-1 ring-black/5" />
+                      <img src={preview} alt={t.preview} className="mx-auto w-full max-w-xl bg-white shadow-card ring-1 ring-black/5" />
                     </div>
                   </figure>
                 )}
                 {res.attempts.length > 1 && (
-                  <details className="text-sm">
-                    <summary className="cursor-pointer text-text-secondary">{fmt(t.howWeGot, { n: res.attempts.length })}</summary>
-                    <ol className="mt-2 space-y-1">
+                  <Disclosure variant="plain" summary={fmt(t.howWeGot, { n: res.attempts.length })}>
+                    <ol className="space-y-1">
                       {res.attempts.map((a, i) => (
                         <li key={i} className="flex justify-between gap-3 border-t border-border pt-1 tabular-nums">
                           <span className="text-text-secondary">{stepText(a.step)}</span>
@@ -224,7 +216,7 @@ export default function CompressPdfToSize({ t, c }: ToolProps) {
                         </li>
                       ))}
                     </ol>
-                  </details>
+                  </Disclosure>
                 )}
               </section>
             )}

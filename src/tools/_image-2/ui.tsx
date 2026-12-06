@@ -2,19 +2,14 @@
 // Small UI pieces shared by the image-2 pack: colour field, colour swatches, preset chips.
 import { useId } from "react";
 import { cn } from "@/lib/utils";
-import { Field } from "../kit";
+import { ChipGroup, ColorField as KitColorField } from "../kit";
 
 /** Every format the pack's tools can open. The kit drop zone turns this into format chips. */
 export const IMG_ACCEPT = "image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp,image/svg+xml";
 
-/** Labelled native colour picker styled with the `color-input` utility. */
+/** Labelled colour swatch (kit ColorField, swatch only). */
 export function ColorField({ label, value, onChange, disabled }: { label: string; value: string; onChange: (v: string) => void; disabled?: boolean }) {
-  const id = useId();
-  return (
-    <Field label={label} htmlFor={id}>
-      <input id={id} type="color" className="color-input w-16" value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)} />
-    </Field>
-  );
+  return <KitColorField label={label} value={value} onChange={onChange} disabled={disabled} hideHex />;
 }
 
 /** A slider wrapper with a sensible min width inside Controls rows. */
@@ -22,35 +17,9 @@ export function Grow({ children, w = "min-w-48" }: { children: React.ReactNode; 
   return <div className={`${w} flex-1`}>{children}</div>;
 }
 
-/** Preset pills (a radio group). Wraps instead of scrolling, so every choice is visible on a phone. */
+/** Preset chips (kit ChipGroup, a radio group). Wraps instead of scrolling, so every choice is visible on a phone. */
 export function Chips<T extends string>({ label, value, options, onChange, className }: { label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; className?: string }) {
-  return (
-    <div className={cn("min-w-0", className)}>
-      <span className="label" aria-hidden="true">
-        {label}
-      </span>
-      <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-1.5">
-        {options.map((o) => {
-          const on = o.value === value;
-          return (
-            <button
-              key={o.value}
-              type="button"
-              role="radio"
-              aria-checked={on}
-              onClick={() => onChange(o.value)}
-              className={cn(
-                "min-h-8 rounded-lg border px-2.5 text-[13px] font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none touch:min-h-10",
-                on ? "border-brand-primary bg-brand-primary-light text-text-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover hover:text-text-primary",
-              )}
-            >
-              {o.label}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
+  return <ChipGroup label={label} showLabel value={value} onChange={onChange} options={options} className={className} />;
 }
 
 /**

@@ -4,7 +4,7 @@
 // traceback lines, numpy/pandas/matplotlib installed on first import, plots shown as images. Code is kept
 // on this device and can be shared as a link (the code travels in the URL hash, never to a server).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Download, Link, Loader2, Play, Square, Trash2, Upload } from "@/components/icons";
+import { Download, Link, Play, Square, Trash2, Upload } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Kbd } from "@/components/ui/Kbd";
@@ -259,12 +259,12 @@ export default function PythonCompiler({ t, c }: ToolProps) {
   const renderErr = (text: string, key: number) => {
     const parts = text.split(/(File "main\.py", line \d+)/g);
     return (
-      <span key={key} className="text-red-600 dark:text-red-400">
+      <span key={key} className="text-semantic-error">
         {parts.map((p, i) => {
           const m = /^File "main\.py", line (\d+)$/.exec(p);
           if (!m) return p;
           return (
-            <button key={i} type="button" onClick={() => goLine(Number(m[1]))} className="rounded underline decoration-dotted underline-offset-2 hover:bg-red-500/10 focus-visible:outline-2 focus-visible:outline-brand-primary">
+            <button key={i} type="button" onClick={() => goLine(Number(m[1]))} className="rounded-sm underline decoration-dotted underline-offset-2 hover:bg-semantic-error/10 focus-visible:outline-2 focus-visible:outline-brand-primary">
               {fmt(t.lineLink, { n: m[1] })}
             </button>
           );
@@ -299,8 +299,8 @@ export default function PythonCompiler({ t, c }: ToolProps) {
               {t.stop}
             </Button>
           ) : (
-            <Button type="button" onClick={run} disabled={status === "loading"} className="gap-1.5">
-              {status === "loading" ? <Loader2 size={15} className="animate-spin" aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
+            <Button type="button" onClick={run} isLoading={status === "loading"} className="gap-1.5">
+              <Play size={15} aria-hidden="true" />
               {t.run}
               <Kbd className="ms-1 hidden [direction:ltr] sm:inline-flex">Ctrl+Enter</Kbd>
             </Button>
@@ -312,7 +312,6 @@ export default function PythonCompiler({ t, c }: ToolProps) {
           )}
           <div className="w-48">
             <Select
-              size="sm"
               aria-label={t.examples}
               placeholder={t.examples}
               value={example}
@@ -368,7 +367,7 @@ export default function PythonCompiler({ t, c }: ToolProps) {
                 style={{ fontSize: s.font - 1 }}
               />
             </div>
-            {needsInput && <p className="-mt-1 text-xs text-amber-700 dark:text-amber-400">{t.needsInput}</p>}
+            {needsInput && <p className="-mt-1 text-xs text-semantic-warning">{t.needsInput}</p>}
 
             <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border">
               <div className="flex items-center justify-between gap-2 border-b border-border bg-surface-section px-3 py-1.5 text-xs">
@@ -376,7 +375,7 @@ export default function PythonCompiler({ t, c }: ToolProps) {
                   <span
                     className={cn(
                       "size-2 shrink-0 rounded-full",
-                      status === "running" || status === "loading" ? "animate-pulse bg-amber-500" : exitErr ? "bg-red-500" : ms !== null ? "bg-emerald-500" : "bg-text-tertiary/50",
+                      status === "running" || status === "loading" ? "animate-pulse bg-semantic-warning" : exitErr ? "bg-semantic-error" : ms !== null ? "bg-semantic-success" : "bg-text-tertiary/50",
                     )}
                     aria-hidden="true"
                   />
@@ -410,6 +409,7 @@ export default function PythonCompiler({ t, c }: ToolProps) {
         {figs.length > 0 && (
           <div className="grid gap-3 sm:grid-cols-2">
             {figs.map((b, i) => (
+              // White ground: matplotlib figures are drawn for a white page (content, not chrome).
               <figure key={i} className="overflow-hidden rounded-xl border border-border bg-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`data:image/png;base64,${b}`} alt={fmt(t.figure, { n: i + 1 })} className="w-full" />

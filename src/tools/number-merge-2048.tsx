@@ -15,6 +15,9 @@ function fresh(size: number): State {
   return { grid: spawn(spawn(Array(size * size).fill(0), randInt), randInt), score: 0 };
 }
 
+// Tile colours are game data. The 512/1024 step sits between warning and error and has no token.
+const TILE = { orange: "#e8590c" } as const;
+
 // Tile colour by power of two: brand tint that deepens, then warm colours for the big tiles.
 function tileClass(v: number): string {
   if (v <= 2) return "bg-surface-section text-text-primary";
@@ -24,7 +27,7 @@ function tileClass(v: number): string {
   if (v <= 32) return "bg-brand-primary/80 text-white";
   if (v <= 64) return "bg-brand-primary text-white";
   if (v <= 256) return "bg-semantic-warning text-white";
-  if (v <= 1024) return "bg-[#e8590c] text-white";
+  if (v <= 1024) return "text-white"; // background from TILE.orange (style)
   return "bg-semantic-error text-white";
 }
 
@@ -123,7 +126,7 @@ export default function NumberMerge({ t }: ToolProps) {
           style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }}
         >
           {state.grid.map((v, i) => (
-            <div key={i} role="gridcell" aria-label={v ? String(v) : t.empty} className={cn("grid aspect-square place-items-center rounded-xl font-bold tabular-nums transition-colors", v ? tileClass(v) : "bg-surface-card/60", fontFor(v))}>
+            <div key={i} role="gridcell" aria-label={v ? String(v) : t.empty} className={cn("grid aspect-square place-items-center rounded-xl font-bold tabular-nums transition-colors", v ? tileClass(v) : "bg-surface-card/60", fontFor(v))} style={v > 256 && v <= 1024 ? { backgroundColor: TILE.orange } : undefined}>
               {v || ""}
             </div>
           ))}

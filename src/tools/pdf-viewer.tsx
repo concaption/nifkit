@@ -88,7 +88,7 @@ function PageView({ doc, n, size, scale, rot, matches, active, onVisible, root }
         m.rects.map((r, j) => {
           // Rects are in page-view points; apply the extra view rotation.
           const base = rotateRect(r, rot, size.w, size.h);
-          return <span key={`${k}-${j}`} className={cn("pointer-events-none absolute z-[2] rounded-[2px] mix-blend-multiply", m === matches[active] ? "bg-orange-400/70" : "bg-yellow-300/60")} style={{ left: base.x * scale, top: base.y * scale, width: base.w * scale, height: base.h * scale }} />;
+          return <span key={`${k}-${j}`} className={cn("pointer-events-none absolute z-[2] rounded-sm mix-blend-multiply", m === matches[active] ? "bg-orange-400/70" : "bg-yellow-300/60")} style={{ left: base.x * scale, top: base.y * scale, width: base.w * scale, height: base.h * scale }} />;
         }),
       )}
     </div>
@@ -197,7 +197,7 @@ export default function PdfViewer({ t, c }: ToolProps) {
       <style>{TEXT_LAYER_CSS}</style>
       <PdfInput pdf={pdf} t={t} c={c} />
       {doc && sizes.length > 0 && (
-        <div className="overflow-hidden rounded-2xl border border-border bg-surface-card shadow-xs">
+        <div className="panel overflow-hidden p-0">
           <div className="flex flex-wrap items-center gap-2 border-b border-border p-2">
             <div className="flex items-center gap-1">
               <IconButton label={t.prevPage} size="sm" disabled={current <= 1} onClick={() => goTo(current - 1)}>

@@ -6,7 +6,7 @@ import { Plot, type Pt } from "./eng-plot";
 import { Controls, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { fmtNum, fmtSI } from "./_eng-systems/num";
 import { type ModKind, type ModParams, besselJ, modSample, spectrum } from "./_eng-systems/comms";
-import { Note, Qty, Table, U, Working, qv, statFit } from "./_eng-systems/ui";
+import { Note, Qty, Table, U, Working, qv } from "./_eng-systems/ui";
 
 const DIGITAL: ModKind[] = ["ask", "fsk", "psk"];
 
@@ -98,7 +98,7 @@ export default function Modulation({ t }: ToolProps) {
       )}
       {res ? (
         <>
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.bw} value={fmtSI(res.bw, "Hz")} hint={dig ? (kind === "fsk" ? t.bwFsk : t.bwNull) : isAngle ? t.carson : t.bwAm} />
             {kind === "am" && <Stat label={t.eff} value={`${fmtNum(((m * m) / (2 + m * m)) * 100)} %`} hint={t.effHint} />}
             {kind === "am" && <Stat label={t.sideband} value={`${fmtNum((p.ac * m) / 2)} V`} hint={t.sidebandHint} />}

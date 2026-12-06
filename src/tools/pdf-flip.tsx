@@ -14,7 +14,7 @@ function Glyph({ mode }: { mode: FlipMode }) {
   const sx = mode === "h" || mode === "both" ? -1 : 1;
   const sy = mode === "v" || mode === "both" ? -1 : 1;
   return (
-    <span aria-hidden="true" className="inline-grid h-7 w-6 place-items-center rounded border border-border bg-surface-card font-serif text-base font-bold text-text-primary" style={{ transform: `scale(${sx}, ${sy})` }}>
+    <span aria-hidden="true" className="inline-grid h-7 w-6 place-items-center rounded-sm border border-border bg-surface-card font-serif text-base font-bold text-text-primary" style={{ transform: `scale(${sx}, ${sy})` }}>
       F
     </span>
   );

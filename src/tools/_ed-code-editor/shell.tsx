@@ -2,8 +2,9 @@
 // App-shell pieces shared by the code and subtitle editors: the frame (inline or full screen, drop target),
 // a desktop-style menu bar, toolbar, status bar, dialogs, an IndexedDB recovery store and an undo history hook.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { Check as CheckIcon, Close, Upload } from "@/components/icons";
+import { Check as CheckIcon, Upload } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
+import { CloseButton } from "@/components/ui/IconButton";
 import { Kbd } from "@/components/ui/Kbd";
 import { cn } from "@/lib/utils";
 
@@ -268,7 +269,7 @@ export function StatusBar({ children }: { children: ReactNode }) {
 /** A small button that lives in the status bar (language, line endings...). */
 export function StatusButton({ children, onClick, title }: { children: ReactNode; onClick: () => void; title?: string }) {
   return (
-    <button type="button" title={title} onClick={onClick} className="shrink-0 rounded px-1.5 py-0.5 hover:bg-surface-elevated hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none">
+    <button type="button" title={title} onClick={onClick} className="shrink-0 rounded-sm px-1.5 py-0.5 hover:bg-surface-elevated hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none">
       {children}
     </button>
   );
@@ -317,9 +318,7 @@ export function Dialog({
       <div ref={box} role="dialog" aria-modal="true" aria-label={title} className={cn("flex max-h-[90vh] w-full flex-col rounded-2xl border border-border bg-surface-card shadow-elevated", wide ? "max-w-2xl" : "max-w-md")}>
         <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
           <h2 className="text-[15px] font-semibold text-text-primary">{title}</h2>
-          <button type="button" onClick={onClose} aria-label={closeLabel} className="grid h-8 w-8 place-items-center rounded-lg text-text-tertiary hover:bg-surface-section hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none">
-            <Close size={16} aria-hidden="true" />
-          </button>
+          <CloseButton label={closeLabel} size="sm" onClick={onClose} className="h-8 w-8" />
         </div>
         <div className="min-h-0 overflow-y-auto px-4 py-4">{children}</div>
         {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-border px-4 py-3">{footer}</div>}
@@ -367,11 +366,9 @@ export function RecoveryBanner({ text, restore, discard, onRestore, onDiscard }:
 /** A one-line dismissible notice under the toolbar. */
 export function Notice({ text, onClose, closeLabel, tone = "info" }: { text: string; onClose: () => void; closeLabel: string; tone?: "info" | "error" }) {
   return (
-    <div role={tone === "error" ? "alert" : "status"} className={cn("flex items-center gap-2 border-b border-border px-3 py-1.5 text-[13px]", tone === "error" ? "bg-semantic-error/10 text-semantic-error" : "bg-surface-section text-text-secondary")}>
+    <div role={tone === "error" ? "alert" : "status"} className={cn("flex items-center gap-2 border-b border-border px-3 py-1.5 text-[13px]", tone === "error" ? "bg-semantic-error-muted text-semantic-error-muted-foreground" : "bg-surface-section text-text-secondary")}>
       <span className="min-w-0 flex-1">{text}</span>
-      <button type="button" aria-label={closeLabel} onClick={onClose} className="grid h-6 w-6 place-items-center rounded hover:bg-surface-elevated">
-        <Close size={14} aria-hidden="true" />
-      </button>
+      <CloseButton label={closeLabel} size="sm" onClick={onClose} className="h-6 w-6 rounded-md text-current hover:bg-surface-elevated hover:text-current [&_svg]:h-3.5 [&_svg]:w-3.5" />
     </div>
   );
 }

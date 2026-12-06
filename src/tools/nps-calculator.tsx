@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Stat, Stats, Controls, fmt, type ToolProps } from "./kit";
 import { parseNum, plain, toCsv } from "./_finance/num";
-import { Chips, DataTable, Headline, Num, StackedBars, statFit } from "./_finance/ui";
+import { Chips, DataTable, Headline, Num, StackedBars } from "./_finance/ui";
 import { CurrencySelect, Note, currencySymbol, useCurrency } from "./_finance-2/money";
 
 export default function NpsCalculator({ t, c }: ToolProps) {
@@ -65,7 +65,7 @@ export default function NpsCalculator({ t, c }: ToolProps) {
       {r ? (
         <>
           <Headline label={fmt(t.corpus, { a: r.R })} value={cur.m(r.corpus)} sub={fmt(t.corpusSub, { i: cur.m(r.invested), g: cur.m(r.gain) })} copy={plain(r.corpus)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.pension} value={cur.m(r.pension)} hint={t.pensionHint} />
             <Stat label={t.lump} value={cur.m(r.lump)} hint={fmt(t.lumpHint, { p: Math.round((1 - r.ap) * 100) })} />
             <Stat label={t.annuity} value={cur.m(r.annuity)} hint={fmt(t.annuityHint, { p: Math.round(r.ap * 100) })} />

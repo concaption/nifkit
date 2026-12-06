@@ -133,7 +133,7 @@ export default function CspEvaluator({ t, c }: ToolProps) {
                 <li key={i} className="flex flex-wrap items-start gap-2 text-sm">
                   <Badge variant={SEV_VARIANT[f.sev]}>{t[`sev_${f.sev}`]}</Badge>
                   {f.directive && (
-                    <code dir="ltr" className="rounded bg-surface-section px-1.5 py-0.5 text-[12px] text-text-primary">
+                    <code dir="ltr" className="rounded-sm bg-surface-section px-1.5 py-0.5 text-[12px] text-text-primary">
                       {f.directive}
                     </code>
                   )}

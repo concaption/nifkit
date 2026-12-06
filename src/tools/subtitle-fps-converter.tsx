@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
-import { Controls, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, Stat, Stats, fmt, type ToolProps, ChipGroup } from "./kit";
 import { SAMPLE_SRT, serialize, shortTime, totalDuration } from "./_subtitles/core";
 import { SubInput, SubOutput, outName, useSubText } from "./_subtitles/ui";
 
@@ -34,6 +34,12 @@ export default function SubtitleFpsConverter({ t, c }: ToolProps) {
     return { out: serialize(cues, p.format, { ids: true, header: p.header, blocks: p.blocks }), f: p.format, k, before: totalDuration(p.cues), after: totalDuration(cues) };
   }, [sub.parsed, src, dst]);
 
+  const FPS_PRESETS = [
+    ["23.976", "25", t.presetPal],
+    ["25", "23.976", t.presetFilm],
+    ["24", "25", "24 → 25"],
+    ["29.97", "23.976", "29.97 → 23.976"],
+  ];
   return (
     <div className="space-y-4">
       <Controls>
@@ -43,18 +49,16 @@ export default function SubtitleFpsConverter({ t, c }: ToolProps) {
         <div className="w-40">
           <Select label={t.target} value={dst} onChange={setDst} options={options} />
         </div>
-        <div className="flex flex-wrap gap-2 pb-0.5">
-          {[
-            ["23.976", "25", t.presetPal],
-            ["25", "23.976", t.presetFilm],
-            ["24", "25", "24 → 25"],
-            ["29.97", "23.976", "29.97 → 23.976"],
-          ].map(([a, b, l]) => (
-            <button key={l} type="button" onClick={() => (setSrc(a), setDst(b))} className="rounded-lg border border-border px-2.5 py-1.5 text-xs text-text-secondary transition-colors hover:border-border-hover hover:text-text-primary">
-              {l}
-            </button>
-          ))}
-        </div>
+        <ChipGroup
+          label={`${t.source} → ${t.target}`}
+          className="pb-0.5"
+          options={FPS_PRESETS.map(([, , l]) => ({ value: l, label: l }))}
+          onPick={(l) => {
+            const [a, b] = FPS_PRESETS.find((p) => p[2] === l)!;
+            setSrc(a);
+            setDst(b);
+          }}
+        />
       </Controls>
       <p className="text-xs text-text-tertiary">{t.hint}</p>
       <div className="grid gap-4 lg:grid-cols-2">

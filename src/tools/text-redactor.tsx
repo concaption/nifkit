@@ -82,7 +82,7 @@ export default function TextRedactor({ t, c }: ToolProps) {
                 hits.forEach((h, i) => {
                   parts.push(deferred.slice(p, h.start));
                   parts.push(
-                    <mark key={i} className="rounded bg-brand-primary-light px-0.5 text-text-primary" title={t["cat_" + h.cat]}>
+                    <mark key={i} className="rounded-sm bg-brand-primary-light px-0.5 text-text-primary" title={t["cat_" + h.cat]}>
                       {deferred.slice(h.start, h.end)}
                     </mark>,
                   );
@@ -104,7 +104,7 @@ export default function TextRedactor({ t, c }: ToolProps) {
             {CATS.filter((k) => k !== "custom").map((k) => (
               <Pill key={k} on={on[k]} onClick={() => setOn({ ...on, [k]: !on[k] })}>
                 {t["cat_" + k]}
-                {on[k] && counts[k] > 0 && <span className="ms-1.5 rounded bg-brand-primary px-1 text-[11px] text-white tabular-nums">{counts[k]}</span>}
+                {on[k] && counts[k] > 0 && <span className="ms-1.5 rounded-sm bg-brand-primary px-1 text-[11px] text-brand-on-primary tabular-nums">{counts[k]}</span>}
               </Pill>
             ))}
           </div>

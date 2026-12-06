@@ -2,7 +2,6 @@
 import { Stat, Stats, type ToolProps } from "./kit";
 import { money, nf } from "./_business/num";
 import { Solver, fmtInt } from "./_business/Solver";
-import { statFit } from "./_business/ui";
 
 export default function CpmCalculator({ t, c }: ToolProps) {
   return (
@@ -22,7 +21,7 @@ export default function CpmCalculator({ t, c }: ToolProps) {
         return v.cpm > 0 ? (v.cost / v.cpm) * 1000 : NaN;
       }}
       extra={(v) => (
-        <Stats className={statFit}>
+        <Stats>
           <Stat label={t.perImpression} value={v.impressions > 0 ? nf(v.cost / v.impressions, 5) : "-"} />
           <Stat label={t.perMillion} value={money(v.cpm * 1000)} />
         </Stats>

@@ -5,6 +5,7 @@ import { type ReactNode, useEffect, useId, useState } from "react";
 import { Info } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { fmtEng } from "../eng-plot";
+import { DataTable } from "../kit";
 
 /** Parse a user-typed number: allows spaces, commas as thousands separators is NOT assumed; "1,5" -> 1.5. */
 export function parseNum(s: string): number | null {
@@ -87,7 +88,7 @@ export function Working({ title, lines }: { title: ReactNode; lines: (string | [
     <div className="panel space-y-2">
       <h3 className="text-sm font-semibold text-text-primary">{title}</h3>
       <div className="overflow-x-auto rounded-xl bg-surface-section p-3" dir="ltr">
-        <ul className="space-y-1.5 font-mono text-[12.5px] leading-5 text-text-primary">
+        <ul className="space-y-1.5 font-mono text-[13px] leading-5 text-text-primary">
           {lines.map((l, i) =>
             typeof l === "string" ? (
               <li key={i} className={cn("whitespace-pre", l.startsWith("#") && "pt-1 font-sans font-semibold text-text-secondary")}>
@@ -108,7 +109,7 @@ export function Working({ title, lines }: { title: ReactNode; lines: (string | [
 /** Note that results depend on a design code or standard. */
 export function CodeNote({ children }: { children: ReactNode }) {
   return (
-    <p className="flex items-start gap-2 rounded-xl border border-border bg-surface-section p-3 text-xs text-text-secondary">
+    <p className="flex items-start gap-2 subpanel text-xs text-text-secondary">
       <Info size={14} aria-hidden="true" className="mt-0.5 shrink-0" />
       <span>{children}</span>
     </p>
@@ -118,32 +119,16 @@ export function CodeNote({ children }: { children: ReactNode }) {
 /** fmtEng with a unit. */
 export const fu = (v: number, unit: string, d = 4) => `${fmtEng(v, d)} ${unit}`.trim();
 
-/** Small table used for result listings. */
+/** Small inset table used for result listings. Kit DataTable. */
 export function ResultTable({ head, rows, className }: { head: ReactNode[]; rows: ReactNode[][]; className?: string }) {
   return (
-    <div className={cn("overflow-x-auto rounded-xl border border-border", className)}>
-      <table className="w-full text-sm tabular-nums">
-        <thead className="bg-surface-section text-xs text-text-secondary">
-          <tr>
-            {head.map((h, i) => (
-              <th key={i} className="px-3 py-2 text-start font-medium whitespace-nowrap">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-t border-border">
-              {r.map((cell, j) => (
-                <td key={j} className="px-3 py-1.5 text-start whitespace-nowrap text-text-primary" dir={j > 0 ? "ltr" : "auto"}>
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <DataTable
+      framed={false}
+      dense
+      maxHeight={null}
+      className={cn("overflow-hidden rounded-xl border border-border", className)}
+      columns={head.map((h, i) => (i === 0 ? { header: h } : { header: h, numeric: true, align: "start" as const }))}
+      rows={rows}
+    />
   );
 }

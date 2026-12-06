@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 type Hole = { kind: "mole" | "bomb" | null; until: number; hit: number };
 const KEYS = ["7", "8", "9", "4", "5", "6", "1", "2", "3"]; // numpad layout
 const KEYS_ALT = ["q", "w", "e", "a", "s", "d", "z", "x", "c"];
+// Mole colours are game data, not UI chrome.
+const MOLE = { fur: "#a16207", eye: "#111" } as const;
 
 export default function WhackAMole({ t }: ToolProps) {
   const [status, setStatus, st] = useStatus();
@@ -125,15 +127,16 @@ export default function WhackAMole({ t }: ToolProps) {
               <span
                 className={cn(
                   "absolute inset-x-[22%] bottom-[16%] flex h-[62%] items-start justify-center rounded-t-full pt-[14%] transition-transform duration-150 ease-out",
-                  x.kind === "bomb" ? "bg-text-primary" : "bg-[#a16207]",
+                  x.kind === "bomb" && "bg-text-primary",
                   x.kind ? "translate-y-0" : "translate-y-[110%]",
                   x.hit && "scale-90 opacity-60",
                 )}
+                style={x.kind === "bomb" ? undefined : { backgroundColor: MOLE.fur }}
               >
                 {x.kind === "mole" && (
                   <span className="flex gap-[18%]" aria-hidden="true">
-                    <span className="h-2 w-2 rounded-full bg-[#111]" />
-                    <span className="h-2 w-2 rounded-full bg-[#111]" />
+                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: MOLE.eye }} />
+                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: MOLE.eye }} />
                   </span>
                 )}
                 {x.kind === "bomb" && <span className="mt-[10%] h-3 w-3 rounded-full bg-semantic-error" aria-hidden="true" />}

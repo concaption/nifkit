@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { Textarea } from "@/components/ui/Textarea";
-import { Check, Segmented, fmt } from "../kit";
+import { Check, ColorField, Segmented, fmt } from "../kit";
 import { TimeInput } from "../_media/ui";
 import { Copy, FlipH, FlipV, RotateCcw, RotateCw, Trash2 } from "./icons-map";
 import { DEFAULT_TEXT, SPEEDS, clipLen, hasTime, layoutMain, mainTrack, mediaOf, placeAll, projectDuration, updateClip, type Aspect, type Clip, type Project, type TextStyle } from "./model";
@@ -68,10 +68,7 @@ function ProjectPanel({ t, hist }: { t: T; hist: History }) {
             { value: "original", label: t.aspectOriginal },
           ]}
         />
-        <label className="label">
-          {t.background}
-          <input type="color" className="color-input mt-1.5 block" value={p.background} onChange={(e) => set({ background: e.target.value }, "bg")} />
-        </label>
+        <ColorField hideHex label={t.background} value={p.background} onChange={(v) => set({ background: v }, "bg")} />
       </Section>
       <Section title={t.overview}>
         <dl className="grid grid-cols-2 gap-2 text-sm">
@@ -200,10 +197,7 @@ function ClipPanel({ t, hist, c, onDelete, onDuplicate }: { t: T; hist: History;
           <Select label={t.font} value={st.font} onChange={(v) => setText({ font: v })} options={FONTS} />
           <Slider label={t.fontSize} value={st.size} min={0.02} max={0.3} step={0.005} showValue formatValue={pct} thumbLabel={t.fontSize} onChange={(v) => setText({ size: v }, "size")} />
           <div className="flex flex-wrap items-end gap-3">
-            <label className="label">
-              {t.color}
-              <input type="color" className="color-input mt-1.5 block" value={st.color} onChange={(e) => setText({ color: e.target.value }, "color")} />
-            </label>
+            <ColorField hideHex label={t.color} value={st.color} onChange={(v) => setText({ color: v }, "color")} />
             <Check label={t.bold} v={st.bold} set={(v) => setText({ bold: v })} />
             <Check label={t.italic} v={st.italic} set={(v) => setText({ italic: v })} />
           </div>
@@ -222,10 +216,7 @@ function ClipPanel({ t, hist, c, onDelete, onDuplicate }: { t: T; hist: History;
           <Check label={t.backgroundBox} v={st.box} set={(v) => setText({ box: v })} />
           {st.box && (
             <div className="flex flex-wrap items-end gap-3">
-              <label className="label">
-                {t.boxColor}
-                <input type="color" className="color-input mt-1.5 block" value={st.boxColor} onChange={(e) => setText({ boxColor: e.target.value }, "boxc")} />
-              </label>
+              <ColorField hideHex label={t.boxColor} value={st.boxColor} onChange={(v) => setText({ boxColor: v }, "boxc")} />
               <div className="min-w-32 flex-1">
                 <Slider label={t.boxOpacity} value={st.boxOpacity} min={0} max={1} step={0.05} showValue formatValue={pct} thumbLabel={t.boxOpacity} onChange={(v) => setText({ boxOpacity: v }, "boxo")} />
               </div>

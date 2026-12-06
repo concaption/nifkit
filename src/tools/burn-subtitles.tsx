@@ -5,7 +5,7 @@ import { Slider } from "@/components/ui/Slider";
 import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
 import { Flame, Upload } from "@/components/icons";
-import { Check, Controls, ErrorText, Field, FileDrop, FileResult, PaneHeader, Segmented, baseName, fmt, formatBytes, type ToolProps } from "./kit";
+import { baseName, Check, ColorField, Controls, ErrorText, FileDrop, FileResult, fmt, formatBytes, PaneHeader, Segmented, type ToolProps } from "./kit";
 import { decodeSubtitleBytes, parseSubs, shortTime } from "./_subtitles/core";
 import { CORE_SIZE_MB, cancelFfmpeg, runFfmpeg, type Status } from "./_media/ffmpeg";
 import { activeCue, drawCue, segments, type SubStyle } from "./_vision-sc/subs";
@@ -195,12 +195,8 @@ export default function BurnSubtitles({ t, c }: ToolProps) {
         <Select label={t.font} value={style.font} onChange={(v) => set({ font: v as SubStyle["font"] })} options={[{ value: "sans", label: "Sans" }, { value: "serif", label: "Serif" }, { value: "rounded", label: "Humanist" }, { value: "mono", label: "Mono" }]} containerClassName="min-w-36" />
         <Slider label={t.size} value={style.size} onChange={(v) => set({ size: v })} min={2.5} max={12} step={0.5} showValue formatValue={(v) => `${v}%`} className="min-w-40 flex-1" />
         <Check label={t.bold} v={style.bold} set={(v) => set({ bold: v })} />
-        <Field label={t.textColor} htmlFor="bs-color">
-          <input id="bs-color" type="color" className="color-input" value={style.color} onChange={(e) => set({ color: e.target.value })} />
-        </Field>
-        <Field label={t.outlineColor} htmlFor="bs-outline">
-          <input id="bs-outline" type="color" className="color-input" value={style.outline} onChange={(e) => set({ outline: e.target.value })} />
-        </Field>
+        <ColorField label={t.textColor} value={style.color} onChange={(v) => set({ color: v })} hideHex />
+        <ColorField label={t.outlineColor} value={style.outline} onChange={(v) => set({ outline: v })} hideHex />
         <Slider label={t.outline} value={style.outlineWidth} onChange={(v) => set({ outlineWidth: v })} min={0} max={25} showValue formatValue={(v) => `${v}%`} className="min-w-36 flex-1" />
       </Controls>
       <Controls>
@@ -209,9 +205,7 @@ export default function BurnSubtitles({ t, c }: ToolProps) {
         <Check label={t.box} v={style.box} set={(v) => set({ box: v })} />
         {style.box && (
           <>
-            <Field label={t.boxColor} htmlFor="bs-box">
-              <input id="bs-box" type="color" className="color-input" value={style.boxColor} onChange={(e) => set({ boxColor: e.target.value })} />
-            </Field>
+            <ColorField label={t.boxColor} value={style.boxColor} onChange={(v) => set({ boxColor: v })} hideHex />
             <Slider label={t.boxOpacity} value={style.boxOpacity} onChange={(v) => set({ boxOpacity: v })} min={10} max={100} showValue formatValue={(v) => `${v}%`} className="min-w-36 flex-1" />
           </>
         )}

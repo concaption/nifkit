@@ -75,8 +75,8 @@ export default function QuantumRiskCalculator({ t }: ToolProps) {
           {t.add}
         </Button>
         <div className="flex flex-wrap gap-4 text-xs text-text-tertiary">
-          <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded bg-brand-primary/70" />{t.legY}</span>
-          <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded bg-brand-primary/35" />{t.legX}</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-brand-primary/70" />{t.legY}</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-brand-primary/35" />{t.legX}</span>
           <span className="inline-flex items-center gap-1.5"><span className="h-3 w-0.5 bg-semantic-error" />{t.legZ}</span>
         </div>
       </Panel>

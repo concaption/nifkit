@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { Check, Controls, ErrorText, Output, Stat, Stats, baseName, type ToolProps } from "./kit";
+import { Check, Controls, EmptyState, ErrorText, Output, Stat, Stats, baseName, type ToolProps } from "./kit";
 import { docxToRawText } from "./_docs/docx-read";
 import { DocxPicker } from "./_docs/DocxPicker";
 
@@ -58,7 +58,7 @@ export default function DocxToText({ t, c }: ToolProps) {
             <Stat label={t.paragraphs} value={(text.match(/[^\n]+/g) ?? []).length.toLocaleString()} />
           </Stats>
           <Output value={text} c={c} label={t.outLabel} filename={`${baseName(file.name)}.txt`} rows={18} mono={false} />
-          {!text.trim() && <p className="text-sm text-text-tertiary">{t.empty}</p>}
+          {!text.trim() && <EmptyState compact title={t.empty} />}
         </>
       )}
     </div>

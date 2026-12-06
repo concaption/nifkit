@@ -6,7 +6,7 @@ import { Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { cabs, carg, deg, fmtNum, fmtSI } from "./_eng-electrical/num";
 import { type FilterKind, crossings, filterChar, filterH } from "./_eng-electrical/circuits";
 import { Dot, Part, Terminal, Wire, type Kind } from "./_eng-electrical/draw";
-import { Headline, Note, Qty, U, Working, qv, statFit } from "./_eng-electrical/ui";
+import { Headline, Note, Qty, U, Working, qv } from "./_eng-electrical/ui";
 
 const KINDS: FilterKind[] = ["rc-lp", "rc-hp", "rl-lp", "rl-hp", "rlc-bp", "rlc-bs", "rlc-lp", "rlc-hp"];
 const TOPO: Record<FilterKind, { ser: Kind[]; sh: Kind[] }> = {
@@ -129,7 +129,7 @@ export default function RcFilter({ t, c }: ToolProps) {
             copy={String(ch.f0)}
             c={c}
           />
-          <Stats className={statFit}>
+          <Stats>
             {mode === "design" && <Stat label="R" value={vals.R} />}
             {mode === "design" && isRlc && <Stat label="L" value={vals.L} />}
             {isRlc && <Stat label="Q" value={fmtNum(ch.Q)} hint={ch.Q > 0.5 ? t.under : ch.Q === 0.5 ? t.critical : t.over} />}

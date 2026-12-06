@@ -112,7 +112,7 @@ export default function S3BucketPolicyGenerator({ t, c }: ToolProps) {
           <Section title={t.rules}>
             <div className="space-y-3">
               {RULES.map((r) => (
-                <div key={r} className="rounded-xl border border-border bg-surface-section p-3">
+                <div key={r} className="subpanel">
                   <Check label={t[`r_${r}`]} v={has(r)} set={(v) => toggle(r, v)} />
                   <p className="ms-7 text-xs text-text-tertiary">{t[`h_${r}`]}</p>
                   {has(r) && (

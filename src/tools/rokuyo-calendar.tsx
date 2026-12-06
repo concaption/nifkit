@@ -8,7 +8,7 @@ import { Info } from "@/components/icons";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Segmented, fmt, type ToolProps } from "./kit";
+import { Segmented, fmt, type ToolProps, ErrorText } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import type { LunarDate } from "./_faith/lunisolar";
 import { DAY, todayIn, ymdFromDay } from "./_faith/zone";
@@ -26,7 +26,7 @@ export default function RokuyoCalendar({ t }: ToolProps) {
   const [today, setToday] = useState<number | null>(null);
   const [view, setView] = useState<"month" | "find" | "zassetsu">("month");
   useEffect(() => setToday(todayIn("Asia/Tokyo")), []);
-  if (error) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (error) return <ErrorText variant="panel" msg={t.loadError} />;
   if (!E || today === null) return <div className="panel h-96 skeleton" aria-busy="true" />;
   const L = E.cal("ja");
   const p = L.fromDay(today);

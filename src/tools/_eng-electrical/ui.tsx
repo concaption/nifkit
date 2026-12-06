@@ -5,7 +5,7 @@ import { type ReactNode, useId } from "react";
 import { Select } from "@/components/ui/Select";
 import { Info } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { CopyButton, type Common } from "../kit";
+import { CopyButton, DataTable, ResultHero, type Common } from "../kit";
 import { parseNum } from "./num";
 
 export type Unit = { id: string; label: string; f: number };
@@ -99,20 +99,9 @@ export function Qty({
   );
 }
 
-/** The main answer, large. */
+/** The main answer, large. Kit ResultHero. */
 export function Headline({ label, value, sub, copy, c }: { label: ReactNode; value: ReactNode; sub?: ReactNode; copy?: string; c?: Common }) {
-  return (
-    <div className="panel flex flex-wrap items-start justify-between gap-3 border-brand-primary/30 bg-brand-primary-light/30">
-      <div className="min-w-0">
-        <div className="text-sm text-text-secondary">{label}</div>
-        <div className="mt-1 break-words text-[28px] font-semibold leading-9 tracking-tight text-text-primary tabular-nums" dir="ltr">
-          {value}
-        </div>
-        {sub != null && <div className="mt-1 text-sm text-text-secondary">{sub}</div>}
-      </div>
-      {copy != null && c && <CopyButton text={copy} c={c} />}
-    </div>
-  );
+  return <ResultHero label={label} value={value} sub={sub} action={copy != null && c ? <CopyButton text={copy} c={c} /> : undefined} />;
 }
 
 /** Formula lines with substituted values, for learning. */
@@ -139,34 +128,17 @@ export function Note({ children, tone = "info" }: { children: ReactNode; tone?: 
   );
 }
 
-/** Simple responsive table. */
+/** Simple responsive table (inset, for use inside a panel). Kit DataTable; value columns stay left-to-right. */
 export function Table({ head, rows, className }: { head: ReactNode[]; rows: ReactNode[][]; className?: string }) {
   return (
-    <div className={cn("overflow-x-auto rounded-xl border border-border", className)}>
-      <table className="w-full text-sm tabular-nums">
-        <thead className="bg-surface-section text-text-secondary">
-          <tr>
-            {head.map((h, i) => (
-              <th key={i} className="px-3 py-2 text-start font-medium whitespace-nowrap">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-t border-border">
-              {r.map((cell, j) => (
-                <td key={j} className="px-3 py-1.5 text-text-primary whitespace-nowrap" dir={j > 0 ? "ltr" : undefined}>
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <DataTable
+      framed={false}
+      dense
+      maxHeight={null}
+      className={cn("overflow-hidden rounded-xl border border-border", className)}
+      columns={head.map((h, i) => (i === 0 ? { header: h } : { header: h, numeric: true, align: "start" as const }))}
+      rows={rows}
+    />
   );
 }
 
-export const statFit = "max-sm:[&_.tabular-nums]:text-xl max-sm:[&_.tabular-nums]:leading-7";

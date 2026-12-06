@@ -1,15 +1,10 @@
 "use client";
-import { useId, type ReactNode } from "react";
-import { Field, MoreToggle } from "../kit";
+import { type ReactNode } from "react";
+import { ColorField as KitColorField, MoreToggle } from "../kit";
 
-/** Labelled native colour picker styled with the `color-input` utility. */
+/** Labelled colour swatch (kit ColorField, swatch only). */
 export function ColorField({ label, value, onChange, disabled }: { label: string; value: string; onChange: (v: string) => void; disabled?: boolean }) {
-  const id = useId();
-  return (
-    <Field label={label} htmlFor={id}>
-      <input id={id} type="color" className="color-input w-16" value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)} />
-    </Field>
-  );
+  return <KitColorField label={label} value={value} onChange={onChange} disabled={disabled} hideHex />;
 }
 
 /** Flexible-width wrapper for sliders inside wrapping rows. */

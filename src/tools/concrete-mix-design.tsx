@@ -2,7 +2,7 @@
 import { type ReactNode, useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
-import { Check, Controls, Panel, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Check, Controls, Panel, Segmented, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { Diagram, SERIES_COLORS } from "./eng-plot";
 import { CodeNote, NumIn, ResultTable, Working } from "./_eng-civil-industrial/ui";
 import * as MX from "./_eng-civil-industrial/mix";
@@ -261,7 +261,7 @@ export default function ConcreteMixDesign({ t }: ToolProps) {
         <Stat label={t.ratio} value={`1 : ${f2(B.fine / B.cement)} : ${f2(B.coarse / B.cement)}`} hint={t.ratioHint} />
         <Stat label={t.density} value={`${f0(density)} kg/m³`} />
       </Stats>
-      {!okFine && <p className="text-sm text-semantic-error">{t.errNoFine}</p>}
+      {!okFine && <ErrorText className="mt-0" msg={t.errNoFine} />}
       {method === "is" && "cementHigh" in res.extra && res.extra.cementHigh && <p className="text-sm text-semantic-warning">{t.cementHigh}</p>}
 
       <Panel className="space-y-3">

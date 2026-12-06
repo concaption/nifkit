@@ -2,39 +2,30 @@
 // Small presentational helpers shared by the eng-computer tools.
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { DataTable as KitTable } from "../kit";
 
 /** Fixed hues for groups / processes inside diagrams (user content, readable on light and dark). */
 export const HUES = ["#3b82f6", "#ef4444", "#22c55e", "#a855f7", "#f59e0b", "#14b8a6", "#ec4899", "#6366f1", "#84cc16", "#f97316", "#06b6d4", "#64748b"];
 
+/** Inset data table (inside a panel). Kit DataTable; `ltr` keeps the column order left-to-right on RTL pages. */
 export function DataTable({ head, rows, className, ltr = true, caption, highlight }: { head: ReactNode[]; rows: ReactNode[][]; className?: string; ltr?: boolean; caption?: ReactNode; highlight?: (i: number) => string | undefined }) {
   return (
-    <div className={cn("max-w-full overflow-auto rounded-xl border border-border", className)} dir={ltr ? "ltr" : undefined}>
-      <table className="w-full border-collapse text-sm tabular-nums">
-        {caption && <caption className="sr-only">{caption}</caption>}
-        <thead>
-          <tr>
-            {head.map((h, i) => (
-              <th key={i} scope="col" className="whitespace-nowrap border-b border-border bg-surface-section px-3 py-2 text-start text-xs font-medium text-text-secondary">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className={cn("border-b border-border last:border-0", highlight?.(i))}>
-              {r.map((c, j) => (
-                <td key={j} className="whitespace-nowrap px-3 py-1.5 text-text-primary">
-                  {c}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className={cn("min-w-0 max-w-full", className)} dir={ltr ? "ltr" : undefined}>
+      <KitTable
+        framed={false}
+        dense
+        maxHeight={null}
+        className={INSET}
+        caption={typeof caption === "string" ? caption : undefined}
+        columns={head.map((h) => ({ header: h, className: "tabular-nums" }))}
+        rows={rows}
+        rowClassName={highlight ? (_, i) => highlight(i) : undefined}
+      />
     </div>
   );
 }
+
+const INSET = "overflow-hidden rounded-xl border border-border";
 
 /** Section heading inside a result panel. */
 export function H({ children, end }: { children: ReactNode; end?: ReactNode }) {

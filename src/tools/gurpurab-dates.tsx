@@ -8,7 +8,7 @@ import { CalendarPlus, Download, Info } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { cn } from "@/lib/utils";
-import { Segmented, download, fmt, type ToolProps } from "./kit";
+import { Segmented, download, fmt, type ToolProps, ErrorText } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { useAstro } from "./_faith/useAstro";
 import { ICS_MIME, toIcs } from "./_faith/events";
@@ -42,7 +42,7 @@ export default function GurpurabDates({ t }: ToolProps) {
     if (!astro) return null;
     return { ns2003: observances(astro, year, "ns2003"), sgpc: observances(astro, year, "sgpc"), mool: observances(astro, year, "mool") };
   }, [astro, year]);
-  if (error) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (error) return <ErrorText variant="panel" msg={t.loadError} />;
   if (!data) return <div className="panel h-96 skeleton" aria-busy="true" />;
 
   const name = (k: string) => t[`o_${k}`] ?? k;

@@ -21,7 +21,7 @@ export function ConsolePane({ lines, onClear, t, className }: { lines: LogLine[]
           {t.clearConsole}
         </Button>
       </div>
-      <div ref={box} dir="ltr" role="log" aria-live="polite" className="min-h-32 flex-1 overflow-auto font-mono text-[12.5px] leading-5">
+      <div ref={box} dir="ltr" role="log" aria-live="polite" className="min-h-32 flex-1 overflow-auto font-mono text-[13px] leading-5">
         {lines.length === 0 && <p className="px-3 py-2 text-text-muted">{t.consoleEmpty}</p>}
         {lines.map((l, i) => (
           <pre

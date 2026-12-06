@@ -295,9 +295,7 @@ export default function DistributionCalculator({ t, c }: ToolProps) {
       </Controls>
 
       {r.error ? (
-        <Panel>
-          <ErrorText msg={r.error} />
-        </Panel>
+        <ErrorText variant="panel" msg={r.error} />
       ) : (
         M && (
           <>

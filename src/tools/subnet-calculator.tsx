@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { Controls, ErrorText, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, Disclosure, ErrorText, fmt, Stat, Stats, type ToolProps } from "./kit";
 import { DataTable, KVList } from "./_developer-3/ui";
 import { binDotted, blockSize, classOf, hex32, kindOf4, maskOf, network, parseCidr4, reverse4, v4 } from "./_developer-3/ip";
 
@@ -74,10 +74,9 @@ export default function SubnetCalculator({ t, c }: ToolProps) {
           </div>
         </>
       )}
-      <details className="panel">
-        <summary className="cursor-pointer text-sm font-medium text-text-primary">{t.reference}</summary>
+      <Disclosure summary={t.reference}>
         <DataTable
-          className="mt-3 max-h-96"
+          className="max-h-96"
           head={[t.prefix, t.netmask, t.wildcard, t.total, t.usable]}
           rows={PREFIXES.slice()
             .reverse()
@@ -90,7 +89,7 @@ export default function SubnetCalculator({ t, c }: ToolProps) {
             ])}
         />
         <p className="mt-2 text-xs text-text-tertiary">{fmt(t.referenceHint, { n: 33 })}</p>
-      </details>
+      </Disclosure>
     </div>
   );
 }

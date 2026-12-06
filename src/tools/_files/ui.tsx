@@ -4,7 +4,7 @@ import { Eye, EyeOff, FilePlus, FolderOpen, Sparkles, Upload } from "@/component
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils";
-import type { Common } from "../kit";
+import { ProgressBar, Stats as KitStats, type Common } from "../kit";
 import { entriesFromDrop, entriesFromInput, type Entry } from "./entries";
 
 /**
@@ -87,9 +87,12 @@ export function FolderDrop({
         )}
       </div>
       {sample && !compact && (
-        <button
+        <Button
           type="button"
-          disabled={loading}
+          size="sm"
+          variant="ghost"
+          isLoading={loading}
+          className="gap-1.5 text-brand-primary"
           onClick={async (e) => {
             e.stopPropagation();
             setLoading(true);
@@ -102,11 +105,10 @@ export function FolderDrop({
               onBusy?.(false);
             }
           }}
-          className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-brand-primary transition-colors hover:bg-brand-primary-light focus-visible:shadow-focus focus-visible:outline-none disabled:opacity-60 touch:min-h-11"
         >
-          <Sparkles size={14} aria-hidden="true" />
+          <Sparkles size={15} aria-hidden="true" />
           {sample.label}
-        </button>
+        </Button>
       )}
       <input
         ref={files}
@@ -139,34 +141,30 @@ export function FolderDrop({
   );
 }
 
+/** Determinate progress on a 0..100 scale (the kit ProgressBar, which takes 0..1 by default). */
 export function Progress({ value, label }: { value: number; label?: string }) {
-  const pct = Math.max(0, Math.min(100, value));
-  return (
-    <div className="space-y-1">
-      <div className="h-2 overflow-hidden rounded-full bg-surface-section" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)} aria-label={label}>
-        <div className="h-full rounded-full bg-brand-primary transition-[width] duration-150" style={{ width: `${pct}%` }} />
-      </div>
-      {label && <p className="text-xs text-text-tertiary tabular-nums">{label}</p>}
-    </div>
-  );
+  return <ProgressBar value={value} max={100} label={label} />;
 }
 
 /** Horizontal share bar used in size breakdowns. */
 export function Bar({ pct }: { pct: number }) {
   return (
-    <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-section" aria-hidden="true">
+    <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-muted" aria-hidden="true">
       <div className="h-full rounded-full bg-brand-primary" style={{ width: `${Math.max(pct > 0 ? 1 : 0, Math.min(100, pct))}%` }} />
     </div>
   );
 }
 
-/** Simple bordered table wrapper that scrolls sideways on phones. */
+/**
+ * Frame for the pack's interactive tables (clickable rows, selection), styled like the kit DataTable: card frame,
+ * header cells on `bg-surface-section`, dense 12 px padding. Plain read-only tables use the kit DataTable directly.
+ */
 export function TableBox({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("overflow-auto rounded-2xl border border-border bg-surface-card shadow-xs", className)}>{children}</div>;
+  return <div className={cn("overflow-auto overscroll-x-contain rounded-2xl border border-border bg-surface-card shadow-card", className)}>{children}</div>;
 }
 
-export const th = "px-3 py-2 text-start text-xs font-medium text-text-tertiary whitespace-nowrap";
-export const td = "px-3 py-2 text-sm text-text-primary";
+export const th = "bg-surface-section px-3 py-1.5 text-start text-[13px] font-medium text-text-secondary whitespace-nowrap";
+export const td = "px-3 py-1.5 text-sm text-text-primary";
 
 export function fmtDate(d: Date | number | null | undefined) {
   if (d == null) return "";
@@ -210,7 +208,7 @@ export function PasswordField({ label, value, onChange, show, hide, autoComplete
           spellCheck={false}
           dir="ltr"
         />
-        <IconButton label={visible ? hide : show} variant="secondary" onClick={() => setVisible(!visible)}>
+        <IconButton label={visible ? hide : show} variant="secondary" size="lg" onClick={() => setVisible(!visible)}>
           {visible ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
         </IconButton>
       </div>
@@ -243,21 +241,13 @@ export function SampleButton({ label, onClick }: { label: string; onClick: () =>
   );
 }
 
-/** Compact facts row: same props as the kit Stat/Stats, but sized for a handful of numbers, not hero cards. */
-export function Stat({ label, value, hint }: { label: ReactNode; value: ReactNode; hint?: ReactNode }) {
-  return (
-    <div className="min-w-0">
-      <dt className="text-xs text-text-tertiary">{label}</dt>
-      <dd className="text-lg font-semibold leading-tight text-text-primary tabular-nums [overflow-wrap:anywhere]">{value}</dd>
-      {hint && <dd className="truncate text-xs text-text-secondary">{hint}</dd>}
-    </div>
-  );
-}
+/** The pack's stat cards are the kit ones; Stats keeps the live region the pack's tools rely on. */
+export { Stat } from "../kit";
 
-export function Stats({ children }: { children: ReactNode }) {
+export function Stats({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <dl aria-live="polite" className="panel grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
-      {children}
-    </dl>
+    <div aria-live="polite" className="min-w-0">
+      <KitStats className={className}>{children}</KitStats>
+    </div>
   );
 }

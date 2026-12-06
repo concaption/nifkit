@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { Controls, CopyButton, ErrorText, Field, Segmented, fmt, type ToolProps } from "./kit";
+import { Controls, CopyButton, ErrorText, Field, KeyValue, Segmented, fmt, type ToolProps } from "./kit";
 import { Num } from "./_utilities/ui";
 import { parseNum } from "./_utilities/num";
 import { abs, add, arg, conj, div, mul, parseC, pow, r6, roots, show, sub, type C } from "./_math-science/complex";
@@ -63,7 +63,7 @@ export default function ComplexNumberCalculator({ t, c }: ToolProps) {
           <Num label={op === "root" ? t.rootN : t.exponent} value={n} onChange={setN} className="w-full sm:w-32" />
         )}
         <Field label={t.angle}>
-          <Segmented
+          <Segmented size="field"
             value={ang}
             onChange={setAng}
             label={t.angle}
@@ -104,20 +104,9 @@ export default function ComplexNumberCalculator({ t, c }: ToolProps) {
                   <p className="border-b border-border px-4 py-2 font-mono text-sm text-text-primary" dir="ltr">
                     {k} = {show(z)}
                   </p>
-                  <table className="w-full text-sm">
-                    <tbody>
-                      {props(k, z).map(([l, v]) => (
-                        <tr key={l} className="border-t border-border first:border-0">
-                          <td className="px-4 py-1.5 text-text-secondary" dir="ltr">
-                            {l}
-                          </td>
-                          <td className="px-4 py-1.5 text-end font-mono text-text-primary" dir="ltr">
-                            {v}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                  <div className="px-4 py-3" dir="ltr">
+                    <KeyValue mono items={props(k, z).map(([l, v]) => [l, v] as const)} />
+                  </div>
                 </div>
               ))}
             </div>

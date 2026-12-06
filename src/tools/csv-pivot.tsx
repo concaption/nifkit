@@ -2,7 +2,8 @@
 import { useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { toCsv } from "./csv";
-import { Check, CopyButton, DownloadButton, MoreOptions, Panel, PaneHeader, baseName, fmt, type ToolProps } from "./kit";
+import { cn } from "@/lib/utils";
+import { Check, CopyButton, DataTable, DownloadButton, MoreOptions, Panel, PaneHeader, baseName, fmt, type ToolProps } from "./kit";
 import { CsvInput, colLabel, useCsv } from "./_data-4/csv-input";
 
 const SAMPLE =
@@ -158,33 +159,19 @@ export default function CsvPivot({ t, c }: ToolProps) {
             <CopyButton text={tsv} c={c} />
             <DownloadButton data={csvOut} filename={name} c={c} type="text/csv;charset=utf-8" />
           </PaneHeader>
-          <div className="max-h-[560px] overflow-auto rounded-xl border border-border bg-surface-card">
-            <table className="w-full border-collapse text-[13px]">
-              <thead className="sticky top-0 z-10 bg-surface-section">
-                <tr>
-                  {table[0].map((h, i) => (
-                    <th key={i} className={`whitespace-nowrap border-b border-border px-3 py-2 font-semibold text-text-primary ${i === 0 ? "text-start" : "text-end"}`} dir="auto">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {table.slice(1).map((r, i) => {
-                  const isTotal = totals && i === table.length - 2;
-                  return (
-                    <tr key={i} className={isTotal ? "border-t-2 border-border bg-surface-section font-semibold" : "border-b border-border last:border-0"}>
-                      {r.map((v, j) => (
-                        <td key={j} className={`whitespace-nowrap px-3 py-1.5 ${j === 0 ? "text-start text-text-primary" : "text-end tabular-nums text-text-secondary"} ${totals && pivot.hasCols && j === r.length - 1 ? "font-semibold" : ""}`} dir={j === 0 ? "auto" : "ltr"}>
-                          {j === 0 || v === "" ? v : show(+v)}
-                        </td>
-                      ))}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            dense
+            maxHeight="35rem"
+            rows={table.slice(1).map((r, i) => ({ r, i }))}
+            rowClassName={({ i }) => (totals && i === table.length - 2 ? "border-t-2 bg-surface-section font-semibold" : undefined)}
+            columns={table[0].map((h, j) => ({
+              key: String(j),
+              header: <span dir="auto">{h}</span>,
+              numeric: j > 0,
+              className: cn(j === 0 ? "text-text-primary" : "text-text-secondary", totals && pivot.hasCols && j === table[0].length - 1 && "font-semibold"),
+              render: ({ r }: { r: string[] }) => (j === 0 ? <span dir="auto">{r[j]}</span> : r[j] === "" ? "" : show(+r[j])),
+            }))}
+          />
           <p className="mt-1 text-xs text-text-tertiary">{t.copyHint}</p>
         </div>
       )}

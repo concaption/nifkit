@@ -113,7 +113,7 @@ export default function CoinFlip({ t, c }: ToolProps) {
           <NumberField label={t.coins} value={count} onChange={setCount} min={1} max={50} />
         </div>
         <Field label={t.metal}>
-          <Segmented
+          <Segmented size="field"
             value={style}
             onChange={setStyle}
             label={t.metal}

@@ -89,7 +89,7 @@ export default function CompatibilityQuiz({ t, c }: ToolProps) {
   if (stage === "link")
     return (
       <div className="space-y-4">
-        <div className="rounded-2xl border border-brand-primary/30 bg-brand-primary-light/40 px-5 py-8 text-center shadow-xs">
+        <div className="panel border-brand-primary/30 bg-brand-primary-light/40 px-5 py-8 text-center">
           <LinkIcon size={28} aria-hidden="true" className="mx-auto text-brand-primary" />
           <div className="mt-3 text-xl font-semibold text-text-primary">{t.linkReady}</div>
           <p className="mx-auto mt-2 max-w-lg text-sm text-text-secondary">{t.linkHint}</p>
@@ -100,7 +100,7 @@ export default function CompatibilityQuiz({ t, c }: ToolProps) {
             <CopyButton text={link} c={c} size="md" variant="primary" label={t.copyLink} />
             {typeof navigator !== "undefined" && "share" in navigator && (
               <Button variant="secondary" className="gap-1.5" onClick={share}>
-                <Share2 size={16} aria-hidden="true" />
+                <Share2 size={15} aria-hidden="true" />
                 {t.share}
               </Button>
             )}
@@ -116,7 +116,7 @@ export default function CompatibilityQuiz({ t, c }: ToolProps) {
   if (stage === "result" && friend)
     return (
       <div className="space-y-4">
-        <div aria-live="polite" className="rounded-2xl border border-brand-primary/30 bg-brand-primary-light/40 px-5 py-10 text-center shadow-xs">
+        <div aria-live="polite" className="panel border-brand-primary/30 bg-brand-primary-light/40 px-5 py-10 text-center">
           <Heart size={28} aria-hidden="true" className="mx-auto text-brand-primary" />
           <div className="mt-2 text-xs font-semibold uppercase tracking-wide text-text-secondary">{fmt(t.matchWith, { n: friend.name || t.yourFriend })}</div>
           <div className="mt-1 text-7xl font-bold tabular-nums text-brand-primary">{pct}%</div>
@@ -145,7 +145,7 @@ export default function CompatibilityQuiz({ t, c }: ToolProps) {
         <div className="flex flex-wrap justify-center gap-2">
           <CopyButton text={fmt(t.resultShare, { p: pct, n: friend.name || t.yourFriend })} c={c} size="md" />
           <Button variant="primary" className="gap-1.5" onClick={restartOwn}>
-            <RotateCcw size={16} aria-hidden="true" />
+            <RotateCcw size={15} aria-hidden="true" />
             {t.makeOwn}
           </Button>
         </div>
@@ -155,7 +155,7 @@ export default function CompatibilityQuiz({ t, c }: ToolProps) {
   return (
     <div className="space-y-4">
       {friend ? (
-        <div className="rounded-2xl border border-brand-primary/30 bg-brand-primary-light/40 px-5 py-6 text-center">
+        <div className="panel border-brand-primary/30 bg-brand-primary-light/40 px-5 py-6 text-center">
           <div className="text-lg font-semibold text-text-primary">{fmt(t.invited, { n: friend.name || t.yourFriend })}</div>
           <p className="mt-1 text-sm text-text-secondary">{t.invitedHint}</p>
         </div>
@@ -209,11 +209,11 @@ export default function CompatibilityQuiz({ t, c }: ToolProps) {
         </Button>
       </div>
       {friend && (
-        <p className="text-center text-xs text-text-tertiary">
-          <button type="button" className="underline hover:text-text-primary" onClick={restartOwn}>
+        <div className="flex justify-center">
+          <Button variant="ghost" size="sm" onClick={restartOwn}>
             {t.startOwn}
-          </button>
-        </p>
+          </Button>
+        </div>
       )}
     </div>
   );

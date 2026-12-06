@@ -58,7 +58,7 @@ export default function DuplicateWordFinder({ t, c }: ToolProps) {
   doubles.forEach((d, i) => {
     preview.push(text.slice(pos, d.start));
     preview.push(
-      <mark key={i} className="rounded bg-semantic-error/20 text-text-primary">
+      <mark key={i} className="rounded-sm bg-semantic-error/20 text-text-primary">
         {text.slice(d.start, d.end)}
       </mark>,
     );

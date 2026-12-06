@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Controls, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { money, nf, parseNum, plain } from "./_business/num";
-import { Headline, Num, statFit } from "./_business/ui";
+import { Headline, Num } from "./_business/ui";
 
 export default function RoasCalculator({ t, c }: ToolProps) {
   const [spend, setSpend] = useState("2000");
@@ -33,7 +33,7 @@ export default function RoasCalculator({ t, c }: ToolProps) {
       {ok ? (
         <>
           <Headline label={t.roas} value={`${nf(roas, 2)}x`} sub={fmt(t.roasSub, { pct: nf(roas * 100, 0), v: money(roas) })} copy={plain(roas)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             {hasM && <Stat label={t.beRoas} value={`${nf(beRoas, 2)}x`} hint={roas >= beRoas ? t.above : t.below} />}
             {hasM && <Stat label={t.profit} value={money(profit)} />}
             {hasM && <Stat label={t.poas} value={`${nf((R * M) / S, 2)}x`} />}

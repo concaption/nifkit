@@ -79,7 +79,7 @@ export default function BaseCalc({ t, c, base, a0, b0, op0 }: { t: Record<string
           </div>
           <div className="panel space-y-1 text-sm">
             <p className="font-medium text-text-primary">{t.inDecimal}</p>
-            <p className="break-all font-mono text-[12.5px] text-text-secondary" dir="ltr">
+            <p className="break-all font-mono text-[13px] text-text-secondary" dir="ltr">
               {A!.toString()} {SYM[op]} {B!.toString()} = {res.value.toString()}
               {res.rem !== undefined ? ` r ${res.rem.toString()}` : ""}
             </p>

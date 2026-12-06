@@ -6,8 +6,7 @@ import { NumberField } from "@/components/ui/NumberField";
 import { RangeSlider } from "@/components/ui/Slider";
 import { Select } from "@/components/ui/Select";
 import { Shuffle } from "@/components/icons";
-import { cn } from "@/lib/utils";
-import { Check, Controls, ErrorText, Output, Panel, Segmented, fmt, type ToolProps } from "./kit";
+import { Chip, Check, Controls, ErrorText, Output, Panel, Segmented, fmt, type ToolProps } from "./kit";
 import { randInt, shuffle } from "./_random/rng";
 import { clampInt, joinWith, pick } from "./_random-2/util";
 import { POS, WORDS, type Pos } from "./_random-2/words";
@@ -94,18 +93,9 @@ export default function RandomWordGenerator({ t, c }: ToolProps) {
             <span className="label">{t.partsOfSpeech}</span>
             <div className="flex flex-wrap gap-1.5" role="group" aria-label={t.partsOfSpeech}>
               {POS.map((p) => (
-                <button
-                  key={p}
-                  type="button"
-                  aria-pressed={pos.has(p)}
-                  onClick={() => toggle(p)}
-                  className={cn(
-                    "min-h-10 rounded-lg border px-3 text-sm font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none",
-                    pos.has(p) ? "border-brand-primary bg-brand-primary-light text-brand-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover",
-                  )}
-                >
+                <Chip key={p} active={pos.has(p)} onClick={() => toggle(p)}>
                   {t[`pos_${p}`]}
-                </button>
+                </Chip>
               ))}
             </div>
           </div>

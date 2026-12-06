@@ -154,7 +154,7 @@ export default function LatexToImage({ t, c }: ToolProps) {
         {items.map((it, i) => (
           <li key={i} className="panel flex min-w-0 flex-col gap-3">
             <div className="flex min-h-24 items-center justify-center overflow-auto rounded-xl border border-border p-3" style={{ backgroundColor: transparent ? "#ffffff" : bg, backgroundImage: transparent ? "repeating-conic-gradient(#e5e7eb 0% 25%, #ffffff 0% 50%)" : undefined, backgroundSize: "16px 16px" }}>
-              {it.svg ? <img src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(it.svg)}`} alt={it.tex} className="max-w-full" style={{ height: Math.min(it.h! * 1.5, 220) }} /> : <p className="text-sm text-semantic-error">{it.error}</p>}
+              {it.svg ? <img src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(it.svg)}`} alt={it.tex} className="max-w-full" style={{ height: Math.min(it.h! * 1.5, 220) }} /> : <ErrorText msg={it.error} className="mt-0" />}
             </div>
             <div className="flex items-center gap-2">
               <code className="min-w-0 flex-1 truncate text-xs text-text-tertiary" dir="ltr" title={it.tex}>

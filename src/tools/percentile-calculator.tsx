@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Output, Panel, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { DataTable, Output, Panel, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { NumbersInput } from "./_data/numbers";
 import { nice, parseNumbers, percentile, percentileRank, sorted, type PctMethod } from "./_data/stats";
 import { useDeferredText } from "./_data/ui";
@@ -84,24 +84,17 @@ export default function PercentileCalculator({ t, c }: ToolProps) {
             </Panel>
             <Panel className="min-w-0 space-y-3">
               <h2 className="text-sm font-medium text-text-primary">{t.table}</h2>
-              <div className="overflow-auto rounded-xl border border-border">
-                <table className="w-full text-sm" dir="ltr">
-                  <thead className="bg-surface-section">
-                    <tr>
-                      <th className="px-3 py-2 text-start font-medium">{t.percentile}</th>
-                      <th className="px-3 py-2 text-end font-medium">{t.value}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {TABLE.map((k) => (
-                      <tr key={k} className="border-t border-border">
-                        <td className="px-3 py-1.5">P{k}</td>
-                        <td className="px-3 py-1.5 text-end font-mono tabular-nums">{nice(q(k))}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <DataTable
+                framed={false}
+                dense
+                maxHeight={null}
+                className="overflow-hidden rounded-xl border border-border"
+                rows={TABLE.map((k) => ({ k }))}
+                columns={[
+                  { key: "p", header: t.percentile, render: ({ k }) => <span dir="ltr">P{k}</span> },
+                  { key: "v", header: t.value, numeric: true, mono: true, render: ({ k }) => nice(q(k)) },
+                ]}
+              />
               <Output c={c} label={t.export} value={csv} rows={3} filename="percentiles.csv" />
             </Panel>
           </div>

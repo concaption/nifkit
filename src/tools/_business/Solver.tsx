@@ -39,7 +39,7 @@ export function Solver({
     <div className="space-y-4">
       <Controls className="grid items-start gap-4 sm:grid-cols-2">
         <Field label={solveLabel} className="col-span-full">
-          <Segmented value={target} onChange={setTarget} label={solveLabel} options={vars.map((v) => ({ value: v.key, label: v.label }))} />
+          <Segmented size="field" value={target} onChange={setTarget} label={solveLabel} options={vars.map((v) => ({ value: v.key, label: v.label }))} />
         </Field>
         {others.map((v) => (
           <Num key={v.key} label={v.label} value={vals[v.key] ?? ""} suffix={v.suffix} hint={v.hint} onChange={(s) => setVals((p) => ({ ...p, [v.key]: s }))} />

@@ -201,7 +201,7 @@ export default function CssGridGenerator({ t, c }: ToolProps) {
               <span className="text-sm font-semibold text-text-primary">{t.areas}</span>
               {areas.map((a, i) => (
                 <div key={i} className="flex items-center gap-2">
-                  <span className="h-4 w-4 shrink-0 rounded" style={{ background: COLORS[i % COLORS.length] }} />
+                  <span className="h-4 w-4 shrink-0 rounded-sm" style={{ background: COLORS[i % COLORS.length] }} />
                   <input className="field h-9 min-w-0 flex-1 font-mono text-[13px]" dir="ltr" value={a.name} aria-label={t.areaName} onChange={(e) => setAreas(areas.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
                   <span className="hidden font-mono text-xs text-text-tertiary sm:inline" dir="ltr">
                     {a.r1 + 1}/{a.c1 + 1} - {a.r2 + 1}/{a.c2 + 1}

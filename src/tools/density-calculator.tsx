@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Select } from "@/components/ui/Select";
-import { Controls, Field, Segmented, type ToolProps } from "./kit";
+import { Controls, Field, Segmented, type ToolProps, ErrorText } from "./kit";
 import { DataTable, Headline, Num } from "./_utilities/ui";
 import { parseNum, sig } from "./_utilities/num";
 
@@ -46,7 +46,7 @@ export default function DensityCalculator({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.solveFor}>
-          <Segmented
+          <Segmented size="field"
             value={solve}
             onChange={setSolve}
             label={t.solveFor}
@@ -80,7 +80,7 @@ export default function DensityCalculator({ t, c }: ToolProps) {
         )}
       </Controls>
       {!ok ? (
-        <p className="text-sm text-semantic-error">{t.invalid}</p>
+        <ErrorText variant="panel" msg={t.invalid} />
       ) : (
         <>
           <Headline label={t[solve]} value={`${sig(out / units[mainU], 6)} ${mainU}`} sub={solve === "density" ? "ρ = m / V" : solve === "mass" ? "m = ρ x V" : "V = m / ρ"} copy={`${sig(out / units[mainU], 6)} ${mainU}`} c={c} />

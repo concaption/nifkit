@@ -103,7 +103,7 @@ export default function LineEndingConverter({ t, c }: ToolProps) {
                   </Button>
                 )}
               </div>
-              <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface-card">
+              <ul className="panel divide-y divide-border overflow-hidden p-0">
                 {items.map((it, i) => (
                   <li key={i} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm">
                     <div className="min-w-0 flex-1 basis-48">

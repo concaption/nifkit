@@ -2,8 +2,7 @@
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { SearchInput } from "@/components/ui/SearchInput";
-import { cn } from "@/lib/utils";
-import { fmt, type ToolProps } from "./kit";
+import { Chip, EmptyState, fmt, type ToolProps } from "./kit";
 import { CODES } from "./_developer/http-codes";
 import { CopyIcon } from "./_developer/ui";
 
@@ -29,18 +28,9 @@ export default function HttpStatus({ t, c }: ToolProps) {
         <SearchInput value={q} onChange={setQ} placeholder={t.search} ariaLabel={t.search} />
         <div className="flex flex-wrap gap-1.5">
           {CLASSES.map((k) => (
-            <button
-              key={k}
-              type="button"
-              aria-pressed={cls === k}
-              onClick={() => setCls(k)}
-              className={cn(
-                "min-h-9 rounded-full border px-3 py-1 text-sm transition-colors",
-                cls === k ? "border-brand-primary bg-brand-primary-light text-text-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover",
-              )}
-            >
+            <Chip key={k} active={cls === k} onClick={() => setCls(k)}>
               {k === "all" ? t.all : `${k}xx ${t[`c${k}`]}`}
-            </button>
+            </Chip>
           ))}
         </div>
       </div>
@@ -66,7 +56,7 @@ export default function HttpStatus({ t, c }: ToolProps) {
           </li>
         ))}
       </ul>
-      {!list.length && <p className="panel text-sm text-text-tertiary">{t.none}</p>}
+      {!list.length && <EmptyState compact title={t.none} />}
     </div>
   );
 }

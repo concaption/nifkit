@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { Check, Controls, ErrorText, FileDrop, Output, PaneHeader, baseName, fmt, type ToolProps } from "./kit";
+import { Check, Controls, DataTable, ErrorText, FileDrop, Output, PaneHeader, baseName, fmt, type ToolProps } from "./kit";
 import { parseDelimited } from "./_database/delim";
 import { GENERICS, identityColumn, inferColumns, literal, quoteIdent, snake, typeName, type ColumnInfo, type Dialect, type Generic } from "./_database/infer";
 
@@ -132,46 +132,44 @@ export default function CreateTableGenerator({ t, c }: ToolProps) {
       </Controls>
 
       {cols.length > 0 && (
-        <div className="panel overflow-x-auto p-0">
-          <table className="w-full min-w-[560px] text-sm">
-            <thead className="bg-surface-section text-start text-xs text-text-secondary">
-              <tr>
-                <th className="px-3 py-2 text-start font-medium">{t.colColumn}</th>
-                <th className="px-3 py-2 text-start font-medium">{t.colDetected}</th>
-                <th className="px-3 py-2 text-start font-medium">{t.colSqlType}</th>
-                <th className="px-3 py-2 text-start font-medium">{t.colNulls}</th>
-                <th className="px-3 py-2 text-start font-medium">{t.colSample}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {cols.map((col) => (
-                <tr key={col.source} className="border-t border-border">
-                  <td className="px-3 py-1.5 font-mono text-[13px] text-text-primary" dir="ltr">
+        <div className="min-w-0 space-y-1.5">
+          <DataTable
+            maxHeight={null}
+            dense
+            rows={cols}
+            rowKey={(col) => col.source}
+            columns={[
+              {
+                key: "name",
+                header: t.colColumn,
+                mono: true,
+                render: (col) => (
+                  <>
                     {col.name}
-                    {col.name === pkCol && <span className="ms-1.5 text-xs font-semibold text-semantic-warning">PK</span>}
-                  </td>
-                  <td className="px-3 py-1.5">
-                    <Select
-                      size="sm"
-                      aria-label={fmt(t.typeFor, { name: col.name })}
-                      value={col.type}
-                      onChange={(v) => setOverrides((o) => ({ ...o, [col.source]: v as Generic }))}
-                      options={GENERICS.map((g) => ({ value: g, label: t["g_" + g] ?? g }))}
-                      containerClassName="min-w-[150px]"
-                    />
-                  </td>
-                  <td className="px-3 py-1.5 font-mono text-[12px] text-text-secondary" dir="ltr">
-                    {typeName(col, dialect, exactLen)}
-                  </td>
-                  <td className="px-3 py-1.5 text-xs text-text-secondary">{col.nullable ? t.yes : t.no}</td>
-                  <td className="max-w-[220px] truncate px-3 py-1.5 font-mono text-[12px] text-text-tertiary" dir="ltr" title={col.sample}>
-                    {col.sample}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="border-t border-border px-3 py-2 text-xs text-text-tertiary">{fmt(t.inferredFrom, { n: parsed.data?.rows.length ?? 0 })}</p>
+                    {col.name === pkCol && <span className="ms-1.5 font-sans text-xs font-semibold text-semantic-warning">PK</span>}
+                  </>
+                ),
+              },
+              {
+                key: "type",
+                header: t.colDetected,
+                render: (col) => (
+                  <Select
+                    size="sm"
+                    aria-label={fmt(t.typeFor, { name: col.name })}
+                    value={col.type}
+                    onChange={(v) => setOverrides((o) => ({ ...o, [col.source]: v as Generic }))}
+                    options={GENERICS.map((g) => ({ value: g, label: t["g_" + g] ?? g }))}
+                    containerClassName="min-w-[150px]"
+                  />
+                ),
+              },
+              { key: "sql", header: t.colSqlType, mono: true, className: "text-xs text-text-secondary", render: (col) => typeName(col, dialect, exactLen) },
+              { key: "nulls", header: t.colNulls, className: "text-xs text-text-secondary", render: (col) => (col.nullable ? t.yes : t.no) },
+              { key: "sample", header: t.colSample, mono: true, className: "text-xs text-text-tertiary", render: (col) => <span title={col.sample} className="block max-w-[220px] truncate">{col.sample}</span> },
+            ]}
+          />
+          <p className="text-xs text-text-tertiary">{fmt(t.inferredFrom, { n: parsed.data?.rows.length ?? 0 })}</p>
         </div>
       )}
 

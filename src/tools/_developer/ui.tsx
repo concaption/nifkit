@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Check as CheckIcon, Copy } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { Controls, CopyButton, DownloadButton, ErrorText, PaneHeader, copyText, type Common } from "../kit";
+import { Controls, CopyButton, DownloadButton, ErrorText, KeyValue, PaneHeader, copyText, type Common } from "../kit";
 
 /** Debounce big inputs so typing stays smooth. */
 export function useDeferredText(input: string, limit = 200_000) {
@@ -99,20 +99,9 @@ export function TwoPane({
   );
 }
 
-/** Small key/value list. */
+/** Small key/value list (kit KeyValue). */
 export function KV({ rows, mono = true }: { rows: [ReactNode, ReactNode][]; mono?: boolean }) {
-  return (
-    <dl className="divide-y divide-border text-sm">
-      {rows.map(([k, v], i) => (
-        <div key={i} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2 first:pt-0 last:pb-0">
-          <dt className="text-text-secondary">{k}</dt>
-          <dd className={cn("min-w-0 break-all text-end text-text-primary", mono && "font-mono text-[13px]")} dir={mono ? "ltr" : undefined}>
-            {v}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
+  return <KeyValue items={rows} mono={mono} />;
 }
 
 /** Simple table wrapper with tokens. */

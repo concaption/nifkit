@@ -220,7 +220,7 @@ export default function AlarmClock({ t }: ToolProps) {
                       aria-pressed={sel}
                       aria-label={dayLong[i]}
                       onClick={() => update(a.id, { days: sel ? a.days.filter((x) => x !== i) : [...a.days, i].sort() })}
-                      className={cn("size-8 rounded-full border text-xs font-medium focus-visible:shadow-focus focus-visible:outline-none", sel ? "border-brand-primary bg-brand-primary text-white" : "border-border text-text-secondary hover:border-border-hover")}
+                      className={cn("size-8 rounded-full border text-xs font-medium focus-visible:shadow-focus focus-visible:outline-none", sel ? "border-brand-primary bg-brand-primary text-brand-on-primary" : "border-border text-text-secondary hover:border-border-hover")}
                     >
                       {d}
                     </button>

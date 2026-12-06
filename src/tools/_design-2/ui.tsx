@@ -31,7 +31,7 @@ export function CodeOut({ code, c, label, filename, className, maxH = "max-h-96"
         {filename && <DownloadButton data={code} filename={filename} c={c} />}
         <CopyButton text={code} c={c} />
       </PaneHeader>
-      <pre dir="ltr" className={cn("overflow-auto whitespace-pre-wrap break-all rounded-xl border border-border bg-surface-section p-3 font-mono text-[13px] leading-5 text-text-primary", maxH)}>
+      <pre dir="ltr" className={cn("overflow-auto whitespace-pre-wrap break-all subpanel font-mono text-[13px] leading-5 text-text-primary", maxH)}>
         <code>{code}</code>
       </pre>
     </div>

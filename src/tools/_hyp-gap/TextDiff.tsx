@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { Check, CopyButton, DownloadButton, Segmented, Stat, Stats, fmt, type Common } from "../kit";
+import { Check, CopyButton, DownloadButton, EmptyState, Segmented, Stat, Stats, fmt, type Common } from "../kit";
 import { nextFrame, type PdfjsDoc } from "../_pdf/core";
 import { itemsToLines, textItems } from "../_pdf/text";
 import { diffToText, diffWords, layout, tokenize, type DiffResult, type Tok } from "./worddiff";
@@ -62,7 +62,7 @@ export function TextDiff({ da, db, t, c, page, setPage, names }: { da: PdfjsDoc;
     );
   const wordsA = toks.a.reduce((s, p) => s + p.length, 0);
   const wordsB = toks.b.reduce((s, p) => s + p.length, 0);
-  if (!wordsA && !wordsB) return <p className="panel text-sm text-text-secondary">{t.noText}</p>;
+  if (!wordsA && !wordsB) return <EmptyState icon={null} title={t.noText} />;
 
   const r: DiffResult = scope === "doc" ? whole! : perPage[page - 1];
   const changedPages = perPage.filter((d) => d.added + d.removed > 0).length;
@@ -104,7 +104,7 @@ export function TextDiff({ da, db, t, c, page, setPage, names }: { da: PdfjsDoc;
               const n = d.added + d.removed;
               return (
                 <li key={i} className="shrink-0">
-                  <button type="button" onClick={() => setPage(i + 1)} aria-current={page === i + 1} className={cn("flex w-full items-center justify-between gap-2 rounded-lg border px-3 py-1.5 text-sm", page === i + 1 ? "border-brand-primary bg-brand-primary-light" : "border-border bg-surface-card hover:border-border-hover")}>
+                  <button type="button" onClick={() => setPage(i + 1)} aria-current={page === i + 1} className={cn("flex w-full items-center justify-between gap-2 rounded-lg border px-3 py-1.5 text-sm transition-colors focus-visible:shadow-focus focus-visible:outline-none", page === i + 1 ? "border-brand-primary/40 bg-brand-primary/10 text-brand-primary-ink dark:text-brand-primary" : "border-border bg-surface-card text-text-primary hover:border-border-hover")}>
                     <span className="tabular-nums">{fmt(t.page, { n: i + 1 })}</span>
                     <Badge variant={n === 0 ? "success" : "warning"}>{n === 0 ? t.same : `+${d.added} -${d.removed}`}</Badge>
                   </button>
@@ -139,8 +139,8 @@ export function TextDiff({ da, db, t, c, page, setPage, names }: { da: PdfjsDoc;
 
 function DiffView({ r, t, fold, showPages }: { r: DiffResult; t: T; fold: boolean; showPages: boolean }) {
   const toks = layout(r.parts);
-  if (!toks.length) return <p className="rounded-2xl border border-border bg-surface-card p-4 text-sm text-text-tertiary">{t.noTextPage}</p>;
-  if (r.added + r.removed === 0 && !showPages) return <p className="rounded-2xl border border-border bg-surface-card p-4 text-sm text-text-secondary">{t.noChangesPage}</p>;
+  if (!toks.length) return <EmptyState icon={null} compact title={t.noTextPage} />;
+  if (r.added + r.removed === 0 && !showPages) return <p className="panel text-sm text-text-secondary">{t.noChangesPage}</p>;
   const nodes: ReactNode[] = [];
   let lastPage = 0;
   let i = 0;
@@ -177,7 +177,7 @@ function DiffView({ r, t, fold, showPages }: { r: DiffResult; t: T; fold: boolea
     i++;
   }
   return (
-    <div dir="auto" className="max-h-[70vh] overflow-auto whitespace-pre-wrap rounded-2xl border border-border bg-surface-card p-4 text-sm leading-7 text-text-primary [overflow-wrap:anywhere]">
+    <div dir="auto" className="panel max-h-[70vh] overflow-auto whitespace-pre-wrap text-sm leading-7 text-text-primary [overflow-wrap:anywhere]">
       {nodes}
     </div>
   );

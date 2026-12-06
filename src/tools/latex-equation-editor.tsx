@@ -126,11 +126,11 @@ export default function LatexEquationEditor({ t, c }: ToolProps) {
             <textarea id="eq-src" ref={ta} className="code-field min-h-32" dir="ltr" spellCheck={false} value={tex} onChange={(e) => setTex(e.target.value)} />
             {r?.error && (
               <div role="alert" className="mt-2 space-y-1">
-                <p className="text-sm text-semantic-error">{r.error}</p>
+                <ErrorText msg={r.error} className="mt-0" />
                 {errAt != null && (
                   <pre className="overflow-x-auto rounded-lg bg-surface-section p-2 font-mono text-xs text-text-secondary" dir="ltr">
                     {tex.slice(Math.max(0, errAt - 30), errAt)}
-                    <mark className="rounded bg-semantic-error/20 text-semantic-error">{tex.slice(errAt, errAt + 1) || " "}</mark>
+                    <mark className="rounded-sm bg-semantic-error/20 text-semantic-error">{tex.slice(errAt, errAt + 1) || " "}</mark>
                     {tex.slice(errAt + 1, errAt + 30)}
                   </pre>
                 )}

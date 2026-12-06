@@ -19,7 +19,7 @@ export const pos = (s: string) => {
 export function SysField({ t, sys, setSys }: { t: T; sys: Sys; setSys: (s: Sys) => void }) {
   return (
     <Field label={t.units}>
-      <Segmented
+      <Segmented size="field"
         value={sys}
         onChange={setSys}
         label={t.units}

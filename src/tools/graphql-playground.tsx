@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Check, CopyButton, ErrorText, PaneHeader, Segmented, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, Chip, CopyButton, EmptyState, ErrorText, fmt, formatBytes, PaneHeader, Segmented, Stat, Stats, type ToolProps } from "./kit";
 import { JsonTree } from "./_explain/JsonTree";
 
 type GQL = typeof import("graphql");
@@ -308,20 +308,25 @@ export default function GraphqlPlayground({ t, c }: ToolProps) {
                 <Stat label={t.errors} value={<span className={errors.length ? "text-semantic-error" : undefined}>{errors.length}</span>} />
               </Stats>
               {errors.length > 0 && (
-                <ul className="space-y-1 rounded-xl border border-semantic-error/40 p-3 text-sm text-semantic-error">
-                  {errors.slice(0, 10).map((e, i) => (
-                    <li key={i} dir="auto">{e.message}</li>
-                  ))}
-                </ul>
+                <ErrorText
+                  variant="panel"
+                  msg={
+                    <ul className="space-y-1">
+                      {errors.slice(0, 10).map((e, i) => (
+                        <li key={i} dir="auto">{e.message}</li>
+                      ))}
+                    </ul>
+                  }
+                />
               )}
               {view === "tree" && typeof resp.body === "object" && resp.body !== null ? (
                 <JsonTree value={resp.body} className="max-h-[60vh]" />
               ) : (
-                <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap break-all rounded-xl bg-surface-section p-3 font-mono text-[12.5px]" dir="ltr">{typeof resp.body === "string" ? resp.raw : JSON.stringify(resp.body, null, 2)}</pre>
+                <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap break-all rounded-xl bg-surface-section p-3 font-mono text-[13px]" dir="ltr">{typeof resp.body === "string" ? resp.raw : JSON.stringify(resp.body, null, 2)}</pre>
               )}
             </>
           )}
-          {!resp && !busy && !err && <p className="panel text-sm text-text-tertiary">{t.emptyResponse}</p>}
+          {!resp && !busy && !err && <EmptyState compact title={t.emptyResponse} />}
         </div>
       </div>
       <ErrorText msg={schemaErr} />
@@ -362,10 +367,10 @@ export default function GraphqlPlayground({ t, c }: ToolProps) {
                 <ul className="flex max-h-80 flex-wrap gap-1.5 overflow-auto">
                   {shownTypes.map((x) => (
                     <li key={x.name}>
-                      <button type="button" onClick={() => setTypeSel(x.name)} className="rounded-lg border border-border px-2 py-0.5 font-mono text-xs hover:bg-surface-section focus-visible:shadow-focus focus-visible:outline-none" dir="ltr">
+                      <Chip size="sm" onClick={() => setTypeSel(x.name)} className="font-mono" dir="ltr">
                         <span className="text-text-tertiary">{kindOf(x)} </span>
                         {x.name}
-                      </button>
+                      </Chip>
                     </li>
                   ))}
                 </ul>

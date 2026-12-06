@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Play } from "@/components/icons";
-import { Check, Controls, ErrorText, Field, Panel, Segmented, type ToolProps } from "./kit";
+import { Check, Chip, Controls, ErrorText, Field, Panel, Segmented, type ToolProps } from "./kit";
 import { CodeOut, Sl } from "./_frontend/ui";
 
 type B = [number, number, number, number];
@@ -229,12 +229,12 @@ export default function CubicBezierEditor({ t, c }: ToolProps) {
               {Object.entries(PRESETS).map(([k, v]) => {
                 const on = v.every((x, i) => x === b[i]);
                 return (
-                  <button key={k} type="button" onClick={() => (setB(v), setText(""))} aria-pressed={on} className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 font-mono text-[12px] transition-colors focus-visible:shadow-focus focus-visible:outline-none ${on ? "border-brand-primary bg-brand-primary-light text-brand-primary" : "border-border text-text-secondary hover:border-border-hover hover:text-text-primary"}`}>
+                  <Chip key={k} active={on} onClick={() => (setB(v), setText(""))} className="font-mono text-xs">
                     <svg viewBox="-2 -12 24 44" className="h-5 w-3.5" aria-hidden="true">
                       <path d={`M0,20 C${v[0] * 20},${20 - v[1] * 20} ${v[2] * 20},${20 - v[3] * 20} 20,0`} fill="none" stroke="currentColor" strokeWidth={2.5} />
                     </svg>
                     {k}
-                  </button>
+                  </Chip>
                 );
               })}
             </div>

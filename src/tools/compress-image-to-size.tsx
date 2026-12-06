@@ -6,7 +6,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Check, Controls, FileResult, MoreOptions, Segmented, download, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, Controls, download, ErrorText, FileResult, fmt, formatBytes, MoreOptions, Segmented, type ToolProps } from "./kit";
 import { canEncode, closeBitmap, dims, encode, isImageFile, makeCanvas, openBitmap, outName, sampleLandscape, yieldUI, zipBlobs } from "./_image-3/img";
 import { BeforeAfter, Chips, ImageDrop, Stage, Thumb, useObjectUrl } from "./_image-3/ui";
 
@@ -103,7 +103,7 @@ function Row({ it, t, c, onRemove }: { it: Item; t: ToolProps["t"]; c: ToolProps
           {r?.quality != null && ` · ${Math.round(r.quality * 100)}%`}
         </div>
         {r && !r.hit && <div className="text-xs text-semantic-warning">{t.missed}</div>}
-        {it.error && <div className="text-xs text-semantic-error">{it.error}</div>}
+        <ErrorText msg={it.error} className="mt-0 text-xs" />
       </div>
       <IconButton label={c.download} variant="secondary" size="sm" disabled={!r} onClick={() => r && download(r.blob, r.name)}>
         <Download aria-hidden="true" />
@@ -224,6 +224,7 @@ export default function CompressImageToSize({ t, c }: ToolProps) {
             }}
             options={PRESETS.map((p) => ({ value: p, label: +p >= 1000 ? `${+p / 1000} MB` : `${p} KB` }))}
           />
+          <p className="mt-2 text-xs text-text-tertiary">{t.kbNote}</p>
         </div>
         <MoreOptions c={c} className="basis-full">
           <Check label={t.allowResize} v={allowResize} set={setAllowResize} />
@@ -238,7 +239,6 @@ export default function CompressImageToSize({ t, c }: ToolProps) {
           <p className="basis-full text-xs text-text-tertiary">{t.minQualityHint}</p>
         </MoreOptions>
       </Controls>
-      <p className="text-xs text-text-tertiary">{t.kbNote}</p>
 
       {!items.length && <ImageDrop c={c} t={t} multiple onFiles={add} sample={async () => [await sampleLandscape(0, 2400, 1600)]} />}
 
@@ -264,7 +264,7 @@ export default function CompressImageToSize({ t, c }: ToolProps) {
             </IconButton>
           </div>
           {one.res && !one.res.hit && <p className="text-sm text-semantic-warning">{t.missed}</p>}
-          {one.error ? <p className="text-sm text-semantic-error">{one.error}</p> : <FileResult c={c} blob={busy ? null : one.res?.blob} filename={one.res?.name ?? ""} before={one.file.size} />}
+          {one.error ? <ErrorText variant="panel" msg={one.error} className="mt-0" /> : <FileResult c={c} blob={busy ? null : one.res?.blob} filename={one.res?.name ?? ""} before={one.file.size} />}
         </div>
       )}
 
@@ -284,7 +284,7 @@ export default function CompressImageToSize({ t, c }: ToolProps) {
               </Button>
             </div>
           </div>
-          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface-card shadow-xs">
+          <ul className="panel divide-y divide-border overflow-hidden p-0">
             {items.map((it) => (
               <Row key={it.id} it={it} t={t} c={c} onRemove={() => setItems((cur) => cur.filter((x) => x.id !== it.id))} />
             ))}

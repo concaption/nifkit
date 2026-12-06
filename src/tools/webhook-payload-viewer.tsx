@@ -96,7 +96,7 @@ export default function WebhookPayloadViewer({ t, c }: ToolProps) {
                 {parsed.det!.fields.map(([k, v], i) => (
                   <div key={i} className="flex min-w-0 gap-2">
                     <dt className="shrink-0 font-mono text-xs text-text-tertiary" dir="ltr">{k}</dt>
-                    <dd className="min-w-0 break-all font-mono text-[12.5px] text-text-primary" dir="ltr">{v}</dd>
+                    <dd className="min-w-0 break-all font-mono text-[13px] text-text-primary" dir="ltr">{v}</dd>
                   </div>
                 ))}
               </dl>
@@ -111,7 +111,7 @@ export default function WebhookPayloadViewer({ t, c }: ToolProps) {
           {view === "tree" ? (
             <JsonTree value={parsed.value} className="max-h-[32rem]" />
           ) : (
-            <pre className="max-h-[32rem] overflow-auto rounded-2xl border border-border bg-surface-card p-3 font-mono text-[12.5px]" dir="ltr">{pretty}</pre>
+            <pre className="max-h-[32rem] overflow-auto rounded-2xl border border-border bg-surface-card p-3 font-mono text-[13px] shadow-card" dir="ltr">{pretty}</pre>
           )}
           <Panel className="space-y-3">
             <p className="text-sm font-medium text-text-primary">{t.verifyTitle}</p>

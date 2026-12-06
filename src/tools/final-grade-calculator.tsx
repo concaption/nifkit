@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Controls, fmt, type ToolProps } from "./kit";
+import { Controls, fmt, type ToolProps, ErrorText } from "./kit";
 import { Headline, Num, DataTable } from "./_utilities/ui";
 import { parseNum } from "./_utilities/num";
 import { courseGrade, finalNeeded } from "./_home-life/calc";
@@ -32,16 +32,16 @@ export default function FinalGradeCalculator({ t, c }: ToolProps) {
         <Num label={t.target} value={target} onChange={setTarget} suffix="%" className="w-full sm:w-44" />
       </Controls>
       {!ok ? (
-        <p className="text-sm text-semantic-error">{t.invalid}</p>
+        <ErrorText variant="panel" msg={t.invalid} />
       ) : (
         <>
           <Headline label={t.need} value={`${r1(need)}%`} sub={verdict} copy={`${r1(need)}%`} c={c} />
           <div className="panel space-y-1 text-sm text-text-secondary">
             <p className="font-medium text-text-primary">{t.working}</p>
-            <p dir="ltr" className="font-mono text-[12.5px]">
+            <p dir="ltr" className="font-mono text-[13px]">
               final = (target - current x (1 - w)) / w
             </p>
-            <p dir="ltr" className="font-mono text-[12.5px]">
+            <p dir="ltr" className="font-mono text-[13px]">
               = ({tg} - {cur} x {r1(1 - w / 100)}) / {r1(w / 100)} = {r1(need)}%
             </p>
           </div>

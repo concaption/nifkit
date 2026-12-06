@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { cn } from "@/lib/utils";
-import { CopyButton, fmt } from "../kit";
+import { CopyButton, fmt, ErrorText } from "../kit";
 import { useCalc } from "./ctx";
 import { explain } from "./errors";
 import { format } from "./format";
@@ -196,10 +196,10 @@ export function MatrixPanel() {
         ))}
       </div>
       {out && (
-        <section className="rounded-xl border border-border bg-surface-card p-3" aria-live="polite">
+        <section className="panel" aria-live="polite">
           <h3 className="mb-2 text-[13px] font-semibold text-text-secondary">{out.label}</h3>
           {"error" in out ? (
-            <p className="text-[13px] text-semantic-error">{out.error}</p>
+            <ErrorText msg={out.error} className="mt-0" />
           ) : (
             <div className="space-y-3">
               {out.parts.map((p, i) => {
@@ -207,7 +207,7 @@ export function MatrixPanel() {
                 const isMatrix = s.kind === "matrix";
                 return (
                   <div key={i} className="space-y-1.5">
-                    {p.title && <p className="text-[12px] font-medium text-text-tertiary">{p.title}</p>}
+                    {p.title && <p className="text-xs font-medium text-text-tertiary">{p.title}</p>}
                     <div className="overflow-x-auto py-1 text-[15px]" dir="ltr">
                       <Tex tex={s.tex} fallback={s.text} display={isMatrix} />
                     </div>
@@ -263,7 +263,7 @@ function GridEditor({ name, grid, onChange, hint }: { name: string; grid: Grid; 
     onChange(make(Math.min(12, r), Math.min(12, c), (i, j) => data[i - i0]?.[j - j0] ?? grid[i]?.[j] ?? "0"));
   };
   return (
-    <section className="space-y-2 rounded-xl border border-border bg-surface-card p-3">
+    <section className="panel space-y-2">
       <div className="flex flex-wrap items-end gap-2">
         <h3 className="me-auto text-[15px] font-semibold text-text-primary">{fmt(t.matrixName, { name })}</h3>
         <NumberField value={rows} onChange={(v) => resize(v ?? 1, cols)} label={t.rows} min={1} max={12} step={1} className="w-24" />
@@ -298,7 +298,7 @@ function GridEditor({ name, grid, onChange, hint }: { name: string; grid: Grid; 
           {t.random}
         </Button>
       </div>
-      {hint && <p className="text-[11.5px] text-text-tertiary">{hint}</p>}
+      {hint && <p className="text-xs text-text-tertiary">{hint}</p>}
     </section>
   );
 }

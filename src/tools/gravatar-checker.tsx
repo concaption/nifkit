@@ -141,7 +141,7 @@ export default function GravatarChecker({ t, c }: ToolProps) {
                 ["MD5", hs.md5, t.md5Hint],
               ] as const
             ).map(([label, v, hint]) => (
-              <div key={label} className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-surface-card p-3 shadow-xs">
+              <div key={label} className="panel flex min-w-0 items-center gap-3 p-3">
                 <div className="min-w-0 flex-1">
                   <div className="text-xs text-text-secondary">
                     {label} · {hint}
@@ -163,7 +163,7 @@ export default function GravatarChecker({ t, c }: ToolProps) {
             <Select label={t.fallback} value={def} onChange={setDef} containerClassName="w-full sm:w-44" options={DEFAULTS.map((d) => ({ value: d, label: t["d_" + d] ?? d }))} />
             <Select label={t.rating} value={rating} onChange={setRating} containerClassName="w-full sm:w-32" options={["g", "pg", "r", "x"].map((r) => ({ value: r, label: r.toUpperCase() }))} />
           </Controls>
-          <div className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-surface-card p-3 shadow-xs">
+          <div className="panel flex min-w-0 items-center gap-3 p-3">
             <div className="min-w-0 flex-1">
               <div className="text-xs text-text-secondary">{t.imageUrl}</div>
               <div className="break-all font-mono text-[13px] text-text-primary" dir="ltr">

@@ -6,7 +6,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Check, ErrorText, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Check, DataTable, ErrorText, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { parseDDL } from "./_database/ddl";
 import { ENGINE_INFO, STYPES, VARIABLE, estimate, fromSqlType, valueBytes, type Engine, type SCol, type SType } from "./_database/sizing";
 
@@ -132,7 +132,7 @@ export default function DatabaseSizeEstimator({ t }: ToolProps) {
           value={ddl}
           onChange={(e) => importDdl(e.target.value)}
           placeholder="CREATE TABLE orders (id BIGSERIAL PRIMARY KEY, status VARCHAR(20) NOT NULL, ...);"
-          className="w-full resize-y rounded-xl border border-border bg-surface-card px-4 py-3 font-mono text-sm text-text-primary placeholder:text-text-muted hover:border-border-hover focus:border-brand-primary focus:shadow-focus focus:outline-none"
+          className="field resize-y font-mono"
         />
         <ErrorText msg={ddlErr} />
       </div>
@@ -212,59 +212,34 @@ export default function DatabaseSizeEstimator({ t }: ToolProps) {
       </Stats>
 
       {est.indexes.length > 0 && (
-        <div className="panel overflow-x-auto p-0">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-border text-text-secondary">
-                <th className="px-4 py-2 text-start font-medium">{t.index}</th>
-                <th className="px-4 py-2 text-end font-medium">{t.entry}</th>
-                <th className="px-4 py-2 text-end font-medium">{t.now}</th>
-                <th className="px-4 py-2 text-end font-medium">{fmt(t.atMonth, { m: end.m })}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {est.indexes.map((ix) => (
-                <tr key={ix.label} className="border-b border-border last:border-0">
-                  <td className="px-4 py-2 font-mono text-xs" dir="ltr">
-                    {ix.label}
-                  </td>
-                  <td className="px-4 py-2 text-end tabular-nums">{Math.round(ix.entryBytes)} B</td>
-                  <td className="px-4 py-2 text-end tabular-nums">{human(ix.bytes(now.rows))}</td>
-                  <td className="px-4 py-2 text-end tabular-nums">{human(ix.bytes(end.rows))}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DataTable
+          maxHeight={null}
+          rows={est.indexes.map((ix) => ({ ix }))}
+          rowKey={({ ix }) => ix.label}
+          columns={[
+            { key: "ix", header: t.index, mono: true, className: "text-xs", render: ({ ix }) => ix.label },
+            { key: "entry", header: t.entry, numeric: true, render: ({ ix }) => `${Math.round(ix.entryBytes)} B` },
+            { key: "now", header: t.now, numeric: true, render: ({ ix }) => human(ix.bytes(now.rows)) },
+            { key: "end", header: fmt(t.atMonth, { m: end.m }), numeric: true, render: ({ ix }) => human(ix.bytes(end.rows)) },
+          ]}
+        />
       )}
 
       {projection.length > 1 && <GrowthChart data={projection} t={t} />}
 
-      <div className="panel overflow-x-auto p-0">
-        <table className="w-full text-sm">
-          <caption className="sr-only">{t.projection}</caption>
-          <thead>
-            <tr className="border-b border-border text-text-secondary">
-              <th className="px-4 py-2 text-start font-medium">{t.month}</th>
-              <th className="px-4 py-2 text-end font-medium">{t.rowsCol}</th>
-              <th className="px-4 py-2 text-end font-medium">{t.tableCol}</th>
-              <th className="px-4 py-2 text-end font-medium">{t.indexCol}</th>
-              <th className="px-4 py-2 text-end font-medium">{t.totalCol}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {milestones.map((p) => (
-              <tr key={p.m} className="border-b border-border last:border-0">
-                <td className="px-4 py-2">{p.m === 0 ? t.now : p.m}</td>
-                <td className="px-4 py-2 text-end tabular-nums">{p.rows.toLocaleString()}</td>
-                <td className="px-4 py-2 text-end tabular-nums">{human(p.table)}</td>
-                <td className="px-4 py-2 text-end tabular-nums">{human(p.index)}</td>
-                <td className="px-4 py-2 text-end font-medium tabular-nums">{human(p.total)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <DataTable
+        caption={t.projection}
+        maxHeight={null}
+        rows={milestones}
+        rowKey={(p) => p.m}
+        columns={[
+          { key: "m", header: t.month, render: (p) => (p.m === 0 ? t.now : p.m) },
+          { key: "rows", header: t.rowsCol, numeric: true, render: (p) => p.rows.toLocaleString() },
+          { key: "table", header: t.tableCol, numeric: true, render: (p) => human(p.table) },
+          { key: "index", header: t.indexCol, numeric: true, render: (p) => human(p.index) },
+          { key: "total", header: t.totalCol, numeric: true, className: "font-medium", render: (p) => human(p.total) },
+        ]}
+      />
       <p className="text-xs text-text-tertiary">{t.disclaimer}</p>
     </div>
   );

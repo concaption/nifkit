@@ -136,7 +136,7 @@ export default function MarkdownPreview({ t, c }: ToolProps) {
               <ul className="max-h-[70vh] space-y-1 overflow-auto text-sm">
                 {hs.map((h, i) => (
                   <li key={i} style={{ paddingInlineStart: `${(h.level - 1) * 12}px` }}>
-                    <a href={`#${h.slug}`} className="block truncate rounded px-1 py-0.5 text-text-secondary hover:bg-surface-section hover:text-text-primary">
+                    <a href={`#${h.slug}`} className="block truncate rounded-sm px-1 py-0.5 text-text-secondary hover:bg-surface-section hover:text-text-primary">
                       {h.text}
                     </a>
                   </li>

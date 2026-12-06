@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { SearchInput } from "@/components/ui/SearchInput";
-import { Check, CopyButton, Panel, PaneHeader, Segmented, copyText, fmt, type ToolProps } from "./kit";
+import { Check, CopyButton, EmptyState, Panel, PaneHeader, Segmented, copyText, fmt, type ToolProps } from "./kit";
 import { cn } from "@/lib/utils";
 import { findVars, renderVars, varKey } from "./_outreach-2/text";
 
@@ -100,7 +100,7 @@ export default function ColdEmailTemplates({ t, c }: ToolProps) {
               </button>
             </li>
           ))}
-          {!list.length && <li className="text-sm text-text-tertiary">{t.noMatch}</li>}
+          {!list.length && <li><EmptyState compact title={t.noMatch} /></li>}
         </ul>
         <div className="min-w-0 space-y-4">
           <Panel className="space-y-3">
@@ -128,7 +128,7 @@ export default function ColdEmailTemplates({ t, c }: ToolProps) {
             <p className="break-words text-[15px] font-semibold text-text-primary" dir="auto">
               {filledSubject}
             </p>
-            <div className="whitespace-pre-wrap break-words rounded-xl border border-border bg-surface-section p-3 text-sm leading-6 text-text-primary" dir="auto">
+            <div className="whitespace-pre-wrap break-words subpanel text-sm leading-6 text-text-primary" dir="auto">
               {filledBody}
             </div>
             <p className="text-xs text-text-tertiary">{t.tip}</p>

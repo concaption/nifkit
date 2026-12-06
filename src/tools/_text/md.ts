@@ -132,7 +132,7 @@ export const PROSE =
   "[&_p]:my-3 [&_ul]:my-3 [&_ul]:list-disc [&_ul]:ps-6 [&_ol]:my-3 [&_ol]:list-decimal [&_ol]:ps-6 [&_li]:my-1 [&_li>ul]:my-1 [&_li>ol]:my-1 " +
   "[&_a]:text-brand-primary [&_a]:underline [&_a]:underline-offset-2 [&_strong]:font-semibold [&_del]:text-text-tertiary " +
   "[&_blockquote]:my-3 [&_blockquote]:border-s-4 [&_blockquote]:border-border-hover [&_blockquote]:ps-4 [&_blockquote]:text-text-secondary " +
-  "[&_code]:rounded [&_code]:bg-surface-section [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.88em] " +
+  "[&_code]:rounded-sm [&_code]:bg-surface-section [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.88em] " +
   "[&_pre]:my-3 [&_pre]:overflow-auto [&_pre]:rounded-xl [&_pre]:border [&_pre]:border-border [&_pre]:bg-surface-section [&_pre]:p-4 [&_pre]:text-[13px] [&_pre]:leading-5 [&_pre_code]:bg-transparent [&_pre_code]:p-0 " +
   "[&_table]:my-3 [&_table]:block [&_table]:max-w-full [&_table]:overflow-auto [&_table]:border-collapse [&_th]:border [&_th]:border-border [&_th]:bg-surface-section [&_th]:px-3 [&_th]:py-1.5 [&_th]:text-start [&_th]:font-semibold [&_td]:border [&_td]:border-border [&_td]:px-3 [&_td]:py-1.5 " +
   "[&_img]:my-2 [&_img]:max-w-full [&_img]:rounded-lg [&_hr]:my-6 [&_hr]:border-border [&_input]:me-1.5 [&_input]:align-middle [&_li:has(>input)]:list-none";

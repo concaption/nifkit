@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Stat, Stats, download, fmt, type ToolProps } from "./kit";
+import { Stat, Stats, download, fmt, type ToolProps, ErrorText } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Group, Note, SettingsPanel } from "./_pdf-3/ui";
 import { ZoneSelect } from "./_sky-calendar/ZoneSelect";
@@ -68,7 +68,7 @@ export default function EquinoxSolsticeDates({ t }: ToolProps) {
           )}
         </div>
         {y === null || !ev ? (
-          <p className="panel text-sm text-semantic-error">{t.badYear}</p>
+          <ErrorText variant="panel" msg={t.badYear} />
         ) : (
           <>
             <div className="grid gap-3 sm:grid-cols-2">

@@ -122,7 +122,7 @@ export default function PrayerTimes({ t, c }: ToolProps) {
                 {countdown(next.at - nowMs)}
               </p>
             </div>
-            <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-surface-section" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} aria-label={t.timeLeft}>
+            <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-surface-muted" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} aria-label={t.timeLeft}>
               <div className="h-full rounded-full bg-brand-primary transition-[width] duration-1000" style={{ width: `${progress * 100}%` }} />
             </div>
             <p className="mt-3 text-sm text-text-secondary">
@@ -163,7 +163,7 @@ export default function PrayerTimes({ t, c }: ToolProps) {
                   <span className={cn("flex min-w-0 items-center gap-2", minor ? "text-sm text-text-secondary" : "font-medium text-text-primary", passed && "opacity-60")}>
                     {k === "sunrise" ? <Sun size={15} aria-hidden="true" /> : k === "isha" || k === "midnight" || k === "lastThird" ? <Moon size={15} aria-hidden="true" /> : <span className={cn("h-2 w-2 rounded-full", isCurrent ? "bg-brand-primary" : "bg-border")} aria-hidden="true" />}
                     {label(k)}
-                    {isCurrent && <span className="rounded-full bg-brand-primary px-2 py-0.5 text-[11px] font-semibold text-white">{t.now}</span>}
+                    {isCurrent && <span className="rounded-full bg-brand-primary px-2 py-0.5 text-[11px] font-semibold text-brand-on-primary">{t.now}</span>}
                   </span>
                   <span className={cn("tabular-nums", minor ? "text-sm text-text-secondary" : "text-lg font-semibold text-text-primary", passed && "opacity-60")} dir="ltr">
                     {time(times[k])}

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { Textarea } from "@/components/ui/Textarea";
-import { CopyButton, fmt, Segmented, Stat, Stats } from "../kit";
+import { EmptyState, CopyButton, fmt, Segmented, Stat, Stats, ErrorText } from "../kit";
 import { useCalc } from "./ctx";
 import { fmtNum } from "./format";
 import { parseNumbers, parsePairs, polyEval, polyFit, rSquared, summarize, type Summary } from "./numeric";
@@ -52,7 +52,7 @@ export function StatsPanel({ intake }: { intake?: { text: string; n: number } })
         ]}
       />
       {st.tab === "describe" ? <Describe st={st} set={set} /> : <Regress st={st} set={set} />}
-      <p className="text-[11.5px] text-text-tertiary">{t.statsNote}</p>
+      <p className="text-xs text-text-tertiary">{t.statsNote}</p>
     </div>
   );
 }
@@ -89,7 +89,7 @@ function Describe({ st, set }: { st: SState; set: (p: Partial<SState>) => void }
   return (
     <div className="space-y-4">
       <Textarea label={t.dataLabel} value={st.data} onChange={(e) => set({ data: e.target.value })} rows={4} className="font-mono" dir="ltr" placeholder={t.dataPlaceholder} spellCheck={false} />
-      {parsed.bad.length > 0 && <p className="text-[12px] text-semantic-warning">{fmt(t.ignoredTokens, { n: parsed.bad.length, list: parsed.bad.slice(0, 5).join(" ") })}</p>}
+      {parsed.bad.length > 0 && <p className="text-xs text-semantic-warning">{fmt(t.ignoredTokens, { n: parsed.bad.length, list: parsed.bad.slice(0, 5).join(" ") })}</p>}
       {s ? (
         <>
           <Stats>
@@ -99,7 +99,7 @@ function Describe({ st, set }: { st: SState; set: (p: Partial<SState>) => void }
             <Stat label={t.st_sdS} value={f(s.sdS)} />
           </Stats>
           <div className="grid gap-4 lg:grid-cols-2">
-            <div className="overflow-hidden rounded-xl border border-border bg-surface-card">
+            <div className="panel overflow-hidden p-0">
               <table className="w-full text-[13px]">
                 <tbody>
                   {report.map(([k, v]) => (
@@ -119,14 +119,14 @@ function Describe({ st, set }: { st: SState; set: (p: Partial<SState>) => void }
               </div>
             </div>
             <div className="space-y-4">
-              <div className="rounded-xl border border-border bg-surface-card p-3">
+              <div className="panel">
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <h3 className="text-[13px] font-semibold text-text-secondary">{t.histogram}</h3>
                 </div>
                 <Histogram data={parsed.values} bins={st.bins} />
                 <Slider label={t.bins} value={st.bins} min={0} max={50} step={1} onChange={(v) => set({ bins: v })} showValue formatValue={(v) => (v === 0 ? t.auto : String(v))} thumbLabel={t.bins} />
               </div>
-              <div className="rounded-xl border border-border bg-surface-card p-3">
+              <div className="panel">
                 <h3 className="mb-2 text-[13px] font-semibold text-text-secondary">{t.boxPlot}</h3>
                 <BoxPlot s={s} data={parsed.values} />
               </div>
@@ -134,7 +134,7 @@ function Describe({ st, set }: { st: SState; set: (p: Partial<SState>) => void }
           </div>
         </>
       ) : (
-        <p className="text-[13px] text-text-tertiary">{t.noData}</p>
+        <EmptyState compact icon={null} title={t.noData} />
       )}
     </div>
   );
@@ -285,7 +285,7 @@ function Regress({ st, set }: { st: SState; set: (p: Partial<SState>) => void })
   return (
     <div className="space-y-4">
       <Textarea label={t.pairsLabel} value={st.pairs} onChange={(e) => set({ pairs: e.target.value })} rows={6} className="font-mono" dir="ltr" placeholder="1, 2.5" spellCheck={false} />
-      {pairs.bad > 0 && <p className="text-[12px] text-semantic-warning">{fmt(t.ignoredLines, { n: pairs.bad })}</p>}
+      {pairs.bad > 0 && <p className="text-xs text-semantic-warning">{fmt(t.ignoredLines, { n: pairs.bad })}</p>}
       <div className="flex flex-wrap items-end gap-3">
         <Select
           label={t.model}
@@ -297,11 +297,11 @@ function Regress({ st, set }: { st: SState; set: (p: Partial<SState>) => void })
         {st.model === "poly" && <Slider label={t.degree} value={st.degree} min={2} max={8} step={1} onChange={(v) => set({ degree: v })} showValue className="w-48" thumbLabel={t.degree} />}
       </div>
       {"error" in fit ? (
-        <p className="text-[13px] text-semantic-error">{fit.error}</p>
+        <ErrorText variant="panel" msg={fit.error} />
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">
           <div className="space-y-3">
-            <div className="overflow-x-auto rounded-xl border border-border bg-surface-card p-3 text-[16px]" dir="ltr">
+            <div className="panel overflow-x-auto text-base" dir="ltr">
               <Tex tex={fit.tex} fallback={fit.text} />
             </div>
             <Stats>
@@ -318,7 +318,7 @@ function Regress({ st, set }: { st: SState; set: (p: Partial<SState>) => void })
             </div>
             <CopyButton text={`${fit.text}\nR² = ${fit.r2}`} c={c} />
           </div>
-          <div className="rounded-xl border border-border bg-surface-card p-3">
+          <div className="panel">
             <Scatter xs={pairs.xs} ys={pairs.ys} f={fit.f} />
           </div>
         </div>

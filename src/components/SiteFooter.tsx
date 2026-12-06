@@ -55,6 +55,16 @@ export default function SiteFooter({ locale, m }: { locale: Locale; m: Messages 
               {ui.privacyNote}
             </p>
             <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={REPO}
+                target="_blank"
+                rel="noopener"
+                title={ui.footerOpenSourceTip}
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-surface-card px-2.5 text-xs font-medium text-text-primary shadow-xs transition-colors hover:border-border-hover focus-visible:shadow-focus focus-visible:outline-none"
+              >
+                <Icons.Github size={14} aria-hidden="true" />
+                {ui.footerGithub}
+              </a>
               <AppInstall label={ui.installApp} />
               <Feedback locale={locale} ui={feedbackUi(ui as unknown as Record<string, string>)} />
             </div>

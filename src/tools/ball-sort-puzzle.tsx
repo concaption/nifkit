@@ -106,7 +106,7 @@ export default function BallSortPuzzle({ t }: ToolProps) {
       )}
       {msg && <Banner tone="lose">{msg}</Banner>}
 
-      <div dir="ltr" role="group" aria-label={t.board} className="flex flex-wrap justify-center gap-3 rounded-2xl border border-border bg-surface-section p-4 sm:gap-4">
+      <div dir="ltr" role="group" aria-label={t.board} className="subpanel flex flex-wrap justify-center gap-3 p-4 sm:gap-4">
         {tubes.map((tube, i) => {
           const isHintFrom = hint?.[0] === i, isHintTo = hint?.[1] === i;
           const desc = tube.length ? tube.map((b) => t[`colour${b}`] ?? LETTERS[b]).join(", ") : t.emptyTube;

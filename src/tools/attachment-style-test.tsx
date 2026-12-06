@@ -44,7 +44,7 @@ export default function AttachmentStyleTest({ t, c }: ToolProps) {
     const py = 220 - ((res.x - 1) / 6) * 200;
     return (
       <div className="space-y-4">
-        <div aria-live="polite" className="rounded-2xl border border-brand-primary/30 bg-brand-primary-light/40 px-5 py-10 text-center shadow-xs">
+        <div aria-live="polite" className="panel border-brand-primary/30 bg-brand-primary-light/40 px-5 py-10 text-center">
           <div className="text-xs font-semibold uppercase tracking-wide text-text-secondary">{t.yourStyle}</div>
           <div className="mt-2 text-3xl font-bold text-text-primary">{t[`s_${style}`]}</div>
           <p className="mx-auto mt-3 max-w-xl text-sm text-text-secondary">{t[`d_${style}`]}</p>
@@ -74,7 +74,7 @@ export default function AttachmentStyleTest({ t, c }: ToolProps) {
             <p className="text-xs text-text-tertiary">{t.howScored}</p>
           </div>
         </div>
-        <p className="rounded-xl border border-border bg-surface-section px-4 py-3 text-xs text-text-secondary">{t.disclaimer}</p>
+        <p className="subpanel text-xs text-text-secondary">{t.disclaimer}</p>
         <div className="flex flex-wrap justify-center gap-2">
           <Button
             variant="primary"
@@ -89,12 +89,12 @@ export default function AttachmentStyleTest({ t, c }: ToolProps) {
               if (blob) await shareOrDownload(blob, "attachment-style.png", shareText, (b, f) => download(b, f));
             }}
           >
-            <ImageIcon size={16} aria-hidden="true" />
+            <ImageIcon size={15} aria-hidden="true" />
             {t.image}
           </Button>
           <CopyButton text={shareText} c={c} size="md" />
           <Button variant="ghost" className="gap-1.5" onClick={() => (setAns([]), setPage(0), setDone(false))}>
-            <RotateCcw size={16} aria-hidden="true" />
+            <RotateCcw size={15} aria-hidden="true" />
             {t.restart}
           </Button>
         </div>
@@ -132,13 +132,13 @@ export default function AttachmentStyleTest({ t, c }: ToolProps) {
       </div>
       <div className="flex items-center justify-between gap-2">
         <Button variant="ghost" className="gap-1.5" disabled={page === 0} onClick={() => go(page - 1)}>
-          <ChevronLeft size={16} aria-hidden="true" className="rtl:rotate-180" />
+          <ChevronLeft size={15} aria-hidden="true" className="rtl:rotate-180" />
           {t.back}
         </Button>
         {page < pages - 1 ? (
           <Button variant="primary" className="gap-1.5" disabled={!pageDone} onClick={() => go(page + 1)}>
             {t.next}
-            <ChevronRight size={16} aria-hidden="true" className="rtl:rotate-180" />
+            <ChevronRight size={15} aria-hidden="true" className="rtl:rotate-180" />
           </Button>
         ) : (
           <Button variant="primary" disabled={answered < items.length} onClick={() => (setDone(true), window.scrollTo({ top: 0, behavior: "smooth" }))}>

@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { Controls, DownloadButton, Stat, Stats, type ToolProps } from "./kit";
 import { nf, parseNum, plain, toCsv } from "./_finance/num";
-import { DataTable, Headline, SplitBar, statFit } from "./_finance/ui";
+import { DataTable, Headline, SplitBar } from "./_finance/ui";
 import { CurrencySelect, Note, RowsEditor, currencySymbol, newRow, useCurrency, type Row } from "./_finance-2/money";
 
 const ASSET = ["cash", "invest", "retire", "property", "vehicle", "otherA"] as const;
@@ -53,7 +53,7 @@ export default function NetWorthCalculator({ t, c }: ToolProps) {
         <RowsEditor title={t.liabilities} rows={debts} setRows={setDebts} nameLabel={t.item} amountLabel={t.amount} addLabel={t.addDebt} removeLabel={c.remove} prefix={sym} extra={typeSelect(DEBT)} />
       </div>
       <Headline label={t.net} value={cur.m(r.net)} sub={r.net < 0 ? t.negative : undefined} copy={plain(r.net)} c={c} />
-      <Stats className={statFit}>
+      <Stats>
         <Stat label={t.totalAssets} value={cur.m(r.A)} />
         <Stat label={t.totalDebts} value={cur.m(r.L)} />
         <Stat label={t.ratio} value={Number.isFinite(r.ratio) ? `${nf(r.ratio * 100, 1)}%` : "-"} hint={t.ratioHint} />

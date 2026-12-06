@@ -162,9 +162,9 @@ export default function ImageViewer({ t, c }: ToolProps) {
           {tool(t.next, <ChevronRight aria-hidden="true" />, () => go(1), false, items.length < 2)}
           <span className="mx-1 h-5 w-px bg-border" />
           {tool(t.zoomOut, <ZoomOut aria-hidden="true" />, () => zoomBy(0.8))}
-          <button type="button" className="min-w-14 rounded-lg px-1.5 py-1 text-sm text-text-secondary tabular-nums hover:bg-surface-section" onClick={() => (zoom === null ? setZoom(1) : (setZoom(null), setPan({ x: 0, y: 0 })))} title={t.fitToggle}>
+          <Button type="button" size="sm" variant="ghost" className="min-w-14 px-1.5 tabular-nums" onClick={() => (zoom === null ? setZoom(1) : (setZoom(null), setPan({ x: 0, y: 0 })))} title={t.fitToggle}>
             {Math.round(scale * 100)}%
-          </button>
+          </Button>
           {tool(t.zoomIn, <ZoomIn aria-hidden="true" />, () => zoomBy(1.25))}
           <span className="mx-1 h-5 w-px bg-border" />
           {tool(t.rotate, <RotateCw aria-hidden="true" />, () => setRot((r) => (r + 90) % 360))}

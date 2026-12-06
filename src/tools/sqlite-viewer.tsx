@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Tabs } from "@/components/ui/Tabs";
 import { ChevronLeft, ChevronRight, Play, Table } from "@/components/icons";
-import { DownloadButton, ErrorText, FileDrop, Panel, PaneHeader, Stat, Stats, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
-import { FileLine, TableBox, cell, jsonReplacer, td, th, toCsv } from "./_files-2/ui";
+import { DataTable, DownloadButton, EmptyState, ErrorText, FileDrop, Panel, PaneHeader, Stat, Stats, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
+import { FileLine, cell, jsonReplacer, toCsv } from "./_files-2/ui";
 
 const SQLJS_VERSION = "1.15.2";
 let sqlJs: Promise<SqlJsStatic> | null = null;
@@ -21,36 +21,32 @@ const q = (s: string) => `"${s.replace(/"/g, '""')}"`;
 const PAGE = 100;
 
 function ResultTable({ r, onSort, sort }: { r: QueryExecResult; onSort?: (col: string) => void; sort?: { col: string; desc: boolean } | null }) {
+  type Row = QueryExecResult["values"][number];
   return (
-    <TableBox>
-      <thead>
-        <tr>
-          {r.columns.map((col, i) => (
-            <th key={i} className={th}>
-              {onSort ? (
-                <button type="button" className="font-medium hover:text-text-primary" onClick={() => onSort(col)}>
-                  {col}
-                  {sort?.col === col ? (sort.desc ? " ↓" : " ↑") : ""}
-                </button>
-              ) : (
-                col
-              )}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {r.values.map((row, i) => (
-          <tr key={i}>
-            {row.map((v, j) => (
-              <td key={j} className={`${td} max-w-[420px] truncate font-mono text-[12.5px] ${v === null ? "italic text-text-muted" : ""}`} dir="auto" title={typeof v === "string" && v.length > 60 ? v.slice(0, 2000) : undefined}>
-                {v === null ? "NULL" : cell(v, 300)}
-              </td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </TableBox>
+    <DataTable
+      dense
+      maxHeight="32.5rem"
+      rows={r.values}
+      columns={r.columns.map((col, j) => ({
+        key: `${j}`,
+        header: onSort ? (
+          <button type="button" className="rounded-sm font-medium transition-colors hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none" onClick={() => onSort(col)}>
+            {col}
+            {sort?.col === col ? (sort.desc ? " ↓" : " ↑") : ""}
+          </button>
+        ) : (
+          col
+        ),
+        render: (row: Row) => {
+          const v = row[j];
+          return (
+            <span className={`block max-w-[420px] truncate font-mono text-[13px] ${v === null ? "italic text-text-muted" : ""}`} dir="auto" title={typeof v === "string" && v.length > 60 ? v.slice(0, 2000) : undefined}>
+              {v === null ? "NULL" : cell(v, 300)}
+            </span>
+          );
+        },
+      }))}
+    />
   );
 }
 
@@ -170,9 +166,9 @@ export default function SqliteViewer({ t, c }: ToolProps) {
           </Stats>
           <div className="grid gap-4 lg:grid-cols-[240px_1fr]">
             <Panel className="max-h-[640px] space-y-1 overflow-auto p-2 lg:self-start">
-              {objs.length === 0 && <p className="p-2 text-sm text-text-tertiary">{t.noTables}</p>}
+              {objs.length === 0 && <EmptyState bare compact icon={null} title={t.noTables} />}
               {objs.map((o) => (
-                <button key={o.name} type="button" onClick={() => (setSel(o.name), setPage(0), setSort(null), setTab("browse"))} className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-sm ${sel === o.name ? "bg-brand-primary-light text-brand-primary" : "text-text-primary hover:bg-surface-section"}`}>
+                <button key={o.name} type="button" onClick={() => (setSel(o.name), setPage(0), setSort(null), setTab("browse"))} aria-current={sel === o.name || undefined} className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-sm transition-colors focus-visible:shadow-focus focus-visible:outline-none touch:min-h-11 ${sel === o.name ? "bg-brand-primary/10 text-brand-primary-ink dark:text-brand-primary" : "text-text-primary hover:bg-surface-section"}`}>
                   <Table size={14} aria-hidden="true" className="shrink-0" />
                   <span className="min-w-0 flex-1 truncate font-mono text-[13px]" dir="ltr">{o.name}</span>
                   <span className="text-xs tabular-nums text-text-tertiary">{o.type === "view" ? t.view : o.rows?.toLocaleString()}</span>
@@ -200,7 +196,7 @@ export default function SqliteViewer({ t, c }: ToolProps) {
               )}
               {tab === "schema" && cur && (
                 <div className="space-y-3">
-                  <pre className="overflow-auto whitespace-pre-wrap rounded-xl border border-border bg-surface-section p-3 font-mono text-[13px] text-text-primary" dir="ltr">{cur.sql}{idx ? "\n\n" + idx.values.map((v) => v[1] ?? `-- ${v[0]} (auto)`).join(";\n") + ";" : ""}</pre>
+                  <pre className="overflow-auto whitespace-pre-wrap subpanel font-mono text-[13px] text-text-primary" dir="ltr">{cur.sql}{idx ? "\n\n" + idx.values.map((v) => v[1] ?? `-- ${v[0]} (auto)`).join(";\n") + ";" : ""}</pre>
                   {schema && <ResultTable r={schema} />}
                 </div>
               )}
@@ -209,7 +205,7 @@ export default function SqliteViewer({ t, c }: ToolProps) {
                   <div>
                     <PaneHeader label={t.query} htmlFor="sqlv-q">
                       <Button size="sm" variant="primary" className="gap-1.5" onClick={run} disabled={!sql.trim()}>
-                        <Play size={14} aria-hidden="true" />
+                        <Play size={15} aria-hidden="true" />
                         {t.run}
                       </Button>
                     </PaneHeader>

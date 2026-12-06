@@ -49,7 +49,7 @@ export default function CaseConverter({ t, c }: ToolProps) {
         {CASES.map(([k, fn]) => {
           const out = s ? fn(s) : "";
           return (
-            <div key={k} className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-surface-card p-3 shadow-xs">
+            <div key={k} className="panel flex min-w-0 items-center gap-3 p-3">
               <div className="min-w-0 flex-1">
                 <div className="text-xs font-medium text-text-secondary">{t[k]}</div>
                 <div className="line-clamp-3 font-mono [overflow-wrap:anywhere] text-[13px] leading-5 text-text-primary" dir="auto" title={out}>

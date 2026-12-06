@@ -3,7 +3,7 @@ import { useState } from "react";
 import { DatePicker } from "@/components/ui/DatePicker";
 import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { money, nf, parseNum, plain } from "./_business/num";
-import { Headline, Num, SplitBar, statFit } from "./_business/ui";
+import { Headline, Num, SplitBar } from "./_business/ui";
 
 export default function RoiCalculator({ t, c }: ToolProps) {
   const [invested, setInvested] = useState("10000");
@@ -34,7 +34,7 @@ export default function RoiCalculator({ t, c }: ToolProps) {
       </Controls>
       <Controls>
         <Field label={t.length}>
-          <Segmented
+          <Segmented size="field"
             value={lenMode}
             onChange={setLenMode}
             label={t.length}
@@ -63,7 +63,7 @@ export default function RoiCalculator({ t, c }: ToolProps) {
       {ok ? (
         <>
           <Headline label={t.roi} value={`${nf(roi * 100, 2)}%`} sub={fmt(gain >= 0 ? t.gainSub : t.lossSub, { v: money(Math.abs(gain)) })} copy={plain(roi * 100)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.gain} value={money(gain)} />
             <Stat label={t.annualized} value={Number.isFinite(annual) ? `${nf(annual * 100, 2)}%` : "-"} hint={Number.isFinite(Y) && Y > 0 ? fmt(t.overYears, { y: nf(Y, 2) }) : t.needLength} />
             <Stat label={t.multiple} value={`${nf(R / I, 3)}x`} />

@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { X } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
-import { CopyButton, FileDrop, formatBytes, type ToolProps } from "./kit";
+import { CopyButton, ErrorText, FileDrop, formatBytes, type ToolProps } from "./kit";
 import { Chips, IMAGE_ACCEPT, dropHint } from "./_image/ui";
 import { sampleImage } from "./_image/sample";
 import { usePasteImages } from "./_image/hooks";
@@ -87,7 +87,7 @@ export default function ImageDimensions({ t, c }: ToolProps) {
               const named = r.w ? nearest(r.w / r.h) : null;
               const exact = r.w ? ratio(r.w, r.h) : "";
               return (
-                <li key={i} className="flex gap-3 rounded-2xl border border-border bg-surface-card p-3 shadow-xs">
+                <li key={i} className="flex gap-3 panel p-3">
                   {r.thumb ? <img src={r.thumb} alt="" className="h-16 w-16 shrink-0 rounded-lg border border-border object-contain" /> : <div className="h-16 w-16 shrink-0 rounded-lg bg-surface-section" />}
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-sm font-medium text-text-primary">{r.name}</div>
@@ -128,7 +128,7 @@ export default function ImageDimensions({ t, c }: ToolProps) {
                         </div>
                       </dl>
                     ) : (
-                      <p className="mt-1 text-xs text-semantic-error">{c.error}</p>
+                      <ErrorText msg={c.error} className="mt-1 text-xs" />
                     )}
                   </div>
                   <IconButton label={c.remove} variant="danger" size="sm" onClick={() => setRows(rows.filter((_, j) => j !== i))}>

@@ -42,7 +42,7 @@ export default function HttpHeadersReference({ t, c }: ToolProps) {
             </div>
             <p className="text-sm text-text-secondary">{t[`h_${name.toLowerCase()}`]}</p>
             <div className="flex items-center gap-2">
-              <code dir="ltr" className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap rounded-lg bg-surface-section px-3 py-1.5 font-mono text-[12.5px] text-text-primary">{ex}</code>
+              <code dir="ltr" className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap rounded-lg bg-surface-section px-3 py-1.5 font-mono text-[13px] text-text-primary">{ex}</code>
               <CopyButton text={ex} c={c} variant="ghost" />
             </div>
           </div>

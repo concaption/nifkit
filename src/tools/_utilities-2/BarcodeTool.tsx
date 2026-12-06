@@ -43,7 +43,7 @@ export default function BarcodeTool({ t, c, kinds, initial }: ToolProps & { kind
       <Controls>
         {kinds.length > 1 && (
           <Field label={t.type}>
-            <Segmented value={kind} onChange={setKind} label={t.type} options={kinds.map((k) => ({ value: k, label: k === "ean13" ? "EAN-13" : k === "ean8" ? "EAN-8" : "UPC-A" }))} />
+            <Segmented size="field" value={kind} onChange={setKind} label={t.type} options={kinds.map((k) => ({ value: k, label: k === "ean13" ? "EAN-13" : k === "ean8" ? "EAN-8" : "UPC-A" }))} />
           </Field>
         )}
         <div className="w-full sm:w-80">
@@ -121,16 +121,21 @@ export default function BarcodeTool({ t, c, kinds, initial }: ToolProps & { kind
           </div>
         )}
         {bulkResults.some((r) => !r.enc) && (
-          <ul className="space-y-1 text-sm text-semantic-error">
-            {bulkResults
-              .filter((r) => !r.enc)
-              .slice(0, 20)
-              .map((r, i) => (
-                <li key={i} dir="ltr" className="font-mono">
-                  {r.l}
-                </li>
-              ))}
-          </ul>
+          <ErrorText
+            variant="panel"
+            msg={
+              <ul className="space-y-1">
+                {bulkResults
+                  .filter((r) => !r.enc)
+                  .slice(0, 20)
+                  .map((r, i) => (
+                    <li key={i} dir="ltr" className="font-mono">
+                      {r.l}
+                    </li>
+                  ))}
+              </ul>
+            }
+          />
         )}
       </Panel>
     </div>

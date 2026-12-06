@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Kbd } from "@/components/ui/Kbd";
 import { Flag, Pause, Play, RotateCcw } from "@/components/icons";
-import { CopyButton, DownloadButton, Panel, fmt, type ToolProps } from "./kit";
+import { CopyButton, DataTable, DownloadButton, Panel, fmt, type ToolProps } from "./kit";
 import { useTitle, useWakeLock } from "./_utilities-2/hooks";
 import { clock } from "./_utilities-2/num";
 
@@ -96,38 +96,22 @@ export default function Stopwatch({ t, c }: ToolProps) {
         </p>
       </Panel>
       {laps.length > 0 && (
-        <Panel>
-          <div className="mb-2 flex flex-wrap items-center justify-end gap-2">
-            <DownloadButton data={csv} filename="laps.csv" type="text/csv" c={c} label="CSV" />
-            <CopyButton text={csv.replace(/,/g, "\t")} c={c} />
-          </div>
-          <div className="max-h-96 overflow-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-text-secondary">
-                  <th className="py-1.5 text-start font-medium">{t.lap}</th>
-                  <th className="py-1.5 text-end font-medium">{t.split}</th>
-                  <th className="py-1.5 text-end font-medium">{t.total}</th>
-                </tr>
-              </thead>
-              <tbody className="font-mono tabular-nums">
-                {splits
-                  .map((s, i) => (
-                    <tr key={i} className="border-t border-border">
-                      <td className="py-1.5">{i + 1}</td>
-                      <td className={`py-1.5 text-end ${s === best ? "text-semantic-success" : s === worst ? "text-semantic-error" : ""}`} dir="ltr">
-                        {clock(s, true)}
-                      </td>
-                      <td className="py-1.5 text-end text-text-secondary" dir="ltr">
-                        {clock(laps[i], true)}
-                      </td>
-                    </tr>
-                  ))
-                  .reverse()}
-              </tbody>
-            </table>
-          </div>
-        </Panel>
+        <DataTable
+          caption={t.lap}
+          actions={
+            <>
+              <DownloadButton data={csv} filename="laps.csv" type="text/csv" c={c} label="CSV" />
+              <CopyButton text={csv.replace(/,/g, "\t")} c={c} />
+            </>
+          }
+          columns={[
+            { header: t.lap, numeric: true, align: "start", render: (r: { s: number; i: number }) => r.i + 1 },
+            { header: t.split, mono: true, align: "end", render: (r: { s: number; i: number }) => <span className={r.s === best ? "text-semantic-success" : r.s === worst ? "text-semantic-error" : undefined}>{clock(r.s, true)}</span> },
+            { header: t.total, mono: true, align: "end", className: "text-text-secondary", render: (r: { s: number; i: number }) => clock(laps[r.i], true) },
+          ]}
+          rows={splits.map((s, i) => ({ s, i })).reverse()}
+          rowKey={(r) => r.i}
+        />
       )}
     </div>
   );

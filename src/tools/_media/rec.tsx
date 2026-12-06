@@ -261,7 +261,7 @@ export function Stage({ icon, countdown, children }: { icon: ReactNode; countdow
   return (
     <div className="flex flex-col items-center gap-4 rounded-2xl border border-border bg-surface-section px-4 py-8 text-center sm:py-10">
       {countdown ? (
-        <span className="grid h-16 w-16 place-items-center rounded-full bg-brand-primary text-3xl font-semibold tabular-nums text-white" aria-live="assertive">
+        <span className="grid h-16 w-16 place-items-center rounded-full bg-brand-primary text-3xl font-semibold tabular-nums text-brand-on-primary" aria-live="assertive">
           {countdown}
         </span>
       ) : (

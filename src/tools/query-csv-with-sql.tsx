@@ -5,7 +5,7 @@ import { Play, Plus, Trash2 } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
-import { Check, ErrorText, Field, FileDrop, PaneHeader, fmt, type ToolProps } from "./kit";
+import { Check, Chip, ErrorText, Field, FileDrop, PaneHeader, fmt, type ToolProps } from "./kit";
 import { parseDelimited } from "./_database/delim";
 import { ResultGrid } from "./_database/ResultGrid";
 import { loadSqlJs, loadTable, quoteIdent, runSql, tableNameFrom, type StatementResult } from "./_database/sqljs";
@@ -144,15 +144,15 @@ export default function QueryCsvWithSql({ t, c }: ToolProps) {
           <ul className="divide-y divide-border">
             {tables.map((tb) => (
               <li key={tb.name} className="flex flex-wrap items-center gap-2 py-2">
-                <button type="button" className="font-mono text-sm font-medium text-brand-primary hover:underline" dir="ltr" onClick={() => insertAtCaret(EDITOR_ID, sql, tb.name, setSql)}>
+                <button type="button" className="rounded-sm font-mono text-sm font-medium text-brand-primary hover:underline focus-visible:shadow-focus focus-visible:outline-none" dir="ltr" onClick={() => insertAtCaret(EDITOR_ID, sql, tb.name, setSql)}>
                   {tb.name}
                 </button>
                 <span className="text-xs text-text-tertiary">{fmt(t.tableInfo, { rows: tb.rows.toLocaleString(), cols: tb.columns.length, file: tb.source })}</span>
-                <div className="flex min-w-0 flex-1 flex-wrap gap-1" dir="ltr">
+                <div className="flex min-w-0 flex-1 flex-wrap gap-1.5" dir="ltr">
                   {tb.columns.map((col, i) => (
-                    <button key={col} type="button" onClick={() => insertAtCaret(EDITOR_ID, sql, /^[a-z_][a-z0-9_]*$/i.test(col) ? col : quoteIdent(col), setSql)} className="rounded-md border border-border bg-surface-section px-1.5 py-0.5 font-mono text-[11px] text-text-secondary hover:border-border-hover">
+                    <Chip key={col} size="sm" className="font-mono" onClick={() => insertAtCaret(EDITOR_ID, sql, /^[a-z_][a-z0-9_]*$/i.test(col) ? col : quoteIdent(col), setSql)}>
                       {col} <span className="text-text-muted">{tb.types[i]}</span>
-                    </button>
+                    </Chip>
                   ))}
                 </div>
                 <IconButton label={fmt(t.removeTable, { name: tb.name })} size="sm" variant="ghost" onClick={() => remove(tb.name)}>
@@ -167,7 +167,7 @@ export default function QueryCsvWithSql({ t, c }: ToolProps) {
       <div className="min-w-0 space-y-3">
         <PaneHeader label={t.query} htmlFor={EDITOR_ID}>
           <Button size="sm" onClick={() => run()} disabled={!tables.length} className="gap-1.5">
-            <Play size={14} aria-hidden="true" />
+            <Play size={15} aria-hidden="true" />
             {t.run}
           </Button>
         </PaneHeader>

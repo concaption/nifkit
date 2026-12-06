@@ -110,7 +110,7 @@ export function FormatPanel(props: {
             {props.formula && (
               <>
                 <dt className="text-text-tertiary">{t.formula}</dt>
-                <dd className="break-all font-mono text-[12px] text-text-primary" dir="ltr">
+                <dd className="break-all font-mono text-xs text-text-primary" dir="ltr">
                   ={props.formula}
                 </dd>
               </>
@@ -195,7 +195,7 @@ export function FormatPanel(props: {
               <label className="label" htmlFor="sse-nf">
                 {t.customFormat}
               </label>
-              <input id="sse-nf" className="field h-8 px-2 py-1 font-mono text-[12px]" dir="ltr" value={custom} onChange={(e) => setCustom(e.target.value)} spellCheck={false} />
+              <input id="sse-nf" className="field h-8 px-2 py-1 font-mono text-xs" dir="ltr" value={custom} onChange={(e) => setCustom(e.target.value)} spellCheck={false} />
             </div>
             <Button size="sm" variant="secondary" type="submit">
               {t.apply}

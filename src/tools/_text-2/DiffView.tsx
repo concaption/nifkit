@@ -125,7 +125,7 @@ export function DiffView({
           {t.dvNoDiff}
         </p>
       ) : (
-        <div className="overflow-auto rounded-2xl border border-border bg-surface-card font-mono text-[12.5px] leading-5" dir="ltr">
+        <div className="panel overflow-auto p-0 font-mono text-[13px] leading-5" dir="ltr">
           {view === "split" ? (
             <div className="grid min-w-[640px] grid-cols-2">
               {shown.map((it, i) =>

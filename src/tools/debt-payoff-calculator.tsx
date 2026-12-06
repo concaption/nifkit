@@ -3,9 +3,9 @@ import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Plus, Trash2 } from "@/components/icons";
-import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { money, parseNum, toCsv } from "./_finance/num";
-import { DataTable, Headline, LineChart, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, LineChart, Num } from "./_finance/ui";
 import { simulatePayoff, type Debt, type Strategy } from "./_life-sc/debt";
 import { monthLabel, newId, useSaved } from "./_life-sc/store";
 
@@ -73,7 +73,7 @@ export default function DebtPayoffCalculator({ t, c }: ToolProps) {
       <Controls>
         <Num label={t.extra} value={extra} onChange={setExtra} hint={t.extraHint} className="w-full sm:w-56" />
         <Field label={t.strategy}>
-          <Segmented value={strategy} onChange={setStrategy} label={t.strategy} options={[{ value: "avalanche", label: t.avalanche }, { value: "snowball", label: t.snowball }]} />
+          <Segmented size="field" value={strategy} onChange={setStrategy} label={t.strategy} options={[{ value: "avalanche", label: t.avalanche }, { value: "snowball", label: t.snowball }]} />
         </Field>
         <p className="basis-full text-xs text-text-tertiary">{strategy === "avalanche" ? t.avalancheHint : t.snowballHint}</p>
       </Controls>
@@ -81,13 +81,11 @@ export default function DebtPayoffCalculator({ t, c }: ToolProps) {
       {!res ? (
         <p className="text-sm text-text-tertiary">{t.enterValues}</p>
       ) : p!.never ? (
-        <p role="alert" className="text-sm text-semantic-error">
-          {t.never}
-        </p>
+        <ErrorText variant="panel" msg={t.never} />
       ) : (
         <>
           <Headline label={t.debtFree} value={monthLabel(p!.months.length)} sub={fmt(t.debtFreeSub, { d: dur(p!.months.length), p: money(total) })} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.totalInterest} value={money(p!.totalInterest)} />
             <Stat label={t.totalPaid} value={money(p!.totalPaid)} />
             <Stat label={t.monthly} value={money(res.debts.reduce((a, d) => a + d.min, 0) + (parseNum(extra) || 0))} hint={t.monthlyHint} />

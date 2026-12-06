@@ -62,7 +62,7 @@ export default function SunriseSunsetTimes({ t }: ToolProps) {
           <div className="space-y-1">
             <DateInput label={t.date} value={date} onChange={(v) => v && setDate(v)} />
             {day !== todayIn(place.tz) && (
-              <button type="button" className="text-xs text-brand-primary underline-offset-2 hover:underline" onClick={() => setDate(isoDay(todayIn(place.tz)))}>
+              <button type="button" className="rounded-sm text-xs text-brand-primary underline-offset-2 hover:underline focus-visible:shadow-focus focus-visible:outline-none" onClick={() => setDate(isoDay(todayIn(place.tz)))}>
                 {t.today}
               </button>
             )}
@@ -222,7 +222,7 @@ function DayBar({ astro, day, spot, now, t, lang, mode }: { astro: Astro; day: n
       <div className="relative h-6 overflow-hidden rounded-lg border border-border" dir="ltr" style={{ background: `linear-gradient(to right, ${grad})` }} role="img" aria-label={t.dayBar}>
         {nowPct !== null && <span className="absolute inset-y-0 w-0.5 bg-semantic-error" style={{ left: `${nowPct}%` }} title={clock(now!, spot.tz, mode, lang)} />}
       </div>
-      <div className="flex justify-between text-[10px] text-text-tertiary tabular-nums" dir="ltr">
+      <div className="flex justify-between text-[11px] text-text-tertiary tabular-nums" dir="ltr">
         {[0, 6, 12, 18, 24].map((h) => (
           <span key={h}>{String(h).padStart(2, "0")}:00</span>
         ))}

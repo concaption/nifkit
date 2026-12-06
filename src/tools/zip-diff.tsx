@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Check, Controls, DownloadButton, ErrorText, FileDrop, Segmented, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, Controls, DataTable, DownloadButton, ErrorText, FileDrop, Segmented, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
 import { DiffView } from "./_text-2/DiffView";
 
 type Entry = { path: string; size: number; hash: string; bytes: Uint8Array };
@@ -128,36 +128,29 @@ export default function ZipDiff({ t, c }: ToolProps) {
           {shown.length === 0 ? (
             <p className="panel text-sm text-semantic-success">{t.identical}</p>
           ) : (
-            <div className="max-h-[60vh] overflow-auto rounded-2xl border border-border bg-surface-card">
-              <table className="w-full min-w-[560px] text-sm">
-                <thead className="sticky top-0 bg-surface-section text-xs text-text-secondary">
-                  <tr>
-                    <th scope="col" className="px-3 py-2 text-start font-medium">{t.path}</th>
-                    <th scope="col" className="px-3 py-2 text-start font-medium">{t.status}</th>
-                    <th scope="col" className="px-3 py-2 text-end font-medium">{t.sizeA}</th>
-                    <th scope="col" className="px-3 py-2 text-end font-medium">{t.sizeB}</th>
-                    <th scope="col" className="px-3 py-2"><span className="sr-only">{t.compare}</span></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {shown.slice(0, 3000).map((r) => (
-                    <tr key={r.path} className="border-t border-border">
-                      <td className="px-3 py-1.5 font-mono text-[12.5px] break-all" dir="ltr">{r.path}</td>
-                      <td className="px-3 py-1.5"><Badge variant={variant[r.s]}>{label[r.s]}</Badge></td>
-                      <td className="px-3 py-1.5 text-end tabular-nums text-text-secondary" dir="ltr">{r.a ? formatBytes(r.a.size) : ""}</td>
-                      <td className="px-3 py-1.5 text-end tabular-nums" dir="ltr">{r.b ? formatBytes(r.b.size) : ""}</td>
-                      <td className="px-3 py-1.5 text-end">
-                        {r.s === "chg" && r.a && r.b && isText(r.a.bytes) && isText(r.b.bytes) && (
-                          <Button size="sm" variant={open === r.path ? "primary" : "ghost"} onClick={() => setOpen(open === r.path ? null : r.path)}>
-                            {t.compare}
-                          </Button>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <DataTable
+              dense
+              maxHeight="60vh"
+              rowKey={(r) => r.path}
+              rows={shown.slice(0, 3000)}
+              columns={[
+                { key: "path", header: t.path, mono: true, wrap: true, render: (r) => r.path },
+                { key: "s", header: t.status, render: (r) => <Badge variant={variant[r.s]}>{label[r.s]}</Badge> },
+                { key: "a", header: t.sizeA, numeric: true, className: "text-text-secondary", render: (r) => (r.a ? formatBytes(r.a.size) : "") },
+                { key: "b", header: t.sizeB, numeric: true, render: (r) => (r.b ? formatBytes(r.b.size) : "") },
+                {
+                  key: "cmp",
+                  header: <span className="sr-only">{t.compare}</span>,
+                  align: "end",
+                  render: (r) =>
+                    r.s === "chg" && r.a && r.b && isText(r.a.bytes) && isText(r.b.bytes) ? (
+                      <Button size="sm" variant={open === r.path ? "primary" : "ghost"} onClick={() => setOpen(open === r.path ? null : r.path)}>
+                        {t.compare}
+                      </Button>
+                    ) : null,
+                },
+              ]}
+            />
           )}
           {openRow?.a && openRow.b && (
             <div className="space-y-2">

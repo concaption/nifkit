@@ -8,7 +8,7 @@ import { ExportButtons } from "./eng-plot";
 import { Controls, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { type Algo, type Op, counts, record, replay } from "./_eng-systems/sorting";
 import { rng } from "./_eng-systems/comms";
-import { Note, Table, statFit } from "./_eng-systems/ui";
+import { Note, Table } from "./_eng-systems/ui";
 
 const ALGOS: Algo[] = ["bubble", "insertion", "selection", "merge", "quick", "heap"];
 const BIG_O: Record<Algo, [string, string, string, string, string]> = {
@@ -157,7 +157,7 @@ export default function SortingVisualizer({ t }: ToolProps) {
           </Button>
         )}
       </div>
-      <Stats className={statFit}>
+      <Stats>
         <Stat label={t.stepOf} value={`${k} / ${ops.length}`} live />
         <Stat label={t.comparisons} value={String(state.cmps)} live />
         <Stat label={algo === "merge" ? t.writes : t.swaps} value={String(algo === "merge" ? state.writes : state.swaps)} live />

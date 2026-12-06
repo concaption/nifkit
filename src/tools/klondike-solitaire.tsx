@@ -11,10 +11,12 @@ import { Banner, clock, useClock, useSaved } from "./_games-sc/ui";
 // U+FE0E keeps the suit symbols as text glyphs instead of emoji.
 const SUITS = ["♠︎", "♥︎", "♦︎", "♣︎"];
 const RANKS = ["", "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+// Card and felt colours are game data (a real deck on a green table), not UI chrome.
+const TABLE = { felt: "#1f6f43", red: "#d62f3a", black: "#111" } as const;
 
 function Face({ c }: { c: Card }) {
   return (
-    <span className={cn("flex h-full w-full flex-col justify-between rounded-[inherit] bg-white p-0.5 leading-none sm:p-1", red(c) ? "text-[#d62f3a]" : "text-[#111]")}>
+    <span className="flex h-full w-full flex-col justify-between rounded-[inherit] bg-white p-0.5 leading-none sm:p-1" style={{ color: red(c) ? TABLE.red : TABLE.black }}>
       <span className="text-start text-[11px] font-bold sm:text-sm">
         {RANKS[c.r]}
         <span className="ms-px">{SUITS[c.s]}</span>
@@ -122,7 +124,7 @@ export default function KlondikeSolitaire({ t }: ToolProps) {
 
       {won && <Banner tone="win">{fmt(t.won, { time: clock(secs), moves, score: g.score })}</Banner>}
 
-      <div dir="ltr" className="mx-auto max-w-3xl space-y-3 rounded-2xl bg-[#1f6f43] p-2 sm:p-4" role="application" aria-label={t.table}>
+      <div dir="ltr" className="mx-auto max-w-3xl space-y-3 rounded-2xl p-2 sm:p-4" style={{ backgroundColor: TABLE.felt }} role="application" aria-label={t.table}>
         <div className="grid grid-cols-7 gap-1 sm:gap-2">
           <button type="button" onClick={() => !won && push(draw(g, Number(drawN) as 1 | 3))} aria-label={g.stock.length ? fmt(t.stock, { n: g.stock.length }) : t.recycle} className={cn(base, g.stock.length ? back : slot, "grid place-items-center")}>
             {!g.stock.length && <RotateCcw className="h-5 w-5 text-white/70" aria-hidden="true" />}

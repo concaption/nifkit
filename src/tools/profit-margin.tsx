@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Controls, Field, Segmented, Stat, Stats, type ToolProps } from "./kit";
 import { money, nf, parseNum, plain, toCsv } from "./_business/num";
-import { DataTable, Headline, Num, statFit } from "./_business/ui";
+import { DataTable, Headline, Num } from "./_business/ui";
 
 type Mode = "both" | "price" | "cost";
 
@@ -31,7 +31,7 @@ export default function ProfitMargin({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Field label={t.solveFor} className="col-span-full">
-          <Segmented
+          <Segmented size="field"
             value={mode}
             onChange={setMode}
             label={t.solveFor}
@@ -50,7 +50,7 @@ export default function ProfitMargin({ t, c }: ToolProps) {
       {valid ? (
         <>
           <Headline label={head[0] as string} value={mode === "both" ? `${nf(head[1] as number, 2)}%` : money(head[1] as number)} copy={plain(head[1] as number)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             {mode !== "cost" && <Stat label={t.cost} value={money(C)} />}
             {mode !== "price" && <Stat label={t.price} value={money(P)} />}
             <Stat label={t.profit} value={money(profit)} />

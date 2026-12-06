@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight, Gift } from "@/components/icons";
 import { DatePicker } from "@/components/ui/DatePicker";
 import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
-import { CopyButton, Segmented, fmt, type ToolProps } from "./kit";
+import { CopyButton, Segmented, fmt, type ToolProps, ErrorText } from "./kit";
 import { dateLabel, dtf, pageLang, weekdayName } from "./_faith/format";
 import { DAY, dayFromYmd, isoDay, parseIsoDay, todayIn, ymdFromDay } from "./_faith/zone";
 import { Note, useJson, useStored } from "./_christian/ui";
@@ -70,7 +70,7 @@ export default function NameDayCalendar({ t, c }: ToolProps) {
               {fmt(t.nameDaysIn, { date: dateLabel(day, lang, "full"), country: t["country_" + cc] })}
             </p>
             {loading && <p className="mt-2 text-sm text-text-tertiary">{t.loading}</p>}
-            {error && <p className="mt-2 text-sm text-semantic-error">{t.loadError}</p>}
+            {error && <ErrorText msg={t.loadError} />}
             {data && (
               <p lang={data.lang} className="mt-1 text-2xl font-semibold text-text-primary">
                 {e?.m.length ? e.m.join(", ") : t.none}

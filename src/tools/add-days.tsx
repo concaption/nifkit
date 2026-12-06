@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
-import { Check, Controls, CopyButton, Field, Panel, Segmented, fmt, type ToolProps } from "./kit";
+import { Check, Controls, CopyButton, Field, KeyValue, Segmented, fmt, type ToolProps } from "./kit";
 import { DAY, fromInput, toInput } from "./dates";
 import { DateInput, Readout } from "./_utilities-2/ui";
 import { isoWeek } from "./_utilities-2/week";
@@ -48,7 +48,7 @@ export default function AddDays({ t, c }: ToolProps) {
           {t.today}
         </Button>
         <Field label={t.operation}>
-          <Segmented
+          <Segmented size="field"
             value={op}
             onChange={setOp}
             label={t.operation}
@@ -87,25 +87,18 @@ export default function AddDays({ t, c }: ToolProps) {
               </span>
             }
           />
-          <Panel className="overflow-auto">
-            <p className="mb-2 text-sm font-medium text-text-primary">{t.quick}</p>
-            <table className="w-full text-sm">
-              <tbody>
-                {[7, 14, 30, 60, 90, 180, 365].map((n) => {
-                  const x = new Date(s.getFullYear(), s.getMonth(), s.getDate() + sign * n);
-                  return (
-                    <tr key={n} className="border-t border-border">
-                      <td className="py-1.5 pe-4 font-mono text-text-secondary" dir="ltr">
-                        {sign > 0 ? "+" : "-"}
-                        {n}
-                      </td>
-                      <td className="py-1.5 text-text-primary">{long(x)}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </Panel>
+          <KeyValue
+            title={t.quick}
+            items={[7, 14, 30, 60, 90, 180, 365].map((n) => ({
+              label: (
+                <span className="font-mono" dir="ltr">
+                  {sign > 0 ? "+" : "-"}
+                  {n}
+                </span>
+              ),
+              value: long(new Date(s.getFullYear(), s.getMonth(), s.getDate() + sign * n)),
+            }))}
+          />
         </>
       )}
     </div>

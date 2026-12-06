@@ -8,7 +8,7 @@ import { Plot, type Pt } from "./eng-plot";
 import { Controls, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { fmtNum } from "./_eng-systems/num";
 import { type Scheme, berTheory, bitsPer, constellation, serTheory, simulate } from "./_eng-systems/comms";
-import { Note, Working, statFit } from "./_eng-systems/ui";
+import { Note, Working } from "./_eng-systems/ui";
 
 const SCHEMES: Scheme[] = ["bpsk", "qpsk", "8psk", "16qam", "64qam"];
 const lin = (db: number) => 10 ** (db / 10);
@@ -72,7 +72,7 @@ export default function ConstellationBer({ t }: ToolProps) {
           {t.reroll}
         </Button>
       </Controls>
-      <Stats className={statFit}>
+      <Stats>
         <Stat label={t.berTheory} value={sci(bt)} />
         <Stat label={t.berSim} value={sci(sim.ber)} hint={fmt(t.simHint, { e: sim.bitErr, n: nBits.toLocaleString("en-US") })} />
         <Stat label={t.serTheory} value={sci(st)} hint={fmt(t.serSim, { s: sci(sim.ser) })} />

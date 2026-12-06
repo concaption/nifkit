@@ -4,11 +4,11 @@ import { ChevronRight, File as FileIcon, Folder, FolderOpen } from "@/components
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
-import { ErrorText, FileDrop, Panel, formatBytes, fmt, type ToolProps } from "./kit";
+import { ErrorText, FileDrop, Panel, formatBytes, fmt, type ToolProps, ProgressBar, EmptyState } from "./kit";
 import { withImpliedDirs, type ArcEntry } from "./_files/archive";
 import { ArchivePreview } from "./_files/ArchivePreview";
 import { ARCHIVE_ACCEPT, useArchive } from "./_files/useArchive";
-import { Progress, TableBox, fmtDate, td, th, Stat, Stats } from "./_files/ui";
+import { TableBox, fmtDate, td, th, Stat, Stats } from "./_files/ui";
 import { dirOf } from "./_files/entries";
 import { sampleZip } from "./_files/sample";
 
@@ -74,7 +74,7 @@ export default function ZipBrowser({ t, c }: ToolProps) {
         sample={arc || busy ? undefined : async () => [await sampleZip()]}
         sampleLabel={t.trySample}
       />
-      {busy && <Progress value={50} label={c.processing} />}
+      {busy && <ProgressBar value={null} label={c.processing} />}
       <ErrorText msg={err} />
       {arc && file && (
         <>
@@ -112,7 +112,7 @@ export default function ZipBrowser({ t, c }: ToolProps) {
           {!q && (
             <nav aria-label={t.path} className="flex flex-wrap items-center gap-1 text-sm">
               <Button size="sm" variant="ghost" className="gap-1.5" onClick={() => setCwd("")}>
-                <FolderOpen size={14} aria-hidden="true" />
+                <FolderOpen size={15} aria-hidden="true" />
                 {file.name}
               </Button>
               {crumbs.map((p, i) => (
@@ -150,7 +150,7 @@ export default function ZipBrowser({ t, c }: ToolProps) {
                   {list.slice(0, 3000).map((n) => (
                     <tr key={n.path} className={`cursor-pointer hover:bg-surface-section ${sel?.path === n.path ? "bg-brand-primary-light/50" : ""}`} onClick={() => (n.dir ? (setCwd(n.path), setQ("")) : setSel(n))}>
                       <td className={`${td} max-w-0`}>
-                        <button type="button" className="flex w-full min-w-0 items-center gap-2 text-start">
+                        <button type="button" className="flex w-full min-w-0 items-center gap-2 rounded-sm text-start focus-visible:shadow-focus focus-visible:outline-none">
                           {n.dir ? <Folder size={16} className="shrink-0 text-brand-primary" aria-hidden="true" /> : <FileIcon size={16} className="shrink-0 text-text-tertiary" aria-hidden="true" />}
                           <span className="truncate" dir="auto" title={n.path}>
                             {q ? n.path : n.path.split("/").pop()}
@@ -180,7 +180,7 @@ export default function ZipBrowser({ t, c }: ToolProps) {
               {sel ? (
                 <ArchivePreview entry={sel} c={c} labels={{ prev: t.prev, next: t.next, goto: t.goto, range: t.range, truncated: t.previewTruncated, failed: t.previewFailed }} />
               ) : (
-                <p className="text-sm text-text-tertiary">{t.pickFile}</p>
+                <EmptyState bare compact title={t.pickFile} />
               )}
             </Panel>
           </div>

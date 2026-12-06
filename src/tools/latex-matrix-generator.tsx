@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Check, Controls, CopyButton, ErrorText, Panel, PaneHeader, Segmented, fmt, type ToolProps } from "./kit";
+import { Check, Controls, CopyButton, Disclosure, ErrorText, fmt, PaneHeader, Panel, Segmented, type ToolProps } from "./kit";
 import { renderTex } from "./_latex/katex";
 import { useKatex } from "./_latex/ui";
 
@@ -117,16 +117,15 @@ export default function LatexMatrixGenerator({ t, c }: ToolProps) {
             )}
           </div>
         </div>
-        <details>
-          <summary className="cursor-pointer text-sm text-text-secondary">{t.pasteTitle}</summary>
-          <div className="mt-2 space-y-2">
+        <Disclosure variant="plain" summary={t.pasteTitle}>
+          <div className="space-y-2">
             <textarea className="code-field min-h-24" dir="ltr" value={paste} onChange={(e) => setPaste(e.target.value)} placeholder={"1 2 3\n4 5 6\n[[1, 2], [3, 4]]"} aria-label={t.pasteTitle} />
             <Button type="button" size="sm" variant="primary" disabled={!paste.trim()} onClick={loadPaste}>
               {t.load}
             </Button>
             <ErrorText msg={pasteErr} />
           </div>
-        </details>
+        </Disclosure>
       </Panel>
 
       <div className="grid gap-4 lg:grid-cols-2">

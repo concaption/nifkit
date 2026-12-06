@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Controls, Field, Panel, Segmented, Stat, Stats, type ToolProps } from "./kit";
+import { Controls, DataTable, Field, Panel, Segmented, Stat, Stats, type ToolProps } from "./kit";
 import { BodyInputs, type Units } from "./_utilities-2/Body";
 
 type Sex = "male" | "female";
@@ -49,7 +49,7 @@ export default function CalorieCalculator({ t }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.sex} className="w-[calc(50%-0.5rem)] sm:w-auto">
-          <Segmented
+          <Segmented size="field"
             value={sex}
             onChange={setSex}
             label={t.sex}
@@ -91,36 +91,31 @@ export default function CalorieCalculator({ t }: ToolProps) {
             <Stat label={t.tdee} value={`${r(tdee)} kcal`} hint={t.tdeeHint} />
             <Stat label={t.weekly} value={`${r(tdee * 7)} kcal`} />
           </Stats>
-          <Panel className="overflow-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-text-secondary">
-                  <th className="py-2 pe-3 text-start font-medium">{t.goal}</th>
-                  <th className="py-2 text-start font-medium">{t.perWeek}</th>
-                  <th className="py-2 text-end font-medium">{t.daily}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {GOALS.map(([k, kgw]) => {
-                  const cal = tdee + (kgw * 7700) / 7;
+          <DataTable
+            maxHeight={null}
+            columns={[
+              { header: t.goal, render: (g: (typeof GOALS)[number]) => t[g[0]] },
+              { header: t.perWeek, mono: true, align: "start", className: "text-text-secondary", render: (g: (typeof GOALS)[number]) => (g[1] ? perWeek(g[1]) : "0") },
+              {
+                header: t.daily,
+                mono: true,
+                align: "end",
+                render: (g: (typeof GOALS)[number]) => {
+                  const cal = tdee + (g[1] * 7700) / 7;
                   const low = cal < floor;
                   return (
-                    <tr key={k} className={`border-t border-border ${k === "maintain" ? "font-medium" : ""}`}>
-                      <td className="py-2 pe-3">{t[k]}</td>
-                      <td className="py-2 font-mono text-text-secondary" dir="ltr">
-                        {kgw ? perWeek(kgw) : "0"}
-                      </td>
-                      <td className={`py-2 text-end font-mono ${low ? "text-semantic-warning" : "text-text-primary"}`} dir="ltr">
-                        {r(cal)} kcal
-                        {low && " *"}
-                      </td>
-                    </tr>
+                    <span className={low ? "text-semantic-warning" : undefined}>
+                      {r(cal)} kcal{low && " *"}
+                    </span>
                   );
-                })}
-              </tbody>
-            </table>
-            {GOALS.some(([, kgw]) => tdee + (kgw * 7700) / 7 < floor) && <p className="mt-2 text-xs text-semantic-warning">* {t.tooLow}</p>}
-          </Panel>
+                },
+              },
+            ]}
+            rows={GOALS}
+            rowKey={(g) => g[0]}
+            rowClassName={(g) => (g[0] === "maintain" ? "font-medium" : undefined)}
+          />
+          {GOALS.some(([, kgw]) => tdee + (kgw * 7700) / 7 < floor) && <p className="-mt-2 text-xs text-semantic-warning">* {t.tooLow}</p>}
           <Panel>
             <p className="mb-2 text-sm font-medium text-text-primary">{t.macros}</p>
             <Stats className="lg:grid-cols-3">

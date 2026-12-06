@@ -3,6 +3,8 @@
 // drag-to-reorder (drop above, below or into a group). Top of the list = front of the drawing.
 import { useState } from "react";
 import { ChevronRight, Eye, EyeOff, Folder, Image as ImageIcon, Lock, Square, Type, Unlock, Circle, PenTool, Link } from "@/components/icons";
+import { IconButton } from "@/components/ui/IconButton";
+import { EmptyState } from "../kit";
 import { cn } from "@/lib/utils";
 import { IconLine, IconStar } from "./icons";
 import { LOCK, isContainer, label as labelOf, renameId, reparent } from "./svgdoc";
@@ -54,7 +56,7 @@ export function Layers({ ed, t }: { ed: Editor; t: Record<string, string> }) {
   };
 
   if (!rows.length)
-    return <p className="px-3 py-6 text-center text-xs text-text-tertiary">{t.noLayers}</p>;
+    return <EmptyState bare compact icon={null} title={t.noLayers} />;
 
   return (
     <ul role="tree" aria-label={t.layers} className="py-1 text-[13px]" onDragEnd={() => (setDragging(null), setDrop(null))}>
@@ -108,11 +110,11 @@ export function Layers({ ed, t }: { ed: Editor; t: Record<string, string> }) {
             }}
             onDoubleClick={() => setRenaming(el)}
           >
-            {dropHere && drop?.where !== "inside" && <span aria-hidden="true" className={cn("pointer-events-none absolute inset-x-1 h-0.5 rounded bg-brand-primary", drop?.where === "before" ? "top-0" : "bottom-0")} />}
+            {dropHere && drop?.where !== "inside" && <span aria-hidden="true" className={cn("pointer-events-none absolute inset-x-1 h-0.5 rounded-sm bg-brand-primary", drop?.where === "before" ? "top-0" : "bottom-0")} />}
             {group ? (
-              <button type="button" aria-label={collapsed.has(el) ? t.expand : t.collapse} className="grid h-5 w-5 shrink-0 place-items-center rounded text-text-tertiary hover:text-text-primary" onClick={(e) => (e.stopPropagation(), toggleCollapse(el))}>
+              <IconButton label={collapsed.has(el) ? t.expand : t.collapse} title="" size="sm" className="h-5 w-5 rounded-sm touch:h-8 touch:w-8 [&_svg]:h-3 [&_svg]:w-3" aria-expanded={!collapsed.has(el)} onClick={(e) => (e.stopPropagation(), toggleCollapse(el))}>
                 <ChevronRight size={12} aria-hidden="true" className={cn("transition-transform rtl:rotate-180", !collapsed.has(el) && "rotate-90 rtl:rotate-90")} />
-              </button>
+              </IconButton>
             ) : (
               <span className="w-5 shrink-0" />
             )}
@@ -123,7 +125,7 @@ export function Layers({ ed, t }: { ed: Editor; t: Record<string, string> }) {
                 aria-label={t.rename}
                 defaultValue={el.id}
                 dir="ltr"
-                className="h-6 min-w-0 flex-1 rounded border border-brand-primary bg-surface-card px-1 text-[12px] outline-none"
+                className="h-6 min-w-0 flex-1 rounded-sm border border-brand-primary bg-surface-card px-1 text-xs outline-none"
                 onClick={(e) => e.stopPropagation()}
                 onKeyDown={(e) => {
                   e.stopPropagation();
@@ -144,24 +146,22 @@ export function Layers({ ed, t }: { ed: Editor; t: Record<string, string> }) {
                 {labelOf(el)}
               </span>
             )}
-            <button
-              type="button"
-              aria-label={hidden ? t.show : t.hide}
-              title={hidden ? t.show : t.hide}
-              className={cn("grid h-6 w-6 shrink-0 place-items-center rounded text-text-tertiary hover:text-text-primary focus-visible:opacity-100 touch:h-9 touch:w-9", !hidden && "opacity-0 group-hover:opacity-100 touch:opacity-100")}
+            <IconButton
+              label={hidden ? t.show : t.hide}
+              size="sm"
+              className={cn("h-6 w-6 rounded-md focus-visible:opacity-100 touch:h-9 touch:w-9 [&_svg]:h-3.5 [&_svg]:w-3.5", !hidden && "opacity-0 group-hover:opacity-100 touch:opacity-100")}
               onClick={(e) => (e.stopPropagation(), ed.toggleHidden(el))}
             >
               {hidden ? <EyeOff size={14} aria-hidden="true" /> : <Eye size={14} aria-hidden="true" />}
-            </button>
-            <button
-              type="button"
-              aria-label={locked ? t.unlock : t.lock}
-              title={locked ? t.unlock : t.lock}
-              className={cn("grid h-6 w-6 shrink-0 place-items-center rounded text-text-tertiary hover:text-text-primary focus-visible:opacity-100 touch:h-9 touch:w-9", !locked && "opacity-0 group-hover:opacity-100 touch:opacity-100")}
+            </IconButton>
+            <IconButton
+              label={locked ? t.unlock : t.lock}
+              size="sm"
+              className={cn("h-6 w-6 rounded-md focus-visible:opacity-100 touch:h-9 touch:w-9 [&_svg]:h-3.5 [&_svg]:w-3.5", !locked && "opacity-0 group-hover:opacity-100 touch:opacity-100")}
               onClick={(e) => (e.stopPropagation(), ed.toggleLock(el))}
             >
               {locked ? <Lock size={14} aria-hidden="true" /> : <Unlock size={14} aria-hidden="true" />}
-            </button>
+            </IconButton>
           </li>
         );
       })}

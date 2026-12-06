@@ -5,7 +5,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { Download } from "@/components/icons";
-import { Check, Controls, CopyButton, ErrorText, FileDrop, Panel, Segmented, Stat, Stats, download, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, Controls, CopyButton, ErrorText, FileDrop, Panel, Segmented, Stat, Stats, download, fmt, formatBytes, type ToolProps, ChipGroup } from "./kit";
 import { FileLine, Progress, TableBox, td, th } from "./_files-2/ui";
 import { sha256Blobs } from "./_files-2/sha256";
 
@@ -103,13 +103,15 @@ export default function FileSplitter({ t, c }: ToolProps) {
             <Check label={t.checksum} v={withHash} set={setWithHash} />
           </Controls>
           {mode === "size" && (
-            <div className="flex flex-wrap gap-1.5">
-              {PRESETS.map(([k, b]) => (
-                <button key={k} type="button" onClick={() => (setUnit("MB"), setAmount(Math.floor(b / UNITS.MB)))} className="rounded-lg border border-border px-2.5 py-1 text-[13px] text-text-secondary hover:border-border-hover hover:text-text-primary">
-                  {t[k]}
-                </button>
-              ))}
-            </div>
+            <ChipGroup
+              label={t.partSize}
+              options={PRESETS.map(([k]) => ({ value: k, label: t[k] }))}
+              onPick={(k) => {
+                const b = PRESETS.find(([x]) => x === k)![1];
+                setUnit("MB");
+                setAmount(Math.floor(b / UNITS.MB));
+              }}
+            />
           )}
           <ErrorText msg={tooMany ? t.tooMany : err} />
           <Stats>

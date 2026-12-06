@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
-import { Check, CopyButton, DownloadButton, Panel, PaneHeader, fmt, type ToolProps } from "./kit";
+import { Check, CopyButton, EmptyState, DownloadButton, Panel, PaneHeader, fmt, type ToolProps } from "./kit";
 import { compareCells, toCsv, uniqueNames, type Table } from "./_data/csv";
 import { SAMPLE_PEOPLE } from "./_data/sample-csv";
 import { CsvInput, DropTextarea, Seg, useCsv } from "./_data/ui";
@@ -226,7 +226,7 @@ export default function CsvStudio({ t, c }: ToolProps) {
               ))}
             </tbody>
           </table>
-          {!shown.length && <p className="p-6 text-center text-sm text-text-tertiary">{q ? t.noMatches : t.empty}</p>}
+          {!shown.length && <EmptyState bare compact title={q ? t.noMatches : t.empty} />}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-text-tertiary">
           <span>{fmt(t.summary, { rows: data.rows.length, cols: data.headers.length, shown: view.length })}</span>

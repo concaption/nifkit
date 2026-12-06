@@ -384,7 +384,7 @@ export default function AdvancedCalculator({ t, c }: ToolProps) {
                   ) : (
                     <Worksheet ref={api} lines={sheet.lines} out={out} osKeyboard={!(coarse && showKeypad)} onChange={setLines} onCommit={(e, r) => pushHistory(e, r, "scientific")} />
                   )}
-                  <p className="px-3 py-3 text-[11.5px] text-text-tertiary">{t.sheetHint}</p>
+                  <p className="px-3 py-3 text-xs text-text-tertiary">{t.sheetHint}</p>
                 </div>
                 {showKeypad && <Keypad api={api} />}
               </>
@@ -438,7 +438,7 @@ export default function AdvancedCalculator({ t, c }: ToolProps) {
           )}
           <Segmented value={settings.fmt} onChange={(f) => setSettings((s) => ({ ...s, fmt: f }))} label={t.formatTitle} showLabel options={FORMATS.map((f) => ({ value: f, label: t["fmt_" + f] }))} />
           <Slider label={t.digitsLabel} value={settings.digits} min={1} max={64} step={1} onChange={(digits) => setSettings((s) => ({ ...s, digits }))} showValue thumbLabel={t.digitsLabel} />
-          {settings.num !== "big" && settings.digits > 17 && <p className="text-[12px] text-text-tertiary">{t.digitsFloatNote}</p>}
+          {settings.num !== "big" && settings.digits > 17 && <p className="text-xs text-text-tertiary">{t.digitsFloatNote}</p>}
           <Button
             variant="ghost"
             size="sm"

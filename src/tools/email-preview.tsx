@@ -26,7 +26,7 @@ function Mock({ title, icon, children, className }: { title: string; icon: React
         {icon}
         {title}
       </p>
-      <div className="overflow-hidden rounded-2xl border border-border bg-surface-card shadow-xs">{children}</div>
+      <div className="panel overflow-hidden p-0">{children}</div>
     </div>
   );
 }
@@ -82,7 +82,7 @@ export default function EmailPreview({ t }: ToolProps) {
 
       <Mock title={t.gmailDesktop} icon={<Monitor size={16} aria-hidden="true" />}>
         <div className={cn("flex items-center gap-3 border-b border-border px-4 py-2.5 text-sm", unread ? "bg-surface-card" : "bg-surface-section")}>
-          <span className="h-4 w-4 shrink-0 rounded border border-border-hover" aria-hidden="true" />
+          <span className="h-4 w-4 shrink-0 rounded-sm border border-border-hover" aria-hidden="true" />
           <Star size={16} aria-hidden="true" className="shrink-0 text-text-muted" />
           <span className={cn("w-40 shrink-0 truncate", w)} dir="auto">
             {cut(from, LIMITS.gmailDesktop.from)}
@@ -94,9 +94,9 @@ export default function EmailPreview({ t }: ToolProps) {
           <span className={cn("shrink-0 text-xs", unread ? "font-semibold text-text-primary" : "text-text-tertiary")}>{time}</span>
         </div>
         <div className="flex items-center gap-3 px-4 py-2.5 text-sm text-text-muted" aria-hidden="true">
-          <span className="h-4 w-4 rounded border border-border" />
-          <span className="h-2 w-40 rounded bg-surface-section" />
-          <span className="h-2 flex-1 rounded bg-surface-section" />
+          <span className="h-4 w-4 rounded-sm border border-border" />
+          <span className="h-2 w-40 rounded-sm bg-surface-section" />
+          <span className="h-2 flex-1 rounded-sm bg-surface-section" />
         </div>
       </Mock>
 

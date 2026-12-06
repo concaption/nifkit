@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { FolderOpen } from "@/components/icons";
-import { Controls, CopyButton, DownloadButton, ErrorText, PaneHeader, fmt, type Common } from "../kit";
+import { Controls, CopyButton, DataTable, DownloadButton, ErrorText, PaneHeader, fmt, type Common } from "../kit";
 
 export type Change = { k: "add" | "del" | "chg"; path: string; a?: string; b?: string; note?: string };
 
@@ -25,37 +25,28 @@ export function ChangeTable({ changes, t, c, max = 2000, pathLabel }: { changes:
         <DownloadButton data={report} filename="changes.txt" c={c} />
         <CopyButton text={report} c={c} />
       </div>
-      <div className="overflow-auto rounded-2xl border border-border bg-surface-card">
-        <table className="w-full min-w-[560px] text-sm">
-          <thead className="bg-surface-section text-start text-xs text-text-secondary">
-            <tr>
-              <th className="px-3 py-2 text-start font-medium" scope="col"></th>
-              <th className="px-3 py-2 text-start font-medium" scope="col">{pathLabel ?? t.ctPath}</th>
-              <th className="px-3 py-2 text-start font-medium" scope="col">{t.ctOld}</th>
-              <th className="px-3 py-2 text-start font-medium" scope="col">{t.ctNew}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {changes.slice(0, max).map((x, i) => (
-              <tr key={i} className="border-t border-border align-top">
-                <td className="px-3 py-2">
-                  <Badge variant={variant[x.k]}>{label[x.k]}</Badge>
-                </td>
-                <td className="px-3 py-2 font-mono text-[12.5px] break-all" dir="ltr">
-                  {x.path}
-                  {x.note && <span className="block font-sans text-xs text-text-tertiary">{x.note}</span>}
-                </td>
-                <td className="px-3 py-2 font-mono text-[12.5px] whitespace-pre-wrap break-all text-text-secondary" dir="ltr">
-                  {x.a ?? ""}
-                </td>
-                <td className="px-3 py-2 font-mono text-[12.5px] whitespace-pre-wrap break-all" dir="ltr">
-                  {x.b ?? ""}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <DataTable<Change>
+        maxHeight={null}
+        rows={changes.slice(0, max)}
+        columns={[
+          { key: "k", header: "", render: (x) => <Badge variant={variant[x.k]}>{label[x.k]}</Badge> },
+          {
+            key: "path",
+            header: pathLabel ?? t.ctPath,
+            mono: true,
+            wrap: true,
+            width: "12rem",
+            render: (x) => (
+              <>
+                {x.path}
+                {x.note && <span className="block font-sans text-xs text-text-tertiary">{x.note}</span>}
+              </>
+            ),
+          },
+          { key: "a", header: t.ctOld, mono: true, wrap: true, width: "10rem", className: "whitespace-pre-wrap text-text-secondary", render: (x) => x.a ?? "" },
+          { key: "b", header: t.ctNew, mono: true, wrap: true, width: "10rem", className: "whitespace-pre-wrap", render: (x) => x.b ?? "" },
+        ]}
+      />
       {changes.length > max && <p className="text-xs text-text-tertiary">{fmt(t.ctMore, { n: (changes.length - max).toLocaleString() })}</p>}
     </div>
   );

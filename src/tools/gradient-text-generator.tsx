@@ -121,7 +121,7 @@ export default function GradientTextGenerator({ t, c }: ToolProps) {
             onClick={() => (setKind(p.kind), setAngle(p.angle), setStops(p.stops))}
             className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface-card px-2.5 py-1.5 text-[13px] font-medium text-text-primary shadow-xs hover:border-border-hover focus-visible:shadow-focus focus-visible:outline-none"
           >
-            <span className="h-4 w-4 rounded" style={{ background: `linear-gradient(90deg, ${p.stops.map((s) => `${s.color} ${s.pos}%`).join(", ")})` }} />
+            <span className="h-4 w-4 rounded-sm" style={{ background: `linear-gradient(90deg, ${p.stops.map((s) => `${s.color} ${s.pos}%`).join(", ")})` }} />
             {t[p.id] ?? p.id}
           </button>
         ))}

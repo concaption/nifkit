@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Controls, Panel, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { money, nf, parseNum, plain } from "./_business/num";
-import { Headline, Num, statFit } from "./_business/ui";
+import { Headline, Num } from "./_business/ui";
 
 export default function FreelanceRateCalculator({ t, c }: ToolProps) {
   const [income, setIncome] = useState("60000");
@@ -44,7 +44,7 @@ export default function FreelanceRateCalculator({ t, c }: ToolProps) {
       {valid && Number.isFinite(hourly) ? (
         <>
           <Headline label={t.hourly} value={money(hourly)} sub={fmt(t.hourlySub, { h: nf(billHours, 0) })} copy={plain(hourly)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.dayRate} value={money(hourly * H)} hint={fmt(t.dayHint, { h: nf(H, 1) })} />
             <Stat label={t.weekly} value={money(revenue / (52 - Wo))} />
             <Stat label={t.monthly} value={money(revenue / 12)} />

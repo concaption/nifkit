@@ -2,7 +2,7 @@
 import { useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { CopyButton, ErrorText, Panel, fmt, type ToolProps } from "./kit";
+import { CopyButton, DataTable as KitTable, ErrorText, Panel, fmt, type ToolProps } from "./kit";
 import { Plot } from "./eng-plot";
 import { type C, cabs, cconj, cmul, fmtC, num } from "./_eng-control-signals/complex";
 import { fmtPoly, pdeg, ptrim, sup } from "./_eng-control-signals/poly";
@@ -193,62 +193,46 @@ export default function LaplaceTransformTable({ t, c }: ToolProps) {
         <div className="max-w-md">
           <Input label={t.search} value={q} onChange={(e) => setQ(e.target.value)} dir="auto" placeholder={t.searchPh} />
         </div>
-        <div className="overflow-x-auto rounded-xl border border-border">
-          <table className="w-full text-sm">
-            <thead className="bg-surface-section text-text-secondary">
-              <tr>
-                <th className="px-3 py-2 text-start font-medium">{t.signal}</th>
-                <th className="px-3 py-2 text-start font-medium">f(t)</th>
-                <th className="px-3 py-2 text-start font-medium">F(s)</th>
-                <th className="px-3 py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {PAIRS.filter((p) => filt(p, "p_")).map((p) => (
-                <tr key={p.k} className="border-t border-border">
-                  <td className="px-3 py-2 text-text-secondary">{t["p_" + p.k]}</td>
-                  <td className="whitespace-nowrap px-3 py-2 font-mono text-text-primary" dir="ltr">{p.f}</td>
-                  <td className="whitespace-nowrap px-3 py-2 font-mono text-text-primary" dir="ltr">{p.F}</td>
-                  <td className="px-3 py-1.5 text-end">
-                    {p.ex && (
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => {
-                          setSt({ ...st, mode: "expr", expr: p.ex! });
-                          top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-                        }}
-                      >
-                        {t.try}
-                      </Button>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <KitTable
+          caption={t.signal}
+          maxHeight={null}
+          columns={[
+            { header: t.signal, wrap: true, className: "text-text-secondary", render: (p: (typeof PAIRS)[number]) => t["p_" + p.k] },
+            { header: "f(t)", mono: true, render: (p: (typeof PAIRS)[number]) => p.f },
+            { header: "F(s)", mono: true, render: (p: (typeof PAIRS)[number]) => p.F },
+            {
+              header: <span className="sr-only">{t.try}</span>,
+              align: "end",
+              render: (p: (typeof PAIRS)[number]) =>
+                p.ex && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => {
+                      setSt({ ...st, mode: "expr", expr: p.ex! });
+                      top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }}
+                  >
+                    {t.try}
+                  </Button>
+                ),
+            },
+          ]}
+          rows={PAIRS.filter((p) => filt(p, "p_"))}
+          rowKey={(p) => p.k}
+        />
         <h3 className="pt-2 text-sm font-semibold text-text-primary">{t.properties}</h3>
-        <div className="overflow-x-auto rounded-xl border border-border">
-          <table className="w-full text-sm">
-            <thead className="bg-surface-section text-text-secondary">
-              <tr>
-                <th className="px-3 py-2 text-start font-medium">{t.property}</th>
-                <th className="px-3 py-2 text-start font-medium">f(t)</th>
-                <th className="px-3 py-2 text-start font-medium">F(s)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {PROPS.filter((p) => filt(p, "pr_")).map((p) => (
-                <tr key={p.k} className="border-t border-border">
-                  <td className="px-3 py-2 text-text-secondary">{t["pr_" + p.k]}</td>
-                  <td className="whitespace-nowrap px-3 py-2 font-mono text-text-primary" dir="ltr">{p.f}</td>
-                  <td className="whitespace-nowrap px-3 py-2 font-mono text-text-primary" dir="ltr">{p.F}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <KitTable
+          caption={t.property}
+          maxHeight={null}
+          columns={[
+            { header: t.property, wrap: true, className: "text-text-secondary", render: (p: (typeof PROPS)[number]) => t["pr_" + p.k] },
+            { header: "f(t)", mono: true, render: (p: (typeof PROPS)[number]) => p.f },
+            { header: "F(s)", mono: true, render: (p: (typeof PROPS)[number]) => p.F },
+          ]}
+          rows={PROPS.filter((p) => filt(p, "pr_"))}
+          rowKey={(p) => p.k}
+        />
         <p className="text-xs text-text-tertiary">{t.tableNote}</p>
       </div>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Controls, Panel, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, DataTable, Panel, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { BodyInputs, type Units } from "./_utilities-2/Body";
 
 const BANDS = [
@@ -70,29 +70,24 @@ export default function BmiCalculator({ t }: ToolProps) {
             <Stat label={t.prime} value={(bmi / 25).toFixed(2)} hint={t.primeHint} />
             <Stat label={t.ponderal} value={(kg! / m ** 3).toFixed(1)} hint="kg/m³" />
           </Stats>
-          <Panel className="overflow-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-text-secondary">
-                  <th className="py-1.5 text-start font-medium">{t.category}</th>
-                  <th className="py-1.5 text-start font-medium">BMI</th>
-                </tr>
-              </thead>
-              <tbody>
-                {BANDS.map((b, i) => (
-                  <tr key={b.key} className={`border-t border-border ${b === band ? "bg-brand-primary-light font-medium" : ""}`}>
-                    <td className="flex items-center gap-2 py-1.5">
-                      <span className="h-2.5 w-2.5 rounded-full" style={{ background: b.color }} />
-                      {t[b.key]}
-                    </td>
-                    <td className="py-1.5 font-mono" dir="ltr">
-                      {i === 0 ? `< ${b.max}` : b.max === Infinity ? `≥ ${BANDS[i - 1].max}` : `${BANDS[i - 1].max} - ${b.max}`}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Panel>
+          <DataTable
+            maxHeight={null}
+            columns={[
+              {
+                header: t.category,
+                render: (b: (typeof BANDS)[number]) => (
+                  <span className="inline-flex items-center gap-2">
+                    <span className="h-2.5 w-2.5 rounded-full" style={{ background: b.color }} aria-hidden="true" />
+                    {t[b.key]}
+                  </span>
+                ),
+              },
+              { header: "BMI", mono: true, render: (b: (typeof BANDS)[number], i: number) => (i === 0 ? `< ${b.max}` : b.max === Infinity ? `≥ ${BANDS[i - 1].max}` : `${BANDS[i - 1].max} - ${b.max}`) },
+            ]}
+            rows={BANDS}
+            rowKey={(b) => b.key}
+            rowClassName={(b) => (b === band ? "bg-brand-primary-light font-medium" : undefined)}
+          />
           <p className="text-sm text-text-tertiary">{t.disclaimer}</p>
         </>
       )}

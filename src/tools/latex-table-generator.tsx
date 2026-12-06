@@ -269,7 +269,7 @@ export default function LatexTableGenerator({ t, c }: ToolProps) {
                           aria-label={t["align_" + a]}
                           title={t["align_" + a]}
                           onClick={() => setAligns((x) => Object.assign([...x, ...Array(Math.max(0, c + 1 - x.length)).fill("l")], { [c]: a }))}
-                          className={cn("h-7 w-7 rounded-md text-xs font-medium uppercase", (aligns[c] ?? "l") === a ? "bg-brand-primary text-white" : "text-text-secondary hover:bg-surface-section")}
+                          className={cn("h-7 w-7 rounded-md text-xs font-medium uppercase", (aligns[c] ?? "l") === a ? "bg-brand-primary text-brand-on-primary" : "text-text-secondary hover:bg-surface-section")}
                         >
                           {a}
                         </button>

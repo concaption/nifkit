@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { Headline, Num } from "./_utilities/ui";
 import { parseNum, sig } from "./_utilities/num";
 import { molarMass, parseFormula, type ParseError } from "./_eng-reference/formula";
@@ -57,7 +57,7 @@ export default function MolarityCalculator({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.calculate}>
-          <Segmented
+          <Segmented size="field"
             value={mode}
             onChange={setMode}
             label={t.calculate}
@@ -112,10 +112,10 @@ export default function MolarityCalculator({ t, c }: ToolProps) {
               </Stats>
               <div className="panel space-y-1 text-sm text-text-secondary">
                 <p className="font-medium text-text-primary">{t.working}</p>
-                <p dir="ltr" className="font-mono text-[12.5px]">
+                <p dir="ltr" className="font-mono text-[13px]">
                   {mode === "mass" ? "m = c x V x M" : mode === "molarity" ? "c = m / (M x V)" : "V = m / (M x c)"}
                 </p>
-                <p dir="ltr" className="font-mono text-[12.5px]">
+                <p dir="ltr" className="font-mono text-[13px]">
                   {mode === "mass"
                     ? `= ${sig(C, 6)} mol/L x ${sig(V, 6)} L x ${sig(mm.M, 7)} g/mol = ${sig(out, 6)} g`
                     : mode === "molarity"
@@ -125,14 +125,14 @@ export default function MolarityCalculator({ t, c }: ToolProps) {
               </div>
             </>
           ) : (
-            <p className="text-sm text-semantic-error">{t.invalid}</p>
+            <ErrorText variant="panel" msg={t.invalid} />
           )}
         </>
       ) : (
         <>
           <Controls>
             <Field label={t.solveFor}>
-              <Segmented value={solve} onChange={setSolve} label={t.solveFor} options={(["c1", "v1", "c2", "v2"] as Solve[]).map((k) => ({ value: k, label: k.toUpperCase() }))} />
+              <Segmented size="field" value={solve} onChange={setSolve} label={t.solveFor} options={(["c1", "v1", "c2", "v2"] as Solve[]).map((k) => ({ value: k, label: k.toUpperCase() }))} />
             </Field>
             {sel(t.concUnit, dcU, setDcU, CONC)}
             {sel(t.volUnit, dvU, setDvU, VOLU)}
@@ -153,7 +153,7 @@ export default function MolarityCalculator({ t, c }: ToolProps) {
               {Number.isFinite(v1) && Number.isFinite(v2) && v2 < v1 && <p className="text-sm text-semantic-warning">{t.notDilution}</p>}
             </>
           ) : (
-            <p className="text-sm text-semantic-error">{t.invalid}</p>
+            <ErrorText variant="panel" msg={t.invalid} />
           )}
         </>
       )}

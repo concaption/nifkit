@@ -3,7 +3,7 @@
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Check, Field, MoreOptions, Segmented, type Common } from "../kit";
+import { Check, ColorField, MoreOptions, Segmented, type Common } from "../kit";
 import { FONTS, type DocOptions, type PageSize } from "./md-docx";
 
 export const DOC_OPTION_KEYS = ["font", "fontSize", "headingFont", "accent", "page", "orientation", "portrait", "landscape", "margins", "marginNarrow", "marginNormal", "marginWide", "lineSpacing", "paraSpacing", "docTitle", "justify", "codeFont"] as const;
@@ -67,9 +67,7 @@ export function DocOptionsPanel({ o, set, t, c, markdown }: { o: DocOptions; set
           </div>
         )}
         {markdown && (
-          <Field label={t.accent} htmlFor="doc-accent">
-            <input id="doc-accent" type="color" className="color-input" value={`#${o.accent}`} onChange={(e) => set({ accent: e.target.value.slice(1).toUpperCase() })} />
-          </Field>
+          <ColorField hideHex label={t.accent} value={`#${o.accent}`} onChange={(hex) => set({ accent: hex.slice(1).toUpperCase() })} />
         )}
         <div className="w-32">
           <Select label={t.lineSpacing} value={String(o.lineSpacing)} onChange={(v) => set({ lineSpacing: +v })} options={["1", "1.15", "1.5", "2"].map((v) => ({ value: v, label: v }))} />

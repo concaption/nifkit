@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight, Copy } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
-import { Check, Segmented, fmt, type ToolProps } from "./kit";
+import { Check, Segmented, fmt, type ToolProps, ErrorText } from "./kit";
 import { Attribution, useScripture, type ScriptureDoc } from "./_faith/scripture";
 import { pageLang } from "./_faith/format";
 import { todayIn } from "./_faith/zone";
@@ -30,7 +30,7 @@ export default function BhagavadGita({ t }: ToolProps) {
   }, [copied]);
 
   const votd = useMemo(() => (sa.doc ? verseOfDay(sa.doc) : null), [sa.doc]);
-  if (sa.error || en.error) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (sa.error || en.error) return <ErrorText variant="panel" msg={t.loadError} />;
   if (!sa.doc || !en.doc) return <div className="panel h-96 skeleton" aria-busy="true" />;
   const ch = Math.min(18, Math.max(1, s.chapter));
   const sec = sa.doc.sections[ch - 1];

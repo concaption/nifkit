@@ -72,7 +72,7 @@ export default function FloatingPointVisualizer({ t, c }: ToolProps) {
           aria-label={`${role} bit ${pos}`}
           aria-pressed={b === "1"}
           title={`${role}, bit ${pos}`}
-          className={`h-8 w-5 shrink-0 rounded font-mono text-xs font-medium transition-[filter] hover:brightness-95 ${cls} ${b === "1" ? "" : "opacity-60"}`}
+          className={`h-8 w-5 shrink-0 rounded-sm font-mono text-xs font-medium transition-[filter] hover:brightness-95 ${cls} ${b === "1" ? "" : "opacity-60"}`}
         >
           {b}
         </button>

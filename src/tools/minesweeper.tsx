@@ -15,7 +15,8 @@ const PRESETS: Record<Exclude<Level, "custom">, { w: number; h: number; m: numbe
   intermediate: { w: 16, h: 16, m: 40 },
   expert: { w: 30, h: 16, m: 99 },
 };
-const NUM_COLOUR = ["", "text-[#2563eb]", "text-[#16a34a]", "text-[#dc2626]", "text-[#7c3aed]", "text-[#b45309]", "text-[#0891b2]", "text-text-primary", "text-text-tertiary"];
+// Classic per-count number colours: game data, not UI chrome (7 and 8 use the text tokens).
+const NUM_COLOUR = ["", "#2563eb", "#16a34a", "#dc2626", "#7c3aed", "#b45309", "#0891b2", "var(--color-text-primary)", "var(--color-text-tertiary)"] as const;
 
 const blank = (w: number, h: number): Cell[] => Array.from({ length: w * h }, () => ({ mine: false, n: 0, open: false, flag: false }));
 
@@ -150,7 +151,7 @@ export default function Minesweeper({ t }: ToolProps) {
 
       {smiley && <Banner tone={state === "won" ? "win" : "lose"}>{state === "won" ? fmt(t.won, { time: clock(secs) }) : t.lost}</Banner>}
 
-      <div className="overflow-auto rounded-xl border border-border bg-surface-section p-2">
+      <div className="subpanel overflow-auto p-2">
         <div
           ref={gridRef}
           dir="ltr"
@@ -185,12 +186,12 @@ export default function Minesweeper({ t }: ToolProps) {
                 onPointerUp={up}
                 onPointerLeave={up}
                 className={cn(
-                  "grid place-items-center rounded-[3px] font-bold leading-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
+                  "grid place-items-center rounded-sm font-bold leading-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
                   size,
                   c.open ? "bg-surface-card" : "bg-surface-muted shadow-xs hover:bg-surface-elevated",
                   c.open && c.mine && "bg-semantic-error-muted",
-                  c.open && !c.mine && NUM_COLOUR[c.n],
                 )}
+                style={c.open && !c.mine && c.n ? { color: NUM_COLOUR[c.n] } : undefined}
               >
                 {c.open ? (c.mine ? <span className="h-3 w-3 rounded-full bg-text-primary" aria-hidden="true" /> : c.n || "") : c.flag ? <Flag size={14} className="text-semantic-error" aria-hidden="true" /> : ""}
               </button>

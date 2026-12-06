@@ -5,7 +5,7 @@ import { Diagram, Plot, sample } from "./eng-plot";
 import { Check, Controls, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { type C, cabs, carg, cdiv, cinv, cx, cadd, deg, fmtNum, fmtSI } from "./_eng-electrical/num";
 import { Dot, Gnd, OpAmp, Part, Terminal, Wire } from "./_eng-electrical/draw";
-import { Headline, Note, Qty, U, Working, qv, statFit } from "./_eng-electrical/ui";
+import { Headline, Note, Qty, U, Working, qv } from "./_eng-electrical/ui";
 
 type Cfg = "inv" | "noninv" | "follower" | "diff" | "sum" | "int" | "deriv";
 const CFGS: Cfg[] = ["inv", "noninv", "follower", "diff", "sum", "int", "deriv"];
@@ -341,7 +341,7 @@ export default function OpAmpCalc({ t, c }: ToolProps) {
             copy={String(vout)}
             c={c}
           />
-          <Stats className={statFit}>
+          <Stats>
             {cfg !== "sum" && <Stat label={cfg === "diff" ? t.diffGain : t.gain} value={`${fmtNum(gain)} V/V`} hint={`${(20 * Math.log10(Math.abs(gain))).toFixed(2)} dB`} />}
             <Stat label={t.zin} value={zin} />
             {cfg === "inv" || cfg === "noninv" ? <Stat label={t.noiseGain} value={fmtNum(1 + Rf / (cfg === "inv" ? Rin : val("rg")))} hint={t.noiseHint} /> : null}

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Input } from "@/components/ui/Input";
-import { Controls, ErrorText, Panel, Stat, Stats, type ToolProps } from "./kit";
+import { Controls, DataTable, ErrorText, Stat, Stats, type ToolProps } from "./kit";
 import { num } from "./_utilities-2/num";
 
 type R = { trunc: string; floor: string; euclid: string; qt: string; qf: string; qe: string };
@@ -63,36 +63,23 @@ export default function ModuloCalculator({ t }: ToolProps) {
             <Stat label={t.truncated} value={<span dir="ltr" className="break-all font-mono">{r.trunc}</span>} hint={t.truncatedHint} />
             <Stat label={t.euclidean} value={<span dir="ltr" className="break-all font-mono">{r.euclid}</span>} hint={t.euclideanHint} />
           </Stats>
-          <Panel className="overflow-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-start text-text-secondary">
-                  <th className="py-1.5 pe-3 text-start font-medium">{t.method}</th>
-                  <th className="py-1.5 pe-3 text-start font-medium">{t.quotient}</th>
-                  <th className="py-1.5 pe-3 text-start font-medium">{t.remainder}</th>
-                  <th className="py-1.5 pe-3 text-start font-medium">{t.check}</th>
-                </tr>
-              </thead>
-              <tbody className="font-mono" dir="ltr">
-                {(
-                  [
-                    [t.floored, r.qf, r.floor],
-                    [t.truncated, r.qt, r.trunc],
-                    [t.euclidean, r.qe, r.euclid],
-                  ] as const
-                ).map(([m, q, rem]) => (
-                  <tr key={m} className="border-t border-border">
-                    <td className="py-2 pe-3 font-sans" dir="auto">{m}</td>
-                    <td className="py-2 pe-3">{q}</td>
-                    <td className="py-2 pe-3">{rem}</td>
-                    <td className="whitespace-nowrap py-2 text-text-tertiary">
-                      {a.trim()} = {n.trim()} × {q} + {rem}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Panel>
+          <DataTable
+            maxHeight={null}
+            rowHeader
+            columns={[
+              { header: t.method },
+              { header: t.quotient, mono: true },
+              { header: t.remainder, mono: true },
+              { header: t.check, mono: true, className: "text-text-tertiary" },
+            ]}
+            rows={(
+              [
+                [t.floored, r.qf, r.floor],
+                [t.truncated, r.qt, r.trunc],
+                [t.euclidean, r.qe, r.euclid],
+              ] as const
+            ).map(([m, q, rem]) => [m, q, rem, `${a.trim()} = ${n.trim()} × ${q} + ${rem}`])}
+          />
           <p className="text-sm text-text-secondary">{t.note}</p>
         </>
       )}

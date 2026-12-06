@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
-import { Check, Controls, ErrorText, MoreOptions, Output, PaneHeader, Segmented, Stat, Stats, baseName, fmt, type ToolProps } from "./kit";
+import { Check, Controls, Disclosure, ErrorText, MoreOptions, Output, PaneHeader, Segmented, Stat, Stats, baseName, fmt, type ToolProps } from "./kit";
 import { docxToHtml, htmlDocument, prettyHtml, type DocxHtml, type ImageMode } from "./_docs/docx-read";
 import { DocxPicker } from "./_docs/DocxPicker";
 
@@ -94,14 +94,13 @@ export default function DocxToHtml({ t, c }: ToolProps) {
             </div>
           )}
           {res.warnings.length > 0 && (
-            <details className="panel text-sm">
-              <summary className="cursor-pointer text-text-secondary">{fmt(t.warningsTitle, { n: res.warnings.length })}</summary>
-              <ul className="mt-2 list-disc space-y-1 ps-5 text-xs text-text-tertiary">
+            <Disclosure summary={fmt(t.warningsTitle, { n: res.warnings.length })}>
+              <ul className="list-disc space-y-1 ps-5 text-xs text-text-tertiary">
                 {res.warnings.slice(0, 50).map((w) => (
                   <li key={w}>{w}</li>
                 ))}
               </ul>
-            </details>
+            </Disclosure>
           )}
         </>
       )}

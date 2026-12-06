@@ -225,11 +225,11 @@ export default function TextToSpeech({ t, c }: ToolProps) {
         ) : (
           <div>
             <div className="mb-2 text-sm font-medium text-text-primary">{t.text}</div>
-            <div className="max-h-80 overflow-auto whitespace-pre-wrap rounded-xl border border-border bg-surface-section p-3 text-sm leading-relaxed text-text-primary" dir="auto" aria-live="off">
+            <div className="max-h-80 overflow-auto whitespace-pre-wrap subpanel text-sm leading-relaxed text-text-primary" dir="auto" aria-live="off">
               {word ? (
                 <>
                   {text.slice(0, word[0])}
-                  <mark className="rounded bg-brand-primary-light px-0.5 text-text-primary">{text.slice(word[0], word[1])}</mark>
+                  <mark className="rounded-sm bg-brand-primary-light px-0.5 text-text-primary">{text.slice(word[0], word[1])}</mark>
                   {text.slice(word[1])}
                 </>
               ) : (

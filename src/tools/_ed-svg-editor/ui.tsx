@@ -3,6 +3,7 @@
 // side panels, panel sections and a modal dialog.
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Check, ChevronDown } from "@/components/icons";
+import { CloseButton, IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils";
 import type { Editor } from "./store";
 
@@ -205,7 +206,7 @@ export function Num({ label, value, onChange, step = 1, min, max, digits = 2, su
         id={id}
         dir="ltr"
         inputMode="decimal"
-        className="h-full min-w-0 flex-1 bg-transparent pe-1.5 text-[12px] tabular-nums text-text-primary outline-none"
+        className="h-full min-w-0 flex-1 bg-transparent pe-1.5 text-xs tabular-nums text-text-primary outline-none"
         value={text}
         disabled={disabled}
         onFocus={() => (editing.current = true)}
@@ -253,7 +254,7 @@ export function ColorField({ value, onChange, label, pickLabel }: { value: strin
       <input
         aria-label={label}
         dir="ltr"
-        className="h-8 min-w-0 flex-1 rounded-lg border border-border bg-surface-card px-2 font-mono text-[12px] text-text-primary shadow-xs outline-none focus:border-brand-primary focus:shadow-focus touch:h-10"
+        className="h-8 min-w-0 flex-1 rounded-lg border border-border bg-surface-card px-2 font-mono text-xs text-text-primary shadow-xs outline-none focus:border-brand-primary focus:shadow-focus touch:h-10"
         value={text}
         onChange={(e) => setText(e.target.value)}
         onBlur={(e) => commit(e.target.value)}
@@ -263,11 +264,10 @@ export function ColorField({ value, onChange, label, pickLabel }: { value: strin
         }}
       />
       {ED && (
-        <button
-          type="button"
-          aria-label={pickLabel}
-          title={pickLabel}
-          className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-text-tertiary hover:bg-surface-section hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none touch:h-10 touch:w-10"
+        <IconButton
+          label={pickLabel}
+          size="sm"
+          className="h-8 w-8 touch:h-10 touch:w-10"
           onClick={async () => {
             try {
               const r = await new ED().open();
@@ -280,7 +280,7 @@ export function ColorField({ value, onChange, label, pickLabel }: { value: strin
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M14.5 6.5 17.5 9.5M15.5 4.5c1.1-1.1 2.9-1.1 4 0s1.1 2.9 0 4l-2 2-4-4ZM13.5 7.5 5.6 15.4c-.4.4-.6.9-.6 1.4v1.7L3.5 20.5M16.5 10.5 8.6 18.4c-.4.4-.9.6-1.4.6H5" />
           </svg>
-        </button>
+        </IconButton>
       )}
     </div>
   );
@@ -306,17 +306,9 @@ export function Section({ title, children, actions, defaultOpen = true }: { titl
 /** Small icon button row item for dense panels. */
 export function Tiny({ label, onClick, children, active, disabled }: { label: string; onClick: () => void; children: ReactNode; active?: boolean; disabled?: boolean }) {
   return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      aria-pressed={active}
-      disabled={disabled}
-      onClick={onClick}
-      className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-lg text-text-secondary transition-colors hover:bg-surface-section hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none disabled:opacity-40 touch:h-10 touch:w-10 [&_svg]:h-4 [&_svg]:w-4", active && "bg-surface-elevated text-text-primary")}
-    >
+    <IconButton label={label} size="sm" active={active} disabled={disabled} onClick={onClick} className="h-8 w-8 text-text-secondary touch:h-10 touch:w-10">
       {children}
-    </button>
+    </IconButton>
   );
 }
 
@@ -341,11 +333,7 @@ export function Modal({ title, onClose, children, footer, wide, closeLabel }: { 
       <div ref={ref} role="dialog" aria-modal="true" aria-label={title} className={cn("flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl border border-border bg-surface-card shadow-elevated", wide ? "max-w-2xl" : "max-w-md")}>
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <h2 className="text-[15px] font-semibold text-text-primary">{title}</h2>
-          <button type="button" aria-label={closeLabel} title={closeLabel} onClick={onClose} className="grid h-8 w-8 place-items-center rounded-lg text-text-tertiary hover:bg-surface-section hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-              <path d="M5.5 5.5 18.5 18.5M18.5 5.5 5.5 18.5" />
-            </svg>
-          </button>
+          <CloseButton label={closeLabel} size="sm" onClick={onClose} className="h-8 w-8" />
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">{children}</div>
         {footer && <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border px-4 py-3">{footer}</div>}

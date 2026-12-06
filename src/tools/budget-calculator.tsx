@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { Controls, DownloadButton, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { nf, parseNum, plain, toCsv } from "./_finance/num";
-import { DataTable, Headline, statFit } from "./_finance/ui";
+import { DataTable, Headline } from "./_finance/ui";
 import { CurrencySelect, Note, RowsEditor, currencySymbol, newRow, useCurrency, type Row } from "./_finance-2/money";
 
 const CATS = ["needs", "wants", "savings"] as const;
@@ -59,7 +59,7 @@ export default function BudgetCalculator({ t, c }: ToolProps) {
         <RowsEditor title={t.spendTitle} rows={spend} setRows={setSpend} nameLabel={t.item} amountLabel={t.amount} addLabel={t.addExpense} removeLabel={c.remove} prefix={sym} extra={cat} />
       </div>
       <Headline label={r.left >= 0 ? t.surplus : t.deficit} value={cur.m(Math.abs(r.left))} sub={fmt(t.leftSub, { i: cur.m(r.I), e: cur.m(r.E) })} copy={plain(r.left)} c={c} />
-      <Stats className={statFit}>
+      <Stats>
         {r.by.map((x) => (
           <Stat key={x.k} label={t[x.k]} value={cur.m(x.v)} hint={fmt(t.ofIncome, { p: nf(x.pct, 1), t: TARGET[x.k] })} />
         ))}

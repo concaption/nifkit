@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { nf, parseNum, plain } from "./_finance/num";
-import { DataTable, Headline, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, Num } from "./_finance/ui";
 import { Select } from "@/components/ui/Select";
 import { CurrencySelect, Note, currencySymbol, useCurrency } from "./_finance-2/money";
 
@@ -64,7 +64,7 @@ export default function PayRaiseCalculator({ t, c }: ToolProps) {
         <Num label={t.hours} value={hours} onChange={setHours} hint={t.hoursHint} />
         <Num label={t.weeks} value={weeks} onChange={setWeeks} hint={t.weeksHint} />
         <Field label={t.raiseAs} className="col-span-2">
-          <Segmented value={mode} onChange={setMode} label={t.raiseAs} options={[{ value: "pct", label: t.byPct }, { value: "amt", label: t.byAmt }, { value: "new", label: t.byNew }]} />
+          <Segmented size="field" value={mode} onChange={setMode} label={t.raiseAs} options={[{ value: "pct", label: t.byPct }, { value: "amt", label: t.byAmt }, { value: "new", label: t.byNew }]} />
         </Field>
         {mode === "pct" && <Num label={t.raisePct} value={pctIn} onChange={setPct} suffix="%" />}
         {mode === "amt" && <Num label={t.raiseAmt} value={amtIn} onChange={setAmt} prefix={sym} hint={fmt(t.samePeriod, { p: periods.find((p) => p.value === period)!.label })} />}
@@ -73,7 +73,7 @@ export default function PayRaiseCalculator({ t, c }: ToolProps) {
       {r ? (
         <>
           <Headline label={t.newAnnual} value={cur.m(r.newY)} sub={fmt(t.raiseSub, { p: nf(r.raise * 100, 2), v: cur.m(r.newY - r.oldY) })} copy={plain(r.newY)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.raisePctOut} value={`${nf(r.raise * 100, 2)}%`} />
             <Stat label={t.realRaise} value={`${nf(r.real * 100, 2)}%`} hint={r.real < 0 ? t.realNeg : t.realPos} />
             <Stat label={t.keepUp} value={cur.m(r.keepUp)} hint={fmt(t.keepUpHint, { i: nf(r.i * 100, 2) })} />

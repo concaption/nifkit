@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Shuffle } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { Check, Controls, CopyButton, ErrorText, Panel, PaneHeader, Segmented, copyText, fmt, type ToolProps } from "./kit";
+import { Chip, Check, Controls, CopyButton, ErrorText, Panel, PaneHeader, Segmented, copyText, fmt, type ToolProps } from "./kit";
 import { randInt, shuffle } from "./_random/rng";
 import { clampInt, joinWith } from "./_random-2/util";
 import { EMOJI, EMOJI_CATS, type EmojiCat } from "./_random-2/emoji";
@@ -65,20 +65,10 @@ export default function RandomEmojiGenerator({ t, c }: ToolProps) {
           {EMOJI_CATS.map((k) => {
             const on = cats.has(k);
             return (
-              <button
-                key={k}
-                type="button"
-                aria-pressed={on}
-                onClick={() => toggle(k)}
-                className={cn(
-                  "inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none",
-                  on ? "border-brand-primary bg-brand-primary-light text-brand-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover hover:text-text-primary",
-                )}
-              >
-                <span aria-hidden="true">{EMOJI[k][0]}</span>
+              <Chip key={k} active={on} onClick={() => toggle(k)} icon={<span aria-hidden="true">{EMOJI[k][0]}</span>}>
                 {t[`cat_${k}`]}
                 <span className="text-xs text-text-tertiary tabular-nums">{EMOJI[k].length}</span>
-              </button>
+              </Chip>
             );
           })}
         </div>

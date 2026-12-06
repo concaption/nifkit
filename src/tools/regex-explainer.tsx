@@ -112,7 +112,7 @@ export default function RegexExplainer({ t, c }: ToolProps) {
   const shown: ReactNode = hl ? (
     <>
       {src.slice(0, hl.start)}
-      <mark className="rounded bg-brand-primary-light text-text-primary">{src.slice(hl.start, hl.end)}</mark>
+      <mark className="rounded-sm bg-brand-primary-light text-text-primary">{src.slice(hl.start, hl.end)}</mark>
       {src.slice(hl.end)}
     </>
   ) : (
@@ -177,7 +177,7 @@ export default function RegexExplainer({ t, c }: ToolProps) {
               <CopyButton text={plain} c={c} />
             </div>
           </div>
-          <div className="overflow-auto rounded-2xl border border-border bg-surface-card">
+          <div className="overflow-auto rounded-2xl border border-border bg-surface-card shadow-card">
             <ul>
               {res.lines!.map((l, i) => (
                 <li

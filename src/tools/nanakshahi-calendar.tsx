@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { DatePicker } from "@/components/ui/DatePicker";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Segmented, fmt, type ToolProps } from "./kit";
+import { Segmented, fmt, type ToolProps, ErrorText } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { useAstro } from "./_faith/useAstro";
 import { CalendarGrid, type GridDay } from "./_faith/CalendarGrid";
@@ -61,7 +61,7 @@ export default function NanakshahiCalendar({ t }: ToolProps) {
         }
     return m;
   }, [astro, gy, inRange]);
-  if (error) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (error) return <ErrorText variant="panel" msg={t.loadError} />;
   if (!astro || !sel) return <div className="panel h-96 skeleton" aria-busy="true" />;
 
   const monthName = (i: number) => t[`m_${NS_MONTHS[i].key}`];

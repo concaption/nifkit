@@ -119,7 +119,7 @@ export default function PlistToJson({ t, c }: ToolProps) {
             )}
           </PaneHeader>
           {bin ? (
-            <div className="flex min-h-56 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface-section p-6 text-center lg:min-h-80">
+            <div className="subpanel flex min-h-56 flex-col items-center justify-center gap-2 p-6 text-center lg:min-h-80">
               <Badge>{t.binary}</Badge>
               <p className="text-sm font-medium text-text-primary [overflow-wrap:anywhere]" dir="auto">
                 {bin.name}
@@ -142,9 +142,9 @@ export default function PlistToJson({ t, c }: ToolProps) {
             </div>
           )}
           {!bin && (
-            <button type="button" className="mt-2 text-[13px] font-medium text-brand-primary hover:underline" onClick={sampleBinary}>
+            <Button type="button" size="sm" variant="ghost" className="mt-2" onClick={sampleBinary}>
               {t.tryBinary}
-            </button>
+            </Button>
           )}
         </div>
         <div className="min-w-0">

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { NumberField } from "@/components/ui/NumberField";
-import { MoreOptions, Panel, Segmented, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
+import { ErrorText, fmt, formatBytes, MoreOptions, Panel, Segmented, Stat, Stats, type ToolProps } from "./kit";
 import { EVEN, VideoJob, encodeArgs, mimeOf, type VideoFile } from "./_media/video";
 import { FileRow, MediaDrop, Swatches } from "./_media/ui";
 import { sampleGif } from "./_image-2/sample";
@@ -128,7 +128,7 @@ export default function GifToMp4({ t, c }: ToolProps) {
             </div>
             <p className="mt-2 text-xs text-text-tertiary">{info?.transparent ? t.bgTransparent : t.bgHint}</p>
           </MoreOptions>
-          {err && <p className="text-sm text-semantic-error">{err}</p>}
+          <ErrorText msg={err} className="mt-0" />
         </Panel>
         <VideoJob v={v} t={t} c={c} spec={spec} startLabel={fmt(t.convert, { f: fmtOut.toUpperCase() })} note={<p className="text-xs text-text-tertiary">{t.whyNote}</p>} />
       </div>

@@ -43,7 +43,7 @@ export default function FractionCalculator({ t, c }: ToolProps) {
           <Input label={t.first} value={sa} onChange={(e) => setA(e.target.value)} dir="ltr" className="font-mono" placeholder="1 1/2" />
         </div>
         <Field label={t.operation}>
-          <Segmented value={op} onChange={setOp} label={t.operation} options={(["+", "-", "×", "÷"] as Op[]).map((v) => ({ value: v, label: v }))} />
+          <Segmented size="field" value={op} onChange={setOp} label={t.operation} options={(["+", "-", "×", "÷"] as Op[]).map((v) => ({ value: v, label: v }))} />
         </Field>
         <div className="w-full sm:w-44">
           <Input label={t.second} value={sb} onChange={(e) => setB(e.target.value)} dir="ltr" className="font-mono" placeholder="3/4" />

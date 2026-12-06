@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Check, Controls, fmt, Panel, Segmented, Stat, Stats, type ToolProps } from "./kit";
+import { Check, Chip, Controls, fmt, Panel, Segmented, Stat, Stats, type ToolProps } from "./kit";
 import { LogInput, useLog } from "./_debug/LogInput";
 import { findDeadlocks, lockTable, parseThreadDump, poolName, type Thread } from "./_debug/threads";
 import { THREAD_DUMP } from "./_debug/samples";
@@ -81,12 +81,11 @@ export default function ThreadDumpAnalyzer({ t, c }: ToolProps) {
             <div className="flex h-3 overflow-hidden rounded-full bg-surface-section">
               {STATES.map((s) => (counts[s] ? <div key={s} className={STATE_BG[s]} style={{ width: `${(counts[s] / total) * 100}%` }} title={`${s}: ${counts[s]}`} /> : null))}
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {STATES.filter((s) => counts[s]).map((s) => (
-                <button key={s} type="button" aria-pressed={state === s} onClick={() => setState(state === s ? "" : s)} className={cn("flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[12px]", state === s ? "border-brand-primary bg-brand-primary-light" : "border-border")}>
-                  <span className={cn("inline-block size-2.5 rounded-full", STATE_BG[s])} />
+                <Chip key={s} size="sm" active={state === s} onClick={() => setState(state === s ? "" : s)} icon={<span aria-hidden="true" className={cn("inline-block size-2.5 rounded-full", STATE_BG[s])} />}>
                   {s === "OTHER" ? t.vmThreads : s} <span className="tabular-nums text-text-secondary">{counts[s]}</span>
-                </button>
+                </Chip>
               ))}
             </div>
           </Panel>

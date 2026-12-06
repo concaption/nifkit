@@ -7,7 +7,7 @@ import { Diagram, Plot, type Pt } from "./eng-plot";
 import { Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { fmtNum, parseNum } from "./_eng-systems/num";
 import { combinedKg, freeSurface, gzSmall, gzWallSided } from "./_eng-systems/sci";
-import { Headline, Note, Qty, Table, Working, statFit } from "./_eng-systems/ui";
+import { Headline, Note, Qty, Table, Working } from "./_eng-systems/ui";
 import { Txt } from "./_eng-systems/draw";
 
 const n = parseNum;
@@ -202,7 +202,7 @@ export default function ShipStability({ t, c }: ToolProps) {
       {res ? (
         <>
           <Headline label={t.gm} value={`${fmtNum(GM)} m`} sub={GM > 0 ? t.stable : GM === 0 ? t.neutral : t.unstable} copy={String(GM)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label="KB" value={`${fmtNum(KB)} m`} />
             <Stat label="BM" value={`${fmtNum(BM)} m`} />
             <Stat label="KM" value={`${fmtNum(KM)} m`} />

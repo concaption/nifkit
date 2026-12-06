@@ -233,7 +233,7 @@ export function Timeline(props: TimelineProps) {
         {hover && hoverThumb && (
           <div className="pointer-events-none absolute z-30 rounded-md border border-border bg-surface-card p-0.5 shadow-elevated" style={{ left: Math.max(HEAD, hover.x - 56), top: 28 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={hoverThumb} alt="" className="block h-[63px] w-[112px] rounded object-cover" />
+            <img src={hoverThumb} alt="" className="block h-[63px] w-[112px] rounded-sm object-cover" />
             <div className="text-center font-mono text-[10px] text-text-secondary">{fmtTc(hover.t)}</div>
           </div>
         )}
@@ -293,7 +293,7 @@ export function Timeline(props: TimelineProps) {
                       }}
                       className={cn(
                         "absolute top-1/2 z-10 grid h-6 w-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-md border shadow-xs transition-colors touch:h-8 touch:w-8",
-                        pl.clip.transition ? "border-brand-primary bg-brand-primary text-white" : "border-border bg-surface-card text-text-tertiary hover:text-text-primary",
+                        pl.clip.transition ? "border-brand-primary bg-brand-primary text-brand-on-primary" : "border-border bg-surface-card text-text-tertiary hover:text-text-primary",
                         selTrans === pl.clip.id && "ring-2 ring-brand-primary ring-offset-1",
                       )}
                       style={{ left: HEAD + (pl.start + pl.trans / 2) * pps }}
@@ -449,15 +449,15 @@ const ClipView = memo(function ClipView({ pl, p, rt, pps, h, selected, dragging,
       {c.fadeOut > 0 && <div className="pointer-events-none absolute inset-y-0 end-0 bg-gradient-to-l from-black/55 to-transparent" style={{ width: c.fadeOut * pps }} />}
       {pl.trans > 0 && <div className="pointer-events-none absolute inset-y-0 start-0 bg-brand-primary/30" style={{ width: pl.trans * pps }} />}
       <div className="pointer-events-none absolute inset-x-1 top-0.5 flex items-center gap-1 text-[10px] font-medium leading-tight">
-        <span className="flex min-w-0 items-center gap-1 rounded bg-surface-card/85 px-1 py-px">
+        <span className="flex min-w-0 items-center gap-1 rounded-sm bg-surface-card/85 px-1 py-px">
           <Icon size={10} aria-hidden="true" className="shrink-0" />
           <span className="truncate" dir="auto">
             {name}
           </span>
         </span>
-        {c.speed !== 1 && (c.kind === "video" || c.kind === "audio") && <span className="shrink-0 rounded bg-surface-card/85 px-1 py-px tabular-nums">{c.speed}x</span>}
+        {c.speed !== 1 && (c.kind === "video" || c.kind === "audio") && <span className="shrink-0 rounded-sm bg-surface-card/85 px-1 py-px tabular-nums">{c.speed}x</span>}
         {(c.muted || c.volume === 0) && (c.kind === "video" || c.kind === "audio") && (
-          <span className="shrink-0 rounded bg-surface-card/85 px-0.5 py-px">
+          <span className="shrink-0 rounded-sm bg-surface-card/85 px-0.5 py-px">
             <VolumeX size={10} aria-hidden="true" />
           </span>
         )}

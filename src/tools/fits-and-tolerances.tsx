@@ -131,7 +131,7 @@ export default function FitsAndTolerances({ t }: ToolProps) {
             <h3 className="text-sm font-semibold text-text-primary">{fmt(t.itTable, { size: fmtEng(size) })}</h3>
             <ResultTable head={[t.grade, "µm", "mm"]} rows={itRows} />
           </div>
-          <div className="panel space-y-1 text-[12.5px] text-text-secondary" dir="ltr">
+          <div className="panel space-y-1 text-[13px] text-text-secondary" dir="ltr">
             <p className="font-mono">i = 0.45·∛D + 0.001·D (µm), D = √(D_min·D_max) {t.sizeStep}</p>
             <p className="font-mono">IT5..IT18 = 7, 10, 16, 25, 40, 64, 100, 160, 250, 400, 640, 1000, 1600, 2500 × i</p>
             <p className="font-mono">{t.holeRule}</p>

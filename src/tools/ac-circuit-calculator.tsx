@@ -4,7 +4,7 @@ import { Check, Controls, Segmented, Stat, Stats, type ToolProps } from "./kit";
 import { type C, cabs, carg, cdiv, cmul, cx, deg, fmtC, fmtNum, fmtSI } from "./_eng-electrical/num";
 import { power, rlcImpedance } from "./_eng-electrical/circuits";
 import { type Phasor, PhasorPlot, PowerTriangle } from "./_eng-electrical/phasor";
-import { Headline, Note, Qty, Table, U, Working, qv, statFit } from "./_eng-electrical/ui";
+import { Headline, Note, Qty, Table, U, Working, qv } from "./_eng-electrical/ui";
 
 export default function AcCircuit({ t, c }: ToolProps) {
   const [conn, setConn] = useState<"series" | "parallel">("series");
@@ -101,7 +101,7 @@ export default function AcCircuit({ t, c }: ToolProps) {
       {ok ? (
         <>
           <Headline label={t.impedance} value={`${fmtSI(cabs(Z), "Ω")} ∠ ${phi.toFixed(2)}°`} sub={`${fmtC(Z, "Ω")} · ${nature}`} copy={`${cabs(Z)}`} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.current} value={fmtSI(cabs(I), "A")} hint={`∠ ${deg(carg(I)).toFixed(2)}°`} />
             <Stat label={t.pf} value={fmtNum(pw.pf, 4)} hint={pw.Q > 1e-12 ? t.lagging : pw.Q < -1e-12 ? t.leading : t.unity} />
             <Stat label={t.P} value={fmtSI(pw.P, "W")} />

@@ -4,7 +4,7 @@ import { useId, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, ChevronDown, Eye, EyeOff } from "@/components/icons";
 import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils";
-import { Field, Segmented, type Common } from "../kit";
+import { ChipGroup, Field, Segmented, type Common } from "../kit";
 import { ACCENTS } from "./DocShell";
 
 /** Collapsible editor section. Optional reorder / hide buttons for sections that can be rearranged. */
@@ -30,7 +30,7 @@ export function Section({
   onToggleHidden?: () => void;
 }) {
   return (
-    <details open={open} className={cn("group rounded-2xl border border-border bg-surface-card shadow-xs", hidden && "opacity-60")}>
+    <details open={open} className={cn("group rounded-2xl border border-border bg-surface-card shadow-card", hidden && "opacity-60")}>
       <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 [&::-webkit-details-marker]:hidden">
         <ChevronDown size={16} className="shrink-0 text-text-tertiary transition-transform group-open:rotate-180" aria-hidden="true" />
         <span className="min-w-0 flex-1 truncate text-sm font-semibold text-text-primary">{title}</span>
@@ -79,32 +79,9 @@ export function AccentPicker({ label, value, onChange }: { label: string; value:
   );
 }
 
-/** Template chips (radio group). */
+/** Template chips (radio group). Kit ChipGroup. */
 export function TemplatePicker<T extends string>({ label, value, onChange, options }: { label: string; value: T; onChange: (v: T) => void; options: { value: T; label: string }[] }) {
-  return (
-    <div>
-      <span className="label" aria-hidden="true">
-        {label}
-      </span>
-      <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-1.5">
-        {options.map((o) => (
-          <button
-            key={o.value}
-            type="button"
-            role="radio"
-            aria-checked={value === o.value}
-            onClick={() => onChange(o.value)}
-            className={cn(
-              "min-h-8 rounded-lg border px-2.5 text-[13px] font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none",
-              value === o.value ? "border-brand-primary bg-brand-primary-light text-text-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover hover:text-text-primary",
-            )}
-          >
-            {o.label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
+  return <ChipGroup showLabel label={label} value={value} onChange={onChange} options={options} />;
 }
 
 /** Paper and font switches used by every document tool. */
@@ -112,10 +89,10 @@ export function PaperFont({ t, paper, font, setPaper, setFont }: { t: Record<str
   return (
     <div className="flex flex-wrap gap-4">
       <Field label={t.paper}>
-        <Segmented value={paper} onChange={setPaper} label={t.paper} options={[{ value: "a4", label: "A4" }, { value: "letter", label: "Letter" }]} />
+        <Segmented size="field" value={paper} onChange={setPaper} label={t.paper} options={[{ value: "a4", label: "A4" }, { value: "letter", label: "Letter" }]} />
       </Field>
       <Field label={t.font}>
-        <Segmented value={font} onChange={setFont} label={t.font} options={[{ value: "sans", label: t.fontSans }, { value: "serif", label: t.fontSerif }]} />
+        <Segmented size="field" value={font} onChange={setFont} label={t.font} options={[{ value: "sans", label: t.fontSans }, { value: "serif", label: t.fontSerif }]} />
       </Field>
     </div>
   );

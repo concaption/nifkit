@@ -2,7 +2,7 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { SearchInput } from "@/components/ui/SearchInput";
-import { Check, Controls, CopyButton, DownloadButton, Panel, Segmented, type ToolProps } from "./kit";
+import { Check, Controls, CopyButton, DataTable, DownloadButton, Segmented, type ToolProps } from "./kit";
 import { MiniStats } from "./_text/MiniStats";
 import { TextInput } from "./_text/TextInput";
 import { eachLine } from "./_text/md";
@@ -102,40 +102,33 @@ export default function MarkdownLinkExtractor({ t, c }: ToolProps) {
         <DownloadButton data={csv([[t.type, t.text, "URL", t.line, t.note], ...shown.map((x) => [kindLabel[x.kind], x.text, x.url, x.line, x.note ? t[x.note] : ""])])} filename="markdown-links.csv" type="text/csv;charset=utf-8" c={c} label="CSV" size="md" />
         <CopyButton text={urls} c={c} size="md" />
       </Controls>
-      <Panel className="overflow-auto p-0">
-        <table className="w-full min-w-[36rem] text-sm">
-          <thead className="bg-surface-section text-text-secondary">
-            <tr>
-              <th className="px-3 py-2 text-start font-medium">{t.line}</th>
-              <th className="px-3 py-2 text-start font-medium">{t.type}</th>
-              <th className="px-3 py-2 text-start font-medium">{t.text}</th>
-              <th className="px-3 py-2 text-start font-medium">URL</th>
-            </tr>
-          </thead>
-          <tbody>
-            {shown.map((x, i) => (
-              <tr key={i} className="border-t border-border align-top">
-                <td className="px-3 py-1.5 tabular-nums text-text-muted">{x.line}</td>
-                <td className="px-3 py-1.5">
-                  <Badge variant={x.kind === "image" ? "info" : x.kind === "definition" ? "default" : "brand"}>{kindLabel[x.kind]}</Badge>
-                </td>
-                <td className="max-w-56 break-words px-3 py-1.5 text-text-primary" dir="auto">
-                  {x.text}
-                  {x.note && (
-                    <Badge variant="warning" className="ms-2">
-                      {t[x.note]}
-                    </Badge>
-                  )}
-                </td>
-                <td className="break-all px-3 py-1.5 font-mono text-[13px] text-text-secondary" dir="ltr">
-                  {x.url}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {!shown.length && <p className="p-4 text-sm text-text-tertiary">{t.none}</p>}
-      </Panel>
+      <DataTable
+        dense
+        maxHeight={null}
+        rows={shown}
+        empty={t.none}
+        columns={[
+          { key: "line", header: t.line, numeric: true, align: "start", className: "text-text-muted", render: (x) => x.line },
+          { key: "kind", header: t.type, render: (x) => <Badge variant={x.kind === "image" ? "info" : x.kind === "definition" ? "default" : "brand"}>{kindLabel[x.kind]}</Badge> },
+          {
+            key: "text",
+            header: t.text,
+            wrap: true,
+            className: "max-w-56",
+            render: (x) => (
+              <>
+                <span dir="auto">{x.text}</span>
+                {x.note && (
+                  <Badge variant="warning" className="ms-2">
+                    {t[x.note]}
+                  </Badge>
+                )}
+              </>
+            ),
+          },
+          { key: "url", header: "URL", mono: true, wrap: true, width: "12rem", className: "text-text-secondary", render: (x) => x.url },
+        ]}
+      />
     </div>
   );
 }

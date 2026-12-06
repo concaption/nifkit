@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { NumberField } from "@/components/ui/NumberField";
-import { Check, Controls, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Check, Controls, DataTable, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { SAMPLE_SRT, serialize, shortTime, stripTags, visibleLength, type Cue } from "./_subtitles/core";
 import { SubInput, SubOutput, outName, useSubText } from "./_subtitles/ui";
 
@@ -64,6 +64,9 @@ function wrap(text: string, max: number, bottomHeavy: boolean): string[] {
 }
 
 type Issue = { n: number; start: number; cps: number; longest: number; lines: number; dur: number };
+
+/** Over-limit value in the issues table (data colouring). */
+const BAD = "font-semibold text-semantic-error";
 
 export default function SubtitleLineBreaker({ t, c }: ToolProps) {
   const sub = useSubText();
@@ -156,38 +159,24 @@ export default function SubtitleLineBreaker({ t, c }: ToolProps) {
             {res.issues.length === 0 ? (
               <p className="text-sm text-semantic-success">{t.noIssues}</p>
             ) : (
-              <div className="max-h-96 overflow-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-border text-start text-xs text-text-tertiary">
-                      <th className="py-1.5 pe-3 text-start font-medium">#</th>
-                      <th className="py-1.5 pe-3 text-start font-medium">{t.colStart}</th>
-                      <th className="py-1.5 pe-3 text-start font-medium">CPS</th>
-                      <th className="py-1.5 pe-3 text-start font-medium">{t.colLongest}</th>
-                      <th className="py-1.5 pe-3 text-start font-medium">{t.colLines}</th>
-                      <th className="py-1.5 text-start font-medium">{t.colDuration}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="tabular-nums">
-                    {res.issues.slice(0, 500).map((x) => {
-                      const bad = "font-semibold text-semantic-error";
-                      return (
-                        <tr key={x.n} className="border-b border-border last:border-0">
-                          <td className="py-1.5 pe-3">{x.n}</td>
-                          <td className="py-1.5 pe-3" dir="ltr">
-                            {shortTime(x.start)}
-                          </td>
-                          <td className={`py-1.5 pe-3 ${x.cps > (maxCps ?? 17) ? bad : ""}`}>{isFinite(x.cps) ? x.cps.toFixed(1) : "∞"}</td>
-                          <td className={`py-1.5 pe-3 ${x.longest > res.mc ? bad : ""}`}>{x.longest}</td>
-                          <td className={`py-1.5 pe-3 ${x.lines > res.ml ? bad : ""}`}>{x.lines}</td>
-                          <td className={`py-1.5 ${x.dur < (minDur ?? 0) ? bad : ""}`}>{x.dur.toFixed(2)}s</td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
+              <>
+                <DataTable
+                  framed={false}
+                  dense
+                  caption={t.issuesTitle}
+                  rows={res.issues.slice(0, 500)}
+                  rowKey={(x) => x.n}
+                  columns={[
+                    { key: "n", header: "#", numeric: true, align: "start" },
+                    { key: "start", header: t.colStart, numeric: true, align: "start", render: (x) => shortTime(x.start) },
+                    { key: "cps", header: "CPS", numeric: true, align: "start", render: (x) => <span className={x.cps > (maxCps ?? 17) ? BAD : ""}>{isFinite(x.cps) ? x.cps.toFixed(1) : "∞"}</span> },
+                    { key: "longest", header: t.colLongest, numeric: true, align: "start", render: (x) => <span className={x.longest > res.mc ? BAD : ""}>{x.longest}</span> },
+                    { key: "lines", header: t.colLines, numeric: true, align: "start", render: (x) => <span className={x.lines > res.ml ? BAD : ""}>{x.lines}</span> },
+                    { key: "dur", header: t.colDuration, numeric: true, align: "start", render: (x) => <span className={x.dur < (minDur ?? 0) ? BAD : ""}>{x.dur.toFixed(2)}s</span> },
+                  ]}
+                />
                 {res.issues.length > 500 && <p className="mt-2 text-xs text-text-tertiary">{fmt(t.moreIssues, { n: res.issues.length - 500 })}</p>}
-              </div>
+              </>
             )}
           </div>
         </>

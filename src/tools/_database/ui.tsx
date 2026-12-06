@@ -1,7 +1,6 @@
 "use client";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { ChevronDown, ChevronRight, Database, Key, Table } from "@/components/icons";
-import { cn } from "@/lib/utils";
 
 /** Monospace SQL box: Ctrl/Cmd+Enter runs, Tab indents. Runs the selection when there is one. */
 export function SqlEditor({
@@ -68,10 +67,10 @@ export function SchemaList({ tables, onPick, title, empty, rowsLabel }: { tables
           return (
             <li key={tb.name}>
               <div className="flex items-center gap-1">
-                <button type="button" aria-expanded={isOpen} aria-label={tb.name} onClick={() => setOpen((o) => ({ ...o, [tb.name]: !isOpen }))} className="grid h-6 w-6 place-items-center rounded text-text-tertiary hover:bg-surface-section">
+                <button type="button" aria-expanded={isOpen} aria-label={tb.name} onClick={() => setOpen((o) => ({ ...o, [tb.name]: !isOpen }))} className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-text-tertiary hover:bg-surface-section touch:h-9 touch:w-9 focus-visible:shadow-focus focus-visible:outline-none">
                   {isOpen ? <ChevronDown size={14} aria-hidden="true" /> : <ChevronRight size={14} aria-hidden="true" />}
                 </button>
-                <button type="button" onClick={() => onPick?.(tb.name)} className="flex min-w-0 flex-1 items-center gap-1.5 rounded px-1 py-0.5 text-start text-[13px] font-medium text-text-primary hover:bg-surface-section">
+                <button type="button" onClick={() => onPick?.(tb.name)} className="flex min-w-0 flex-1 items-center gap-1.5 rounded-md px-1 py-0.5 text-start text-[13px] font-medium text-text-primary hover:bg-surface-section focus-visible:shadow-focus focus-visible:outline-none">
                   <Table size={13} aria-hidden="true" className="shrink-0 text-text-tertiary" />
                   <span className="truncate font-mono">{tb.name}</span>
                   {tb.rows !== undefined && <span className="ms-auto shrink-0 text-[11px] text-text-muted">{rowsLabel(tb.rows)}</span>}
@@ -81,7 +80,7 @@ export function SchemaList({ tables, onPick, title, empty, rowsLabel }: { tables
                 <ul className="mb-1 ms-7 border-s border-border ps-2">
                   {tb.columns.map((col) => (
                     <li key={col.name}>
-                      <button type="button" onClick={() => onPick?.(col.name)} className="flex w-full items-center gap-1.5 rounded px-1 py-0.5 text-start font-mono text-[12px] text-text-secondary hover:bg-surface-section">
+                      <button type="button" onClick={() => onPick?.(col.name)} className="flex w-full items-center gap-1.5 rounded-md px-1 py-0.5 text-start font-mono text-xs text-text-secondary hover:bg-surface-section focus-visible:shadow-focus focus-visible:outline-none">
                         {col.pk ? <Key size={11} aria-hidden="true" className="shrink-0 text-semantic-warning" /> : <span className="w-[11px] shrink-0" />}
                         <span className="truncate">{col.name}</span>
                         <span className="ms-auto shrink-0 text-[11px] uppercase text-text-muted">{col.type}</span>
@@ -95,23 +94,6 @@ export function SchemaList({ tables, onPick, title, empty, rowsLabel }: { tables
         })}
       </ul>
     </div>
-  );
-}
-
-/** Small toggle chip for filters. */
-export function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={onClick}
-      className={cn(
-        "rounded-lg border px-2.5 py-1 text-[13px] font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none",
-        on ? "border-brand-primary bg-brand-primary-light text-brand-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover hover:text-text-primary",
-      )}
-    >
-      {children}
-    </button>
   );
 }
 

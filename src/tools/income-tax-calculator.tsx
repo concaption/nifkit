@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { Check, Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { nf, parseNum, plain, toCsv } from "./_finance/num";
-import { DataTable, Headline, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, Num } from "./_finance/ui";
 import { US_TAX, bracketTax, fica, type Filing } from "./_finance-2/calc";
 import { Note, moneyFormatter } from "./_finance-2/money";
 
@@ -52,7 +52,7 @@ export default function IncomeTaxCalculator({ t, c }: ToolProps) {
         <Num label={t.income} value={income} onChange={setIncome} prefix="$" hint={t.incomeHint} />
         <Num label={t.pretax} value={pretax} onChange={setPretax} prefix="$" hint={t.pretaxHint} />
         <Field label={t.deduction}>
-          <Segmented value={dedMode} onChange={setDedMode} label={t.deduction} options={[{ value: "std", label: t.std }, { value: "item", label: t.item }]} />
+          <Segmented size="field" value={dedMode} onChange={setDedMode} label={t.deduction} options={[{ value: "std", label: t.std }, { value: "item", label: t.item }]} />
         </Field>
         {dedMode === "item" ? <Num label={t.itemized} value={itemized} onChange={setItemized} prefix="$" /> : (
           <Field label={t.stdAmount} hint={t.stdHint}>
@@ -68,7 +68,7 @@ export default function IncomeTaxCalculator({ t, c }: ToolProps) {
       {r && (
         <>
           <Headline label={fmt(t.taxHead, { y: year })} value={m(r.tax)} sub={fmt(t.taxSub, { e: nf(r.eff * 100, 2), m: nf(r.b.marginal * 100, 0) })} copy={plain(r.tax)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.taxable} value={m(r.taxable)} hint={fmt(t.taxableHint, { a: m(r.agi), d: m(r.ded) })} />
             <Stat label={t.marginal} value={`${nf(r.b.marginal * 100, 0)}%`} hint={t.marginalHint} />
             <Stat label={t.effective} value={`${nf(r.eff * 100, 2)}%`} hint={fmt(t.effectiveHint, { v: nf(r.effTaxable * 100, 2) })} />

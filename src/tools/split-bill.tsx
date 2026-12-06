@@ -66,7 +66,7 @@ export default function SplitBill({ t, c }: ToolProps) {
       </Controls>
       <Controls>
         <Field label={t.split}>
-          <Segmented
+          <Segmented size="field"
             value={mode}
             onChange={setMode}
             label={t.split}

@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { parseNum, plain, toCsv } from "./_finance/num";
-import { DataTable, Headline, Num, SplitBar, StackedBars, statFit } from "./_finance/ui";
+import { DataTable, Headline, Num, SplitBar, StackedBars } from "./_finance/ui";
 import { monthlyScheme, yearlyScheme } from "./_finance-2/calc";
 import { CurrencySelect, Note, currencySymbol, useCurrency } from "./_finance-2/money";
 
@@ -41,7 +41,7 @@ export default function SsyCalculator({ t, c }: ToolProps) {
         <Num label={t.age} value={age} onChange={setAge} hint={t.ageHint} />
         <Num label={t.startYear} value={startYear} onChange={setStartYear} />
         <Field label={t.timing} className="col-span-2">
-          <Segmented value={timing} onChange={setTiming} label={t.timing} options={[{ value: "yearly", label: t.yearly }, { value: "monthly", label: t.monthly }]} />
+          <Segmented size="field" value={timing} onChange={setTiming} label={t.timing} options={[{ value: "yearly", label: t.yearly }, { value: "monthly", label: t.monthly }]} />
         </Field>
         <CurrencySelect label={t.currency} value={cur.code} onChange={cur.setCode} />
       </Controls>
@@ -50,7 +50,7 @@ export default function SsyCalculator({ t, c }: ToolProps) {
         <>
           {(r.D > 150000 || r.D < 250) && <p className="text-sm text-semantic-warning">{t.limitWarn}</p>}
           <Headline label={t.maturity} value={cur.m(r.end)} sub={fmt(t.maturitySub, { y: sy + TERM, a: Number.isFinite(A) ? A + TERM : "-" })} copy={plain(r.end)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.invested} value={cur.m(r.invested)} hint={fmt(t.investedHint, { n: DEPOSIT_YEARS })} />
             <Stat label={t.interest} value={cur.m(r.interest)} hint={t.taxFree} />
             <Stat label={t.lastDeposit} value={String(sy + DEPOSIT_YEARS - 1)} hint={t.lastDepositHint} />

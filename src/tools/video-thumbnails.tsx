@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
-import { Check, ErrorText, FileResult, MoreOptions, baseName, fmt, formatBytes, type ToolProps } from "./kit";
+import { baseName, Check, ColorField, ErrorText, FileResult, fmt, formatBytes, MoreOptions, type ToolProps } from "./kit";
 import { fmtTime } from "./_media/audio";
 import { ProgressBar } from "./_media/ui";
 import { IMG_EXT, VideoSource, canvasOf, frameVideo, seek, toBlob, useVideoFile } from "./_media/video";
@@ -101,10 +101,7 @@ export default function VideoThumbnails({ t, c }: ToolProps) {
           <div className="min-w-44 flex-1">
             <Slider label={t.gap} value={gap} onChange={setGap} min={0} max={40} showValue formatValue={(x) => `${x}px`} thumbLabel={t.gap} />
           </div>
-          <label className="label">
-            {t.background}
-            <input type="color" className="color-input mt-1.5 block" value={bg} onChange={(e) => setBg(e.target.value)} aria-label={t.background} />
-          </label>
+          <ColorField label={t.background} value={bg} onChange={setBg} hideHex />
           <Select
             label={t.imageFormat}
             value={type}

@@ -1,7 +1,7 @@
 "use client";
 import { useDeferredValue, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { Check, Controls, CopyButton, PaneHeader, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Check, Controls, CopyButton, ErrorText, fmt, PaneHeader, Segmented, Stat, Stats, type ToolProps } from "./kit";
 import { compileGitignore, compileGlob, testGitignore, testGlob, type Rule } from "./_explain/glob";
 
 const GLOB = `src/**/*.{ts,tsx}
@@ -98,7 +98,7 @@ export default function GlobTester({ t, c }: ToolProps) {
         </div>
       </div>
       {invalid.map((r) => (
-        <p key={r.line} className="text-sm text-semantic-error">{fmt(t.invalid, { line: r.line, p: r.raw })}</p>
+        <ErrorText key={r.line} msg={fmt(t.invalid, { line: r.line, p: r.raw })} className="mt-0" />
       ))}
       <Stats className="lg:grid-cols-3">
         <Stat label={t.paths} value={res.rows.length} />
@@ -111,7 +111,7 @@ export default function GlobTester({ t, c }: ToolProps) {
           <CopyButton text={shown.map((r) => r.path).join("\n")} c={c} />
         </div>
       </div>
-      <div className="overflow-auto rounded-2xl border border-border bg-surface-card">
+      <div className="overflow-auto rounded-2xl border border-border bg-surface-card shadow-card">
         <table className="w-full min-w-[520px] text-sm">
           <thead className="bg-surface-section text-xs text-text-secondary">
             <tr>
@@ -123,7 +123,7 @@ export default function GlobTester({ t, c }: ToolProps) {
           <tbody>
             {shown.slice(0, 3000).map((r, i) => (
               <tr key={i} className="border-t border-border">
-                <td className="px-3 py-1.5 font-mono text-[12.5px] break-all" dir="ltr">{r.path}</td>
+                <td className="px-3 py-1.5 font-mono text-[13px] break-all" dir="ltr">{r.path}</td>
                 <td className="px-3 py-1.5"><Badge variant={r.match ? "success" : "default"}>{r.match ? yesLabel : noLabel}</Badge></td>
                 <td className="px-3 py-1.5 text-xs text-text-secondary">
                   {r.by ? (

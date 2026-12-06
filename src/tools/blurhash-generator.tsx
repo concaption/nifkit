@@ -105,7 +105,7 @@ function Encode({ t, c }: ToolProps) {
           )}
           <Stats>
             <Stat label={t.length} value={`${hash.length} ${t.chars}`} />
-            <Stat label={t.average} value={hash ? <span className="inline-flex items-center gap-2"><span className="h-4 w-4 rounded border border-border" style={{ background: avgColor(hash) }} />{avgColor(hash)}</span> : ""} />
+            <Stat label={t.average} value={hash ? <span className="inline-flex items-center gap-2"><span className="h-4 w-4 rounded-sm border border-border" style={{ background: avgColor(hash) }} />{avgColor(hash)}</span> : ""} />
             <Stat label={t.lqipSize} value={lqip ? `${lqip.length.toLocaleString()} B` : ""} />
             <Stat label={t.dimensions} value={`${img.naturalWidth} x ${img.naturalHeight}`} />
           </Stats>

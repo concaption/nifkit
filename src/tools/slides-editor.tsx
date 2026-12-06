@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Kbd } from "@/components/ui/Kbd";
 import { cn } from "@/lib/utils";
-import { ErrorText, FileDrop, baseName, download, fmt, type ToolProps } from "./kit";
+import { ChipGroup, ErrorText, FileDrop, baseName, download, fmt, type ToolProps } from "./kit";
 import { SIZES, THEMES, isEmptyText, layoutSlide, newDeck, table as mkTable, tableSize, textBody, type Cell, type Deck, type Geom, type ImageObj, type LayoutId, type Obj, type Para, type Slide, type TableObj, type TextBody, type Theme, type Transition } from "./_ed-slides-editor/model";
 import { RichEditable, SLIDE_CSS, type Hints, type RichApi } from "./_ed-slides-editor/SlideView";
 import { Stage, type Tool } from "./_ed-slides-editor/Stage";
@@ -911,13 +911,7 @@ export default function SlidesEditor({ t, c }: ToolProps) {
         <div className="panel space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-semibold text-text-primary">{t.startBlank}</h2>
-            <div className="flex items-center gap-1" role="radiogroup" aria-label={t.slideSize}>
-              {SIZES.filter((s) => s.id !== "16:10").map((s) => (
-                <button key={s.id} type="button" role="radio" aria-checked={newSize === s.id} onClick={() => setNewSize(s.id)} className={cn("rounded-lg border px-2.5 py-1 text-xs", newSize === s.id ? "border-brand-primary bg-brand-primary-light text-brand-primary" : "border-border text-text-secondary hover:border-border-hover")}>
-                  {s.id}
-                </button>
-              ))}
-            </div>
+            <ChipGroup size="sm" label={t.slideSize} value={newSize} onChange={setNewSize} options={SIZES.filter((s) => s.id !== "16:10").map((s) => ({ value: s.id, label: s.id }))} />
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {THEMES.map((th) => (
@@ -926,7 +920,7 @@ export default function SlidesEditor({ t, c }: ToolProps) {
                   <span className="text-base font-bold leading-tight" style={{ color: th.fg, fontFamily: th.head }}>
                     {t.themeSampleTitle}
                   </span>
-                  <span className="h-1 w-10 rounded" style={{ background: th.accent }} />
+                  <span className="h-1 w-10 rounded-sm" style={{ background: th.accent }} />
                   <span className="text-[11px]" style={{ color: th.muted, fontFamily: th.body }}>
                     {th.head}
                   </span>
@@ -1010,9 +1004,9 @@ export default function SlidesEditor({ t, c }: ToolProps) {
         <IconButton label={t.zoomOut} size="sm" onClick={() => zoomBy(-1)}>
           <ZoomOut size={16} />
         </IconButton>
-        <button type="button" onClick={() => setZoom("fit")} title={t.zoomFit} className="min-w-12 shrink-0 rounded-md px-1 text-xs tabular-nums text-text-secondary hover:bg-surface-section" dir="ltr">
+        <Button type="button" variant="ghost" size="sm" onClick={() => setZoom("fit")} title={t.zoomFit} className="min-w-12 shrink-0 rounded-lg px-1 text-xs font-normal tabular-nums" dir="ltr">
           {Math.round(actualZoom * 100)}%
-        </button>
+        </Button>
         <IconButton label={t.zoomIn} size="sm" onClick={() => zoomBy(1)}>
           <ZoomIn size={16} />
         </IconButton>
@@ -1119,9 +1113,9 @@ export default function SlidesEditor({ t, c }: ToolProps) {
       {err || notice ? (
         <div className={cn("flex shrink-0 items-start gap-2 border-b border-border px-3 py-1.5 text-[13px]", err ? "text-semantic-error" : "text-text-secondary")} role={err ? "alert" : "status"}>
           <span className="flex-1">{err || notice}</span>
-          <button type="button" className="text-xs underline" onClick={() => (setErr(""), setNotice(""))}>
+          <Button type="button" variant="ghost" size="sm" className="-my-1 h-6 shrink-0 rounded-lg px-2 text-xs font-normal" onClick={() => (setErr(""), setNotice(""))}>
             {t.dismiss}
-          </button>
+          </Button>
         </div>
       ) : null}
       {/* body */}
@@ -1206,12 +1200,12 @@ export default function SlidesEditor({ t, c }: ToolProps) {
         {sel.length ? <span>{fmt(t.nSelected, { n: sel.length })}</span> : null}
         <span className="ms-auto">{h.dirty ? t.unsaved : t.allSaved}</span>
         {savedAt && h.dirty ? <span className="hidden md:inline">{t.recoverySaved}</span> : null}
-        <button type="button" onClick={() => setDialog("shortcuts")} className="inline-flex items-center gap-1 hover:text-text-primary" aria-label={t.shortcuts}>
+        <IconButton label={t.shortcuts} size="sm" onClick={() => setDialog("shortcuts")} className="h-6 w-6 rounded-md text-current touch:h-8 touch:w-8 [&_svg]:h-[13px] [&_svg]:w-[13px]">
           <Help size={13} aria-hidden="true" />
-        </button>
-        <button type="button" onClick={() => fileIn.current?.click()} className="inline-flex items-center gap-1 hover:text-text-primary" aria-label={t.openFile}>
+        </IconButton>
+        <IconButton label={t.openFile} size="sm" onClick={() => fileIn.current?.click()} className="h-6 w-6 rounded-md text-current touch:h-8 touch:w-8 [&_svg]:h-[13px] [&_svg]:w-[13px]">
           <FolderOpen size={13} aria-hidden="true" />
-        </button>
+        </IconButton>
       </div>
 
       {present ? (
@@ -1273,7 +1267,7 @@ function TablePicker({ t, dims, setDims, onInsert, onCancel }: { t: Record<strin
               onPointerEnter={() => setHover({ r, c: cc })}
               onFocus={() => setHover({ r, c: cc })}
               onClick={() => onInsert(r, cc)}
-              className={cn("h-5 w-5 rounded border", on ? "border-brand-primary bg-brand-primary-light" : "border-border bg-surface-section")}
+              className={cn("h-5 w-5 rounded-sm border", on ? "border-brand-primary bg-brand-primary-light" : "border-border bg-surface-section")}
             />
           );
         })}

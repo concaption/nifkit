@@ -3,6 +3,7 @@
 // requests go straight from the browser with fetch(); scripts run in a throwaway Web Worker.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Code2, Eye, Import, Info, Maximize2, Minimize2, PanelLeft, Plus, Settings2, SplitView, X } from "@/components/icons";
+import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
@@ -689,33 +690,34 @@ export default function ApiClient({ t, c }: ToolProps) {
                   onKeyDown={(e) => e.key === "Enter" && setActive(x.id)}
                   title={x.req.url}
                   className={cn(
-                    "group relative flex max-w-[220px] shrink-0 cursor-pointer items-center gap-1.5 border-e border-border ps-3 pe-1 text-[12.5px] outline-none focus-visible:shadow-focus",
+                    "group relative flex max-w-[220px] shrink-0 cursor-pointer items-center gap-1.5 border-e border-border ps-3 pe-1 text-[13px] outline-none focus-visible:shadow-focus",
                     x.id === active ? "bg-surface-card text-text-primary" : "text-text-secondary hover:bg-surface-card/60",
                   )}
                 >
                   {x.id === active && <span className="absolute inset-x-0 top-0 h-0.5 bg-brand-primary" aria-hidden="true" />}
-                  <span className={cn("font-mono text-[10px] font-bold", methodColor[x.req.method])}>{x.req.method === "DELETE" ? "DEL" : x.req.method === "OPTIONS" ? "OPT" : x.req.method}</span>
+                  <span className={cn("font-mono text-[11px] font-bold", methodColor[x.req.method])}>{x.req.method === "DELETE" ? "DEL" : x.req.method === "OPTIONS" ? "OPT" : x.req.method}</span>
                   <span className="min-w-0 truncate" dir="auto">
                     {tabLabel(x)}
                   </span>
                   {busy[x.id] && <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-brand-primary" aria-hidden="true" />}
-                  <button
-                    type="button"
-                    aria-label={fmt(t.closeTabNamed, { name: tabLabel(x) })}
+                  <IconButton
+                    label={fmt(t.closeTabNamed, { name: tabLabel(x) })}
+                    title=""
+                    size="sm"
                     onClick={(e) => {
                       e.stopPropagation();
                       closeTab(x.id);
                     }}
-                    className="relative grid h-6 w-6 shrink-0 place-items-center rounded-md text-text-tertiary hover:bg-surface-elevated hover:text-text-primary"
+                    className="relative h-6 w-6 rounded-md hover:bg-surface-elevated touch:h-8 touch:w-8 [&_svg]:h-[13px] [&_svg]:w-[13px]"
                   >
                     {x.dirty && <span className="absolute h-2 w-2 rounded-full bg-brand-primary group-hover:hidden" aria-label={t.unsaved} />}
                     <X size={13} aria-hidden="true" className={cn(x.dirty && "invisible group-hover:visible")} />
-                  </button>
+                  </IconButton>
                 </div>
               ))}
-              <button type="button" aria-label={t.newRequest} title={t.newRequest} onClick={() => newTab()} className="grid w-9 shrink-0 place-items-center text-text-tertiary hover:bg-surface-card hover:text-text-primary">
+              <IconButton label={t.newRequest} onClick={() => newTab()} className="h-auto self-stretch rounded-none hover:bg-surface-card touch:h-auto [&_svg]:h-[15px] [&_svg]:w-[15px]">
                 <Plus size={15} aria-hidden="true" />
-              </button>
+              </IconButton>
             </div>
 
             {tab ? (
@@ -736,7 +738,7 @@ export default function ApiClient({ t, c }: ToolProps) {
                     onChange={(e) => updateReq((r) => ({ ...r, name: e.target.value }))}
                     className="min-w-0 flex-1 rounded-md bg-transparent px-1.5 py-0.5 text-[13px] font-medium text-text-primary outline-none hover:bg-surface-section focus:bg-surface-card focus:shadow-focus"
                   />
-                  {!tab.ref && <span className="shrink-0 rounded-md bg-surface-section px-1.5 py-0.5 text-[10px]">{t.notSaved}</span>}
+                  {!tab.ref && <span className="shrink-0 rounded-md bg-surface-section px-1.5 py-0.5 text-[11px]">{t.notSaved}</span>}
                 </div>
                 <UrlBar req={tab.req} update={updateReq} t={t} busy={tabBusy} onSend={() => send()} onCancel={() => busy[tab.id]?.abort()} onSave={() => saveTab()} onCurl={applyCurl} />
                 <div ref={splitBox} className={cn("flex min-h-0 flex-1", sideBySide ? "flex-row" : "flex-col")}>
@@ -767,10 +769,10 @@ export default function ApiClient({ t, c }: ToolProps) {
               <div className="grid flex-1 place-items-center p-6 text-center">
                 <div className="space-y-3">
                   <p className="text-sm text-text-tertiary">{t.noTabs}</p>
-                  <button type="button" onClick={() => newTab()} className="inline-flex items-center gap-1.5 rounded-lg bg-brand-primary px-3 py-1.5 text-sm font-medium text-brand-on-primary">
+                  <Button type="button" size="sm" className="gap-1.5" onClick={() => newTab()}>
                     <Plus size={15} aria-hidden="true" />
                     {t.newRequest}
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}

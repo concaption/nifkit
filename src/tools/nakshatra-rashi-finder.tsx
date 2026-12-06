@@ -5,7 +5,7 @@
 // no predictions.
 import { useMemo, useState } from "react";
 import { TimePicker } from "@/components/ui/DatePicker";
-import { Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { DateInput } from "./_utilities-2/ui";
 import { dateLabel, num } from "./_faith/format";
 import { isoDay, localMidnight, parseIsoDay, todayIn, zoneOffsetMin } from "./_faith/zone";
@@ -93,9 +93,9 @@ export default function NakshatraRashiFinder({ t }: ToolProps) {
             <p className="text-sm text-text-secondary">{fmt(t.padaRange, { from: dms(r.nak * NAK + r.pada * (NAK / 4)), to: dms(r.nak * NAK + (r.pada + 1) * (NAK / 4)) })}</p>
           </>
         ) : (
-          <p className="panel text-sm text-semantic-error">{t.badTime}</p>
+          <ErrorText variant="panel" msg={t.badTime} />
         )}
-        <p className="rounded-md border border-border bg-surface-section px-3 py-2 text-sm text-text-secondary">{t.traditionalNote}</p>
+        <p className="subpanel text-sm text-text-secondary">{t.traditionalNote}</p>
         <MethodNote t={t} s={s} extra={t.finderNote} />
       </div>
       <MethodSettings t={t} s={s} set={h.set} reset={h.reset} changed={h.changed} months={false} sunrise={false} />

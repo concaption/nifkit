@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
-import { CopyButton, Segmented } from "../kit";
+import { CopyButton, Segmented, ErrorText } from "../kit";
 import { useCalc } from "./ctx";
 import { explain } from "./errors";
 import { floatMath, type M } from "./math";
@@ -163,10 +163,10 @@ export function UnitsPanel() {
             <Select label={t.toUnit} value={st.to} onChange={(to) => set({ to })} options={unitOpts} searchable containerClassName="min-w-0 flex-1" />
           </div>
           {conv && "error" in conv ? (
-            <p className="text-[13px] text-semantic-error">{conv.error}</p>
+            <ErrorText msg={conv.error} className="mt-0" />
           ) : conv ? (
             <>
-              <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-surface-card p-3" dir="ltr">
+              <div className="panel flex flex-wrap items-center gap-3" dir="ltr">
                 <span className="font-mono text-[18px] font-semibold text-text-primary">
                   {num(conv.n)} {st.from} = {num(conv.result)} {st.to}
                 </span>
@@ -199,7 +199,7 @@ export function UnitsPanel() {
               </div>
             </>
           ) : null}
-          <p className="text-[11.5px] text-text-tertiary">{t.unitsHint}</p>
+          <p className="text-xs text-text-tertiary">{t.unitsHint}</p>
         </div>
       ) : (
         <Constants m={m} q={q} setQ={setQ} />
@@ -233,8 +233,8 @@ function Constants({ m, q, setQ }: { m: M | null; q: string; setQ: (s: string) =
         {rows.map((r) => (
           <li key={r.k} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2">
             <div className="min-w-0 flex-1">
-              <p className="text-[13.5px] text-text-primary">{r.name}</p>
-              <p className="font-mono text-[12px] text-text-tertiary" dir="ltr">
+              <p className="text-sm text-text-primary">{r.name}</p>
+              <p className="font-mono text-xs text-text-tertiary" dir="ltr">
                 {r.k}
               </p>
             </div>

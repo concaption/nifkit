@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
-import { Check, Controls, Panel, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Check, Controls, Panel, Segmented, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { Diagram, fmtEng } from "./eng-plot";
 import { CodeNote, NumIn, ResultTable, Working } from "./_eng-civil-industrial/ui";
 import { BAR_DIAS, type Code, type RcInput, analyse, barArea, barOptions, design, params } from "./_eng-civil-industrial/rcbeam";
@@ -200,7 +200,7 @@ export default function RcBeamDesign({ t }: ToolProps) {
         </Panel>
       </div>
 
-      {!valid && <p className="text-sm text-semantic-error">{t.errGeometry}</p>}
+      {!valid && <ErrorText className="mt-0" msg={t.errGeometry} />}
 
       {des && (
         <>
@@ -210,7 +210,7 @@ export default function RcBeamDesign({ t }: ToolProps) {
             <Stat label={t.mlim} value={`${fmtEng((code === "aci" ? 0.9 : 1) * des.Mlim / 1e6)} kN·m`} hint={code === "aci" ? "φ = 0.90" : undefined} />
             <Stat label={t.asMinMax} value={`${n0(des.AsMin)} / ${n0(des.AsMax)}`} hint="mm²" />
           </Stats>
-          {des.invalid && <p className="text-sm text-semantic-error">{des.invalid === "dc" ? t.errDc : t.errFsc}</p>}
+          {des.invalid && <ErrorText className="mt-0" msg={des.invalid === "dc" ? t.errDc : t.errFsc} />}
           {des.AsReq > des.AsMax && <p className="text-sm text-semantic-warning">{t.overMax}</p>}
 
           <Panel className="space-y-3">

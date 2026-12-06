@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, TriangleAlert } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { Segmented, Stat, Stats, fmt } from "../kit";
+import { MoreToggle, Segmented, Stat, Stats, fmt } from "../kit";
 import { walk, type PlanNode } from "./plan";
 
 export type { PlanNode };
@@ -83,7 +83,7 @@ export function PlanView({ roots, t, summary, hasTime }: { roots: PlanNode[]; t:
         <p className="text-xs text-text-tertiary">{t.barHint}</p>
       </div>
 
-      <div className="panel overflow-x-auto p-3">
+      <div className="panel overflow-x-auto">
         <ul className="min-w-[520px]">
           {roots.map((r) => (
             <NodeRow key={r.id} n={r} t={t} m={m} total={total} max={maxMetric} />
@@ -104,7 +104,7 @@ function NodeRow({ n, t, m, total, max }: { n: PlanNode; t: Record<string, strin
       <div id={`plan-node-${n.id}`} className={cn("my-1 rounded-xl border bg-surface-card p-2.5", n.warnings.length ? "border-semantic-warning/60" : "border-border", n.neverExecuted && "opacity-60")}>
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           {n.children.length > 0 ? (
-            <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={n.op} className="grid h-5 w-5 place-items-center rounded text-text-tertiary hover:bg-surface-section">
+            <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={n.op} className="grid h-5 w-5 place-items-center rounded-md text-text-tertiary hover:bg-surface-section touch:h-8 touch:w-8 focus-visible:shadow-focus focus-visible:outline-none">
               {open ? <ChevronDown size={14} aria-hidden="true" /> : <ChevronRight size={14} aria-hidden="true" />}
             </button>
           ) : (
@@ -167,9 +167,7 @@ function NodeRow({ n, t, m, total, max }: { n: PlanNode; t: Record<string, strin
         ))}
         {n.extra.length > 0 && (
           <div className="mt-1">
-            <button type="button" className="text-xs font-medium text-text-tertiary hover:text-text-primary" onClick={() => setDetails(!details)} aria-expanded={details}>
-              {details ? t.hideDetails : fmt(t.showDetails, { n: n.extra.length })}
-            </button>
+            <MoreToggle open={details} onToggle={setDetails} more={fmt(t.showDetails, { n: n.extra.length })} fewer={t.hideDetails} className="text-xs" />
             {details && (
               <pre className="mt-1 overflow-x-auto whitespace-pre-wrap rounded-lg bg-surface-section p-2 font-mono text-[11px] text-text-secondary" dir="ltr">
                 {n.extra.join("\n")}

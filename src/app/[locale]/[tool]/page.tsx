@@ -9,7 +9,7 @@ import ToolCard from "@/components/ToolCard";
 import ToolIcon from "@/components/ToolIcon";
 import ShareBar from "@/components/ShareBar";
 import { RememberVisit } from "@/components/CommandPalette";
-import { SITE } from "@/lib/site";
+import { SITE, toolSourceUrl } from "@/lib/site";
 import { BROAD_TAGS, tagName, tagsOf } from "@/lib/tags";
 import { needsNetwork, pricingOf, runtimeOf } from "@/lib/tool-meta";
 import { deviceOf } from "@/lib/device-meta";
@@ -27,7 +27,7 @@ import { Badge, badgeClass } from "@/components/ui/Badge";
 import { TONE } from "@/components/ui/tones";
 import { ATTR_VARIANT, type AttrKind } from "@/components/attr-badge";
 import { cn } from "@/lib/utils";
-import { ChevronRight, Cloud, CreditCard, Gift, Globe, Lock, Monitor } from "@/components/icons";
+import { ChevronRight, Cloud, CreditCard, Gift, Github, Globe, Lock, Monitor } from "@/components/icons";
 import MARK from "@/lib/brand-mark.json";
 import { UNIT_PAIRS, pairBySlug } from "@/lib/unit-pairs";
 import { pairText } from "@/lib/unit-pair-text";
@@ -152,6 +152,18 @@ export default async function ToolPage({ params }: P) {
                 {tagName(m, runtime)}
               </AttrLink>
             </li>
+            <li>
+              <a
+                href={toolSourceUrl(tool)}
+                target="_blank"
+                rel="noopener"
+                title={m.ui.toolSourceTip}
+                className={cn(badgeClass({ variant: "default", size: "md", bordered: true }), "transition-opacity hover:opacity-80 focus-visible:shadow-focus focus-visible:outline-none")}
+              >
+                <Github size={13} aria-hidden="true" />
+                {m.ui.perkOpenSource}
+              </a>
+            </li>
             {device && (
               <li>
                 <Badge title={deviceWhy} variant={ATTR_VARIANT[device.d === "only" ? "deviceOnly" : "deviceBest"]} size="md" bordered icon={<Monitor size={13} aria-hidden="true" />}>
@@ -187,10 +199,16 @@ export default async function ToolPage({ params }: P) {
       </div>
       <HandoffReceiver slug={tool} />
       <div className="zen-hide mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <a href={`/${locale}/privacy/`} className="flex items-center gap-2 text-[12px] text-text-secondary underline-offset-2 hover:text-text-primary hover:underline">
           {runtime === "local" ? <Lock size={14} aria-hidden="true" /> : runtime === "web" ? <Globe size={14} aria-hidden="true" /> : <Cloud size={14} aria-hidden="true" />}
           {runtime === "local" ? m.ui.privacyNote : runtime === "web" ? m.ui.webNote : m.ui.cloudNote}
         </a>
+        <a href={toolSourceUrl(tool)} target="_blank" rel="noopener" className="flex items-center gap-2 text-[12px] text-text-secondary underline-offset-2 hover:text-text-primary hover:underline">
+          <Github size={14} aria-hidden="true" />
+          {m.ui.toolSourceLink}
+        </a>
+        </div>
         <Feedback variant="tool" locale={locale} tool={{ slug: tool, name: tm.name }} ui={feedbackUi(m.ui as unknown as Record<string, string>)} />
       </div>
       <RememberVisit slug={tool} />

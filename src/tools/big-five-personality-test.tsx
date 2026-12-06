@@ -45,7 +45,7 @@ export default function BigFivePersonalityTest({ t, c }: ToolProps) {
                 <div className="relative mt-1.5 h-2.5 overflow-hidden rounded-full bg-surface-section" dir="ltr">
                   <div className="h-full rounded-full bg-brand-primary transition-[width] duration-500" style={{ width: `${r.pct}%` }} />
                 </div>
-                <div className="mt-1 flex justify-between text-[11px] text-text-tertiary">
+                <div className="mt-1 flex justify-between text-xs text-text-tertiary">
                   <span>{t[`lo_${r.trait}`]}</span>
                   <span>{t[`hi_${r.trait}`]}</span>
                 </div>
@@ -54,7 +54,7 @@ export default function BigFivePersonalityTest({ t, c }: ToolProps) {
             );
           })}
         </div>
-        <p className="rounded-xl border border-border bg-surface-section px-4 py-3 text-xs text-text-secondary">{t.about}</p>
+        <p className="subpanel text-xs text-text-secondary">{t.about}</p>
         <div className="flex flex-wrap justify-center gap-2">
           <Button
             variant="primary"
@@ -64,12 +64,12 @@ export default function BigFivePersonalityTest({ t, c }: ToolProps) {
               if (blob) await shareOrDownload(blob, "big-five.png", shareText, (b, f) => download(b, f));
             }}
           >
-            <ImageIcon size={16} aria-hidden="true" />
+            <ImageIcon size={15} aria-hidden="true" />
             {t.image}
           </Button>
           <CopyButton text={shareText} c={c} size="md" />
           <Button variant="ghost" className="gap-1.5" onClick={() => (setAns([]), setPage(0), setDone(false))}>
-            <RotateCcw size={16} aria-hidden="true" />
+            <RotateCcw size={15} aria-hidden="true" />
             {t.restart}
           </Button>
         </div>
@@ -108,13 +108,13 @@ export default function BigFivePersonalityTest({ t, c }: ToolProps) {
       </div>
       <div className="flex items-center justify-between gap-2">
         <Button variant="ghost" className="gap-1.5" disabled={page === 0} onClick={() => go(page - 1)}>
-          <ChevronLeft size={16} aria-hidden="true" className="rtl:rotate-180" />
+          <ChevronLeft size={15} aria-hidden="true" className="rtl:rotate-180" />
           {t.back}
         </Button>
         {page < pages - 1 ? (
           <Button variant="primary" className="gap-1.5" disabled={!pageDone} onClick={() => go(page + 1)}>
             {t.next}
-            <ChevronRight size={16} aria-hidden="true" className="rtl:rotate-180" />
+            <ChevronRight size={15} aria-hidden="true" className="rtl:rotate-180" />
           </Button>
         ) : (
           <Button variant="primary" disabled={answered < items.length} onClick={() => (setDone(true), window.scrollTo({ top: 0, behavior: "smooth" }))}>

@@ -6,7 +6,7 @@ import { Plot, sample } from "./eng-plot";
 import { Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { fmtNum, fmtSI } from "./_eng-electrical/num";
 import { MM2, areaMm2, awgDiameter, awgName, rhoAt, vdrop } from "./_eng-electrical/circuits";
-import { Headline, Note, Qty, U, Working, qv, statFit } from "./_eng-electrical/ui";
+import { Headline, Note, Qty, U, Working, qv } from "./_eng-electrical/ui";
 
 type Sys = "dc" | "1ph" | "3ph";
 const AWGS = Array.from({ length: 24 }, (_, i) => i - 3); // 4/0 .. 20
@@ -105,7 +105,7 @@ export default function VoltageDrop({ t, c }: ToolProps) {
       {ok ? (
         <>
           <Headline label={t.drop} value={`${fmtSI(vd, "V")} (${pct.toFixed(2)}%)`} sub={fmt(pct <= lim ? t.within : t.over, { l: lim })} copy={String(vd)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.atLoad} value={fmtSI(V - vd, "V")} />
             <Stat label={t.loss} value={fmtSI(loss, "W")} hint={sys === "dc" ? undefined : t.lossHint} />
             <Stat label={t.rPer} value={`${fmtNum(r * 1000)} mΩ/m`} hint={fmt(t.atT, { t: T })} />

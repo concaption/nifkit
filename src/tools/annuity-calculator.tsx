@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { parseNum, plain, toCsv } from "./_finance/num";
-import { DataTable, Headline, LineChart, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, LineChart, Num } from "./_finance/ui";
 import { fvAnnuity, pvAnnuity } from "./_finance-2/calc";
 import { CurrencySelect, Note, currencySymbol, useCurrency } from "./_finance-2/money";
 
@@ -94,13 +94,13 @@ export default function AnnuityCalculator({ t, c }: ToolProps) {
         <Num label={t.years} value={years} onChange={setYears} />
         <Select label={t.freq} options={freq} value={ppy} onChange={setPpy} />
         <Field label={t.timing}>
-          <Segmented value={due} onChange={setDue} label={t.timing} options={[{ value: "end", label: t.ordinary }, { value: "begin", label: t.due }]} />
+          <Segmented size="field" value={due} onChange={setDue} label={t.timing} options={[{ value: "end", label: t.ordinary }, { value: "begin", label: t.due }]} />
         </Field>
       </Controls>
       {r ? (
         <>
           <Headline label={head} value={cur.m(r.result)} sub={fmt(t.sub, { n: r.n })} copy={plain(r.result)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.payments} value={cur.m(r.P)} hint={fmt(t.paymentsHint, { n: r.n })} />
             <Stat label={t.totalPaid} value={cur.m(r.total)} />
             <Stat label={r.accumulate ? t.interestEarned : t.interestPart} value={cur.m(r.interest)} />

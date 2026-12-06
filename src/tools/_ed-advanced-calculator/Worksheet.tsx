@@ -310,7 +310,7 @@ export const Worksheet = forwardRef<SheetApi, Props>(function Worksheet({ lines,
 function LineOutput({ r, pretty }: { r: LineResult | undefined; pretty: boolean }) {
   const { t } = useCalc();
   if (!r || r.kind === "empty" || r.kind === "comment") return null;
-  if (r.kind === "error") return <span className="min-w-0 text-end text-[12.5px] leading-snug text-semantic-error">{r.error}</span>;
+  if (r.kind === "error") return <span className="min-w-0 text-end text-[13px] leading-snug text-semantic-error">{r.error}</span>;
   if (r.kind === "func")
     return (
       <span className="min-w-0 truncate text-[13px] text-text-secondary">
@@ -325,7 +325,7 @@ function LineOutput({ r, pretty }: { r: LineResult | undefined; pretty: boolean 
           <span key={k} className="max-w-full overflow-x-auto">
             <span className="text-text-tertiary">= </span>
             <Tex tex={it.tex} fallback={it.text} />
-            {it.note && <span className="ms-2 font-mono text-[12px] text-text-tertiary">{it.note}</span>}
+            {it.note && <span className="ms-2 font-mono text-xs text-text-tertiary">{it.note}</span>}
           </span>
         ))}
         {r.note && <span className="text-[11px] text-text-tertiary">{r.note}</span>}
@@ -337,7 +337,7 @@ function LineOutput({ r, pretty }: { r: LineResult | undefined; pretty: boolean 
   return (
     <span className="flex min-w-0 items-center gap-1.5 text-[14px] font-semibold text-text-primary">
       {r.approx && (
-        <span title={t.approxHint} className="rounded bg-surface-section px-1 text-[11px] font-normal text-text-tertiary">
+        <span title={t.approxHint} className="rounded-sm bg-surface-section px-1 text-[11px] font-normal text-text-tertiary">
           ≈
         </span>
       )}

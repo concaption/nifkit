@@ -1,7 +1,7 @@
 "use client";
 import { useDeferredValue, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { Check, Controls, Output, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Check, Controls, DataTable, Output, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { TwoPanes } from "./_text-2/TwoPanes";
 
 type Entry = { value: string; line: number };
@@ -118,28 +118,18 @@ export default function EnvDiff({ t, c }: ToolProps) {
       {shown.length === 0 ? (
         <p className="panel text-sm text-semantic-success">{t.allMatch}</p>
       ) : (
-        <div className="overflow-auto rounded-2xl border border-border bg-surface-card">
-          <table className="w-full min-w-[560px] text-sm">
-            <thead className="bg-surface-section text-xs text-text-secondary">
-              <tr>
-                <th scope="col" className="px-3 py-2 text-start font-medium">{t.key}</th>
-                <th scope="col" className="px-3 py-2 text-start font-medium">{t.status}</th>
-                <th scope="col" className="px-3 py-2 text-start font-medium">{t.fileA}</th>
-                <th scope="col" className="px-3 py-2 text-start font-medium">{t.fileB}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {shown.map((r) => (
-                <tr key={r.key} className="border-t border-border align-top">
-                  <td className="px-3 py-1.5 font-mono text-[12.5px]" dir="ltr">{r.key}</td>
-                  <td className="px-3 py-1.5"><Badge variant={variant[r.k]}>{t["s_" + r.k]}</Badge></td>
-                  <td className="px-3 py-1.5 font-mono text-[12.5px] break-all text-text-secondary" dir="ltr">{m(r.a)}</td>
-                  <td className="px-3 py-1.5 font-mono text-[12.5px] break-all" dir="ltr">{m(r.b)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DataTable
+          dense
+          maxHeight={null}
+          rowKey={(r) => r.key}
+          rows={shown}
+          columns={[
+            { key: "key", header: t.key, mono: true, render: (r) => r.key },
+            { key: "k", header: t.status, render: (r) => <Badge variant={variant[r.k]}>{t["s_" + r.k]}</Badge> },
+            { key: "a", header: t.fileA, mono: true, wrap: true, width: "10rem", className: "text-text-secondary", render: (r) => m(r.a) },
+            { key: "b", header: t.fileB, mono: true, wrap: true, width: "10rem", render: (r) => m(r.b) },
+          ]}
+        />
       )}
       <div className="grid gap-4 lg:grid-cols-2">
         <Output value={missingBlock} c={c} label={t.missingBlock} filename=".env.missing" rows={6} />

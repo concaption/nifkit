@@ -105,7 +105,7 @@ export default function TeamGenerator({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.splitBy}>
-          <Segmented
+          <Segmented size="field"
             value={by}
             onChange={setBy}
             label={t.splitBy}

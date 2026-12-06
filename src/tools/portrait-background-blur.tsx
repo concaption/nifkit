@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Slider } from "@/components/ui/Slider";
 import { Download } from "@/components/icons";
-import { Controls, ErrorText, Field, Segmented, baseName, download, fmt, type ToolProps } from "./kit";
+import { baseName, ColorField, Controls, download, ErrorText, fmt, Segmented, type ToolProps } from "./kit";
 import { MODEL, RUNTIME_MB, SAMPLE, mode as setMode, sampleFile, task } from "./_vision-sc/mp";
 import { SourcePanel, fileToCanvas, useCamera, type Mode } from "./_vision-sc/source";
 import { compose, maskCanvas, type Effect } from "./_vision-sc/blur";
@@ -143,9 +143,7 @@ export default function PortraitBackgroundBlur({ t, c }: ToolProps) {
         />
         {effect === "blur" && <Slider label={t.strength} value={blur} onChange={setBlur} min={2} max={40} showValue formatValue={(v) => `${v} px`} className="min-w-44 flex-1" />}
         {effect === "color" && (
-          <Field label={t.color} htmlFor="pbb-color">
-            <input id="pbb-color" type="color" className="color-input" value={color} onChange={(e) => setColor(e.target.value)} />
-          </Field>
+          <ColorField label={t.color} value={color} onChange={(v) => setColor(v)} hideHex />
         )}
         <Slider label={t.edgeSoftness} value={feather} onChange={setFeather} min={0} max={12} showValue formatValue={(v) => `${v} px`} className="min-w-40 flex-1" />
         <Slider label={t.threshold} value={threshold} onChange={setThreshold} min={10} max={90} showValue formatValue={(v) => `${v}%`} className="min-w-40 flex-1" />

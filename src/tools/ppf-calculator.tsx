@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Check, Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { parseNum, plain, toCsv } from "./_finance/num";
-import { DataTable, Headline, Num, SplitBar, StackedBars, statFit } from "./_finance/ui";
+import { DataTable, Headline, Num, SplitBar, StackedBars } from "./_finance/ui";
 import { monthlyScheme, yearlyScheme } from "./_finance-2/calc";
 import { CurrencySelect, Note, currencySymbol, useCurrency } from "./_finance-2/money";
 
@@ -42,10 +42,10 @@ export default function PpfCalculator({ t, c }: ToolProps) {
         <Num label={t.startYear} value={startYear} onChange={setStartYear} hint={t.startYearHint} />
         <CurrencySelect label={t.currency} value={cur.code} onChange={cur.setCode} />
         <Field label={t.timing} className="col-span-2">
-          <Segmented value={timing} onChange={setTiming} label={t.timing} options={[{ value: "yearly", label: t.yearly }, { value: "monthly", label: t.monthly }]} />
+          <Segmented size="field" value={timing} onChange={setTiming} label={t.timing} options={[{ value: "yearly", label: t.yearly }, { value: "monthly", label: t.monthly }]} />
         </Field>
         <Field label={t.ext}>
-          <Segmented value={ext} onChange={setExt} label={t.ext} options={["0", "5", "10", "15"].map((v) => ({ value: v, label: v === "0" ? t.none : `+${v}` }))} />
+          <Segmented size="field" value={ext} onChange={setExt} label={t.ext} options={["0", "5", "10", "15"].map((v) => ({ value: v, label: v === "0" ? t.none : `+${v}` }))} />
         </Field>
         {ext !== "0" && <Check label={t.extContrib} v={extContrib} set={setExtContrib} />}
       </Controls>
@@ -53,7 +53,7 @@ export default function PpfCalculator({ t, c }: ToolProps) {
         <>
           {(r.D > 150000 || r.D < 500) && <p className="text-sm text-semantic-warning">{t.limitWarn}</p>}
           <Headline label={fmt(t.maturity, { y: r.years })} value={cur.m(r.end)} sub={fmt(t.maturitySub, { f: fy(r.years) })} copy={plain(r.end)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.invested} value={cur.m(r.invested)} />
             <Stat label={t.interest} value={cur.m(r.interest)} hint={t.taxFree} />
             <Stat label={t.multiple} value={`${(r.end / r.invested).toFixed(2)}x`} />

@@ -17,7 +17,7 @@ function BitGrid({ v, w, onToggle, label }: { v: bigint; w: Width; onToggle?: (b
             const pos = w - 1 - (bi * 8 + i);
             if (!onToggle)
               return (
-                <span key={i} title={`bit ${pos}`} className={`flex h-7 w-6 items-center justify-center rounded font-mono text-xs ${b === "1" ? "bg-brand-primary text-brand-on-primary" : "bg-surface-elevated text-text-tertiary"}`}>
+                <span key={i} title={`bit ${pos}`} className={`flex h-7 w-6 items-center justify-center rounded-sm font-mono text-xs ${b === "1" ? "bg-brand-primary text-brand-on-primary" : "bg-surface-elevated text-text-tertiary"}`}>
                   {b}
                 </span>
               );
@@ -29,7 +29,7 @@ function BitGrid({ v, w, onToggle, label }: { v: bigint; w: Width; onToggle?: (b
                 aria-label={`${label} bit ${pos}`}
                 aria-pressed={b === "1"}
                 title={`bit ${pos}`}
-                className={`h-7 w-6 rounded font-mono text-xs transition-colors ${b === "1" ? "bg-brand-primary text-brand-on-primary" : "bg-surface-elevated text-text-tertiary hover:text-text-primary"}`}
+                className={`h-7 w-6 rounded-sm font-mono text-xs transition-colors ${b === "1" ? "bg-brand-primary text-brand-on-primary" : "bg-surface-elevated text-text-tertiary hover:text-text-primary"}`}
               >
                 {b}
               </button>

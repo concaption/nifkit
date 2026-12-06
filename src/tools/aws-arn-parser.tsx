@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Tabs } from "@/components/ui/Tabs";
 import { cn } from "@/lib/utils";
-import { Output, type ToolProps } from "./kit";
+import { ErrorText, Output, type ToolProps } from "./kit";
 import { PARTITIONS, REGIONS, SERVICE_NAMES } from "./_devops/aws-data";
 import { Grid, Pick, Section, Txt } from "./_devops/ui";
 
@@ -124,7 +124,7 @@ function Parse({ t }: { t: Record<string, string> }) {
                 )}
               </div>
             </div>
-            {!p.ok && <p className="text-sm text-semantic-error">{t[`e_${p.error}`]}</p>}
+            {!p.ok && <ErrorText msg={t[`e_${p.error}`]} className="mt-0" />}
             {p.ok && (
               <div className="overflow-auto">
                 <table className="w-full text-sm">

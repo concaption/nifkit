@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Controls, Panel, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { money, nf, parseNum, plain } from "./_business/num";
-import { Headline, Num, statFit } from "./_business/ui";
+import { Headline, Num } from "./_business/ui";
 
 /** Standard normal CDF (Abramowitz-Stegun 7.1.26 erf approximation, error < 1.5e-7). */
 function phi(z: number) {
@@ -53,7 +53,7 @@ export default function ConversionRate({ t, c }: ToolProps) {
       {ok ? (
         <>
           <Headline label={t.rate} value={`${nf(rate * 100, 2)}%`} sub={C > 0 ? fmt(t.oneIn, { n: nf(V / C, 1) }) : undefined} copy={plain(rate * 100)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.nonConverting} value={nf(Math.max(0, V - C), 0)} />
             {val > 0 && <Stat label={t.revenue} value={money(C * val)} />}
             {val > 0 && <Stat label={t.perVisitor} value={money((C * val) / V)} />}
@@ -78,7 +78,7 @@ export default function ConversionRate({ t, c }: ToolProps) {
         </div>
         {ab ? (
           <>
-            <Stats className={statFit}>
+            <Stats>
               <Stat label={t.rateA} value={`${nf(ab.ra * 100, 2)}%`} />
               <Stat label={t.rateB} value={`${nf(ab.rb * 100, 2)}%`} />
               <Stat label={t.lift} value={Number.isFinite(ab.lift) ? `${ab.lift >= 0 ? "+" : ""}${nf(ab.lift * 100, 2)}%` : "-"} />

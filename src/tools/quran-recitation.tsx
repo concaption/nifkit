@@ -11,7 +11,7 @@ import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { cn } from "@/lib/utils";
-import { Segmented, fmt, type ToolProps } from "./kit";
+import { Segmented, fmt, type ToolProps, ErrorText } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Group, Note, SettingsPanel, Toggle } from "./_pdf-3/ui";
 import { num, pageLang } from "./_faith/format";
@@ -296,12 +296,12 @@ export default function QuranRecitation({ t }: ToolProps) {
             <p className="font-medium text-text-primary">{status}</p>
             {repInfo && <p className="text-xs text-text-tertiary">{repInfo}</p>}
             {buffering && playing && <p className="text-xs text-text-tertiary">{t.buffering}</p>}
-            {err && <p className="text-sm text-semantic-error">{t.audioError}</p>}
+            {err && <ErrorText msg={t.audioError} className="mt-0" />}
           </div>
         </div>
 
         <section className="panel space-y-3" aria-busy={!ready && !error} style={{ fontSize: `${s.size}px` }}>
-          {error && <p className="text-sm text-semantic-error">{fmt(t.loadError, { e: error })}</p>}
+          {error && <ErrorText msg={fmt(t.loadError, { e: error })} className="mt-0" />}
           {!ready && !error && <div className="h-64 skeleton rounded-xl" />}
           {ready && doc && (
             <ol ref={listRef} className="space-y-2">

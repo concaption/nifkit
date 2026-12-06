@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { Check as CheckIcon, Copy } from "@/components/icons";
 import { IconButton } from "@/components/ui/IconButton";
-import { MoreToggle as KitMoreToggle, copyText, type Common } from "../kit";
+import { DataTable as KitDataTable, MoreToggle as KitMoreToggle, copyText, type Common } from "../kit";
 import { cn } from "@/lib/utils";
 
 /** Icon-only copy button for dense rows. */
@@ -51,34 +51,12 @@ export function KVList({ rows, c, className, compact }: { rows: KVRow[]; c: Comm
   );
 }
 
-/** Simple responsive data table (wraps in a horizontal scroller). */
+/** Data table with monospace LTR cells (kit DataTable). A `max-h-*` class becomes the height cap with a sticky header. */
 export function DataTable({ head, rows, className }: { head: ReactNode[]; rows: ReactNode[][]; className?: string }) {
-  return (
-    <div className={cn("overflow-auto rounded-2xl border border-border bg-surface-card shadow-card", className)}>
-      <table className="w-full text-sm">
-        <thead className="sticky top-0 bg-surface-section">
-          <tr>
-            {head.map((h, i) => (
-              <th key={i} className="whitespace-nowrap px-3 py-2 text-start text-xs font-medium text-text-secondary">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-border">
-          {rows.map((r, i) => (
-            <tr key={i}>
-              {r.map((cell, j) => (
-                <td key={j} dir="ltr" className="whitespace-nowrap px-3 py-1.5 text-start font-mono text-[13px] text-text-primary">
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+  const cap = className?.match(/max-h-(?:\[([^\]]+)\]|(\d+))/);
+  const maxHeight = cap ? (cap[1] ?? `${Number(cap[2]) / 4}rem`) : null;
+  const rest = className?.replace(/max-h-(?:\[[^\]]+\]|\d+)/, "").trim() || undefined;
+  return <KitDataTable dense className={rest} maxHeight={maxHeight} columns={head.map((h) => ({ header: h, mono: true }))} rows={rows} />;
 }
 
 /** Toggle for tucking rarely used settings away: the kit MoreToggle with this pack's prop names. */

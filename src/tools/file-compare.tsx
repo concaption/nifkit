@@ -28,7 +28,7 @@ function DiffHex({ a, b, at, label }: { a: File; b: File; at: number; label: str
   }, [a, b, at]);
   if (!rows) return null;
   const side = (mine: Uint8Array, other: Uint8Array) => (
-    <pre className="overflow-auto rounded-xl border border-border bg-surface-section p-3 font-mono text-[12px] leading-5" dir="ltr">
+    <pre className="overflow-auto subpanel font-mono text-xs leading-5" dir="ltr">
       {Array.from({ length: 8 }, (_, r) => {
         const o = r * 16;
         if (o >= mine.length && o >= other.length) return null;

@@ -42,7 +42,7 @@ export function CodeView({ ed, t }: { ed: Editor; t: Record<string, string> }) {
         aria-label={t.sourceCode}
         spellCheck={false}
         dir="ltr"
-        className="min-h-0 w-full flex-1 resize-none bg-surface-card p-3 font-mono text-[12px] leading-relaxed text-text-primary outline-none"
+        className="min-h-0 w-full flex-1 resize-none bg-surface-card p-3 font-mono text-xs leading-relaxed text-text-primary outline-none"
         value={text}
         onFocus={() => (editing.current = true)}
         onBlur={() => {

@@ -109,7 +109,7 @@ export default function CorsHeaderBuilder({ t, c }: ToolProps) {
           <Tabs tabs={[{ id: "raw", label: t.raw }, { id: "nginx", label: "nginx" }, { id: "express", label: "Express" }, { id: "apache", label: "Apache" }, { id: "next", label: "Next.js" }]} activeTab={tab} onChange={setTab} />
           <Output value={files[tab][0]} c={c} label={files[tab][1]} filename={files[tab][1]} rows={22} />
           {out.warn.length > 0 && (
-            <ul className="space-y-1 rounded-xl border border-semantic-warning/40 bg-surface-section p-3 text-xs text-semantic-warning">
+            <ul className="space-y-1 rounded-xl border border-semantic-warning/30 bg-semantic-warning-muted p-3 text-xs text-semantic-warning-muted-foreground">
               {out.warn.map((w) => (
                 <li key={w}>{t[`w_${w}`]}</li>
               ))}

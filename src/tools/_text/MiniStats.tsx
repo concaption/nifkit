@@ -8,7 +8,7 @@ const AUTO: Record<number, string> = { 1: "grid-cols-1", 2: "grid-cols-2", 3: "g
 
 export function MiniStats({ items, className }: { items: [ReactNode, ReactNode, ReactNode?][]; className?: string }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-surface-card shadow-card">
+    <div className="panel overflow-hidden p-0">
       {/* Cells draw their own end/bottom borders; the -1px margins hide the outer ones under the card edge. */}
       <dl aria-live="polite" className={cn("-mb-px -me-px grid", AUTO[items.length] ?? "grid-cols-3 sm:grid-cols-4", className)}>
         {items.map(([label, value, hint], i) => (

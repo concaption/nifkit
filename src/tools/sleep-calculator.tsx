@@ -48,7 +48,7 @@ export default function SleepCalculator({ t }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.mode} className="w-full sm:w-auto">
-          <Segmented
+          <Segmented size="field"
             value={mode}
             onChange={setMode}
             label={t.mode}

@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { Check, ErrorText, Output, PaneHeader, Panel, fmt, type ToolProps } from "./kit";
+import { Check, Disclosure, ErrorText, Output, PaneHeader, Panel, fmt, type ToolProps } from "./kit";
 import { parseJsonOr } from "./_data/json";
 import { PathError, queryJson } from "./_data/jsonpath";
 import { ClearOrExample, DropTextarea, OpenFileButton, useDeferredText } from "./_data/ui";
@@ -90,16 +90,15 @@ export default function JsonPath({ t, c }: ToolProps) {
           <Output value={out} c={c} label={result && !result.err ? fmt(t.results, { n: result.matches.length }) : c.output} filename="result.json" rows={16} />
           <Check label={t.withPaths} v={withPaths} set={setWithPaths} />
           {result && !result.err && result.matches.length > 0 && (
-            <details className="text-sm">
-              <summary className="cursor-pointer text-text-secondary">{t.paths}</summary>
-              <ul className="mt-2 max-h-60 space-y-0.5 overflow-auto font-mono text-xs text-text-secondary" dir="ltr">
+            <Disclosure variant="plain" summary={t.paths}>
+              <ul className="max-h-60 space-y-0.5 overflow-auto font-mono text-xs text-text-secondary" dir="ltr">
                 {result.matches.slice(0, 1000).map((m, i) => (
                   <li key={i} className="break-all">
                     {m.path}
                   </li>
                 ))}
               </ul>
-            </details>
+            </Disclosure>
           )}
         </div>
       </div>

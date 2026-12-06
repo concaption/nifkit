@@ -115,7 +115,7 @@ export default function EisenhowerMatrix({ t, c }: ToolProps) {
         >
           {task.done && <CheckIcon size={13} aria-hidden="true" />}
         </button>
-        <span className={cn("min-w-0 flex-1 break-words text-[13.5px]", task.done ? "text-text-tertiary line-through" : "text-text-primary")} dir="auto">
+        <span className={cn("min-w-0 flex-1 break-words text-[13px]", task.done ? "text-text-tertiary line-through" : "text-text-primary")} dir="auto">
           {task.text}
         </span>
         <IconButton label={fmt(t.moveTask, { task: task.text })} size="sm" active={menu === task.id} aria-expanded={menu === task.id} onClick={() => setMenu(menu === task.id ? null : task.id)}>
@@ -167,14 +167,14 @@ export default function EisenhowerMatrix({ t, c }: ToolProps) {
             <h2 id={`em-q${k}`} className="flex items-center gap-1.5 text-[14px] font-semibold text-text-primary">
               <span className={cn("h-2 w-2 rounded-full", DOT[k])} aria-hidden="true" />
               {name(k)}
-              {k > 0 && <kbd className="ms-1 rounded border border-border px-1 text-[10.5px] font-normal text-text-tertiary">{k}</kbd>}
+              {k > 0 && <kbd className="ms-1 rounded-sm border border-border px-1 text-[11px] font-normal text-text-tertiary">{k}</kbd>}
             </h2>
             <p className="text-[12px] text-text-tertiary">{k === 0 ? t.inboxDesc : t[`q${k}d`]}</p>
           </div>
           <span className="text-[12px] tabular-nums text-text-tertiary">{list.length}</span>
         </header>
         <ul className="flex flex-1 flex-col gap-1.5">{list.map(item)}</ul>
-        {!list.length && <p className="py-4 text-center text-[12.5px] text-text-muted">{t.dropHere}</p>}
+        {!list.length && <p className="py-4 text-center text-[13px] text-text-muted">{t.dropHere}</p>}
       </section>
     );
   };
@@ -200,7 +200,7 @@ export default function EisenhowerMatrix({ t, c }: ToolProps) {
               title={name(k)}
               onClick={() => setQ(k)}
               className={cn(
-                "flex h-10 items-center gap-1.5 rounded-xl border px-2.5 text-[12.5px] font-medium focus-visible:shadow-focus focus-visible:outline-none",
+                "flex h-10 items-center gap-1.5 rounded-xl border px-2.5 text-[13px] font-medium focus-visible:shadow-focus focus-visible:outline-none",
                 q === k ? "border-brand-primary bg-brand-primary-light text-brand-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover",
               )}
             >
@@ -214,16 +214,16 @@ export default function EisenhowerMatrix({ t, c }: ToolProps) {
           {t.add}
         </Button>
       </form>
-      <div className="hidden grid-cols-[auto_1fr_1fr] gap-x-3 text-center text-[11.5px] font-semibold uppercase tracking-wider text-text-tertiary md:grid">
+      <div className="hidden grid-cols-[auto_1fr_1fr] gap-x-3 text-center text-xs font-semibold uppercase tracking-wider text-text-tertiary md:grid">
         <span />
         <span>{t.urgent}</span>
         <span>{t.notUrgent}</span>
       </div>
       <div className="grid gap-3 md:grid-cols-[auto_1fr_1fr]">
-        <span className="hidden items-center text-[11.5px] font-semibold uppercase tracking-wider text-text-tertiary [writing-mode:vertical-rl] rotate-180 md:flex">{t.important}</span>
+        <span className="hidden items-center text-xs font-semibold uppercase tracking-wider text-text-tertiary [writing-mode:vertical-rl] rotate-180 md:flex">{t.important}</span>
         {zone(1)}
         {zone(2)}
-        <span className="hidden items-center text-[11.5px] font-semibold uppercase tracking-wider text-text-tertiary [writing-mode:vertical-rl] rotate-180 md:flex">{t.notImportant}</span>
+        <span className="hidden items-center text-xs font-semibold uppercase tracking-wider text-text-tertiary [writing-mode:vertical-rl] rotate-180 md:flex">{t.notImportant}</span>
         {zone(3)}
         {zone(4)}
       </div>

@@ -257,7 +257,7 @@ export default function LargeFileViewer({ t, c }: ToolProps) {
             <span className="text-xs text-text-tertiary">{t.memoryNote}</span>
           </div>
           <div className="overflow-auto rounded-xl border border-border bg-surface-section" style={{ maxHeight: 600 }}>
-            <table className="w-full border-collapse font-mono text-[12.5px] leading-5" dir="ltr">
+            <table className="w-full border-collapse font-mono text-[13px] leading-5" dir="ltr">
               <tbody>
                 {lines.map((l, i) => (
                   <tr key={i}>
@@ -290,7 +290,7 @@ export default function LargeFileViewer({ t, c }: ToolProps) {
                   <ul className="max-h-72 divide-y divide-border overflow-auto rounded-xl border border-border">
                     {hits.map((h, i) => (
                       <li key={i}>
-                        <button type="button" onClick={() => jump(h.offset)} className="flex w-full gap-3 px-3 py-1.5 text-start hover:bg-surface-section">
+                        <button type="button" onClick={() => jump(h.offset)} className="flex w-full gap-3 px-3 py-1.5 text-start transition-colors hover:bg-surface-section focus-visible:bg-surface-section focus-visible:outline-none">
                           <span className="w-24 shrink-0 font-mono text-xs text-text-tertiary" dir="ltr">{h.offset.toLocaleString()}</span>
                           <span className="min-w-0 truncate font-mono text-xs text-text-primary" dir="ltr">{h.preview}</span>
                         </button>
@@ -313,7 +313,7 @@ function Mark({ text, q, fold }: { text: string; q: string; fold: boolean }) {
   const n = fold ? q.toLowerCase() : q;
   let i = 0;
   for (let j = hay.indexOf(n); j !== -1; j = hay.indexOf(n, j + n.length)) {
-    parts.push(text.slice(i, j), <mark key={j} className="rounded bg-semantic-warning/40 text-text-primary">{text.slice(j, j + n.length)}</mark>);
+    parts.push(text.slice(i, j), <mark key={j} className="rounded-sm bg-semantic-warning/40 text-text-primary">{text.slice(j, j + n.length)}</mark>);
     i = j + n.length;
   }
   parts.push(text.slice(i));

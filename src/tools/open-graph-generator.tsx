@@ -247,7 +247,7 @@ export default function OpenGraphGenerator({ t, c }: ToolProps) {
                   <div>
                     <div className="relative overflow-hidden rounded-2xl border border-border">
                       <Img src={s.image} alt={s.imageAlt} className="aspect-[1.91/1] w-full" t={t} />
-                      <span className="absolute bottom-2 start-2 max-w-[80%] truncate rounded bg-black/60 px-1.5 py-0.5 text-xs text-white">{s.title}</span>
+                      <span className="absolute bottom-2 start-2 max-w-[80%] truncate rounded-sm bg-black/60 px-1.5 py-0.5 text-xs text-white">{s.title}</span>
                     </div>
                     <p className="mt-1 text-xs text-text-tertiary">{h}</p>
                   </div>

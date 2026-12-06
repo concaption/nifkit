@@ -191,9 +191,7 @@ th{background:#f1f1f1}td:first-child,th:first-child{font-weight:600;background:#
       )}
 
       {tb.error ? (
-        <Panel>
-          <ErrorText msg={tb.error} />
-        </Panel>
+        <ErrorText variant="panel" msg={tb.error} />
       ) : (
         <Panel className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -211,7 +209,7 @@ th{background:#f1f1f1}td:first-child,th:first-child{font-weight:600;background:#
             </div>
           </div>
           <div className="max-h-[70vh] overflow-auto rounded-xl border border-border" dir="ltr">
-            <table className="w-full border-collapse font-mono text-[12.5px] tabular-nums">
+            <table className="w-full border-collapse font-mono text-[13px] tabular-nums">
               <thead className="sticky top-0 z-[1] bg-surface-section">
                 <tr>
                   {tb.head.map((h, i) => (

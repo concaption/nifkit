@@ -99,7 +99,7 @@ export default function ThreadSplitter({ t, c }: ToolProps) {
             {posts.map((p, i) => {
               const n = measure(p, how);
               return (
-                <li key={i} className="rounded-2xl border border-border bg-surface-card p-4 shadow-xs">
+                <li key={i} className="panel">
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <span className="text-xs font-medium text-text-tertiary">{fmt(t.postN, { n: i + 1 })}</span>
                     <div className="flex items-center gap-2">

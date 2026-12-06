@@ -1570,7 +1570,7 @@ export default function Editor({ t, c, data, name, restored, onReplace, onClose 
     if (!edit) return null;
     if (!suggestions.length && !sig) return null;
     return (
-      <div className="absolute start-0 top-full z-20 mt-1 w-72 max-w-[80vw] overflow-hidden rounded-lg border border-border bg-surface-card text-[12px] shadow-elevated" dir="ltr">
+      <div className="absolute start-0 top-full z-20 mt-1 w-72 max-w-[80vw] overflow-hidden rounded-lg border border-border bg-surface-card text-xs shadow-elevated" dir="ltr">
         {sig && (
           <p className="border-b border-border px-2 py-1.5 font-mono text-text-secondary">
             {renderSig(sig.sig, sig.arg)}
@@ -1763,7 +1763,7 @@ export default function Editor({ t, c, data, name, restored, onReplace, onClose 
               focusGrid();
             }
           }}
-          className={cn("field h-8 w-20 shrink-0 px-2 py-0 font-mono text-[12px] sm:w-28", nameErr && "border-semantic-error")}
+          className={cn("field h-8 w-20 shrink-0 px-2 py-0 font-mono text-xs sm:w-28", nameErr && "border-semantic-error")}
           spellCheck={false}
           dir="ltr"
         />
@@ -1788,7 +1788,7 @@ export default function Editor({ t, c, data, name, restored, onReplace, onClose 
             }}
             onSelect={onEditSelect}
             onKeyDown={onEditKey}
-            className={cn("field block h-8 min-h-8 resize-none overflow-hidden px-2 py-1.5 font-mono text-[12.5px] leading-[18px] focus:h-auto focus:max-h-40 focus:overflow-auto", barText.includes("\n") && "focus:h-24")}
+            className={cn("field block h-8 min-h-8 resize-none overflow-hidden px-2 py-1.5 font-mono text-[13px] leading-[18px] focus:h-auto focus:max-h-40 focus:overflow-auto", barText.includes("\n") && "focus:h-24")}
             dir="auto"
           />
           {edit?.where === "bar" && assist()}
@@ -1854,7 +1854,7 @@ export default function Editor({ t, c, data, name, restored, onReplace, onClose 
       </div>
 
       {/* Status bar */}
-      <div className="flex min-w-0 items-center gap-3 overflow-x-auto whitespace-nowrap border-t border-border bg-surface-section px-3 py-1 text-[12px] text-text-secondary [scrollbar-width:none]" aria-live="polite">
+      <div className="flex min-w-0 items-center gap-3 overflow-x-auto whitespace-nowrap border-t border-border bg-surface-section px-3 py-1 text-xs text-text-secondary [scrollbar-width:none]" aria-live="polite">
         <span className="font-medium text-text-primary">{mode}</span>
         {flash && <span className="text-brand-primary">{flash}</span>}
         {book.circular > 0 && <span className="text-semantic-error">{fmt(t.circularWarn, { n: book.circular })}</span>}
@@ -1874,7 +1874,7 @@ export default function Editor({ t, c, data, name, restored, onReplace, onClose 
           <IconButton label={t.zoomOut} size="sm" onClick={() => zoomBy(-1)} disabled={zoom <= ZOOMS[0]}>
             <Minus aria-hidden="true" />
           </IconButton>
-          <button type="button" className="w-11 rounded text-center tabular-nums hover:text-text-primary" onClick={() => setZoom(1)} aria-label={t.zoomReset}>
+          <button type="button" className="w-11 rounded-sm text-center tabular-nums hover:text-text-primary" onClick={() => setZoom(1)} aria-label={t.zoomReset}>
             {Math.round(zoom * 100)}%
           </button>
           <IconButton label={t.zoomIn} size="sm" onClick={() => zoomBy(1)} disabled={zoom >= ZOOMS[ZOOMS.length - 1]}>
@@ -2004,7 +2004,7 @@ export default function Editor({ t, c, data, name, restored, onReplace, onClose 
                     dir="ltr"
                   >
                     <span className="font-mono text-[13px] font-semibold text-text-primary">{n}</span>
-                    <span className="font-mono text-[12px] text-text-secondary">{SIGS[n]}</span>
+                    <span className="font-mono text-xs text-text-secondary">{SIGS[n]}</span>
                   </button>
                 </li>
               ))}

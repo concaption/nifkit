@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { FolderOpen } from "@/components/icons";
-import { Output, PaneHeader, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Output, PaneHeader, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 
 type Part = { kind: "text"; text: string } | { kind: "conflict"; ours: string; theirs: string; base?: string; oursLabel: string; theirsLabel: string; line: number };
 type Choice = "ours" | "theirs" | "both" | "bothRev" | "base" | "none" | "custom";
@@ -132,7 +132,7 @@ export default function MergeConflictResolver({ t, c }: ToolProps) {
         </PaneHeader>
         <textarea id="mc-in" className="code-field" dir="ltr" spellCheck={false} value={src} onChange={(e) => setSrc(e.target.value)} placeholder={t.placeholder} />
       </div>
-      {err !== undefined && <p className="text-sm text-semantic-error">{fmt(t.unclosed, { n: err })}</p>}
+      {err !== undefined && <ErrorText msg={fmt(t.unclosed, { n: err })} className="mt-0" />}
       <Stats className="lg:grid-cols-3">
         <Stat label={t.conflicts} value={conflicts.length} />
         <Stat label={t.resolvedN} value={conflicts.length - open} />
@@ -165,17 +165,17 @@ export default function MergeConflictResolver({ t, c }: ToolProps) {
             <div className={p.base !== undefined ? "grid gap-3 lg:grid-cols-3" : "grid gap-3 lg:grid-cols-2"}>
               <div className="min-w-0">
                 <p className="mb-1 text-xs font-medium text-text-secondary" dir="auto">{t.ours} <span className="font-mono" dir="ltr">{p.oursLabel}</span></p>
-                <pre className="overflow-auto rounded-xl border border-border bg-semantic-success/10 p-3 font-mono text-[12.5px] leading-5" dir="ltr">{p.ours || " "}</pre>
+                <pre className="overflow-auto rounded-xl border border-border bg-semantic-success/10 p-3 font-mono text-[13px] leading-5" dir="ltr">{p.ours || " "}</pre>
               </div>
               {p.base !== undefined && (
                 <div className="min-w-0">
                   <p className="mb-1 text-xs font-medium text-text-secondary">{t.base}</p>
-                  <pre className="overflow-auto rounded-xl border border-border bg-surface-section p-3 font-mono text-[12.5px] leading-5" dir="ltr">{p.base || " "}</pre>
+                  <pre className="subpanel overflow-auto font-mono text-[13px] leading-5" dir="ltr">{p.base || " "}</pre>
                 </div>
               )}
               <div className="min-w-0">
                 <p className="mb-1 text-xs font-medium text-text-secondary" dir="auto">{t.theirs} <span className="font-mono" dir="ltr">{p.theirsLabel}</span></p>
-                <pre className="overflow-auto rounded-xl border border-border bg-brand-primary-light/40 p-3 font-mono text-[12.5px] leading-5" dir="ltr">{p.theirs || " "}</pre>
+                <pre className="overflow-auto rounded-xl border border-border bg-brand-primary-light/40 p-3 font-mono text-[13px] leading-5" dir="ltr">{p.theirs || " "}</pre>
               </div>
             </div>
             {ch === "custom" && (

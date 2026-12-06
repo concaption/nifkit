@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { DatePicker } from "@/components/ui/DatePicker";
 import { IconButton } from "@/components/ui/IconButton";
 import { Note } from "./_pdf-3/ui";
-import { fmt, type ToolProps } from "./kit";
+import { fmt, type ToolProps, ErrorText } from "./kit";
 import { ganzhiDay } from "./_faith/lunisolar";
 import { DAY, isoDay, parseIsoDay, todayIn, ymdFromDay } from "./_faith/zone";
 import { dateLabel, pageLang } from "./_faith/format";
@@ -59,7 +59,7 @@ export default function ChineseAlmanac({ t }: ToolProps) {
       live = false;
     };
   }, [day]);
-  if (error || libError) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (error || libError) return <ErrorText variant="panel" msg={t.loadError} />;
   if (!E || day === null) return <div className="panel h-96 skeleton" aria-busy="true" />;
   const y = ymdFromDay(day).y;
   const p = y >= YEAR_MIN && y <= YEAR_MAX ? E.cal("zh").fromDay(day) : null;

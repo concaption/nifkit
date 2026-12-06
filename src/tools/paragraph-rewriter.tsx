@@ -121,12 +121,12 @@ export default function ParagraphRewriter({ t, c }: ToolProps) {
 
       <div className="flex flex-wrap items-center gap-2">
         <Button type="button" variant="primary" className="gap-1.5" isLoading={busy} disabled={!text.trim() || busy || !ai.active} onClick={run}>
-          {out ? <RefreshCw size={16} aria-hidden="true" /> : <Wand2 size={16} aria-hidden="true" />}
+          {out ? <RefreshCw size={15} aria-hidden="true" /> : <Wand2 size={15} aria-hidden="true" />}
           {out ? t.again : t.rewrite}
         </Button>
         {busy && (
           <Button type="button" variant="secondary" className="gap-1.5" onClick={() => abort.current?.abort()}>
-            <Square size={14} aria-hidden="true" />
+            <Square size={15} aria-hidden="true" />
             {t.stop}
           </Button>
         )}

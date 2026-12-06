@@ -1,52 +1,23 @@
 "use client";
 // Wave 2 (2026-12-04) building blocks for the design pack: chips, copy rows, a code box with format chips,
-// a big tap-to-pick colour swatch, quick colour swatches and a draggable gradient stop bar.
-import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+// (chips are the kit ChipGroup), a big tap-to-pick colour swatch, quick colour swatches and a draggable gradient stop bar.
+import { useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { Check as CheckIcon, Copy } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { CopyButton, DownloadButton, copyText, type Common } from "../kit";
+import { ChipGroup, CopyButton, DownloadButton, copyText, type Common } from "../kit";
 import { hex, hex6, parseColor, readableOn } from "./color";
 
-/** Single-choice chips (radio group). Short labels only; wraps on small screens. */
-export function Chips<T extends string | number>({ label, value, options, onChange, className, size = "md" }: { label?: ReactNode; value: T; options: { value: T; label: ReactNode; title?: string; style?: CSSProperties }[]; onChange: (v: T) => void; className?: string; size?: "sm" | "md" }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const idx = options.findIndex((o) => o.value === value);
-  const onKey = (e: KeyboardEvent) => {
-    const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
-    if (!d) return;
-    e.preventDefault();
-    const rtl = ref.current && getComputedStyle(ref.current).direction === "rtl" && (e.key === "ArrowRight" || e.key === "ArrowLeft");
-    const n = (Math.max(idx, 0) + (rtl ? -d : d) + options.length) % options.length;
-    onChange(options[n].value);
-    (ref.current?.children[n] as HTMLElement | undefined)?.focus();
-  };
+/** Single-choice chips (kit ChipGroup, a radio group). Short labels only; wraps on small screens. */
+export function Chips<T extends string | number>({ label, value, options, onChange, className }: { label?: ReactNode; value: T; options: { value: T; label: ReactNode; title?: string }[]; onChange: (v: T) => void; className?: string; size?: "sm" | "md" }) {
+  const name = typeof label === "string" ? label : "";
   return (
     <div className={cn("min-w-0", className)}>
-      {label && <span className="label">{label}</span>}
-      <div ref={ref} role="radiogroup" aria-label={typeof label === "string" ? label : undefined} className="flex flex-wrap gap-1.5" onKeyDown={onKey}>
-        {options.map((o, i) => {
-          const on = o.value === value;
-          return (
-            <button
-              key={String(o.value)}
-              type="button"
-              role="radio"
-              aria-checked={on}
-              tabIndex={on || (idx < 0 && i === 0) ? 0 : -1}
-              title={o.title}
-              style={o.style}
-              onClick={() => onChange(o.value)}
-              className={cn(
-                "inline-flex items-center justify-center gap-1.5 rounded-full border font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none",
-                size === "sm" ? "h-8 px-3 text-[13px]" : "h-9 px-3.5 text-sm",
-                on ? "border-brand-primary bg-brand-primary-light text-brand-primary-ink" : "border-border bg-surface-card text-text-secondary hover:border-border-hover hover:text-text-primary",
-              )}
-            >
-              {o.label}
-            </button>
-          );
-        })}
-      </div>
+      {label && (
+        <span className="label" aria-hidden={name ? true : undefined}>
+          {label}
+        </span>
+      )}
+      <ChipGroup label={name} value={value} onChange={onChange} options={options} />
     </div>
   );
 }
@@ -60,7 +31,7 @@ export function CopyRows({ rows, c, className }: { rows: [string, string][]; c: 
     setTimeout(() => setDone((d) => (d === k ? null : d)), 1200);
   };
   return (
-    <div className={cn("divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface-card shadow-xs", className)}>
+    <div className={cn("panel divide-y divide-border overflow-hidden p-0", className)}>
       {rows.map(([k, v]) => (
         <button key={k} type="button" onClick={() => copy(k, v)} className="group flex w-full items-center gap-3 px-4 py-3 text-start transition-colors hover:bg-surface-section focus-visible:bg-surface-section focus-visible:outline-none">
           <span className="w-16 shrink-0 text-xs font-medium text-text-tertiary">{k}</span>
@@ -91,7 +62,7 @@ export function CodeTabs({ c, tabs, className, maxH = "max-h-80", label }: { c: 
           <CopyButton text={cur.code} c={c} variant="primary" />
         </div>
       </div>
-      <pre dir="ltr" className={cn("overflow-auto whitespace-pre-wrap break-all rounded-xl border border-border bg-surface-section p-3 font-mono text-[13px] leading-5 text-text-primary", maxH)}>
+      <pre dir="ltr" className={cn("overflow-auto whitespace-pre-wrap break-all subpanel font-mono text-[13px] leading-5 text-text-primary", maxH)}>
         <code>{cur.code}</code>
       </pre>
     </div>
@@ -188,21 +159,6 @@ export function GradientBar({ stops, selected, onSelect, onMove, onAdd, label }:
           />
         ))}
       </div>
-    </div>
-  );
-}
-
-/** Big centred number readout with a caption, for calculator results. */
-export function Readout({ value, caption, c, copy, className, tone }: { value: ReactNode; caption?: ReactNode; c?: Common; copy?: string; className?: string; tone?: "ok" | "warn" | "bad" }) {
-  return (
-    <div className={cn("flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface-card px-5 py-4 shadow-xs", className)} aria-live="polite">
-      <div className="min-w-0">
-        <div className={cn("text-3xl font-semibold tabular-nums tracking-tight", tone === "ok" ? "text-semantic-success" : tone === "warn" ? "text-semantic-warning" : tone === "bad" ? "text-semantic-error" : "text-text-primary")} dir="ltr">
-          {value}
-        </div>
-        {caption && <div className="mt-0.5 text-[13px] text-text-secondary">{caption}</div>}
-      </div>
-      {copy && c && <CopyButton text={copy} c={c} />}
     </div>
   );
 }

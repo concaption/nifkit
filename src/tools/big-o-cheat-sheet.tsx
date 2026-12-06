@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Slider } from "@/components/ui/Slider";
-import { Segmented, fmt, type ToolProps } from "./kit";
+import { DataTable, Segmented, fmt, type ToolProps } from "./kit";
 import { ALGORITHMS, CURVES, DATA_STRUCTURES, DS_COLS, HEAPS, SORTS, SORT_COLS, rank } from "./_utilities-3/bigo";
 
 type Section = "ds" | "sort" | "algo" | "heap" | "chart";
@@ -36,34 +36,9 @@ function Cx({ v }: { v: string }) {
   );
 }
 
+/** Kit DataTable; the first cell of each row is its header. */
 function Table({ head, rows, caption }: { head: string[]; rows: React.ReactNode[][]; caption: string }) {
-  return (
-    <div className="panel overflow-x-auto p-0">
-      <table className="w-full text-sm">
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr className="border-b border-border text-text-secondary">
-            {head.map((h, i) => (
-              <th key={i} className="whitespace-nowrap px-3 py-2 text-start font-medium">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-b border-border last:border-0">
-              {r.map((cell, j) => (
-                <td key={j} className={`px-3 py-1.5 ${j === 0 ? "font-medium text-text-primary" : ""}`}>
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+  return <DataTable caption={caption} maxHeight={null} rowHeader columns={head} rows={rows} />;
 }
 
 function Chart({ n, t }: { n: number; t: Record<string, string> }) {

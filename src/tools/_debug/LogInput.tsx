@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { File as FileIcon, Sparkles, X } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
+import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils";
 import { FileDrop, formatBytes, PaneHeader, type Common } from "../kit";
 
@@ -65,14 +66,14 @@ export function LogInput({
         </Button>
       </PaneHeader>
       {big ? (
-        <div className="flex items-center gap-3 rounded-xl border border-border bg-surface-section px-3 py-2.5">
+        <div className="subpanel flex items-center gap-3 py-2.5">
           <FileIcon size={18} className="shrink-0 text-text-secondary" aria-hidden="true" />
           <span className="min-w-0 flex-1 truncate text-sm text-text-primary" dir="auto">
             {value.file!.name} <span className="text-text-tertiary">({formatBytes(value.file!.size)}, {value.text.split("\n").length.toLocaleString()} lines)</span>
           </span>
-          <button type="button" aria-label={c.clear} onClick={() => onChange({ text: "" })} className="rounded-md p-1 text-text-tertiary hover:text-text-primary">
-            <X size={16} />
-          </button>
+          <IconButton size="sm" variant="ghost" label={c.clear} onClick={() => onChange({ text: "" })}>
+            <X size={16} aria-hidden="true" />
+          </IconButton>
         </div>
       ) : (
         <textarea

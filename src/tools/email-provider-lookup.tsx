@@ -162,7 +162,7 @@ export default function EmailProviderLookup({ t, c }: ToolProps) {
           </PaneHeader>
           <div className="flex flex-wrap gap-2">
             {summary.map(([p, v]) => (
-              <button key={p} type="button" onClick={() => setFilter(filter === p ? "all" : p)} className="focus-visible:shadow-focus rounded-lg focus-visible:outline-none">
+              <button key={p} type="button" aria-pressed={filter === p} onClick={() => setFilter(filter === p ? "all" : p)} className="rounded-lg focus-visible:shadow-focus focus-visible:outline-none">
                 <Badge variant={filter === p ? "brand" : p === t.noMx || p === t.nxdomain || p === t.failed ? "error" : "default"}>
                   {p}: {v.emails.toLocaleString()}
                 </Badge>

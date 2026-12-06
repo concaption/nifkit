@@ -6,7 +6,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
 import { Tabs } from "@/components/ui/Tabs";
 import { ChevronLeft, ChevronRight, Download } from "@/components/icons";
-import { ErrorText, FileDrop, Stat, Stats, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
+import { DataTable, ErrorText, FileDrop, Stat, Stats, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
 import { FileLine, KV, Progress, TableBox, cell, jsonReplacer, td, th, toCsv } from "./_files-2/ui";
 
 const fileBuffer = (f: File): AsyncBuffer => ({ byteLength: f.size, slice: (s, e) => f.slice(s, e).arrayBuffer() });
@@ -160,33 +160,34 @@ export default function ParquetViewer({ t, c }: ToolProps) {
                 </div>
                 <div className="flex gap-2">
                   {rows && <Button size="sm" variant="secondary" onClick={() => download(toCsv(columns, rows.map((r) => columns.map((col) => r[col]))), `${baseName(file!.name)}-page${page + 1}.csv`, "text/csv")}>{t.pageCsv}</Button>}
-                  <Button size="sm" variant="secondary" className="gap-1.5" disabled={!!exporting} onClick={() => exportAll("csv")}><Download size={14} aria-hidden="true" />CSV</Button>
-                  <Button size="sm" variant="secondary" className="gap-1.5" disabled={!!exporting} onClick={() => exportAll("json")}><Download size={14} aria-hidden="true" />JSON</Button>
+                  <Button size="sm" variant="secondary" className="gap-1.5" disabled={!!exporting} onClick={() => exportAll("csv")}><Download size={15} aria-hidden="true" />CSV</Button>
+                  <Button size="sm" variant="secondary" className="gap-1.5" disabled={!!exporting} onClick={() => exportAll("json")}><Download size={15} aria-hidden="true" />JSON</Button>
                 </div>
               </div>
               {big && <p className="text-xs text-semantic-warning">{t.bigExport}</p>}
               {exporting && <Progress value={expPct} label={exporting} />}
               {busy && !rows && <p className="text-sm text-text-secondary">{c.processing}</p>}
               {rows && (
-                <TableBox>
-                  <thead>
-                    <tr>
-                      <th className={`${th} text-end`}>#</th>
-                      {columns.map((col) => <th key={col} className={th}>{col}</th>)}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {rows.map((r, i) => (
-                      <tr key={i}>
-                        <td className={`${td} text-end tabular-nums text-text-muted`}>{(page * per + i + 1).toLocaleString()}</td>
-                        {columns.map((col) => {
-                          const v = r[col];
-                          return <td key={col} className={`${td} max-w-[360px] truncate font-mono text-[12.5px] ${v === null || v === undefined ? "italic text-text-muted" : ""}`} dir="auto">{v === null || v === undefined ? "null" : cell(v)}</td>;
-                        })}
-                      </tr>
-                    ))}
-                  </tbody>
-                </TableBox>
+                <DataTable
+                  dense
+                  maxHeight="32.5rem"
+                  rows={rows}
+                  columns={[
+                    { key: "#", header: "#", numeric: true, className: "text-text-muted", render: (_r, i) => (page * per + i + 1).toLocaleString() },
+                    ...columns.map((col) => ({
+                      key: col,
+                      header: col,
+                      render: (r: Record<string, unknown>) => {
+                        const v = r[col];
+                        return (
+                          <span className={`block max-w-[360px] truncate font-mono text-[13px] ${v === null || v === undefined ? "italic text-text-muted" : ""}`} dir="auto">
+                            {v === null || v === undefined ? "null" : cell(v)}
+                          </span>
+                        );
+                      },
+                    })),
+                  ]}
+                />
               )}
             </div>
           )}
@@ -197,23 +198,20 @@ export default function ParquetViewer({ t, c }: ToolProps) {
             </TableBox>
           )}
           {tab === "cols" && (
-            <TableBox>
-              <thead>
-                <tr><th className={th}>{t.column}</th><th className={th}>{t.type}</th><th className={th}>{t.compression}</th><th className={`${th} text-end`}>{t.compressed}</th><th className={`${th} text-end`}>{t.uncompressed}</th><th className={`${th} text-end`}>{t.nulls}</th></tr>
-              </thead>
-              <tbody>
-                {colStats.map(([k, v]) => (
-                  <tr key={k}>
-                    <td className={`${td} font-mono text-[13px]`} dir="ltr">{k}</td>
-                    <td className={`${td} font-mono text-xs`}>{v.type}</td>
-                    <td className={`${td} text-xs`}>{[...v.codec].join(", ")}</td>
-                    <td className={`${td} whitespace-nowrap text-end tabular-nums`} dir="ltr">{formatBytes(v.comp)}</td>
-                    <td className={`${td} whitespace-nowrap text-end tabular-nums`} dir="ltr">{formatBytes(v.raw)}</td>
-                    <td className={`${td} text-end tabular-nums`}>{v.nulls === null ? "-" : v.nulls.toLocaleString()}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableBox>
+            <DataTable
+              dense
+              maxHeight="32.5rem"
+              rows={colStats.map(([k, v]) => ({ k, ...v }))}
+              rowKey={(r) => r.k}
+              columns={[
+                { key: "k", header: t.column, mono: true },
+                { key: "type", header: t.type, mono: true, className: "text-xs" },
+                { key: "codec", header: t.compression, className: "text-xs", render: (r) => [...r.codec].join(", ") },
+                { key: "comp", header: t.compressed, numeric: true, render: (r) => formatBytes(r.comp) },
+                { key: "raw", header: t.uncompressed, numeric: true, render: (r) => formatBytes(r.raw) },
+                { key: "nulls", header: t.nulls, numeric: true, render: (r) => (r.nulls === null ? "-" : r.nulls.toLocaleString()) },
+              ]}
+            />
           )}
           {tab === "meta" && (
             <KV

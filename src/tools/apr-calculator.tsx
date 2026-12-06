@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { nf, parseNum, plain } from "./_finance/num";
-import { Headline, Num, SplitBar, statFit } from "./_finance/ui";
+import { Headline, Num, SplitBar } from "./_finance/ui";
 import { aprFromLoan } from "./_finance-2/calc";
 import { CurrencySelect, Note, currencySymbol, useCurrency } from "./_finance-2/money";
 
@@ -43,13 +43,13 @@ export default function AprCalculator({ t, c }: ToolProps) {
         <Num label={t.fees} value={fees} onChange={setFees} prefix={sym} hint={t.feesHint} />
         <Num label={t.points} value={points} onChange={setPoints} suffix="%" hint={t.pointsHint} />
         <Field label={t.how} className="col-span-2">
-          <Segmented value={how} onChange={setHow} label={t.how} options={[{ value: "cash", label: t.cash }, { value: "financed", label: t.financed }]} />
+          <Segmented size="field" value={how} onChange={setHow} label={t.how} options={[{ value: "cash", label: t.cash }, { value: "financed", label: t.financed }]} />
         </Field>
       </Controls>
       {r ? (
         <>
           <Headline label={t.apr} value={`${nf(r.apr * 100, 3)}%`} sub={fmt(t.aprSub, { r: nf(r.i * 100, 3), d: nf((r.apr - r.i) * 100, 3) })} copy={plain(r.apr * 100, 8)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.payment} value={cur.m(r.payment)} hint={fmt(t.paymentHint, { n: r.n })} />
             <Stat label={t.financeCharge} value={cur.m(r.financeCharge)} hint={t.financeChargeHint} />
             <Stat label={t.amountFinanced} value={cur.m(r.received)} hint={t.amountFinancedHint} />

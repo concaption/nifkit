@@ -3,7 +3,7 @@ import { MonthPicker } from "@/components/ui/DatePicker";
 import { useMemo, useState } from "react";
 import { Check, Controls, Field, Panel, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { money, nf, parseNum, plain, toCsv } from "./_finance/num";
-import { Chips, DataTable, Headline, Num, SplitBar, StackedBars, statFit } from "./_finance/ui";
+import { Chips, DataTable, Headline, Num, SplitBar, StackedBars } from "./_finance/ui";
 
 type Row = { n: number; interest: number; principal: number; balance: number };
 
@@ -99,7 +99,7 @@ export default function AutoLoanCalculator({ t, c }: ToolProps) {
       ) : r ? (
         <>
           <Headline label={t.monthly} value={money(r.pay + r.ex)} sub={fmt(t.monthlySub, { n: r.rows.length, d: label(r.rows.length) })} copy={plain(r.pay + r.ex)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.loanAmount} value={money(r.loan)} />
             <Stat label={t.totalInterest} value={money(r.interest)} />
             <Stat label={t.salesTax} value={money(r.salesTax)} />

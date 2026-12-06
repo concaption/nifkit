@@ -1,8 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
-import { AlertCircle, CheckCircle, Wand2, Warning } from "@/components/icons";
+import { CheckCircle, Wand2, Warning } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
-import { Check, PaneHeader, Panel, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, EmptyState, ErrorText, PaneHeader, Panel, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
 import { byteSize, errorSnippet, jsonStats, jsonType, repairJson, validateJson } from "./_data/json";
 import { ClearOrExample, DropTextarea, OpenFileButton, useDeferredText } from "./_data/ui";
 
@@ -59,33 +59,33 @@ export default function JsonValidator({ t, c }: ToolProps) {
           </div>
         </div>
         <div className="min-w-0 space-y-4" aria-live="polite">
-          {!res && <Panel className="text-sm text-text-tertiary">{t.empty}</Panel>}
+          {!res && <EmptyState compact title={t.empty} />}
           {err && (
-            <Panel className="space-y-3 border-semantic-error/40">
-              <div className="flex items-start gap-2 text-semantic-error">
-                <AlertCircle size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
-                <div>
-                  <p className="font-semibold">{t.invalid}</p>
-                  <p className="text-sm text-text-secondary">{t[err.code] ?? err.code}</p>
+            <ErrorText
+              variant="panel"
+              title={t.invalid}
+              msg={
+                <div className="space-y-3">
+                  <p>{t[err.code] ?? err.code}</p>
+                  <p className="text-text-secondary">
+                    {fmt(t.position, { line: err.line, col: err.col })}{" "}
+                    <button type="button" className="rounded-sm font-medium text-brand-primary hover:underline focus-visible:shadow-focus focus-visible:outline-none" onClick={() => jump(err.line, err.col)}>
+                      {t.jump}
+                    </button>
+                  </p>
+                  <pre dir="ltr" className="overflow-auto rounded-lg bg-surface-card p-3 font-mono text-xs leading-5 text-text-primary">{errorSnippet(s, err.line, err.col)}</pre>
+                  {repaired && (
+                    <div className="space-y-1.5 border-t border-semantic-error/25 pt-3">
+                      <Button type="button" variant="primary" size="sm" className="gap-1.5" onClick={() => setText(JSON.stringify(JSON.parse(repaired), null, 2))}>
+                        <Wand2 size={15} aria-hidden="true" />
+                        {t.autoFix}
+                      </Button>
+                      <p className="text-xs text-text-tertiary">{t.autoFixHint}</p>
+                    </div>
+                  )}
                 </div>
-              </div>
-              <p className="text-sm text-text-secondary">
-                {fmt(t.position, { line: err.line, col: err.col })}{" "}
-                <button type="button" className="font-medium text-brand-primary hover:underline" onClick={() => jump(err.line, err.col)}>
-                  {t.jump}
-                </button>
-              </p>
-              <pre dir="ltr" className="overflow-auto rounded-lg bg-surface-section p-3 font-mono text-xs leading-5 text-text-primary">{errorSnippet(s, err.line, err.col)}</pre>
-              {repaired && (
-                <div className="space-y-1.5 border-t border-border pt-3">
-                  <Button type="button" variant="primary" size="sm" className="gap-1.5" onClick={() => setText(JSON.stringify(JSON.parse(repaired), null, 2))}>
-                    <Wand2 size={15} aria-hidden="true" />
-                    {t.autoFix}
-                  </Button>
-                  <p className="text-xs text-text-tertiary">{t.autoFixHint}</p>
-                </div>
-              )}
-            </Panel>
+              }
+            />
           )}
           {res && !err && (
             <Panel className="space-y-3">
@@ -116,7 +116,7 @@ export default function JsonValidator({ t, c }: ToolProps) {
                     <code dir="ltr" className="truncate font-mono text-xs text-text-primary">
                       {d.path}
                     </code>
-                    <button type="button" className="shrink-0 text-xs text-brand-primary hover:underline" onClick={() => jump(d.line, d.col)}>
+                    <button type="button" className="shrink-0 rounded-sm text-xs text-brand-primary hover:underline focus-visible:shadow-focus focus-visible:outline-none" onClick={() => jump(d.line, d.col)}>
                       {fmt(t.lineShort, { line: d.line })}
                     </button>
                   </li>

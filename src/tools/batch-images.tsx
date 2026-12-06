@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
-import { Check, ErrorText, Field, MoreOptions, Panel, Stat, Stats, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, ColorField, ErrorText, Field, MoreOptions, Panel, Stat, Stats, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
 import { buildZip } from "./_files/archive";
 import { dirOf, tick, type Entry } from "./_files/entries";
 import { FolderDrop, Progress, TableBox, td } from "./_files/ui";
@@ -207,9 +207,7 @@ export default function BatchImages({ t, c }: ToolProps) {
         </div>
         <MoreOptions c={c}>
           {(format === "image/jpeg" || (format === "keep" && items.some((e) => e.file.type === "image/jpeg"))) && (
-            <Field label={t.background}>
-              <input type="color" className="color-input" value={bg} onChange={(e) => setBg(e.target.value)} aria-label={t.background} />
-            </Field>
+            <ColorField label={t.background} value={bg} onChange={setBg} />
           )}
           <Field label={t.prefix} className="w-40">
             <Input value={prefix} onChange={(e) => setPrefix(e.target.value)} aria-label={t.prefix} dir="auto" />

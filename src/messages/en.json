@@ -952,7 +952,7 @@
     },
     "footerPopular": "Popular tools",
     "footerOpenSource": "Open source (MIT)",
-    "footerOpenSourceTip": "Nifkit is open source under the MIT licence. See the code on GitHub.",
+    "footerOpenSourceTip": "Every Nifkit tool is open source under the MIT licence. Read the code on GitHub.",
     "cmdRefine": "Narrow down",
     "cmdSearchTagged": "Search tools tagged {tags}...",
     "cmdRemoveTag": "Remove tag {name}",
@@ -1107,7 +1107,11 @@
       "starry-mountains": "Starry mountains",
       "clouds": "Clouds",
       "moon-sea": "Moon over the sea"
-    }
+    },
+    "perkOpenSource": "Open source",
+    "toolSourceLink": "Read this tool's code on GitHub",
+    "toolSourceTip": "Every Nifkit tool is open source (MIT). Read exactly what runs in your browser.",
+    "footerGithub": "Open source on GitHub"
   },
   "common": {
     "input": "Input",

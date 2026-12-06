@@ -122,7 +122,7 @@ export default function LogRedactor({ t, c }: ToolProps) {
                 <pre dir="ltr" className="whitespace-pre-wrap break-words font-mono text-[12px] text-text-primary">
                   {preview.map((p, i) =>
                     p.rule ? (
-                      <mark key={i} title={t[`rule_${p.rule}`]} className="rounded bg-semantic-warning-muted px-0.5 text-text-primary">
+                      <mark key={i} title={t[`rule_${p.rule}`]} className="rounded-sm bg-semantic-warning-muted px-0.5 text-text-primary">
                         {p.s}
                       </mark>
                     ) : (

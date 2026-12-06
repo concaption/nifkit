@@ -2,27 +2,28 @@
 // Small UI pieces shared by the files-2 pack.
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { KeyValue, ProgressBar } from "../kit";
 
-export const th = "sticky top-0 z-[1] bg-surface-section px-3 py-2 text-start text-xs font-medium text-text-secondary whitespace-nowrap";
+export const th = "sticky top-0 z-[1] bg-surface-section px-3 py-1.5 text-start text-[13px] font-medium text-text-secondary whitespace-nowrap";
 export const td = "px-3 py-1.5 align-top text-text-primary";
 
-/** Scrollable table wrapper with a sticky header row. */
+/**
+ * Scrollable table frame with a sticky header row, styled like the kit DataTable (card frame, `bg-surface-section`
+ * header, dense rows). Used by the pack's tables whose rows are interactive or paged; read-only lists use DataTable.
+ */
 export function TableBox({ children, className, maxH = "max-h-[520px]" }: { children: ReactNode; className?: string; maxH?: string }) {
   return (
-    <div className={cn("overflow-auto rounded-xl border border-border bg-surface-card", maxH, className)}>
+    <div className={cn("overflow-auto overscroll-x-contain rounded-2xl border border-border bg-surface-card shadow-card", maxH, className)}>
       <table className="w-full border-collapse text-sm [&_tbody_tr]:border-t [&_tbody_tr]:border-border [&_tbody_tr:hover]:bg-surface-section/60">{children}</table>
     </div>
   );
 }
 
-/** Thin progress bar with a label. */
+/** Progress on a 0..100 scale with a label (the kit ProgressBar). */
 export function Progress({ value, label }: { value: number; label?: string }) {
   return (
-    <div className="space-y-1" aria-live="polite">
-      {label && <p className="truncate text-xs text-text-secondary">{label}</p>}
-      <div className="h-2 overflow-hidden rounded-full bg-surface-section" role="progressbar" aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100}>
-        <div className="h-full rounded-full bg-brand-primary transition-[width] duration-200" style={{ width: `${Math.max(2, Math.min(100, value))}%` }} />
-      </div>
+    <div aria-live="polite">
+      <ProgressBar value={Math.max(2, Math.min(100, value))} max={100} label={label} />
     </div>
   );
 }
@@ -40,18 +41,9 @@ export function FileLine({ name, size, extra }: { name: string; size: string; ex
   );
 }
 
-/** Key/value list. */
+/** Key/value list in its own card (the kit KeyValue, two-column grid). */
 export function KV({ rows }: { rows: [ReactNode, ReactNode][] }) {
-  return (
-    <dl className="divide-y divide-border rounded-xl border border-border text-sm">
-      {rows.map(([k, v], i) => (
-        <div key={i} className="flex gap-3 px-3 py-2">
-          <dt className="w-40 shrink-0 text-text-tertiary">{k}</dt>
-          <dd className="min-w-0 flex-1 break-words text-text-primary">{v}</dd>
-        </div>
-      ))}
-    </dl>
-  );
+  return <KeyValue items={rows} layout="grid" framed />;
 }
 
 /** Rows -> CSV text. */

@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
-import { Check, Panel, PaneHeader, download, fmt, type ToolProps } from "./kit";
+import { Check, EmptyState, Panel, PaneHeader, download, fmt, type ToolProps } from "./kit";
 import { inferType, isMissing, toNumber } from "./_data/csv";
 import { Chart, exportSvg, fmtNum, svgToPng, type ChartData } from "./_data/chart";
 import { SAMPLE_SALES } from "./_data/sample-csv";
@@ -264,7 +264,7 @@ export default function CsvChart({ t, c }: ToolProps) {
             PNG
           </Button>
         </PaneHeader>
-        {data ? <Chart data={data} title={chartTitle} svgRef={svgRef} emptyText={t.nothing} otherLabel={t.other} /> : <p className="py-16 text-center text-sm text-text-tertiary">{t.nothing}</p>}
+        {data ? <Chart data={data} title={chartTitle} svgRef={svgRef} emptyText={t.nothing} otherLabel={t.other} /> : <EmptyState bare title={t.nothing} className="py-16" />}
         <Check label={t.showTable} v={showTable} set={setShowTable} />
         {showTable && table.headers.length > 0 && <DataTable headers={table.headers} rows={table.rows} t={t} rowNumbers={false} max={500} />}
       </Panel>

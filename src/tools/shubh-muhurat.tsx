@@ -111,7 +111,7 @@ export default function ShubhMuhurat({ t }: ToolProps) {
             </ul>
           </section>
         ))}
-        <p className="rounded-md border border-border bg-surface-section px-3 py-2 text-sm text-text-secondary">{t.muhuratNote}</p>
+        <p className="subpanel text-sm text-text-secondary">{t.muhuratNote}</p>
         <MethodNote t={t} s={s} />
       </div>
       <MethodSettings t={t} s={s} set={h.set} reset={h.reset} changed={h.changed} months={false} ayanamsa={false} />

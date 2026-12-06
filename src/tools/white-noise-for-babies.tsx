@@ -10,7 +10,7 @@ export default function WhiteNoiseForBabies({ t }: ToolProps) {
         <Info size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand-primary" />
         <div className="space-y-1">
           <h2 className="text-[14px] font-semibold text-text-primary">{t.safeTitle}</h2>
-          <p className="text-[13.5px] leading-6 text-text-secondary">{t.safe}</p>
+          <p className="text-[13px] leading-6 text-text-secondary">{t.safe}</p>
         </div>
       </div>
     </UseCase>

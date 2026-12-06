@@ -3,7 +3,7 @@ import { useState } from "react";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
-import { Check, Controls, type ToolProps } from "./kit";
+import { Check, Controls, ErrorText, type ToolProps } from "./kit";
 import { CodeOut } from "./_design/ui";
 import { fluid } from "./_design/c-clamp";
 import { DataTable, num } from "./_design/c-ui";
@@ -58,7 +58,7 @@ export default function ResponsiveFontCalculator({ t, c }: ToolProps) {
         <NumberField label={t.lhBody} value={lhBody} onChange={(v) => setLhBody(v ?? 1.6)} min={0.8} max={3} step={0.05} className="w-36" />
         {scaleOn && <NumberField label={t.lhHead} value={lhHead} onChange={(v) => setLhHead(v ?? 1.15)} min={0.8} max={3} step={0.05} className="w-36" />}
       </Controls>
-      {vwMin >= vwMax && <p role="alert" className="text-sm text-semantic-error">{t.vwError}</p>}
+      {vwMin >= vwMax && <ErrorText msg={t.vwError} className="mt-0" />}
       <div className="panel space-y-3">
         <Slider label={t.viewport} value={vw} onChange={setVw} min={320} max={1920} showValue formatValue={(v) => `${v}px`} thumbLabel={t.viewport} />
         <input className="field" dir="auto" aria-label={t.sampleLabel} value={text} onChange={(e) => setText(e.target.value)} />

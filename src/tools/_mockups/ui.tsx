@@ -3,35 +3,12 @@
 import { useId, useState } from "react";
 import { Slider } from "@/components/ui/Slider";
 import { cn } from "@/lib/utils";
-import { Check } from "../kit";
+import { Check, ChipGroup } from "../kit";
 import type { Backdrop } from "./canvas";
 
-/** Preset pills (radio group) that wrap on small screens. */
+/** Preset chips (kit ChipGroup, a radio group) that wrap on small screens. */
 export function Chips<T extends string>({ label, value, options, onChange, className }: { label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; className?: string }) {
-  return (
-    <div className={cn("w-full min-w-0", className)}>
-      <span className="label" aria-hidden="true">
-        {label}
-      </span>
-      <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-1.5">
-        {options.map((o) => (
-          <button
-            key={o.value}
-            type="button"
-            role="radio"
-            aria-checked={o.value === value}
-            onClick={() => onChange(o.value)}
-            className={cn(
-              "min-h-8 rounded-lg border px-2.5 text-[13px] font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none",
-              o.value === value ? "border-brand-primary bg-brand-primary-light text-text-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover hover:text-text-primary",
-            )}
-          >
-            {o.label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
+  return <ChipGroup label={label} showLabel value={value} onChange={onChange} options={options} className={cn("w-full", className)} />;
 }
 
 /** Colour dots plus a custom picker. `css` can be a gradient for the dot. */

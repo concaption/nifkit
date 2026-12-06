@@ -172,7 +172,7 @@ export default function NitnemTracker({ t, c }: ToolProps) {
                 key={d}
                 role="listitem"
                 title={`${dateLabel(d, lang, "medium")}: ${num(n, lang)}/${num(enabled.length, lang)}`}
-                className={cn("flex h-9 flex-col items-center justify-center rounded-md text-[11px]", full ? "bg-semantic-success text-white" : n ? "bg-semantic-success/25 text-text-primary" : "bg-surface-section text-text-tertiary", d === day && "ring-2 ring-brand-primary")}
+                className={cn("flex h-9 flex-col items-center justify-center rounded-md text-[11px]", full ? "bg-semantic-success text-semantic-success-foreground" : n ? "bg-semantic-success/25 text-text-primary" : "bg-surface-section text-text-tertiary", d === day && "ring-2 ring-brand-primary")}
               >
                 <span>{weekdayName(d, lang, "narrow")}</span>
                 <span>{num(Number(isoDay(d).slice(8)), lang)}</span>

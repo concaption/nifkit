@@ -1,8 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Check, Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Check, Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { money, parseNum, toCsv } from "./_finance/num";
-import { DataTable, Headline, LineChart, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, LineChart, Num } from "./_finance/ui";
 import { studentLoan, type LoanInput, type Plan } from "./_life-sc/loan";
 import { monthLabel } from "./_life-sc/store";
 
@@ -51,7 +51,7 @@ export default function StudentLoanCalculator({ t, c }: ToolProps) {
           <Check label={t.capitalize} v={capitalize} set={setCapitalize} disabled={subsidized} />
         </div>
         <Field label={t.plan} className="basis-full">
-          <Segmented value={plan} onChange={setPlan} label={t.plan} options={PLANS.map((p) => ({ value: p, label: t[p] }))} />
+          <Segmented size="field" value={plan} onChange={setPlan} label={t.plan} options={PLANS.map((p) => ({ value: p, label: t[p] }))} />
         </Field>
         {plan === "custom" && <Num label={t.years} value={years} onChange={setYears} className="w-full sm:w-36" />}
         <p className="basis-full text-xs text-text-tertiary">{t[`${plan}Hint`]}</p>
@@ -59,9 +59,7 @@ export default function StudentLoanCalculator({ t, c }: ToolProps) {
       {!res ? (
         <p className="text-sm text-text-tertiary">{t.enterValues}</p>
       ) : res.never ? (
-        <p role="alert" className="text-sm text-semantic-error">
-          {t.never}
-        </p>
+        <ErrorText variant="panel" msg={t.never} />
       ) : (
         <>
           <Headline
@@ -71,7 +69,7 @@ export default function StudentLoanCalculator({ t, c }: ToolProps) {
             copy={res.first.toFixed(2)}
             c={c}
           />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.totalInterest} value={money(res.totalInterest)} />
             <Stat label={t.totalPaid} value={money(res.totalPaid)} />
             <Stat label={t.graceInterest} value={money(res.graceInterest)} hint={capitalize && !subsidized ? fmt(t.capitalized, { b: money(res.start) }) : t.notCapitalized} />

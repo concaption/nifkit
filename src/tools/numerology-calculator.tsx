@@ -46,7 +46,7 @@ export default function NumerologyCalculator({ t, c }: ToolProps) {
             {x.value !== null && <p className="text-sm text-text-primary">{t[`n${x.value}`]}</p>}
             <p className="text-xs text-text-tertiary">{t[`${x.key}Hint`]}</p>
             {x.working && (
-              <p className="overflow-x-auto font-mono text-[11.5px] text-text-tertiary" dir="ltr">
+              <p className="overflow-x-auto font-mono text-xs text-text-tertiary" dir="ltr">
                 {x.working}
               </p>
             )}

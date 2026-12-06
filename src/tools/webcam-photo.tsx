@@ -214,7 +214,7 @@ export default function WebcamPhoto({ t, c }: ToolProps) {
           </div>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {shots.map((s) => (
-              <li key={s.id} className="rounded-2xl border border-border bg-surface-card p-2 shadow-xs">
+              <li key={s.id} className="panel p-2">
                 <img src={s.url} alt="" className="aspect-video w-full rounded-lg object-cover" />
                 <div className="mt-2 flex items-center justify-between gap-1 text-xs text-text-secondary tabular-nums">
                   <span dir="ltr">

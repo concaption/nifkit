@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Controls, Panel, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, ErrorText, Panel, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { nf, parseNum, plain } from "./_utilities/num";
 import { gcd } from "./_utilities/int";
 import { Headline, ModeSwitch, Num } from "./_utilities/ui";
@@ -56,7 +56,7 @@ export default function RatioCalculator({ t, c }: ToolProps) {
       // a/b = c/d
       const x = i === 0 ? (cc * b) / d : i === 1 ? (a * d) / cc : i === 2 ? (a * d) / b : (b * cc) / a;
       const names = ["A", "B", "C", "D"];
-      body = Number.isFinite(x) ? <Headline label={fmt(t.solved, { x: names[i] })} value={nf(x, 8)} copy={plain(x)} c={c} /> : <p className="text-sm text-semantic-error">{t.divZero}</p>;
+      body = Number.isFinite(x) ? <Headline label={fmt(t.solved, { x: names[i] })} value={nf(x, 8)} copy={plain(x)} c={c} /> : <ErrorText variant="panel" msg={t.divZero} />;
     } else body = <p className="text-sm text-text-tertiary">{t.leaveOneBlank}</p>;
   } else {
     const xs = parseTerms(split);

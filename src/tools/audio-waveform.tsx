@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { Download } from "@/components/icons";
-import { Check, MoreOptions, Segmented, baseName, download, type ToolProps } from "./kit";
+import { baseName, Check, ColorField, download, MoreOptions, Segmented, type ToolProps } from "./kit";
 import { AudioSource, Swatches, useAudioFile } from "./_media/ui";
 import { toMono, type Pcm } from "./_media/audio";
 
@@ -154,17 +154,11 @@ export default function AudioWaveform({ t, c }: ToolProps) {
             )}
             <Check label={t.gradient} v={gradient} set={setGradient} />
             {gradient && (
-              <label className="label">
-                {t.color2}
-                <input type="color" className="color-input mt-1.5 block" value={color2} onChange={(e) => setColor2(e.target.value)} aria-label={t.color2} />
-              </label>
+              <ColorField label={t.color2} value={color2} onChange={setColor2} hideHex />
             )}
             <Check label={t.transparent} v={transparent} set={setTransparent} />
             {!transparent && (
-              <label className="label">
-                {t.background}
-                <input type="color" className="color-input mt-1.5 block" value={bg} onChange={(e) => setBg(e.target.value)} aria-label={t.background} />
-              </label>
+              <ColorField label={t.background} value={bg} onChange={setBg} hideHex />
             )}
             {a.pcm.ch.length > 1 && <Check label={t.split} v={split} set={setSplit} />}
             <Check label={t.normalize} v={normalize} set={setNormalize} />

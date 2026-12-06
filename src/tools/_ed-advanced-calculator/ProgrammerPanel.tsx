@@ -171,7 +171,7 @@ export function ProgrammerPanel() {
     const bad = editing && parseIn(edit.text, base) === null;
     return (
       <label key={which + base} className="grid grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-2">
-        <span className="font-mono text-[12px] font-semibold text-text-tertiary">{name}</span>
+        <span className="font-mono text-xs font-semibold text-text-tertiary">{name}</span>
         <input
           value={text}
           onFocus={() => setEdit({ which, base, text: show(v, base, bits, st.signed).replace(/ /g, "") })}
@@ -207,7 +207,7 @@ export function ProgrammerPanel() {
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         {(["a", "b"] as const).map((w) => (
-          <section key={w} className="space-y-2 rounded-xl border border-border bg-surface-card p-3">
+          <section key={w} className="panel space-y-2">
             <div className="flex items-center justify-between">
               <h3 className="text-[14px] font-semibold text-text-primary">{w === "a" ? t.operandA : t.operandB}</h3>
               <div className="flex gap-1">
@@ -229,7 +229,7 @@ export function ProgrammerPanel() {
         ))}
       </div>
       <div>
-        <p className="mb-1.5 text-[12px] text-text-tertiary">{t.progOpsHint}</p>
+        <p className="mb-1.5 text-xs text-text-tertiary">{t.progOpsHint}</p>
         <div className="grid grid-cols-6 gap-1 sm:grid-cols-9">
           {OPS.map((o) => (
             <Button key={o.op} size="sm" variant="secondary" onClick={() => apply(o.op)} title={t["pop_" + o.op]} aria-label={t["pop_" + o.op]} className="font-mono">
@@ -238,7 +238,7 @@ export function ProgrammerPanel() {
           ))}
         </div>
       </div>
-      <section className="rounded-xl border border-border bg-surface-card p-3">
+      <section className="panel">
         <h3 className="mb-2 text-[13px] font-semibold text-text-secondary">{t.bitGrid}</h3>
         <BitGrid value={A} bits={bits} onToggle={(i) => setVal("a", A ^ (1n << BigInt(i)))} />
       </section>
@@ -270,7 +270,7 @@ function BitGrid({ value, bits, onToggle }: { value: bigint; bits: number; onTog
                         aria-pressed={on}
                         aria-label={fmt(t.bitLabel, { n: i })}
                         className={cn(
-                          "h-8 w-6 rounded font-mono text-[13px] transition-colors focus-visible:shadow-focus focus-visible:outline-none sm:w-7",
+                          "h-8 w-6 rounded-sm font-mono text-[13px] transition-colors focus-visible:shadow-focus focus-visible:outline-none sm:w-7",
                           on ? "bg-brand-primary text-brand-on-primary" : "bg-surface-section text-text-tertiary hover:text-text-primary",
                         )}
                       >
@@ -279,7 +279,7 @@ function BitGrid({ value, bits, onToggle }: { value: bigint; bits: number; onTog
                     );
                   })}
                 </div>
-                <span className="font-mono text-[10px] text-text-muted">{group[group.length - 1]}</span>
+                <span className="font-mono text-[11px] text-text-muted">{group[group.length - 1]}</span>
               </div>
             );
           })}

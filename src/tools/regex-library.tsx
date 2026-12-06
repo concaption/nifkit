@@ -3,7 +3,7 @@ import { useMemo, useRef, useState } from "react";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
-import { CopyButton, ErrorText, PaneHeader, Segmented, fmt, type ToolProps } from "./kit";
+import { Chip, CopyButton, ErrorText, fmt, PaneHeader, Segmented, type ToolProps } from "./kit";
 import { Highlight } from "./_developer/Highlight";
 import { PATTERNS, type Pat } from "./_developer/patterns";
 import { CopyIcon } from "./_developer/ui";
@@ -61,18 +61,9 @@ export default function RegexLibrary({ t, c }: ToolProps) {
         <SearchInput value={q} onChange={setQ} placeholder={t.search} ariaLabel={t.search} />
         <div className="flex flex-wrap gap-1.5">
           {CATS.map((k) => (
-            <button
-              key={k}
-              type="button"
-              onClick={() => setCat(k)}
-              aria-pressed={cat === k}
-              className={cn(
-                "min-h-9 rounded-full border px-3 py-1 text-sm transition-colors",
-                cat === k ? "border-brand-primary bg-brand-primary-light text-text-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover",
-              )}
-            >
+            <Chip key={k} active={cat === k} onClick={() => setCat(k)}>
               {t[`cat_${k}`]}
-            </button>
+            </Chip>
           ))}
         </div>
       </div>

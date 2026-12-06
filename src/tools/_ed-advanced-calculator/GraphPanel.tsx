@@ -8,7 +8,7 @@ import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { cn } from "@/lib/utils";
-import { Check, download, fmt } from "../kit";
+import { Disclosure, Check, download, fmt, ErrorText } from "../kit";
 import { useCalc } from "./ctx";
 import { explain } from "./errors";
 import { fmtNum } from "./format";
@@ -352,7 +352,7 @@ export function GraphPanel() {
                     <NumberField value={fn.tMax} onChange={(v) => upd(fn.id, { tMax: v ?? 6.2832 })} label={fn.kind === "polar" ? "θ max" : "t max"} step={0.1} />
                   </div>
                 )}
-                {c?.error && <p className="text-[12px] text-semantic-error">{c.error}</p>}
+                <ErrorText msg={c?.error} className="mt-0 text-xs" />
               </li>
             );
           })}
@@ -370,7 +370,7 @@ export function GraphPanel() {
         </div>
         {usedParams.length > 0 && (
           <div className="space-y-3 border-t border-border p-2.5">
-            <p className="text-[12px] font-semibold text-text-secondary">{t.sliders}</p>
+            <p className="text-xs font-semibold text-text-secondary">{t.sliders}</p>
             {usedParams.map((k) => {
               const p = st.params[k];
               const setP = (patch: Partial<Param>) => setSt((s) => ({ ...s, params: { ...s.params, [k]: { ...s.params[k], ...patch } } }));
@@ -428,9 +428,8 @@ export function GraphPanel() {
           />
         </div>
         {st.showPoints && pts.length > 0 && (
-          <details className="border-t border-border text-[12px]">
-            <summary className="cursor-pointer px-3 py-1.5 text-text-secondary">{fmt(t.keyPointsCount, { n: pts.length })}</summary>
-            <ul className="max-h-32 overflow-y-auto px-3 pb-2 font-mono" dir="ltr">
+          <Disclosure variant="plain" summary={fmt(t.keyPointsCount, { n: pts.length })} className="border-t border-border px-3 [&>summary]:text-xs" bodyClassName="pt-0 pb-2 text-xs">
+            <ul className="max-h-32 overflow-y-auto font-mono" dir="ltr">
               {pts.map((p, i) => (
                 <li key={i} className="flex items-center gap-2">
                   <span className="inline-block h-2 w-2 rounded-full" style={{ background: p.color }} />
@@ -441,7 +440,7 @@ export function GraphPanel() {
                 </li>
               ))}
             </ul>
-          </details>
+          </Disclosure>
         )}
       </div>
     </div>
@@ -451,7 +450,7 @@ export function GraphPanel() {
 function FnInput({ prefix, value, onChange, label }: { prefix: string; value: string; onChange: (v: string) => void; label: string }) {
   return (
     <label className="flex items-center gap-1.5 rounded-lg border border-border bg-surface-card px-2 focus-within:border-brand-primary focus-within:shadow-focus" dir="ltr">
-      <span className="shrink-0 font-mono text-[12px] text-text-tertiary">{prefix}</span>
+      <span className="shrink-0 font-mono text-xs text-text-tertiary">{prefix}</span>
       <input value={value} onChange={(e) => onChange(e.target.value)} aria-label={label} spellCheck={false} autoComplete="off" autoCapitalize="off" className="h-8 min-w-0 flex-1 bg-transparent font-mono text-[13px] text-text-primary outline-none" />
     </label>
   );

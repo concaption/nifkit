@@ -45,7 +45,7 @@ export default function RedFlagGreenFlag({ t, c }: ToolProps) {
     const share = fmt(t.shareText, { p: t[PROFILES[res.p]], r: res.reds, g: res.greens });
     return (
       <div className="space-y-4">
-        <div aria-live="polite" className="rounded-2xl border border-brand-primary/30 bg-brand-primary-light/40 px-5 py-10 text-center shadow-xs">
+        <div aria-live="polite" className="panel border-brand-primary/30 bg-brand-primary-light/40 px-5 py-10 text-center">
           <div className="text-xs font-semibold uppercase tracking-wide text-text-secondary">{t.profile}</div>
           <div className="mt-2 text-3xl font-bold text-text-primary">{t[PROFILES[res.p]]}</div>
           <p className="mx-auto mt-2 max-w-lg text-sm text-text-secondary">{t[`${PROFILES[res.p]}d`]}</p>
@@ -91,12 +91,12 @@ export default function RedFlagGreenFlag({ t, c }: ToolProps) {
               if (blob) await shareOrDownload(blob, "red-flag-profile.png", share, (b, f) => download(b, f));
             }}
           >
-            <ImageIcon size={16} aria-hidden="true" />
+            <ImageIcon size={15} aria-hidden="true" />
             {t.image}
           </Button>
           <CopyButton text={share} c={c} size="md" />
           <Button variant="ghost" className="gap-1.5" onClick={() => setAns([])}>
-            <RotateCcw size={16} aria-hidden="true" />
+            <RotateCcw size={15} aria-hidden="true" />
             {t.restart}
           </Button>
         </div>
@@ -108,7 +108,7 @@ export default function RedFlagGreenFlag({ t, c }: ToolProps) {
   return (
     <div className="space-y-4">
       <Progress done={i} total={items.length} label={t.progress} />
-      <div {...swipe} aria-live="polite" className="touch-pan-y select-none rounded-2xl border border-border bg-surface-card px-5 py-12 text-center shadow-card sm:px-10">
+      <div {...swipe} aria-live="polite" className="touch-pan-y select-none panel px-5 py-12 text-center sm:px-10">
         <div className="mb-3 text-xs font-semibold uppercase tracking-wide text-text-tertiary">{t.theyDo}</div>
         <div className="text-balance text-2xl font-semibold leading-9 text-text-primary" dir="auto">
           {cur?.text}
@@ -131,7 +131,7 @@ export default function RedFlagGreenFlag({ t, c }: ToolProps) {
       <div className="flex items-center justify-between gap-2 text-xs text-text-tertiary">
         <span>{t.hint}</span>
         <Button size="sm" variant="ghost" className="gap-1.5" disabled={!i} onClick={() => setAns((a) => a.slice(0, -1))}>
-          <Undo2 size={14} aria-hidden="true" />
+          <Undo2 size={15} aria-hidden="true" />
           {t.undo}
         </Button>
       </div>

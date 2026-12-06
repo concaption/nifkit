@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Undo2 } from "@/components/icons";
-import { CopyButton, Panel, PaneHeader, Segmented, fmt, type ToolProps } from "./kit";
+import { CopyButton, ErrorText, fmt, PaneHeader, Panel, Segmented, type ToolProps } from "./kit";
 import { classify, loadTemplates, type Stroke, type Template } from "./_latex/classifier";
 import { CATS, SYMBOLS, searchSymbols, type Cat } from "./_latex/symbols";
 import { MathSpan, useKatex } from "./_latex/ui";
@@ -117,7 +117,7 @@ export default function LatexSymbolFinder({ t, c }: ToolProps) {
               {fmt(t.preparing, { pct: Math.round(progress * 100) })}
             </p>
           )}
-          {loadErr && <p className="text-sm text-semantic-error">{t.loadError}</p>}
+          {loadErr && <ErrorText msg={t.loadError} className="mt-0" />}
           <ul className="grid gap-2" aria-live="polite">
             {results.map(({ t: tp }, i) => (
               <li key={tp.ch} className="flex items-center gap-3 rounded-xl border border-border bg-surface-card p-2">

@@ -166,7 +166,7 @@ export default function ProtobufToJson({ t, c }: ToolProps) {
             )}
           </PaneHeader>
           {file ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-section p-4">
+            <div className="subpanel flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium text-text-primary" dir="auto">
                   {file.name}

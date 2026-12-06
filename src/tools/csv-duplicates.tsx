@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Check, DownloadButton, Panel, PaneHeader, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Check, DownloadButton, EmptyState, Panel, PaneHeader, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { delimExt, tableToCsv, type Table } from "./_data/csv";
 import { CsvResult } from "./_data/CsvResult";
 import { SAMPLE_PEOPLE } from "./_data/sample-csv";
@@ -117,7 +117,7 @@ export default function CsvDuplicates({ t, c }: ToolProps) {
                   variant="primary"
                 />
               </PaneHeader>
-              {res.groups ? <DataTable headers={res.groupTable.headers} rows={res.groupTable.rows} t={t} rowNumbers={false} /> : <p className="text-sm text-text-tertiary">{t.noDupes}</p>}
+              {res.groups ? <DataTable headers={res.groupTable.headers} rows={res.groupTable.rows} t={t} rowNumbers={false} /> : <EmptyState compact title={t.noDupes} />}
             </div>
           ) : view === "deduped" ? (
             <CsvResult table={res.deduped} t={t} c={c} delim={csv.eff} fileBase={csv.fileName} suffix="-deduped" label={fmt(t.dedupedTitle, { count: res.deduped.rows.length })} />

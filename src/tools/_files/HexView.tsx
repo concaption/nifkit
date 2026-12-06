@@ -50,8 +50,8 @@ export function HexView({ file, labels, rows = 32 }: { file: Blob; labels: { pre
           onBlur={() => jump && go(jump)}
         />
       </div>
-      <div className="overflow-auto rounded-xl border border-border bg-surface-section p-3" dir="ltr">
-        <pre className="font-mono text-[12px] leading-5 text-text-primary">
+      <div className="overflow-auto subpanel" dir="ltr">
+        <pre className="font-mono text-xs leading-5 text-text-primary">
           {lines.map((l) => (
             <div key={l.off} className="whitespace-pre">
               <span className="text-text-tertiary">{l.off}</span>

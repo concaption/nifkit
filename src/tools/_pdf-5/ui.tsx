@@ -66,19 +66,8 @@ export function RangeField({ r, t, total, label, className }: { r: ReturnType<ty
   );
 }
 
-export function ColorField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
-  return (
-    <label className="flex flex-col">
-      <span className="label">{label}</span>
-      <span className="flex items-center gap-2">
-        <input type="color" className="color-input" value={value} onChange={(e) => onChange(e.target.value)} aria-label={label} />
-        <span className="font-mono text-sm text-text-secondary" dir="ltr">
-          {value}
-        </span>
-      </span>
-    </label>
-  );
-}
+/** Colour row for the pack: the kit ColorField (42 px swatch + hex box). Kept as a re-export so call sites stay the same. */
+export { ColorField } from "../kit";
 
 export function Note({ children, tone = "muted" }: { children: ReactNode; tone?: "muted" | "warning" }) {
   return <p className={cn("text-sm", tone === "warning" ? "text-semantic-warning" : "text-text-secondary")}>{children}</p>;

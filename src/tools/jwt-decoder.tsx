@@ -167,7 +167,7 @@ export default function JwtDecoder({ t, c }: ToolProps) {
             disabled={!params}
           />
           {verify.state === "ok" && <p className="text-sm font-medium text-semantic-success">{t.sigOk}</p>}
-          {verify.state === "bad" && <p className="text-sm font-medium text-semantic-error">{t.sigBad}</p>}
+          {verify.state === "bad" && <ErrorText msg={t.sigBad} className="mt-0 font-medium" />}
           {verify.state === "error" && <ErrorText msg={fmt(t.sigError, { msg: verify.msg ?? "" })} />}
           {verify.state === "unsupported" && <p className="text-sm text-text-tertiary">{fmt(t.sigUnsupported, { alg: alg || "?" })}</p>}
           {verify.state === "idle" && params && <p className="text-sm text-text-tertiary">{params.kind === "hmac" ? t.sigHintHmac : t.sigHintKey}</p>}

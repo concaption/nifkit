@@ -4,8 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { RefreshCw, Sparkles, Square } from "@/components/icons";
-import { cn } from "@/lib/utils";
-import { Controls, CopyButton, DownloadButton, ErrorText, Field, fmt, PaneHeader, Segmented, type ToolProps } from "./kit";
+import { Controls, CopyButton, DownloadButton, ErrorText, Field, fmt, PaneHeader, Segmented, chipClass, type ToolProps } from "./kit";
 import { classifyError, pageLang, readStream } from "./_ai-writing/ai";
 import { FallbackStatus, useAiWithFallback } from "./_ai-writing/gen";
 import { WRITER_PROMPT } from "./_ai-writing/samples";
@@ -144,12 +143,12 @@ export default function AiWriter({ t, c }: ToolProps) {
 
       <div className="flex flex-wrap items-center gap-2">
         <Button type="button" variant="primary" className="gap-1.5" isLoading={busy} disabled={!prompt.trim() || busy || !ai.active} onClick={run}>
-          {drafts.length ? <RefreshCw size={16} aria-hidden="true" /> : <Sparkles size={16} aria-hidden="true" />}
+          {drafts.length ? <RefreshCw size={15} aria-hidden="true" /> : <Sparkles size={15} aria-hidden="true" />}
           {drafts.length ? t.another : t.write}
         </Button>
         {busy && (
           <Button type="button" variant="secondary" className="gap-1.5" onClick={() => abort.current?.abort()}>
-            <Square size={14} aria-hidden="true" />
+            <Square size={15} aria-hidden="true" />
             {t.stop}
           </Button>
         )}
@@ -172,10 +171,7 @@ export default function AiWriter({ t, c }: ToolProps) {
                   aria-selected={i === cur}
                   onClick={() => setCur(i)}
                   disabled={busy}
-                  className={cn(
-                    "rounded-lg border px-2.5 py-1 text-[13px] font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none disabled:opacity-60",
-                    i === cur ? "border-brand-primary bg-brand-primary-light text-brand-primary" : "border-border text-text-secondary hover:border-border-hover",
-                  )}
+                  className={chipClass({ active: i === cur, size: "sm" })}
                 >
                   {fmt(t.draftN, { n: i + 1 })}
                 </button>

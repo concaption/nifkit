@@ -124,6 +124,7 @@ export default function ZipCreate({ t, c }: ToolProps) {
 
           <TableBox className="max-h-[28rem]">
             <table className="w-full">
+              <caption className="sr-only">{t.files}</caption>
               <tbody className="divide-y divide-border">
                 {entries.slice(0, 2000).map((e, k) => {
                   const junk = skipJunk && JUNK.test(e.path);

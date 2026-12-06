@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Segmented } from "@/components/ui/Segmented";
-import { CopyButton, ErrorText, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { CopyButton, DataTable, ErrorText, ProgressBar, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { BY_SYMBOL } from "./_eng-reference/elements";
 import { hillFormula, molarMass, parseFormula, type ParseError } from "./_eng-reference/formula";
 
@@ -75,43 +75,40 @@ export default function MolarMassCalculator({ t, c }: ToolProps) {
           </Stats>
           {res.radioactive && <p className="text-xs text-semantic-warning">{t.radioactive}</p>}
 
-          <div className="panel overflow-x-auto p-0">
-            <table className="w-full text-sm">
-              <caption className="sr-only">{t.composition}</caption>
-              <thead>
-                <tr className="border-b border-border text-text-secondary">
-                  <th className="px-3 py-2 text-start font-medium">{t.element}</th>
-                  <th className="px-3 py-2 text-end font-medium">{t.count}</th>
-                  <th className="px-3 py-2 text-end font-medium">{t.atomicWeight}</th>
-                  <th className="px-3 py-2 text-end font-medium">{t.massContribution}</th>
-                  <th className="px-3 py-2 text-start font-medium">{t.massPercent}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {res.parts.map((p) => (
-                  <tr key={p.sym} className="border-b border-border last:border-0">
-                    <td className="whitespace-nowrap px-3 py-1.5">
-                      <span className="font-semibold text-text-primary" dir="ltr">
-                        {p.sym}
-                      </span>{" "}
-                      <span className="text-text-secondary">{p.name}</span>
-                    </td>
-                    <td className="px-3 py-1.5 text-end tabular-nums" dir="ltr">{+p.n.toFixed(4)}</td>
-                    <td className="px-3 py-1.5 text-end tabular-nums" dir="ltr">{p.standard ? p.aw : `[${p.aw}]`}</td>
-                    <td className="px-3 py-1.5 text-end tabular-nums" dir="ltr">{p.m.toFixed(4)}</td>
-                    <td className="min-w-40 px-3 py-1.5">
-                      <div className="flex items-center gap-2">
-                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-section">
-                          <div className="h-full rounded-full bg-brand-primary" style={{ width: `${p.pct}%` }} />
-                        </div>
-                        <span className="w-16 text-end tabular-nums" dir="ltr">{p.pct.toFixed(3)}%</span>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            caption={t.composition}
+            maxHeight={null}
+            columns={[
+              {
+                header: t.element,
+                render: (p: (typeof res.parts)[number]) => (
+                  <>
+                    <span className="font-semibold text-text-primary" dir="ltr">
+                      {p.sym}
+                    </span>{" "}
+                    <span className="text-text-secondary">{p.name}</span>
+                  </>
+                ),
+              },
+              { header: t.count, numeric: true, render: (p: (typeof res.parts)[number]) => +p.n.toFixed(4) },
+              { header: t.atomicWeight, numeric: true, render: (p: (typeof res.parts)[number]) => (p.standard ? p.aw : `[${p.aw}]`) },
+              { header: t.massContribution, numeric: true, render: (p: (typeof res.parts)[number]) => p.m.toFixed(4) },
+              {
+                header: t.massPercent,
+                width: "10rem",
+                render: (p: (typeof res.parts)[number]) => (
+                  <span className="flex items-center gap-2">
+                    <ProgressBar value={p.pct} max={100} size="sm" className="flex-1" />
+                    <span className="w-16 text-end tabular-nums" dir="ltr">
+                      {p.pct.toFixed(3)}%
+                    </span>
+                  </span>
+                ),
+              },
+            ]}
+            rows={res.parts}
+            rowKey={(p) => p.sym}
+          />
           <div className="flex justify-end">
             <CopyButton text={summary} c={c} />
           </div>

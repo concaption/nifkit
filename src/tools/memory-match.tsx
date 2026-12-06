@@ -10,7 +10,8 @@ import { shuffle } from "./_games-sc/rng";
 import { Banner, clock, useClock, useSaved } from "./_games-sc/ui";
 
 const FACES = [Heart, Star, Sun, Moon, Cloud, Flame, Snowflake, Rocket, Crown, Gift, Bell, Camera, Compass, Globe, Key, Lightbulb, Headphones, Puzzle, Trophy, Palette, Zap, Cookie];
-const COLOURS = ["text-[#e5484d]", "text-[#f5b301]", "text-[#16a34a]", "text-[#2563eb]", "text-[#7c3aed]", "text-[#db2777]", "text-[#0891b2]", "text-[#ea580c]"];
+// Face colours are game data (each pair has its own colour), not UI chrome.
+const COLOURS = ["#e5484d", "#f5b301", "#16a34a", "#2563eb", "#7c3aed", "#db2777", "#0891b2", "#ea580c"] as const;
 
 const SIZES = { "4x3": [4, 3], "4x4": [4, 4], "6x4": [6, 4], "6x5": [6, 5], "6x6": [6, 6] } as const;
 type Size = keyof typeof SIZES;
@@ -110,7 +111,7 @@ export default function MemoryMatch({ t }: ToolProps) {
                 card.matched && "opacity-60",
               )}
             >
-              {shown ? <Icon className={cn("h-1/2 w-1/2", COLOURS[card.face % COLOURS.length])} aria-hidden="true" /> : <span className="h-3 w-3 rounded-full bg-brand-on-primary/40" aria-hidden="true" />}
+              {shown ? <Icon className="h-1/2 w-1/2" style={{ color: COLOURS[card.face % COLOURS.length] }} aria-hidden="true" /> : <span className="h-3 w-3 rounded-full bg-brand-on-primary/40" aria-hidden="true" />}
             </button>
           );
         })}

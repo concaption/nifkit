@@ -159,7 +159,7 @@ export default function Base64({ t, c }: ToolProps) {
 
 function SnippetRow({ label, text, c }: { label: string; text: string; c: ToolProps["c"] }) {
   return (
-    <div className="mt-2 flex min-w-0 items-center gap-3 rounded-xl border border-border bg-surface-card p-3">
+    <div className="subpanel mt-2 flex min-w-0 items-center gap-3">
       <span className="w-12 shrink-0 text-xs font-medium text-text-secondary">{label}</span>
       <code className="min-w-0 flex-1 truncate font-mono text-xs text-text-primary" dir="ltr">
         {text.slice(0, 160)}

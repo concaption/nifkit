@@ -36,7 +36,7 @@ export default function OneRepMaxCalculator({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.unit} className="w-full sm:w-auto">
-          <Segmented
+          <Segmented size="field"
             value={unit}
             onChange={(u) => {
               if (w !== null && u !== unit) setW(Math.round((u === "lb" ? w * 2.20462 : w / 2.20462) * 10) / 10);

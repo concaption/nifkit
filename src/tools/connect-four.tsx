@@ -10,6 +10,8 @@ import { Banner, useSaved } from "./_games-sc/ui";
 
 type Level = "easy" | "medium" | "hard";
 const DEPTH: Record<Level, number> = { easy: 2, medium: 4, hard: 8 };
+// Disc colours are game data (red and yellow players), not UI chrome.
+const DISC = { 1: "#e5484d", 2: "#f5b301" } as const;
 
 export default function ConnectFour({ t }: ToolProps) {
   const [opp, setOpp] = useState<"ai" | "friend">("ai");
@@ -130,10 +132,9 @@ export default function ConnectFour({ t }: ToolProps) {
                   className={cn(
                     "aspect-square rounded-full transition-colors",
                     v === 0 && "bg-surface-page",
-                    v === 1 && "bg-[#e5484d]",
-                    v === 2 && "bg-[#f5b301]",
                     isWin && "ring-4 ring-white",
                   )}
+                  style={v === 1 || v === 2 ? { backgroundColor: DISC[v] } : undefined}
                 />
               );
             })}

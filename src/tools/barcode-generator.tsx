@@ -146,16 +146,21 @@ export default function BarcodeGenerator({ t, c }: ToolProps) {
           </div>
         )}
         {results.some((r) => !r.enc) && (
-          <ul className="space-y-1 text-sm text-semantic-error">
-            {results
-              .filter((r) => !r.enc)
-              .slice(0, 20)
-              .map((r, i) => (
-                <li key={i} dir="ltr" className="font-mono">
-                  {r.l}
-                </li>
-              ))}
-          </ul>
+          <ErrorText
+            variant="panel"
+            msg={
+              <ul className="space-y-1">
+                {results
+                  .filter((r) => !r.enc)
+                  .slice(0, 20)
+                  .map((r, i) => (
+                    <li key={i} dir="ltr" className="font-mono">
+                      {r.l}
+                    </li>
+                  ))}
+              </ul>
+            }
+          />
         )}
       </Panel>
     </div>

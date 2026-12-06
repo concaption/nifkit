@@ -50,7 +50,7 @@ export default function WorldClocks({ ui, locale, h12 }: { ui: Ui; locale: strin
                   {cityOf(z)}
                 </span>
               </div>
-              <p className="mt-0.5 text-[22px] font-semibold tabular-nums leading-8 text-text-primary">{time}</p>
+              <p className="mt-0.5 text-[22px] font-semibold tabular-nums leading-8 text-text-primary [unicode-bidi:plaintext]">{time}</p>
               <p className="truncate text-[12px] text-text-tertiary">
                 {diff === 0 ? ui.startWcSame : (diff > 0 ? ui.startWcAhead : ui.startWcBehind).replace("{t}", fmtDiff(diff))}
                 {rel && ` · ${rel}`}

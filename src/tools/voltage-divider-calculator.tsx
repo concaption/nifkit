@@ -6,7 +6,7 @@ import { Check, Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./
 import { type ESeries, fmtNum, fmtSI } from "./_eng-electrical/num";
 import { dividerSearch, par } from "./_eng-electrical/circuits";
 import { Gnd, Part, Terminal, Wire, Dot } from "./_eng-electrical/draw";
-import { Headline, Note, Qty, Table, U, Working, qv, statFit } from "./_eng-electrical/ui";
+import { Headline, Note, Qty, Table, U, Working, qv } from "./_eng-electrical/ui";
 
 function Schematic({ r1, r2, rl, vin, vout, label }: { r1: string; r2: string; rl?: string; vin: string; vout: string; label: string }) {
   return (
@@ -104,7 +104,7 @@ export default function VoltageDivider({ t, c }: ToolProps) {
         ok ? (
           <>
             <Headline label={loaded ? t.voutLoaded : t.vout} value={fmtSI(loaded ? vL : vNo, "V")} sub={fmt(t.ratio, { r: fmtNum((loaded ? vL : vNo) / Vin, 5) })} copy={String(loaded ? vL : vNo)} c={c} />
-            <Stats className={statFit}>
+            <Stats>
               {loaded && <Stat label={t.vout} value={fmtSI(vNo, "V")} hint={fmt(t.sag, { p: (((vL - vNo) / vNo) * 100).toFixed(2) })} />}
               <Stat label={t.current} value={fmtSI(I, "A")} />
               <Stat label={t.pR1} value={fmtSI(I * I * R1, "W")} />

@@ -242,7 +242,7 @@ export default function FontInspector({ t, c }: ToolProps) {
               )}
               {tab === "info" && (
                 <div className="space-y-4">
-                  {info?.format === "WOFF2" && <p className="rounded-xl border border-border bg-surface-section p-3 text-sm text-text-secondary">{t.woff2}</p>}
+                  {info?.format === "WOFF2" && <p className="subpanel text-sm text-text-secondary">{t.woff2}</p>}
                   <Stats>
                     <Stat label={t.format} value={info?.format ?? "-"} />
                     <Stat label={t.glyphCount} value={info?.numGlyphs ?? "-"} />

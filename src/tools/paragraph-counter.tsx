@@ -1,7 +1,7 @@
 "use client";
 import { useDeferredValue, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { Check, Field, Panel, Segmented, type ToolProps } from "./kit";
+import { Check, DataTable, Field, Segmented, type ToolProps } from "./kit";
 import { TextInput } from "./_text/TextInput";
 import { MiniStats } from "./_text/MiniStats";
 import { PROSE_SAMPLE } from "./_text/samples";
@@ -49,34 +49,18 @@ export default function ParagraphCounter({ t, c }: ToolProps) {
       </div>
       <TextInput value={s} set={setS} c={c} openLabel={t.openFile} placeholder={t.placeholder} example={PROSE_SAMPLE} exampleLabel={t.example} />
       {list.length > 0 && (
-        <Panel className="overflow-auto p-0">
-          <table className="w-full min-w-[32rem] text-sm">
-            <thead className="bg-surface-section text-text-secondary">
-              <tr>
-                <th className="px-3 py-2 text-start font-medium">#</th>
-                <th className="px-3 py-2 text-start font-medium">{t.paragraph}</th>
-                <th className="px-3 py-2 text-end font-medium">{t.words}</th>
-                <th className="px-3 py-2 text-end font-medium">{t.sentences}</th>
-                <th className="px-3 py-2 text-end font-medium">{t.characters}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {list.map((x) => (
-                <tr key={x.i} className="border-t border-border align-top">
-                  <td className="px-3 py-2 tabular-nums text-text-muted">{x.i}</td>
-                  <td className="max-w-md px-3 py-2 text-text-primary" dir="auto">
-                    <span className="line-clamp-2 break-words">{x.p}</span>
-                  </td>
-                  <td className="px-3 py-2 text-end tabular-nums">
-                    <Badge variant={x.w === longest && list.length > 1 ? "warning" : "default"}>{x.w}</Badge>
-                  </td>
-                  <td className="px-3 py-2 text-end tabular-nums text-text-secondary">{x.s}</td>
-                  <td className="px-3 py-2 text-end tabular-nums text-text-secondary">{x.ch}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Panel>
+        <DataTable
+          maxHeight={null}
+          rowKey={(x) => x.i}
+          rows={list}
+          columns={[
+            { key: "i", header: "#", numeric: true, align: "start", className: "text-text-muted", render: (x) => x.i },
+            { key: "p", header: t.paragraph, wrap: true, className: "max-w-md", render: (x) => <span dir="auto" className="line-clamp-2 break-words">{x.p}</span> },
+            { key: "w", header: t.words, align: "end", className: "tabular-nums", render: (x) => <Badge variant={x.w === longest && list.length > 1 ? "warning" : "default"}>{x.w}</Badge> },
+            { key: "s", header: t.sentences, numeric: true, className: "text-text-secondary", render: (x) => x.s },
+            { key: "ch", header: t.characters, numeric: true, className: "text-text-secondary", render: (x) => x.ch },
+          ]}
+        />
       )}
     </div>
   );

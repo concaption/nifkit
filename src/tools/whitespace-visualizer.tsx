@@ -138,7 +138,7 @@ export default function WhitespaceVisualizer({ t, c }: ToolProps) {
         );
       else
         view.push(
-          <span key={key++} title={title} className={inf.kind === "cr" ? "rounded bg-surface-section px-0.5 text-[10px] text-text-tertiary" : "mx-px rounded bg-semantic-warning/20 px-1 text-[10px] font-semibold text-semantic-warning"}>
+          <span key={key++} title={title} className={inf.kind === "cr" ? "rounded-sm bg-surface-section px-0.5 text-[10px] text-text-tertiary" : "mx-px rounded-sm bg-semantic-warning/20 px-1 text-[10px] font-semibold text-semantic-warning"}>
             {inf.abbr}
           </span>,
         );

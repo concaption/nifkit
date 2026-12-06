@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
-import { Output, Panel, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { KeyValue, Output, Panel, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { Histogram, NumbersInput } from "./_data/numbers";
 import { describe, nice, parseNumbers, type PctMethod } from "./_data/stats";
 import { useDeferredText } from "./_data/ui";
@@ -72,20 +72,7 @@ export default function StatisticsCalculator({ t, c }: ToolProps) {
                   ]}
                 />
               </div>
-              <table className="w-full text-sm">
-                <tbody>
-                  {rows.map(([k, v]) => (
-                    <tr key={k} className="border-b border-border last:border-0">
-                      <th scope="row" className="py-1.5 pe-3 text-start font-normal text-text-secondary">
-                        {k}
-                      </th>
-                      <td className="break-all py-1.5 text-end font-mono tabular-nums text-text-primary" dir="ltr">
-                        {v}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <KeyValue mono items={rows.map(([k, v]) => [k, <span key={k} className="break-all tabular-nums">{v}</span>] as const)} />
             </Panel>
             <div className="min-w-0 space-y-4">
               <Panel>

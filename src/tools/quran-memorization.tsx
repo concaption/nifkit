@@ -11,7 +11,7 @@ import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { cn } from "@/lib/utils";
-import { Segmented, Stat, Stats, download, fmt, type ToolProps } from "./kit";
+import { Segmented, Stat, Stats, download, fmt, type ToolProps, ErrorText, Disclosure } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Group, Note, SettingsPanel, Toggle } from "./_pdf-3/ui";
 import { num, pageLang } from "./_faith/format";
@@ -269,7 +269,7 @@ export default function QuranMemorization({ t }: ToolProps) {
               {fmt(t.memInRange, { n: num(memInRange, lang), total: num(refs.length, lang) })}
             </span>
           </div>
-          {error && <p className="text-sm text-semantic-error">{fmt(t.loadError, { e: error })}</p>}
+          {error && <ErrorText msg={fmt(t.loadError, { e: error })} className="mt-0" />}
           {!ready && !error && <div className="h-64 skeleton rounded-xl" />}
           {ready && list.map((r) => renderAyah(r, s.one))}
           {ready && s.one && (
@@ -346,9 +346,8 @@ export default function QuranMemorization({ t }: ToolProps) {
             </ul>
           )}
           {upcoming.length > 0 && (
-            <details className="text-sm">
-              <summary className="cursor-pointer text-xs font-semibold uppercase tracking-wide text-text-tertiary">{fmt(t.upcoming, { n: num(upcoming.length, lang) })}</summary>
-              <ul className="mt-2 space-y-1 text-text-secondary">
+            <Disclosure variant="plain" summary={fmt(t.upcoming, { n: num(upcoming.length, lang) })}>
+              <ul className="space-y-1 text-text-secondary">
                 {upcoming.map((g) => (
                   <li key={g.keys[0]} className="flex justify-between gap-2">
                     <span dir="ltr">
@@ -359,7 +358,7 @@ export default function QuranMemorization({ t }: ToolProps) {
                   </li>
                 ))}
               </ul>
-            </details>
+            </Disclosure>
           )}
           <p className="text-xs text-text-tertiary">{t.srsHint}</p>
         </section>

@@ -188,10 +188,10 @@ export default function ImageCompare({ t, c }: ToolProps) {
                 {mode === "slider" && (
                   <>
                     <div className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.3)]" style={{ left: `${pos}%` }} />
-                    <span className="pointer-events-none absolute top-2 rounded bg-black/60 px-1.5 py-0.5 text-[11px] text-white" style={{ left: 8 }}>
+                    <span className="pointer-events-none absolute start-2 top-2 rounded-md bg-black/60 px-1.5 py-0.5 text-[11px] text-white">
                       A
                     </span>
-                    <span className="pointer-events-none absolute top-2 rounded bg-black/60 px-1.5 py-0.5 text-[11px] text-white" style={{ right: 8 }}>
+                    <span className="pointer-events-none absolute end-2 top-2 rounded-md bg-black/60 px-1.5 py-0.5 text-[11px] text-white">
                       B
                     </span>
                   </>

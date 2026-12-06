@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { NumberField } from "@/components/ui/NumberField";
-import { Check, Controls, Field, Panel, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Check, Controls, Field, Panel, Segmented, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { fromInput, toInput } from "./dates";
 import { DateInput, Readout } from "./_utilities-2/ui";
 import { addDays } from "./_utilities-2/week";
@@ -100,7 +100,7 @@ export default function WorkingDays({ t }: ToolProps) {
           </Stats>
         </>
       )}
-      {mode === "add" && weekend.length === 7 && <p className="text-sm text-semantic-error">{t.allWeekend}</p>}
+      {mode === "add" && weekend.length === 7 && <ErrorText className="mt-0" msg={t.allWeekend} />}
       {added && <Readout label={t.resultDate} value={added.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" })} mono={false} sub={toInput(added)} />}
       </div>
       <Controls>

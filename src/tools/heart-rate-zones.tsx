@@ -43,7 +43,7 @@ export default function HeartRateZones({ t }: ToolProps) {
         </div>
         {maxF === "custom" && <NumIn label={t.measuredMax} value={custom} onChange={setCustom} decimals={0} suffix="bpm" className="w-[calc(50%-0.5rem)] sm:w-40" />}
         <Field label={t.method} className="w-full sm:w-auto">
-          <Segmented value={method} onChange={setMethod} label={t.method} options={[{ value: "karvonen", label: t.karvonen }, { value: "max", label: t.pctMax }]} />
+          <Segmented size="field" value={method} onChange={setMethod} label={t.method} options={[{ value: "karvonen", label: t.karvonen }, { value: "max", label: t.pctMax }]} />
         </Field>
       </Controls>
       {ok ? (

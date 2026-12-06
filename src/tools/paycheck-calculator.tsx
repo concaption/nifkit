@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { Controls, Field, MoreOptions, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { money, parseNum, pct } from "./_finance/num";
-import { DataTable, Headline, Num, SplitBar, statFit } from "./_finance/ui";
+import { DataTable, Headline, Num, SplitBar } from "./_finance/ui";
 import { STATES, paycheck, type Filing, type TaxYear } from "./_life-sc/paycheck";
 
 const FREQ: { v: string; n: number }[] = [
@@ -74,7 +74,7 @@ export default function PaycheckCalculator({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.mode}>
-          <Segmented value={mode} onChange={setMode} label={t.mode} options={[{ value: "salary", label: t.salary }, { value: "hourly", label: t.hourly }]} />
+          <Segmented size="field" value={mode} onChange={setMode} label={t.mode} options={[{ value: "salary", label: t.salary }, { value: "hourly", label: t.hourly }]} />
         </Field>
         {mode === "salary" ? (
           <Num label={t.annual} value={salary} onChange={setSalary} prefix="$" className="w-full sm:w-48" />
@@ -87,7 +87,7 @@ export default function PaycheckCalculator({ t, c }: ToolProps) {
         <Select label={t.freq} value={freq} onChange={setFreq} containerClassName="w-full sm:w-44" options={FREQ.map((f) => ({ value: f.v, label: t[f.v] }))} />
         <Select label={t.filing} value={filing} onChange={(v) => setFiling(v as Filing)} containerClassName="w-full sm:w-56" options={[{ value: "single", label: t.single }, { value: "mfj", label: t.mfj }, { value: "hoh", label: t.hoh }]} />
         <Field label={t.year}>
-          <Segmented value={year} onChange={setYear} label={t.year} options={[{ value: "2025", label: "2025" }, { value: "2026", label: "2026" }]} />
+          <Segmented size="field" value={year} onChange={setYear} label={t.year} options={[{ value: "2025", label: "2025" }, { value: "2026", label: "2026" }]} />
         </Field>
         <Select
           label={t.state}
@@ -112,7 +112,7 @@ export default function PaycheckCalculator({ t, c }: ToolProps) {
       ) : (
         <>
           <Headline label={fmt(t.takeHome, { f: t[freq] })} value={`$${per(res.net)}`} sub={fmt(t.takeHomeSub, { y: money(res.net), m: money(res.net / 12) })} copy={(res.net / periods).toFixed(2)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.grossPer} value={`$${per(res.gross)}`} />
             <Stat label={t.taxesPer} value={`$${per(res.federal + res.ss + res.medicare + res.state + res.local)}`} />
             <Stat label={t.effective} value={pct(res.effective * 100, 1)} hint={t.effectiveHint} />

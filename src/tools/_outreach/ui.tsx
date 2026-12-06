@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { AlertTriangle, CheckCircle2, Globe, Info, XCircle } from "@/components/icons";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
-import { CopyButton, type Common } from "../kit";
+import { CopyButton, DataTable, type Common } from "../kit";
 
 export type Level = "ok" | "warn" | "bad" | "info" | "none";
 
@@ -76,32 +76,7 @@ export function CheckList({ items, className }: { items: { level: Level; text: R
   );
 }
 
-/** Simple responsive table wrapper. */
+/** Responsive table for the pack (the kit DataTable in a light bordered box; it usually sits inside a Panel). */
 export function Table({ head, rows, className }: { head: ReactNode[]; rows: ReactNode[][]; className?: string }) {
-  return (
-    <div className={cn("overflow-auto rounded-xl border border-border", className)}>
-      <table className="w-full min-w-max text-sm">
-        <thead className="bg-surface-section text-xs text-text-secondary">
-          <tr>
-            {head.map((h, i) => (
-              <th key={i} className="px-3 py-2 text-start font-medium">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-t border-border">
-              {r.map((cell, j) => (
-                <td key={j} className="px-3 py-2 align-top text-text-primary">
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+  return <DataTable columns={head} rows={rows} framed={false} maxHeight={null} className={cn("overflow-hidden rounded-xl border border-border", className)} />;
 }

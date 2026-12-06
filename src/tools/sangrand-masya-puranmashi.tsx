@@ -8,7 +8,7 @@ import { CalendarPlus, Download, Info } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { cn } from "@/lib/utils";
-import { Segmented, download, fmt, type ToolProps } from "./kit";
+import { Segmented, download, fmt, type ToolProps, ErrorText } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { useAstro } from "./_faith/useAstro";
 import { ICS_MIME, toIcs } from "./_faith/events";
@@ -50,7 +50,7 @@ export default function SangrandMasyaPuranmashi({ t }: ToolProps) {
     }
     return [...s, ...m].sort((a, b) => a.day - b.day || a.kind.localeCompare(b.kind));
   }, [astro, year, method]);
-  if (error) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (error) return <ErrorText variant="panel" msg={t.loadError} />;
   if (!astro) return <div className="panel h-96 skeleton" aria-busy="true" />;
 
   const shown = rows.filter((r) => show === "all" || r.kind === show);

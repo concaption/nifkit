@@ -9,7 +9,7 @@ import { Select } from "@/components/ui/Select";
 import { dayOf, saveFile } from "@/lib/focus/idb";
 import { cn } from "@/lib/utils";
 import { buildPlan, toCsv, toIcs, type PlanInput, type Subject } from "./_focus/planner";
-import { CopyButton, ErrorText, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Chip, CopyButton, ErrorText, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { intlLocale } from "@/lib/i18n";
 
 // Study planner: exam date + subjects (weighted by difficulty) -> a backwards schedule of study sessions with
@@ -100,18 +100,9 @@ export default function StudyPlanner({ t, c }: ToolProps) {
                 const on = inp.off.includes(d);
                 const date = new Date(2024, 0, 7 + d); // 2024-01-07 is a Sunday
                 return (
-                  <button
-                    key={d}
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => set({ off: on ? inp.off.filter((x) => x !== d) : [...inp.off, d] })}
-                    className={cn(
-                      "h-9 min-w-11 rounded-xl border px-2 text-[12.5px] font-medium focus-visible:shadow-focus focus-visible:outline-none touch:h-11",
-                      on ? "border-brand-primary bg-brand-primary-light text-brand-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover",
-                    )}
-                  >
+                  <Chip key={d} active={on} className="min-w-11" onClick={() => set({ off: on ? inp.off.filter((x) => x !== d) : [...inp.off, d] })}>
                     {wd.format(date)}
-                  </button>
+                  </Chip>
                 );
               })}
             </div>
@@ -141,7 +132,7 @@ export default function StudyPlanner({ t, c }: ToolProps) {
             <ul className="space-y-1.5">
               {inp.subjects.map((s: Subject) => (
                 <li key={s.id} className="flex items-center gap-2 rounded-xl border border-border bg-surface-card px-2 py-1.5">
-                  <span className="min-w-0 flex-1 truncate text-[13.5px] text-text-primary" dir="auto">
+                  <span className="min-w-0 flex-1 truncate text-[13px] text-text-primary" dir="auto">
                     {s.name}
                   </span>
                   <Select size="sm" aria-label={fmt(t.weightOf, { name: s.name })} value={String(s.weight)} onChange={(v) => set({ subjects: inp.subjects.map((x) => (x.id === s.id ? { ...x, weight: Number(v) } : x)) })} options={weightOpts} containerClassName="w-36" />
@@ -152,7 +143,7 @@ export default function StudyPlanner({ t, c }: ToolProps) {
               ))}
             </ul>
           )}
-          <p className="text-[12.5px] leading-5 text-text-tertiary">{t.weightHint}</p>
+          <p className="text-[13px] leading-5 text-text-tertiary">{t.weightHint}</p>
         </section>
       </div>
 
@@ -183,7 +174,7 @@ export default function StudyPlanner({ t, c }: ToolProps) {
           </Stats>
           <div className="flex flex-wrap gap-1.5">
             {Object.entries(plan.perSubject).map(([n, min]) => (
-              <span key={n} className="rounded-full bg-surface-section px-2.5 py-1 text-[12.5px] text-text-secondary" dir="auto">
+              <span key={n} className="rounded-full bg-surface-section px-2.5 py-1 text-[13px] text-text-secondary" dir="auto">
                 {n} · {hours(min)}
               </span>
             ))}
@@ -198,7 +189,7 @@ export default function StudyPlanner({ t, c }: ToolProps) {
                 </p>
                 <ul className="flex flex-wrap gap-1.5">
                   {d.sessions.map((s, i) => (
-                    <li key={i} className="rounded-lg border border-border bg-surface-card px-2 py-1 text-[12.5px]">
+                    <li key={i} className="rounded-lg border border-border bg-surface-card px-2 py-1 text-[13px]">
                       <span className="tabular-nums text-text-tertiary" dir="ltr">
                         {s.start}
                       </span>{" "}

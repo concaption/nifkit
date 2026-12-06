@@ -2,7 +2,6 @@
 import { Stat, Stats, type ToolProps } from "./kit";
 import { nf } from "./_business/num";
 import { Solver, fmtInt } from "./_business/Solver";
-import { statFit } from "./_business/ui";
 
 export default function CtrCalculator({ t, c }: ToolProps) {
   return (
@@ -22,7 +21,7 @@ export default function CtrCalculator({ t, c }: ToolProps) {
         return v.ctr > 0 ? v.clicks / (v.ctr / 100) : NaN;
       }}
       extra={(v) => (
-        <Stats className={statFit}>
+        <Stats>
           <Stat label={t.oneIn} value={v.clicks > 0 ? nf(v.impressions / v.clicks, 1) : "-"} hint={t.oneInHint} />
           <Stat label={t.noClick} value={fmtInt(Math.max(0, v.impressions - v.clicks))} />
           {v.clicks > v.impressions && <p className="col-span-full text-sm text-semantic-warning">{t.tooMany}</p>}

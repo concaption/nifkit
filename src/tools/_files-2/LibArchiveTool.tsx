@@ -157,11 +157,11 @@ export function LibArchiveTool({ t, c, accept, ext }: { t: Record<string, string
             <SearchInput value={q} onChange={setQ} placeholder={t.search} ariaLabel={t.search} className="min-w-0 flex-1 basis-56" />
             <Select value={sort} onChange={setSort} size="sm" options={[{ value: "name", label: t.byName }, { value: "size", label: t.bySize }]} containerClassName="w-36" />
             <Button variant="secondary" size="sm" className="gap-1.5" disabled={!sel.size || !!busy} onClick={() => zipAll(sel)}>
-              <Download size={14} aria-hidden="true" />
+              <Download size={15} aria-hidden="true" />
               {fmt(t.downloadSel, { n: sel.size })}
             </Button>
             <Button variant="primary" size="sm" className="gap-1.5" disabled={!entries.length || !!busy} onClick={() => zipAll()}>
-              <Download size={14} aria-hidden="true" />
+              <Download size={15} aria-hidden="true" />
               {t.downloadZip}
             </Button>
           </Panel>

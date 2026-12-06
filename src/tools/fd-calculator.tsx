@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { nf, parseNum, plain, toCsv } from "./_finance/num";
-import { DataTable, Headline, Num, SplitBar, statFit } from "./_finance/ui";
+import { DataTable, Headline, Num, SplitBar } from "./_finance/ui";
 import { fdMaturity } from "./_finance-2/calc";
 import { CurrencySelect, Note, currencySymbol, useCurrency } from "./_finance-2/money";
 
@@ -67,13 +67,13 @@ export default function FdCalculator({ t, c }: ToolProps) {
         <Num label={t.days} value={days} onChange={setDays} />
         <Num label={t.tax} value={taxPct} onChange={setTaxPct} suffix="%" hint={t.taxHint} />
         <Field label={t.type} className="col-span-2">
-          <Segmented value={type} onChange={setType} label={t.type} options={[{ value: "cum", label: t.cum }, { value: "payout", label: t.payout }]} />
+          <Segmented size="field" value={type} onChange={setType} label={t.type} options={[{ value: "cum", label: t.cum }, { value: "payout", label: t.payout }]} />
         </Field>
       </Controls>
       {r && r.kind === "cum" && (
         <>
           <Headline label={t.maturity} value={cur.m(r.end)} sub={fmt(t.maturitySub, { v: cur.m(r.interest) })} copy={plain(r.end)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.interest} value={cur.m(r.interest)} />
             <Stat label={t.yield} value={`${nf(r.ey * 100, 3)}%`} hint={t.yieldHint} />
             <Stat label={t.afterTax} value={cur.m(r.afterTax)} hint={fmt(t.afterTaxHint, { t: nf(parseNum(taxPct) || 0, 2) })} />
@@ -94,7 +94,7 @@ export default function FdCalculator({ t, c }: ToolProps) {
       {r && r.kind === "payout" && (
         <>
           <Headline label={fmt(t.perPayout, { f: freq.find((f) => f.value === comp)?.label ?? t.monthly })} value={cur.m(r.per)} sub={fmt(t.payoutSub, { v: cur.m(r.total), p: cur.m(r.P) })} copy={plain(r.per)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.totalInterest} value={cur.m(r.total)} />
             <Stat label={t.afterTaxInt} value={cur.m(r.afterTax)} />
           </Stats>

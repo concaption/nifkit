@@ -2,13 +2,13 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { CopyButton, FileDrop, Panel, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
+import { CopyButton, FileDrop, KeyValue, Panel, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
 import { detect, sniffFile, textEncoding, type Detected } from "./_files/sniff";
 import { sha256File, toHex } from "./_files/hash";
 import { extOf } from "./_files/entries";
 import { openArchive } from "./_files/archive";
 import { HexView } from "./_files/HexView";
-import { Progress, TableBox, fmtDate, td, th } from "./_files/ui";
+import { Progress, fmtDate } from "./_files/ui";
 import { samplePhoto } from "./_files/sample";
 import { decodeImage } from "./_files/image";
 
@@ -185,35 +185,16 @@ export default function FileInspector({ t, c }: ToolProps) {
           <h2 className="text-sm font-semibold text-text-primary">{t.details}</h2>
           <CopyButton text={report} c={c} />
         </div>
-        <TableBox>
-          <table className="w-full">
-            <tbody className="divide-y divide-border">
-              {all.map(([k, v]) => (
-                <tr key={k}>
-                  <th scope="row" className={`${th} w-44 align-top`}>
-                    {k}
-                  </th>
-                  <td className={`${td} break-all`} dir="auto">
-                    {v}
-                  </td>
-                </tr>
-              ))}
-              {[
-                ["SHA-256", sha256],
-                ["SHA-1", sha1],
-              ].map(([k, v]) => (
-                <tr key={k}>
-                  <th scope="row" className={`${th} w-44 align-top`}>
-                    {k}
-                  </th>
-                  <td className={`${td} break-all font-mono text-xs`} dir="ltr">
-                    {v || (k === "SHA-1" && sha256 && file.size > 128 * 1024 * 1024 ? t.tooBigSha1 : "")}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </TableBox>
+        <KeyValue
+          layout="grid"
+          items={[
+            ...all.map(([k, v]) => ({ label: k, value: <span className="break-all" dir="auto">{v}</span> })),
+            ...[
+              ["SHA-256", sha256],
+              ["SHA-1", sha1],
+            ].map(([k, v]) => ({ label: k, mono: true, value: <span className="break-all text-xs">{v || (k === "SHA-1" && sha256 && file.size > 128 * 1024 * 1024 ? t.tooBigSha1 : "")}</span> })),
+          ]}
+        />
         {hashPct !== null && <Progress value={hashPct} label={t.hashing} />}
         {!sha256 && hashPct === null && file.size > AUTO_HASH && (
           <Button size="sm" variant="secondary" onClick={() => hash(file)}>

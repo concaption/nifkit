@@ -62,7 +62,7 @@ export default function WouldYouRather({ t, c }: ToolProps) {
         <Select label={t.category} value={cat} onChange={(v) => setCat(v as typeof cat)} containerClassName="w-full sm:w-60" options={CATS.map((k) => ({ value: k, label: t[`cat_${k}`] }))} />
         <Button variant="primary" className="gap-1.5" onClick={next}>
           {q ? t.next : t.start}
-          <ArrowRight size={16} aria-hidden="true" className="rtl:-scale-x-100" />
+          <ArrowRight size={15} aria-hidden="true" className="rtl:-scale-x-100" />
         </Button>
         <span className="self-center text-xs text-text-tertiary">{fmt(t.count, { n: items.length })}</span>
       </Controls>
@@ -77,7 +77,7 @@ export default function WouldYouRather({ t, c }: ToolProps) {
           </div>
           <div className="flex flex-wrap justify-center gap-2">
             <Button size="sm" variant="ghost" className="gap-1.5" disabled={!total} onClick={() => setVotes([0, 0])}>
-              <Undo2 size={14} aria-hidden="true" />
+              <Undo2 size={15} aria-hidden="true" />
               {t.clearVotes}
             </Button>
             <CopyButton text={`${t.wyr} ${q.a} ${t.or} ${q.b}?`} c={c} />

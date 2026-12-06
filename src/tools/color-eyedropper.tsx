@@ -194,7 +194,7 @@ export default function ColorEyedropper({ t, c }: ToolProps) {
                 <div className="text-sm text-text-secondary">
                   {hoverHex ? (
                     <span className="inline-flex items-center gap-2 font-mono text-text-primary" dir="ltr">
-                      <span className="h-5 w-5 rounded border border-border" style={{ background: hoverHex }} />
+                      <span className="h-5 w-5 rounded-sm border border-border" style={{ background: hoverHex }} />
                       {hoverHex}
                     </span>
                   ) : (

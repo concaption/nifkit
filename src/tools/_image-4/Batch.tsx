@@ -184,7 +184,7 @@ export default function Batch({
               </Button>
             </div>
           </div>
-          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface-card shadow-xs">
+          <ul className="panel divide-y divide-border overflow-hidden p-0">
             {items.map((i) => (
               <li key={i.id} className="p-3">
                 <div className="flex items-center gap-3">

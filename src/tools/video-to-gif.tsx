@@ -170,7 +170,7 @@ export default function VideoToGif({ t, c }: ToolProps) {
       )}
       {out && (
         <div className="space-y-3">
-          <div className="grid place-items-center overflow-auto rounded-xl border border-border bg-surface-section p-3">
+          <div className="grid place-items-center overflow-auto subpanel">
             <img src={out.url} alt={t.result} className="block h-auto max-h-[60vh] max-w-full" />
           </div>
           <FileResult

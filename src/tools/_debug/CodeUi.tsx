@@ -2,8 +2,9 @@
 // Shared bits for the error-code lookup tools: a query textarea, result cards and a browsable table.
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { CopyButton, PaneHeader, Panel, type Common } from "../kit";
+import { Chip, CopyButton, PaneHeader, Panel, type Common } from "../kit";
 import type { Hit } from "./codeutil";
 
 export { tokens, type Hit } from "./codeutil";
@@ -16,14 +17,14 @@ export function QueryBox({ id, label, value, onChange, placeholder, examples, on
       <div className="flex flex-wrap items-center gap-2 text-sm text-text-secondary">
         {onExample}
         {examples.map((e) => (
-          <button key={e} type="button" dir="ltr" onClick={() => onChange(e)} className="rounded-lg border border-border px-2 py-0.5 font-mono text-[12px] hover:border-border-hover hover:text-text-primary">
+          <Chip key={e} size="sm" dir="ltr" className="font-mono" onClick={() => onChange(e)}>
             {e}
-          </button>
+          </Chip>
         ))}
         {value && (
-          <button type="button" onClick={() => onChange("")} className="ms-auto text-[13px] hover:text-text-primary">
+          <Button type="button" size="sm" variant="ghost" className="ms-auto" onClick={() => onChange("")}>
             {c.clear}
-          </button>
+          </Button>
         )}
       </div>
     </div>

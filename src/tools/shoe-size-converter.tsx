@@ -56,7 +56,7 @@ export default function ShoeSizeConverter({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.category}>
-          <Segmented
+          <Segmented size="field"
             value={cat}
             onChange={(v) => {
               setCat(v);
@@ -71,7 +71,7 @@ export default function ShoeSizeConverter({ t, c }: ToolProps) {
           />
         </Field>
         <Field label={t.system}>
-          <Segmented
+          <Segmented size="field"
             value={from}
             onChange={(v) => {
               setFrom(v);

@@ -103,7 +103,7 @@ export default function DnsLookup({ t, c }: ToolProps) {
               <CopyButton text={text} c={c} />
             </span>
           </div>
-          {first?.status === 3 && <Panel className="text-sm text-semantic-error">{t.nxdomain}</Panel>}
+          {first?.status === 3 && <ErrorText variant="panel" msg={t.nxdomain} />}
           {rows.map((r) => {
             const answers = r.res?.answers ?? [];
             const status = r.res?.status ?? -1;
@@ -114,7 +114,7 @@ export default function DnsLookup({ t, c }: ToolProps) {
                   <Badge variant={answers.length ? "success" : "default"}>{fmt(t.records, { n: answers.filter((a) => typeName(a.type) === r.type).length })}</Badge>
                   {status > 0 && status !== 3 && <Badge variant="error">{RCODES[status] ?? status}</Badge>}
                 </div>
-                {r.error && <p className="text-sm text-semantic-error">{fmt(t.failed, { m: r.error })}</p>}
+                {r.error && <ErrorText msg={fmt(t.failed, { m: r.error })} className="mt-0" />}
                 {!r.error && answers.length === 0 && <p className="text-sm text-text-tertiary">{t.none}</p>}
                 {answers.length > 0 && (
                   <div className="overflow-auto">

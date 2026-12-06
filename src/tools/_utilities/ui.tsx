@@ -4,7 +4,7 @@
 import { useId, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Select } from "@/components/ui/Select";
-import { CopyButton, DownloadButton, Segmented, type Common } from "../kit";
+import { CopyButton, DataTable as KitTable, DownloadButton, ResultHero, Segmented, type Common } from "../kit";
 
 /** Mode or category switch: segmented tabs from 640 px up, a full-width select on phones where tabs would clip. */
 export function ModeSwitch<T extends string>({ value, onChange, options, label }: { value: T; onChange: (v: T) => void; options: { value: T; label: string }[]; label: string }) {
@@ -70,20 +70,9 @@ export function Num({
   );
 }
 
-/** The headline answer of a calculator: label, big value, optional sub line and copy. */
+/** The headline answer of a calculator: label, big value, optional sub line and copy. Kit ResultHero. */
 export function Headline({ label, value, sub, copy, c }: { label: ReactNode; value: ReactNode; sub?: ReactNode; copy?: string; c?: Common }) {
-  return (
-    <div className="panel flex flex-wrap items-start justify-between gap-3 border-brand-primary/30 bg-brand-primary-light/30">
-      <div className="min-w-0">
-        <div className="text-sm text-text-secondary">{label}</div>
-        <div className="mt-1 break-words text-[30px] font-semibold leading-9 tracking-tight text-text-primary tabular-nums" dir="ltr">
-          {value}
-        </div>
-        {sub != null && <div className="mt-1 text-sm text-text-secondary">{sub}</div>}
-      </div>
-      {copy != null && c && <CopyButton text={copy} c={c} />}
-    </div>
-  );
+  return <ResultHero label={label} value={value} sub={sub} action={copy != null && c ? <CopyButton text={copy} c={c} /> : undefined} />;
 }
 
 /** Stacked bar chart (two series) for growth over periods. Colors follow the theme. */
@@ -137,41 +126,16 @@ export function StackedBars({ data, aLabel, bLabel, xLabel }: { data: { x: strin
   );
 }
 
-/** Scrollable data table with optional CSV download. Numeric cells are right-aligned (end). */
-export function DataTable({ head, rows, csv, filename, c, title }: { head: string[]; rows: (string | number)[][]; csv?: string; filename?: string; c: Common; title?: ReactNode }) {
+/** Scrollable data table with optional CSV download. Numeric cells are end-aligned. Kit DataTable. */
+export function DataTable({ head, rows, csv, filename, c, title }: { head: string[]; rows: ReactNode[][]; csv?: string; filename?: string; c: Common; title?: ReactNode }) {
   return (
-    <div className="panel p-0">
-      {(title || csv) && (
-        <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
-          <div className="text-sm font-medium text-text-primary">{title}</div>
-          {csv && filename && <DownloadButton data={csv} filename={filename} type="text/csv;charset=utf-8" c={c} label="CSV" />}
-        </div>
-      )}
-      <div className="max-h-96 overflow-auto">
-        <table className="w-full text-sm tabular-nums">
-          <thead className="sticky top-0 bg-surface-section text-text-secondary">
-            <tr>
-              {head.map((h, i) => (
-                <th key={i} scope="col" className={cn("whitespace-nowrap px-4 py-2 font-medium", i === 0 ? "text-start" : "text-end")}>
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r, i) => (
-              <tr key={i} className="border-t border-border">
-                {r.map((v, j) => (
-                  <td key={j} className={cn("whitespace-nowrap px-4 py-1.5 text-text-primary", j === 0 ? "text-start" : "text-end")} dir={j === 0 ? undefined : "ltr"}>
-                    {v}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
+    <KitTable
+      title={title || undefined}
+      caption={typeof title === "string" ? title : undefined}
+      actions={csv && filename ? <DownloadButton data={csv} filename={filename} type="text/csv;charset=utf-8" c={c} label="CSV" /> : undefined}
+      columns={head.map((h, i) => (i === 0 ? { header: h } : { header: h, numeric: true }))}
+      rows={rows}
+    />
   );
 }
 

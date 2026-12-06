@@ -31,7 +31,7 @@ export default function Greeting({ locale, ui, name, hour, onImage, compact, sty
       ) : style === "flip" ? (
         <Flip now={now} locale={locale} h12={h12} compact={compact} still={still} label={time} />
       ) : (
-        <p className={cn("mt-1 font-semibold tabular-nums tracking-tight", compact ? "text-[44px] leading-[52px]" : "text-[64px] leading-[72px] @xl:text-[80px] @xl:leading-[88px]")} aria-live="off">
+        <p className={cn("mt-1 font-semibold tabular-nums tracking-tight [unicode-bidi:plaintext]", compact ? "text-[44px] leading-[52px]" : "text-[64px] leading-[72px] @xl:text-[80px] @xl:leading-[88px]")} aria-live="off">
           {time}
         </p>
       )}

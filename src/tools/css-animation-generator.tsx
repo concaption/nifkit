@@ -107,7 +107,7 @@ export default function CssAnimationGenerator({ t, c }: ToolProps) {
           <div className="relative flex min-h-72 items-center justify-center overflow-hidden rounded-2xl border border-border bg-surface-section p-10">
             <div
               key={run}
-              className="grid h-24 w-24 place-items-center rounded-2xl bg-brand-primary text-sm font-semibold text-white shadow-elevated"
+              className="grid h-24 w-24 place-items-center rounded-2xl bg-brand-primary text-sm font-semibold text-brand-on-primary shadow-elevated"
               style={{ animation: `cag-${run} ${dur}s ${timing} ${delay}s ${iter} ${dir} ${fill}`, animationPlayState: playing ? "running" : "paused" }}
             >
               {safeName.slice(0, 10)}
@@ -131,7 +131,7 @@ export default function CssAnimationGenerator({ t, c }: ToolProps) {
               </Button>
             </div>
             <div dir="ltr" className="relative mx-3 h-10">
-              <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded bg-border" />
+              <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-border" />
               {frames.map((f, i) => (
                 <button
                   key={i}

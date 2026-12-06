@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Compass, Info, Sun } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Segmented, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { useNow } from "./_utilities-2/hooks";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Note } from "./_pdf-3/ui";
@@ -137,7 +137,7 @@ export default function QiblaFinder({ t }: ToolProps) {
             )}
           </div>
         )}
-        {state === "denied" && <p className="text-sm text-semantic-error">{t.compassDenied}</p>}
+        {state === "denied" && <ErrorText msg={t.compassDenied} className="mt-0" />}
         {state === "none" && <p className="text-sm text-text-secondary">{t.noCompass}</p>}
       </section>
 

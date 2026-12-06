@@ -39,7 +39,7 @@ export default function StepsToDistance({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.direction} className="w-full sm:w-auto">
-          <Segmented value={dir} onChange={setDir} label={t.direction} options={[{ value: "steps", label: t.stepsToDist }, { value: "dist", label: t.distToSteps }]} />
+          <Segmented size="field" value={dir} onChange={setDir} label={t.direction} options={[{ value: "steps", label: t.stepsToDist }, { value: "dist", label: t.distToSteps }]} />
         </Field>
         <UnitsField t={t} units={units} setUnits={setUnits} />
         {dir === "steps" ? (
@@ -48,12 +48,12 @@ export default function StepsToDistance({ t, c }: ToolProps) {
           <NumIn label={t.distance} value={dist === null ? null : units === "metric" ? dist : dist / 1.609344} onChange={(v) => setDist(v === null ? null : units === "metric" ? v : v * 1.609344)} decimals={2} suffix={units === "metric" ? "km" : "mi"} className="w-[calc(50%-0.5rem)] sm:w-40" />
         )}
         <Field label={t.pace} className="w-full sm:w-auto">
-          <Segmented value={pace} onChange={setPace} label={t.pace} options={(Object.keys(PACE) as Pace[]).map((k) => ({ value: k, label: t[k] }))} />
+          <Segmented size="field" value={pace} onChange={setPace} label={t.pace} options={(Object.keys(PACE) as Pace[]).map((k) => ({ value: k, label: t[k] }))} />
         </Field>
       </Controls>
       <Controls>
         <Field label={t.strideFrom} className="w-full sm:w-auto">
-          <Segmented value={strideMode} onChange={setStrideMode} label={t.strideFrom} options={[{ value: "auto", label: t.fromHeight }, { value: "custom", label: t.measured }]} />
+          <Segmented size="field" value={strideMode} onChange={setStrideMode} label={t.strideFrom} options={[{ value: "auto", label: t.fromHeight }, { value: "custom", label: t.measured }]} />
         </Field>
         {strideMode === "auto" ? (
           <>

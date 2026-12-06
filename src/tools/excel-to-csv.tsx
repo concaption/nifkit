@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Archive, Download } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
-import { Check, CopyButton, ErrorText, FileDrop, MoreOptions, Panel, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, CopyButton, EmptyState, ErrorText, FileDrop, MoreOptions, Panel, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
 import { toCsv } from "./csv";
 import { cellJson, readBook, sampleBook, type ReadSheet } from "./_data-2/sheet";
 import { DataTable } from "./_data-2/ui";
@@ -132,7 +132,7 @@ export default function ExcelToCsv({ t, c }: ToolProps) {
             {outs.map((o, i) => (
               <div key={o.name} className="panel space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <button type="button" className="min-w-0 text-start" aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)}>
+                  <button type="button" className="min-w-0 rounded-lg text-start focus-visible:shadow-focus focus-visible:outline-none" aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)}>
                     <p className="truncate text-sm font-medium text-text-primary" dir="auto">
                       {o.name}
                     </p>
@@ -146,7 +146,7 @@ export default function ExcelToCsv({ t, c }: ToolProps) {
                     </Button>
                   </div>
                 </div>
-                {open === i && (o.rows.length ? <DataTable headers={(o.rows[0] ?? []).map(String)} rows={o.rows.slice(1)} t={t} /> : <p className="text-sm text-text-tertiary">{t.emptySheet}</p>)}
+                {open === i && (o.rows.length ? <DataTable headers={(o.rows[0] ?? []).map(String)} rows={o.rows.slice(1)} t={t} /> : <EmptyState bare compact icon={null} title={t.emptySheet} />)}
               </div>
             ))}
           </div>

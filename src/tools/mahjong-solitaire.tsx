@@ -15,6 +15,16 @@ const WIND_EN = ["E", "S", "W", "N"];
 const DRAGONS = ["中", "發"];
 const FLOWERS = ["梅", "蘭", "菊", "竹"];
 const SEASONS = ["春", "夏", "秋", "冬"];
+// Table and tile colours are game data (green felt, ivory tiles), not UI chrome. Face ink colours live in TileFace.
+const TABLE = {
+  felt: "#1f5f46",
+  focus: "#2563eb",
+  edge: "#b9a77c",
+  face: "#fdf8ec",
+  selected: "#fde68a",
+  hint: "#bbf7d0",
+  stroke: "#8a7a55",
+} as const;
 
 function TileFace({ f }: { f: number }) {
   const cx = TW / 2;
@@ -157,8 +167,8 @@ export default function MahjongSolitaire({ t }: ToolProps) {
         </Banner>
       )}
 
-      <div dir="ltr" className="overflow-auto rounded-2xl border border-border bg-[#1f5f46] p-2 sm:p-4">
-        <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full min-w-[22rem] max-w-4xl select-none" role="group" aria-label={t.board}>
+      <div dir="ltr" className="overflow-auto rounded-2xl border border-border p-2 sm:p-4" style={{ backgroundColor: TABLE.felt }}>
+        <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full min-w-[22rem] max-w-4xl select-none" style={{ ["--tile-focus" as string]: TABLE.focus }} role="group" aria-label={t.board}>
           {order.map((i) => {
             const tile = tiles[i];
             if (tile.gone) return null;
@@ -177,10 +187,10 @@ export default function MahjongSolitaire({ t }: ToolProps) {
                 role={isFree ? "button" : undefined}
                 aria-label={isFree ? fmt(isSel ? t.tileSelected : t.tile, { face: faceName(tile.face) }) : undefined}
                 aria-hidden={isFree ? undefined : true}
-                className={isFree ? "cursor-pointer outline-none [&:focus-visible>rect:nth-child(2)]:stroke-[#2563eb] [&:focus-visible>rect:nth-child(2)]:stroke-[3]" : undefined}
+                className={isFree ? "cursor-pointer outline-none [&:focus-visible>rect:nth-child(2)]:stroke-(--tile-focus) [&:focus-visible>rect:nth-child(2)]:stroke-[3]" : undefined}
               >
-                <rect x={3} y={3} width={TW} height={TH} rx={5} fill="#b9a77c" />
-                <rect width={TW} height={TH} rx={5} fill={isSel ? "#fde68a" : isHint ? "#bbf7d0" : "#fdf8ec"} stroke="#8a7a55" strokeWidth={1} />
+                <rect x={3} y={3} width={TW} height={TH} rx={5} fill={TABLE.edge} />
+                <rect width={TW} height={TH} rx={5} fill={isSel ? TABLE.selected : isHint ? TABLE.hint : TABLE.face} stroke={TABLE.stroke} strokeWidth={1} />
                 <TileFace f={tile.face} />
                 {dimBlocked && !isFree && <rect width={TW} height={TH} rx={5} fill="#000" opacity={0.28} />}
               </g>

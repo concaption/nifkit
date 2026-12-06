@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
-import { CopyButton, fmt, type Common } from "../kit";
+import { CopyButton, EmptyState, fmt, type Common } from "../kit";
 
 export type ErrEntry = {
   code: string;
@@ -77,7 +77,7 @@ export function ErrorLookup({ t, c, entries, classes, extract, placeholder, fall
             setLimit(PAGE);
           }}
           placeholder={placeholder}
-          className="w-full resize-y rounded-xl border border-border bg-surface-card px-4 py-3 font-mono text-sm text-text-primary placeholder:text-text-muted hover:border-border-hover focus:border-brand-primary focus:shadow-focus focus:outline-none"
+          className="field resize-y font-mono"
         />
         <div className="flex flex-wrap items-end gap-3">
           {classes && (
@@ -93,7 +93,7 @@ export function ErrorLookup({ t, c, entries, classes, extract, placeholder, fall
       </div>
 
       {list.length === 0 ? (
-        <p className="text-sm text-text-secondary">{t.noMatch}</p>
+        <EmptyState compact title={t.noMatch} />
       ) : (
         <ul className="space-y-3">
           {list.slice(0, limit).map((e) => (

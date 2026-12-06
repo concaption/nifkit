@@ -8,7 +8,7 @@ import { fromB64, fromUtf8, toB64, utf8 } from "./_security-3/bytes";
 
 function Line({ label, value, c }: { label: string; value: string; c: Record<string, string> }) {
   return (
-    <div className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-surface-card p-3 shadow-xs">
+    <div className="panel flex min-w-0 items-center gap-3 p-3">
       <div className="min-w-0 flex-1">
         <div className="text-xs text-text-secondary">{label}</div>
         <div className="break-all font-mono text-[13px] text-text-primary" dir="ltr">

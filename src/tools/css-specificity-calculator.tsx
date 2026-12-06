@@ -1,7 +1,7 @@
 "use client";
 import { useDeferredValue, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { Controls, Panel, Segmented, fmt, type ToolProps } from "./kit";
+import { Controls, ErrorText, fmt, Panel, Segmented, type ToolProps } from "./kit";
 import { cmpSpec, selectorsIn, specificity, type Spec, type SpecPart } from "./_web-dev-3/css";
 import { TextInput } from "./_text/TextInput";
 
@@ -75,7 +75,7 @@ export default function CssSpecificityCalculator({ t, c }: ToolProps) {
                   )}
                 </div>
                 {r.err ? (
-                  <p className="mt-1 text-xs text-semantic-error">{r.err}</p>
+                  <ErrorText msg={r.err} className="mt-1 text-xs" />
                 ) : (
                   <div dir="ltr" className="mt-2 flex flex-wrap gap-1">
                     {r.parts.map((p, j) => (

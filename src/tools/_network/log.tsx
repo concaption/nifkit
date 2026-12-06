@@ -105,7 +105,7 @@ export function LiveLog({ t, c, log, setLog, filename }: { t: Record<string, str
                       <CopyButton text={e.data} c={c} variant="ghost" />
                     </span>
                   </div>
-                  <pre dir="ltr" className={`whitespace-pre-wrap break-all text-start font-mono text-[12.5px] ${e.dir === "err" ? "text-semantic-error-muted-foreground" : e.dir === "sys" ? "text-text-secondary" : "text-text-primary"}`}>
+                  <pre dir="ltr" className={`whitespace-pre-wrap break-all text-start font-mono text-[13px] ${e.dir === "err" ? "text-semantic-error-muted-foreground" : e.dir === "sys" ? "text-text-secondary" : "text-text-primary"}`}>
                     {p ?? e.data}
                   </pre>
                 </li>

@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Controls, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { money, parseNum, plain } from "./_utilities/num";
 import { Headline, ModeSwitch, Num, StackedBars } from "./_utilities/ui";
 
@@ -71,7 +71,7 @@ export default function SavingsGoal({ t, c }: ToolProps) {
       {!r ? (
         <p className="text-sm text-text-tertiary">{t.enterValues}</p>
       ) : "never" in r ? (
-        <p className="text-sm text-semantic-error">{t.never}</p>
+        <ErrorText variant="panel" msg={t.never} />
       ) : "pmt" in r && r.pmt !== undefined ? (
         <>
           <Headline label={t.monthlyNeeded} value={money(r.pmt)} sub={fmt(t.forMonths, { n: r.n })} copy={plain(r.pmt, 15)} c={c} />

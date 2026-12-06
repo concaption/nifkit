@@ -196,7 +196,7 @@ export default function Studio({
               </div>
               <input ref={picker} type="file" accept={IMG_ACCEPT} hidden onChange={(e) => (open(e.target.files?.[0]), (e.target.value = ""))} />
             </div>
-            <div className="grid place-items-center overflow-auto rounded-xl border border-border bg-surface-section p-3">
+            <div className="grid place-items-center overflow-auto subpanel">
               <canvas
                 ref={view}
                 className="block h-auto max-h-[65vh] max-w-full touch-none rounded-sm object-contain"

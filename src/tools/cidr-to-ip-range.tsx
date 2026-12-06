@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { NumberField } from "@/components/ui/NumberField";
-import { Check, CopyButton, DownloadButton, Output, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Check, CopyButton, DownloadButton, ErrorText, fmt, Output, Stat, Stats, type ToolProps } from "./kit";
 import { CodeInput } from "./_dev-validate/ui";
 import { classify, fmt4, fmt6, expand6, maskBig, parseIp } from "./_network/ip";
 
@@ -129,13 +129,18 @@ export default function CidrToIpRange({ t, c }: ToolProps) {
             <Stat label={t.invalid} value={bad.length} />
           </Stats>
           {bad.length > 0 && (
-            <div className="panel space-y-1 text-sm">
-              {bad.map((b, i) => (
-                <p key={i} className="text-semantic-error-muted-foreground">
-                  {fmt(t.badLine, { line: b.line })} <code dir="ltr" className="font-mono">{b.input}</code>
-                </p>
-              ))}
-            </div>
+            <ErrorText
+              variant="panel"
+              msg={
+                <div className="space-y-1">
+                  {bad.map((b, i) => (
+                    <p key={i}>
+                      {fmt(t.badLine, { line: b.line })} <code dir="ltr" className="font-mono">{b.input}</code>
+                    </p>
+                  ))}
+                </div>
+              }
+            />
           )}
           <div className="flex flex-wrap items-center justify-end gap-2">
             <Check label={t.full6} v={full6} set={setFull6} />

@@ -3,7 +3,7 @@
 // and a scrollable table. Built on FoxReach tokens and the tool kit.
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { CopyButton, DownloadButton, type Common } from "../kit";
+import { ChipGroup, CopyButton, DataTable as KitTable, DownloadButton, ResultHero, type Common } from "../kit";
 
 /** A text input for numbers that updates on every keystroke (NumberField only commits on blur). */
 export function Num({
@@ -57,20 +57,9 @@ export function Num({
   );
 }
 
-/** The headline answer of a calculator: label, big value, optional sub line and copy. */
+/** The headline answer of a calculator: label, big value, optional sub line and copy. Kit ResultHero. */
 export function Headline({ label, value, sub, copy, c }: { label: ReactNode; value: ReactNode; sub?: ReactNode; copy?: string; c?: Common }) {
-  return (
-    <div className="panel flex flex-wrap items-start justify-between gap-3 border-brand-primary/30 bg-brand-primary-light/30">
-      <div className="min-w-0">
-        <div className="text-sm text-text-secondary">{label}</div>
-        <div className="mt-1 break-words text-[30px] font-semibold leading-9 tracking-tight text-text-primary tabular-nums" dir="ltr">
-          {value}
-        </div>
-        {sub != null && <div className="mt-1 text-sm text-text-secondary">{sub}</div>}
-      </div>
-      {copy != null && c && <CopyButton text={copy} c={c} />}
-    </div>
-  );
+  return <ResultHero label={label} value={value} sub={sub} action={copy != null && c ? <CopyButton text={copy} c={c} /> : undefined} />;
 }
 
 /** Width of an element in CSS px, so charts draw at real size (text stays readable on phones and wide screens). */
@@ -134,41 +123,16 @@ export function StackedBars({ data, aLabel, bLabel, xLabel }: { data: { x: strin
   );
 }
 
-/** Scrollable data table with optional CSV download. Numeric cells are right-aligned (end). */
-export function DataTable({ head, rows, csv, filename, c, title }: { head: string[]; rows: (string | number)[][]; csv?: string; filename?: string; c: Common; title?: ReactNode }) {
+/** Scrollable data table with optional CSV download. Numeric cells are end-aligned. Kit DataTable. */
+export function DataTable({ head, rows, csv, filename, c, title }: { head: string[]; rows: ReactNode[][]; csv?: string; filename?: string; c: Common; title?: ReactNode }) {
   return (
-    <div className="panel p-0">
-      {(title || csv) && (
-        <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
-          <div className="text-sm font-medium text-text-primary">{title}</div>
-          {csv && filename && <DownloadButton data={csv} filename={filename} type="text/csv;charset=utf-8" c={c} label="CSV" />}
-        </div>
-      )}
-      <div className="max-h-96 overflow-auto">
-        <table className="w-full text-sm tabular-nums">
-          <thead className="sticky top-0 bg-surface-section text-text-secondary">
-            <tr>
-              {head.map((h, i) => (
-                <th key={i} scope="col" className={cn("whitespace-nowrap px-4 py-2 font-medium", i === 0 ? "text-start" : "text-end")}>
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r, i) => (
-              <tr key={i} className="border-t border-border">
-                {r.map((v, j) => (
-                  <td key={j} className={cn("whitespace-nowrap px-4 py-1.5 text-text-primary", j === 0 ? "text-start" : "text-end")} dir={j === 0 ? undefined : "ltr"}>
-                    {v}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
+    <KitTable
+      title={title || undefined}
+      caption={typeof title === "string" ? title : undefined}
+      actions={csv && filename ? <DownloadButton data={csv} filename={filename} type="text/csv;charset=utf-8" c={c} label="CSV" /> : undefined}
+      columns={head.map((h, i) => (i === 0 ? { header: h } : { header: h, numeric: true }))}
+      rows={rows}
+    />
   );
 }
 
@@ -217,7 +181,7 @@ export function LineChart({ series, xLabels, ariaLabel, marker }: { series: { la
       <div className="mb-3 flex flex-wrap items-center gap-4 text-xs text-text-secondary">
         {series.map((s, i) => (
           <span key={i} className="inline-flex items-center gap-1.5">
-            <span className={cn("h-0.5 w-4 rounded", dot[i % dot.length])} aria-hidden="true" />
+            <span className={cn("h-0.5 w-4 rounded-sm", dot[i % dot.length])} aria-hidden="true" />
             {s.label}
           </span>
         ))}
@@ -256,25 +220,16 @@ export function LineChart({ series, xLabels, ariaLabel, marker }: { series: { la
   );
 }
 
-/** A small row of quick-pick chips (e.g. common rates). */
+/** A small row of quick-pick chips (e.g. common rates). Kit ChipGroup. */
 export function Chips({ items, onPick, label }: { items: { label: string; value: string }[]; onPick: (v: string) => void; label?: ReactNode }) {
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      {label != null && <span className="me-1 text-xs text-text-tertiary">{label}</span>}
-      {items.map((it) => (
-        <button
-          key={it.value}
-          type="button"
-          onClick={() => onPick(it.value)}
-          className="rounded-lg border border-border bg-surface-card px-2.5 py-1 text-xs touch:min-h-9 touch:px-3 touch:text-[13px] text-text-secondary shadow-xs transition-colors hover:border-border-hover hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none"
-          dir="ltr"
-        >
-          {it.label}
-        </button>
-      ))}
-    </div>
+    <ChipGroup
+      size="sm"
+      label={typeof label === "string" ? label : ""}
+      showLabel={label != null ? "inline" : undefined}
+      options={items.map((it) => ({ value: it.value, label: <span dir="ltr">{it.label}</span> }))}
+      onPick={onPick}
+    />
   );
 }
 
-/** Pass to <Stats className>: smaller stat numbers on phones so long amounts do not break mid-number. */
-export const statFit = "max-sm:[&_.tabular-nums]:text-xl max-sm:[&_.tabular-nums]:leading-7";

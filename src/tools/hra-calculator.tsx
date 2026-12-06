@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { parseNum, plain } from "./_finance/num";
-import { DataTable, Headline, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, Num } from "./_finance/ui";
 import { hraExemption } from "./_finance-2/calc";
 import { Note, moneyFormatter } from "./_finance-2/money";
 
@@ -32,10 +32,10 @@ export default function HraCalculator({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Field label={t.enterAs}>
-          <Segmented value={period} onChange={setPeriod} label={t.enterAs} options={[{ value: "month", label: t.monthly }, { value: "year", label: t.yearly }]} />
+          <Segmented size="field" value={period} onChange={setPeriod} label={t.enterAs} options={[{ value: "month", label: t.monthly }, { value: "year", label: t.yearly }]} />
         </Field>
         <Field label={t.city}>
-          <Segmented value={city} onChange={setCity} label={t.city} options={[{ value: "metro", label: t.metro }, { value: "other", label: t.other }]} />
+          <Segmented size="field" value={city} onChange={setCity} label={t.city} options={[{ value: "metro", label: t.metro }, { value: "other", label: t.other }]} />
         </Field>
         <Num label={t.basic} value={basic} onChange={setBasic} prefix="₹" hint={per} />
         <Num label={t.da} value={da} onChange={setDa} prefix="₹" hint={t.daHint} />
@@ -45,7 +45,7 @@ export default function HraCalculator({ t, c }: ToolProps) {
       {r ? (
         <>
           <Headline label={t.exempt} value={m(r.exempt)} sub={fmt(t.exemptSub, { v: m(r.exempt / 12) })} copy={plain(r.exempt)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.taxable} value={m(r.taxable)} hint={t.taxableHint} />
             <Stat label={t.received} value={m(r.a)} hint={t.perYear} />
             <Stat label={t.salary} value={m(r.sal)} hint={t.salaryHint} />

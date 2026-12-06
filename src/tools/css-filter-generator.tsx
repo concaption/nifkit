@@ -153,7 +153,7 @@ export default function CssFilterGenerator({ t, c }: ToolProps) {
               className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface-card px-2 py-1.5 text-[13px] font-medium text-text-primary shadow-xs hover:border-border-hover focus-visible:shadow-focus focus-visible:outline-none"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={url} alt="" className="h-6 w-8 rounded object-cover" style={{ filter: filterValue({ ...DEF, ...PRESETS[k] }) }} />
+              <img src={url} alt="" className="h-6 w-8 rounded-sm object-cover" style={{ filter: filterValue({ ...DEF, ...PRESETS[k] }) }} />
               {t[k] ?? k}
             </button>
           ))}

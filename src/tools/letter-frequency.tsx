@@ -82,7 +82,7 @@ export default function LetterFrequency({ t, c }: ToolProps) {
           {r.shift.shift ? (
             <>
               <p className="text-sm text-text-secondary">{fmt(t.shiftGuess, { n: r.shift.shift })}</p>
-              <p dir="ltr" className="max-h-40 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-border bg-surface-section p-3 font-mono text-[13px] text-text-primary">
+              <p dir="ltr" className="subpanel max-h-40 overflow-auto whitespace-pre-wrap break-words font-mono text-[13px] text-text-primary">
                 {decoded.slice(0, 2000)}
               </p>
             </>

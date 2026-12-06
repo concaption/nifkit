@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { Check, ErrorText, Panel, PaneHeader, Stat, Stats, type ToolProps } from "./kit";
+import { Check, DataTable, ErrorText, Panel, PaneHeader, Stat, Stats, type ToolProps } from "./kit";
 import { uniqueNames, type Table } from "./_data/csv";
 import { CsvResult } from "./_data/CsvResult";
 import { HEADER_CASES, VALUE_OPS, applyValueOp, headerCase, type HeaderCase, type ValueOp } from "./_data/cleanops";
@@ -126,36 +126,18 @@ export default function CsvCleaner({ t, c }: ToolProps) {
       {headers.length > 0 && (
         <Panel>
           <PaneHeader label={t.columns} />
-          <div className="max-h-96 overflow-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-start text-xs text-text-tertiary">
-                  <th className="px-2 py-1 text-start font-medium">{t.keep}</th>
-                  <th className="px-2 py-1 text-start font-medium">{t.column}</th>
-                  <th className="px-2 py-1 text-start font-medium">{t.rename}</th>
-                  <th className="px-2 py-1 text-start font-medium">{t.convert}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {headers.map((h, i) => (
-                  <tr key={i} className="border-t border-border">
-                    <td className="px-2 py-1">
-                      <Check label={<span className="sr-only">{h}</span>} v={cols[i]?.keep ?? true} set={(v) => setCol(i, { keep: v })} />
-                    </td>
-                    <td className="max-w-40 truncate px-2 py-1 text-text-primary" title={h}>
-                      {h}
-                    </td>
-                    <td className="px-2 py-1">
-                      <Input aria-label={`${t.rename}: ${h}`} value={cols[i]?.name ?? ""} placeholder={headerCase(h, hCase)} onChange={(e) => setCol(i, { name: e.target.value })} className="min-w-32 py-1.5" dir="auto" />
-                    </td>
-                    <td className="px-2 py-1">
-                      <Select aria-label={`${t.convert}: ${h}`} size="sm" containerClassName="min-w-40" value={cols[i]?.op ?? "none"} onChange={(v) => setCol(i, { op: v as ValueOp })} options={opOptions} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            framed={false}
+            dense
+            className="overflow-hidden rounded-xl border border-border"
+            rows={headers.map((h, i) => ({ h, i }))}
+            columns={[
+              { key: "keep", header: t.keep, width: "1%", render: ({ h, i }) => <Check label={<span className="sr-only">{h}</span>} v={cols[i]?.keep ?? true} set={(v) => setCol(i, { keep: v })} /> },
+              { key: "col", header: t.column, render: ({ h }) => <span title={h} className="block max-w-40 truncate">{h}</span> },
+              { key: "rename", header: t.rename, render: ({ h, i }) => <Input aria-label={`${t.rename}: ${h}`} value={cols[i]?.name ?? ""} placeholder={headerCase(h, hCase)} onChange={(e) => setCol(i, { name: e.target.value })} className="min-w-32 py-1.5" dir="auto" /> },
+              { key: "op", header: t.convert, render: ({ h, i }) => <Select aria-label={`${t.convert}: ${h}`} size="sm" containerClassName="min-w-40" value={cols[i]?.op ?? "none"} onChange={(v) => setCol(i, { op: v as ValueOp })} options={opOptions} /> },
+            ]}
+          />
         </Panel>
       )}
       <Stats className="lg:grid-cols-5">

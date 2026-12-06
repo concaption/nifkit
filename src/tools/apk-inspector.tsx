@@ -242,7 +242,7 @@ export default function ApkInspector({ t, c }: ToolProps) {
           )}
           {tab === "manifest" && (
             <div className="space-y-2">
-              <pre className="max-h-[640px] overflow-auto rounded-xl border border-border bg-surface-section p-3 font-mono text-[12.5px] leading-5 text-text-primary" dir="ltr">{info.xml}</pre>
+              <pre className="max-h-[640px] overflow-auto subpanel font-mono text-[13px] leading-5 text-text-primary" dir="ltr">{info.xml}</pre>
               <DownloadButton data={info.xml} filename={`${baseName(file!.name)}-AndroidManifest.xml`} type="application/xml" c={c} />
             </div>
           )}

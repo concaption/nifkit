@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import { Info } from "@/components/icons";
 import { DatePicker, TimePicker } from "@/components/ui/DatePicker";
 import { cn } from "@/lib/utils";
-import { Check, CopyButton, fmt, type ToolProps } from "./kit";
+import { Check, CopyButton, fmt, type ToolProps, ErrorText } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { ANIMALS } from "./_faith/lunisolar";
 import { PlacePicker, placeTx, usePlace } from "./_faith/place";
@@ -44,7 +44,7 @@ export default function BaziCalculator({ t, c }: ToolProps) {
     const p = pillarsOf(E.astro, E.cal("zh"), instant, civil, { yearRule: "lichun", ziChangesDay: zi });
     return { p, solarMs, civil };
   }, [E, place, day, time, solar, zi]);
-  if (error) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (error) return <ErrorText variant="panel" msg={t.loadError} />;
   if (!E || !place) return <div className="panel h-96 skeleton" aria-busy="true" />;
 
   const counts = ELEMENTS.map(() => 0);

@@ -3,7 +3,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
-import { Check, CopyButton, DownloadButton, PaneHeader, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Check, CopyButton, DataTable, DownloadButton, PaneHeader, Stat, Stats, fmt, type ToolProps } from "./kit";
 
 type Hit = { ip: string; v: 4 | 6; port?: string; kind: string; count: number };
 
@@ -134,30 +134,18 @@ export default function ExtractIpAddresses({ t, c }: ToolProps) {
         <Stat label={t.k_public} value={hits.filter((h) => h.kind === "public").length} />
       </Stats>
       {hits.length > 0 && (
-        <div className="overflow-auto rounded-2xl border border-border bg-surface-card">
-          <table className="w-full min-w-[480px] text-sm">
-            <thead className="bg-surface-section text-xs text-text-secondary">
-              <tr>
-                <th scope="col" className="px-3 py-2 text-start font-medium">{t.address}</th>
-                <th scope="col" className="px-3 py-2 text-start font-medium">{t.version}</th>
-                <th scope="col" className="px-3 py-2 text-start font-medium">{t.type}</th>
-                <th scope="col" className="px-3 py-2 text-start font-medium">{t.port}</th>
-                <th scope="col" className="px-3 py-2 text-end font-medium">{t.count}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {hits.slice(0, 1000).map((h, i) => (
-                <tr key={i} className="border-t border-border">
-                  <td className="px-3 py-1.5 font-mono text-[12.5px] break-all" dir="ltr">{h.ip}</td>
-                  <td className="px-3 py-1.5">IPv{h.v}</td>
-                  <td className="px-3 py-1.5"><Badge variant={variant(h.kind)}>{t["k_" + h.kind]}</Badge></td>
-                  <td className="px-3 py-1.5 font-mono" dir="ltr">{h.port ?? ""}</td>
-                  <td className="px-3 py-1.5 text-end tabular-nums">{h.count}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DataTable
+          dense
+          maxHeight={null}
+          rows={hits.slice(0, 1000)}
+          columns={[
+            { key: "ip", header: t.address, mono: true, wrap: true, render: (h) => h.ip },
+            { key: "v", header: t.version, render: (h) => `IPv${h.v}` },
+            { key: "kind", header: t.type, render: (h) => <Badge variant={variant(h.kind)}>{t["k_" + h.kind]}</Badge> },
+            { key: "port", header: t.port, mono: true, render: (h) => h.port ?? "" },
+            { key: "count", header: t.count, numeric: true, render: (h) => h.count },
+          ]}
+        />
       )}
     </div>
   );

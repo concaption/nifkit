@@ -9,7 +9,7 @@ import { Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { type ESeries, fmtNum, fmtSI } from "./_eng-electrical/num";
 import { comboSearch } from "./_eng-electrical/circuits";
 import { Dot, Part, Terminal, Wire, type Kind } from "./_eng-electrical/draw";
-import { Headline, Note, Qty, Table, U, type Unit, Working, qv, statFit } from "./_eng-electrical/ui";
+import { Headline, Note, Qty, Table, U, type Unit, Working, qv } from "./_eng-electrical/ui";
 
 type Comp = "R" | "C" | "L";
 const UNITS: Record<Comp, Unit[]> = { R: U.ohm, C: U.farad, L: U.henry };
@@ -187,7 +187,7 @@ export default function SeriesParallel({ t, c }: ToolProps) {
           </Controls>
           {T > 0 ? (
             <>
-              <Stats className={statFit}>
+              <Stats>
                 {bestBy.map((b) => (
                   <Stat key={b.count} label={fmt(t.bestN, { n: b.count })} value={b.expr} hint={`${fmtSI(b.value, SYM[comp], 5)} (${b.errPct >= 0 ? "+" : ""}${b.errPct.toFixed(3)}%)`} />
                 ))}

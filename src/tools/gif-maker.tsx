@@ -167,7 +167,7 @@ export default function GifMaker({ t, c }: ToolProps) {
       <ErrorText msg={err} />
       {out && (
         <div className="panel space-y-3">
-          <div className="grid place-items-center overflow-auto rounded-xl border border-border bg-surface-section p-3" style={CHECKER}>
+          <div className="grid place-items-center overflow-auto subpanel" style={CHECKER}>
             <img src={out.url} alt={t.result} className="block h-auto max-h-[70vh] max-w-full" />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2">

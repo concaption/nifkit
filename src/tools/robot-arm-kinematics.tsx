@@ -5,7 +5,7 @@ import { ExportButtons } from "./eng-plot";
 import { Check, Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { fmtNum, parseNum } from "./_eng-systems/num";
 import { fk, ik2, ik3, ikDls } from "./_eng-systems/sci";
-import { Note, Qty, Table, Working, statFit } from "./_eng-systems/ui";
+import { Note, Qty, Table, Working } from "./_eng-systems/ui";
 
 const D2R = Math.PI / 180;
 const wrap = (d: number) => ((((d + 180) % 360) + 360) % 360) - 180;
@@ -122,7 +122,7 @@ export default function RobotArm({ t }: ToolProps) {
       {msg && <Note tone="warn">{msg}</Note>}
       {ok && pose ? (
         <>
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.endPos} value={`(${fmtNum(eff[0])}, ${fmtNum(eff[1])})`} />
             <Stat label={t.orient} value={`${fmtNum(wrap(phiTot / D2R))}°`} />
             {th.slice(0, nL).map((d, i) => (

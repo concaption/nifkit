@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Codec, errText } from "./_encode/Codec";
 import { convertLine, domainToAscii, domainToUnicode } from "./_encode/punycode";
-import { Check, fmt, type ToolProps } from "./kit";
+import { Check, DataTable, fmt, type ToolProps } from "./kit";
 
 /** UTS #46 mapping as the browser's URL parser does it (handles ß, full-width letters, etc.). */
 function browserAscii(domain: string) {
@@ -59,26 +59,15 @@ export default function PunycodeConverter({ t, c }: ToolProps) {
       controls={(mode) => (mode === "enc" ? <Check label={t.uts46} v={uts46} set={setUts46} /> : <p className="text-sm text-text-tertiary">{t.decodeHint}</p>)}
       below={() =>
         rows.length > 0 && (
-          <div className="overflow-auto rounded-2xl border border-border bg-surface-card shadow-card">
-            <table className="w-full text-sm">
-              <thead className="bg-surface-section text-text-secondary">
-                <tr>
-                  <th className="px-3 py-2 text-start font-medium">{t.colInput}</th>
-                  <th className="px-3 py-2 text-start font-medium">{t.colOutput}</th>
-                  <th className="px-3 py-2 text-start font-medium">{t.colStatus}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {rows.slice(0, 1000).map((r, i) => (
-                  <tr key={i}>
-                    <td className="break-all px-3 py-2" dir="auto">{r.from}</td>
-                    <td className="break-all px-3 py-2 font-mono text-[13px]" dir="auto">{r.to}</td>
-                    <td className="px-3 py-2">{r.ok ? r.from === r.to ? <Badge>{t.unchanged}</Badge> : <Badge variant="success">{t.converted}</Badge> : <Badge variant="error">{r.msg}</Badge>}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            maxHeight="36rem"
+            rows={rows.slice(0, 1000).map((r) => ({ r }))}
+            columns={[
+              { key: "from", header: t.colInput, wrap: true, render: ({ r }) => <span dir="auto">{r.from}</span> },
+              { key: "to", header: t.colOutput, wrap: true, className: "font-mono text-[13px]", render: ({ r }) => <span dir="auto">{r.to}</span> },
+              { key: "st", header: t.colStatus, render: ({ r }) => (r.ok ? r.from === r.to ? <Badge>{t.unchanged}</Badge> : <Badge variant="success">{t.converted}</Badge> : <Badge variant="error">{r.msg}</Badge>) },
+            ]}
+          />
         )
       }
     />

@@ -153,19 +153,19 @@ export default function CookieParser({ t, c }: ToolProps) {
                   <tbody>
                     <tr className="border-t border-border">
                       <th scope="row" className="w-32 py-1.5 pe-3 text-start font-medium text-text-secondary">{t.value}</th>
-                      <td className="break-all py-1.5 font-mono text-[12.5px]" dir="ltr">{ck.value}</td>
+                      <td className="break-all py-1.5 font-mono text-[13px]" dir="ltr">{ck.value}</td>
                     </tr>
                     {ck.decoded !== ck.value && (
                       <tr className="border-t border-border">
                         <th scope="row" className="py-1.5 pe-3 text-start font-medium text-text-secondary">{t.decoded}</th>
-                        <td className="break-all py-1.5 font-mono text-[12.5px]" dir="ltr">{ck.decoded}</td>
+                        <td className="break-all py-1.5 font-mono text-[13px]" dir="ltr">{ck.decoded}</td>
                       </tr>
                     )}
                     {ck.attrs.map(([k, v], j) => (
                       <tr key={j} className="border-t border-border">
                         <th scope="row" className="py-1.5 pe-3 text-start font-medium text-text-secondary" dir="ltr">{k}</th>
                         <td className="py-1.5">
-                          <code className="break-all font-mono text-[12.5px]" dir="ltr">{v || "✓"}</code>
+                          <code className="break-all font-mono text-[13px]" dir="ltr">{v || "✓"}</code>
                           {t["a_" + k.toLowerCase()] && <span className="block text-xs text-text-tertiary">{t["a_" + k.toLowerCase()]}</span>}
                         </td>
                       </tr>

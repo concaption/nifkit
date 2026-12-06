@@ -15,7 +15,7 @@ type T = Record<string, string>;
 export function SurahHeader({ s, t, lang, className }: { s: number; t: T; lang: string; className?: string }) {
   const m = surahMeta(s);
   return (
-    <div className={cn("rounded-xl border border-border bg-surface-section px-3 py-2 text-center", className)}>
+    <div className={cn("subpanel px-3 py-2 text-center", className)}>
       <p lang="ar" dir="rtl" className="text-2xl leading-relaxed text-text-primary">
         سورة {m.ar}
       </p>

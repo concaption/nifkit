@@ -8,7 +8,7 @@ import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { Switch } from "@/components/ui/Switch";
 import { cn } from "@/lib/utils";
-import { fmt } from "../kit";
+import { Chip, fmt } from "../kit";
 import { FONTS, LAYOUTS, SIZES, THEMES, tableSize, type Align, type Anchor, type Cell, type Deck, type Geom, type ImageObj, type LayoutId, type LineObj, type Obj, type Para, type ShapeObj, type Slide, type TableObj, type Theme, type Transition } from "./model";
 import { SlideThumb } from "./SlideView";
 import type { RunStyle } from "./richtext";
@@ -106,9 +106,9 @@ export function ColorField({ label, value, onChange, swatches, allowNone, noneLa
           }}
         />
         {allowNone ? (
-          <button type="button" onClick={() => onChange(null)} className={cn("h-8 shrink-0 rounded-lg border border-border px-2 text-xs text-text-secondary hover:border-border-hover", value == null && "border-brand-primary text-brand-primary")}>
+          <Chip size="sm" active={value == null} onClick={() => onChange(null)} className="h-8 touch:h-10">
             {noneLabel}
-          </button>
+          </Chip>
         ) : null}
       </div>
       {swatches?.length ? (
@@ -214,7 +214,7 @@ export const Thumbs = memo(function Thumbs({ deck, cur, onPick, onMove, onAdd, o
             <div className={cn("relative min-w-0 flex-1 overflow-hidden rounded-md border bg-surface-card", i === cur ? "border-brand-primary ring-2 ring-brand-primary/40" : "border-border group-hover:border-border-hover", s.hidden && "opacity-45")}>
               <ThumbBox slide={s} deck={deck} />
               {s.hidden ? (
-                <span className="absolute end-1 top-1 rounded bg-surface-card/90 p-0.5 text-text-secondary">
+                <span className="absolute end-1 top-1 rounded-sm bg-surface-card/90 p-0.5 text-text-secondary">
                   <EyeOff size={12} aria-label={t.hidden} />
                 </span>
               ) : null}

@@ -121,7 +121,7 @@ export default function HarFileViewer({ t, c }: ToolProps) {
   };
   const kv = (rows: NV[] | undefined) =>
     rows?.length ? (
-      <table className="w-full text-[12.5px]">
+      <table className="w-full text-[13px]">
         <tbody>
           {rows.map((h, i) => (
             <tr key={i} className="border-t border-border align-top">
@@ -170,7 +170,7 @@ export default function HarFileViewer({ t, c }: ToolProps) {
             <Select label={t.type} value={type} onChange={(v) => setType(v as typeof type)} options={TYPES.map((x) => ({ value: x, label: t["t_" + x] }))} />
             <Select label={t.status} value={status} onChange={setStatus} options={[{ value: "all", label: t.t_all }, { value: "2", label: "2xx" }, { value: "3", label: "3xx" }, { value: "4", label: "4xx" }, { value: "5", label: "5xx" }, { value: "err", label: t.failed }]} />
           </div>
-          <div className="max-h-[60vh] overflow-auto rounded-2xl border border-border bg-surface-card">
+          <div className="max-h-[60vh] overflow-auto rounded-2xl border border-border bg-surface-card shadow-card">
             <table className="w-full min-w-[760px] text-sm">
               <thead className="sticky top-0 z-10 bg-surface-section text-xs text-text-secondary">
                 <tr>
@@ -209,8 +209,8 @@ export default function HarFileViewer({ t, c }: ToolProps) {
                       <td className="px-3 py-1.5 text-end text-xs tabular-nums" dir="ltr">{formatBytes(Math.max(0, e.response._transferSize ?? e.response.bodySize ?? e.response.content?.size ?? 0))}</td>
                       <td className="px-3 py-1.5 text-end text-xs tabular-nums" dir="ltr">{Math.round(e.time)} ms</td>
                       <td className="px-3 py-1.5" dir="ltr">
-                        <div className="relative h-2.5 w-full rounded bg-surface-section">
-                          <div className="absolute top-0 flex h-full overflow-hidden rounded" style={{ left: `${(start / har.end!) * 100}%`, width: `${Math.max(0.6, (Math.max(0, e.time) / har.end!) * 100)}%` }}>
+                        <div className="relative h-2.5 w-full rounded-sm bg-surface-section">
+                          <div className="absolute top-0 flex h-full overflow-hidden rounded-sm" style={{ left: `${(start / har.end!) * 100}%`, width: `${Math.max(0.6, (Math.max(0, e.time) / har.end!) * 100)}%` }}>
                             {e.timings
                               ? PHASES.map(([p, cls]) => {
                                   const v = e.timings![p];
@@ -260,13 +260,13 @@ export default function HarFileViewer({ t, c }: ToolProps) {
                   <p className="text-xs font-medium text-text-secondary">{t.query}</p>
                   {kv(cur.request.queryString)}
                   <p className="text-xs font-medium text-text-secondary">{t.reqBody}</p>
-                  {cur.request.postData?.params?.length ? kv(cur.request.postData.params) : cur.request.postData?.text ? <pre className="max-h-80 overflow-auto whitespace-pre-wrap break-all rounded-xl bg-surface-section p-3 font-mono text-[12.5px]" dir="ltr">{cur.request.postData.text}</pre> : <p className="text-sm text-text-tertiary">{t.none}</p>}
+                  {cur.request.postData?.params?.length ? kv(cur.request.postData.params) : cur.request.postData?.text ? <pre className="max-h-80 overflow-auto whitespace-pre-wrap break-all rounded-xl bg-surface-section p-3 font-mono text-[13px]" dir="ltr">{cur.request.postData.text}</pre> : <p className="text-sm text-text-tertiary">{t.none}</p>}
                 </div>
               )}
               {tab === "response" && (
                 <div className="space-y-2">
                   <p className="text-xs text-text-tertiary" dir="ltr">{cur.response.content?.mimeType} · {formatBytes(Math.max(0, cur.response.content?.size ?? 0))}</p>
-                  {body(cur) ? <pre className="max-h-96 overflow-auto whitespace-pre-wrap break-all rounded-xl bg-surface-section p-3 font-mono text-[12.5px]" dir="ltr">{body(cur)}</pre> : <p className="text-sm text-text-tertiary">{t.noBody}</p>}
+                  {body(cur) ? <pre className="max-h-96 overflow-auto whitespace-pre-wrap break-all rounded-xl bg-surface-section p-3 font-mono text-[13px]" dir="ltr">{body(cur)}</pre> : <p className="text-sm text-text-tertiary">{t.noBody}</p>}
                 </div>
               )}
               {tab === "timing" && (

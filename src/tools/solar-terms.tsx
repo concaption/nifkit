@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Stat, Stats, download, fmt, type ToolProps } from "./kit";
+import { Stat, Stats, download, fmt, type ToolProps, ErrorText } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { ZoneSelect } from "./_sky-calendar/ZoneSelect";
 import { SOLAR_TERM_KEYS } from "./_faith/astro";
@@ -41,7 +41,7 @@ export default function SolarTerms({ t }: ToolProps) {
     const y = new Date(now).getUTCFullYear();
     return [...yearTerms(E.astro, y), ...yearTerms(E.astro, y + 1)].find((x) => x.ms > now) ?? null;
   }, [E, now]);
-  if (error) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (error) return <ErrorText variant="panel" msg={t.loadError} />;
   if (!E || !now) return <div className="panel h-96 skeleton" aria-busy="true" />;
   const en = (i: number) => t[`term_${SOLAR_TERM_KEYS[i]}`];
   const native = (i: number) => TERMS[names][i];

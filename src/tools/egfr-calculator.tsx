@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Controls, Field, Segmented, Stat, Stats, type ToolProps } from "./kit";
+import { Controls, Field, Segmented, Stat, Stats, type ToolProps, ErrorText } from "./kit";
 import { Headline, Num } from "./_utilities/ui";
 import { ckdEpi2021, ckdStage, UMOL_PER_MGDL } from "./_home-life/calc";
 import { pos } from "./_home-life/ui";
@@ -28,7 +28,7 @@ export default function EgfrCalculator({ t, c }: ToolProps) {
     <div className="space-y-4">
       <Controls>
         <Field label={t.unit}>
-          <Segmented
+          <Segmented size="field"
             value={u}
             label={t.unit}
             onChange={(v) => {
@@ -47,7 +47,7 @@ export default function EgfrCalculator({ t, c }: ToolProps) {
         <Num label={t.age} value={age} onChange={setAge} suffix={t.years} className="w-[calc(50%-0.5rem)] sm:w-32" />
         <SexField t={t} sex={sex} setSex={setSex} />
       </Controls>
-      {!okAge && <p className="text-sm text-semantic-error">{t.adultsOnly}</p>}
+      {!okAge && <ErrorText className="mt-0" msg={t.adultsOnly} />}
       {ok && (
         <>
           <Headline label="eGFR" value={`${Math.round(e)} mL/min/1.73 m²`} sub={`${t.stage} ${stage}: ${t[stage]}`} copy={`eGFR ${Math.round(e)} mL/min/1.73 m² (CKD-EPI 2021), ${stage}`} c={c} />

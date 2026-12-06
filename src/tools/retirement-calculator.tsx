@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { money, nf, parseNum, plain, toCsv } from "./_finance/num";
-import { DataTable, Headline, LineChart, Num, statFit } from "./_finance/ui";
+import { DataTable, Headline, LineChart, Num } from "./_finance/ui";
 
 type Year = { age: number; start: number; contrib: number; growth: number; withdraw: number; end: number; real: number };
 
@@ -97,7 +97,7 @@ export default function RetirementCalculator({ t, c }: ToolProps) {
       {r ? (
         <>
           <Headline label={fmt(t.atRetire, { a: r.Rt })} value={money(r.atRetire)} sub={fmt(t.atRetireSub, { v: money(r.realAtRetire) })} copy={plain(r.atRetire)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.sustain} value={money(r.sustain)} hint={fmt(t.sustainHint, { a: r.L })} />
             <Stat label={t.fourPct} value={money(r.fourPct)} hint={t.fourPctHint} />
             <Stat
@@ -109,7 +109,7 @@ export default function RetirementCalculator({ t, c }: ToolProps) {
           </Stats>
           {r.depletedAge !== null && <p className="text-sm text-semantic-warning">{fmt(t.shortfall, { w: money(r.want), s: money(r.sustain) })}</p>}
           <Field label={t.showIn}>
-            <Segmented value={money_} onChange={setMoney} label={t.showIn} options={[{ value: "real", label: t.real }, { value: "nominal", label: t.nominal }]} />
+            <Segmented size="field" value={money_} onChange={setMoney} label={t.showIn} options={[{ value: "real", label: t.real }, { value: "nominal", label: t.nominal }]} />
           </Field>
           <LineChart
             ariaLabel={t.chart}

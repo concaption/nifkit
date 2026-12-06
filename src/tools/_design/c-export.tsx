@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { Download } from "@/components/icons";
-import { download, type Common } from "../kit";
+import { download, ErrorText, type Common } from "../kit";
 import { canvasBlob, svgToCanvas } from "./ui";
 import { SIZE_PRESETS } from "./c-ui";
 
@@ -62,7 +62,7 @@ export function ExportBar({ svg, w, h, name, c, t, jpgBg = "#ffffff" }: { svg: s
         </Button>
       </div>
       {t.exportNote && <p className="text-xs text-text-tertiary">{t.exportNote}</p>}
-      {err && <p role="alert" className="text-sm text-semantic-error">{err}</p>}
+      <ErrorText msg={err} className="mt-0" />
     </div>
   );
 }

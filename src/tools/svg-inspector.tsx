@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { AlertTriangle, ShieldAlert, ShieldCheck } from "@/components/icons";
-import { CopyButton, FileDrop, PaneHeader, Stat, Stats, formatBytes, fmt, type ToolProps } from "./kit";
+import { CopyButton, ErrorText, FileDrop, fmt, formatBytes, PaneHeader, Stat, Stats, type ToolProps } from "./kit";
 import { CHECKER, useObjectUrl } from "./_design/ui";
 import { SAMPLE_SVG, inspectSvg, previewable } from "./_design/b-svg";
 
@@ -41,7 +41,7 @@ export default function SvgInspector({ t, c }: ToolProps) {
             </Button>
           </PaneHeader>
           <textarea id="si-src" className="code-field min-h-72" dir="ltr" spellCheck={false} value={src} onChange={(e) => setSrc(e.target.value)} placeholder={t.placeholder} />
-          {src.trim() && !r && <p role="alert" className="mt-2 text-sm text-semantic-error">{t.invalid}</p>}
+          {src.trim() && !r && <ErrorText msg={t.invalid} />}
         </div>
         <div className="min-w-0">
           <PaneHeader label={t.preview} />
@@ -104,7 +104,7 @@ export default function SvgInspector({ t, c }: ToolProps) {
                   <div className="flex flex-wrap gap-2">
                     {r.colors.map((col) => (
                       <span key={col} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2 py-1 font-mono text-xs" dir="ltr">
-                        <span className="h-4 w-4 rounded border border-border" style={{ background: col }} />
+                        <span className="h-4 w-4 rounded-sm border border-border" style={{ background: col }} />
                         {col}
                       </span>
                     ))}

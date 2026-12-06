@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Select } from "@/components/ui/Select";
-import { Controls, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { DataTable, Headline, Num } from "./_utilities/ui";
 import { nf } from "./_utilities/num";
 import { dimWeight, roundUp, type Sys } from "./_home-life/calc";
@@ -67,7 +67,7 @@ export default function DimensionalWeightCalculator({ t, c }: ToolProps) {
         <Num label={t.packages} value={qty} onChange={setQty} className="w-[calc(50%-0.5rem)] sm:w-24" />
       </Controls>
       {!ok ? (
-        <p className="text-sm text-semantic-error">{t.invalid}</p>
+        <ErrorText variant="panel" msg={t.invalid} />
       ) : (
         <>
           <Headline label={t.billable} value={`${nf(billable * n, 1)} ${wu}`} sub={dimR > actR ? t.dimWins : t.actualWins} copy={`${nf(billable * n, 1)} ${wu}`} c={c} />
@@ -79,10 +79,10 @@ export default function DimensionalWeightCalculator({ t, c }: ToolProps) {
           </Stats>
           <div className="panel space-y-1 text-sm text-text-secondary">
             <p className="font-medium text-text-primary">{t.working}</p>
-            <p dir="ltr" className="font-mono text-[12.5px]">
+            <p dir="ltr" className="font-mono text-[13px]">
               {l} x {w} x {h} / {d} = {nf(dim, 3)} {wu} → {nf(dimR, 1)} {wu}
             </p>
-            <p dir="ltr" className="font-mono text-[12.5px]">
+            <p dir="ltr" className="font-mono text-[13px]">
               max({nf(dimR, 1)}, {nf(actR, 1)}) x {n} = {nf(billable * n, 1)} {wu}
             </p>
           </div>

@@ -1308,9 +1308,9 @@ export function Editor({ t, c }: { t: T; c: Common }) {
         <TB label={t.zoomOut} onClick={() => zoomBy(-1)}>
           <ZoomOut />
         </TB>
-        <button type="button" onClick={() => setZoom(zoom === "fit" ? 1 : "fit")} title={zoom === "fit" ? t.zoom100 : t.zoomFit} className="h-8 min-w-12 shrink-0 rounded-lg px-1 text-xs tabular-nums text-text-secondary hover:bg-surface-section" dir="ltr">
+        <Button type="button" variant="ghost" size="sm" onClick={() => setZoom(zoom === "fit" ? 1 : "fit")} title={zoom === "fit" ? t.zoom100 : t.zoomFit} className="min-w-12 shrink-0 rounded-lg px-1 text-xs font-normal tabular-nums" dir="ltr">
           {Math.round(z * 100)}%
-        </button>
+        </Button>
         <TB label={t.zoomIn} onClick={() => zoomBy(1)}>
           <ZoomIn />
         </TB>
@@ -1332,9 +1332,9 @@ export function Editor({ t, c }: { t: T; c: Common }) {
               <Info size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
               <span className="flex-1">{w}</span>
               {i === 0 && (
-                <button type="button" className="text-xs text-text-tertiary underline" onClick={() => setWarnings([])}>
+                <Button type="button" variant="ghost" size="sm" className="-my-1 h-6 shrink-0 rounded-lg px-2 text-xs font-normal" onClick={() => setWarnings([])}>
                   {t.dismiss}
-                </button>
+                </Button>
               )}
             </p>
           ))}
@@ -1389,7 +1389,7 @@ export function Editor({ t, c }: { t: T; c: Common }) {
                       style={{ [cn_[0] === "n" ? "top" : "bottom"]: -7, [cn_[1] === "w" ? "left" : "right"]: -7, cursor: cn_ === "nw" || cn_ === "se" ? "nwse-resize" : "nesw-resize" }}
                     />
                   ))}
-                  <span className="absolute -top-6 start-0 rounded bg-brand-primary px-1.5 py-0.5 text-[10px] tabular-nums text-white" dir="ltr">
+                  <span className="absolute -top-6 start-0 rounded-sm bg-brand-primary px-1.5 py-0.5 text-[11px] tabular-nums text-brand-on-primary" dir="ltr">
                     {Math.round(imgBox.w)} x {Math.round(imgBox.h)}
                   </span>
                 </div>

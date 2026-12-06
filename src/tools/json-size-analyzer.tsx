@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ChevronRight } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { CopyButton, ErrorText, FileDrop, Panel, PaneHeader, Segmented, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
+import { CopyButton, DataTable, EmptyState, ErrorText, FileDrop, Panel, PaneHeader, ProgressBar, Segmented, Stat, Stats, fmt, formatBytes, type ToolProps } from "./kit";
 import { Sizer, squarify, utf8Len, type Child, type JType } from "./_data-4/json-size";
 
 const SAMPLE = JSON.stringify(
@@ -26,7 +26,7 @@ const SAMPLE = JSON.stringify(
 );
 
 const TYPE_CLASS: Record<JType, string> = {
-  object: "bg-brand-primary/75 text-white",
+  object: "bg-brand-primary/75 text-brand-on-primary",
   array: "bg-brand-primary/45 text-text-primary",
   string: "bg-semantic-success/55 text-text-primary",
   number: "bg-semantic-info/50 text-text-primary",
@@ -178,7 +178,7 @@ export default function JsonSizeAnalyzer({ t, c }: ToolProps) {
                 {[t.root, ...path.map(String)].map((k, i) => (
                   <span key={i} className="inline-flex items-center gap-1">
                     {i > 0 && <ChevronRight size={14} aria-hidden="true" className="text-text-muted" />}
-                    <button type="button" onClick={() => setPath(path.slice(0, i))} disabled={i === path.length} className="rounded px-1 font-mono text-brand-primary hover:underline disabled:font-semibold disabled:text-text-primary disabled:no-underline">
+                    <button type="button" onClick={() => setPath(path.slice(0, i))} disabled={i === path.length} className="rounded-md px-1 font-mono text-brand-primary hover:underline focus-visible:shadow-focus focus-visible:outline-none disabled:font-semibold disabled:text-text-primary disabled:no-underline">
                       {k}
                     </button>
                   </span>
@@ -188,7 +188,7 @@ export default function JsonSizeAnalyzer({ t, c }: ToolProps) {
                 </span>
               </nav>
               {kids.length === 0 ? (
-                <p className="py-8 text-center text-sm text-text-tertiary">{t.leaf}</p>
+                <EmptyState bare compact icon={null} title={t.leaf} />
               ) : (
                 <div className="relative w-full overflow-hidden rounded-xl border border-border bg-surface-section" style={{ aspectRatio: "100 / 56" }} dir="ltr">
                   {tiles.rects.map((r) => {
@@ -234,97 +234,81 @@ export default function JsonSizeAnalyzer({ t, c }: ToolProps) {
                   </li>
                 ))}
               </ul>
-              <div className="max-h-96 overflow-auto rounded-xl border border-border">
-                <table className="w-full border-collapse text-[13px]">
-                  <thead className="sticky top-0 bg-surface-section">
-                    <tr>
-                      <th className="px-3 py-2 text-start font-semibold text-text-primary">{t.key}</th>
-                      <th className="px-3 py-2 text-start font-semibold text-text-primary">{t.type}</th>
-                      <th className="px-3 py-2 text-end font-semibold text-text-primary">{t.size}</th>
-                      <th className="w-1/3 px-3 py-2 text-start font-semibold text-text-primary">{t.share}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {kids.slice(0, 300).map((k) => {
+              <DataTable
+                framed={false}
+                className="overflow-hidden rounded-xl border border-border"
+                maxHeight="24rem"
+                dense
+                rows={kids.slice(0, 300)}
+                rowKey={(k) => String(k.key)}
+                columns={[
+                  {
+                    key: "key",
+                    header: t.key,
+                    mono: true,
+                    render: (k) => {
                       const drill = (k.type === "object" || k.type === "array") && k.bytes > 2;
+                      const name = typeof k.key === "number" ? `[${k.key}]` : k.key;
                       return (
-                        <tr key={String(k.key)} className="border-t border-border">
-                          <td className="max-w-56 truncate px-3 py-1.5 font-mono" dir="ltr">
-                            {drill ? (
-                              <button type="button" className="text-brand-primary hover:underline" onClick={() => setPath([...path, k.key])}>
-                                {typeof k.key === "number" ? `[${k.key}]` : k.key}
-                              </button>
-                            ) : (
-                              <span className="text-text-primary">{typeof k.key === "number" ? `[${k.key}]` : k.key}</span>
-                            )}
-                          </td>
-                          <td className="px-3 py-1.5 text-text-secondary">
-                            {t[`type_${k.type}`]}
-                            {k.type === "array" ? ` (${(k.value as unknown[]).length})` : k.type === "object" ? ` (${Object.keys(k.value as object).length})` : ""}
-                          </td>
-                          <td className="whitespace-nowrap px-3 py-1.5 text-end tabular-nums text-text-primary" dir="ltr">
-                            {formatBytes(k.contrib)}
-                          </td>
-                          <td className="px-3 py-1.5">
-                            <div className="flex items-center gap-2">
-                              <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-section">
-                                <div className="h-full rounded-full bg-brand-primary" style={{ width: pct(k.contrib, focusBytes) }} />
-                              </div>
-                              <span className="w-12 text-end tabular-nums text-text-secondary" dir="ltr">
-                                {pct(k.contrib, focusBytes)}
-                              </span>
-                            </div>
-                          </td>
-                        </tr>
+                        <span className="block max-w-56 truncate">
+                          {drill ? (
+                            <button type="button" className="rounded-sm text-brand-primary hover:underline focus-visible:shadow-focus focus-visible:outline-none" onClick={() => setPath([...path, k.key])}>
+                              {name}
+                            </button>
+                          ) : (
+                            name
+                          )}
+                        </span>
                       );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+                    },
+                  },
+                  {
+                    key: "type",
+                    header: t.type,
+                    className: "text-text-secondary",
+                    render: (k) => `${t[`type_${k.type}`]}${k.type === "array" ? ` (${(k.value as unknown[]).length})` : k.type === "object" ? ` (${Object.keys(k.value as object).length})` : ""}`,
+                  },
+                  { key: "size", header: t.size, numeric: true, render: (k) => formatBytes(k.contrib) },
+                  { key: "share", header: t.share, width: "33%", render: (k) => <Share v={k.contrib} of={focusBytes} label={pct(k.contrib, focusBytes)} /> },
+                ]}
+              />
               {kids.length > 300 && <p className="text-xs text-text-tertiary">{fmt(t.firstN, { n: 300, total: kids.length })}</p>}
             </Panel>
           ) : (
             <Panel className="space-y-3">
               <p className="text-xs text-text-tertiary">{t.keysHint}</p>
-              <div className="max-h-[560px] overflow-auto rounded-xl border border-border">
-                <table className="w-full border-collapse text-[13px]">
-                  <thead className="sticky top-0 bg-surface-section">
-                    <tr>
-                      <th className="px-3 py-2 text-start font-semibold text-text-primary">{t.key}</th>
-                      <th className="px-3 py-2 text-end font-semibold text-text-primary">{t.occurrences}</th>
-                      <th className="px-3 py-2 text-end font-semibold text-text-primary">{t.size}</th>
-                      <th className="w-1/3 px-3 py-2 text-start font-semibold text-text-primary">{t.share}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {keys.map(([k, v]) => (
-                      <tr key={k} className="border-t border-border">
-                        <td className="max-w-56 truncate px-3 py-1.5 font-mono text-text-primary" dir="ltr">
-                          {k}
-                        </td>
-                        <td className="px-3 py-1.5 text-end tabular-nums text-text-secondary">{v.count.toLocaleString()}</td>
-                        <td className="whitespace-nowrap px-3 py-1.5 text-end tabular-nums text-text-primary" dir="ltr">
-                          {formatBytes(v.bytes)}
-                        </td>
-                        <td className="px-3 py-1.5">
-                          <div className="flex items-center gap-2">
-                            <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-section">
-                              <div className="h-full rounded-full bg-brand-primary" style={{ width: pct(v.bytes, ok.total) }} />
-                            </div>
-                            <span className="w-12 text-end tabular-nums text-text-secondary" dir="ltr">
-                              {pct(v.bytes, ok.total)}
-                            </span>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <DataTable
+                framed={false}
+                className="overflow-hidden rounded-xl border border-border"
+                maxHeight="35rem"
+                dense
+                rows={keys.map(([k, v]) => ({ k, v }))}
+                rowKey={({ k }) => k}
+                columns={[
+                  { key: "key", header: t.key, mono: true, render: ({ k }) => <span className="block max-w-56 truncate">{k}</span> },
+                  { key: "n", header: t.occurrences, numeric: true, className: "text-text-secondary", render: ({ v }) => v.count.toLocaleString() },
+                  { key: "size", header: t.size, numeric: true, render: ({ v }) => formatBytes(v.bytes) },
+                  { key: "share", header: t.share, width: "33%", render: ({ v }) => <Share v={v.bytes} of={ok.total} label={pct(v.bytes, ok.total)} /> },
+                ]}
+              />
             </Panel>
           )}
         </>
       )}
+    </div>
+  );
+}
+
+/** Share of the parent as a bar plus the percentage (the bar is decorative; the number carries the value). */
+function Share({ v, of, label }: { v: number; of: number; label: string }) {
+  return (
+    <div className="flex items-center gap-2">
+      <div aria-hidden="true" className="min-w-16 flex-1">
+        <ProgressBar value={v} max={of} />
+      </div>
+      <span className="w-12 text-end tabular-nums text-text-secondary" dir="ltr">
+        {label}
+      </span>
     </div>
   );
 }

@@ -129,16 +129,12 @@ export function pow(a: D, b: D, prec: number): D {
 function isqrt(n: bigint): bigint {
   if (n < 0n) throw new CalcError("errNegSqrt");
   if (n < 2n) return n;
-  let x = BigInt(Math.floor(Math.sqrt(Number(n))));
-  if (x === 0n || !Number.isFinite(Number(n))) x = 1n << BigInt(Math.ceil(n.toString(2).length / 2));
+  // Newton's method only converges downwards, so start at a power of two that is never below the root.
+  // (A float estimate can land below it for big n, and the old fix-up then crawled up one integer at a time.)
+  let x = 1n << BigInt(Math.ceil(n.toString(2).length / 2));
   for (;;) {
     const y = (x + n / x) >> 1n;
-    if (y >= x) {
-      // settle
-      while (x * x > n) x--;
-      while ((x + 1n) * (x + 1n) <= n) x++;
-      return x;
-    }
+    if (y >= x) return x;
     x = y;
   }
 }

@@ -9,7 +9,7 @@ import { DatePicker } from "@/components/ui/DatePicker";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Segmented, download, fmt, type ToolProps } from "./kit";
+import { Segmented, download, fmt, type ToolProps, ErrorText } from "./kit";
 import { Note } from "./_pdf-3/ui";
 import { ICS_MIME, toIcs } from "./_faith/events";
 import { DAY, isoDay, parseIsoDay, todayIn, ymdFromDay } from "./_faith/zone";
@@ -58,7 +58,7 @@ export default function LunarBirthdayCalculator({ t }: ToolProps) {
     }
     return out;
   }, [E, birth, years, leapRule, shortRule, t]);
-  if (error) return <p className="panel text-sm text-semantic-error">{t.loadError}</p>;
+  if (error) return <ErrorText variant="panel" msg={t.loadError} />;
   if (!E) return <div className="panel h-96 skeleton" aria-busy="true" />;
   const script = SCRIPT[cal];
   const today = todayIn();
@@ -114,7 +114,7 @@ export default function LunarBirthdayCalculator({ t }: ToolProps) {
           {birth.p.leap && <p className="rounded-xl border border-semantic-warning p-3 text-sm text-text-primary">{t.leapBorn}</p>}
         </section>
       ) : (
-        <p className="panel text-sm text-semantic-error">{t.noSuchDate}</p>
+        <ErrorText variant="panel" msg={t.noSuchDate} />
       )}
       {birth && (
         <section className="panel space-y-3" aria-label={t.upcoming}>

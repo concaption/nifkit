@@ -2,9 +2,8 @@
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Select } from "@/components/ui/Select";
-import { CopyButton, fmt, type ToolProps } from "./kit";
+import { Chip, CopyButton, EmptyState, fmt, type ToolProps } from "./kit";
 import { REDIS_CMDS, REDIS_GROUPS } from "./_database/rediscmds";
-import { Chip } from "./_database/ui";
 
 const VERSIONS = ["", "5.0.0", "6.0.0", "6.2.0", "7.0.0", "7.2.0"];
 const ver = (v: string) => v.split(".").reduce((a, n) => a * 1000 + Number(n), 0);
@@ -41,14 +40,14 @@ export default function RedisCommandReference({ t, c }: ToolProps) {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="ZADD, expire, sorted set range, or paste a command line"
-          className="w-full resize-y rounded-xl border border-border bg-surface-card px-4 py-3 font-mono text-sm text-text-primary placeholder:text-text-muted hover:border-border-hover focus:border-brand-primary focus:shadow-focus focus:outline-none"
+          className="field resize-y font-mono"
         />
-        <div className="flex flex-wrap gap-2" role="group" aria-label={t.group}>
-          <Chip on={!group} onClick={() => setGroup("")}>
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label={t.group}>
+          <Chip active={!group} onClick={() => setGroup("")}>
             {t.allGroups}
           </Chip>
           {REDIS_GROUPS.map((g) => (
-            <Chip key={g} on={group === g} onClick={() => setGroup(group === g ? "" : g)}>
+            <Chip key={g} active={group === g} onClick={() => setGroup(group === g ? "" : g)}>
               {t[`g_${g.replace("-", "_")}`] ?? g}
             </Chip>
           ))}
@@ -62,7 +61,7 @@ export default function RedisCommandReference({ t, c }: ToolProps) {
           </p>
         </div>
       </div>
-      {list.length === 0 && <p className="text-sm text-text-secondary">{t.noMatch}</p>}
+      {list.length === 0 && <EmptyState compact title={t.noMatch} />}
       <ul className="space-y-3">
         {list.map((x) => (
           <li key={x.name} className="panel space-y-2">

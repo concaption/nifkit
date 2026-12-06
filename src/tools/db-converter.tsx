@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { Controls, Field, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { fmtNum, fmtSI, parseNum } from "./_eng-electrical/num";
-import { Headline, Note, Qty, Table, Working, statFit } from "./_eng-electrical/ui";
+import { Headline, Note, Qty, Table, Working } from "./_eng-electrical/ui";
 
 type RatioIn = "db" | "pr" | "vr";
 type Lvl = "W" | "mW" | "dBm" | "dBW" | "Vrms" | "Vpk" | "Vpp" | "dBV" | "dBu" | "dBmV" | "dBuV";
@@ -105,7 +105,7 @@ export default function DbConverter({ t, c }: ToolProps) {
           <Qty label={t.value} value={rv} onChange={setRv} suffix={rin === "db" ? "dB" : "×"} />
         </div>
         {rOk && (
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.db} value={`${fmtNum(db, 5)} dB`} />
             <Stat label={t.pr} value={`${fmtNum(pr, 5)} ×`} hint="10^(dB/10)" />
             <Stat label={t.vr} value={`${fmtNum(vr, 5)} ×`} hint="10^(dB/20)" />

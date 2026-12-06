@@ -8,7 +8,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
 import { Tabs } from "@/components/ui/Tabs";
 import { cn } from "@/lib/utils";
-import { Controls, CopyButton, DownloadButton, ErrorText, Field, PaneHeader, Segmented, type Common } from "../kit";
+import { Chip as KitChip, Controls, DataTable, CopyButton, DownloadButton, ErrorText, Field, PaneHeader, Segmented, type Common } from "../kit";
 import { METHODS, emptyKV, jsonBody, type AuthType, type BodyType, type KV, type Req } from "./request";
 
 /** Debounce big inputs so typing stays smooth. */
@@ -263,34 +263,12 @@ export function CodeOut({ code, c, label, filename }: { code: string; c: Common;
   );
 }
 
-/** Simple scrollable table on the card surface. */
+/** Scrollable table (kit DataTable). Cells wrap; a `max-h-*` class becomes the height cap with a sticky header. */
 export function Table({ head, rows, className, mono }: { head: ReactNode[]; rows: ReactNode[][]; className?: string; mono?: boolean }) {
-  return (
-    <div className={cn("overflow-auto rounded-xl border border-border bg-surface-card", className)}>
-      <table className="w-full border-collapse text-[13px]">
-        <thead className="sticky top-0 bg-surface-section text-text-secondary">
-          <tr>
-            {head.map((h, i) => (
-              <th key={i} className="whitespace-nowrap px-3 py-2 text-start font-medium">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className={cn(mono && "font-mono")}>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-t border-border align-top">
-              {r.map((cell, j) => (
-                <td key={j} className="px-3 py-1.5 text-text-primary">
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+  const cap = className?.match(/max-h-(?:\[([^\]]+)\]|(\d+))/);
+  const maxHeight = cap ? (cap[1] ?? `${Number(cap[2]) / 4}rem`) : null;
+  const rest = className?.replace(/max-h-(?:\[[^\]]+\]|\d+)/, "").trim() || undefined;
+  return <DataTable dense className={rest} maxHeight={maxHeight} columns={head.map((h) => ({ header: h, wrap: true, mono }))} rows={rows} />;
 }
 
 /** /pattern/flags input. */
@@ -317,20 +295,12 @@ export function makeRegex(pattern: string, flags: string): RegExp | string {
   }
 }
 
-/** Search box + list filter chips used by the reference tools. */
+/** Filter chip used by the reference tools (kit Chip). */
 export function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) {
   return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={onClick}
-      className={cn(
-        "inline-flex h-9 items-center rounded-lg border px-3 text-[13px] transition-colors focus-visible:shadow-focus focus-visible:outline-none",
-        on ? "border-brand-primary bg-brand-primary-light text-text-primary" : "border-border bg-surface-card text-text-secondary hover:border-border-hover hover:text-text-primary",
-      )}
-    >
+    <KitChip active={on} onClick={onClick}>
       {children}
-    </button>
+    </KitChip>
   );
 }
 

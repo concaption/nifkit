@@ -4,7 +4,7 @@ import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
 import { Controls, CopyButton, PaneHeader, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { type ESeries, E_SERIES, E_TOL, eNearest, eValues, fmtSI } from "./_eng-electrical/num";
-import { Headline, Note, Qty, U, qv, statFit } from "./_eng-electrical/ui";
+import { Headline, Note, Qty, U, qv } from "./_eng-electrical/ui";
 
 const DECADES = [-2, -1, 0, 1, 2, 3, 4, 5, 6];
 const TOLS: Record<ESeries, number> = { E3: 40, E6: 20, E12: 10, E24: 5, E48: 2, E96: 1, E192: 0.5 };
@@ -34,7 +34,7 @@ export default function StandardResistorValues({ t, c }: ToolProps) {
       {near && (
         <>
           <Headline label={fmt(t.closest, { s: series })} value={fmtSI(near.closest, "Ω")} sub={fmt(t.err, { e: (near.errPct >= 0 ? "+" : "") + near.errPct.toFixed(2) })} copy={String(near.closest)} c={c} />
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.below} value={fmtSI(near.below, "Ω")} hint={`${(((near.below - v) / v) * 100).toFixed(2)}%`} />
             <Stat label={t.above} value={fmtSI(near.above, "Ω")} hint={`+${(((near.above - v) / v) * 100).toFixed(2)}%`} />
             <Stat label={fmt(t.band, { t: tol })} value={`${fmtSI(near.closest * (1 - tol / 100), "Ω")} - ${fmtSI(near.closest * (1 + tol / 100), "Ω")}`} hint={t.bandHint} />

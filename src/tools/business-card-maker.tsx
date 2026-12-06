@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
 import { Download, FileText, Trash2, Upload } from "@/components/icons";
-import { Check, Controls, ErrorText, Field, PaneHeader, Segmented, download, fmt, type ToolProps } from "./kit";
+import { Check, ColorField, Controls, download, ErrorText, Field, fmt, PaneHeader, Segmented, type ToolProps } from "./kit";
 import { loadPdfLib, pdfBlob } from "./pdf";
 import { BLEED, MM, SIZES, cropMarks, sheetLayout, vcard, type CardData, type PaperId, type SizeId } from "./_vision-sc/card";
 import { drawGuides, drawSide, type BackMode, type Qr, type Style, type Template } from "./_vision-sc/card-draw";
@@ -190,12 +190,8 @@ export default function BusinessCardMaker({ t, c }: ToolProps) {
           />
         </Field>
         <div className="grid grid-cols-2 gap-3">
-          <Field label={t.accent} htmlFor="bc-accent">
-            <input id="bc-accent" type="color" className="color-input" value={style.accent} onChange={(e) => sty("accent", e.target.value)} />
-          </Field>
-          <Field label={t.textColor} htmlFor="bc-ink">
-            <input id="bc-ink" type="color" className="color-input" value={style.ink} onChange={(e) => sty("ink", e.target.value)} />
-          </Field>
+          <ColorField label={t.accent} value={style.accent} onChange={(v) => sty("accent", v)} hideHex />
+          <ColorField label={t.textColor} value={style.ink} onChange={(v) => sty("ink", v)} hideHex />
         </div>
         <Select
           label={t.font}

@@ -3,7 +3,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
-import { Controls, ErrorText, Field, PaneHeader, Segmented, fmt, type ToolProps } from "./kit";
+import { Controls, EmptyState, ErrorText, Field, fmt, PaneHeader, Segmented, type ToolProps } from "./kit";
 
 const HTML = `<header class="site-header">
   <h1 id="title">Store</h1>
@@ -212,7 +212,7 @@ export default function CssSelectorTester({ t, c }: ToolProps) {
             <iframe ref={frame} title={t.preview} sandbox="allow-same-origin" srcDoc={srcDoc} onLoad={() => hl.current()} className="h-96 w-full rounded-2xl border border-border bg-white" />
           ) : (
             <ul className="max-h-96 space-y-2 overflow-auto">
-              {"els" in res && res.els && res.els.length === 0 && <li className="panel text-sm text-text-secondary">{t.noMatch}</li>}
+              {"els" in res && res.els && res.els.length === 0 && <li><EmptyState compact title={t.noMatch} /></li>}
               {"els" in res &&
                 res.els?.slice(0, 500).map((el, i) => (
                   <li key={i}>
@@ -222,10 +222,10 @@ export default function CssSelectorTester({ t, c }: ToolProps) {
                         setPicked(i);
                         setView("preview");
                       }}
-                      className="w-full rounded-xl border border-border bg-surface-card p-3 text-start hover:border-border-hover focus-visible:shadow-focus focus-visible:outline-none"
+                      className="w-full rounded-xl border border-border bg-surface-card p-3 text-start shadow-xs transition-colors hover:border-border-hover focus-visible:shadow-focus focus-visible:outline-none"
                     >
                       <code className="block break-all font-mono text-xs text-text-tertiary" dir="ltr">{pathOf(el)}</code>
-                      <code className="mt-1 block max-h-24 overflow-hidden whitespace-pre-wrap break-all font-mono text-[12.5px] text-text-primary" dir="ltr">
+                      <code className="mt-1 block max-h-24 overflow-hidden whitespace-pre-wrap break-all font-mono text-[13px] text-text-primary" dir="ltr">
                         {el.outerHTML.length > 400 ? el.outerHTML.slice(0, 400) + "..." : el.outerHTML}
                       </code>
                     </button>

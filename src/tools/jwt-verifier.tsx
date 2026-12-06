@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, CheckCircle, Info, XCircle } from "@/components/icons";
+import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
@@ -109,9 +110,10 @@ export default function JwtVerifier({ t, c }: ToolProps) {
         <div className="min-w-0">
           <PaneHeader label={t.key} htmlFor="jwt-key">
             {!token && (
-              <button
+              <Button
                 type="button"
-                className="text-[13px] font-medium text-brand-primary hover:underline"
+                size="sm"
+                variant="secondary"
                 onClick={() => {
                   setToken(SAMPLE_TOKEN);
                   setKey(SAMPLE_SECRET);
@@ -121,7 +123,7 @@ export default function JwtVerifier({ t, c }: ToolProps) {
                 }}
               >
                 {t.sample}
-              </button>
+              </Button>
             )}
             {kind !== "none" && <Badge>{t[`kind_${kind}`]}</Badge>}
           </PaneHeader>

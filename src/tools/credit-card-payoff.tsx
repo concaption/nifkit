@@ -1,8 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, Field, Segmented, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { money, parseNum, plain, toCsv } from "./_finance/num";
-import { DataTable, Headline, LineChart, Num, SplitBar, statFit } from "./_finance/ui";
+import { DataTable, Headline, LineChart, Num, SplitBar } from "./_finance/ui";
 
 type Row = { n: number; pay: number; interest: number; principal: number; balance: number };
 const MAX = 1200; // 100 years
@@ -75,7 +75,7 @@ export default function CreditCardPayoff({ t, c }: ToolProps) {
         <Num label={t.balance} value={balance} onChange={setBalance} />
         <Num label={t.apr} value={apr} onChange={setApr} suffix="%" />
         <Field label={t.mode} className="col-span-2">
-          <Segmented value={mode} onChange={setMode} label={t.mode} options={[{ value: "payment", label: t.byPayment }, { value: "months", label: t.byDate }]} />
+          <Segmented size="field" value={mode} onChange={setMode} label={t.mode} options={[{ value: "payment", label: t.byPayment }, { value: "months", label: t.byDate }]} />
         </Field>
         {mode === "payment" ? <Num label={t.payment} value={payment} onChange={setPayment} hint={t.perMonth} /> : <Num label={t.months} value={months} onChange={setMonths} hint={t.monthsHint} />}
         <Num label={t.charges} value={charges} onChange={setCharges} hint={t.chargesHint} />
@@ -83,9 +83,7 @@ export default function CreditCardPayoff({ t, c }: ToolProps) {
         <Num label={t.minFloor} value={minFloor} onChange={setMinFloor} hint={t.minFloorHint} />
       </Controls>
       {res && res.plan.never ? (
-        <p role="alert" className="text-sm text-semantic-error">
-          {fmt(t.never, { i: money(res.monthlyInterest + (parseNum(charges) || 0)) })}
-        </p>
+        <ErrorText variant="panel" msg={fmt(t.never, { i: money(res.monthlyInterest + (parseNum(charges) || 0)) })} />
       ) : res ? (
         <>
           {mode === "payment" ? (
@@ -93,7 +91,7 @@ export default function CreditCardPayoff({ t, c }: ToolProps) {
           ) : (
             <Headline label={t.needed} value={money(res.pay)} sub={fmt(t.neededSub, { n: res.plan.rows.length, d: when(res.plan.rows.length) })} copy={plain(res.pay)} c={c} />
           )}
-          <Stats className={statFit}>
+          <Stats>
             <Stat label={t.totalInterest} value={money(res.interest)} />
             <Stat label={t.totalPaid} value={money(res.paid)} />
             <Stat label={t.firstInterest} value={money(res.monthlyInterest)} hint={t.firstInterestHint} />

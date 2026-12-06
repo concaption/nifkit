@@ -9,7 +9,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { CopyButton, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { CopyButton, Segmented, Stat, Stats, fmt, type ToolProps, ErrorText } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Group, SettingsPanel, Toggle } from "./_pdf-3/ui";
 import { DateInput } from "./_utilities-2/ui";
@@ -263,7 +263,7 @@ function Convert({ t, c, lang, today, cal, adj }: P & { c: Record<string, string
           <Input label={t.year} value={hy} onChange={(e) => setHy(e.target.value.replace(/\D/g, "").slice(0, 4))} inputMode="numeric" dir="ltr" />
         </div>
         <div className="min-h-16 rounded-xl bg-surface-section p-3" aria-live="polite">
-          {hText ? <p className="text-lg font-semibold text-text-primary">{hText}</p> : <p className="text-sm text-semantic-error">{+hd === 30 ? t.only29 : t.badHijri}</p>}
+          {hText ? <p className="text-lg font-semibold text-text-primary">{hText}</p> : <ErrorText msg={+hd === 30 ? t.only29 : t.badHijri} className="mt-0" />}
         </div>
         {hText && <CopyButton text={hText} c={c} />}
       </section>

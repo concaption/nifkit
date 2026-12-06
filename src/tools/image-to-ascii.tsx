@@ -182,7 +182,7 @@ export default function ImageToAscii({ t, c }: ToolProps) {
             <Check label={t.color} v={color} set={setColor} />
           </Controls>
           <div className="panel space-y-3">
-            <div className="overflow-auto rounded-xl border border-border bg-surface-section p-3">
+            <div className="overflow-auto subpanel">
               <canvas ref={view} className="mx-auto block h-auto max-w-full" role="img" aria-label={t.preview} />
             </div>
             <div className="flex flex-wrap justify-end gap-2">

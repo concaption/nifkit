@@ -106,7 +106,7 @@ export function DocShell({
             <span>{t.preview}</span>
             <span>{fmt(pages.length === 1 ? t.onePage : t.pages, { n: pages.length })}</span>
           </div>
-          <div className="max-h-[80vh] space-y-4 overflow-auto rounded-xl border border-border bg-surface-section p-3" dir="ltr">
+          <div className="subpanel max-h-[80vh] space-y-4 overflow-auto" dir="ltr">
             {pages.map((p, i) => (
               <div key={i} className="mx-auto w-full max-w-[640px] overflow-hidden rounded-sm shadow-card" dangerouslySetInnerHTML={{ __html: svgMarkup(p) }} />
             ))}
@@ -146,7 +146,7 @@ export function ListEditor<T>({
   return (
     <div className="space-y-3">
       {items.map((it, i) => (
-        <div key={i} className="space-y-3 rounded-xl border border-border bg-surface-card p-3">
+        <div key={i} className="subpanel space-y-3">
           <div className="flex items-center gap-2">
             <p className="min-w-0 flex-1 truncate text-sm font-medium text-text-primary" dir="auto">
               {titleOf(it, i)}

@@ -107,7 +107,7 @@ export function PdfInput({ pdf, t, c, hint, sample }: { pdf: PdfState; t: Record
   if (!pdf.file) return <PdfDrop c={c} hint={hint} sample={sample} onFiles={(f) => f[0] && pdf.pick(f[0])} />;
   const needPw = pdf.err === "password" || pdf.err === "wrong";
   return (
-    <div className="space-y-3 rounded-2xl border border-border bg-surface-card p-3 shadow-xs">
+    <div className="panel space-y-3 p-3">
       <div className="flex items-center gap-3">
         <Cover bytes={pdf.bytes} className="h-12 w-9" />
         <div className="min-w-0 flex-1">

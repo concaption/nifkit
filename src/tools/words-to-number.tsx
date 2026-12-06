@@ -44,7 +44,7 @@ export default function WordsToNumber({ t, c }: ToolProps) {
       }
       controls={
         <Field label={t.separator}>
-          <Segmented
+          <Segmented size="field"
             value={sep}
             onChange={setSep}
             label={t.separator}

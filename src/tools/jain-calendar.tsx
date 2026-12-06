@@ -7,7 +7,7 @@ import { CalendarPlus, Info } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { cn } from "@/lib/utils";
-import { download, fmt, type ToolProps } from "./kit";
+import { download, fmt, type ToolProps, ErrorText } from "./kit";
 import { useStoredSettings } from "./_pdf-3/settings";
 import { Group, Note, SettingsPanel, Toggle } from "./_pdf-3/ui";
 import { CalendarGrid, type GridDay } from "./_faith/CalendarGrid";
@@ -78,7 +78,7 @@ export default function JainCalendar({ t }: ToolProps) {
     const len = Math.round((dayFromYmd(view.m === 12 ? view.y + 1 : view.y, view.m === 12 ? 1 : view.m + 1, 1) - start) / DAY);
     return Array.from({ length: len }, (_, i) => P.dayInfo(start + i * DAY));
   }, [P, view]);
-  if (error) return <p className="panel text-sm text-semantic-error">{error}</p>;
+  if (error) return <ErrorText variant="panel" msg={error} />;
   if (!P || !place || !view || today === null || gy === null) return <div className="panel h-96 skeleton" aria-busy="true" />;
 
   const monthName = (i: number) => (s.latinMonths ? MONTHS_LATIN[i] : MONTHS_DEV[i]);

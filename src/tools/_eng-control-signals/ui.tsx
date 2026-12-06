@@ -4,7 +4,7 @@
 import type { PointerEvent, ReactNode } from "react";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { fmt, Segmented } from "../kit";
+import { DataTable as KitTable, ErrorText, fmt, KeyValue, Segmented } from "../kit";
 import type { Scales } from "../eng-plot";
 import { ParseError } from "./parse";
 import { fmtPoly, type Poly } from "./poly";
@@ -72,7 +72,7 @@ export function TfInput({ t, value, onChange, v = "s", examples, error, fn = "G"
           <Input label={t.numerator} value={value.num} onChange={(e) => set({ num: e.target.value })} dir="ltr" spellCheck={false} className="font-mono" />
           <Input label={t.denominator} value={value.den} onChange={(e) => set({ den: e.target.value })} dir="ltr" spellCheck={false} className="font-mono" />
           <p className="text-xs text-text-tertiary sm:col-span-2">{fmt(t.polyHint, { v })}</p>
-          {error && <p role="alert" className="text-sm text-semantic-error sm:col-span-2">{error}</p>}
+          <ErrorText msg={error} className="mt-0 sm:col-span-2" />
         </div>
       )}
       {value.mode === "zpk" && (
@@ -81,7 +81,7 @@ export function TfInput({ t, value, onChange, v = "s", examples, error, fn = "G"
           <Input label={t.poles} value={value.poles} onChange={(e) => set({ poles: e.target.value })} dir="ltr" spellCheck={false} className="font-mono" />
           <Input label={t.gain} value={value.gain} onChange={(e) => set({ gain: e.target.value })} dir="ltr" spellCheck={false} className="font-mono" />
           <p className="text-xs text-text-tertiary sm:col-span-3">{t.zpkHint}</p>
-          {error && <p role="alert" className="text-sm text-semantic-error sm:col-span-3">{error}</p>}
+          <ErrorText msg={error} className="mt-0 sm:col-span-3" />
         </div>
       )}
     </div>
@@ -176,48 +176,16 @@ export function PoleZeroMarks({ s, poles, zeros, size = 6, color = "var(--color-
   );
 }
 
-/** Small key/value table row list. */
+/** Small key/value list. Kit KeyValue (grid layout, monospace values). */
 export function KV({ rows }: { rows: [ReactNode, ReactNode][] }) {
-  return (
-    <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-      {rows.map(([k, v], i) => (
-        <div key={i} className="contents">
-          <dt className="text-text-secondary">{k}</dt>
-          <dd className="min-w-0 font-mono text-text-primary [overflow-wrap:anywhere]" dir="ltr">
-            {v}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
+  return <KeyValue layout="grid" mono items={rows} />;
 }
 
-/** Generic data table with horizontal scroll on phones. */
+/** Generic inset data table with horizontal scroll on phones. Kit DataTable, monospace cells. */
 export function DataTable({ head, rows, ltr = true }: { head: ReactNode[]; rows: ReactNode[][]; ltr?: boolean }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-border">
-      <table className="w-full text-sm" dir={ltr ? "ltr" : undefined}>
-        <thead className="bg-surface-section text-text-secondary">
-          <tr>
-            {head.map((h, i) => (
-              <th key={i} className="whitespace-nowrap px-3 py-2 text-start font-medium">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-t border-border">
-              {r.map((c, j) => (
-                <td key={j} className="whitespace-nowrap px-3 py-1.5 font-mono text-text-primary">
-                  {c}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="min-w-0" dir={ltr ? "ltr" : undefined}>
+      <KitTable framed={false} dense maxHeight={null} className="overflow-hidden rounded-xl border border-border" columns={head.map((h) => ({ header: h, mono: true, align: "start" as const }))} rows={rows} />
     </div>
   );
 }

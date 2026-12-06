@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { FileText, X } from "@/components/icons";
-import { Check, Controls, DownloadButton, ErrorText, FileDrop, PaneHeader, Panel, Segmented, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, Controls, Disclosure, DownloadButton, ErrorText, FileDrop, fmt, formatBytes, PaneHeader, Panel, Segmented, type ToolProps } from "./kit";
 import { PANDOC_BYTES, flatName, flattenTexPaths, loadPandoc, nextFrame } from "./_latex/pandoc";
 import { TEMPLATES } from "./_latex/templates";
 
@@ -107,14 +107,13 @@ export default function LatexToWord({ t, c }: ToolProps) {
             <span className="text-sm text-text-secondary">{formatBytes(result.blob.size)}</span>
           </div>
           {result.warnings.length > 0 && (
-            <details className="text-sm">
-              <summary className="cursor-pointer text-text-secondary">{fmt(t.warnings, { n: result.warnings.length })}</summary>
-              <ul className="mt-2 space-y-1 font-mono text-xs text-text-tertiary" dir="ltr">
+            <Disclosure variant="plain" summary={fmt(t.warnings, { n: result.warnings.length })}>
+              <ul className="space-y-1 font-mono text-xs text-text-tertiary" dir="ltr">
                 {result.warnings.map((w, i) => (
                   <li key={i}>{w}</li>
                 ))}
               </ul>
-            </details>
+            </Disclosure>
           )}
         </Panel>
       )}

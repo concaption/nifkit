@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { CopyButton, DownloadButton, ErrorText, PaneHeader, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { CopyButton, DataTable, DownloadButton, ErrorText, PaneHeader, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { Headline, Num } from "./_converters-2/ui";
 import { isqrt } from "./_math-2/factor";
 
@@ -100,7 +100,7 @@ export default function FibonacciCalculator({ t, c }: ToolProps) {
                 <DownloadButton data={s} filename={`fibonacci-${N}.txt`} c={c} />
                 <CopyButton text={s} c={c} />
               </PaneHeader>
-              <div className="max-h-56 overflow-auto break-all rounded-xl border border-border bg-surface-section p-3 font-mono text-[13px] leading-5 text-text-primary" dir="ltr">
+              <div className="max-h-56 overflow-auto break-all subpanel font-mono text-[13px] leading-5 text-text-primary" dir="ltr">
                 {s}
               </div>
             </div>
@@ -127,23 +127,18 @@ export default function FibonacciCalculator({ t, c }: ToolProps) {
               <DownloadButton data={"n\tF(n)\n" + listText} filename="fibonacci.tsv" type="text/tab-separated-values" c={c} />
               <CopyButton text={list.join(", ")} c={c} />
             </PaneHeader>
-            <div className="max-h-72 overflow-auto rounded-xl border border-border">
-              <table className="w-full text-sm tabular-nums" dir="ltr">
-                <thead className="sticky top-0 bg-surface-section text-text-secondary">
-                  <tr>
-                    <th className="px-3 py-1.5 text-start font-medium">n</th>
-                    <th className="px-3 py-1.5 text-start font-medium">F(n)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {list.slice(0, 500).map((x, i) => (
-                    <tr key={i} className="border-t border-border">
-                      <td className="px-3 py-1 text-text-secondary">{S + i}</td>
-                      <td className="break-all px-3 py-1 font-mono text-text-primary">{x.toString()}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div dir="ltr">
+              <DataTable
+                framed={false}
+                dense
+                maxHeight="18rem"
+                className="overflow-hidden rounded-xl border border-border"
+                columns={[
+                  { header: "n", numeric: true, align: "start", className: "text-text-secondary", render: (r: { i: number; x: bigint }) => S + r.i },
+                  { header: "F(n)", mono: true, wrap: true, render: (r: { i: number; x: bigint }) => r.x.toString() },
+                ]}
+                rows={list.slice(0, 500).map((x, i) => ({ i, x }))}
+              />
             </div>
             {list.length > 500 && <p className="mt-1 text-xs text-text-tertiary">{t.tableCut}</p>}
           </div>
@@ -168,25 +163,20 @@ export default function FibonacciCalculator({ t, c }: ToolProps) {
             <span>n = 30</span>
           </div>
         </div>
-        <div className="max-h-56 overflow-auto rounded-xl border border-border">
-          <table className="w-full text-sm tabular-nums" dir="ltr">
-            <thead className="sticky top-0 bg-surface-section text-text-secondary">
-              <tr>
-                <th className="px-3 py-1.5 text-start font-medium">n</th>
-                <th className="px-3 py-1.5 text-start font-medium">F(n+1) / F(n)</th>
-                <th className="px-3 py-1.5 text-end font-medium">|ratio − φ|</th>
-              </tr>
-            </thead>
-            <tbody>
-              {conv.map((r) => (
-                <tr key={r.n} className="border-t border-border">
-                  <td className="px-3 py-1 text-text-secondary">{r.n}</td>
-                  <td className="px-3 py-1 font-mono text-text-primary">{r.ratio.toFixed(15)}</td>
-                  <td className="px-3 py-1 text-end font-mono text-text-primary">{r.err ? r.err.toExponential(3) : "0"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div dir="ltr">
+          <DataTable
+            framed={false}
+            dense
+            maxHeight="14rem"
+            className="overflow-hidden rounded-xl border border-border"
+            columns={[
+              { header: "n", numeric: true, align: "start", className: "text-text-secondary", render: (r: (typeof conv)[number]) => r.n },
+              { header: "F(n+1) / F(n)", mono: true, render: (r: (typeof conv)[number]) => r.ratio.toFixed(15) },
+              { header: "|ratio − φ|", mono: true, align: "end", render: (r: (typeof conv)[number]) => (r.err ? r.err.toExponential(3) : "0") },
+            ]}
+            rows={conv}
+            rowKey={(r) => r.n}
+          />
         </div>
       </div>
 

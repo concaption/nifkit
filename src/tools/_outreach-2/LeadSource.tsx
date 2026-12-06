@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { Download } from "@/components/icons";
-import { FileDrop, download, fmt, formatBytes, type Common } from "../kit";
+import { DataTable, FileDrop, ProgressBar as KitProgressBar, download, fmt, formatBytes, type Common, type DataColumn, ErrorText } from "../kit";
 import { ONE_COLUMN, parseCsvAsync, pickDelim, rowsToTable, tableToCsvAsync, type Table } from "./table";
 
 export type Leads = {
@@ -138,7 +138,7 @@ export function LeadSource({ leads, t, c, sample, sampleName = "sample-leads.csv
               ? [fileName && `${fileName}${size ? ` (${formatBytes(size)})` : ""}`, fmt(t.lsRows, { rows: table.rows.length.toLocaleString(), cols: table.headers.length })].filter(Boolean).join(" - ")
               : ""}
         </p>
-        {leads.error && <p className="mt-1 text-sm text-semantic-error">{leads.error}</p>}
+        {leads.error && <ErrorText msg={leads.error} className="mt-1" />}
       </div>
     </div>
   );
@@ -173,50 +173,40 @@ export function useCol(leads: Leads, guess: (headers: string[], rows: string[][]
 /** Read-only preview of the first `max` rows. `mark(rowIndex)` can tint a row. Strings: pvShowing. */
 export function Preview({ headers, rows, t, max = 100, tone }: { headers: string[]; rows: string[][]; t: Record<string, string>; max?: number; tone?: (r: string[], i: number) => "bad" | "warn" | "good" | undefined }) {
   const shown = rows.slice(0, max);
+  const cols: DataColumn<string[]>[] = [
+    { key: "#", header: "#", numeric: true, render: (_r, i) => i + 1, className: "text-text-tertiary" },
+    ...headers.map((h, j): DataColumn<string[]> => ({
+      key: `c${j}`,
+      header: <span dir="auto">{h}</span>,
+      render: (r) => (
+        <span className="block max-w-[18rem] truncate" dir="auto" title={r[j]}>
+          {r[j]}
+        </span>
+      ),
+    })),
+  ];
   return (
     <div className="min-w-0">
-      <div className="max-h-[28rem] overflow-auto rounded-xl border border-border">
-        <table className="w-full border-collapse text-[13px]">
-          <thead className="sticky top-0 bg-surface-section">
-            <tr>
-              <th className="border-b border-border px-2 py-1.5 text-end font-medium text-text-tertiary">#</th>
-              {headers.map((h, i) => (
-                <th key={i} className="whitespace-nowrap border-b border-border px-2 py-1.5 text-start font-medium text-text-secondary" dir="auto">
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {shown.map((r, i) => {
-              const tn = tone?.(r, i);
-              return (
-                <tr key={i} className={tn === "bad" ? "bg-semantic-error-muted/40" : tn === "warn" ? "bg-semantic-warning-muted/40" : tn === "good" ? "bg-semantic-success-muted/30" : "odd:bg-surface-card even:bg-surface-section/40"}>
-                  <td className="border-b border-border px-2 py-1 text-end tabular-nums text-text-tertiary">{i + 1}</td>
-                  {headers.map((_, j) => (
-                    <td key={j} className="max-w-[18rem] truncate border-b border-border px-2 py-1 text-text-primary" dir="auto" title={r[j]}>
-                      {r[j]}
-                    </td>
-                  ))}
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      <DataTable
+        columns={cols}
+        rows={shown}
+        dense
+        maxHeight="28rem"
+        rowClassName={(r, i) => {
+          const tn = tone?.(r, i);
+          return tn === "bad" ? "bg-semantic-error-muted/40" : tn === "warn" ? "bg-semantic-warning-muted/40" : tn === "good" ? "bg-semantic-success-muted/30" : undefined;
+        }}
+      />
       <p className="mt-1 text-xs text-text-tertiary">{fmt(t.pvShowing, { shown: shown.length.toLocaleString(), total: rows.length.toLocaleString() })}</p>
     </div>
   );
 }
 
-/** Thin progress bar for chunked jobs. */
+/** Thin progress bar for chunked jobs (the kit ProgressBar; `value` is 0..1). */
 export function ProgressBar({ value, label }: { value: number; label: string }) {
   return (
-    <div className="space-y-1" aria-live="polite">
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-section" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value * 100)} aria-label={label}>
-        <div className="h-full rounded-full bg-brand-primary transition-[width] duration-150" style={{ width: `${Math.round(value * 100)}%` }} />
-      </div>
-      <p className="text-xs text-text-tertiary">{label}</p>
+    <div aria-live="polite">
+      <KitProgressBar value={value} label={label} size="sm" />
     </div>
   );
 }

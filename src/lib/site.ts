@@ -9,9 +9,14 @@ export const SITE = {
    * MailHandler joins the address only when one is clicked, which keeps it away from address-harvesting bots.
    */
   mail: ["concaption", "gmail", "com"] as const,
+  /** Public source code (MIT). Every tool is `src/tools/<slug>.tsx` there. */
+  repo: "https://github.com/concaption/nifkit",
   /** Footer profile links. Add a row per account (icon = any brand logo in @/components/icons). */
   social: [
-    { name: "GitHub", href: "https://github.com/concaption", icon: "Github" },
+    { name: "Nifkit on GitHub", href: "https://github.com/concaption/nifkit", icon: "Github" },
     { name: "X", href: "https://x.com/concaption/", icon: "XLogo" },
   ] as { name: string; href: string; icon: IconName }[],
 };
+
+/** GitHub link to one tool's source file. */
+export const toolSourceUrl = (slug: string) => `${SITE.repo}/blob/main/src/tools/${slug}.tsx`;

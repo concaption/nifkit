@@ -5,7 +5,7 @@ import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { CheckCircle, Trash2, XCircle } from "@/components/icons";
-import { Check, Controls, DownloadButton, FileDrop, Field, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, Controls, DownloadButton, ErrorText, Field, FileDrop, fmt, formatBytes, type ToolProps } from "./kit";
 import { CopyIconButton } from "./_developer-3/ui";
 import { Crc32, Md5 } from "./_developer-3/hash";
 import { toHex } from "./_developer-3/bytes";
@@ -123,7 +123,7 @@ export default function FileHash({ t, c }: ToolProps) {
               <div className="h-full bg-brand-primary transition-[width]" style={{ width: `${Math.max(3, it.progress * 100)}%` }} />
             </div>
           )}
-          {it.error && <p className="text-sm text-semantic-error">{it.error}</p>}
+          <ErrorText msg={it.error} className="mt-0" />
           <div className="divide-y divide-border">
             {ALGOS.filter((a) => it.hashes[a]).map((a) => {
               const h = it.hashes[a]!;

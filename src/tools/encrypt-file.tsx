@@ -80,7 +80,7 @@ export default function EncryptFile({ t, c }: ToolProps) {
       <FileDrop c={c} multiple onFiles={(fs) => setItems((cur) => [...cur.map((i) => ({ file: i.file })), ...fs.map((file) => ({ file }))])} hint={t.dropHint} compact={items.length > 0} sample={items.length ? undefined : () => [samplePair()[0]]} />
 
       {items.length > 0 && (
-        <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface-card shadow-xs">
+        <ul className="panel divide-y divide-border overflow-hidden p-0">
           {items.map((i, k) => (
             <li key={k} className="flex items-center gap-3 p-3">
               <div className="min-w-0 flex-1">
@@ -112,7 +112,7 @@ export default function EncryptFile({ t, c }: ToolProps) {
           </div>
           <div>
             <PasswordField label={t.confirm} value={pw2} onChange={setPw2} show={t.show} hide={t.hide} onEnter={run} error={mismatch} />
-            {mismatch && <p className="mt-1 text-xs text-semantic-error">{t.mismatch}</p>}
+            {mismatch && <ErrorText msg={t.mismatch} className="mt-1 text-xs" />}
           </div>
         </div>
         <MoreOptions c={c}>

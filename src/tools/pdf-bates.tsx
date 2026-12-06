@@ -77,7 +77,7 @@ export default function PdfBates({ t, c }: ToolProps) {
       <FileDrop c={c} multiple compact={items.length > 0} accept="application/pdf,.pdf" hint={t.dropHint} onFiles={add} sample={items.length ? undefined : pdfSamples} />
       {items.length > 0 && (
         <>
-          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface-card shadow-xs">
+          <ul className="panel divide-y divide-border overflow-hidden p-0">
             {items.map((it, i) => {
               const k = ok.indexOf(it);
               return (

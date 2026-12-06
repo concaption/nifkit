@@ -187,7 +187,7 @@ export default function CspHeaderBuilder({ t, c }: ToolProps) {
           {tab === "meta" && out.metaLoss && <p className="text-xs text-semantic-warning">{t.metaLoss}</p>}
           {s.nonce && <p className="text-xs text-text-tertiary">{t.nonceNote}</p>}
           {out.warn.length > 0 && (
-            <ul className="space-y-1 rounded-xl border border-semantic-warning/40 bg-surface-section p-3 text-xs text-semantic-warning">
+            <ul className="space-y-1 rounded-xl border border-semantic-warning/30 bg-semantic-warning-muted p-3 text-xs text-semantic-warning-muted-foreground">
               {out.warn.map((w) => (
                 <li key={w}>{t[`w_${w}`]}</li>
               ))}

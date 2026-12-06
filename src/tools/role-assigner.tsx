@@ -117,11 +117,11 @@ export default function RoleAssigner({ t }: ToolProps) {
             <PromptCard tone="success">{t.allSet}</PromptCard>
             <div className="flex flex-wrap justify-center gap-2">
               <Button variant="secondary" className="gap-1.5" onClick={() => setModView((v) => !v)}>
-                {modView ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
+                {modView ? <EyeOff size={15} aria-hidden="true" /> : <Eye size={15} aria-hidden="true" />}
                 {modView ? t.hideAll : t.showAll}
               </Button>
               <Button variant="secondary" className="gap-1.5" onClick={start}>
-                <Shuffle size={16} aria-hidden="true" />
+                <Shuffle size={15} aria-hidden="true" />
                 {t.redeal}
               </Button>
               <Button variant="ghost" onClick={() => setDeal(null)}>

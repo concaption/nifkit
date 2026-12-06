@@ -6,7 +6,7 @@ import { Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { cabs, carg, cmul, cx, deg, type C, type ESeries, fmtNum, fmtSI } from "./_eng-systems/num";
 import { type Family, type Response, type Stage, type Topology, besselEdge, butterEdge, designStage, minOrder, prototypePoles, stageH, stageSpecs, toSections } from "./_eng-systems/filters";
 import { FirstOrder, Mfb, SallenKey, type Slot } from "./_eng-systems/filter-schematics";
-import { Headline, Note, Qty, Table, U, Working, qv, statFit } from "./_eng-systems/ui";
+import { Headline, Note, Qty, Table, U, Working, qv } from "./_eng-systems/ui";
 
 type Series = ESeries | "none";
 
@@ -165,7 +165,7 @@ export default function ActiveFilter({ t, c }: ToolProps) {
             copy={String(N)}
             c={c}
           />
-          <Stats className={statFit}>
+          <Stats>
             {specMode && <Stat label={t.attFs} value={`${fmtNum(res.attAt(FS))} dB`} hint={fmt(t.need, { a: fmtNum(AS) })} />}
             {specMode && <Stat label={t.attFp} value={`${fmtNum(res.attAt(FP))} dB`} />}
             {res.cross.map((f, i) => (

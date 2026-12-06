@@ -55,7 +55,7 @@ export default function WaterIntakeCalculator({ t, c }: ToolProps) {
         <WeightField t={t} units={units} kg={kg} setKg={setKg} />
         <NumIn label={t.exercise} value={mins} onChange={setMins} decimals={0} suffix={t.minPerDay} className="w-[calc(50%-0.5rem)] sm:w-44" />
         <Field label={t.climate} className="w-full sm:w-auto">
-          <Segmented
+          <Segmented size="field"
             value={climate}
             onChange={setClimate}
             label={t.climate}

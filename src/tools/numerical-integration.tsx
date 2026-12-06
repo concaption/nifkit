@@ -159,9 +159,7 @@ export default function NumericalIntegration({ t, c }: ToolProps) {
         </Panel>
       )}
       {a !== null && b !== null && a === b && (
-        <Panel>
-          <ErrorText msg={t.e_same} />
-        </Panel>
+        <ErrorText variant="panel" msg={t.e_same} />
       )}
 
       {res && (
