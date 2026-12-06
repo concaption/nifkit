@@ -1,0 +1,7 @@
+{
+  "about": "Translations offered by the quran pack. To add one, put 1.json..114.json (ScriptureDoc, one section per surah, verses n=1..ayahs) in public/data/scripture/<path>/ with a SOURCE.md, and append an entry here. Only public-domain or openly licensed translations, or ones whose publisher allows republishing (QuranEnc.com: unchanged, with source and version shown). Verses may carry `notes` (footnotes, shown under the translation).",
+  "translations": [
+    { "id": "pickthall", "path": "quran-pickthall", "lang": "en", "dir": "ltr", "name": "Pickthall (1930)", "license": "Public domain" },
+    { "id": "ur-junagarhi", "path": "quran-ur-junagarhi", "lang": "ur", "dir": "rtl", "name": "Junagarhi, Urdu (QuranEnc.com v1.1.3)", "license": "QuranEnc.com terms, unchanged" }
+  ]
+}

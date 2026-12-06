@@ -8,8 +8,9 @@ import { nextFrame, renderPageWidth, type PdfjsDoc } from "./_pdf/core";
 import { usePdfjs } from "./_pdf/pages";
 import { samplePdf } from "./_pdf/sample";
 import { PdfInput, usePdfFile } from "./_pdf/PdfFile";
+import { TextDiff } from "./_hyp-gap/TextDiff";
 
-type Mode = "side" | "overlay" | "blink" | "diff";
+type Mode = "side" | "overlay" | "blink" | "diff" | "text";
 const W = 1000;
 
 /** Render page n (1-based) of doc at a fixed width onto a canvas of exactly w x h (letterboxed), or a blank one. */
@@ -88,6 +89,7 @@ export default function PdfCompare({ t, c }: ToolProps) {
   const [scanning, setScanning] = useState("");
   const [view, setView] = useState<{ a: HTMLCanvasElement; b: HTMLCanvasElement; d: HTMLCanvasElement; score: number } | null>(null);
   const total = Math.max(da?.numPages ?? 0, db?.numPages ?? 0);
+  const isText = mode === "text";
 
   useEffect(() => {
     setScores([]);
@@ -114,6 +116,7 @@ export default function PdfCompare({ t, c }: ToolProps) {
 
   useEffect(() => {
     if (!da || !db) return setView(null);
+    if (isText) return;
     let live = true;
     (async () => {
       const x = await pageCanvas(da, page, W);
@@ -125,7 +128,7 @@ export default function PdfCompare({ t, c }: ToolProps) {
     return () => {
       live = false;
     };
-  }, [da, db, page]);
+  }, [da, db, page, isText]);
 
   useEffect(() => {
     if (mode !== "blink") return;
@@ -148,7 +151,7 @@ export default function PdfCompare({ t, c }: ToolProps) {
       </div>
       {da && db && (
         <>
-          <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-text-secondary tabular-nums" aria-live="polite">
+          {mode !== "text" && <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-text-secondary tabular-nums" aria-live="polite">
             <span>
               {t.changedPages}: <b className="font-semibold text-text-primary">{scanning ? `${changedPages}...` : changedPages}</b>
             </span>
@@ -160,7 +163,7 @@ export default function PdfCompare({ t, c }: ToolProps) {
                 {t.pagesA}: {da.numPages} · {t.pagesB}: {db.numPages}
               </span>
             )}
-          </p>
+          </p>}
           <div className="panel flex flex-wrap items-end gap-4">
             <Segmented
               label={t.view}
@@ -171,6 +174,7 @@ export default function PdfCompare({ t, c }: ToolProps) {
                 { value: "overlay", label: t.overlay },
                 { value: "blink", label: t.blink },
                 { value: "diff", label: t.difference },
+                { value: "text", label: t.textMode },
               ]}
             />
             {mode === "overlay" && (
@@ -191,6 +195,9 @@ export default function PdfCompare({ t, c }: ToolProps) {
               </p>
             )}
           </div>
+          {mode === "text" ? (
+            <TextDiff da={da} db={db} t={t} c={c} page={Math.min(page, total)} setPage={setPage} names={[a.file?.name ?? "A", b.file?.name ?? "B"]} />
+          ) : (
           <div className="grid gap-4 lg:grid-cols-[12rem_minmax(0,1fr)]">
             <ul className="flex max-h-[70vh] gap-2 overflow-auto lg:flex-col" aria-label={t.pagesList}>
               {Array.from({ length: total }, (_, i) => (
@@ -228,7 +235,8 @@ export default function PdfCompare({ t, c }: ToolProps) {
                 ))}
             </div>
           </div>
-          <p className="text-xs text-text-tertiary">{t.note}</p>
+          )}
+          {mode !== "text" && <p className="text-xs text-text-tertiary">{t.note}</p>}
         </>
       )}
     </div>

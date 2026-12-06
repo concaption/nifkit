@@ -9,7 +9,9 @@ import { Checkbox } from "@/components/ui/Checkbox";
 import { Segmented as FxSegmented } from "@/components/ui/Segmented";
 import { StatCard } from "@/components/ui/StatCard";
 import { cn } from "@/lib/utils";
-import { accepts, getCopy, recordFiles, useRecentFiles } from "@/lib/recent-files";
+import { accepts, getCopy, recordFiles, restorableFiles, useRecentFiles } from "@/lib/recent-files";
+import { saveBlob } from "@/lib/save-file";
+import { getPrefs } from "@/lib/prefs";
 import { repairJson } from "./kit-json";
 
 export type Common = Record<string, string>;
@@ -43,18 +45,20 @@ function isRtlPage() {
   return typeof document !== "undefined" && document.documentElement.dir === "rtl";
 }
 
-export function download(data: Blob | string, filename: string, type = "text/plain;charset=utf-8") {
+/**
+ * Save a tool result. Goes through saveBlob() (src/lib/save-file.tsx), so the Settings > Downloads choices (ask where
+ * to save, file name pattern) apply to every tool that uses this helper. Fire and forget; a cancelled save dialog
+ * simply does nothing. Call saveBlob() directly to learn whether the file was saved.
+ */
+export function download(data: Blob | string, filename: string, type = "text/plain;charset=utf-8"): void {
   const blob = typeof data === "string" ? new Blob([data], { type }) : data;
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-  // Only the tool and the file extension: never the name or contents.
-  track("Result Downloaded", { tool: currentTool(), format: /\.([a-z0-9]{1,8})$/i.exec(filename)?.[1]?.toLowerCase() });
+  const tool = currentTool();
+  saveBlob(blob, filename, tool)
+    .then((saved) => {
+      // Only the tool and the file extension: never the name or contents.
+      if (saved) track("Result Downloaded", { tool, format: /\.([a-z0-9]{1,8})$/i.exec(filename)?.[1]?.toLowerCase() });
+    })
+    .catch(() => {});
 }
 
 export function baseName(name: string) {
@@ -206,6 +210,7 @@ export function FileDrop({
       }),
     [onFiles],
   );
+  const reopened = useRef(false);
   // A home-page link (/<locale>/<tool>/?reopen=<id>) opens that saved file once, in the first drop zone on the page.
   useEffect(() => {
     if (!tool || reopenTaken) return;
@@ -213,10 +218,23 @@ export function FileDrop({
     const id = params.get("reopen");
     if (!id) return;
     reopenTaken = true;
+    reopened.current = true;
     params.delete("reopen");
     history.replaceState(null, "", location.pathname + (params.size ? `?${params}` : "") + location.hash);
     reopen(id);
   }, [tool, reopen]);
+  // Settings > "Remember my inputs after reload": after a reload, the first drop zone reopens the files it had.
+  useEffect(() => {
+    if (!tool || reopened.current || restoreTaken.has(location.pathname) || !getPrefs().restoreInputs) return;
+    restoreTaken.add(location.pathname);
+    restorableFiles(tool, accept)
+      .then((files) => {
+        if (files.length) onFiles(multiple ? files : files.slice(0, 1));
+      })
+      .catch(() => {});
+    // Once per page load; later prop changes must not restore again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tool]);
   async function loadSample(e: React.MouseEvent) {
     e.stopPropagation();
     if (!sample || busy) return;
@@ -329,6 +347,8 @@ export function FileDrop({
   );
 }
 let reopenTaken = false;
+// Pages whose first drop zone already ran the after-reload restore (once per page per load).
+const restoreTaken = new Set<string>();
 
 export function Field({ label, children, htmlFor, hint, className }: { label: ReactNode; children: ReactNode; htmlFor?: string; hint?: ReactNode; className?: string }) {
   return (

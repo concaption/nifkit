@@ -20,6 +20,7 @@ import { eraseAllLocalData } from "@/lib/erase";
 import StartSettings from "@/components/StartSettings";
 import { ANALYTICS_KEY, setAnalytics } from "@/lib/analytics";
 import { disableOffline, enableOffline, useOfflineManifest, useOfflineMode } from "@/lib/offline";
+import { applyNamePattern, storeDialogStrings, type FileNamePattern, type SaveDialogStrings } from "@/lib/save-file";
 
 type Ui = Record<string, string>;
 type Theme = "system" | "light" | "dark";
@@ -189,6 +190,8 @@ export default function SettingsPanel({ ui, clearLabel, locale, paletteNames }: 
   const [offline, setOffline] = useState<number | null>(null);
   const [confirm, setConfirm] = useState(false);
   const [erased, setErased] = useState(false);
+  // Example date for the file name row; set after mount so the prerendered page and the browser agree.
+  const [today, setToday] = useState("YYYY-MM-DD");
 
   const measure = useCallback(async () => {
     let ls = 0;
@@ -211,6 +214,10 @@ export default function SettingsPanel({ ui, clearLabel, locale, paletteNames }: 
       setLook({ style: readStyle(), font: readFont() });
     } catch {}
     setToolCount(readRecentTools().length);
+    // The download rename prompt runs outside this page, so it reads its strings (in this language) from storage.
+    storeDialogStrings((ui as unknown as Record<string, SaveDialogStrings>).saveDialog);
+    setToday(applyNamePattern("x.pdf", "date").slice(2, -4));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     measure();
@@ -340,7 +347,10 @@ export default function SettingsPanel({ ui, clearLabel, locale, paletteNames }: 
             checked={prefs.recentFiles}
             onChange={(v) => {
               setPref("recentFiles", v);
-              if (!v) setPref("keepCopies", false);
+              if (!v) {
+                setPref("keepCopies", false);
+                setPref("restoreInputs", false);
+              }
             }}
             aria-label={ui.setRecentFiles}
           />
@@ -362,9 +372,45 @@ export default function SettingsPanel({ ui, clearLabel, locale, paletteNames }: 
             disabled={!prefs.recentFiles}
             onChange={(v) => {
               setPref("keepCopies", v);
-              if (!v) clearCopies();
+              if (!v) {
+                setPref("restoreInputs", false);
+                clearCopies();
+              }
             }}
             aria-label={ui.setKeepCopies}
+          />
+        </Row>
+      </Group>
+
+      <Group id="s-downloads" title={ui.setDownloads}>
+        <Row id="s-ask-save" title={ui.setAskSave} desc={ui.setAskSaveDesc}>
+          {onOff(prefs.askSave)}
+          <Switch checked={prefs.askSave} onChange={(v) => setPref("askSave", v)} aria-label={ui.setAskSave} />
+        </Row>
+        <Row id="s-file-names" title={ui.setFileNames} desc={ui.setFileNamesDesc.replace("{date}", today)}>
+          <Segmented<FileNamePattern>
+            value={prefs.fileNames}
+            onChange={(v) => setPref("fileNames", v)}
+            label={ui.setFileNames}
+            options={[
+              { value: "original", label: ui.fileNamesOriginal },
+              { value: "tool", label: ui.fileNamesTool },
+              { value: "date", label: ui.fileNamesDate },
+            ]}
+          />
+        </Row>
+        <Row id="s-restore" title={ui.setRestoreInputs} desc={ui.setRestoreInputsDesc}>
+          {onOff(prefs.restoreInputs)}
+          <Switch
+            checked={prefs.restoreInputs}
+            onChange={(v) => {
+              setPref("restoreInputs", v);
+              if (v) {
+                setPref("recentFiles", true);
+                setPref("keepCopies", true);
+              }
+            }}
+            aria-label={ui.setRestoreInputs}
           />
         </Row>
       </Group>

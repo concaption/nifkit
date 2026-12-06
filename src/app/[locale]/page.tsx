@@ -52,7 +52,7 @@ export default async function Home({ params }: P) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      <section className="home-hero relative -mx-4 overflow-hidden px-4 pb-10 pt-12 sm:-mx-6 sm:px-6 sm:pb-12 sm:pt-20">
+      <section className="home-hero relative isolate -mx-4 overflow-hidden px-4 pb-10 pt-12 sm:-mx-6 sm:px-6 sm:pb-12 sm:pt-20">
         <div aria-hidden="true" className="home-hero-bg pointer-events-none absolute inset-0 -z-10" />
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-surface-card/80 px-3 py-1 text-[12.5px] font-medium text-text-secondary shadow-xs backdrop-blur">

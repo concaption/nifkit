@@ -97,6 +97,9 @@ import buddhist from "./registry/buddhist";
 import sikh from "./registry/sikh";
 import islamic_2 from "./registry/islamic-2";
 import faith_misc from "./registry/faith-misc";
+import hyp_gap from "./registry/hyp-gap";
+import hyp_gap_media from "./registry/hyp-gap-media";
+import quran from "./registry/quran";
 
 export const CATEGORIES = ["pdf", "image", "data", "developer", "text", "security", "utilities", "design", "business", "editors", "files", "media", "social", "engineering", "faith"] as const;
 export type Category = (typeof CATEGORIES)[number];
@@ -203,6 +206,9 @@ export const PACKS: { pack: string; category: Category; tools: string[] }[] = [
   { pack: "sikh", category: "faith", tools: sikh },
   { pack: "islamic-2", category: "faith", tools: islamic_2 },
   { pack: "faith-misc", category: "faith", tools: faith_misc },
+  { pack: "quran", category: "faith", tools: quran },
+  { pack: "hyp-gap", category: "pdf", tools: hyp_gap },
+  { pack: "hyp-gap-media", category: "media", tools: hyp_gap_media },
 ];
 
 export const TOOLS: { slug: string; category: Category; pack: string }[] = PACKS.flatMap((p) => p.tools.map((slug) => ({ slug, category: p.category, pack: p.pack })));

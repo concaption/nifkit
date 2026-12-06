@@ -247,6 +247,14 @@
 "d":"best",
 "why":"space"
 },
+"video-merge":{
+"d":"best",
+"why":"heavy"
+},
+"video-reframe":{
+"d":"best",
+"why":"heavy"
+},
 "video-resize":{
 "d":"best",
 "why":"heavy"

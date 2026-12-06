@@ -41,7 +41,7 @@ function relaxedSearch(engine: Engine, q: string, limit: number) {
     const r = search(engine, kept.join(" "), limit);
     if (r.length) return r;
   }
-  const hits = new Map<string, { t: Engine[number]["doc"]; n: number; best: number }>();
+  const hits = new Map<string, { t: Engine["docs"][number]; n: number; best: number }>();
   for (const w of kept)
     search(engine, w, 40).forEach((t, i) => {
       const h = hits.get(t.slug) ?? { t, n: 0, best: i };

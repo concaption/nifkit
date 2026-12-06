@@ -42,6 +42,7 @@ const WEB = [
   "world-radio",
   "internet-speed-test",
   "webrtc-leak-test",
+  "quran-recitation",
 ];
 const OVERRIDES: Record<string, { runtime?: Runtime; pricing?: Pricing }> = {
   ...Object.fromEntries(WEB.map((slug) => [slug, { runtime: "web" as Runtime }])),

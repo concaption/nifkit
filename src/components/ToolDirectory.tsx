@@ -1,7 +1,7 @@
 "use client";
 // Tool browser: search, category chips, tag filters (AND, with live counts), sort, and active-filter pills.
 // State lives in the URL (?q, cat, tags, sort) so any filtered view can be shared or bookmarked.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, SlidersHorizontal, X } from "@/components/icons";
 import { SearchInput } from "@/components/ui/SearchInput";
@@ -78,9 +78,14 @@ export default function ToolDirectory({
   }, [q, cat, tags, sort]);
 
   const all: Hit[] = useMemo(() => groups.flatMap((g) => g.items.map((i) => ({ ...i, cat: g.name, category: g.key }))), [groups]);
-  const index = useMemo(() => prepare(all), [all]);
   const searching = q.trim().length > 0;
-  const matched = useMemo(() => (searching ? search(index, q) : all), [index, q, searching, all]);
+  // The engine is built on the first search, not on page load (it costs tens of ms on a phone for 1,500 tools).
+  const engine = useRef<{ all: Hit[]; e: ReturnType<typeof prepare<Hit>> } | null>(null);
+  const matched = useMemo(() => {
+    if (!searching) return all;
+    if (engine.current?.all !== all) engine.current = { all, e: prepare(all) };
+    return search(engine.current.e, q);
+  }, [q, searching, all]);
   const withTags = useMemo(() => (tags.length ? matched.filter((h) => tags.every((t) => h.tagIds.includes(t))) : matched), [matched, tags]);
   const results = useMemo(() => {
     const list = cat === "all" ? withTags : withTags.filter((h) => h.category === cat);
@@ -117,6 +122,11 @@ export default function ToolDirectory({
     { value: "az", label: ui.sortAZ },
     { value: "za", label: ui.sortZA },
   ];
+  // A few tags on each result card: active filters first, then the tool's first topic tags (not free / runs locally).
+  const cardTags = (ids: string[]) =>
+    [...tags.filter((t) => ids.includes(t)), ...ids.filter((t) => !tags.includes(t) && t !== hideTag && t !== "free" && t !== "local")]
+      .slice(0, 3)
+      .map((id) => ({ id, name: tagNames[id] ?? id, on: tags.includes(id) }));
   const visibleTags = moreTags ? tagFacets : tagFacets.slice(0, TAGS_SHOWN);
   const pill = "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] font-medium transition-colors focus-visible:shadow-focus focus-visible:outline-none";
 
@@ -248,7 +258,7 @@ export default function ToolDirectory({
           {results.length ? (
             <div className="stagger grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {results.map((i) => (
-                <ToolCard key={i.slug} href={i.href} name={i.name} desc={i.desc} slug={i.slug} category={i.category} />
+                <ToolCard key={i.slug} href={i.href} name={i.name} desc={i.desc} slug={i.slug} category={i.category} tags={cardTags(i.tagIds)} />
               ))}
             </div>
           ) : (

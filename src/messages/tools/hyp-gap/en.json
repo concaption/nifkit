@@ -1,0 +1,30 @@
+{
+  "pdf-flip": {
+    "name": "Flip PDF Pages",
+    "desc": "Mirror PDF pages horizontally or vertically, on every page or just the ones you pick, keeping text and vectors sharp.",
+    "t": {
+      "direction": "Direction",
+      "horizontal": "Mirror left to right",
+      "horizontalHint": "Like a reflection in a mirror. Good for iron-on transfers and backlit prints.",
+      "vertical": "Flip upside down",
+      "verticalHint": "Top and bottom swap, and the page reads mirrored.",
+      "both": "Both",
+      "bothHint": "Mirrors both ways. Looks like a 180 degree turn.",
+      "pagesLabel": "Pages",
+      "allPages": "All pages",
+      "badRange": "Check the page numbers. Use numbers like 1-3, 5, 8-.",
+      "preview": "Preview",
+      "previewOf": "Preview of page {n}",
+      "willFlip": "{n} of {total} pages will be flipped",
+      "save": "Save PDF",
+      "note": "The page content is mirrored as vectors, so text stays selectable and sharp. Links move with the content. Form fields and comments keep readable text.",
+      "failed": "Something went wrong while processing this PDF.",
+      "badPdf": "Could not open this PDF. It may be damaged or not a PDF.",
+      "pageCount": "{n} pages",
+      "needPassword": "This PDF is password-protected. Enter its password to open it.",
+      "password": "Password",
+      "wrongPassword": "That password is not correct.",
+      "unlock": "Unlock"
+    }
+  }
+}

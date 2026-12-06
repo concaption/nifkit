@@ -10,7 +10,7 @@ import ToolIcon from "@/components/ToolIcon";
 import ShareBar from "@/components/ShareBar";
 import { RememberVisit } from "@/components/CommandPalette";
 import { SITE } from "@/lib/site";
-import { tagName, tagsOf } from "@/lib/tags";
+import { BROAD_TAGS, tagName, tagsOf } from "@/lib/tags";
 import { needsNetwork, pricingOf, runtimeOf } from "@/lib/tool-meta";
 import { deviceOf } from "@/lib/device-meta";
 import DeviceNotice from "@/components/DeviceNotice";
@@ -80,7 +80,7 @@ export default async function ToolPage({ params }: P) {
   ];
   // Related: tools sharing the most tags first (across categories), then the rest of the category.
   const mine = new Set(tagsOf(tool));
-  const shared = (s: string) => tagsOf(s).filter((x) => mine.has(x) && x !== "convert" && x !== "generate" && x !== "calculate").length;
+  const shared = (s: string) => tagsOf(s).filter((x) => mine.has(x) && !BROAD_TAGS.has(x)).length;
   const related = [...TOOLS.filter((t) => t.slug !== tool && shared(t.slug) > 0).sort((a, b) => shared(b.slug) - shared(a.slug) || (a.category === meta.category ? -1 : 0) - (b.category === meta.category ? -1 : 0)), ...toolsIn(meta.category)]
     .filter((t, i, a) => t.slug !== tool && a.findIndex((x) => x.slug === t.slug) === i)
     .slice(0, 6);
@@ -160,7 +160,7 @@ export default async function ToolPage({ params }: P) {
                   </span>
                 </li>
               )}
-              {tagsOf(tool).map((id) => (
+              {tagsOf(tool).slice(0, 6).map((id) => (
                 <li key={id}>
                   <TagChip href={`/${locale}/t/${id}/`} name={tagName(m, id)} />
                 </li>

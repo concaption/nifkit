@@ -26,7 +26,7 @@ const PRESET: Record<Quality, string> = { high: "veryfast", standard: "veryfast"
 const extOfName = (n: string) => (/\.([a-z0-9]+)$/i.exec(n)?.[1] ?? "bin").toLowerCase();
 
 /** Which files have an audio stream, read by ffmpeg from the headers (fast; nothing is decoded). */
-async function probeAudio(files: { name: string; data: Blob }[], onStatus: (s: Status) => void) {
+export async function probeAudio(files: { name: string; data: Blob }[], onStatus: (s: Status) => void) {
   const ff = await getFfmpeg(onStatus);
   const dir = `/probe${Date.now()}`;
   const out: Record<string, boolean> = {};

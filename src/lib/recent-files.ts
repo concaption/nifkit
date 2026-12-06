@@ -105,6 +105,31 @@ export async function getCopy(id: string): Promise<File | null> {
   }
 }
 
+/**
+ * "Remember my inputs after reload": the saved copies of the files this tool had open last (the newest drop, up to 5
+ * files), but only when this page was itself reloaded (or reached with Back/Forward) and the setting and copies are on.
+ * Used by FileDrop in src/tools/kit.tsx. Tool options and typed text are not restored.
+ */
+export async function restorableFiles(tool: string, accept?: string): Promise<File[]> {
+  const prefs = getPrefs();
+  if (!tool || !prefs.restoreInputs || !prefs.keepCopies) return [];
+  try {
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (!nav || (nav.type !== "reload" && nav.type !== "back_forward")) return [];
+    // A reload of another page followed by an in-app link must not restore here.
+    if (new URL(nav.name).pathname !== location.pathname) return [];
+  } catch {
+    return [];
+  }
+  const mine = read().filter((r) => r.tool === tool && r.stored && accepts(accept, r));
+  if (!mine.length) return [];
+  const newest = Math.max(...mine.map((r) => r.at));
+  // One drop records its files a moment apart (previews are made one by one).
+  const last = mine.filter((r) => newest - r.at < 10_000).sort((a, b) => a.at - b.at);
+  const files = await Promise.all(last.map((r) => getCopy(r.id)));
+  return files.filter((f): f is File => !!f);
+}
+
 export async function clearCopies() {
   try {
     await tx("readwrite", (s) => s.clear());

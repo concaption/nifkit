@@ -46,6 +46,22 @@ function useNames() {
   }, []);
 }
 
+/** Real flag image (self-hosted SVG, lazy) so flags show on Windows too, where flag emoji render as two letters. */
+function Flag({ c, className, label }: { c: Country; className?: string; label?: string }) {
+  return (
+    <img
+      src={`/data/flags/${c.cca3.toLowerCase()}.svg`}
+      alt={label ?? ""}
+      aria-hidden={label ? undefined : true}
+      loading="lazy"
+      decoding="async"
+      width={30}
+      height={20}
+      className={cn("inline-block shrink-0 rounded-[2px] border border-border object-cover align-[-0.2em]", className)}
+    />
+  );
+}
+
 const calling = (c: Country) => (c.idd.root ? (c.idd.suffixes.length === 1 ? c.idd.root + c.idd.suffixes[0] : c.idd.suffixes.length ? `${c.idd.root} (${c.idd.suffixes.slice(0, 4).join(", ")}${c.idd.suffixes.length > 4 ? ", ..." : ""})` : c.idd.root) : "-");
 
 export default function CountryFacts({ t, c }: ToolProps) {
@@ -128,16 +144,14 @@ export default function CountryFacts({ t, c }: ToolProps) {
           onChange={setCode}
           searchable
           containerClassName="w-full sm:w-80"
-          options={sorted.map((x) => ({ value: x.cca3, label: `${x.flag} ${names.region(x)}`, description: x.name.common !== names.region(x) ? x.name.common : undefined }))}
+          options={sorted.map((x) => ({ value: x.cca3, label: names.region(x), description: x.name.common !== names.region(x) ? x.name.common : undefined }))}
         />
       </div>
 
       {cur && (
         <>
           <div className="panel flex flex-wrap items-center gap-4" aria-live="polite">
-            <span className="text-6xl leading-none" role="img" aria-label={fmt(t.flagOf, { c: names.region(cur) })}>
-              {cur.flag}
-            </span>
+            <Flag c={cur} className="h-16 w-24 rounded-md" label={fmt(t.flagOf, { c: names.region(cur) })} />
             <div className="min-w-0 flex-1">
               <h2 className="text-2xl font-semibold text-text-primary">{names.region(cur)}</h2>
               <p className="text-sm text-text-secondary">{cur.name.official}</p>
@@ -168,7 +182,7 @@ export default function CountryFacts({ t, c }: ToolProps) {
                         const n = byCode.get(b);
                         return n ? (
                           <Button key={b} size="sm" variant="secondary" onClick={() => setCode(b)}>
-                            {n.flag} {names.region(n)}
+                            <Flag c={n} className="h-3.5 w-5" /> {names.region(n)}
                           </Button>
                         ) : null;
                       })
@@ -218,7 +232,7 @@ export default function CountryFacts({ t, c }: ToolProps) {
                 <tr key={x.cca3} className={cn("cursor-pointer border-t border-border hover:bg-surface-section", x.cca3 === code && "bg-brand-primary-light/40")} onClick={() => setCode(x.cca3)}>
                   <td className="px-4 py-1.5">
                     <button type="button" className="text-start text-text-primary focus-visible:underline focus-visible:outline-none" onClick={() => setCode(x.cca3)}>
-                      {x.flag} {names.region(x)}
+                      <span className="inline-flex items-center gap-2"><Flag c={x} className="h-3.5 w-5" /> {names.region(x)}</span>
                     </button>
                   </td>
                   <td className="px-4 py-1.5 text-text-secondary">{x.capital[0] ?? "-"}</td>

@@ -7,7 +7,7 @@ export default function LanguageSwitcher({ locale, label }: { locale: Locale; la
   const path = usePathname() || "/";
   const router = useRouter();
   return (
-    <div className="w-[132px]">
+    <div className="shrink-0">
       <Select
         size="sm"
         aria-label={label}

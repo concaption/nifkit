@@ -1,10 +1,10 @@
 // Builds the data ToolDirectory needs (server side), for any subset of tools.
 import type { Locale } from "./i18n";
 import { getMessages, toolMsg, type Messages } from "./messages";
-import { allTagsOf, tagName } from "./tags";
+import { allTagsOf, keywordsOf, tagName } from "./tags";
 import { CATEGORIES, TOOLS, type Category } from "./tools";
 
-export type DirItem = { slug: string; name: string; desc: string; href: string; alt?: string; tags?: string; tagIds: string[]; rank: number };
+export type DirItem = { slug: string; name: string; desc: string; href: string; alt?: string; tags?: string; tagIds: string[]; kw?: string; rank: number };
 export type DirGroup = { key: Category; name: string; href: string; items: DirItem[] };
 
 export async function buildDirectory(m: Messages, locale: Locale, include: (slug: string) => boolean = () => true) {
@@ -28,6 +28,7 @@ export async function buildDirectory(m: Messages, locale: Locale, include: (slug
           alt: en ? toolMsg(en, t.slug).name : undefined,
           tags: ids.map((id) => (en ? `${tagName(m, id)} ${tagName(en, id)}` : tagName(m, id))).join(" "),
           tagIds: ids,
+          kw: keywordsOf(t.slug) || undefined,
           rank: 1 - Math.min(i, 40) / 40,
         };
       }),

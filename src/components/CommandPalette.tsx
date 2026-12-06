@@ -16,11 +16,12 @@ import { useBookmarks } from "@/lib/bookmarks";
 import type { Messages } from "@/lib/messages";
 import { CATEGORIES, TOOLS, type Category } from "@/lib/tools";
 import { cn } from "@/lib/utils";
-import { normalize, prepare, search } from "@/lib/search";
+import { normalize, prepare, prepareIndex as prepareSearchIndex, search, type SearchIndexData } from "@/lib/search";
 import { getPrefs } from "@/lib/prefs";
 import { pairEntryHref, type PairEntry } from "@/lib/pair-index";
 
-type Index = { tools: [string, Category, string, string, string, string?][]; categories: [Category, string, string?, number?][]; tags?: [string, string, string, number?][]; pairs?: PairEntry[] };
+// tools: [slug, category, name, desc, English name, tag indexes into `tags`, keywords?] (see search.json/route.ts).
+type Index = { tools: [string, Category, string, string, string, number[]?, string?][]; categories: [Category, string, string?, number?][]; tags?: [string, string, string, number?][]; pairs?: PairEntry[] };
 type Kind = "tool" | "pair" | "cat" | "tag" | "bookmark" | "page" | "lang" | "action" | "query" | "more";
 // `base` (pairs): the converter a unit-pair page presets; its icon is shown and it is what "recent tools" remembers.
 type Item = { kind: Kind; slug: string; category: Category; name: string; desc?: string; href: string; external?: boolean; run?: () => void; base?: string; nested?: boolean };
@@ -54,20 +55,15 @@ export function loadIndex(locale: string): Promise<Index> {
   }
   return p;
 }
-/** Turn the search index into the ranked engine the palette uses (shared with the Start page search). */
+/** Turn the search index into the ranked engine the palette uses (shared with the Start page and 404 search). */
 export function prepareIndex(index: Index) {
-  const catName = Object.fromEntries(index.categories);
-  const seen: Partial<Record<Category, number>> = {};
-  const tools = index.tools.map(([slug, category, name, desc, alt, tags]) => {
-    const i = (seen[category] = (seen[category] ?? -1) + 1);
-    return { slug, category, name, desc, alt, tags, cat: catName[category], rank: 1 - Math.min(i, 40) / 40 };
-  });
-  return { tools, engine: prepare(tools), cats: index.categories, tags: index.tags ?? [] };
+  const p = prepareSearchIndex<Category>(index as unknown as SearchIndexData);
+  return { ...p, cats: index.categories, tags: index.tags ?? [] };
 }
 export type PreparedIndex = ReturnType<typeof prepareIndex>;
 const OPEN_EVENT = "toolkit:cmdk";
 /** Open the command palette from anywhere (e.g. the home hero search). */
-export const openPalette = (opts?: { voice?: boolean }) => window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: opts ?? {} }));
+export const openPalette = (opts?: { voice?: boolean; tags?: string[] }) => window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: opts ?? {} }));
 export function readRecentTools(): string[] {
   return readRecent();
 }
@@ -162,6 +158,8 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
   const [index, setIndex] = useState<Index | null>(null);
   const [q, setQ] = useState("");
   const [scope, setScope] = useState<Scope>("all");
+  // Tag filters (AND): every listed tool carries all of them. Added from the Tags list, "#tag " tokens or openPalette({ tags }).
+  const [tagFilter, setTagFilter] = useState<string[]>([]);
   const [active, setActive] = useState(0);
   const [recent, setRecent] = useState<string[]>([]);
   const [queries, setQueries] = useState<string[]>([]);
@@ -177,12 +175,14 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
 
   const [voice, setVoice] = useState(false);
   const show = useCallback((e?: Event) => {
-    setVoice(!!(e as CustomEvent<{ voice?: boolean }> | undefined)?.detail?.voice);
+    const detail = (e as CustomEvent<{ voice?: boolean; tags?: string[] }> | undefined)?.detail;
+    setVoice(!!detail?.voice);
     opener.current = document.activeElement as HTMLElement | null;
     setRecent(readRecent());
     setQueries(readQueries());
     setQ("");
-    setScope("all");
+    setTagFilter(detail?.tags?.length ? detail.tags : []);
+    setScope(detail?.tags?.length ? "tools" : "all");
     setActive(0);
     setOpen(true);
   }, []);
@@ -242,6 +242,18 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
     const count = (n?: number) => (n ? ui.toolsCount.replace("{count}", new Intl.NumberFormat(locale).format(n)) : undefined);
     const catItems = index.categories.map(([c, name, en, n]) => ({ item: { kind: "cat", slug: c, category: c, name, desc: count(n), href: `/${locale}/c/${c}/` } as Item, f: [[normalize(name), 1], [normalize(en ?? ""), 0.9], [c, 0.8]] as [string, number][] }));
     const tagItems = (index.tags ?? []).filter(([, , , n]) => n !== 0).map(([tid, name, en, n]) => ({ item: { kind: "tag", slug: tid, category: "utilities", name: "#" + name, desc: count(n), href: `/${locale}/t/${tid}/` } as Item, f: [[normalize(name), 1], [normalize(en), 0.9], [tid.replace(/-/g, " "), 0.8]] as [string, number][] }));
+    // Categories and tags go through the same engine as tools (typos, synonyms, English names in every locale).
+    const catEngine = prepare(index.categories.map(([c, name, en]) => ({ slug: c, name, alt: en || undefined, desc: "" })));
+    const tagEngine = prepare((index.tags ?? []).filter(([, , , n]) => n !== 0).map(([tid, name, en]) => ({ slug: tid, name, alt: en || undefined, kw: tid.replace(/-/g, " "), desc: "" })));
+    const catBy = new Map(catItems.map((x) => [x.item.slug, x.item]));
+    const tagBy = new Map(tagItems.map((x) => [x.item.slug, x.item]));
+    const tagLabel = (tid: string) => tagBy.get(tid)?.name.slice(1) ?? tid;
+    /** "#pdf" or "#Images" (any locale) -> tag id. */
+    const resolveTag = (tok: string) => {
+      const n = normalize(tok);
+      const hit = (index.tags ?? []).find(([tid, name, en]) => tid === tok.toLowerCase() || normalize(name) === n || (en && normalize(en) === n));
+      return hit?.[0];
+    };
     const folderName = new Map(bookmarks.folders.map((f) => [f.id, f.name]));
     const markItems = bookmarks.items.map((b) => {
       const host = b.url.replace(/^https?:\/\/(www\.)?/, "").split(/[/?#]/)[0];
@@ -271,7 +283,7 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
       const b = bySlug.get(d.e[1]);
       return { kind: "pair", slug: d.slug, base: d.e[1], category: b?.category ?? "utilities", name: d.name, desc: d.desc, href: pairEntryHref(locale, d.e), nested };
     };
-    return { bySlug, tool, catItems, tagItems, markItems, pageItems, actionItems, langItems, pairEngine, pairItem };
+    return { bySlug, tool, catItems, tagItems, markItems, pageItems, actionItems, langItems, pairEngine, pairItem, catEngine, tagEngine, catBy, tagBy, tagLabel, resolveTag };
   }, [prepared, index, bookmarks, locale, ui, uiText]);
 
   const groups = useMemo((): Group[] => {
@@ -279,6 +291,27 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
     const { bySlug, tool } = pools;
     const pick = <T extends { item: Item; f: [string, number][] }>(xs: T[]) => ranked(xs, (x) => fieldScore(x.f, words, nq)).map((x) => x.item);
     const scoped = eff !== "all";
+    if (tagFilter.length) {
+      // Tag filter on: tools carrying every tag (narrowed by the words), plus tags that narrow further.
+      const opts = { tags: tagFilter };
+      const found = search(prepared.engine, text, Infinity, opts);
+      const tagsHere = nq
+        ? search(pools.tagEngine, text, 6).map((d) => pools.tagBy.get(d.slug)!).filter((it) => it && !tagFilter.includes(it.slug))
+        : (() => {
+            const n = new Map<string, number>();
+            for (const t of found) for (const id of t.tagIds) if (!tagFilter.includes(id) && id !== "free" && id !== "local") n.set(id, (n.get(id) ?? 0) + 1);
+            return [...n]
+              .filter(([, c]) => c < found.length)
+              .sort((a, b) => b[1] - a[1])
+              .slice(0, 8)
+              .map(([id, c]) => ({ ...pools.tagBy.get(id)!, desc: ui.toolsCount.replace("{count}", new Intl.NumberFormat(locale).format(c)) }))
+              .filter((it) => it.slug);
+          })();
+      return [
+        { label: nq ? ui.tags : tx("cmdRefine", "Narrow down"), scope: "tags" as Scope, items: tagsHere },
+        { label: ui.cmdTools, scope: "tools" as Scope, items: found.slice(0, 120).map(tool), total: found.length > 8 ? found.length : undefined },
+      ].filter((g) => g.items.length);
+    }
     if (!nq) {
       const fav = favs.slice(0, 6).map((s) => bySlug.get(s)).filter(Boolean).map((t) => tool(t!));
       const rec = recent.filter((s) => !favs.slice(0, 6).includes(s)).map((s) => bySlug.get(s)).filter(Boolean).map((t) => tool(t!));
@@ -320,8 +353,8 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
     }
     // A pair whose converter did not match the words goes first: the query named the pair, not the tool.
     tools.unshift(...pairHits.filter((d) => !placed.has(d.slug)).map((d) => pools.pairItem(d, false)));
-    const cats = pick(pools.catItems);
-    const tags = pick(pools.tagItems);
+    const cats = search(pools.catEngine, text).map((d) => pools.catBy.get(d.slug)!);
+    const tags = search(pools.tagEngine, text).map((d) => pools.tagBy.get(d.slug)!);
     const marks = ranked(pools.markItems, (x) => {
       const s = fieldScore(x.f, words, nq);
       return s && s + (bookmarks.pins.includes(x.b.id) ? 5 : 0);
@@ -345,31 +378,60 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
         const more: Item = { kind: "more", slug: "more-" + g.scope, category: "utilities", name: tx("cmdShowAll", "Show all {n}").replace("{n}", new Intl.NumberFormat(locale).format(g.items.length)), desc: g.label, href: "#", run: () => setScope(g.scope) };
         return { ...g, total: g.items.length, items: [...g.items.slice(0, n), more] };
       });
-  }, [prepared, pools, eff, nq, text, words, recent, queries, favs, bookmarks, locale, ui]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [prepared, pools, eff, nq, text, words, recent, queries, favs, bookmarks, locale, ui, tagFilter]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Result counts for the chips (only while typing).
   const counts = useMemo(() => {
-    if (!pools || !prepared || !nq) return null;
+    if (!pools || !prepared || !nq || tagFilter.length) return null;
     const n = (xs: { f: [string, number][] }[]) => xs.filter((x) => fieldScore(x.f, words, nq) > 0).length;
     return {
       tools: search(prepared.engine, text, 120).length + (words.length >= 2 ? search(pools.pairEngine, text, 3).length : 0),
       bookmarks: n(pools.markItems),
-      cats: n(pools.catItems),
-      tags: n(pools.tagItems),
+      cats: search(pools.catEngine, text).length,
+      tags: search(pools.tagEngine, text).length,
       go: n(pools.actionItems) + n(pools.pageItems) + n(pools.langItems),
     } as Partial<Record<Scope, number>>;
-  }, [pools, prepared, nq, text, words]);
+  }, [pools, prepared, nq, text, words, tagFilter]);
 
   const flat = useMemo(() => groups.flatMap((g) => g.items), [groups]);
-  useEffect(() => setActive(0), [q, scope]);
+  useEffect(() => setActive(0), [q, scope, tagFilter]);
+
+  /** Typing: complete "#tag " tokens become tag filters. */
+  const typeQuery = (v: string) => {
+    if (pools && v.includes("#")) {
+      const found: string[] = [];
+      const rest = v.replace(/(^|\s)#([^\s#]+)(?=\s)/g, (all, sp: string, tok: string) => {
+        const tid = pools.resolveTag(tok);
+        if (!tid) return all;
+        found.push(tid);
+        return sp;
+      });
+      if (found.length) {
+        setTagFilter((f) => [...new Set([...f, ...found])]);
+        setScope("tools");
+        v = rest.replace(/^\s+/, "");
+      }
+    }
+    setQ(v);
+  };
+  const addTag = (tid: string) => {
+    setTagFilter((f) => (f.includes(tid) ? f : [...f, tid]));
+    setScope("tools");
+    setQ("");
+    input.current?.focus();
+  };
   useEffect(() => {
     list.current?.querySelector(`[data-i="${active}"]`)?.scrollIntoView({ block: "nearest" });
   }, [active]);
 
   const go = (it: Item, newTab = false) => {
     if (it.kind === "query") {
-      setQ(it.name);
+      typeQuery(it.name + " ");
       input.current?.focus();
+      return;
+    }
+    if (it.kind === "tag" && !newTab) {
+      addTag(it.slug);
       return;
     }
     if (it.kind === "more") {
@@ -377,7 +439,7 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
       input.current?.focus();
       return;
     }
-    rememberQuery(q.replace(/^[#>]/, ""));
+    rememberQuery([...tagFilter.map((t) => "#" + t), q.replace(/^[#>]/, "")].join(" "));
     if (it.kind === "action") {
       it.run?.();
       close();
@@ -418,10 +480,15 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
       }
     } else if (e.key === "Escape") {
       e.preventDefault();
-      if (scope !== "all" || prefix) {
+      if (tagFilter.length) {
+        setTagFilter([]);
+        setScope("all");
+      } else if (scope !== "all" || prefix) {
         setScope("all");
         if (prefix) setQ(q.slice(1));
       } else close();
+    } else if (e.key === "Backspace" && !q && tagFilter.length) {
+      setTagFilter((f) => f.slice(0, -1));
     } else if (e.key === "Backspace" && !q && scope !== "all") {
       setScope("all");
     } else if (e.key === "Tab") {
@@ -432,7 +499,9 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
 
   const scopeLabel: Record<Scope, string> = { all: ui.all, tools: ui.cmdTools, bookmarks: ui.bmTitle, cats: ui.cmdCategories, tags: ui.tags, go: ui.cmdPages };
   const count = TOOLS.length;
-  const placeholder = eff === "all" ? ui.cmdPlaceholder.replace("{count}", String(count)) : tx("cmdSearchIn", "Search {scope}...").replace("{scope}", scopeLabel[eff].toLocaleLowerCase(locale));
+  const placeholder = tagFilter.length
+    ? tx("cmdSearchTagged", "Search tools tagged {tags}...").replace("{tags}", tagFilter.map((t) => "#" + (pools?.tagLabel(t) ?? t)).join(" "))
+    : eff === "all" ? ui.cmdPlaceholder.replace("{count}", String(count)) : tx("cmdSearchIn", "Search {scope}...").replace("{scope}", scopeLabel[eff].toLocaleLowerCase(locale));
   const nf = new Intl.NumberFormat(locale);
   const square = "grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-border bg-surface-section text-text-secondary";
   let i = -1;
@@ -456,7 +525,23 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
             <div role="dialog" aria-modal="true" aria-label={ui.cmdSearch} className="animate-pop-in flex max-h-[76vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-border bg-surface-card shadow-2xl" onKeyDown={onKeyDown}>
               <div className="relative flex items-center gap-3 border-b border-border px-4">
                 <Search size={18} className="shrink-0 text-text-tertiary" aria-hidden="true" />
-                {eff !== "all" && (
+                {tagFilter.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => {
+                      setTagFilter((f) => f.filter((x) => x !== t));
+                      input.current?.focus();
+                    }}
+                    className="inline-flex max-w-32 shrink-0 items-center gap-1 rounded-md border border-border bg-surface-section px-2 py-1 text-xs font-medium text-text-primary"
+                    aria-label={tx("cmdRemoveTag", "Remove tag {name}").replace("{name}", pools?.tagLabel(t) ?? t)}
+                  >
+                    <span className="text-text-muted" aria-hidden="true">#</span>
+                    <span className="truncate">{pools?.tagLabel(t) ?? t}</span>
+                    <X size={12} aria-hidden="true" />
+                  </button>
+                ))}
+                {eff !== "all" && !tagFilter.length && (
                   <button
                     type="button"
                     onClick={() => {
@@ -474,7 +559,7 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
                 <input
                   ref={input}
                   value={q}
-                  onChange={(e) => setQ(e.target.value)}
+                  onChange={(e) => typeQuery(e.target.value)}
                   placeholder={placeholder}
                   role="combobox"
                   aria-expanded="true"
