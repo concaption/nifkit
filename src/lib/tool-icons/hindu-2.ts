@@ -2,6 +2,13 @@
 import type { ToolIconMap } from "./types";
 
 const icons: ToolIconMap = {
+  "japa-mala-counter": "CircleDashed",
+  "hanuman-chalisa": "BookOpen",
+  "gayatri-mantra": "Sun",
+  "bhagavad-gita": "Book",
+  "nakshatra-rashi-finder": "Star",
+  "marathi-kannada-calendar": "CalendarClock",
+  "shubh-muhurat": "Sparkles",
 };
 
 export default icons;
