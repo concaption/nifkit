@@ -13,7 +13,7 @@ import { MapPin, Target } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { cities, cityId, type City } from "./cities";
+import { cities, cityById, cityId, type City } from "./cities";
 
 export type Place = { name: string; cc: string; lat: number; lng: number; tz: string; gps: boolean };
 type Saved = { kind: "city"; id: string } | { kind: "gps"; lat: number; lng: number; tz: string; name: string; cc: string };
@@ -40,7 +40,7 @@ const localZone = () => {
 function guessCity(fallback?: string): City {
   const tz = localZone();
   const all = cities();
-  return all.find((c) => c.tz === tz) ?? (fallback ? all.find((c) => cityId(c) === fallback) : undefined) ?? all[0];
+  return all.find((c) => c.tz === tz) ?? (fallback ? cityById(fallback) : undefined) ?? all[0];
 }
 
 const fromCity = (c: City): Place => ({ name: c.name, cc: c.cc, lat: c.lat, lng: c.lng, tz: c.tz, gps: false });
@@ -68,7 +68,7 @@ export function usePlace(opts: { fallback?: string } = {}) {
     try {
       const s = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY) ?? "null") as Saved | null;
       if (s?.kind === "city") {
-        const c = cities().find((x) => cityId(x) === s.id);
+        const c = cityById(s.id);
         if (c) p = fromCity(c);
       } else if (s?.kind === "gps" && Number.isFinite(s.lat) && Number.isFinite(s.lng)) p = { name: s.name, cc: s.cc, lat: s.lat, lng: s.lng, tz: s.tz || localZone(), gps: true };
     } catch {
@@ -86,8 +86,8 @@ export function usePlace(opts: { fallback?: string } = {}) {
   }, []);
   const setCity = useCallback(
     (id: string) => {
-      const c = cities().find((x) => cityId(x) === id);
-      if (c) save(fromCity(c), { kind: "city", id });
+      const c = cityById(id);
+      if (c) save(fromCity(c), { kind: "city", id: cityId(c) });
     },
     [save],
   );

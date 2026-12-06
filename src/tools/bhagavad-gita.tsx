@@ -105,14 +105,14 @@ export default function BhagavadGita({ t }: ToolProps) {
             {sec.verses.map((v) => (
               <div key={String(v.n)} id={`v${ch}-${v.n}`} className="group space-y-1 border-b border-border pb-3 last:border-0 last:pb-0">
                 <div className="flex items-start justify-between gap-2">
-                  <p lang="sa" className="whitespace-pre-line text-lg leading-loose text-text-primary" style={deva}>
+                  <p lang="sa" className="min-w-0 whitespace-pre-line text-lg leading-loose text-text-primary [overflow-wrap:anywhere]" style={deva}>
                     {v.text}
                   </p>
                   <IconButton label={copied === `${ch}.${v.n}` ? t.copied : t.copy} size="sm" onClick={() => copy(`${v.text}\n${sanskritToLatin(v.text)}\n\n${t.title} ${ref(ch, v.n)}`, `${ch}.${v.n}`)}>
                     <Copy size={14} />
                   </IconButton>
                 </div>
-                {s.translit && <p className="whitespace-pre-line text-sm italic text-text-secondary">{sanskritToLatin(v.text)}</p>}
+                {s.translit && <p className="whitespace-pre-line text-sm italic text-text-secondary [overflow-wrap:anywhere]">{sanskritToLatin(v.text)}</p>}
               </div>
             ))}
           </section>

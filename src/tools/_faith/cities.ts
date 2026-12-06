@@ -2,8 +2,9 @@
 // name, ISO country, latitude, longitude, and the IANA time zone when the country has more than one
 // (else ZONE[cc]). About 950 cities, ordered by importance within the original Islamic list first (the
 // picker's "guess from the device zone" takes the first city in that zone). Coordinates are city centres
-// to two decimals (about 1 km). Append new cities at the end and never rename one: `cityId` (name|cc)
-// is what devices remember.
+// to two decimals (about 1 km). Append new cities at the end; `cityId` (name|cc) is what devices remember,
+// so if a name or country must change, add the old id to RENAMED below. Jerusalem has no country code
+// (shown as just "Jerusalem") and uses Asia/Jerusalem.
 
 export type City = { name: string; cc: string; lat: number; lng: number; tz: string };
 
@@ -229,7 +230,7 @@ Aden,YE,12.79,45.02
 Amman,JO,31.95,35.93
 Irbid,JO,32.56,35.85
 Zarqa,JO,32.07,36.09
-Jerusalem,PS,31.78,35.23
+Jerusalem,,31.78,35.23,Asia/Jerusalem
 Gaza,PS,31.50,34.47,Asia/Gaza
 Hebron,PS,31.53,35.10
 Nablus,PS,32.22,35.25
@@ -1000,3 +1001,11 @@ export function cities(): City[] {
 }
 
 export const cityId = (c: City) => `${c.name}|${c.cc}`;
+
+/** Ids that changed after release, mapped to their current id so saved places still resolve. */
+const RENAMED: Record<string, string> = { "Jerusalem|PS": "Jerusalem|" };
+/** Find a city by id, following renamed ids. */
+export const cityById = (id: string) => {
+  const want = RENAMED[id] ?? id;
+  return cities().find((c) => cityId(c) === want);
+};
