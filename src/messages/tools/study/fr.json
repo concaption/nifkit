@@ -87,8 +87,18 @@
       "scaleHint_bd": "A+ = 80 % et plus, D = 40 %",
       "scaleHint_bdssc": "A+ = 80 %, avec la règle de la 4e matière",
       "scaleHint_ng": "A = 70 %, B = 60 %, C = 50 %",
-      "scaleHint_ph": "1.00 = 97 % et plus, 3.00 = admis"
-    }
+      "scaleHint_ph": "1.00 = 97 % et plus, 3.00 = admis",
+      "scaleNow": "Barème : {scale}.",
+      "changeScale": "Modifier",
+      "tryExample": "Essayer un exemple",
+      "exampleCourses": "Maths,Anglais,Biologie,Histoire,Arts plastiques"
+    },
+    "howto": [
+      "Choisissez votre barème de notation, par exemple USA 4.0, Inde sur 10 ou Pakistan HEC.",
+      "Ajoutez vos cours avec leurs crédits et leurs notes, ou saisissez vos notes en pourcentages. Ajoutez un semestre pour chaque période.",
+      "Consultez votre GPA pour chaque semestre et votre CGPA global. Ajoutez un CGPA précédent pour inclure les semestres antérieurs.",
+      "Utilisez le planificateur pour connaître le GPA dont vous avez besoin au prochain semestre pour atteindre un objectif."
+    ]
   },
   "graphing-calculator": {
     "name": "Calculatrice graphique",
@@ -179,6 +189,12 @@
       "inputGroup": "Saisie",
       "keypadToggle": "Afficher les touches maths",
       "privacy": "Tout est tracé dans votre navigateur. Rien n’est envoyé."
-    }
+    },
+    "howto": [
+      "Saisissez une équation comme y = x^2 dans la première ligne, ou ouvrez Exemples pour des graphiques prêts à l'emploi.",
+      "Ajoutez d'autres lignes pour tracer plus de courbes. Toute lettre supplémentaire, comme a dans y = a x, devient un curseur que vous pouvez faire glisser ou animer.",
+      "Faites glisser pour déplacer le graphique, puis faites défiler ou pincez pour zoomer. Touchez une courbe pour voir les racines, les maxima et les points d'intersection.",
+      "Ouvrez le tableau de valeurs, exportez le graphique en PNG ou copiez un lien de partage."
+    ]
   }
 }

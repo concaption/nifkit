@@ -113,7 +113,7 @@ export function MockupShell({
   return (
     <div className="space-y-4">
       {!ready ? (
-        <FileDrop c={c} accept={IMG_ACCEPT} onFiles={(f) => open(0, f[0])} sample={loadSamples} sampleLabel={t.sample} hint={slots[0].label} />
+        <FileDrop c={c} accept={IMG_ACCEPT} onFiles={(f) => open(0, f[0])} sample={loadSamples} hint={slots[0].label} />
       ) : (
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="panel space-y-3 lg:sticky lg:top-20">

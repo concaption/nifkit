@@ -62,7 +62,7 @@ export default function MoonriseMoonsetTimes({ t }: ToolProps) {
         <MonthView t={t} lang={lang} astro={astro} day={day} spot={spot} mode={s.clock} placeName={place.name} />
         <Note icon={<Moon size={15} />}>{t.note}</Note>
       </div>
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.display}>
           <Select
             label={t.clock}

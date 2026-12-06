@@ -1,1 +1,265 @@
-{}
+{
+  "env-to-json": {
+    "name": ".env から JSON",
+    "desc": "コメント、引用符、export 行、複数行の値に対応して、.env ファイルを JSON に変換します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例を試す",
+      "indent": "インデント",
+      "spaces": "スペース",
+      "tab": "タブ",
+      "minify": "圧縮",
+      "nest": "ネストされたキー",
+      "nestNone": "キーをフラットのままにする",
+      "nestDouble": "__ で分割 (DB__HOST)",
+      "nestSingle": "_ で分割 (DB_HOST)",
+      "nestDot": ". で分割 (db.host)",
+      "types": "数値と真偽値を検出",
+      "expand": "${VAR} の参照を展開",
+      "sortKeys": "キーを並べ替え",
+      "badLine": "{line} 行目をスキップしました: {text}",
+      "dupe": "{key} が複数回設定されています。最後の値が優先されます。",
+      "conflict": "{key} は他のキーと競合したため、スキップされました。",
+      "vars": "変数",
+      "dupes": "重複",
+      "skipped": "スキップした行"
+    }
+  },
+  "json-to-env": {
+    "name": "JSON から .env",
+    "desc": "JSON オブジェクトを .env の行に変換し、ネストされたキーを DB__HOST のような名前に展開します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例を試す",
+      "invalidJson": "{line} 行目、{col} 列目の JSON が正しくありません",
+      "needObject": "JSON オブジェクトを貼り付けてください。",
+      "sep": "ネストキーの区切り文字",
+      "quote": "引用符",
+      "quoteAuto": "必要な場合のみ",
+      "quoteDouble": "常に \"ダブル\"",
+      "quoteSingle": "常に 'シングル'",
+      "quoteNone": "付けない",
+      "upper": "UPPER_SNAKE_CASE の名前",
+      "arrays": "配列",
+      "arraysIndex": "項目ごとに1つの変数 (_0, _1)",
+      "arraysComma": "カンマ区切り",
+      "arraysJson": "JSON テキスト",
+      "prefix": "名前のプレフィックス",
+      "exportPrefix": "\"export\" を追加",
+      "collision": "2つのキーが同じ名前になります:"
+    }
+  },
+  "properties-to-yaml": {
+    "name": "Properties から YAML",
+    "desc": "Java や Spring Boot の .properties ファイルを、ネストされた application.yml 形式の YAML に変換します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例を試す",
+      "indent": "インデント",
+      "spaces": "スペース",
+      "types": "数値と真偽値を検出",
+      "sortKeys": "キーを並べ替え",
+      "badLine": "{line} 行目をスキップしました: {text}",
+      "conflict": "{key} は親キーと競合したため、スキップされました (YAML では両方を保持できません)。"
+    }
+  },
+  "yaml-to-properties": {
+    "name": "YAML から Properties",
+    "desc": "YAML (Spring Boot の application.yml など) を、ドット区切りキーの .properties ファイルにフラット化します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例を試す",
+      "invalidYaml": "YAML を解析できませんでした",
+      "needMap": "各 YAML ドキュメントはキーのマップである必要があります。",
+      "arrays": "リスト",
+      "arraysBracket": "インデックス形式: key[0]=a (Spring)",
+      "arraysDot": "ドット形式: key.0=a",
+      "arraysComma": "カンマ区切り: key=a,b",
+      "sep": "区切り文字",
+      "ascii": "非 ASCII 文字をエスケープ (\\uXXXX)",
+      "spaces": "区切り文字の前後にスペース",
+      "sortKeys": "キーを並べ替え"
+    }
+  },
+  "ini-to-json": {
+    "name": "INI から JSON",
+    "desc": "INI や .cfg の設定ファイルを、セクション、ネストされたセクション、配列、コメントに対応して JSON に変換します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例を試す",
+      "indent": "インデント",
+      "spaces": "スペース",
+      "tab": "タブ",
+      "minify": "圧縮",
+      "types": "数値と真偽値を検出",
+      "nested": "ドット区切りのセクションをネストされたオブジェクトにする",
+      "dupes": "重複したキー",
+      "dupesLast": "最後の値を優先",
+      "dupesArray": "配列にまとめる",
+      "badLine": "{line} 行目をスキップしました: {text}"
+    }
+  },
+  "json-to-ini": {
+    "name": "JSON から INI",
+    "desc": "JSON オブジェクトを INI ファイルに変換します。オブジェクトは [セクション]、配列は繰り返しキーになります。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例を試す",
+      "invalidJson": "{line} 行目、{col} 列目の JSON が正しくありません",
+      "needObject": "JSON オブジェクトを貼り付けてください。",
+      "nested": "ネストされたオブジェクト",
+      "nestedDotted": "ドット区切りのセクション [a.b]",
+      "nestedFlatten": "セクション内のドット区切りキー",
+      "arrays": "配列",
+      "arraysRepeat": "キーを繰り返す",
+      "arraysComma": "カンマ区切り",
+      "spaces": "= の前後にスペース",
+      "quote": "必要な文字列を引用符で囲む"
+    }
+  },
+  "plist-to-json": {
+    "name": "Plist から JSON",
+    "desc": "Apple のプロパティリストを JSON に変換します。XML 形式の plist や、Info.plist などのバイナリ bplist ファイルに対応しています。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例を試す",
+      "indent": "インデント",
+      "spaces": "スペース",
+      "tab": "タブ",
+      "minify": "圧縮",
+      "plist": "プロパティリスト",
+      "dataAs": "データ値の形式",
+      "sortKeys": "キーを並べ替え",
+      "invalid": "この plist を読み込めませんでした",
+      "binary": "バイナリ plist",
+      "placeholder": "XML plist を貼り付けるか、.plist ファイル (XML またはバイナリ) を開くかドロップしてください",
+      "tryBinary": "バイナリ plist のサンプルを試す"
+    }
+  },
+  "sql-to-json": {
+    "name": "SQL から JSON",
+    "desc": "SQL の INSERT 文やダンプから行を抽出し、テーブルごとに1つの配列として JSON に変換します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例を試す",
+      "indent": "インデント",
+      "spaces": "スペース",
+      "tab": "タブ",
+      "minify": "圧縮",
+      "shape": "出力",
+      "shapeAuto": "行 (複数テーブルの場合はグループ化)",
+      "shapeGrouped": "常にテーブルごとにグループ化",
+      "shapeArrays": "配列 (先頭行にヘッダー)",
+      "backslash": "文字列内のバックスラッシュエスケープ (MySQL)",
+      "noInserts": "INSERT ... VALUES 文が見つかりません。",
+      "skippedStmt": "スキップしました (INSERT ... VALUES のみ読み込まれます): {sql}",
+      "mismatch": "{table}: 行の値が {got} 個ありますが、列は {want} 個です。",
+      "tables": "テーブル",
+      "rows": "行",
+      "skipped": "スキップした文"
+    }
+  },
+  "sql-to-mongodb": {
+    "name": "SQL から MongoDB",
+    "desc": "SQL の SELECT、INSERT、UPDATE、DELETE クエリを、MongoDB の find、aggregate、update 呼び出しに変換します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例を試す",
+      "style": "構文",
+      "styleShell": "mongosh",
+      "styleNode": "Node.js ドライバー",
+      "pretty": "整形して出力",
+      "cannot": "このクエリを変換できませんでした",
+      "supported": "WHERE (=, <>, <, >, IN, BETWEEN, LIKE, IS NULL, AND, OR, NOT)、COUNT、SUM、AVG、MIN、MAX を使った GROUP BY、HAVING、ORDER BY、LIMIT、OFFSET に対応しています。JOIN とサブクエリは変換されません。"
+    }
+  },
+  "docker-run-to-compose": {
+    "name": "Docker Run から Compose",
+    "desc": "docker run コマンドを、ポート、ボリューム、環境変数、ヘルスチェックを含む docker compose ファイルに変換します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例を試す",
+      "noRun": "docker run コマンドが見つかりません。",
+      "env": "環境変数",
+      "keepName": "container_name を保持",
+      "external": "ボリュームとネットワークを external にする",
+      "version": "古い version: フィールドを追加"
+    }
+  },
+  "compose-to-kubernetes": {
+    "name": "Compose から Kubernetes",
+    "desc": "docker compose ファイルを Kubernetes の Deployment、Service、PersistentVolumeClaim に変換します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例を試す",
+      "invalidYaml": "YAML を解析できませんでした",
+      "noServices": "この compose ファイルに services: セクションが見つかりません。",
+      "serviceType": "Service タイプ",
+      "namespace": "Namespace",
+      "configMap": "環境変数を ConfigMap にする",
+      "storage": "ボリュームサイズ",
+      "probes": "ヘルスチェックをプローブにする"
+    }
+  },
+  "postman-to-openapi": {
+    "name": "Postman から OpenAPI",
+    "desc": "Postman コレクション (v2.0 または v2.1) を、YAML または JSON 形式の OpenAPI 3.0 仕様に変換します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例を試す",
+      "invalidJson": "{line} 行目、{col} 列目の JSON が正しくありません",
+      "collection": "Postman コレクション",
+      "notCollection": "これは Postman コレクションではありません (\"item\" リストが見つかりません)。",
+      "converted": "{n} 件のリクエストを変換しました。",
+      "format": "形式",
+      "examples": "例を含める",
+      "tags": "フォルダをタグにする"
+    }
+  },
+  "json-to-graphql": {
+    "name": "JSON から GraphQL スキーマ",
+    "desc": "サンプルの JSON ペイロードから、ネストされた型と非 null フィールドを含む GraphQL の型定義を生成します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例を試す",
+      "invalidJson": "{line} 行目、{col} 列目の JSON が正しくありません",
+      "needObject": "JSON オブジェクトまたはオブジェクトの配列を貼り付けてください。",
+      "root": "ルート型の名前",
+      "required": "常に存在するフィールドを非 null (!) にする",
+      "ids": "id フィールドに ID を使用",
+      "dateTime": "ISO 日付に DateTime スカラーを使用",
+      "inputs": "入力型も生成",
+      "query": "Query 型を追加"
+    }
+  },
+  "protobuf-to-json": {
+    "name": "Protobuf から JSON",
+    "desc": "バイナリの Protocol Buffers メッセージを、.proto スキーマを使って JSON にデコードします。スキーマなしで内容を確認することもできます。",
+    "t": {
+      "mode": "デコード",
+      "withSchema": ".proto スキーマあり",
+      "withoutSchema": "スキーマなし",
+      "messageType": "メッセージ型",
+      "stream": "長さ区切りストリーム",
+      "enumNames": "列挙型の名前",
+      "longs": "64 ビット整数",
+      "longsString": "文字列として",
+      "longsNumber": "数値として",
+      "bytesAs": "バイトの形式",
+      "bytesArray": "数値の配列",
+      "defaults": "デフォルト値を含める",
+      "schema": ".proto スキーマ",
+      "openProto": ".proto を開く",
+      "message": "メッセージ (16 進数または base64)",
+      "messagePlaceholder": "0a 03 41 64 61 ... または CgNBZGE=",
+      "dropHint": "またはバイナリのメッセージファイル (.bin, .pb) をドロップ",
+      "binaryFile": "バイナリファイル",
+      "byteCount": "{n} バイト",
+      "badSchema": "スキーマエラー",
+      "badBytes": "メッセージを 16 進数または base64 で入力するか、バイナリファイルをドロップしてください。",
+      "decodeFailed": "デコードできませんでした",
+      "messagesDecoded": "{n} 件のメッセージをデコードしました。",
+      "rawNote": "スキーマがない場合、キーはフィールド番号になります。テキストに見える値は文字列として表示され、ネストされたメッセージは推測されるため、結果はスキーマと照らして確認してください。"
+    }
+  }
+}

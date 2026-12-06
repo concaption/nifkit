@@ -209,7 +209,8 @@
       "note": "Les L/100 km et les gallons aux 100 miles mesurent la consommation : plus le chiffre est bas, mieux c'est. Les mpg et km/L mesurent la distance : plus il est élevé, mieux c'est.",
       "positive": "Saisissez une valeur supérieure à zéro.",
       "per100km": "Carburant consommé aux 100 km",
-      "per100mi": "Carburant consommé aux 100 miles"
+      "per100mi": "Carburant consommé aux 100 miles",
+      "u_kmgalUK": "Kilomètres par gallon impérial"
     }
   },
   "angle-converter": {

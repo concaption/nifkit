@@ -11,7 +11,8 @@
       "tapToPick": "点击选色",
       "paste": "粘贴任意颜色",
       "quick": "常用颜色",
-      "shades": "更浅与更深"
+      "shades": "更浅与更深",
+      "eyedropper": "从屏幕上取色"
     }
   },
   "contrast-checker": {
@@ -60,7 +61,46 @@
       "addStop": "添加颜色",
       "random": "随机",
       "presets": "预设",
-      "barHint": "拖动手柄移动位置。点击色条添加颜色。"
+      "barHint": "拖动手柄移动位置。点击色条添加颜色。",
+      "mesh": "网格",
+      "centerX": "中心 X",
+      "centerY": "中心 Y",
+      "removeStop": "删除颜色",
+      "reverse": "反转",
+      "looks": "风格",
+      "blending": "混合方式",
+      "blendHint": "sRGB 在中间可能会发灰或显得暗淡。OKLab 和 OKLCH 能让颜色保持鲜艳。",
+      "noIn": "此浏览器预览的是近似效果；CSS 中同时包含两种版本。",
+      "grain": "颗粒",
+      "canvas": "画布",
+      "ratio": "宽高比",
+      "points": "颜色点",
+      "point": "颜色点",
+      "addPoint": "添加颜色",
+      "size": "大小",
+      "base": "底色",
+      "softness": "柔和度",
+      "hintStops": "拖动圆点可移动位置，双击可添加颜色。",
+      "hintMesh": "拖动圆点可移动位置，双击可添加。",
+      "preview": "渐变预览",
+      "tools": "渐变工具",
+      "settings": "渐变设置",
+      "fromPhoto": "从照片取色",
+      "fallbackComment": "为不支持 OKLab 或 OKLCH 渐变的浏览器提供的备用方案",
+      "meshNote": "网格以叠加的径向渐变呈现（PNG 和 SVG 导出会加入柔和度和颗粒）",
+      "grainNote": "颗粒仅在 PNG 和 SVG 导出中生效",
+      "look_aurora": "极光",
+      "look_ocean": "海洋",
+      "look_sunset": "日落",
+      "look_mint": "薄荷",
+      "look_peach": "蜜桃",
+      "look_night": "夜晚",
+      "look_glow": "微光",
+      "look_rainbow": "彩虹",
+      "look_stripes": "条纹",
+      "look_lime": "青柠",
+      "look_candy": "糖果",
+      "look_dusk": "黄昏"
     }
   },
   "px-to-rem": {
@@ -487,7 +527,15 @@
       "tooBig": "该尺寸超出浏览器画布的上限。请让每条边都小于 16384 px。",
       "renderFail": "浏览器无法绘制此 SVG。它可能依赖未嵌入的外部文件或字体。",
       "hint": "点击“转换”，以 {w} x {h} px 渲染",
-      "limit": "绘制时不会加载 SVG 中的外部图片、网络字体和链接，请先将它们嵌入。JPG 不支持透明，因此总会填充背景。"
+      "limit": "绘制时不会加载 SVG 中的外部图片、网络字体和链接，请先将它们嵌入。JPG 不支持透明，因此总会填充背景。",
+      "pFavicon": "网站图标",
+      "pFaviconHint": "32 px 的 PNG，用作浏览器标签页图标。",
+      "pAppIcon": "应用图标",
+      "pAppIconHint": "512 px 的 PNG，应用商店和网页清单所要求的尺寸。",
+      "pSocial": "社交分享图",
+      "pSocialHint": "宽 1200 px 的 JPG，适用于链接预览和帖子。",
+      "pRetina": "高清套图",
+      "pRetinaHint": "1x、2x 和 3x 的 PNG 打包在一个 ZIP 中，适配高清屏幕。"
     }
   },
   "svg-inspector": {

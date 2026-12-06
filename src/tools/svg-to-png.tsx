@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
-import { Check, DownloadButton, ErrorText, FileDrop, PaneHeader, download, formatBytes, fmt, type ToolProps } from "./kit";
+import { Check, DownloadButton, ErrorText, FileDrop, PaneHeader, Presets, download, formatBytes, fmt, usePresets, type ToolProps } from "./kit";
 import { CHECKER, ColorField, canvasBlob, svgToCanvas, useObjectUrl } from "./_design/ui";
 import { SAMPLE_SVG, parseSvg, previewable, svgSize } from "./_design/b-svg";
 
@@ -37,6 +37,21 @@ export default function SvgToPng({ t, c }: ToolProps) {
     if (lock) setH(Math.max(1, Math.round(w / ratio)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ratio]);
+  const presets = usePresets(
+    [
+      { id: "favicon", label: t.pFavicon, hint: t.pFaviconHint, values: { w: 32, type: "image/png" } },
+      { id: "app-icon", label: t.pAppIcon, hint: t.pAppIconHint, values: { w: 512, type: "image/png" } },
+      { id: "social", label: t.pSocial, hint: t.pSocialHint, values: { w: 1200, type: "image/jpeg", q: 90 } },
+      { id: "retina", label: t.pRetina, hint: t.pRetinaHint, values: { extra: true, type: "image/png" } },
+    ],
+    {
+      // Width keeps the SVG's aspect ratio when the lock is on, like the size buttons.
+      w: [w, (n: number) => { setW(n); if (lock) setH(Math.max(1, Math.round(n / ratio))); }],
+      type: [type, setType],
+      q: [q, setQ],
+      extra: [extra, setExtra],
+    },
+  );
   const big = w * h > 16_777_216;
   const seq = useRef(0);
 
@@ -88,6 +103,7 @@ export default function SvgToPng({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
+      <Presets ctl={presets} c={c} />
       <FileDrop
         compact
         accept=".svg,image/svg+xml"

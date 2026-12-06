@@ -2,6 +2,12 @@
   "ip-lookup": {
     "name": "What Is My IP / IP Lookup",
     "desc": "See your public IPv4 and IPv6 address, or look up any IP address or domain: approximate location, time zone, network owner (ASN), ISP and reverse DNS.",
+    "howto": [
+      "Press Show my IP address to see your public IPv4 and IPv6 address.",
+      "To check another address, type an IP address or a domain name and press Look up.",
+      "Read the approximate location, time zone, network owner, ISP and reverse DNS.",
+      "Copy the details with one click. The location is an estimate, usually right to the city or region."
+    ],
     "t": {
       "findMine": "Show my IP address",
       "provider": "Location data from",

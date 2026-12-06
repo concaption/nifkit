@@ -480,7 +480,21 @@
       "tableName": "테이블 이름",
       "typeName": "타입 이름",
       "dialect": "데이터베이스",
-      "previewCut": "미리보기는 일부만 표시됩니다. 복사와 다운로드에는 전체가 포함됩니다."
+      "previewCut": "미리보기는 일부만 표시됩니다. 복사와 다운로드에는 전체가 포함됩니다.",
+      "locale": "이름 및 지역",
+      "loc_mixed": "혼합 (전 세계)",
+      "loc_en-US": "영어 (미국)",
+      "loc_en-GB": "영어 (영국)",
+      "loc_de-DE": "독일어",
+      "loc_fr-FR": "프랑스어",
+      "loc_es-ES": "스페인어",
+      "loc_it-IT": "이탈리아어",
+      "loc_pt-BR": "포르투갈어 (브라질)",
+      "loc_nl-NL": "네덜란드어",
+      "loc_ja-JP": "일본어",
+      "loc_zh-CN": "중국어",
+      "loc_hi-IN": "인도어",
+      "loc_ar-SA": "아랍어 (사우디아라비아)"
     }
   },
   "json-minifier": {

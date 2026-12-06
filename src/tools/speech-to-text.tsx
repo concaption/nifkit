@@ -9,6 +9,10 @@ import { conform, fmtTime, seconds } from "./_media/audio";
 import { AudioSource, FileRow, PlayButton, ProgressBar, Waveform, useAudioFile, usePcmPlayer } from "./_media/ui";
 import type { Segment, WhisperIn, WhisperOut } from "./_media-2/whisper.worker";
 import { intlLocale } from "@/lib/i18n";
+import { aiErrorText, GeminiSwitch, useGeminiChoice } from "./_tk-ai/engine";
+import { geminiTranscribe } from "./_tk-ai/audio";
+import { getModel, hasStoredKey } from "./_tk-ai/keystore";
+import { USE_VAULT } from "./_tk-ai/gemini";
 
 const MODELS = {
   tiny: { id: "onnx-community/whisper-tiny", mb: { wasm: 41, webgpu: 120 } },
@@ -98,6 +102,9 @@ export default function SpeechToText({ t, c }: ToolProps) {
   const worker = useRef<Worker | null>(null);
   const runId = useRef(0);
   const pl = usePcmPlayer(a.pcm);
+  // Optional second engine: Gemini with the user's own key (no model download, any device; the audio goes to Google).
+  const g = useGeminiChoice(true);
+  const gAbort = useRef<AbortController | null>(null);
 
   useEffect(() => {
     hasWebGpu().then(setGpu);
@@ -155,6 +162,7 @@ export default function SpeechToText({ t, c }: ToolProps) {
     setDl(0);
     setPhase("prepare");
     const id = ++runId.current;
+    if (g.on) return transcribeGemini(id);
     try {
       const mono = await conform(a.pcm, 16000, 1);
       if (id !== runId.current) return;
@@ -165,7 +173,38 @@ export default function SpeechToText({ t, c }: ToolProps) {
       setPhase(null);
     }
   }
+  async function transcribeGemini(id: number) {
+    const ac = new AbortController();
+    gAbort.current = ac;
+    try {
+      if (!hasStoredKey()) throw new Error(t.gErrBadKey);
+      const key = USE_VAULT;
+      const mono = await conform(a.pcm!, 16000, 1);
+      if (id !== runId.current) return;
+      setPhase("run");
+      const out = await geminiTranscribe({
+        key,
+        model: getModel(),
+        pcm: mono.ch[0],
+        language: langName(lang, "en"),
+        translate: task === "translate",
+        signal: ac.signal,
+        onPiece: (s, done) => {
+          if (id !== runId.current) return;
+          setSegs(s);
+          setProg(done);
+        },
+      });
+      if (id === runId.current) setSegs(out);
+    } catch (e) {
+      if (!ac.signal.aborted && id === runId.current) setErr(aiErrorText(e, t) ?? t.failed);
+    } finally {
+      if (id === runId.current) setPhase(null);
+      gAbort.current = null;
+    }
+  }
   function cancel() {
+    gAbort.current?.abort();
     worker.current?.postMessage({ type: "cancel", id: runId.current } satisfies WhisperIn);
     runId.current++;
     setPhase(null);
@@ -220,14 +259,17 @@ export default function SpeechToText({ t, c }: ToolProps) {
 
       {a.pcm && (
         <Panel className="space-y-4">
+          <GeminiSwitch g={g} t={t} deviceLabel={t.engWhisper}>
+            {null}
+          </GeminiSwitch>
           <div className="grid gap-3 sm:grid-cols-3">
             <Select label={t.language} value={lang} onChange={setLang} options={langs} searchable />
-            <Select
+            {!g.on && <Select
               label={t.model}
               value={model}
               onChange={(v) => setModel(v as ModelKey)}
               options={(Object.keys(MODELS) as ModelKey[]).map((k) => ({ value: k, label: t["model_" + k], description: fmt(t.mb, { mb: MODELS[k].mb[device] }) }))}
-            />
+            />}
             <Select
               label={t.task}
               value={task}
@@ -239,7 +281,7 @@ export default function SpeechToText({ t, c }: ToolProps) {
             />
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Button variant="primary" isLoading={busy} disabled={busy || gpu === null} onClick={transcribe}>
+            <Button variant="primary" isLoading={busy} disabled={busy || (g.on ? !g.has : gpu === null)} onClick={transcribe}>
               {t.transcribe}
             </Button>
             {busy && (
@@ -247,13 +289,13 @@ export default function SpeechToText({ t, c }: ToolProps) {
                 {t.cancel}
               </Button>
             )}
-            <span className="text-xs text-text-tertiary">{gpu ? t.usingGpu : gpu === false ? t.usingCpu : ""}</span>
+            <span className="text-xs text-text-tertiary">{g.on ? "" : gpu ? t.usingGpu : gpu === false ? t.usingCpu : ""}</span>
           </div>
           {phase === "prepare" && <ProgressBar value={0} label={t.preparing} />}
           {phase === "download" && <ProgressBar value={dl} label={fmt(t.downloadingModel, { p: Math.round(dl * 100), mb: mb + ENGINE_MB })} />}
           {phase === "run" && <ProgressBar value={prog} label={fmt(t.transcribing, { p: Math.round(prog * 100) })} />}
           <ErrorText msg={err} />
-          <p className="text-xs text-text-tertiary">{fmt(t.modelNote, { mb: mb + ENGINE_MB })}</p>
+          <p className="text-xs text-text-tertiary">{g.on ? t.geminiNote : fmt(t.modelNote, { mb: mb + ENGINE_MB })}</p>
         </Panel>
       )}
 

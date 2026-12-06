@@ -114,7 +114,8 @@
       "cat_text": "텍스트",
       "cat_data": "데이터",
       "cat_other": "기타",
-      "trySample": "샘플 파일로 해보기"
+      "trySample": "샘플 파일로 해보기",
+      "archiveSummary_one": "파일 {n}개, 압축 해제 시 {size}"
     }
   },
   "file-type-detector": {
@@ -217,7 +218,9 @@
       "readFailed": "{name} 파일을 읽을 수 없습니다.",
       "selectAll": "모두 선택",
       "listTruncated": "처음 {n}개 파일만 표시합니다. 다른 파일은 검색으로 찾으세요. 모두 풀기에는 모든 파일이 포함됩니다.",
-      "trySample": "샘플 파일로 해보기"
+      "trySample": "샘플 파일로 해보기",
+      "downloadFiles_one": "파일 {n}개 다운로드 ({size})",
+      "extracted_one": "파일 {n}개를 추출했습니다."
     }
   },
   "zip-create": {
@@ -347,7 +350,8 @@
       "scriptHint": "원본 파일의 이름을 바꾸고 싶으신가요? 파일을 추가한 폴더에서 이 스크립트를 실행하세요(폴더를 끌어다 놓았다면 그 폴더가 들어 있는 상위 폴더). 기존 파일은 절대 덮어쓰지 않습니다.",
       "script": "스크립트",
       "mapping": "이전 이름과 새 이름",
-      "trySample": "샘플 파일로 해보기"
+      "trySample": "샘플 파일로 해보기",
+      "summary_one": "파일 {n}개 중 {changed}개 이름 변경됨"
     }
   },
   "duplicate-files": {
@@ -449,7 +453,8 @@
       "colPath": "경로",
       "colBytes": "크기(바이트)",
       "colModified": "수정한 날짜",
-      "trySample": "샘플 파일로 해보기"
+      "trySample": "샘플 파일로 해보기",
+      "nFiles_one": "파일 {n}개"
     }
   },
   "folder-inspector": {

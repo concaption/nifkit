@@ -4,7 +4,7 @@
 // custom scale. Semesters of courses by letter or by marks, cumulative CGPA (with a previous CGPA),
 // a planner for the GPA needed next term, and CGPA to percentage. Saved on this device.
 import { useEffect, useMemo, useState } from "react";
-import { Plus, Trash2, X } from "@/components/icons";
+import { Plus, Sparkles, Trash2, X } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { IconButton } from "@/components/ui/IconButton";
@@ -152,6 +152,31 @@ export default function GpaCalculator({ t, c }: ToolProps) {
   const scaleName = (id: string) => t[`scale_${id}`] ?? id;
   const summary = shown !== null ? fmt(scale.ssc ? t.shareSsc : t.share, { gpa: f(shown), scale: scaleName(scaleId), credits: totCr }) : "";
 
+  const empty = data ? data.terms.every((tm) => tm.courses.every((co) => !co.grade && !co.marks.trim())) : false;
+  // A filled-in first term so the result and the planner are visible before typing anything.
+  const fillExample = () => {
+    const names = (t.exampleCourses ?? "Math,English,Biology,History,Art").split(",");
+    const picks = [0, 1, 2, 1, 0].map((k) => scale.grades[Math.min(k, scale.grades.length - 1)]?.g ?? "");
+    const marks = ["92", "85", "78", "88", "95"];
+    const credits = ["4", "3", "4", "3", "2"];
+    update((d) => ({
+      ...d,
+      terms: d.terms.map((tm, i) =>
+        i !== 0
+          ? tm
+          : {
+              ...tm,
+              courses: names.map((n, k) => ({ ...(tm.courses[k] ?? newCourse(scale)), name: n.trim(), credits: scale.ssc ? "1" : credits[k], grade: picks[k], marks: marks[k] })),
+            },
+      ),
+    }));
+  };
+  const openScale = () => {
+    const el = document.getElementById("gpa-settings");
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    el?.querySelector<HTMLElement>("button, [role=combobox]")?.focus({ preventScroll: true });
+  };
+
   if (!data) return <div className="panel h-72 skeleton" aria-busy="true" />;
 
   return (
@@ -175,6 +200,20 @@ export default function GpaCalculator({ t, c }: ToolProps) {
               </div>
             )}
             {summary && <CopyButton text={summary} c={c} className="ms-auto self-center" />}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-text-secondary">
+            <span>
+              {fmt(t.scaleNow, { scale: scaleName(scaleId) })}{" "}
+              <button type="button" onClick={openScale} className="font-medium text-brand-primary underline-offset-2 hover:underline focus-visible:shadow-focus focus-visible:outline-none">
+                {t.changeScale}
+              </button>
+            </span>
+            {empty && (
+              <Button type="button" size="sm" variant="secondary" className="gap-1.5" onClick={fillExample}>
+                <Sparkles size={15} aria-hidden="true" />
+                {t.tryExample}
+              </Button>
+            )}
           </div>
           {results.length > 1 && (
             <div className="flex items-end gap-1.5" aria-hidden="true">
@@ -221,7 +260,7 @@ export default function GpaCalculator({ t, c }: ToolProps) {
               </div>
               {r.failed && <ErrorText className="mt-0" msg={t.sscFail} />}
               <div className="space-y-2">
-                <div className="hidden grid-cols-[minmax(0,1fr)_5.5rem_8rem_2.625rem] gap-2 px-1 text-xs text-text-tertiary sm:grid">
+                <div className="grid grid-cols-[minmax(0,1fr)_5.5rem_8rem_2.625rem] gap-2 px-1 text-xs text-text-tertiary max-sm:grid-cols-[minmax(0,1fr)_4.5rem_6.5rem_2.625rem]">
                   <span>{scale.ssc ? t.subject : t.course}</span>
                   <span>{scale.ssc ? "" : t.credits}</span>
                   <span>{s.mode === "marks" ? t.marks : t.grade}</span>
@@ -359,7 +398,8 @@ export default function GpaCalculator({ t, c }: ToolProps) {
         </Disclosure>
       </div>
 
-      <SettingsCard title={t.settings} resetLabel={t.reset} changed={changed} onReset={reset}>
+      <div id="gpa-settings" className="min-w-0 scroll-mt-20 lg:sticky lg:top-20">
+      <SettingsCard sticky={false} title={t.settings} resetLabel={t.reset} changed={changed} onReset={reset}>
         <SettingsGroup label={t.scaleGroup}>
           <Select
             label={t.scaleLabel}
@@ -396,6 +436,7 @@ export default function GpaCalculator({ t, c }: ToolProps) {
           <Segmented showLabel label={t.decimals} value={s.decimals} onChange={(v) => set({ decimals: v })} options={["1", "2", "3"].map((v) => ({ value: v, label: v }))} />
         </SettingsGroup>
       </SettingsCard>
+      </div>
     </div>
   );
 }

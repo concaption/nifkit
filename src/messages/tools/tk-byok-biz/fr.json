@@ -1,0 +1,40 @@
+{
+  "stock-quotes": {
+    "name": "Cours de bourse",
+    "desc": "Cours des actions en direct et liste de suivi avec votre propre clé gratuite Finnhub ou Twelve Data. Recherchez par nom d'entreprise, consultez la variation et la fourchette du jour, un graphique sur 90 jours, et exportez en CSV. Votre clé reste chiffrée dans votre navigateur.",
+    "howto": [
+      "Choisissez Finnhub ou Twelve Data et collez une seule fois votre clé API gratuite. Elle est chiffrée sur cet appareil et envoyée uniquement à ce service.",
+      "Recherchez par nom d'entreprise ou saisissez un symbole, puis appuyez sur Entrée pour l'ajouter à la liste de suivi.",
+      "Cliquez sur un symbole pour afficher les détails : ouverture, clôture précédente, fourchette du jour et sur 52 semaines, et un graphique sur 90 jours (Twelve Data).",
+      "Actualisez, activez l'actualisation automatique, ou copiez et téléchargez les cours. La liste de suivi est conservée dans le lien de la page."
+    ],
+    "t": {
+      "provider": "Source des données",
+      "add": "Ajouter un symbole",
+      "addPh": "Recherchez une entreprise ou saisissez un symbole (AAPL, VOD.L, BTC/USD)",
+      "refresh": "Actualiser",
+      "auto": "Actualiser chaque minute",
+      "updated": "Mis à jour {time}",
+      "slowTd": "L'offre gratuite de Twelve Data autorise 8 requêtes par minute, donc une longue liste de suivi s'actualise lentement.",
+      "close": "Fermer",
+      "loading": "Chargement...",
+      "loadingChart": "Chargement du graphique...",
+      "noChart": "Aucun historique de prix pour ce symbole.",
+      "chartTdOnly": "Les graphiques nécessitent Twelve Data : l'offre gratuite de Finnhub n'inclut pas d'historique de prix.",
+      "chartLabel": "Cours de clôture quotidien de {sym} du {from} au {to}",
+      "open": "Ouverture",
+      "prevClose": "Clôture précédente",
+      "dayRange": "Fourchette du jour",
+      "range52": "Fourchette sur 52 semaines",
+      "volume": "Volume",
+      "empty": "Votre liste de suivi est vide. Ajoutez un symbole ci-dessus.",
+      "remove": "Retirer {sym}",
+      "copy": "Copier le tableau",
+      "csv": "Télécharger le CSV",
+      "errLimit": "Limite de requêtes de {name} atteinte. Patientez une minute et actualisez.",
+      "errSymbol": "Symbole inconnu",
+      "errPaid": "Nécessite une offre payante pour ce marché",
+      "privacy": "Les requêtes partent de ce navigateur directement vers {name} avec votre propre clé, sans jamais passer par Nifkit. Les cours peuvent être différés selon la place boursière et votre offre. À titre informatif uniquement, ne constitue pas un conseil en investissement."
+    }
+  }
+}

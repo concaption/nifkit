@@ -102,7 +102,15 @@
       "summary": "{n} Bilder, insgesamt {size}",
       "pageAlt": "Seite {n}",
       "pageN": "Seite {n}",
-      "unsupported": "Dein Browser kann keine PNG-Bilder erstellen."
+      "unsupported": "Dein Browser kann keine PNG-Bilder erstellen.",
+      "pScreen": "Bildschirm",
+      "pScreenHint": "150 DPI, scharf auf Bildschirmen und leicht zu teilen.",
+      "pPrint": "Druck 300 DPI",
+      "pPrintHint": "300 DPI, die übliche Auflösung für den Druck.",
+      "pThumbs": "Miniaturansichten",
+      "pThumbsHint": "Kleine 72-DPI-Vorschaubilder jeder Seite.",
+      "pTransparent": "Transparent",
+      "pTransparentHint": "PNG mit 300 DPI ohne weißen Seitenhintergrund, für Overlays und Folien."
     }
   },
   "pdf-crop": {
@@ -284,7 +292,13 @@
       "summary": "{n} Bilder, insgesamt {size}",
       "pageAlt": "Seite {n}",
       "pageN": "Seite {n}",
-      "unsupported": "Dein Browser kann keine WebP-Bilder erstellen (älteres Safari). Nutze PDF in PNG oder öffne diese Seite in Chrome, Edge oder Firefox."
+      "unsupported": "Dein Browser kann keine WebP-Bilder erstellen (älteres Safari). Nutze PDF in PNG oder öffne diese Seite in Chrome, Edge oder Firefox.",
+      "pScreen": "Bildschirm",
+      "pScreenHint": "150 DPI, scharf auf Bildschirmen und leicht zu teilen.",
+      "pPrint": "Druck 300 DPI",
+      "pPrintHint": "300 DPI, die übliche Auflösung für den Druck.",
+      "pThumbs": "Miniaturansichten",
+      "pThumbsHint": "Kleine 72-DPI-Vorschaubilder jeder Seite."
     }
   },
   "pdf-change-password": {

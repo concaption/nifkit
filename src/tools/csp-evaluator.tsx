@@ -116,7 +116,7 @@ export default function CspEvaluator({ t, c }: ToolProps) {
   const strict = `script-src 'nonce-{RANDOM}' 'strict-dynamic' https: 'unsafe-inline';\nobject-src 'none';\nbase-uri 'none';\nframe-ancestors 'self';\nform-action 'self';\nrequire-trusted-types-for 'script';\nreport-to csp-endpoint;`;
   return (
     <div className="space-y-4">
-      <TextFile id="csp-in" label={t.input} value={text} set={setText} c={c} accept=".txt,.conf,.html,.htm,text/plain" openLabel={t.open} placeholder={t.placeholder} sample={SAMPLE} sampleLabel={t.sample} rows={5} mono />
+      <TextFile id="csp-in" label={t.input} value={text} set={setText} c={c} accept=".txt,.conf,.html,.htm,text/plain" openLabel={t.open} placeholder={t.placeholder} sample={SAMPLE} rows={5} mono />
       {r && !r.empty && (
         <>
           <Stats>

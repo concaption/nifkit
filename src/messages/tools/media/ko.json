@@ -334,7 +334,8 @@
       "xfadeLength": "크로스페이드 길이",
       "matchLevels": "음량 맞추기",
       "join": "파일 합치기",
-      "summary": "파일 {n}개 · 총 {d}"
+      "summary": "파일 {n}개 · 총 {d}",
+      "summary_one": "파일 {n}개 · 총 {d}"
     }
   },
   "audio-speed": {
@@ -890,7 +891,16 @@
       "pBalancedHint": "720p, 공유하기 좋음",
       "pHigh": "고품질",
       "pHighHint": "1080p, 용량 절감 적음",
-      "pSizeHint": "MB 단위로 크기 선택"
+      "pSizeHint": "MB 단위로 크기 선택",
+      "uEmail": "이메일 (25 MB)",
+      "uEmailHint": "대부분의 메일 서비스의 첨부 파일 용량 제한인 25 MB에 맞춥니다.",
+      "uDiscordHint": "무료 Discord 계정의 업로드 용량 제한인 10 MB에 맞춥니다.",
+      "uChat": "채팅 앱 (16 MB)",
+      "uChatHint": "일반 메신저 앱의 동영상 용량 제한인 16 MB에 맞춥니다.",
+      "uWeb": "웹 1080p",
+      "uWebHint": "웹사이트나 동영상 페이지에 적합한 최대 1080p의 좋은 화질입니다.",
+      "compressBy": "압축 기준",
+      "byQuality": "화질"
     }
   },
   "video-converter": {
@@ -1065,7 +1075,15 @@
       "capped": "최대 {n}프레임까지 가능합니다. 구간을 줄이거나 프레임 속도를 낮추세요.",
       "trySampleClip": "샘플 클립 사용해 보기",
       "makingSample": "4초 샘플 클립 녹화 중...",
-      "sampleFailed": "이 브라우저에서는 샘플을 녹화할 수 없습니다. 대신 직접 동영상을 끌어다 놓으세요."
+      "sampleFailed": "이 브라우저에서는 샘플을 녹화할 수 없습니다. 대신 직접 동영상을 끌어다 놓으세요.",
+      "pSticker": "스티커",
+      "pStickerHint": "240 px, 10 fps, 64색: 리액션용으로 아주 작은 파일입니다.",
+      "pChat": "Slack 및 Discord",
+      "pChatHint": "360 px, 12 fps: 채팅 업로드에 적합한 작은 용량입니다.",
+      "pSmooth": "부드럽게",
+      "pSmoothHint": "480 px, 20 fps로 더 부드러운 움직임을 제공합니다.",
+      "pHq": "고화질",
+      "pHqHint": "640 px, 24 fps, 풀 컬러. 파일이 더 큽니다."
     }
   },
   "gif-maker-media": {
@@ -1365,8 +1383,22 @@
       "qHigh": "고화질",
       "systemAudio": "시스템 또는 탭 오디오 녹음",
       "audioNote": "시스템 오디오는 브라우저와 공유 대상에 따라 다릅니다. Chrome과 Edge는 모든 환경에서 탭 오디오를, Windows와 ChromeOS에서는 전체 화면 오디오를 녹음할 수 있습니다. Firefox와 Safari는 영상만 녹화합니다. 휴대전화에서는 브라우저로 화면을 공유할 수 없습니다.",
-      "shareDenied": "화면 공유가 취소되었거나 차단되었습니다."
-    }
+      "shareDenied": "화면 공유가 취소되었거나 차단되었습니다.",
+      "pTutorial": "튜토리얼",
+      "pTutorialHint": "화면, 컴퓨터 소리, 내 목소리를 30 fps로 녹화합니다.",
+      "pBug": "버그 리포트",
+      "pBugHint": "소리 없음, 15 fps의 작은 용량으로 티켓에 첨부하기 쉽습니다.",
+      "pMeeting": "회의",
+      "pMeetingHint": "컴퓨터 소리와 마이크를 15 fps로 녹화하며, 긴 통화에도 용량이 작습니다.",
+      "pSmooth": "부드러운 움직임",
+      "pSmoothHint": "데모와 게임에 적합한 고화질 60 fps. 파일이 더 큽니다."
+    },
+    "howto": [
+      "형식, 화질, 프레임 속도를 선택하고 소리가 필요하면 마이크 또는 시스템 오디오를 켜세요.",
+      "녹화 시작을 누르고 공유할 화면, 창 또는 탭을 선택하세요.",
+      "필요에 따라 일시정지했다가 다시 시작한 다음 중지를 누르세요.",
+      "녹화본을 재생해 보고 다운로드하세요. 어떤 것도 업로드되지 않습니다."
+    ]
   },
   "webcam-recorder": {
     "name": "웹캠 녹화",
@@ -1440,7 +1472,13 @@
       "noiseSuppression": "잡음 억제",
       "echoCancellation": "에코 제거",
       "autoGain": "자동 게인",
-      "convertLatest": "가장 최근 녹음을 WAV, MP3 또는 다른 형식으로 저장할 수 있습니다:"
+      "convertLatest": "가장 최근 녹음을 WAV, MP3 또는 다른 형식으로 저장할 수 있습니다:",
+      "pVoice": "음성 메모",
+      "pVoiceHint": "일반적인 방에서의 음성에 적합하며, 노이즈와 에코 제거 및 음량 조절을 적용합니다.",
+      "pPodcast": "팟캐스트",
+      "pPodcastHint": "노이즈 제거만 적용하여 목소리의 자연스러운 다이내믹을 유지합니다.",
+      "pMusic": "음악",
+      "pMusicHint": "악기와 노래에 적합하도록 어떤 처리도 하지 않습니다."
     }
   }
 }

@@ -1,5 +1,7 @@
 // Seeded fake-data generator shared by mock-data-generator and mock-csv.
 // Data is synthetic: names and places are common words, emails use example domains.
+// An optional locale (src/tools/_data/mock-locales.ts) swaps names, places, phone, postcode and street formats.
+import { MOCK_LOCALES } from "./mock-locales";
 
 export type FieldType =
   | "id"
@@ -138,8 +140,15 @@ function slug(s: string) {
 }
 
 /** Generate `count` rows. Values in one row stay consistent (the email matches the name). */
-export function generate(fields: Field[], count: number, seed: number): Record<string, unknown>[] {
+export function generate(fields: Field[], count: number, seed: number, locale?: string): Record<string, unknown>[] {
   const r = rng(seed);
+  // Without a locale the output is exactly what it always was (same lists, same random draws).
+  const L = locale ? MOCK_LOCALES[locale] : undefined;
+  const FIRSTS = L?.first ?? FIRST;
+  const LASTS = L?.last ?? LAST;
+  const PLACES = L?.cities ?? CITIES;
+  const native = (s: string) => s.split("|")[0];
+  const latin = (s: string) => s.split("|").pop() ?? s;
   const int = (a: number, b: number) => Math.floor(r() * (b - a + 1)) + a;
   const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)];
   const hex = (n: number) => Array.from({ length: n }, () => Math.floor(r() * 16).toString(16)).join("");
@@ -150,9 +159,13 @@ export function generate(fields: Field[], count: number, seed: number): Record<s
   };
   const rows: Record<string, unknown>[] = [];
   for (let i = 0; i < count; i++) {
-    const first = pick(FIRST);
-    const last = pick(LAST);
-    const place = pick(CITIES);
+    const firstRaw = pick(FIRSTS);
+    const lastRaw = pick(LASTS);
+    const first = native(firstRaw);
+    const last = native(lastRaw);
+    const firstL = latin(firstRaw);
+    const lastL = latin(lastRaw);
+    const place = pick(PLACES);
     const company = `${pick(COMPANY_A)} ${pick(COMPANY_B)}`;
     const row: Record<string, unknown> = {};
     for (const f of fields) {
@@ -174,16 +187,16 @@ export function generate(fields: Field[], count: number, seed: number): Record<s
           v = last;
           break;
         case "fullName":
-          v = `${first} ${last}`;
+          v = L?.familyFirst ? `${last}${L.sep ?? " "}${first}` : `${first} ${last}`;
           break;
         case "email":
-          v = `${slug(first)}.${slug(last)}${int(0, 3) ? "" : int(1, 99)}@${pick(DOMAINS)}`;
+          v = `${slug(firstL)}.${slug(lastL)}${int(0, 3) ? "" : int(1, 99)}@${pick(DOMAINS)}`;
           break;
         case "username":
-          v = `${slug(first)}${pick(["_", ".", ""])}${slug(last).slice(0, int(1, 6))}${int(1, 999)}`;
+          v = `${slug(firstL)}${pick(["_", ".", ""])}${slug(lastL).slice(0, int(1, 6))}${int(1, 999)}`;
           break;
         case "phone":
-          v = `+1-555-${String(int(100, 999))}-${String(int(1000, 9999))}`;
+          v = L ? L.phone(int) : `+1-555-${String(int(100, 999))}-${String(int(1000, 9999))}`;
           break;
         case "company":
           v = `${company} ${pick(SUFFIX)}`;
@@ -192,7 +205,7 @@ export function generate(fields: Field[], count: number, seed: number): Record<s
           v = pick(JOBS);
           break;
         case "street":
-          v = `${int(1, 9999)} ${pick(STREETS)} ${pick(STREET_T)}`;
+          v = L ? L.street(int, pick) : `${int(1, 9999)} ${pick(STREETS)} ${pick(STREET_T)}`;
           break;
         case "city":
           v = place[0];
@@ -204,7 +217,7 @@ export function generate(fields: Field[], count: number, seed: number): Record<s
           v = place[2];
           break;
         case "zip":
-          v = String(int(10000, 99999));
+          v = L ? L.zip(int) : String(int(10000, 99999));
           break;
         case "latitude":
           v = Number((r() * 180 - 90).toFixed(6));

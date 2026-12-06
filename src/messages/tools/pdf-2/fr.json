@@ -102,7 +102,15 @@
       "summary": "{n} images, {size} au total",
       "pageAlt": "Page {n}",
       "pageN": "Page {n}",
-      "unsupported": "Votre navigateur ne peut pas créer d'images PNG."
+      "unsupported": "Votre navigateur ne peut pas créer d'images PNG.",
+      "pScreen": "Écran",
+      "pScreenHint": "150 DPI, net à l'écran et léger à partager.",
+      "pPrint": "Impression 300 DPI",
+      "pPrintHint": "300 DPI, la résolution habituelle pour l'impression.",
+      "pThumbs": "Miniatures",
+      "pThumbsHint": "Petits aperçus en 72 DPI de chaque page.",
+      "pTransparent": "Transparent",
+      "pTransparentHint": "PNG en 300 DPI sans fond blanc de page, pour les superpositions et les diapositives."
     }
   },
   "pdf-crop": {
@@ -284,7 +292,13 @@
       "summary": "{n} images, {size} au total",
       "pageAlt": "Page {n}",
       "pageN": "Page {n}",
-      "unsupported": "Votre navigateur ne peut pas créer d'images WebP (anciennes versions de Safari). Utilisez PDF en PNG ou ouvrez cette page dans Chrome, Edge ou Firefox."
+      "unsupported": "Votre navigateur ne peut pas créer d'images WebP (anciennes versions de Safari). Utilisez PDF en PNG ou ouvrez cette page dans Chrome, Edge ou Firefox.",
+      "pScreen": "Écran",
+      "pScreenHint": "150 DPI, net à l'écran et léger à partager.",
+      "pPrint": "Impression 300 DPI",
+      "pPrintHint": "300 DPI, la résolution habituelle pour l'impression.",
+      "pThumbs": "Miniatures",
+      "pThumbsHint": "Petits aperçus en 72 DPI de chaque page."
     }
   },
   "pdf-change-password": {

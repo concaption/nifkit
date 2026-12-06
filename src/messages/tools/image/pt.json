@@ -14,7 +14,17 @@
       "badImage": "Não foi possível abrir este arquivo como imagem. Tente um arquivo JPG, PNG ou WebP.",
       "unsupported": "Este navegador não consegue salvar nesse formato. Escolha outro.",
       "before": "Antes",
-      "after": "Depois"
+      "after": "Depois",
+      "pEmail": "E-mail",
+      "pEmailHint": "JPG de até 1280 px de largura, pequeno o bastante para anexar vários.",
+      "pWebsite": "Site",
+      "pWebsiteHint": "WebP de até 1920 px, nítido nas telas e rápido de carregar.",
+      "pSocial": "Post de rede social",
+      "pSocialHint": "JPG de alta qualidade de até 1920 px, para que a plataforma precise recomprimir menos.",
+      "pUpload": "Limite de upload",
+      "pUploadHint": "JPG pequeno de até 1024 px para formulários que limitam o tamanho do arquivo.",
+      "compressBy": "Comprimir para",
+      "targetSize": "Tamanho desejado"
     }
   },
   "image-converter": {
@@ -29,7 +39,15 @@
       "badImage": "Não foi possível abrir este arquivo como imagem. Tente um arquivo JPG, PNG ou WebP.",
       "unsupported": "Este navegador não consegue salvar nesse formato. Escolha outro.",
       "before": "Antes",
-      "after": "Depois"
+      "after": "Depois",
+      "pWeb": "Site",
+      "pWebHint": "WebP a 80%: arquivos pequenos que todo navegador moderno exibe.",
+      "pShare": "Compartilhar em qualquer lugar",
+      "pShareHint": "JPG a 90%: abre em qualquer app, e-mail e celular.",
+      "pTransparent": "Manter transparência",
+      "pTransparentHint": "PNG: sem perdas, mantém fundos transparentes.",
+      "pSmallest": "Menor arquivo",
+      "pSmallestHint": "AVIF a 60%: os menores arquivos, para navegadores mais recentes."
     }
   },
   "image-resizer": {
@@ -47,7 +65,17 @@
       "downloadZip": "Baixar ZIP",
       "badImage": "Não foi possível abrir este arquivo como imagem. Tente um arquivo JPG, PNG ou WebP.",
       "unsupported": "Este navegador não consegue salvar nesse formato. Escolha outro.",
-      "resizeBy": "Redimensionar por"
+      "resizeBy": "Redimensionar por",
+      "pEmail": "E-mail",
+      "pEmailHint": "Até 1600 px de largura, leve o bastante para anexar.",
+      "pInstagram": "Post do Instagram",
+      "pInstagramHint": "1080 px de largura, a largura que o Instagram exibe no feed.",
+      "pStory": "Story ou reel",
+      "pStoryHint": "Cabe em 1080 x 1920. Corte em 9:16 antes para preencher a tela.",
+      "pYoutube": "Miniatura do YouTube",
+      "pYoutubeHint": "Cabe em 1280 x 720. Use uma imagem 16:9 para um encaixe exato.",
+      "pHalf": "Metade do tamanho",
+      "pHalfHint": "50% da largura e da altura originais."
     }
   },
   "image-rotate-flip": {
@@ -259,7 +287,17 @@
       "hint": "Arraste a caixa ou as alças. Arraste fora dela para desenhar uma nova. As setas fazem ajustes finos.",
       "outWidth": "Largura final",
       "cropDownload": "Cortar e baixar",
-      "badImage": "Não foi possível abrir este arquivo como imagem. Tente um arquivo JPG, PNG ou WebP."
+      "badImage": "Não foi possível abrir este arquivo como imagem. Tente um arquivo JPG, PNG ou WebP.",
+      "pInstagram": "Post do Instagram",
+      "pInstagramHint": "Quadrado, salvo em 1080 x 1080.",
+      "pPortrait": "Retrato do Instagram",
+      "pPortraitHint": "4:5, salvo em 1080 x 1350, o post mais alto do feed.",
+      "pStory": "Story ou reel",
+      "pStoryHint": "9:16, salvo em 1080 x 1920, preenche a tela do celular.",
+      "pYoutube": "Miniatura do YouTube",
+      "pYoutubeHint": "16:9, salvo em 1280 x 720.",
+      "pProfile": "Foto de perfil",
+      "pProfileHint": "Quadrada, salva em 400 x 400 para avatares."
     }
   },
   "image-metadata": {
@@ -588,7 +626,13 @@
       "format": "Formato",
       "keepFormat": "Igual ao original",
       "preview": "Prévia",
-      "badImage": "Não foi possível abrir este arquivo como imagem. Tente um arquivo JPG, PNG ou WebP."
+      "badImage": "Não foi possível abrir este arquivo como imagem. Tente um arquivo JPG, PNG ou WebP.",
+      "pSignature": "Assinatura no canto",
+      "pSignatureHint": "Marca pequena no canto inferior, como o crédito de um fotógrafo.",
+      "pProof": "Provas de fotos",
+      "pProofHint": "Texto discreto repetido por toda a imagem para que não possa ser removido com um corte.",
+      "pStamp": "Carimbo diagonal",
+      "pStampHint": "Uma marca grande e inclinada no meio da imagem, como RASCUNHO ou AMOSTRA."
     }
   },
   "image-filters": {

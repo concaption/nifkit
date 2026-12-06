@@ -7,9 +7,12 @@ import type { ClockStyle } from "@/lib/focus/modes";
 import { cn } from "@/lib/utils";
 import type { Ui } from "./common";
 
-type P = { locale: string; ui: Ui; name: string; hour: StartPrefs["clock"]; onImage: boolean; compact: boolean; style: ClockStyle; still: boolean };
+/** s = compact, m = default, xl = the hero of a sparse layout (Minimal, Relax, Night). */
+export type ClockSize = "s" | "m" | "xl";
+type P = { locale: string; ui: Ui; name: string; hour: StartPrefs["clock"]; onImage: boolean; compact: boolean; style: ClockStyle; still: boolean; size?: ClockSize; align?: "center" | "start" };
 
-export default function Greeting({ locale, ui, name, hour, onImage, compact, style, still }: P) {
+export default function Greeting({ locale, ui, name, hour, onImage, compact, style, still, size: sizeProp, align = "center" }: P) {
+  const size: ClockSize = sizeProp ?? (compact ? "s" : "m");
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 1000);
@@ -22,16 +25,22 @@ export default function Greeting({ locale, ui, name, hour, onImage, compact, sty
   const time = new Intl.DateTimeFormat(intlLocale(locale), { hour: "numeric", minute: "2-digit", ...(h12 === undefined ? {} : { hour12: h12 }) }).format(now);
   const date = new Intl.DateTimeFormat(intlLocale(locale), { weekday: "long", month: "long", day: "numeric" }).format(now);
   return (
-    <div className={cn("text-center", onImage ? "text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.35)]" : "text-text-primary")}>
+    <div className={cn(align === "start" ? "text-start" : "text-center", onImage ? "text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.35)]" : "text-text-primary")}>
       <p className={cn("text-[15px] font-medium", onImage ? "text-white/85" : "text-text-secondary")} dir="auto">
         {greet}
       </p>
       {style === "analog" ? (
-        <Analog now={now} size={compact ? 150 : 200} seconds={!still} label={time} />
+        <Analog now={now} size={size === "s" ? 150 : size === "xl" ? 280 : 200} seconds={!still} label={time} start={align === "start"} />
       ) : style === "flip" ? (
-        <Flip now={now} locale={locale} h12={h12} compact={compact} still={still} label={time} />
+        <Flip now={now} locale={locale} h12={h12} size={size} still={still} label={time} start={align === "start"} />
       ) : (
-        <p className={cn("mt-1 font-semibold tabular-nums tracking-tight [unicode-bidi:plaintext]", compact ? "text-[44px] leading-[52px]" : "text-[64px] leading-[72px] @xl:text-[80px] @xl:leading-[88px]")} aria-live="off">
+        <p
+          className={cn(
+            "mt-1 font-semibold tabular-nums tracking-tight [unicode-bidi:plaintext]",
+            size === "s" ? "text-[44px] leading-[52px]" : size === "xl" ? "text-[72px] leading-[80px] @xl:text-[112px] @xl:leading-[116px] @xl:tracking-[-0.03em]" : "text-[64px] leading-[72px] @xl:text-[80px] @xl:leading-[88px]",
+          )}
+          aria-live="off"
+        >
           {time}
         </p>
       )}
@@ -40,7 +49,7 @@ export default function Greeting({ locale, ui, name, hour, onImage, compact, sty
   );
 }
 
-function Analog({ now, size, seconds, label }: { now: Date; size: number; seconds: boolean; label: string }) {
+function Analog({ now, size, seconds, label, start }: { now: Date; size: number; seconds: boolean; label: string; start?: boolean }) {
   const s = now.getSeconds();
   const m = now.getMinutes() + s / 60;
   const h = (now.getHours() % 12) + m / 60;
@@ -48,8 +57,8 @@ function Analog({ now, size, seconds, label }: { now: Date; size: number; second
     <line x1="50" y1="50" x2="50" y2={50 - len} strokeWidth={w} strokeLinecap="round" className={cls} transform={`rotate(${deg} 50 50)`} />
   );
   return (
-    <div className="mt-3 flex justify-center">
-      <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={label} className="drop-shadow-sm">
+    <div className={cn("mt-3 flex", start ? "justify-start" : "justify-center")}>
+      <svg viewBox="0 0 100 100" width={size} height={size} className="max-w-[70vw]" role="img" aria-label={label} style={{ filter: "drop-shadow(0 1px 2px rgb(0 0 0 / 0.08))" }}>
         <circle cx="50" cy="50" r="48" className="fill-surface-card/90 stroke-border" strokeWidth="1" />
         {Array.from({ length: 60 }, (_, i) => (
           <line
@@ -73,25 +82,26 @@ function Analog({ now, size, seconds, label }: { now: Date; size: number; second
   );
 }
 
-function Flip({ now, locale, h12, compact, still, label }: { now: Date; locale: string; h12: boolean | undefined; compact: boolean; still: boolean; label: string }) {
+function Flip({ now, locale, h12, size, still, label, start }: { now: Date; locale: string; h12: boolean | undefined; size: ClockSize; still: boolean; label: string; start?: boolean }) {
+  const compact = size === "s";
   const parts = new Intl.DateTimeFormat(intlLocale(locale), { hour: "2-digit", minute: "2-digit", ...(h12 === undefined ? {} : { hour12: h12 }), numberingSystem: "latn" }).formatToParts(now);
   const hh = parts.find((p) => p.type === "hour")?.value ?? "";
   const mm = parts.find((p) => p.type === "minute")?.value ?? "";
   const ap = parts.find((p) => p.type === "dayPeriod")?.value;
   return (
-    <div className="mt-3 flex items-center justify-center gap-2 @xl:gap-3" role="img" aria-label={label} dir="ltr">
-      <Card v={hh} compact={compact} still={still} />
-      <span className={cn("font-semibold text-text-tertiary", compact ? "text-3xl" : "text-5xl")} aria-hidden="true">
+    <div className={cn("mt-3 flex items-center gap-2 @xl:gap-3", start ? "justify-start" : "justify-center")} role="img" aria-label={label} dir="ltr">
+      <Card v={hh} size={size} still={still} />
+      <span className={cn("font-semibold text-text-tertiary", compact ? "text-3xl" : size === "xl" ? "text-5xl @xl:text-6xl" : "text-5xl")} aria-hidden="true">
         :
       </span>
-      <Card v={mm} compact={compact} still={still} />
+      <Card v={mm} size={size} still={still} />
       {ap && <span className="self-end pb-2 text-[13px] font-semibold uppercase text-text-secondary">{ap}</span>}
     </div>
   );
 }
 
 /** One flip card. On change, the new digits flip in (Web Animations, skipped when still or reduced motion). */
-function Card({ v, compact, still }: { v: string; compact: boolean; still: boolean }) {
+function Card({ v, size, still }: { v: string; size: ClockSize; still: boolean }) {
   const top = useRef<HTMLSpanElement>(null);
   const prev = useRef(v);
   useLayoutEffect(() => {
@@ -104,7 +114,7 @@ function Card({ v, compact, still }: { v: string; compact: boolean; still: boole
     <div
       className={cn(
         "relative grid place-items-center overflow-hidden rounded-2xl border border-border bg-surface-card font-semibold tabular-nums text-text-primary shadow-card",
-        compact ? "h-[72px] w-[78px] text-[46px]" : "h-[104px] w-[112px] text-[68px] @xl:h-[124px] @xl:w-[132px] @xl:text-[84px]",
+        size === "s" ? "h-[72px] w-[78px] text-[46px]" : size === "xl" ? "h-[112px] w-[120px] text-[74px] @xl:h-[156px] @xl:w-[164px] @xl:text-[108px]" : "h-[104px] w-[112px] text-[68px] @xl:h-[124px] @xl:w-[132px] @xl:text-[84px]",
       )}
     >
       <span ref={top} className="relative inline-block">{v}</span>

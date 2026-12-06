@@ -1,0 +1,118 @@
+// Builds src/tools/_tk-rc-dev/caniuse-data.ts for the can-i-use tool (tk-rc-dev pack).
+// Inputs (download once, outside the repo):
+//   caniuse  = https://cdn.jsdelivr.net/npm/caniuse-db/fulldata-json/data-2.0.json   (CC BY 4.0, caniuse.com)
+//   features = https://cdn.jsdelivr.net/npm/web-features/data.json                   (Apache-2.0, W3C WebDX)
+// Usage: node scripts/gen-caniuse-data.mjs <caniuse.json> <web-features.json> <caniuse-db version> <web-features version>
+import { readFileSync, writeFileSync } from "node:fs";
+
+const [ciuPath, wfPath, ciuVer, wfVer] = process.argv.slice(2);
+const ciu = JSON.parse(readFileSync(ciuPath, "utf8"));
+const wf = JSON.parse(readFileSync(wfPath, "utf8"));
+const AGENTS = ["chrome", "edge", "firefox", "safari", "opera", "ios_saf", "and_chr", "and_ff", "samsung", "ie"];
+// web-features browser -> caniuse agent
+const WF2CIU = { chrome: "chrome", edge: "edge", firefox: "firefox", safari: "safari", safari_ios: "ios_saf", chrome_android: "and_chr", firefox_android: "and_ff" };
+
+const agents = AGENTS.map((id) => {
+  const a = ciu.agents[id];
+  return { id, name: a.browser, type: a.type, versions: a.version_list.map((v) => [v.version, Math.round(v.global_usage * 1000) / 1000, v.era]) };
+});
+// Usage of every agent version, for computing web-features-only usage (all 19 caniuse agents).
+const allUsage = [];
+for (const [id, a] of Object.entries(ciu.agents)) for (const v of a.version_list) allUsage.push([id, v.version, v.global_usage]);
+
+/** Runs of the same flag over an agent's version list: "flag*count;flag*count". */
+function runs(flags) {
+  const out = [];
+  for (const f of flags) {
+    const last = out[out.length - 1];
+    if (last && last[0] === f) last[1]++;
+    else out.push([f, 1]);
+  }
+  return out.map(([f, n]) => (n > 1 ? `${f}*${n}` : f)).join(";");
+}
+const cmpVer = (a, b) => {
+  const pa = String(a).split(/[.-]/).map(Number), pb = String(b).split(/[.-]/).map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const x = pa[i] || 0, y = pb[i] || 0;
+    if (x !== y) return x - y;
+  }
+  return 0;
+};
+const verStart = (v) => String(v).split("-")[0];
+
+const wfByCiu = new Map();
+for (const [id, f] of Object.entries(wf.features)) if (f.kind === "feature") for (const c of f.caniuse ?? []) wfByCiu.set(c, id);
+const baseline = (f) => (f.status.baseline === "high" ? `h${f.status.baseline_high_date ?? ""}` : f.status.baseline === "low" ? `l${f.status.baseline_low_date ?? ""}` : "n");
+const clean = (s, n) => {
+  const x = (s ?? "").replace(/\s+/g, " ").trim();
+  return x.length <= n ? x : `${x.slice(0, x.lastIndexOf(" ", n))}...`;
+};
+const CAT = { CSS: "css", CSS2: "css", CSS3: "css", HTML5: "html", Canvas: "html", JS: "js", "JS API": "api", Other: "other", DOM: "api", PNG: "other", Security: "security", SVG: "svg" };
+
+const features = [];
+for (const [id, f] of Object.entries(ciu.data)) {
+  const w = wfByCiu.get(id) ? wf.features[wfByCiu.get(id)] : null;
+  const stats = AGENTS.map((a) => {
+    const s = f.stats[a] ?? {};
+    return runs(ciu.agents[a].version_list.map((v) => s[v.version] ?? "u"));
+  });
+  const notes = Object.fromEntries(Object.entries(f.notes_by_num ?? {}).map(([k, v]) => [k, clean(v, 400)]));
+  features.push({
+    id,
+    t: f.title,
+    d: clean(f.description, 240),
+    k: clean(f.keywords, 200),
+    c: [...new Set((f.categories ?? []).map((c) => CAT[c] ?? "other"))],
+    sp: f.spec,
+    st: f.status,
+    y: Number(f.usage_perc_y),
+    a: Number(f.usage_perc_a),
+    b: w ? baseline(w) : "",
+    s: stats,
+    n: notes,
+    nt: clean(f.notes, 400),
+    w: w ? wfByCiu.get(id) : "",
+  });
+}
+let wfOnly = 0;
+for (const [id, f] of Object.entries(wf.features)) {
+  if (f.kind !== "feature" || (f.caniuse ?? []).some((c) => ciu.data[c])) continue;
+  wfOnly++;
+  const sup = f.status.support ?? {};
+  const first = {};
+  for (const [b, v] of Object.entries(sup)) if (WF2CIU[b]) first[WF2CIU[b]] = String(v).replace(/^≤/, "");
+  const stats = AGENTS.map((a) => {
+    const fv = first[a];
+    return runs(ciu.agents[a].version_list.map((v) => (fv == null ? (["chrome", "edge", "firefox", "safari", "ios_saf", "and_chr", "and_ff"].includes(a) ? "n" : "u") : cmpVer(verStart(v.version), fv) >= 0 || v.version === "TP" ? "y" : "n")));
+  });
+  let y = 0;
+  for (const [ag, ver, u] of allUsage) {
+    const fv = first[ag];
+    if (fv != null && ver !== "TP" && cmpVer(verStart(ver), fv) >= 0) y += u;
+  }
+  features.push({
+    id: `wf-${id}`,
+    t: f.name,
+    d: clean(f.description, 240),
+    k: (f.group ?? []).join(" "),
+    c: [],
+    sp: Array.isArray(f.spec) ? f.spec[0] : f.spec ?? "",
+    st: "",
+    y: Math.round(y * 100) / 100,
+    a: 0,
+    b: baseline(f),
+    s: stats,
+    n: {},
+    nt: "",
+    w: id,
+  });
+}
+features.sort((a, b) => a.t.localeCompare(b.t));
+const data = { updated: new Date(ciu.updated * 1000).toISOString().slice(0, 10), ciuVer, wfVer, agents, statuses: ciu.statuses, features };
+const json = JSON.stringify(data);
+const out = `// GENERATED by scripts/gen-caniuse-data.mjs. Do not edit.
+// caniuse-db ${ciuVer} (caniuse.com, CC BY 4.0) + web-features ${wfVer} (W3C WebDX, Apache-2.0).
+export const CANIUSE_JSON = ${JSON.stringify(json)};
+`;
+writeFileSync(new URL("../src/tools/_tk-rc-dev/caniuse-data.ts", import.meta.url), out);
+console.log(`caniuse data: ${features.length} features (${wfOnly} from web-features only), ${out.length} bytes`);

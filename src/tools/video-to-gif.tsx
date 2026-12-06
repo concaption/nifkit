@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { RangeSlider, Slider } from "@/components/ui/Slider";
 import { Select } from "@/components/ui/Select";
-import { Check, ErrorText, FileResult, MoreOptions, baseName, fmt, type ToolProps } from "./kit";
+import { Check, ErrorText, FileResult, MoreOptions, Presets, baseName, fmt, usePresets, type ToolProps } from "./kit";
 import { fmtTime } from "./_media/audio";
 import { ProgressBar } from "./_media/ui";
 import { VideoSource, VideoSplit, canvasOf, frameVideo, seek, useVideoFile } from "./_media/video";
@@ -30,6 +30,15 @@ export default function VideoToGif({ t, c }: ToolProps) {
     n: number;
   } | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const presets = usePresets(
+    [
+      { id: "sticker", label: t.pSticker, hint: t.pStickerHint, values: { width: "240", fps: 10, colors: "64" } },
+      { id: "chat", label: t.pChat, hint: t.pChatHint, values: { width: "360", fps: 12, colors: "128" } },
+      { id: "smooth", label: t.pSmooth, hint: t.pSmoothHint, values: { width: "480", fps: 20, colors: "256" } },
+      { id: "hq", label: t.pHq, hint: t.pHqHint, values: { width: "640", fps: 24, colors: "256" } },
+    ],
+    { width: [width, setWidth], fps: [fps, setFps], colors: [colors, setColors] },
+  );
   const stop = useRef(false);
   const dur = v.meta?.duration ?? 0;
   useEffect(() => {
@@ -92,7 +101,10 @@ export default function VideoToGif({ t, c }: ToolProps) {
     setBusy(false);
   }
 
-  return v.file ? (
+  return (
+    <div className="space-y-4">
+      <Presets ctl={presets} c={c} />
+      {v.file ? (
     <VideoSplit source={<VideoSource v={v} t={t} c={c} videoRef={ref} />}>
       {v.meta && (
         <div className="panel space-y-4">
@@ -188,5 +200,7 @@ export default function VideoToGif({ t, c }: ToolProps) {
     </VideoSplit>
   ) : (
     <VideoSource v={v} t={t} c={c} videoRef={ref} />
+      )}
+    </div>
   );
 }

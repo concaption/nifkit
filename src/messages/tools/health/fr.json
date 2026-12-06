@@ -237,7 +237,13 @@
       "f3": "FIV : terme = date du transfert + 266 jours − âge de l'embryon (3 ou 5 jours)",
       "f4": "Échographie : terme = date de l'examen + 280 jours − âge gestationnel à l'examen",
       "enterValues": "Choisissez une date (et un cycle de 20 à 45 jours) pour voir votre date prévue."
-    }
+    },
+    "howto": [
+      "Choisissez la base du calcul : date des dernières règles, conception, transfert FIV ou échographie.",
+      "Sélectionnez la date et indiquez, si demandé, la durée de votre cycle, l'âge de l'embryon ou l'âge de la grossesse lors de l'échographie.",
+      "Consultez la date d'accouchement estimée, votre avancement et votre trimestre.",
+      "Parcourez le calendrier pour voir les échographies et les étapes clés. Il s'agit d'une estimation, pas d'un avis médical."
+    ]
   },
   "ovulation-calculator": {
     "name": "Calculateur d'ovulation",
@@ -273,7 +279,13 @@
       "f2": "Période fertile = de 5 jours avant l'ovulation à 1 jour après (les spermatozoïdes survivent jusqu'à 5 jours, l'ovule environ 1 jour)",
       "f3": "Prochaines règles = début des dernières règles + durée du cycle",
       "enterValues": "Saisissez un cycle de 20 à 45 jours, des règles de 1 à 10 jours et une phase lutéale de 9 à 18 jours."
-    }
+    },
+    "howto": [
+      "Sélectionnez le premier jour de vos dernières règles.",
+      "Saisissez la durée habituelle de votre cycle et de vos règles. Ne modifiez la phase lutéale que si vous connaissez la vôtre.",
+      "Consultez votre fenêtre de fertilité, votre jour d'ovulation et vos prochaines règles, indiqués sur le calendrier.",
+      "Anticipez les 12 prochains cycles. Il s'agit d'une estimation, pas d'un avis médical ni d'un moyen de contraception."
+    ]
   },
   "one-rep-max-calculator": {
     "name": "Calculateur de 1RM",

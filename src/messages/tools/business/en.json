@@ -950,6 +950,12 @@
   "barcode-generator": {
     "name": "Barcode Generator",
     "desc": "Make Code 128, EAN-13, UPC-A, EAN-8 and Code 39 barcodes, one at a time or in bulk, and download SVG or PNG.",
+    "howto": [
+      "Choose the barcode type: Code 128, EAN-13, UPC-A, EAN-8 or Code 39.",
+      "Type the value. For EAN and UPC the check digit is added for you.",
+      "Set the bar width, height, colours and whether to show the text under the bars.",
+      "Download the barcode as SVG or PNG. For many codes, open Bulk barcodes and download a zip."
+    ],
     "t": {
       "type": "Barcode type",
       "hint_code128": "Text or numbers (letters, digits, symbols)",
@@ -971,7 +977,17 @@
       "errCheck": "The last digit should be {d}. Check the number or leave the check digit off.",
       "bulk": "Bulk barcodes",
       "bulkHint": "One value per line. Downloads a zip of SVG files.",
-      "bulkCount": "{ok} ready, {bad} with errors"
+      "bulkCount": "{ok} ready, {bad} with errors",
+      "pRetail": "Retail product",
+      "pRetailHint": "EAN-13, the barcode on products sold in shops worldwide.",
+      "pUs": "US and Canada retail",
+      "pUsHint": "UPC-A, the 12-digit product code used in North America.",
+      "pShipping": "Shipping label",
+      "pShippingHint": "Code 128 for tracking numbers, SKUs and any letters or digits.",
+      "pInventory": "Inventory tag",
+      "pInventoryHint": "Code 39 for asset tags, badges and older scanners.",
+      "pSmall": "Small package",
+      "pSmallHint": "EAN-8, the short code for items too small for EAN-13."
     }
   },
   "break-even-calculator": {
@@ -1002,7 +1018,28 @@
       "revenue": "Revenue",
       "totalCost": "Total cost",
       "bePoint": "Break-even",
-      "chartNote": "Units sold across the bottom. Profit starts where the revenue line crosses the cost line."
+      "chartNote": "Units sold across the bottom. Profit starts where the revenue line crosses the cost line.",
+      "kind": "Business type",
+      "kindUnits": "Products (units)",
+      "kindSubs": "Subscriptions (customers)",
+      "subFixed": "Monthly fixed costs",
+      "subFixedHint": "Salaries, rent, tools: costs that do not grow with customers.",
+      "subPrice": "Price per customer per month",
+      "subPriceHint": "Your ARPU.",
+      "subVariable": "Cost per customer per month",
+      "subVariableHint": "Hosting, support, payment fees per customer.",
+      "subNow": "Customers now",
+      "subAdds": "Net new customers per month",
+      "subAddsHint": "New customers minus cancellations.",
+      "subNeed": "Customers to break even",
+      "subNeedSub": "{mrr} MRR at {m} profit per customer each month",
+      "subGap": "Customers still needed",
+      "subThere": "Already there",
+      "subMonths": "Months to break even",
+      "subMonthsHint": "At your current net growth.",
+      "subProfit": "Monthly profit now",
+      "subProfitHint": "Customers now x margin - fixed costs.",
+      "subNote": "Fixed costs that rise as you grow (new hires) move the break-even point; recheck it each quarter."
     }
   },
   "commission-calculator": {
@@ -1164,6 +1201,12 @@
   "mortgage-calculator": {
     "name": "Mortgage Calculator",
     "desc": "Monthly mortgage payment with taxes, insurance and PMI, total interest, payoff date, extra payments and a full amortization schedule.",
+    "howto": [
+      "Enter the home price, your down payment (as an amount or a percentage), the interest rate and the loan term.",
+      "Add property tax, home insurance, HOA fees and PMI to see the full monthly payment.",
+      "Read the monthly payment, total interest, payoff date and the total cost of the home.",
+      "Try an extra monthly payment to see the interest saved, and open the amortization schedule by year or by month."
+    ],
     "t": {
       "price": "Home price",
       "down": "Down payment",
@@ -1204,7 +1247,16 @@
       "schedule": "Amortization schedule",
       "yearly": "By year",
       "monthlyView": "By month",
-      "enterValues": "Enter a price above the down payment, a rate and a term up to 50 years."
+      "enterValues": "Enter a price above the down payment, a rate and a term up to 50 years.",
+      "costsTitle": "Taxes, insurance and extras",
+      "pConv30": "30-year, 20% down",
+      "pConv30Hint": "The common conventional loan: no PMI with 20% down.",
+      "pConv15": "15-year",
+      "pConv15Hint": "Higher payment, far less interest over the life of the loan.",
+      "pFha": "FHA, 3.5% down",
+      "pFhaHint": "Low down payment loan with yearly mortgage insurance (about 0.55%).",
+      "pVa": "VA, 0% down",
+      "pVaHint": "No down payment and no monthly mortgage insurance for eligible veterans."
     }
   },
   "profit-margin": {
@@ -1229,7 +1281,18 @@
       "totalProfit": "Total profit",
       "loss": "The cost is higher than the price, so this sale loses money.",
       "enterValues": "Enter numbers to see the result.",
-      "priceTable": "Price needed for each margin"
+      "priceTable": "Price needed for each margin",
+      "modeGross": "Gross profit",
+      "revenue": "Revenue",
+      "revenueHint": "Total sales for the period.",
+      "cogs": "Cost of goods sold",
+      "cogsHint": "Direct costs of what you sold: materials, production, hosting for SaaS.",
+      "opex": "Operating expenses",
+      "opexHint": "Optional: salaries, rent, marketing.",
+      "grossProfit": "Gross profit",
+      "cogsShare": "COGS share of revenue",
+      "operatingProfit": "Operating profit",
+      "operatingMargin": "Operating margin"
     }
   },
   "revenue-calculator": {
@@ -1319,6 +1382,12 @@
   "salary-calculator": {
     "name": "Salary Converter (Hourly to Annual)",
     "desc": "Convert pay between hourly, daily, weekly, biweekly, monthly and yearly, with your own hours and unpaid time off.",
+    "howto": [
+      "Enter your pay and choose what it is per: hour, day, week, month or year.",
+      "Set your hours per day, days per week and any unpaid weeks off.",
+      "Read your yearly and hourly pay, and the pay for every other period in the table.",
+      "Add a tax and deductions rate to see an estimate of take-home pay."
+    ],
     "t": {
       "amount": "Pay",
       "per": "Per",

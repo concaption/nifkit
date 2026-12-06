@@ -124,7 +124,7 @@ export default function AppStoreScreenshotGenerator({ t, c }: ToolProps) {
   if (!slides.length)
     return (
       <div className="space-y-4">
-        <FileDrop c={c} accept={IMG_ACCEPT} multiple onFiles={add} sample={loadSample} sampleLabel={t.sample} hint={t.screenshotsHint} />
+        <FileDrop c={c} accept={IMG_ACCEPT} multiple onFiles={add} sample={loadSample} hint={t.screenshotsHint} />
         <ErrorText msg={err} />
       </div>
     );

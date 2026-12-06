@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Check, Field, Segmented, type ToolProps } from "./kit";
-import { Transform } from "./_text/Transform";
+import { TextTransform, Check, Field, Segmented, type ToolProps } from "./kit";
 import { splitLines } from "./_text/text";
 
 type Mode = "lines" | "words" | "chars" | "wordsEach";
@@ -13,9 +12,9 @@ export default function ReverseLines({ t, c }: ToolProps) {
   const seg = typeof Intl !== "undefined" && "Segmenter" in Intl ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
   const chars = (s: string) => (seg ? [...seg.segment(s)].map((x) => x.segment) : [...s]);
   return (
-    <Transform
+    <TextTransform
       c={c}
-      t={t}
+      openLabel={c.openFile}
       example={"first line\nsecond line\nthird line\nfourth line"}
       outName="reversed.txt"
       controls={

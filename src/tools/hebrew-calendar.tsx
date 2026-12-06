@@ -168,7 +168,7 @@ export default function HebrewCalendar({ t }: ToolProps) {
         <RabbiNote>{t.rabbiNote}</RabbiNote>
       </div>
 
-      <SettingsCard title={t.settings} resetLabel={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsCard title={t.settings} resetLabel={t.reset} changed={changed} onReset={reset}>
         <SettingsGroup label={t.place}>
           <PlacePicker place={place} setCity={setCity} setPoint={setPoint} tx={placeTx(t)} locale={lang} />
           <p className="text-xs text-text-tertiary">{t.placeHint}</p>

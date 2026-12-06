@@ -42,6 +42,24 @@ function Lead({ text }: { text: string }) {
   );
 }
 
+// Build-time switches, so these lines ship in the same release as the change they describe:
+// NEXT_PUBLIC_CDN="cloudflare" when nifkit.com is served through Cloudflare's proxy (privCdn), and
+// NEXT_PUBLIC_TURNSTILE_SITE_KEY when the Feedback form runs Cloudflare Turnstile (privTurnstile).
+const CDN_CLOUDFLARE = process.env.NEXT_PUBLIC_CDN === "cloudflare";
+const TURNSTILE_ON = !!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+const NET_ITEMS = [
+  "privNet1",
+  ...(CDN_CLOUDFLARE ? ["privCdn"] : []),
+  "privNet2",
+  "privNet3",
+  "privNet8",
+  "privNet7",
+  "privNet4",
+  ...(TURNSTILE_ON ? ["privTurnstile"] : []),
+  "privNet6",
+  "privNet5",
+];
+
 export default async function PrivacyPage({ params }: P) {
   const { locale } = await params;
   const m = await getMessages(locale as Locale);
@@ -65,7 +83,7 @@ export default async function PrivacyPage({ params }: P) {
 
       <Section id="network" title={u.privNetH}>
         <ul className="max-w-2xl space-y-3 text-[15px] leading-7 text-text-secondary">
-          {["privNet1", "privNet2", "privNet3", "privNet7", "privNet4", "privNet6", "privNet5"].map((k) => (
+          {NET_ITEMS.map((k) => (
             <li key={k} className="flex gap-3">
               <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-text-muted" aria-hidden="true" />
               <span>

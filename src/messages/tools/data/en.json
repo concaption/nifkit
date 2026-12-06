@@ -417,7 +417,7 @@
   },
   "mock-data-generator": {
     "name": "Mock Data Generator",
-    "desc": "Create realistic fake users, orders, products and more as JSON, CSV, SQL or TypeScript.",
+    "desc": "Create realistic fake users, orders, products and more as JSON, CSV, SQL or TypeScript, with names, addresses and phone numbers for 12 locales and a seed for repeatable data.",
     "t": {
       "fields": "Fields",
       "fieldName": "Field name",
@@ -475,12 +475,26 @@
       "optionsHint": "Options: a range like 1-100 for numbers, years like 2020-2025 for dates, a comma list for lists and statuses, a percent of true values for booleans.",
       "bigHint": "More than {n} rows: press Generate to build the data.",
       "summary": "{rows} rows, {size}.",
-      "note": "All values are made up. Emails use reserved example domains and phone numbers use the 555 test range. The same seed always gives the same data.",
+      "note": "All values are made up. Emails use reserved example domains; mixed and US phone numbers use the 555 test range, other locales follow that country's format with invented numbers. The same seed and locale always give the same data.",
       "format": "Format",
       "tableName": "Table name",
       "typeName": "Type name",
       "dialect": "Database",
-      "previewCut": "The preview is shortened; copy and download include everything."
+      "previewCut": "The preview is shortened; copy and download include everything.",
+      "locale": "Names and places",
+      "loc_mixed": "Mixed (worldwide)",
+      "loc_en-US": "English (US)",
+      "loc_en-GB": "English (UK)",
+      "loc_de-DE": "German",
+      "loc_fr-FR": "French",
+      "loc_es-ES": "Spanish",
+      "loc_it-IT": "Italian",
+      "loc_pt-BR": "Portuguese (Brazil)",
+      "loc_nl-NL": "Dutch",
+      "loc_ja-JP": "Japanese",
+      "loc_zh-CN": "Chinese",
+      "loc_hi-IN": "Indian",
+      "loc_ar-SA": "Arabic (Saudi Arabia)"
     }
   },
   "json-minifier": {
@@ -1082,7 +1096,7 @@
     }
   },
   "standard-deviation": {
-    "name": "Standard Deviation Calculator",
+    "name": "Standard Deviation and Variance Calculator",
     "desc": "Sample and population standard deviation and variance, with every step of the working shown.",
     "t": {
       "openFile": "Open file",

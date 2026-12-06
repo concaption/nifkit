@@ -11,7 +11,8 @@
       "tapToPick": "Touchez pour choisir",
       "paste": "Collez une couleur",
       "quick": "Couleurs rapides",
-      "shades": "Plus clair et plus foncé"
+      "shades": "Plus clair et plus foncé",
+      "eyedropper": "Choisir une couleur à l'écran"
     }
   },
   "contrast-checker": {
@@ -60,7 +61,46 @@
       "addStop": "Ajouter une couleur",
       "random": "Aléatoire",
       "presets": "Préréglages",
-      "barHint": "Faites glisser une poignée pour la déplacer. Touchez la barre pour ajouter une couleur."
+      "barHint": "Faites glisser une poignée pour la déplacer. Touchez la barre pour ajouter une couleur.",
+      "mesh": "Maillage",
+      "centerX": "Centre X",
+      "centerY": "Centre Y",
+      "removeStop": "Supprimer la couleur",
+      "reverse": "Inverser",
+      "looks": "Styles",
+      "blending": "Mélange",
+      "blendHint": "Le sRGB peut virer au gris ou paraître terne au milieu. OKLab et OKLCH gardent des couleurs éclatantes.",
+      "noIn": "Ce navigateur affiche un aperçu approchant ; le CSS inclut les deux versions.",
+      "grain": "Grain",
+      "canvas": "Zone de dessin",
+      "ratio": "Format",
+      "points": "Points de couleur",
+      "point": "Point de couleur",
+      "addPoint": "Ajouter une couleur",
+      "size": "Taille",
+      "base": "Couleur de base",
+      "softness": "Douceur",
+      "hintStops": "Faites glisser un point pour le déplacer. Double-cliquez pour ajouter une couleur.",
+      "hintMesh": "Faites glisser un point pour le déplacer. Double-cliquez pour en ajouter un.",
+      "preview": "Aperçu du dégradé",
+      "tools": "Outils de dégradé",
+      "settings": "Paramètres du dégradé",
+      "fromPhoto": "Couleurs d'après une photo",
+      "fallbackComment": "Solution de repli pour les navigateurs sans dégradés OKLab ou OKLCH",
+      "meshNote": "Maillage sous forme de dégradés radiaux superposés (les exports PNG et SVG ajoutent de la douceur et du grain)",
+      "grainNote": "Le grain n'est présent que dans les exports PNG et SVG",
+      "look_aurora": "Aurore",
+      "look_ocean": "Océan",
+      "look_sunset": "Coucher de soleil",
+      "look_mint": "Menthe",
+      "look_peach": "Pêche",
+      "look_night": "Nuit",
+      "look_glow": "Lueur",
+      "look_rainbow": "Arc-en-ciel",
+      "look_stripes": "Rayures",
+      "look_lime": "Citron vert",
+      "look_candy": "Bonbon",
+      "look_dusk": "Crépuscule"
     }
   },
   "px-to-rem": {
@@ -487,7 +527,15 @@
       "tooBig": "Cette taille est trop grande pour le canvas du navigateur. Gardez chaque côté sous 16384 px.",
       "renderFail": "Le navigateur n'a pas pu dessiner ce SVG. Il dépend peut-être de fichiers ou de polices externes non intégrés.",
       "hint": "Appuyez sur Convertir pour un rendu à {w} x {h} px",
-      "limit": "Les images externes, polices web et liens du SVG ne sont pas chargés lors du dessin : intégrez-les d'abord. Le JPG n'a pas de transparence, l'arrière-plan est donc toujours rempli."
+      "limit": "Les images externes, polices web et liens du SVG ne sont pas chargés lors du dessin : intégrez-les d'abord. Le JPG n'a pas de transparence, l'arrière-plan est donc toujours rempli.",
+      "pFavicon": "Favicon",
+      "pFaviconHint": "PNG de 32 px pour l'icône d'un onglet de navigateur.",
+      "pAppIcon": "Icône d'application",
+      "pAppIconHint": "PNG de 512 px, la taille demandée par les stores d'applications et les manifestes web.",
+      "pSocial": "Image pour réseaux sociaux",
+      "pSocialHint": "JPG de 1200 px de large pour les aperçus de liens et les publications.",
+      "pRetina": "Jeu Retina",
+      "pRetinaHint": "PNG en 1x, 2x et 3x dans un seul ZIP pour les écrans nets."
     }
   },
   "svg-inspector": {

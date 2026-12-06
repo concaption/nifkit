@@ -65,8 +65,15 @@
       "startStop": "start lub pauza",
       "lapN": "Okrążenie {n}",
       "split": "Czas okrążenia",
-      "total": "Łącznie"
-    }
+      "total": "Łącznie",
+      "persistNote": "Działa dalej po odświeżeniu lub zamknięciu tej karty."
+    },
+    "howto": [
+      "Naciśnij Start lub spację, aby rozpocząć odmierzanie czasu.",
+      "Naciśnij Okrążenie, aby zapisać okrążenie. Każdy wiersz pokazuje czas okrążenia i łączny czas.",
+      "Naciśnij Pauza, aby zatrzymać zegar, a Wznów, aby kontynuować. Reset czyści wszystko.",
+      "Skopiuj lub pobierz okrążenia jako CSV. Stoper działa dalej, nawet jeśli odświeżysz kartę."
+    ]
   },
   "timer": {
     "name": "Minutnik",
@@ -83,8 +90,19 @@
       "done": "Czas minął",
       "sound": "Dźwięk alarmu",
       "repeat": "Powtarzaj po zakończeniu",
-      "note": "Nie zamykaj tej karty. Minutnik odmierza czas w tle, ale niektóre telefony wstrzymują strony po zablokowaniu ekranu. Zezwól na powiadomienia, aby dostać alert, gdy jesteś w innej karcie."
-    }
+      "note": "Nie zamykaj tej karty. Minutnik odmierza czas w tle, ale niektóre telefony wstrzymują strony po zablokowaniu ekranu. Zezwól na powiadomienia, aby dostać alert, gdy jesteś w innej karcie.",
+      "presetMin": "{n} min",
+      "presetH": "{n} godz.",
+      "addMin": "+1 min",
+      "label": "Nazwa minutnika",
+      "labelPh": "Nazwa (opcjonalnie)"
+    },
+    "howto": [
+      "Wpisz godziny, minuty i sekundy albo wybierz gotowe ustawienie, np. 5 min lub 25 min.",
+      "Dodaj etykietę, jeśli chcesz, wybierz dźwięk alarmu i zdecyduj, czy minutnik ma się powtarzać.",
+      "Naciśnij Start lub spację. Użyj +1 min, aby dodać czas podczas odliczania, a R, aby zresetować.",
+      "Gdy czas minie, zadzwoni alarm. Dodaj link do strony do zakładek, aby później otworzyć ten sam minutnik."
+    ]
   },
   "pomodoro-timer": {
     "name": "Timer Pomodoro",
@@ -109,7 +127,14 @@
       "sound": "Dźwięk",
       "resetStats": "Wyzeruj statystyki",
       "notifyFocus": "Koniec przerwy. Czas się skupić.",
-      "notifyBreak": "Sesja skupienia zakończona. Zrób sobie przerwę."
+      "notifyBreak": "Sesja skupienia zakończona. Zrób sobie przerwę.",
+      "pClassic": "Klasyczny 25/5",
+      "pClassicHint": "25 minut skupienia, 5-minutowe przerwy, długa przerwa co 4 rundy.",
+      "p5217Hint": "52 minuty pracy, 17 przerwy – rytm, który chwali wiele produktywnych osób.",
+      "pDeep": "Głęboka praca 90",
+      "pDeepHint": "90-minutowe bloki skupienia z 20-minutowymi przerwami.",
+      "pShort": "Krótki 15/3",
+      "pShortHint": "Krótkie sprinty na chwile, gdy trudno zacząć."
     }
   },
   "bmi-calculator": {
@@ -139,8 +164,17 @@
       "primeHint": "BMI podzielone przez 25",
       "ponderal": "Wskaźnik Rohrera",
       "category": "Kategoria",
-      "disclaimer": "BMI to wskaźnik przesiewowy dla dorosłych. Nie odróżnia mięśni od tłuszczu i nie dotyczy dzieci, kobiet w ciąży ani osób bardzo umięśnionych. O swoim zdrowiu porozmawiaj z lekarzem."
-    }
+      "disclaimer": "BMI to wskaźnik przesiewowy dla dorosłych. Nie odróżnia mięśni od tłuszczu i nie dotyczy dzieci, kobiet w ciąży ani osób bardzo umięśnionych. O swoim zdrowiu porozmawiaj z lekarzem.",
+      "asian": "Azjatyckie progi (WHO)",
+      "forHeightAsian": "BMI od 18,5 do 22,9 przy Twoim wzroście",
+      "asianNote": "Azjatyckie progi: WHO sugeruje niższe progi interwencji dla populacji azjatyckich (nadwaga od 23, otyłość od 27,5), ponieważ zagrożenia dla zdrowia pojawiają się przy niższym BMI. Wytyczne brytyjskiego NICE stosują te same progi dla osób pochodzenia południowoazjatyckiego, chińskiego, innego azjatyckiego, bliskowschodniego, czarnoafrykańskiego i afrokaraibskiego."
+    },
+    "howto": [
+      "Wybierz jednostki metryczne lub imperialne.",
+      "Wpisz swój wzrost i wagę.",
+      "Sprawdź swoje BMI, jego kategorię oraz zdrowy zakres wagi dla Twojego wzrostu.",
+      "Włącz azjatyckie progi, jeśli dotyczą Ciebie. BMI to orientacyjny wskaźnik przesiewowy dla dorosłych, a nie diagnoza."
+    ]
   },
   "calorie-calculator": {
     "name": "Kalkulator kalorii (TDEE)",
@@ -189,7 +223,13 @@
       "carbs": "Węglowodany",
       "fat": "Tłuszcz",
       "disclaimer": "To szacunki na podstawie standardowych wzorów. Rzeczywiste zapotrzebowanie jest indywidualne. Przed dużą zmianą diety skonsultuj się z lekarzem lub dietetykiem."
-    }
+    },
+    "howto": [
+      "Wybierz płeć i jednostki, a następnie wpisz wiek, wzrost i wagę.",
+      "Wybierz poziom aktywności, który odpowiada typowemu tygodniowi.",
+      "Sprawdź swoje zapotrzebowanie kaloryczne na utrzymanie wagi i BMR.",
+      "Wybierz cel, aby zobaczyć dzienną liczbę kalorii potrzebną do schudnięcia, utrzymania lub przybrania na wadze, wraz ze zbilansowanymi makroskładnikami."
+    ]
   },
   "random-picker": {
     "name": "Losowanie z listy",
@@ -231,8 +271,24 @@
       "heads": "Orzeł",
       "tails": "Reszka",
       "total": "Suma",
-      "flips": "Rzuty: {n}"
-    }
+      "flips": "Rzuty: {n}",
+      "pBoard": "Gra planszowa",
+      "pBoardHint": "Dwie sześcienne kości, jak w Monopoly czy Catan.",
+      "pD20": "D&D d20",
+      "pD20Hint": "Jedna dwudziestościenna kość do ataków i testów.",
+      "pAbility": "Wartość cechy",
+      "pAbilityHint": "Rzuć czterema k6 i zachowaj trzy najlepsze.",
+      "pYahtzee": "Pięć kości",
+      "pYahtzeeHint": "Pięć sześciennych kości, jak w Kościach (Yahtzee).",
+      "pPercentile": "Percentyl",
+      "pPercentileHint": "Liczba od 1 do 100."
+    },
+    "howto": [
+      "Wpisz kości, których chcesz użyć, w standardowej notacji, np. d20, 3d6 lub 2d8+1d4-2.",
+      "Naciśnij Rzuć, aby zobaczyć każdą kość i sumę.",
+      "Użyj zachowania najwyższych lub najniższych wyników, np. 4d6kh3, jeśli wymagają tego zasady gry.",
+      "Przełącz na Rzut monetą, aby rzucać monetami. Wcześniejsze rzuty pozostają na liście poniżej."
+    ]
   },
   "world-clock": {
     "name": "Zegar światowy",
@@ -254,7 +310,13 @@
       "workHours": "Godziny pracy",
       "night": "Noc",
       "offHours": "Poza godzinami pracy"
-    }
+    },
+    "howto": [
+      "Wyszukaj miasto lub strefę czasową i dodaj je do swojej listy.",
+      "Sprawdź aktualny czas w każdym miejscu oraz o ile godzin wyprzedza Cię lub jest za Tobą.",
+      "Wybierz datę i godzinę do porównania, aby zobaczyć ten moment wszędzie. Godziny pracy i noc są zacieniowane.",
+      "Przełączaj między formatem 12- i 24-godzinnym. Reset listy przywraca domyślne miasta."
+    ]
   },
   "countdown-timer": {
     "name": "Odliczanie do daty",
@@ -293,7 +355,13 @@
       "decimal": "Dziesiętnie",
       "percent": "Procent",
       "steps": "Obliczenia"
-    }
+    },
+    "howto": [
+      "Wpisz pierwszy ułamek, np. 3/4, liczbę mieszaną, np. 1 1/2, lub liczbę całkowitą.",
+      "Wybierz dodawanie, odejmowanie, mnożenie lub dzielenie.",
+      "Wpisz drugi ułamek.",
+      "Zobacz uproszczony wynik, liczbę mieszaną, ułamek dziesiętny i procent wraz z pokazanymi obliczeniami."
+    ]
   },
   "roman-numerals": {
     "name": "Konwerter liczb rzymskich",

@@ -334,7 +334,8 @@
       "xfadeLength": "Dauer der Überblendung",
       "matchLevels": "Lautheit angleichen",
       "join": "Dateien zusammenfügen",
-      "summary": "{n} Dateien · {d} insgesamt"
+      "summary": "{n} Dateien · {d} insgesamt",
+      "summary_one": "{n} Datei · {d} insgesamt"
     }
   },
   "audio-speed": {
@@ -890,7 +891,16 @@
       "pBalancedHint": "720p, gut zum Teilen",
       "pHigh": "Hohe Qualität",
       "pHighHint": "1080p, etwas kleiner",
-      "pSizeHint": "Größe in MB wählen"
+      "pSizeHint": "Größe in MB wählen",
+      "uEmail": "E-Mail (25 MB)",
+      "uEmailHint": "Passt in das 25-MB-Anhangslimit der meisten E-Mail-Dienste.",
+      "uDiscordHint": "Passt in das 10-MB-Upload-Limit eines kostenlosen Discord-Kontos.",
+      "uChat": "Chat-Apps (16 MB)",
+      "uChatHint": "Passt in das 16-MB-Videolimit gängiger Messenger-Apps.",
+      "uWeb": "Web 1080p",
+      "uWebHint": "Gute Qualität bis 1080p für eine Website oder eine Videoseite.",
+      "compressBy": "Komprimieren nach",
+      "byQuality": "Qualität"
     }
   },
   "video-converter": {
@@ -1065,7 +1075,15 @@
       "capped": "Auf {n} Frames begrenzt. Kürze den Clip oder senke die Bildrate.",
       "trySampleClip": "Beispielclip testen",
       "makingSample": "4-Sekunden-Beispielclip wird aufgenommen...",
-      "sampleFailed": "Dieser Browser kann kein Beispiel aufnehmen. Zieh stattdessen ein eigenes Video hierher."
+      "sampleFailed": "Dieser Browser kann kein Beispiel aufnehmen. Zieh stattdessen ein eigenes Video hierher.",
+      "pSticker": "Sticker",
+      "pStickerHint": "240 px, 10 fps, 64 Farben: eine winzige Datei für Reaktionen.",
+      "pChat": "Slack und Discord",
+      "pChatHint": "360 px, 12 fps: klein genug für Uploads im Chat.",
+      "pSmooth": "Flüssig",
+      "pSmoothHint": "480 px mit 20 fps für flüssigere Bewegungen.",
+      "pHq": "Hohe Qualität",
+      "pHqHint": "640 px, 24 fps, volle Farbtiefe. Größere Datei."
     }
   },
   "gif-maker-media": {
@@ -1365,8 +1383,22 @@
       "qHigh": "Hoch",
       "systemAudio": "System- oder Tab-Audio aufnehmen",
       "audioNote": "Der Systemton hängt vom Browser und davon ab, was du teilst: Chrome und Edge können Tab-Audio überall und den Ton des ganzen Bildschirms unter Windows und ChromeOS aufnehmen. Firefox und Safari nehmen nur Video auf. Smartphones können ihren Bildschirm nicht aus dem Browser heraus teilen.",
-      "shareDenied": "Die Bildschirmfreigabe wurde abgebrochen oder blockiert."
-    }
+      "shareDenied": "Die Bildschirmfreigabe wurde abgebrochen oder blockiert.",
+      "pTutorial": "Tutorial",
+      "pTutorialHint": "Bildschirm, Computerton und deine Stimme mit 30 fps.",
+      "pBug": "Fehlerbericht",
+      "pBugHint": "Ohne Ton, 15 fps und klein, leicht an ein Ticket anzuhängen.",
+      "pMeeting": "Meeting",
+      "pMeetingHint": "Computerton und dein Mikrofon mit 15 fps, klein für lange Anrufe.",
+      "pSmooth": "Flüssige Bewegung",
+      "pSmoothHint": "60 fps in hoher Qualität für Demos und Spiele. Größere Dateien."
+    },
+    "howto": [
+      "Wähle Format, Qualität und Bildrate und schalte bei Bedarf das Mikrofon oder den Systemton für Ton ein.",
+      "Klicke auf Aufnahme starten und wähle den Bildschirm, das Fenster oder den Tab zum Teilen aus.",
+      "Pausiere und setze fort, wie du möchtest, und klicke dann auf Stopp.",
+      "Spiele die Aufnahme ab und lade sie herunter. Es wird nichts hochgeladen."
+    ]
   },
   "webcam-recorder": {
     "name": "Webcam-Rekorder",
@@ -1440,7 +1472,13 @@
       "noiseSuppression": "Rauschunterdrückung",
       "echoCancellation": "Echounterdrückung",
       "autoGain": "Automatische Verstärkung",
-      "convertLatest": "Deine letzte Aufnahme, bereit zum Speichern als WAV, MP3 oder in einem anderen Format:"
+      "convertLatest": "Deine letzte Aufnahme, bereit zum Speichern als WAV, MP3 oder in einem anderen Format:",
+      "pVoice": "Sprachnotiz",
+      "pVoiceHint": "Rausch- und Echounterdrückung plus Pegelregelung, für Sprache in einem normalen Raum.",
+      "pPodcast": "Podcast",
+      "pPodcastHint": "Nur Rauschunterdrückung, damit deine Stimme ihre natürliche Dynamik behält.",
+      "pMusic": "Musik",
+      "pMusicHint": "Völlig ohne Bearbeitung, für Instrumente und Gesang."
     }
   }
 }

@@ -1,11 +1,25 @@
 "use client";
 // Shared bits for Start page widgets.
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { loadIndex, prepareIndex, type PreparedIndex } from "@/components/CommandPalette";
 import type { Category } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
 export type Ui = Record<string, string>;
+
+const PHONE_Q = "(max-width: 639px)";
+/** True below the `sm` breakpoint, where Start widgets collapse to phone-sized summaries. False on the server. */
+export function usePhone() {
+  return useSyncExternalStore(
+    (cb) => {
+      const m = window.matchMedia(PHONE_Q);
+      m.addEventListener("change", cb);
+      return () => m.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(PHONE_Q).matches,
+    () => false,
+  );
+}
 export type ToolRow = { slug: string; category: Category; name: string };
 
 export const MUTED = "text-[13px] text-text-tertiary group-data-[img]/start:text-white/90 group-data-[img]/start:[text-shadow:0_1px_8px_rgb(0_0_0/0.5)]";
@@ -18,12 +32,22 @@ export const GHOST_BTN =
 /** The search index, loaded once per page when something needs it. */
 export function useIndex(locale: string, need: boolean) {
   const [ix, setIx] = useState<PreparedIndex | null>(null);
+  // A failed fetch (offline blip, a busy server) used to leave tool icons as skeletons for good: retry with backoff.
+  const [tries, setTries] = useState(0);
   useEffect(() => {
     if (!need || ix) return;
+    let live = true;
+    let timer = 0;
     loadIndex(locale)
-      .then((i) => setIx(prepareIndex(i)))
-      .catch(() => {});
-  }, [need, ix, locale]);
+      .then((i) => live && setIx(prepareIndex(i)))
+      .catch(() => {
+        if (live && tries < 5) timer = window.setTimeout(() => setTries((n) => n + 1), 1000 * 2 ** tries);
+      });
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+    };
+  }, [need, ix, locale, tries]);
   return ix;
 }
 

@@ -556,8 +556,20 @@
       "make": "Utwórz GIF",
       "frames": "Klatki: {n}",
       "result": "Gotowy animowany GIF",
-      "sample": "Wypróbuj przykładowe obrazy"
-    }
+      "sample": "Wypróbuj przykładowe obrazy",
+      "pChat": "Reakcja na czacie",
+      "pChatHint": "320 px i mniej kolorów, wystarczająco mały, by wysłać go na każdym czacie.",
+      "pSlideshow": "Pokaz slajdów",
+      "pSlideshowHint": "640 px, 1,5 sekundy na obraz, pełne kolory.",
+      "pBoomerang": "Bumerang",
+      "pBoomerangHint": "Szybkie klatki odtwarzane do przodu, a potem z powrotem."
+    },
+    "howto": [
+      "Przeciągnij co najmniej dwa obrazy do pola albo kliknij Wypróbuj przykładowe obrazy. Strzałkami ustaw ich kolejność.",
+      "Ustaw szerokość, dopasowanie, tło i opóźnienie między klatkami.",
+      "Wybierz, ile razy animacja ma się zapętlać, liczbę kolorów i czy ma odtwarzać się tam i z powrotem.",
+      "Kliknij Utwórz GIF, sprawdź podgląd, a następnie pobierz plik."
+    ]
   },
   "image-to-ico": {
     "name": "Obraz na ICO",
@@ -597,8 +609,30 @@
       "backgroundColor": "Nowe tło",
       "pickHint": "Kliknij obraz, aby pobrać kolor tła. Opcja „Przy krawędziach” zachowuje podobne kolory wewnątrz obiektu.",
       "sample": "Wypróbuj przykładowy obraz",
-      "compare": "Przytrzymaj, aby porównać"
-    }
+      "compare": "Przytrzymaj, aby porównać",
+      "resetAreas": "Cofnij kliknięcia obszarów",
+      "photoHint": "Zdjęcie ze złożonym tłem?",
+      "photoLink": "Lub rozmyj tło za pomocą Rozmycia tła w portrecie",
+      "method": "Metoda",
+      "modeColor": "Jednolity kolor (natychmiast)",
+      "modeAi": "AI (dowolne zdjęcie)",
+      "useAi": "Użyj trybu AI",
+      "aiDownloadRun": "Pobierz model ({mb} MB) i usuń tło",
+      "aiRun": "Usuń tło za pomocą AI",
+      "aiNoteGpu": "Używa BiRefNet-lite (licencja MIT) na Twojej karcie graficznej. Model pobiera się raz, ma około {mb} MB, a potem zostaje w pamięci podręcznej przeglądarki. Twoje zdjęcie nigdy nie jest przesyłane.",
+      "aiNoteCpu": "Używa BiRefNet-lite (licencja MIT) na Twoim procesorze, ponieważ ta przeglądarka nie obsługuje odpowiedniego WebGPU. Model pobiera się raz, ma około {mb} MB, a potem zostaje w pamięci podręcznej przeglądarki. Przetworzenie zdjęcia może zająć od 20 do 60 sekund. Twoje zdjęcie nigdy nie jest przesyłane.",
+      "aiDownloading": "Pobieranie modelu (około {mb} MB)… {p}%",
+      "aiWorking": "Wykrywanie obiektu…",
+      "aiDone": "Gotowe. Pobierz przezroczysty plik PNG lub włącz nowy kolor tła.",
+      "aiFailed": "Model AI nie mógł działać w tej przeglądarce (może zabraknąć pamięci). Spróbuj z mniejszym obrazem lub użyj trybu Jednolity kolor.",
+      "aiTryCpu": "Spróbuj na procesorze ({mb} MB)"
+    },
+    "howto": [
+      "Przeciągnij obraz do pola albo kliknij Wypróbuj przykładowy obraz.",
+      "Przy jednolitym lub białym tle zostaw Jednolity kolor i kliknij tło, aby wybrać kolor do usunięcia, a potem dostosuj tolerancję.",
+      "Przy zdjęciu ze złożonym tłem wybierz AI (dowolne zdjęcie). Model pobiera się raz, najpierw pokazuje swój rozmiar i działa na Twoim urządzeniu.",
+      "Opcjonalnie wypełnij tło nowym kolorem, a następnie pobierz przezroczysty plik PNG lub skopiuj wynik."
+    ]
   },
   "remove-white-background": {
     "name": "Usuwanie białego tła",
@@ -673,7 +707,13 @@
       "outlineColor": "Kolor konturu",
       "uppercase": "Wielkie litery",
       "sample": "Wypróbuj przykładowy obraz"
-    }
+    },
+    "howto": [
+      "Przeciągnij obraz do pola albo kliknij Wypróbuj przykładowy obraz.",
+      "Wpisz tekst górny i dolny.",
+      "Dostosuj czcionkę, rozmiar tekstu, kolory, obrys i margines, aż całość będzie wyglądać dobrze.",
+      "Pobierz mem albo skopiuj obraz, aby wkleić go na czacie."
+    ]
   },
   "add-caption": {
     "name": "Dodaj podpis do obrazu",

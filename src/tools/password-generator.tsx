@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Slider } from "@/components/ui/Slider";
-import { Check, Controls, MoreOptions, type ToolProps } from "./kit";
+import { Check, Controls, MoreOptions, PresetCards, Presets, usePresets, type ToolProps } from "./kit";
 import { entropyBits, randInt, shuffle } from "./_security/random";
 import { Highlighted, Pill, Readout, Strength, ValueList } from "./_security/ui";
 
@@ -51,6 +51,19 @@ export default function PasswordGenerator({ t, c }: ToolProps) {
   }, [pools, alphabet, len, count]);
   useEffect(gen, [gen]);
 
+  const set = (k: SetKey) => (v: boolean) => setOn((o) => ({ ...o, [k]: v }));
+  const all = { upper: true, lower: true, digits: true, symbols: true };
+  const presets = usePresets(
+    [
+      { id: "strong", label: t.pStrong ?? "Strong", hint: t.pStrongHint, values: { len: 20, ...all, noSimilar: false, noAmbiguous: false } },
+      { id: "easy-to-type", label: t.pEasy ?? "Easy to type", hint: t.pEasyHint, values: { len: 16, upper: true, lower: true, digits: true, symbols: false, noSimilar: true, noAmbiguous: false } },
+      { id: "wifi", label: t.pWifi ?? "Wi-Fi key", hint: t.pWifiHint, values: { len: 20, upper: true, lower: true, digits: true, symbols: false, noSimilar: true, noAmbiguous: false } },
+      { id: "pin", label: t.pPin ?? "PIN", hint: t.pPinHint, values: { len: 6, upper: false, lower: false, digits: true, symbols: false, noSimilar: false, noAmbiguous: false } },
+      { id: "maximum", label: t.pMax ?? "Maximum", hint: t.pMaxHint, values: { len: 64, ...all, noSimilar: false, noAmbiguous: false } },
+    ],
+    { len: [len, setLen], upper: [on.upper, set("upper")], lower: [on.lower, set("lower")], digits: [on.digits, set("digits")], symbols: [on.symbols, set("symbols")], noSimilar: [noSimilar, setNoSimilar], noAmbiguous: [noAmbiguous, setNoAmbiguous] },
+  );
+
   const bits = entropyBits(len, alphabet.length);
   const sl = { weak: t.weak, fair: t.fair, strong: t.strong, veryStrong: t.veryStrong, bits: t.bits };
   const first = pws[0] ?? "";
@@ -61,6 +74,7 @@ export default function PasswordGenerator({ t, c }: ToolProps) {
         <Strength bits={bits} l={sl} />
       </Readout>
       <Controls>
+        <Presets ctl={presets} c={c} className="w-full" />
         <div className="min-w-56 flex-1">
           <Slider label={t.length} value={len} onChange={setLen} min={4} max={128} showValue thumbLabel={t.length} />
           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -92,6 +106,7 @@ export default function PasswordGenerator({ t, c }: ToolProps) {
         </MoreOptions>
       </Controls>
       {pws.length > 1 && <ValueList values={pws} c={c} label={t.passwords} filename="passwords.txt" />}
+      <PresetCards ctl={presets} c={c} className="pt-4" />
     </div>
   );
 }

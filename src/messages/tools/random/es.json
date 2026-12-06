@@ -19,8 +19,28 @@
       "entriesHint": "Una por línea. Añade un peso con *3 (por ejemplo: Pizza *3) para que una opción sea tres veces más probable.",
       "shuffle": "Mezclar orden",
       "history": "Historial ({n})",
-      "fair": "El ganador se elige con el generador aleatorio criptográfico de tu navegador antes de que la ruleta empiece a girar, así que la animación nunca cambia las probabilidades."
-    }
+      "fair": "El ganador se elige con el generador aleatorio criptográfico de tu navegador antes de que la ruleta empiece a girar, así que la animación nunca cambia las probabilidades.",
+      "removeOne": "Eliminar {name}",
+      "spaceHint": "Haz clic en la ruleta o pulsa Espacio para girar. Tu lista se guarda en este navegador y en el enlace de la página.",
+      "pYesNo": "Sí o no",
+      "pYesNoHint": "Deja que la ruleta tome una decisión rápida.",
+      "pYesNoList": "Sí\nNo",
+      "pNumbersHint": "Elige un número del 1 al 10.",
+      "pFood": "Qué comer",
+      "pFoodHint": "Decide la cena en un solo giro.",
+      "pTruthDare": "Verdad o reto",
+      "pTruthDareHint": "Una ruleta para juegos de fiesta.",
+      "pTruthDareList": "Verdad\nReto",
+      "pDays": "Día de la semana",
+      "pDaysHint": "Elige un día para un plan o una tarea.",
+      "pDaysList": "Lunes\nMartes\nMiércoles\nJueves\nViernes\nSábado\nDomingo"
+    },
+    "howto": [
+      "Escribe tus opciones, una por línea. Añade un peso como Pizza *3 para darle a una opción una porción más grande.",
+      "Elige un tema de color y decide si quieres eliminar cada ganador después de girar.",
+      "Haz clic en la ruleta, pulsa Girar o pulsa la barra espaciadora.",
+      "Consulta el ganador y el historial de giros anteriores. Tu lista se guarda en este navegador."
+    ]
   },
   "coin-flip": {
     "name": "Cara o cruz",
@@ -47,7 +67,13 @@
       "current": "Actual: {n} x {face}",
       "history": "Últimos {n} resultados",
       "fair": "Cada resultado procede del generador aleatorio criptográfico de tu navegador, así que cada lanzamiento es un auténtico 50/50."
-    }
+    },
+    "howto": [
+      "Elige cuántas monedas lanzar, de 1 a 50, y el color de la moneda.",
+      "Cambia el nombre de cara y cruz si quieres, por ejemplo Sí y No.",
+      "Toca la moneda, pulsa Lanzar o pulsa la barra espaciadora.",
+      "Consulta el resultado, el recuento acumulado y la racha más larga. Reiniciar recuento empieza una cuenta nueva."
+    ]
   },
   "lottery-number-generator": {
     "name": "Generador de números de lotería",

@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Refresh } from "@/components/icons";
-import { Check, Controls, CopyButton, DownloadButton, Field, Segmented, type ToolProps } from "./kit";
+import { Check, Controls, CopyButton, DownloadButton, Field, Presets, Segmented, usePresets, type ToolProps } from "./kit";
 import { randomSeed, rng } from "./_text/text";
 
 const W =
@@ -56,9 +56,21 @@ export default function LoremIpsum({ t, c }: ToolProps) {
 
   const words = text.replace(/<[^>]+>/g, " ").trim().split(/\s+/).length;
 
+  const presets = usePresets(
+    [
+      { id: "headline", label: t.pHeadline ?? "Headline", hint: t.pHeadlineHint, values: { n: 8, unit: "words", html: false } },
+      { id: "paragraph", label: t.pParagraph ?? "One paragraph", hint: t.pParagraphHint, values: { n: 1, unit: "paragraphs", html: false } },
+      { id: "article", label: t.pArticle ?? "Article", hint: t.pArticleHint, values: { n: 5, unit: "paragraphs", html: false } },
+      { id: "list", label: t.pList ?? "List", hint: t.pListHint, values: { n: 6, unit: "list", html: false } },
+      { id: "html", label: "HTML", hint: t.pHtmlHint, values: { n: 5, unit: "paragraphs", html: true } },
+    ],
+    { n: [n, setN], unit: [unit, setUnit], html: [html, setHtml] },
+  );
+
   return (
     <div className="space-y-4">
       <Controls>
+        <Presets ctl={presets} c={c} className="w-full" />
         <div className="w-32">
           <NumberField label={t.amount} value={n} onChange={setN} min={1} max={1000} />
         </div>

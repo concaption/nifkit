@@ -152,7 +152,6 @@ export default function SolarTerms({ t }: ToolProps) {
           ]}
           searchable={false}
         />
-        <p className="text-xs text-text-tertiary">{t.privacy}</p>
       </aside>
     </div>
   );

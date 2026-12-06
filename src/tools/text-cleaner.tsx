@@ -1,8 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { Check, MoreOptions, fmt, type ToolProps } from "./kit";
-import { Transform } from "./_text/Transform";
+import { TextTransform, Check, MoreOptions, fmt, type ToolProps } from "./kit";
 import { EMOJI, INVISIBLE, SPACES, straightDashes, straightEllipsis, straightQuotes } from "./_text/clean";
 
 const OPTS = ["invisible", "spaces", "quotes", "collapse", "trim", "blank", "ellipsis", "lineEndings", "dashes", "joinLines", "html", "emoji", "nonAscii", "bullets"] as const;
@@ -37,9 +36,9 @@ function clean(s: string, o: Record<Opt, boolean>) {
 export default function TextCleaner({ t, c }: ToolProps) {
   const [o, setO] = useState(DEFAULT);
   return (
-    <Transform
+    <TextTransform
       c={c}
-      t={t}
+      openLabel={c.openFile}
       summary={(a, b) => fmt(t.summary, { n: Math.max(0, [...a].length - [...b].length).toLocaleString() })}
       example={"  “Smart quotes” and   extra   spaces…​\n\n\n\n•  A pasted bullet line  \n•  Another one with a soft-\nhyphen break  "}
       outName="clean.txt"

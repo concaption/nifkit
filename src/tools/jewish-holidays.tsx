@@ -164,7 +164,7 @@ export default function JewishHolidays({ t }: ToolProps) {
         <RabbiNote>{t.rabbiNote}</RabbiNote>
       </div>
 
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.show}>
           {CATS.map((c) => (
             <Check key={c} label={t[`cat_${c}`]} v={s[c] as boolean} set={(v) => set({ [c]: v } as Partial<Settings>)} />

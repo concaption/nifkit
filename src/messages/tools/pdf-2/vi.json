@@ -102,7 +102,15 @@
       "summary": "{n} ảnh, tổng cộng {size}",
       "pageAlt": "Trang {n}",
       "pageN": "Trang {n}",
-      "unsupported": "Trình duyệt của bạn không tạo được ảnh PNG."
+      "unsupported": "Trình duyệt của bạn không tạo được ảnh PNG.",
+      "pScreen": "Màn hình",
+      "pScreenHint": "150 DPI, rõ nét trên màn hình và nhẹ để chia sẻ.",
+      "pPrint": "In 300 DPI",
+      "pPrintHint": "300 DPI, độ phân giải thông dụng để in.",
+      "pThumbs": "Ảnh thu nhỏ",
+      "pThumbsHint": "Bản xem trước nhỏ 72 DPI của từng trang.",
+      "pTransparent": "Trong suốt",
+      "pTransparentHint": "PNG 300 DPI không có nền trang trắng, dùng cho lớp phủ và trang trình chiếu."
     }
   },
   "pdf-crop": {
@@ -284,7 +292,13 @@
       "summary": "{n} ảnh, tổng cộng {size}",
       "pageAlt": "Trang {n}",
       "pageN": "Trang {n}",
-      "unsupported": "Trình duyệt của bạn không tạo được ảnh WebP (Safari cũ). Hãy dùng PDF sang PNG hoặc mở trang này bằng Chrome, Edge hay Firefox."
+      "unsupported": "Trình duyệt của bạn không tạo được ảnh WebP (Safari cũ). Hãy dùng PDF sang PNG hoặc mở trang này bằng Chrome, Edge hay Firefox.",
+      "pScreen": "Màn hình",
+      "pScreenHint": "150 DPI, rõ nét trên màn hình và nhẹ để chia sẻ.",
+      "pPrint": "In 300 DPI",
+      "pPrintHint": "300 DPI, độ phân giải thông dụng để in.",
+      "pThumbs": "Ảnh thu nhỏ",
+      "pThumbsHint": "Bản xem trước nhỏ 72 DPI của từng trang."
     }
   },
   "pdf-change-password": {

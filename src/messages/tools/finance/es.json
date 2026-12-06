@@ -29,8 +29,22 @@
       "enterManual": "Introduce un importe y tu tipo.",
       "enterAmount": "Introduce un importe para convertir.",
       "needRates": "Obtén los tipos de hoy o usa tu propio tipo para convertir.",
-      "from": "De"
-    }
+      "from": "De",
+      "popular": "Pares populares",
+      "missingNote": "¿Aún falta una moneda? Marca Usar mi propia tasa para elegir cualquier moneda y escribir la tasa de tu banco.",
+      "loading": "Cargando las tasas de hoy...",
+      "srcLine": "{s}: tasas del {d}",
+      "srcFx": "currency-api",
+      "source": "Fuente",
+      "fetchPartial": "Una de las dos fuentes de tasas no respondió, así que puede que falten algunas monedas. Pulsa Actualizar tasas para intentarlo de nuevo.",
+      "noPair": "No hay una tasa publicada de {a} a {b}. Marca Usar mi propia tasa para introducir la tasa de tu banco."
+    },
+    "howto": [
+      "Escribe el importe y elige la moneda que tienes y la que quieres.",
+      "Las tasas de hoy se cargan solas: tasas de referencia del BCE cuando el BCE tiene el par, y la API abierta currency-api para el resto (PKR, AED, NGN y más). O introduce tu propia tasa de tu banco.",
+      "Consulta el importe convertido, la tasa en ambos sentidos, de qué fuente y fecha proviene la tasa, y conversiones rápidas para importes habituales.",
+      "Mira el mismo importe en todas las monedas más abajo. Sin conexión, escribe tu propia tasa y seguirá convirtiendo."
+    ]
   },
   "retirement-calculator": {
     "name": "Calculadora de jubilación",

@@ -1,0 +1,57 @@
+{
+  "tailwind-shade-generator": {
+    "name": "Tailwind Shade Generator",
+    "desc": "Verwandle eine Farbe in eine vollständige Tailwind-Farbskala von 50 bis 950, berechnet in OKLCH, mit Kontrastprüfung und Code für Tailwind v3 und v4.",
+    "t": {
+      "color": "Deine Farbe",
+      "eyedropper": "Farbe vom Bildschirm aufnehmen",
+      "random": "Zufällige Farbe",
+      "name": "Farbname",
+      "pin": "Meine Farbe festlegen bei",
+      "pinAuto": "Automatisch ({n})",
+      "hueShift": "Farbtonverschiebung zu den Enden",
+      "chroma": "Sättigung",
+      "moreHint": "Die Farbtonverschiebung dreht helle Töne in die eine und dunkle Töne in die andere Richtung, wie bei den Paletten von Tailwind selbst. Die Sättigung skaliert jede Stufe außer deiner.",
+      "invalid": "Gib eine Farbe ein, z. B. #2563eb, rgb(37 99 235) oder oklch(55% 0.2 260).",
+      "summary": "Deine Farbe liegt bei {step}. Nächste Tailwind-Farbe: {family}. Klicke auf einen Farbton, um den Hex-Wert zu kopieren.",
+      "scale": "Farbskala",
+      "copyStep": "Farbton {step} kopieren, {hex}",
+      "onWhite": "Kontrast mit weißem Text",
+      "onBlack": "Kontrast mit schwarzem Text",
+      "contrastHint": "W und B sind die Kontrastverhältnisse mit weißem und schwarzem Text. Ab 4,5 wird WCAG AA für normalen Text erfüllt.",
+      "clipped": "Einige Farbtöne waren für Bildschirme (sRGB) zu intensiv, daher wurde ihre Sättigung entsprechend verringert.",
+      "preview": "Vorschau",
+      "sampleButton": "Jetzt starten",
+      "sampleSecondary": "Mehr erfahren",
+      "sampleBadge": "Neu",
+      "sampleAlertTitle": "Achtung.",
+      "sampleAlert": "Deine Änderungen wurden gespeichert.",
+      "sampleDark": "Dunkler Bereich mit einem",
+      "sampleLink": "Link"
+    }
+  },
+  "color-mixer": {
+    "name": "Farbmischer",
+    "desc": "Mische zwei oder mehr Farben in beliebigem Verhältnis in OKLab, OKLCH oder sRGB, sieh dir die Zwischenschritte an und kopiere HEX, RGB, OKLCH oder CSS color-mix().",
+    "t": {
+      "space": "Mischen in",
+      "spaceHint": "OKLab liefert die natürlichsten Mischungen. sRGB entspricht älteren Design-Tools und kann in der Mitte matschig wirken.",
+      "colorN": "Farbe {n}",
+      "eyedropper": "Farbe vom Bildschirm aufnehmen",
+      "amount": "Anteil",
+      "amountOf": "Anteil von Farbe {n}",
+      "removeN": "Farbe {n} entfernen",
+      "add": "Farbe hinzufügen",
+      "equal": "Gleiche Teile",
+      "result": "Gemischte Farbe",
+      "cssHint": "Die CSS-Zeile ergibt in modernen Browsern mit color-mix() dieselbe Farbe.",
+      "allZero": "Gib mindestens einer Farbe einen Anteil über null.",
+      "stepsTitle": "Zwischenschritte",
+      "stepsHint": "Ein gleichmäßiger Verlauf durch deine Farben in der angegebenen Reihenfolge. Klicke auf einen Schritt, um ihn zu kopieren.",
+      "steps": "Schritte",
+      "copyAll": "Alle kopieren",
+      "copyGradient": "CSS-Verlauf kopieren",
+      "copyHex": "{hex} kopieren"
+    }
+  }
+}

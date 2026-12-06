@@ -237,7 +237,13 @@
       "f3": "FIV: parto = fecha de transferencia + 266 días − edad del embrión (3 o 5 días)",
       "f4": "Ecografía: parto = fecha de la ecografía + 280 días − edad gestacional en la ecografía",
       "enterValues": "Elige una fecha (y una duración de ciclo de 20-45 días) para ver tu fecha de parto."
-    }
+    },
+    "howto": [
+      "Elige desde qué dato calcular: la última regla, la concepción, la transferencia de FIV o una ecografía.",
+      "Selecciona la fecha y añade la duración de tu ciclo, la edad del embrión o la edad gestacional en la ecografía si se te pide.",
+      "Consulta la fecha probable de parto, las semanas de embarazo que llevas y tu trimestre.",
+      "Revisa el calendario con ecografías e hitos importantes. Es solo una estimación, no un consejo médico."
+    ]
   },
   "ovulation-calculator": {
     "name": "Calculadora de ovulación",
@@ -273,7 +279,13 @@
       "f2": "Ventana fértil = desde 5 días antes de la ovulación hasta 1 día después (los espermatozoides viven hasta 5 días; el óvulo, cerca de 1 día)",
       "f3": "Próxima regla = inicio de la última regla + duración del ciclo",
       "enterValues": "Introduce un ciclo de 20-45 días, una regla de 1-10 días y una fase lútea de 9-18 días."
-    }
+    },
+    "howto": [
+      "Selecciona el primer día de tu última regla.",
+      "Introduce la duración habitual de tu ciclo y de tu regla. Cambia la fase lútea solo si conoces la tuya.",
+      "Consulta tu ventana fértil, el día de ovulación y tu próxima regla, marcados en el calendario.",
+      "Mira los próximos 12 ciclos. Es solo una estimación, no un consejo médico ni un método anticonceptivo."
+    ]
   },
   "one-rep-max-calculator": {
     "name": "Calculadora de 1RM",

@@ -1,0 +1,57 @@
+{
+  "tailwind-shade-generator": {
+    "name": "Tailwind 色阶生成器",
+    "desc": "将一种颜色转换为基于 OKLCH 构建的完整 Tailwind 50 至 950 色阶,支持对比度检查,并提供适用于 Tailwind v3 和 v4 的代码。",
+    "t": {
+      "color": "你的颜色",
+      "eyedropper": "从屏幕上取色",
+      "random": "随机颜色",
+      "name": "颜色名称",
+      "pin": "将我的颜色固定在",
+      "pinAuto": "自动({n})",
+      "hueShift": "两端色相偏移",
+      "chroma": "饱和度",
+      "moreHint": "色相偏移会让浅色向一个方向、深色向另一个方向偏移,就像 Tailwind 自带的调色板一样。饱和度会缩放除你的颜色之外的每一级。",
+      "invalid": "请输入颜色,例如 #2563eb、rgb(37 99 235) 或 oklch(55% 0.2 260)。",
+      "summary": "你的颜色位于 {step}。最接近的 Tailwind 颜色:{family}。点击色阶即可复制其十六进制值。",
+      "scale": "色阶",
+      "copyStep": "复制色阶 {step},{hex}",
+      "onWhite": "与白色文字的对比度",
+      "onBlack": "与黑色文字的对比度",
+      "contrastHint": "W 和 B 分别是与白色和黑色文字的对比度。普通文字达到 4.5 或以上即符合 WCAG AA 标准。",
+      "clipped": "部分色阶在屏幕(sRGB)上过于鲜艳,已降低其饱和度以适配。",
+      "preview": "预览",
+      "sampleButton": "开始使用",
+      "sampleSecondary": "了解更多",
+      "sampleBadge": "新",
+      "sampleAlertTitle": "请注意。",
+      "sampleAlert": "你的更改已保存。",
+      "sampleDark": "深色区块,包含一个",
+      "sampleLink": "链接"
+    }
+  },
+  "color-mixer": {
+    "name": "颜色混合器",
+    "desc": "在 OKLab、OKLCH 或 sRGB 中按任意比例混合两种或多种颜色,查看中间渐变步骤,并复制 HEX、RGB、OKLCH 或 CSS color-mix()。",
+    "t": {
+      "space": "混合色彩空间",
+      "spaceHint": "OKLab 的混合效果最自然。sRGB 与旧版设计工具一致,但中间色可能显得浑浊。",
+      "colorN": "颜色 {n}",
+      "eyedropper": "从屏幕上取色",
+      "amount": "比例",
+      "amountOf": "颜色 {n} 的比例",
+      "removeN": "移除颜色 {n}",
+      "add": "添加颜色",
+      "equal": "等比例",
+      "result": "混合结果",
+      "cssHint": "在现代浏览器中,这行 CSS 使用 color-mix() 可得到相同的颜色。",
+      "allZero": "请至少让一种颜色的比例大于零。",
+      "stepsTitle": "中间步骤",
+      "stepsHint": "按顺序均匀过渡你的各个颜色。点击某一步即可复制。",
+      "steps": "步数",
+      "copyAll": "全部复制",
+      "copyGradient": "复制 CSS 渐变",
+      "copyHex": "复制 {hex}"
+    }
+  }
+}

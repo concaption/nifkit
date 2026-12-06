@@ -4,7 +4,7 @@ import { Play } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
-import { Check, Controls, ErrorText, FileResult, MoreOptions, Segmented, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, Controls, ErrorText, FileResult, MoreOptions, Presets, Segmented, fmt, formatBytes, usePresets, type ToolProps } from "./kit";
 import { canEncode, closeBitmap, dims, encode, makeCanvas, maxPixels, openBitmap, outName, sampleSmall } from "./_image-3/img";
 import { BeforeAfter, ImageDrop, ProgressBar, Stage, useObjectUrl } from "./_image-3/ui";
 import type { UpscaleIn, UpscaleOut } from "./_image-3/upscale.worker";
@@ -41,6 +41,14 @@ export default function ImageUpscaler({ t, c }: ToolProps) {
   const worker = useRef<Worker | null>(null);
   const jobId = useRef(0);
   const runStart = useRef<{ at: number; from: number } | null>(null);
+  const presets = usePresets(
+    [
+      { id: "photo", label: t.pPhoto, hint: t.pPhotoHint, values: { mode: "ai", scale: "4", x4: "x4real" } },
+      { id: "jpeg", label: t.pJpeg, hint: t.pJpegHint, values: { mode: "ai", scale: "4", x4: "x4jpeg" } },
+      { id: "quick", label: t.pQuick, hint: t.pQuickHint, values: { mode: "lanczos", scale: "2" } },
+    ],
+    { mode: [mode, setMode], scale: [scale, setScale], x4: [x4, setX4] },
+  );
 
   useEffect(() => {
     canEncode("image/webp").then(setWebp);
@@ -149,6 +157,7 @@ export default function ImageUpscaler({ t, c }: ToolProps) {
   return (
     <div className="space-y-4">
       <Controls>
+        <Presets ctl={presets} c={c} className="basis-full" />
         <Segmented
           label={t.method}
           showLabel

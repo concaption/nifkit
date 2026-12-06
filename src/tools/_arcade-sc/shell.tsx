@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObjec
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Pause, Play, RotateCcw } from "@/components/icons";
-import { Stat, Stats } from "../kit";
+import { ScoreStrip } from "../kit";
 
 export type Status = "ready" | "playing" | "paused" | "over";
 
@@ -236,15 +236,11 @@ export function statusOverlay(ctx: CanvasRenderingContext2D, w: number, h: numbe
   else overlay(ctx, w, h, pal, extra?.title ?? t.gameOver, extra?.sub ?? t.pressRestart);
 }
 
-/** Start / pause / restart buttons and the score cards. */
+/** Compact score strip plus start / pause / restart buttons, on one row from sm up. */
 export function GameBar({ t, status, onStart, onPause, onRestart, stats, children }: { t: Record<string, string>; status: Status; onStart: () => void; onPause: () => void; onRestart: () => void; stats: { label: string; value: ReactNode }[]; children?: ReactNode }) {
   return (
-    <div className="space-y-3">
-      <Stats className="grid-cols-3 sm:grid-cols-3 lg:grid-cols-3">
-        {stats.map((s) => (
-          <Stat key={s.label} label={s.label} value={s.value} />
-        ))}
-      </Stats>
+    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+      <ScoreStrip items={stats.map((s) => [s.label, s.value])} className="sm:min-w-0 sm:max-w-md sm:flex-1" />
       <div className="flex flex-wrap items-center gap-2">
         {status === "ready" || status === "over" ? (
           <Button onClick={onStart} size="sm">

@@ -1,0 +1,519 @@
+{
+  "json-to-zod": {
+    "name": "JSON ನಿಂದ Zod ಸ್ಕೀಮಾ",
+    "desc": "ಮಾದರಿ JSON ನಿಂದ Zod ಮೌಲ್ಯೀಕರಣ ಸ್ಕೀಮಾವನ್ನು ರಚಿಸಿ, ನೆಸ್ಟೆಡ್ ಆಬ್ಜೆಕ್ಟ್‌ಗಳು, ಐಚ್ಛಿಕ ಫೀಲ್ಡ್‌ಗಳು ಮತ್ತು ಸ್ಟ್ರಿಂಗ್ ಫಾರ್ಮ್ಯಾಟ್‌ಗಳೊಂದಿಗೆ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "rootName": "ರೂಟ್ ಹೆಸರು",
+      "invalidJson": "ಇದು ಮಾನ್ಯವಾದ JSON ಅಲ್ಲ: {detail}",
+      "allRequired": "ಪ್ರತಿ ಫೀಲ್ಡ್ ಅನ್ನು ಕಡ್ಡಾಯವೆಂದು ಪರಿಗಣಿಸಿ",
+      "suffix": "ಸ್ಕೀಮಾ ಹೆಸರಿನ ಅಂತ್ಯಪ್ರತ್ಯಯ",
+      "version": "Zod ಆವೃತ್ತಿ",
+      "types": "ಊಹಿಸಿದ ಟೈಪ್‌ಗಳನ್ನು ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡಿ",
+      "formats": "ಫಾರ್ಮ್ಯಾಟ್‌ಗಳನ್ನು ಪತ್ತೆಹಚ್ಚಿ (ಇಮೇಲ್, URL, ದಿನಾಂಕ, UUID)",
+      "strict": "ಕಟ್ಟುನಿಟ್ಟಾದ ಆಬ್ಜೆಕ್ಟ್‌ಗಳು (ಅಪರಿಚಿತ ಕೀಗಳನ್ನು ತಿರಸ್ಕರಿಸಿ)",
+      "nullish": "ಕಾಣೆಯಾದ ಅಥವಾ null ಗಾಗಿ .nullish() ಬಳಸಿ"
+    }
+  },
+  "json-to-java": {
+    "name": "JSON ನಿಂದ Java ಕ್ಲಾಸ್‌ಗಳು",
+    "desc": "ಮಾದರಿ JSON ಅನ್ನು Java POJO, Lombok ಕ್ಲಾಸ್‌ಗಳು ಅಥವಾ Jackson ಅಥವಾ Gson ಅನೋಟೇಶನ್‌ಗಳೊಂದಿಗೆ ರೆಕಾರ್ಡ್‌ಗಳಾಗಿ ಪರಿವರ್ತಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "rootName": "ರೂಟ್ ಹೆಸರು",
+      "invalidJson": "ಇದು ಮಾನ್ಯವಾದ JSON ಅಲ್ಲ: {detail}",
+      "allRequired": "ಪ್ರತಿ ಫೀಲ್ಡ್ ಅನ್ನು ಕಡ್ಡಾಯವೆಂದು ಪರಿಗಣಿಸಿ",
+      "pkg": "ಪ್ಯಾಕೇಜ್",
+      "style": "ಕ್ಲಾಸ್ ಶೈಲಿ",
+      "stylePlain": "ಗೆಟ್ಟರ್‌ಗಳು ಮತ್ತು ಸೆಟ್ಟರ್‌ಗಳು",
+      "annotations": "ಅನೋಟೇಶನ್‌ಗಳು",
+      "none": "ಯಾವುದೂ ಇಲ್ಲ",
+      "nested": "ನೆಸ್ಟೆಡ್ ಸ್ಟ್ಯಾಟಿಕ್ ಕ್ಲಾಸ್‌ಗಳು (ಒಂದು ಫೈಲ್)",
+      "primitives": "ಪ್ರಿಮಿಟಿವ್‌ಗಳನ್ನು ಬಳಸಿ (int, boolean)",
+      "dates": "ದಿನಾಂಕ ಸ್ಟ್ರಿಂಗ್‌ಗಳಿಗೆ java.time ಬಳಸಿ"
+    }
+  },
+  "json-to-python": {
+    "name": "JSON ನಿಂದ Python ಕ್ಲಾಸ್‌ಗಳು",
+    "desc": "ಮಾದರಿ JSON ನಿಂದ Python dataclasses ಅಥವಾ TypedDicts ರಚಿಸಿ, ನಿಮ್ಮ Python ಆವೃತ್ತಿಗೆ ಟೈಪ್ ಹಿಂಟ್‌ಗಳೊಂದಿಗೆ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "rootName": "ರೂಟ್ ಹೆಸರು",
+      "invalidJson": "ಇದು ಮಾನ್ಯವಾದ JSON ಅಲ್ಲ: {detail}",
+      "allRequired": "ಪ್ರತಿ ಫೀಲ್ಡ್ ಅನ್ನು ಕಡ್ಡಾಯವೆಂದು ಪರಿಗಣಿಸಿ",
+      "style": "ಶೈಲಿ",
+      "version": "Python ಆವೃತ್ತಿ",
+      "fromDict": "from_dict ಮತ್ತು to_dict ಸೇರಿಸಿ",
+      "dates": "ದಿನಾಂಕ ಸ್ಟ್ರಿಂಗ್‌ಗಳಿಗೆ datetime ಬಳಸಿ",
+      "frozen": "ಫ್ರೋಜನ್ (ಬದಲಾಯಿಸಲಾಗದ)",
+      "slots": "slots ಬಳಸಿ"
+    }
+  },
+  "json-to-pydantic": {
+    "name": "JSON ನಿಂದ Pydantic ಮಾದರಿಗಳು",
+    "desc": "ಮಾದರಿ JSON ನಿಂದ Pydantic v2 ಮಾದರಿಗಳನ್ನು ರಚಿಸಿ, ಫೀಲ್ಡ್ ಅಲಿಯಾಸ್‌ಗಳು, ಐಚ್ಛಿಕ ಫೀಲ್ಡ್‌ಗಳು ಮತ್ತು ನೆಸ್ಟೆಡ್ ಮಾದರಿಗಳೊಂದಿಗೆ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "rootName": "ರೂಟ್ ಹೆಸರು",
+      "invalidJson": "ಇದು ಮಾನ್ಯವಾದ JSON ಅಲ್ಲ: {detail}",
+      "allRequired": "ಪ್ರತಿ ಫೀಲ್ಡ್ ಅನ್ನು ಕಡ್ಡಾಯವೆಂದು ಪರಿಗಣಿಸಿ",
+      "version": "Python ಆವೃತ್ತಿ",
+      "dates": "ದಿನಾಂಕ ಸ್ಟ್ರಿಂಗ್‌ಗಳಿಗೆ datetime ಬಳಸಿ",
+      "emailStr": "ಇಮೇಲ್‌ಗಳಿಗೆ EmailStr ಬಳಸಿ",
+      "optionalDefault": "ಐಚ್ಛಿಕ ಫೀಲ್ಡ್‌ಗಳ ಡೀಫಾಲ್ಟ್ None ಆಗಿರಲಿ",
+      "frozen": "ಫ್ರೋಜನ್ ಮಾದರಿಗಳು",
+      "forbidExtra": "ಹೆಚ್ಚುವರಿ ಫೀಲ್ಡ್‌ಗಳನ್ನು ನಿಷೇಧಿಸಿ"
+    }
+  },
+  "json-to-go": {
+    "name": "JSON ನಿಂದ Go ಸ್ಟ್ರಕ್ಟ್",
+    "desc": "ಮಾದರಿ JSON ಅನ್ನು json ಟ್ಯಾಗ್‌ಗಳು, omitempty ಮತ್ತು ಸರಿಯಾದ Go ಹೆಸರಿಸುವಿಕೆಯೊಂದಿಗೆ Go ಸ್ಟ್ರಕ್ಟ್‌ಗಳಾಗಿ ಪರಿವರ್ತಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "rootName": "ರೂಟ್ ಹೆಸರು",
+      "invalidJson": "ಇದು ಮಾನ್ಯವಾದ JSON ಅಲ್ಲ: {detail}",
+      "allRequired": "ಪ್ರತಿ ಫೀಲ್ಡ್ ಅನ್ನು ಕಡ್ಡಾಯವೆಂದು ಪರಿಗಣಿಸಿ",
+      "pkg": "ಪ್ಯಾಕೇಜ್",
+      "omitempty": "ಐಚ್ಛಿಕ ಫೀಲ್ಡ್‌ಗಳಿಗೆ omitempty ಸೇರಿಸಿ",
+      "pointers": "ಐಚ್ಛಿಕ ಫೀಲ್ಡ್‌ಗಳಿಗೆ ಪಾಯಿಂಟರ್‌ಗಳು",
+      "inline": "ನೆಸ್ಟೆಡ್ ಸ್ಟ್ರಕ್ಟ್‌ಗಳನ್ನು ಇನ್‌ಲೈನ್ ಮಾಡಿ",
+      "time": "ದಿನಾಂಕ ಸ್ಟ್ರಿಂಗ್‌ಗಳಿಗೆ time.Time ಬಳಸಿ",
+      "anyKeyword": "interface{} ಬದಲು any ಬಳಸಿ",
+      "int64": "ಪೂರ್ಣಾಂಕಗಳಿಗೆ int64 ಬಳಸಿ"
+    }
+  },
+  "json-to-csharp": {
+    "name": "JSON ನಿಂದ C# ಕ್ಲಾಸ್‌ಗಳು",
+    "desc": "ಮಾದರಿ JSON ನಿಂದ C# ಕ್ಲಾಸ್‌ಗಳು ಅಥವಾ ರೆಕಾರ್ಡ್‌ಗಳನ್ನು ರಚಿಸಿ, System.Text.Json ಅಥವಾ Newtonsoft ಅಟ್ರಿಬ್ಯೂಟ್‌ಗಳೊಂದಿಗೆ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "rootName": "ರೂಟ್ ಹೆಸರು",
+      "invalidJson": "ಇದು ಮಾನ್ಯವಾದ JSON ಅಲ್ಲ: {detail}",
+      "allRequired": "ಪ್ರತಿ ಫೀಲ್ಡ್ ಅನ್ನು ಕಡ್ಡಾಯವೆಂದು ಪರಿಗಣಿಸಿ",
+      "namespace": "ನೇಮ್‌ಸ್ಪೇಸ್",
+      "kind": "ಟೈಪ್",
+      "serializer": "ಸೀರಿಯಲೈಜರ್",
+      "none": "ಯಾವುದೂ ಇಲ್ಲ",
+      "attrAlways": "ಯಾವಾಗಲೂ ಹೆಸರಿನ ಅಟ್ರಿಬ್ಯೂಟ್‌ಗಳನ್ನು ಸೇರಿಸಿ",
+      "nullable": "Nullable ರೆಫರೆನ್ಸ್ ಟೈಪ್‌ಗಳು",
+      "required": "ಕಡ್ಡಾಯ ಸದಸ್ಯರನ್ನು ಗುರುತಿಸಿ",
+      "init": "Init-only ಸೆಟ್ಟರ್‌ಗಳು",
+      "dates": "ದಿನಾಂಕ ಸ್ಟ್ರಿಂಗ್‌ಗಳಿಗೆ DateTime ಬಳಸಿ"
+    }
+  },
+  "json-to-kotlin": {
+    "name": "JSON ನಿಂದ Kotlin ಡೇಟಾ ಕ್ಲಾಸ್‌ಗಳು",
+    "desc": "kotlinx.serialization, Moshi, Gson ಅಥವಾ Jackson ಗಾಗಿ ಮಾದರಿ JSON ನಿಂದ Kotlin ಡೇಟಾ ಕ್ಲಾಸ್‌ಗಳನ್ನು ರಚಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "rootName": "ರೂಟ್ ಹೆಸರು",
+      "invalidJson": "ಇದು ಮಾನ್ಯವಾದ JSON ಅಲ್ಲ: {detail}",
+      "allRequired": "ಪ್ರತಿ ಫೀಲ್ಡ್ ಅನ್ನು ಕಡ್ಡಾಯವೆಂದು ಪರಿಗಣಿಸಿ",
+      "pkg": "ಪ್ಯಾಕೇಜ್",
+      "lib": "ಲೈಬ್ರರಿ",
+      "none": "ಯಾವುದೂ ಇಲ್ಲ",
+      "mutable": "ಬದಲಾಯಿಸಬಹುದಾದ ಪ್ರಾಪರ್ಟಿಗಳು (var)",
+      "defaults": "ಐಚ್ಛಿಕ ಫೀಲ್ಡ್‌ಗಳಿಗೆ ಡೀಫಾಲ್ಟ್ ಮೌಲ್ಯಗಳು",
+      "annotateAll": "ಪ್ರತಿ ಪ್ರಾಪರ್ಟಿಗೆ ಅನೋಟೇಶನ್ ಹಾಕಿ"
+    }
+  },
+  "json-to-swift": {
+    "name": "JSON ನಿಂದ Swift Codable",
+    "desc": "ಮಾದರಿ JSON ನಿಂದ Swift Codable ಸ್ಟ್ರಕ್ಟ್‌ಗಳನ್ನು ರಚಿಸಿ, ಹೆಸರುಗಳು ಭಿನ್ನವಾಗಿರುವಲ್ಲಿ ಮಾತ್ರ CodingKeys ಜೊತೆಗೆ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "rootName": "ರೂಟ್ ಹೆಸರು",
+      "invalidJson": "ಇದು ಮಾನ್ಯವಾದ JSON ಅಲ್ಲ: {detail}",
+      "allRequired": "ಪ್ರತಿ ಫೀಲ್ಡ್ ಅನ್ನು ಕಡ್ಡಾಯವೆಂದು ಪರಿಗಣಿಸಿ",
+      "protocol": "ಪ್ರೋಟೋಕಾಲ್",
+      "mutable": "ಬದಲಾಯಿಸಬಹುದಾದ ಪ್ರಾಪರ್ಟಿಗಳು (var)",
+      "alwaysKeys": "ಯಾವಾಗಲೂ CodingKeys ಬರೆಯಿರಿ",
+      "types": "Date ಮತ್ತು URL ಟೈಪ್‌ಗಳನ್ನು ಬಳಸಿ",
+      "hashable": "Hashable",
+      "pub": "ಸಾರ್ವಜನಿಕ ಟೈಪ್‌ಗಳು"
+    }
+  },
+  "json-to-rust": {
+    "name": "JSON ನಿಂದ Rust ಸ್ಟ್ರಕ್ಟ್‌ಗಳು",
+    "desc": "ಮಾದರಿ JSON ನಿಂದ serde derive ಗಳೊಂದಿಗೆ Rust ಸ್ಟ್ರಕ್ಟ್‌ಗಳನ್ನು ರಚಿಸಿ, Option ಫೀಲ್ಡ್‌ಗಳು ಮತ್ತು ರೀನೇಮ್‌ಗಳು ಸೇರಿದಂತೆ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "rootName": "ರೂಟ್ ಹೆಸರು",
+      "invalidJson": "ಇದು ಮಾನ್ಯವಾದ JSON ಅಲ್ಲ: {detail}",
+      "allRequired": "ಪ್ರತಿ ಫೀಲ್ಡ್ ಅನ್ನು ಕಡ್ಡಾಯವೆಂದು ಪರಿಗಣಿಸಿ",
+      "pub": "ಸಾರ್ವಜನಿಕ ಫೀಲ್ಡ್‌ಗಳು",
+      "skipNone": "ಸೀರಿಯಲೈಜ್ ಮಾಡುವಾಗ None ಬಿಟ್ಟುಬಿಡಿ",
+      "renameAll": "ಸಾಧ್ಯವಾದರೆ rename_all ಬಳಸಿ",
+      "chrono": "ದಿನಾಂಕ ಸ್ಟ್ರಿಂಗ್‌ಗಳಿಗೆ chrono ಬಳಸಿ",
+      "i32": "ಸಣ್ಣ ಪೂರ್ಣಾಂಕಗಳಿಗೆ i32 ಬಳಸಿ"
+    }
+  },
+  "json-to-dart": {
+    "name": "JSON ನಿಂದ Dart ಕ್ಲಾಸ್‌ಗಳು",
+    "desc": "ಮಾದರಿ JSON ನಿಂದ Dart ಮಾಡೆಲ್ ಕ್ಲಾಸ್‌ಗಳನ್ನು ರಚಿಸಿ, fromJson ಮತ್ತು toJson ಅಥವಾ json_serializable ಜೊತೆಗೆ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "rootName": "ರೂಟ್ ಹೆಸರು",
+      "invalidJson": "ಇದು ಮಾನ್ಯವಾದ JSON ಅಲ್ಲ: {detail}",
+      "allRequired": "ಪ್ರತಿ ಫೀಲ್ಡ್ ಅನ್ನು ಕಡ್ಡಾಯವೆಂದು ಪರಿಗಣಿಸಿ",
+      "style": "ಶೈಲಿ",
+      "styleManual": "ಕೈಯಾರೆ ಬರೆದ fromJson",
+      "copyWith": "copyWith ಸೇರಿಸಿ",
+      "dates": "ದಿನಾಂಕ ಸ್ಟ್ರಿಂಗ್‌ಗಳಿಗೆ DateTime ಬಳಸಿ",
+      "requiredNamed": "ಕಡ್ಡಾಯ ಹೆಸರಿನ ಪ್ಯಾರಾಮೀಟರ್‌ಗಳು",
+      "toStringEq": "toString, == ಮತ್ತು hashCode ಸೇರಿಸಿ"
+    }
+  },
+  "json-to-php": {
+    "name": "JSON ನಿಂದ PHP ಕ್ಲಾಸ್‌ಗಳು",
+    "desc": "ಮಾದರಿ JSON ನಿಂದ ಟೈಪ್ ಮಾಡಿದ PHP 8 ಕ್ಲಾಸ್‌ಗಳನ್ನು ರಚಿಸಿ, ಕನ್ಸ್ಟ್ರಕ್ಟರ್ ಪ್ರಮೋಷನ್ ಮತ್ತು fromArray ಹೆಲ್ಪರ್‌ಗಳೊಂದಿಗೆ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "rootName": "ರೂಟ್ ಹೆಸರು",
+      "invalidJson": "ಇದು ಮಾನ್ಯವಾದ JSON ಅಲ್ಲ: {detail}",
+      "allRequired": "ಪ್ರತಿ ಫೀಲ್ಡ್ ಅನ್ನು ಕಡ್ಡಾಯವೆಂದು ಪರಿಗಣಿಸಿ",
+      "namespace": "ನೇಮ್‌ಸ್ಪೇಸ್",
+      "propCase": "ಪ್ರಾಪರ್ಟಿ ಹೆಸರುಗಳು",
+      "keepKeys": "JSON ಕೀಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳಿ",
+      "readonly": "Readonly ಪ್ರಾಪರ್ಟಿಗಳು",
+      "final": "Final ಕ್ಲಾಸ್‌ಗಳು",
+      "fromArray": "fromArray ಸೇರಿಸಿ",
+      "jsonSerializable": "JsonSerializable ಅಳವಡಿಸಿ",
+      "strictTypes": "declare(strict_types=1)",
+      "dates": "ದಿನಾಂಕ ಸ್ಟ್ರಿಂಗ್‌ಗಳಿಗೆ DateTimeImmutable ಬಳಸಿ"
+    }
+  },
+  "fetch-to-curl": {
+    "name": "Fetch ನಿಂದ cURL",
+    "desc": "JavaScript fetch() ಕರೆಗಳನ್ನು Bash, cmd.exe ಅಥವಾ PowerShell ಗಾಗಿ curl ಕಮಾಂಡ್‌ಗಳಾಗಿ ಪರಿವರ್ತಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "inputLabel": "JavaScript",
+      "shell": "ಶೆಲ್",
+      "multiline": "ಪ್ರತಿ ಸಾಲಿಗೆ ಒಂದು ಆಯ್ಕೆ",
+      "longFlags": "ಉದ್ದ ಆಯ್ಕೆ ಹೆಸರುಗಳು",
+      "location": "ರೀಡೈರೆಕ್ಟ್‌ಗಳನ್ನು ಅನುಸರಿಸಿ (-L)",
+      "compressed": "ಸಂಕುಚಿತ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ವಿನಂತಿಸಿ",
+      "silent": "ಮೌನ (-sS)",
+      "noFetch": "fetch( ಕರೆ ಕಂಡುಬಂದಿಲ್ಲ. fetch(url, options) ಕರೆಯುವ ಕೋಡ್ ಅನ್ನು ಅಂಟಿಸಿ.",
+      "call": "ಕರೆ {n}",
+      "psNote": "curl.exe ಬಳಸುತ್ತದೆ, ಹೀಗಾಗಿ PowerShell ತನ್ನದೇ curl ಅಲಿಯಾಸ್ ಅನ್ನು ಚಲಾಯಿಸುವುದಿಲ್ಲ. Windows PowerShell 5.1 ನಲ್ಲಿ ಆರ್ಗ್ಯುಮೆಂಟ್‌ಗಳೊಳಗಿನ ಡಬಲ್ ಕೋಟ್‌ಗಳು ತೆಗೆದುಹೋಗಬಹುದು; PowerShell 7.3 ಮತ್ತು ನಂತರದ ಆವೃತ್ತಿಗಳು ಅವುಗಳನ್ನು ಬರೆದಂತೆಯೇ ರವಾನಿಸುತ್ತವೆ.",
+      "note_unresolved": "{detail} ಅನ್ನು ರನ್ ಟೈಮ್‌ನಲ್ಲಿ ಲೆಕ್ಕಹಾಕಲಾಗುತ್ತದೆ ಮತ್ತು ಪ್ಲೇಸ್‌ಹೋಲ್ಡರ್ ಆಗಿ ಬಿಡಲಾಗಿದೆ. ಚಲಾಯಿಸುವ ಮೊದಲು ಅದನ್ನು ಬದಲಾಯಿಸಿ.",
+      "note_template": "ಟೆಂಪ್ಲೇಟ್ ಎಕ್ಸ್‌ಪ್ರೆಶನ್ {detail} ಅನ್ನು ಪರಿಹರಿಸಲಾಗಲಿಲ್ಲ ಮತ್ತು ಬರೆದಂತೆಯೇ ಬಿಡಲಾಗಿದೆ.",
+      "note_credentials": "credentials: \"{detail}\" ಬ್ರೌಸರ್‌ನ ಕುಕೀಗಳನ್ನು ಕಳುಹಿಸುತ್ತದೆ. -b ಪ್ಲೇಸ್‌ಹೋಲ್ಡರ್ ಅನ್ನು ನಿಮ್ಮ ನಿಜವಾದ ಕುಕೀಗಳಿಂದ ಬದಲಾಯಿಸಿ.",
+      "note_formFile": "ಫಾರ್ಮ್ ಫೀಲ್ಡ್ {detail} ಫೈಲ್ ಹೊಂದಿದೆ: @ ಪಾತ್ ಅನ್ನು ಡಿಸ್ಕ್‌ನಲ್ಲಿರುವ ಫೈಲ್‌ಗೆ ಸೂಚಿಸಿ.",
+      "note_bodyUnknown": "ಬಾಡಿಯನ್ನು ({detail}) ಕೋಡ್‌ನಿಂದ ಓದಲಾಗಲಿಲ್ಲ. ಕಮಾಂಡ್‌ನಲ್ಲಿರುವ ಡೇಟಾವನ್ನು ಪರಿಶೀಲಿಸಿ.",
+      "note_parse": "ಈ ಕರೆಯನ್ನು ಓದಲಾಗಲಿಲ್ಲ: {detail}",
+      "note_spread": "{detail} ಕೋಡ್‌ನಲ್ಲಿ ಇಲ್ಲದ ಮೌಲ್ಯದಿಂದ ಸ್ಪ್ರೆಡ್ ಆಗಿದೆ. ಆ ಹೆಡರ್‌ಗಳನ್ನು ಕೈಯಾರೆ ಸೇರಿಸಿ.",
+      "note_mode": "mode: \"no-cors\" ಬ್ರೌಸರ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ; curl ವಿನಂತಿಯನ್ನು ಸಾಮಾನ್ಯವಾಗಿ ಕಳುಹಿಸುತ್ತದೆ."
+    }
+  },
+  "sql-to-jpa": {
+    "name": "SQL ನಿಂದ JPA ಎಂಟಿಟಿಗಳು",
+    "desc": "CREATE TABLE ಸ್ಟೇಟ್‌ಮೆಂಟ್‌ಗಳನ್ನು ids, ಕಾಲಮ್‌ಗಳು ಮತ್ತು ಸಂಬಂಧಗಳೊಂದಿಗೆ JPA ಎಂಟಿಟಿ ಕ್ಲಾಸ್‌ಗಳಾಗಿ ಪರಿವರ್ತಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "invalidSql": "SQL ಅನ್ನು ಓದಲಾಗಲಿಲ್ಲ: {detail}",
+      "noTables": "CREATE TABLE ಸ್ಟೇಟ್‌ಮೆಂಟ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ಒಂದು ಅಥವಾ ಹೆಚ್ಚು CREATE TABLE ಸ್ಟೇಟ್‌ಮೆಂಟ್‌ಗಳನ್ನು ಅಂಟಿಸಿ.",
+      "singular": "ಏಕವಚನ ಹೆಸರುಗಳು (users ನಿಂದ User)",
+      "pkg": "ಪ್ಯಾಕೇಜ್",
+      "ns": "Persistence API",
+      "dates": "ದಿನಾಂಕ ಟೈಪ್‌ಗಳು",
+      "relations": "ಫಾರಿನ್ ಕೀಗಳನ್ನು ಸಂಬಂಧಗಳಾಗಿ ಮ್ಯಾಪ್ ಮಾಡಿ"
+    }
+  },
+  "sql-to-prisma": {
+    "name": "SQL ನಿಂದ Prisma ಸ್ಕೀಮಾ",
+    "desc": "CREATE TABLE ಸ್ಟೇಟ್‌ಮೆಂಟ್‌ಗಳನ್ನು ಮಾಡೆಲ್‌ಗಳು, ಸಂಬಂಧಗಳು ಮತ್ತು enum ಗಳೊಂದಿಗೆ Prisma ಸ್ಕೀಮಾ ಆಗಿ ಪರಿವರ್ತಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "invalidSql": "SQL ಅನ್ನು ಓದಲಾಗಲಿಲ್ಲ: {detail}",
+      "noTables": "CREATE TABLE ಸ್ಟೇಟ್‌ಮೆಂಟ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ಒಂದು ಅಥವಾ ಹೆಚ್ಚು CREATE TABLE ಸ್ಟೇಟ್‌ಮೆಂಟ್‌ಗಳನ್ನು ಅಂಟಿಸಿ.",
+      "singular": "ಏಕವಚನ ಹೆಸರುಗಳು (users ನಿಂದ User)",
+      "provider": "ಡೇಟಾಬೇಸ್",
+      "camelFields": "camelCase ಫೀಲ್ಡ್‌ಗಳು (@map ಜೊತೆಗೆ)",
+      "nativeTypes": "ಸ್ಥಳೀಯ ಡೇಟಾಬೇಸ್ ಟೈಪ್‌ಗಳು (@db)",
+      "relations": "ಸಂಬಂಧಗಳನ್ನು ರಚಿಸಿ"
+    }
+  },
+  "sql-to-sqlalchemy": {
+    "name": "SQL ನಿಂದ SQLAlchemy ಮಾದರಿಗಳು",
+    "desc": "CREATE TABLE ಸ್ಟೇಟ್‌ಮೆಂಟ್‌ಗಳಿಂದ SQLAlchemy ORM ಮಾದರಿಗಳನ್ನು 2.0 ಟೈಪ್ಡ್ ಶೈಲಿಯಲ್ಲಿ ಅಥವಾ ಕ್ಲಾಸಿಕ್ ಶೈಲಿಯಲ್ಲಿ ರಚಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "invalidSql": "SQL ಅನ್ನು ಓದಲಾಗಲಿಲ್ಲ: {detail}",
+      "noTables": "CREATE TABLE ಸ್ಟೇಟ್‌ಮೆಂಟ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ಒಂದು ಅಥವಾ ಹೆಚ್ಚು CREATE TABLE ಸ್ಟೇಟ್‌ಮೆಂಟ್‌ಗಳನ್ನು ಅಂಟಿಸಿ.",
+      "singular": "ಏಕವಚನ ಹೆಸರುಗಳು (users ನಿಂದ User)",
+      "style": "ಶೈಲಿ",
+      "style20": "2.0 (Mapped)",
+      "style14": "ಕ್ಲಾಸಿಕ್ (Column)",
+      "relationships": "relationship() ಸೇರಿಸಿ"
+    }
+  },
+  "sql-to-typescript": {
+    "name": "SQL ನಿಂದ TypeScript ಟೈಪ್‌ಗಳು",
+    "desc": "CREATE TABLE ಹೇಳಿಕೆಗಳಿಂದ TypeScript ಇಂಟರ್‌ಫೇಸ್‌ಗಳನ್ನು, ಇನ್‌ಸರ್ಟ್ ಟೈಪ್‌ಗಳು ಮತ್ತು ಎನಮ್ ಯೂನಿಯನ್‌ಗಳೊಂದಿಗೆ ರಚಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "invalidSql": "SQL ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {detail}",
+      "noTables": "ಯಾವುದೇ CREATE TABLE ಹೇಳಿಕೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ಒಂದು ಅಥವಾ ಹೆಚ್ಚು CREATE TABLE ಹೇಳಿಕೆಗಳನ್ನು ಅಂಟಿಸಿ.",
+      "singular": "ಏಕವಚನ ಹೆಸರುಗಳು (users ನಿಂದ User)",
+      "style": "ಘೋಷಣೆ",
+      "naming": "ಫೀಲ್ಡ್ ಹೆಸರುಗಳು",
+      "dates": "ದಿನಾಂಕ ಕಾಲಮ್‌ಗಳು",
+      "nullStyle": "ಖಾಲಿ ಇರಬಹುದಾದ ಕಾಲಮ್‌ಗಳು",
+      "insertTypes": "ಇನ್‌ಸರ್ಟ್ ಟೈಪ್‌ಗಳನ್ನು ಸೇರಿಸಿ",
+      "exported": "ಟೈಪ್‌ಗಳನ್ನು ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡಿ"
+    }
+  },
+  "sql-to-go-struct": {
+    "name": "SQL ನಿಂದ Go Struct",
+    "desc": "CREATE TABLE ಹೇಳಿಕೆಗಳನ್ನು db, json ಮತ್ತು GORM ಟ್ಯಾಗ್‌ಗಳೊಂದಿಗೆ Go struct ಗಳಾಗಿ ಪರಿವರ್ತಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "invalidSql": "SQL ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {detail}",
+      "noTables": "ಯಾವುದೇ CREATE TABLE ಹೇಳಿಕೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ಒಂದು ಅಥವಾ ಹೆಚ್ಚು CREATE TABLE ಹೇಳಿಕೆಗಳನ್ನು ಅಂಟಿಸಿ.",
+      "singular": "ಏಕವಚನ ಹೆಸರುಗಳು (users ನಿಂದ User)",
+      "pkg": "ಪ್ಯಾಕೇಜ್",
+      "nulls": "ಖಾಲಿ ಇರಬಹುದಾದ ಕಾಲಮ್‌ಗಳು",
+      "json": "json ಟ್ಯಾಗ್‌ಗಳನ್ನು ಸೇರಿಸಿ",
+      "jsonCase": "JSON ಕೀ ಕೇಸ್",
+      "gorm": "GORM ಟ್ಯಾಗ್‌ಗಳನ್ನು ಸೇರಿಸಿ"
+    }
+  },
+  "graphql-to-typescript": {
+    "name": "GraphQL ನಿಂದ TypeScript",
+    "desc": "GraphQL ಸ್ಕೀಮಾದಿಂದ TypeScript ಟೈಪ್‌ಗಳನ್ನು ರಚಿಸಿ: ಟೈಪ್‌ಗಳು, ಇನ್‌ಪುಟ್‌ಗಳು, ಎನಮ್‌ಗಳು, ಯೂನಿಯನ್‌ಗಳು ಮತ್ತು ಫೀಲ್ಡ್ ಆರ್ಗ್ಯುಮೆಂಟ್‌ಗಳು.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "loading": "GraphQL ಪಾರ್ಸರ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
+      "invalidSchema": "ಸ್ಕೀಮಾವನ್ನು ಪಾರ್ಸ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {detail}",
+      "enums": "ಎನಮ್‌ಗಳು",
+      "enumUnion": "ಸ್ಟ್ರಿಂಗ್ ಯೂನಿಯನ್",
+      "nullable": "ಖಾಲಿ ಇರಬಹುದಾದ ಫೀಲ್ಡ್‌ಗಳು",
+      "scalars": "ಕಸ್ಟಮ್ ಸ್ಕೇಲರ್‌ಗಳು (Name=type)",
+      "optionalNullable": "ಖಾಲಿ ಇರಬಹುದಾದ ಫೀಲ್ಡ್‌ಗಳು ಐಚ್ಛಿಕ (?)",
+      "args": "ಆರ್ಗ್ಯುಮೆಂಟ್ ಟೈಪ್‌ಗಳು",
+      "typename": "__typename ಸೇರಿಸಿ",
+      "readonly": "ಓದಲು ಮಾತ್ರ",
+      "exported": "ಟೈಪ್‌ಗಳನ್ನು ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡಿ"
+    }
+  },
+  "typescript-to-javascript": {
+    "name": "TypeScript ನಿಂದ JavaScript",
+    "desc": "TypeScript ಟೈಪ್‌ಗಳನ್ನು ತೆಗೆದು, TS ಅಥವಾ TSX ಅನ್ನು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಸಾದಾ JavaScript ಗೆ ಕಂಪೈಲ್ ಮಾಡಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "loading": "ಕಂಪೈಲರ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
+      "jsxPreserve": "JSX ಉಳಿಸಿ",
+      "jsxAutomatic": "React ಆಟೋಮ್ಯಾಟಿಕ್ ರನ್‌ಟೈಮ್",
+      "jsxClassic": "React.createElement",
+      "modules": "ಮಾಡ್ಯೂಲ್‌ಗಳು",
+      "format": "ಔಟ್‌ಪುಟ್ ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಿ (Prettier)",
+      "keepImports": "ಬಳಸದ ಇಂಪೋರ್ಟ್‌ಗಳನ್ನು ಉಳಿಸಿ"
+    }
+  },
+  "css-to-tailwind": {
+    "name": "CSS ನಿಂದ Tailwind",
+    "desc": "CSS ನಿಯಮಗಳನ್ನು Tailwind CSS ಯುಟಿಲಿಟಿ ಕ್ಲಾಸ್‌ಗಳಾಗಿ ಪರಿವರ್ತಿಸಿ, hover, ಮೀಡಿಯಾ ಕ್ವೆರಿಗಳು ಮತ್ತು ಇತರ ವೇರಿಯಂಟ್‌ಗಳೊಂದಿಗೆ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "output": "ಔಟ್‌ಪುಟ್",
+      "classList": "ಕ್ಲಾಸ್ ಪಟ್ಟಿಗಳು",
+      "rootSize": "ರೂಟ್ ಫಾಂಟ್ ಗಾತ್ರ",
+      "arbitrary": "ನಿಖರ ಹೊಂದಾಣಿಕೆ ಇಲ್ಲದಿದ್ದರೆ ಅನಿಯಂತ್ರಿತ ಮೌಲ್ಯಗಳು",
+      "nearest": "ಹತ್ತಿರದ ಬಣ್ಣಕ್ಕೆ ಹೊಂದಿಸಿ",
+      "unmatched": "{n} ಡಿಕ್ಲರೇಶನ್‌ಗಳಿಗೆ Tailwind ಹೊಂದಾಣಿಕೆ ಸಿಗಲಿಲ್ಲ:"
+    }
+  },
+  "tailwind-to-css": {
+    "name": "Tailwind ನಿಂದ CSS",
+    "desc": "Tailwind ಯುಟಿಲಿಟಿ ಕ್ಲಾಸ್‌ಗಳನ್ನು ಅವು ಉತ್ಪಾದಿಸುವ ಸಾದಾ CSS ಆಗಿ ಪರಿವರ್ತಿಸಿ, ವೇರಿಯಂಟ್‌ಗಳು ಮತ್ತು ಬ್ರೇಕ್‌ಪಾಯಿಂಟ್‌ಗಳು ಸೇರಿದಂತೆ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "inputLabel": "Tailwind ಕ್ಲಾಸ್‌ಗಳು ಅಥವಾ HTML",
+      "mode": "ಔಟ್‌ಪುಟ್",
+      "combined": "ಒಂದೇ ನಿಯಮ",
+      "perClass": "ಪ್ರತಿ ಕ್ಲಾಸ್‌ಗೆ ಒಂದು ನಿಯಮ",
+      "selector": "ಸೆಲೆಕ್ಟರ್",
+      "colors": "ಬಣ್ಣಗಳು",
+      "unknown": "{n} ಕ್ಲಾಸ್‌ಗಳು ಗುರುತಿಸಲಾಗಲಿಲ್ಲ:"
+    }
+  },
+  "css-to-js-object": {
+    "name": "CSS ನಿಂದ JS ಆಬ್ಜೆಕ್ಟ್",
+    "desc": "React ಅಥವಾ CSS-in-JS ಗಾಗಿ CSS ಅನ್ನು JavaScript ಸ್ಟೈಲ್ ಆಬ್ಜೆಕ್ಟ್‌ಗಳಾಗಿ ಪರಿವರ್ತಿಸಿ, ಮತ್ತು ಮತ್ತೆ ಹಿಂದಕ್ಕೂ ಪರಿವರ್ತಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "direction": "ದಿಕ್ಕು",
+      "cssToJs": "CSS ನಿಂದ JS",
+      "jsToCss": "JS ನಿಂದ CSS",
+      "jsObject": "JS ಆಬ್ಜೆಕ್ಟ್",
+      "format": "ಫಾರ್ಮ್ಯಾಟ್",
+      "jsLiteral": "JS ಆಬ್ಜೆಕ್ಟ್",
+      "quotes": "ಕೋಟ್‌ಗಳು",
+      "pxToNumber": "px ಮೌಲ್ಯಗಳನ್ನು ಸಂಖ್ಯೆಗಳಾಗಿ ಬರೆಯಿರಿ",
+      "nest": "ಪ್ಸೂಡೋ-ಕ್ಲಾಸ್‌ಗಳನ್ನು ನೆಸ್ಟ್ ಮಾಡಿ (&:hover)",
+      "selector": "ಒಂದೇ ಆಬ್ಜೆಕ್ಟ್‌ಗಾಗಿ ಸೆಲೆಕ್ಟರ್",
+      "addPx": "ಸಾದಾ ಸಂಖ್ಯೆಗಳಿಗೆ px ಸೇರಿಸಿ",
+      "notObject": "JavaScript ಆಬ್ಜೆಕ್ಟ್ ಲಿಟರಲ್ ಅನ್ನು ಅಂಟಿಸಿ, ಉದಾಹರಣೆಗೆ { color: \"red\", padding: 8 }."
+    }
+  },
+  "scss-to-css": {
+    "name": "SCSS ನಿಂದ CSS",
+    "desc": "ಅಧಿಕೃತ Dart Sass ಕಂಪೈಲರ್‌ನೊಂದಿಗೆ SCSS ಅಥವಾ ಇಂಡೆಂಟೆಡ್ Sass ಅನ್ನು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ CSS ಗೆ ಕಂಪೈಲ್ ಮಾಡಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "loading": "Sass ಕಂಪೈಲರ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ (ಕೆಲವು MB ಒಮ್ಮೆ ಮಾತ್ರ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತದೆ)...",
+      "noImports": "ಇತರ ಫೈಲ್‌ಗಳ ಇಂಪೋರ್ಟ್‌ಗಳನ್ನು ಇಲ್ಲಿ ಪರಿಹರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಬದಲಿಗೆ ಇಂಪೋರ್ಟ್ ಮಾಡಿದ ಕೋಡ್ ಅನ್ನು ಎಡಿಟರ್‌ನಲ್ಲಿ ಅಂಟಿಸಿ.",
+      "syntax": "ಸಿಂಟ್ಯಾಕ್ಸ್",
+      "indented": "ಇಂಡೆಂಟೆಡ್ (.sass)",
+      "style": "ಔಟ್‌ಪುಟ್",
+      "expanded": "ವಿಸ್ತೃತ",
+      "compressed": "ಮಿನಿಫೈ ಮಾಡಿದ",
+      "sourceMap": "ಇನ್‌ಲೈನ್ ಸೋರ್ಸ್ ಮ್ಯಾಪ್"
+    }
+  },
+  "less-to-css": {
+    "name": "LESS ನಿಂದ CSS",
+    "desc": "LESS ಸ್ಟೈಲ್‌ಶೀಟ್‌ಗಳನ್ನು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ CSS ಗೆ ಕಂಪೈಲ್ ಮಾಡಿ, ವೇರಿಯಬಲ್‌ಗಳು, ಮಿಕ್ಸಿನ್‌ಗಳು, ಗಾರ್ಡ್‌ಗಳು ಮತ್ತು ಫಂಕ್ಷನ್‌ಗಳೊಂದಿಗೆ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "loading": "LESS ಕಂಪೈಲರ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
+      "noImports": "ಇತರ ಫೈಲ್‌ಗಳ ಇಂಪೋರ್ಟ್‌ಗಳನ್ನು ಇಲ್ಲಿ ಪರಿಹರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಬದಲಿಗೆ ಇಂಪೋರ್ಟ್ ಮಾಡಿದ ಕೋಡ್ ಅನ್ನು ಎಡಿಟರ್‌ನಲ್ಲಿ ಅಂಟಿಸಿ.",
+      "output": "ಔಟ್‌ಪುಟ್",
+      "expanded": "ವಿಸ್ತೃತ",
+      "compressed": "ಮಿನಿಫೈ ಮಾಡಿದ",
+      "math": "ಗಣಿತ",
+      "mathParens": "ಆವರಣಗಳಲ್ಲಿ ಮಾತ್ರ ಭಾಗಾಕಾರ",
+      "mathAlways": "ಯಾವಾಗಲೂ ಲೆಕ್ಕಹಾಕಿ",
+      "strictUnits": "ಕಟ್ಟುನಿಟ್ಟಾದ ಯೂನಿಟ್‌ಗಳು"
+    }
+  },
+  "html-to-jsx": {
+    "name": "HTML ನಿಂದ JSX",
+    "desc": "HTML ಅನ್ನು React ಗಾಗಿ ಮಾನ್ಯ JSX ಆಗಿ ಪರಿವರ್ತಿಸಿ: className, ಸ್ಟೈಲ್ ಆಬ್ಜೆಕ್ಟ್‌ಗಳು, ಸ್ವಯಂ-ಮುಚ್ಚುವ ಟ್ಯಾಗ್‌ಗಳು ಮತ್ತು ಇನ್ನಷ್ಟು.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "empty": "ಪರಿವರ್ತಿಸಲು ಏನೂ ಇಲ್ಲ. ಸ್ವಲ್ಪ HTML ಅನ್ನು ಅಂಟಿಸಿ.",
+      "wrap": "ಔಟ್‌ಪುಟ್",
+      "wrapComponent": "React ಕಾಂಪೊನೆಂಟ್",
+      "wrapNone": "JSX ಮಾತ್ರ",
+      "componentName": "ಕಾಂಪೊನೆಂಟ್ ಹೆಸರು",
+      "indent": "ಇಂಡೆಂಟ್",
+      "spaces2": "2 ಸ್ಪೇಸ್‌ಗಳು",
+      "spaces4": "4 ಸ್ಪೇಸ್‌ಗಳು",
+      "tab": "ಟ್ಯಾಬ್",
+      "quotes": "ಕೋಟ್‌ಗಳು",
+      "doubleQuotes": "ಡಬಲ್",
+      "singleQuotes": "ಸಿಂಗಲ್",
+      "selfClose": "ಖಾಲಿ ಎಲಿಮೆಂಟ್‌ಗಳನ್ನು ಸ್ವಯಂ-ಮುಚ್ಚಿ",
+      "comments": "ಕಾಮೆಂಟ್‌ಗಳನ್ನು ಉಳಿಸಿ",
+      "pxNum": "px ಮೌಲ್ಯಗಳನ್ನು ಸಂಖ್ಯೆಗಳಾಗಿ ಬರೆಯಿರಿ"
+    }
+  },
+  "svg-to-jsx": {
+    "name": "SVG ನಿಂದ JSX",
+    "desc": "SVG ಮಾರ್ಕಪ್ ಅನ್ನು camelCase ಅಟ್ರಿಬ್ಯೂಟ್‌ಗಳು, ಪ್ರಾಪ್ಸ್ ಸ್ಪ್ರೆಡ್ ಮತ್ತು currentColor ಜೊತೆಗೆ React ಕಾಂಪೊನೆಂಟ್ ಆಗಿ ಪರಿವರ್ತಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "componentName": "ಕಾಂಪೊನೆಂಟ್ ಹೆಸರು",
+      "exportStyle": "ಎಕ್ಸ್‌ಪೋರ್ಟ್",
+      "spread": "<svg> ಮೇಲೆ ಪ್ರಾಪ್ಸ್ ಸ್ಪ್ರೆಡ್ ಮಾಡಿ",
+      "em": "ಗಾತ್ರ 1em (ಪಠ್ಯದೊಂದಿಗೆ ಬದಲಾಗುತ್ತದೆ)",
+      "currentColor": "currentColor ಬಳಸಿ",
+      "clean": "ಎಡಿಟರ್ ಮೆಟಾಡೇಟಾ ತೆಗೆದುಹಾಕಿ",
+      "preview": "ಪೂರ್ವವೀಕ್ಷಣೆ",
+      "noSvg": "<svg> ಎಲಿಮೆಂಟ್ ಕಂಡುಬಂದಿಲ್ಲ. SVG ಮಾರ್ಕಪ್ ಅನ್ನು ಅಂಟಿಸಿ."
+    }
+  },
+  "svg-to-react-native": {
+    "name": "SVG ನಿಂದ React Native",
+    "desc": "SVG ಮಾರ್ಕಪ್ ಅನ್ನು iOS ಮತ್ತು Android ಗೆ ಸಿದ್ಧವಾದ react-native-svg ಕಾಂಪೊನೆಂಟ್ ಆಗಿ ಪರಿವರ್ತಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "componentName": "ಕಾಂಪೊನೆಂಟ್ ಹೆಸರು",
+      "exportStyle": "ಎಕ್ಸ್‌ಪೋರ್ಟ್",
+      "spread": "<Svg> ಮೇಲೆ ಪ್ರಾಪ್ಸ್ ಸ್ಪ್ರೆಡ್ ಮಾಡಿ",
+      "currentColor": "currentColor ಬಳಸಿ",
+      "clean": "ಎಡಿಟರ್ ಮೆಟಾಡೇಟಾ ತೆಗೆದುಹಾಕಿ",
+      "preview": "ಪೂರ್ವವೀಕ್ಷಣೆ",
+      "noSvg": "<svg> ಎಲಿಮೆಂಟ್ ಕಂಡುಬಂದಿಲ್ಲ. SVG ಮಾರ್ಕಪ್ ಅನ್ನು ಅಂಟಿಸಿ.",
+      "droppedTags": "react-native-svg ಬೆಂಬಲಿಸುವುದಿಲ್ಲ ಮತ್ತು ತೆಗೆದುಹಾಕಲಾಗಿದೆ: {tags}",
+      "droppedClass": "class ಅಟ್ರಿಬ್ಯೂಟ್‌ಗಳನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ: React Native ನಲ್ಲಿ CSS ಕ್ಲಾಸ್‌ಗಳಿಲ್ಲ."
+    }
+  },
+  "openapi-to-typescript": {
+    "name": "OpenAPI ನಿಂದ TypeScript",
+    "desc": "OpenAPI 3 ಅಥವಾ Swagger 2 ಸ್ಪೆಕ್‌ನಿಂದ TypeScript ಟೈಪ್‌ಗಳನ್ನು ಮತ್ತು ಐಚ್ಛಿಕ ಟೈಪ್ಡ್ fetch ಕ್ಲೈಂಟ್ ಅನ್ನು ರಚಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ",
+      "notes": "ಟಿಪ್ಪಣಿಗಳು",
+      "inputLabel": "OpenAPI (JSON ಅಥವಾ YAML)",
+      "invalidSpec": "ಸ್ಪೆಕ್ ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {detail}",
+      "notOpenApi": "ಇದು OpenAPI ಅಥವಾ Swagger ಡಾಕ್ಯುಮೆಂಟ್‌ನಂತೆ ಕಾಣುತ್ತಿಲ್ಲ (openapi ಅಥವಾ swagger ಫೀಲ್ಡ್ ಇಲ್ಲ).",
+      "style": "ಆಬ್ಜೆಕ್ಟ್ ಟೈಪ್‌ಗಳು",
+      "enums": "ಎನಮ್‌ಗಳು",
+      "enumUnion": "ಸ್ಟ್ರಿಂಗ್ ಯೂನಿಯನ್",
+      "dates": "ದಿನಾಂಕ-ಸಮಯ ಫೀಲ್ಡ್‌ಗಳು",
+      "operations": "ಆಪರೇಷನ್ ಟೈಪ್‌ಗಳು (params, body, response)",
+      "client": "ಟೈಪ್ಡ್ fetch ಕ್ಲೈಂಟ್",
+      "readonly": "ಓದಲು ಮಾತ್ರ"
+    }
+  }
+}

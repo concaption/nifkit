@@ -1,5 +1,5 @@
 "use client";
-import { useDeferredValue, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Check as CheckIcon, CheckCircle, Square, Sparkles, X } from "@/components/icons";
@@ -39,6 +39,25 @@ export default function GrammarChecker({ t, c }: ToolProps) {
   const [err, setErr] = useState<string | null>(null);
   const abort = useRef<AbortController | null>(null);
   const list = useRef<HTMLOListElement>(null);
+
+  // Keep the draft in this browser so a reload or closed tab does not lose it.
+  const loaded = useRef(false);
+  useEffect(() => {
+    try {
+      const d = localStorage.getItem("nifkit:grammar-checker");
+      if (d != null) setText(d);
+    } catch {}
+    loaded.current = true;
+  }, []);
+  useEffect(() => {
+    if (!loaded.current) return;
+    const id = setTimeout(() => {
+      try {
+        localStorage.setItem("nifkit:grammar-checker", text);
+      } catch {}
+    }, 400);
+    return () => clearTimeout(id);
+  }, [text]);
 
   const opts = useMemo(() => ({ expectedInputLanguages: ["en"] }), []);
   const ai = useAiWithFallback("Proofreader", opts, SYSTEM);
@@ -173,6 +192,8 @@ export default function GrammarChecker({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
+      <TextInput value={text} set={setText} c={c} openLabel={t.openFile} placeholder={t.placeholder} example={ROUGH_DRAFT} exampleLabel={t.example} spellCheck={eff === "offline"} />
+
       <Controls>
         <Segmented
           label={t.engine}
@@ -205,10 +226,10 @@ export default function GrammarChecker({ t, c }: ToolProps) {
         )}
       </Controls>
 
-      {(engine !== "offline" || eff === "ai") && <FallbackStatus t={t} primary="Proofreader" ai={ai} fallback onDownload={() => (ai.active === "lm" ? ai.lm : ai.p).get().catch(() => {})} />}
+      {/* The long "how to enable Chrome AI" panel only when AI is usable or was picked; otherwise one line. */}
+      {eff === "offline" && engine === "auto" && !ai.active && !ai.checking && <p className="text-[13px] text-text-secondary">{t.aiOffHint}</p>}
+      {(engine === "ai" || eff === "ai") && <FallbackStatus t={t} primary="Proofreader" ai={ai} fallback onDownload={() => (ai.active === "lm" ? ai.lm : ai.p).get().catch(() => {})} />}
       {eff === "offline" && <p className="text-[13px] text-text-secondary">{t.offlineNote}</p>}
-
-      <TextInput value={text} set={setText} c={c} openLabel={t.openFile} placeholder={t.placeholder} example={ROUGH_DRAFT} exampleLabel={t.example} spellCheck={eff === "offline"} />
 
       {eff === "ai" && (
         <div className="flex flex-wrap items-center gap-2">

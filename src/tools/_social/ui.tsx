@@ -22,9 +22,9 @@ export function Section({ title, children }: { title: ReactNode; children: React
   );
 }
 
-/** "More options" / "Fewer options" toggle for rarely used settings. */
-export function MoreBtn({ open, set, t }: { open: boolean; set: (v: boolean) => void; t: Record<string, string> }) {
+/** "More options" / "Fewer options" toggle for rarely used settings. Pass `c` (common strings); `t` is the old fallback. */
+export function MoreBtn({ open, set, c, t }: { open: boolean; set: (v: boolean) => void; c?: Record<string, string>; t?: Record<string, string> }) {
   return (
-    <MoreToggle open={open} onToggle={set} more={t.moreOptions} fewer={t.fewerOptions} />
+    <MoreToggle open={open} onToggle={set} c={c} more={c ? undefined : t?.moreOptions} fewer={c ? undefined : t?.fewerOptions} />
   );
 }

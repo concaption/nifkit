@@ -1,0 +1,265 @@
+{
+  "env-to-json": {
+    "name": ".env para JSON",
+    "desc": "Converta um arquivo .env em JSON, com suporte a comentários, aspas, linhas export e valores de várias linhas.",
+    "t": {
+      "openFile": "Abrir arquivo",
+      "example": "Testar um exemplo",
+      "indent": "Indentação",
+      "spaces": "espaços",
+      "tab": "Tab",
+      "minify": "Minificar",
+      "nest": "Chaves aninhadas",
+      "nestNone": "Manter chaves planas",
+      "nestDouble": "Dividir em __ (DB__HOST)",
+      "nestSingle": "Dividir em _ (DB_HOST)",
+      "nestDot": "Dividir em . (db.host)",
+      "types": "Detectar números e booleanos",
+      "expand": "Expandir referências ${VAR}",
+      "sortKeys": "Ordenar chaves",
+      "badLine": "Linha {line} ignorada: {text}",
+      "dupe": "{key} foi definida mais de uma vez; vale o último valor.",
+      "conflict": "{key} entra em conflito com outra chave e foi ignorada.",
+      "vars": "Variáveis",
+      "dupes": "Duplicadas",
+      "skipped": "Linhas ignoradas"
+    }
+  },
+  "json-to-env": {
+    "name": "JSON para .env",
+    "desc": "Transforme um objeto JSON em linhas .env, achatando chaves aninhadas em nomes como DB__HOST.",
+    "t": {
+      "openFile": "Abrir arquivo",
+      "example": "Testar um exemplo",
+      "invalidJson": "JSON inválido na linha {line}, coluna {col}",
+      "needObject": "Cole um objeto JSON.",
+      "sep": "Separador de chaves aninhadas",
+      "quote": "Aspas",
+      "quoteAuto": "Somente quando necessário",
+      "quoteDouble": "Sempre \"duplas\"",
+      "quoteSingle": "Sempre 'simples'",
+      "quoteNone": "Nunca",
+      "upper": "Nomes em UPPER_SNAKE_CASE",
+      "arrays": "Arrays",
+      "arraysIndex": "Uma variável por item (_0, _1)",
+      "arraysComma": "Separados por vírgula",
+      "arraysJson": "Texto JSON",
+      "prefix": "Prefixo do nome",
+      "exportPrefix": "Adicionar \"export\"",
+      "collision": "Duas chaves geram o mesmo nome:"
+    }
+  },
+  "properties-to-yaml": {
+    "name": "Properties para YAML",
+    "desc": "Converta arquivos .properties de Java ou Spring Boot em YAML aninhado no formato application.yml.",
+    "t": {
+      "openFile": "Abrir arquivo",
+      "example": "Testar um exemplo",
+      "indent": "Indentação",
+      "spaces": "espaços",
+      "types": "Detectar números e booleanos",
+      "sortKeys": "Ordenar chaves",
+      "badLine": "Linha {line} ignorada: {text}",
+      "conflict": "{key} entra em conflito com uma chave pai e foi ignorada (o YAML não pode conter ambas)."
+    }
+  },
+  "yaml-to-properties": {
+    "name": "YAML para Properties",
+    "desc": "Achate YAML (como o application.yml do Spring Boot) em um arquivo .properties com chaves separadas por pontos.",
+    "t": {
+      "openFile": "Abrir arquivo",
+      "example": "Testar um exemplo",
+      "invalidYaml": "Não foi possível analisar o YAML",
+      "needMap": "Cada documento YAML deve ser um mapa de chaves.",
+      "arrays": "Listas",
+      "arraysBracket": "Com índice: key[0]=a (Spring)",
+      "arraysDot": "Com pontos: key.0=a",
+      "arraysComma": "Separadas por vírgula: key=a,b",
+      "sep": "Separador",
+      "ascii": "Escapar caracteres não ASCII (\\uXXXX)",
+      "spaces": "Espaços ao redor do separador",
+      "sortKeys": "Ordenar chaves"
+    }
+  },
+  "ini-to-json": {
+    "name": "INI para JSON",
+    "desc": "Converta arquivos de configuração INI e .cfg em JSON, com seções, seções aninhadas, arrays e comentários.",
+    "t": {
+      "openFile": "Abrir arquivo",
+      "example": "Testar um exemplo",
+      "indent": "Indentação",
+      "spaces": "espaços",
+      "tab": "Tab",
+      "minify": "Minificar",
+      "types": "Detectar números e booleanos",
+      "nested": "Seções com pontos como objetos aninhados",
+      "dupes": "Chaves repetidas",
+      "dupesLast": "Vale o último valor",
+      "dupesArray": "Reunir em um array",
+      "badLine": "Linha {line} ignorada: {text}"
+    }
+  },
+  "json-to-ini": {
+    "name": "JSON para INI",
+    "desc": "Transforme um objeto JSON em um arquivo INI, com objetos como [seções] e arrays como chaves repetidas.",
+    "t": {
+      "openFile": "Abrir arquivo",
+      "example": "Testar um exemplo",
+      "invalidJson": "JSON inválido na linha {line}, coluna {col}",
+      "needObject": "Cole um objeto JSON.",
+      "nested": "Objetos aninhados",
+      "nestedDotted": "Seções com pontos [a.b]",
+      "nestedFlatten": "Chaves com pontos dentro da seção",
+      "arrays": "Arrays",
+      "arraysRepeat": "Repetir a chave",
+      "arraysComma": "Separados por vírgula",
+      "spaces": "Espaços ao redor de =",
+      "quote": "Colocar aspas em textos que precisam"
+    }
+  },
+  "plist-to-json": {
+    "name": "Plist para JSON",
+    "desc": "Converta listas de propriedades da Apple em JSON: plists XML e arquivos bplist binários, como o Info.plist.",
+    "t": {
+      "openFile": "Abrir arquivo",
+      "example": "Testar um exemplo",
+      "indent": "Indentação",
+      "spaces": "espaços",
+      "tab": "Tab",
+      "minify": "Minificar",
+      "plist": "Lista de propriedades",
+      "dataAs": "Valores de dados como",
+      "sortKeys": "Ordenar chaves",
+      "invalid": "Não foi possível ler este plist",
+      "binary": "Plist binário",
+      "placeholder": "Cole um plist XML ou abra ou solte um arquivo .plist (XML ou binário)",
+      "tryBinary": "Testar um exemplo de plist binário"
+    }
+  },
+  "sql-to-json": {
+    "name": "SQL para JSON",
+    "desc": "Extraia as linhas de instruções INSERT e dumps SQL como JSON, com um array por tabela.",
+    "t": {
+      "openFile": "Abrir arquivo",
+      "example": "Testar um exemplo",
+      "indent": "Indentação",
+      "spaces": "espaços",
+      "tab": "Tab",
+      "minify": "Minificar",
+      "shape": "Saída",
+      "shapeAuto": "Linhas (agrupadas quando há várias tabelas)",
+      "shapeGrouped": "Sempre agrupadas por tabela",
+      "shapeArrays": "Arrays (linha de cabeçalho primeiro)",
+      "backslash": "Escapes com barra invertida em textos (MySQL)",
+      "noInserts": "Nenhuma instrução INSERT ... VALUES encontrada.",
+      "skippedStmt": "Ignorada (somente INSERT ... VALUES é lido): {sql}",
+      "mismatch": "{table}: uma linha tem {got} valores, mas há {want} colunas.",
+      "tables": "Tabelas",
+      "rows": "Linhas",
+      "skipped": "Instruções ignoradas"
+    }
+  },
+  "sql-to-mongodb": {
+    "name": "SQL para MongoDB",
+    "desc": "Traduza consultas SQL SELECT, INSERT, UPDATE e DELETE em chamadas find, aggregate e update do MongoDB.",
+    "t": {
+      "openFile": "Abrir arquivo",
+      "example": "Testar um exemplo",
+      "style": "Sintaxe",
+      "styleShell": "mongosh",
+      "styleNode": "Driver Node.js",
+      "pretty": "Formatar",
+      "cannot": "Não foi possível traduzir esta consulta",
+      "supported": "Suporta WHERE (=, <>, <, >, IN, BETWEEN, LIKE, IS NULL, AND, OR, NOT), GROUP BY com COUNT, SUM, AVG, MIN e MAX, HAVING, ORDER BY, LIMIT e OFFSET. JOINs e subconsultas não são traduzidos."
+    }
+  },
+  "docker-run-to-compose": {
+    "name": "Docker Run para Compose",
+    "desc": "Transforme comandos docker run em um arquivo docker compose com portas, volumes, variáveis de ambiente e verificações de integridade.",
+    "t": {
+      "openFile": "Abrir arquivo",
+      "example": "Testar um exemplo",
+      "noRun": "Nenhum comando docker run encontrado.",
+      "env": "Ambiente",
+      "keepName": "Manter container_name",
+      "external": "Marcar volumes e redes como externos",
+      "version": "Adicionar o campo antigo version:"
+    }
+  },
+  "compose-to-kubernetes": {
+    "name": "Compose para Kubernetes",
+    "desc": "Converta um arquivo docker compose em Deployments, Services e PersistentVolumeClaims do Kubernetes.",
+    "t": {
+      "openFile": "Abrir arquivo",
+      "example": "Testar um exemplo",
+      "invalidYaml": "Não foi possível analisar o YAML",
+      "noServices": "Nenhuma seção services: encontrada neste arquivo compose.",
+      "serviceType": "Tipo de Service",
+      "namespace": "Namespace",
+      "configMap": "Ambiente como ConfigMap",
+      "storage": "Tamanho do volume",
+      "probes": "Verificações de integridade como probes"
+    }
+  },
+  "postman-to-openapi": {
+    "name": "Postman para OpenAPI",
+    "desc": "Converta uma coleção do Postman (v2.0 ou v2.1) em uma especificação OpenAPI 3.0 em YAML ou JSON.",
+    "t": {
+      "openFile": "Abrir arquivo",
+      "example": "Testar um exemplo",
+      "invalidJson": "JSON inválido na linha {line}, coluna {col}",
+      "collection": "Coleção do Postman",
+      "notCollection": "Isto não é uma coleção do Postman (nenhuma lista \"item\" encontrada).",
+      "converted": "{n} requisições convertidas.",
+      "format": "Formato",
+      "examples": "Incluir exemplos",
+      "tags": "Pastas como tags"
+    }
+  },
+  "json-to-graphql": {
+    "name": "JSON para Schema GraphQL",
+    "desc": "Gere definições de tipos GraphQL a partir de um exemplo de payload JSON, com tipos aninhados e campos não nulos.",
+    "t": {
+      "openFile": "Abrir arquivo",
+      "example": "Testar um exemplo",
+      "invalidJson": "JSON inválido na linha {line}, coluna {col}",
+      "needObject": "Cole um objeto JSON ou um array de objetos.",
+      "root": "Nome do tipo raiz",
+      "required": "Marcar campos sempre presentes como não nulos (!)",
+      "ids": "Usar ID para campos id",
+      "dateTime": "Scalar DateTime para datas ISO",
+      "inputs": "Gerar também tipos input",
+      "query": "Adicionar um tipo Query"
+    }
+  },
+  "protobuf-to-json": {
+    "name": "Protobuf para JSON",
+    "desc": "Decodifique uma mensagem binária Protocol Buffers em JSON usando seu schema .proto, ou inspecione-a sem um.",
+    "t": {
+      "mode": "Decodificar",
+      "withSchema": "Com schema .proto",
+      "withoutSchema": "Sem schema",
+      "messageType": "Tipo de mensagem",
+      "stream": "Stream com prefixo de tamanho",
+      "enumNames": "Nomes de enum",
+      "longs": "Inteiros de 64 bits",
+      "longsString": "Como strings",
+      "longsNumber": "Como números",
+      "bytesAs": "Bytes como",
+      "bytesArray": "Arrays de números",
+      "defaults": "Incluir valores padrão",
+      "schema": "Schema .proto",
+      "openProto": "Abrir .proto",
+      "message": "Mensagem (hex ou base64)",
+      "messagePlaceholder": "0a 03 41 64 61 ... ou CgNBZGE=",
+      "dropHint": "Ou solte o arquivo binário da mensagem (.bin, .pb)",
+      "binaryFile": "Arquivo binário",
+      "byteCount": "{n} bytes",
+      "badSchema": "Erro no schema",
+      "badBytes": "Informe a mensagem em hex ou base64, ou solte um arquivo binário.",
+      "decodeFailed": "Não foi possível decodificar",
+      "messagesDecoded": "{n} mensagens decodificadas.",
+      "rawNote": "Sem um schema, as chaves são números de campo. Valores que parecem texto são exibidos como strings e as mensagens aninhadas são deduzidas, então confira o resultado com seu schema."
+    }
+  }
+}

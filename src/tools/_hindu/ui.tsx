@@ -38,7 +38,7 @@ export function useHindu(key: string, o: { fallback?: string; defaults?: Partial
 /** The method settings sidebar. `months` shows the amanta / purnimanta choice. */
 export function MethodSettings({ t, s, set, reset, changed, months = true, sunrise = true, ayanamsa = true, children }: { t: T; s: HinduSettings; set: (p: Partial<HinduSettings>) => void; reset: () => void; changed: boolean; months?: boolean; sunrise?: boolean; ayanamsa?: boolean; children?: ReactNode }) {
   return (
-    <SettingsCard title={t.settings} resetLabel={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+    <SettingsCard title={t.settings} resetLabel={t.reset} changed={changed} onReset={reset}>
       <SettingsGroup label={t.method}>
         {months && (
           <Select

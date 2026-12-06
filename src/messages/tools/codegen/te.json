@@ -1,0 +1,519 @@
+{
+  "json-to-zod": {
+    "name": "JSON నుండి Zod స్కీమా",
+    "desc": "నమూనా JSON నుండి Zod వాలిడేషన్ స్కీమాను రూపొందించండి, నెస్టెడ్ ఆబ్జెక్ట్‌లు, ఐచ్ఛిక ఫీల్డ్‌లు మరియు స్ట్రింగ్ ఫార్మాట్‌లతో.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "rootName": "రూట్ పేరు",
+      "invalidJson": "ఇది చెల్లుబాటు అయ్యే JSON కాదు: {detail}",
+      "allRequired": "ప్రతి ఫీల్డ్‌ను తప్పనిసరిగా పరిగణించండి",
+      "suffix": "స్కీమా పేరు ప్రత్యయం",
+      "version": "Zod వెర్షన్",
+      "types": "ఊహించిన టైప్‌లను ఎగుమతి చేయండి",
+      "formats": "ఫార్మాట్‌లను గుర్తించండి (ఇమెయిల్, URL, తేదీ, UUID)",
+      "strict": "కఠిన ఆబ్జెక్ట్‌లు (తెలియని కీలను తిరస్కరించండి)",
+      "nullish": "లేని లేదా null కోసం .nullish() ఉపయోగించండి"
+    }
+  },
+  "json-to-java": {
+    "name": "JSON నుండి Java క్లాస్‌లు",
+    "desc": "నమూనా JSON ను Java POJOలు, Lombok క్లాస్‌లు లేదా Jackson లేదా Gson యాన్నోటేషన్‌లతో రికార్డ్‌లుగా మార్చండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "rootName": "రూట్ పేరు",
+      "invalidJson": "ఇది చెల్లుబాటు అయ్యే JSON కాదు: {detail}",
+      "allRequired": "ప్రతి ఫీల్డ్‌ను తప్పనిసరిగా పరిగణించండి",
+      "pkg": "ప్యాకేజీ",
+      "style": "క్లాస్ శైలి",
+      "stylePlain": "గెట్టర్లు మరియు సెట్టర్లు",
+      "annotations": "యాన్నోటేషన్‌లు",
+      "none": "ఏదీ లేదు",
+      "nested": "నెస్టెడ్ స్టాటిక్ క్లాస్‌లు (ఒకే ఫైల్)",
+      "primitives": "ప్రిమిటివ్‌లను ఉపయోగించండి (int, boolean)",
+      "dates": "తేదీ స్ట్రింగ్‌ల కోసం java.time ఉపయోగించండి"
+    }
+  },
+  "json-to-python": {
+    "name": "JSON నుండి Python క్లాస్‌లు",
+    "desc": "నమూనా JSON నుండి Python dataclasses లేదా TypedDicts రూపొందించండి, మీ Python వెర్షన్‌కు టైప్ హింట్‌లతో.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "rootName": "రూట్ పేరు",
+      "invalidJson": "ఇది చెల్లుబాటు అయ్యే JSON కాదు: {detail}",
+      "allRequired": "ప్రతి ఫీల్డ్‌ను తప్పనిసరిగా పరిగణించండి",
+      "style": "శైలి",
+      "version": "Python వెర్షన్",
+      "fromDict": "from_dict మరియు to_dict జోడించండి",
+      "dates": "తేదీ స్ట్రింగ్‌ల కోసం datetime ఉపయోగించండి",
+      "frozen": "ఫ్రోజెన్ (మార్చలేనిది)",
+      "slots": "slots ఉపయోగించండి"
+    }
+  },
+  "json-to-pydantic": {
+    "name": "JSON నుండి Pydantic మోడల్స్",
+    "desc": "నమూనా JSON నుండి Pydantic v2 మోడల్స్ రూపొందించండి, ఫీల్డ్ అలియాస్‌లు, ఐచ్ఛిక ఫీల్డ్‌లు మరియు నెస్టెడ్ మోడల్స్‌తో.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "rootName": "రూట్ పేరు",
+      "invalidJson": "ఇది చెల్లుబాటు అయ్యే JSON కాదు: {detail}",
+      "allRequired": "ప్రతి ఫీల్డ్‌ను తప్పనిసరిగా పరిగణించండి",
+      "version": "Python వెర్షన్",
+      "dates": "తేదీ స్ట్రింగ్‌ల కోసం datetime ఉపయోగించండి",
+      "emailStr": "ఇమెయిల్‌ల కోసం EmailStr ఉపయోగించండి",
+      "optionalDefault": "ఐచ్ఛిక ఫీల్డ్‌లను డిఫాల్ట్‌గా None చేయండి",
+      "frozen": "ఫ్రోజెన్ మోడల్స్",
+      "forbidExtra": "అదనపు ఫీల్డ్‌లను నిషేధించండి"
+    }
+  },
+  "json-to-go": {
+    "name": "JSON నుండి Go Struct",
+    "desc": "నమూనా JSON ను json ట్యాగ్‌లు, omitempty మరియు సరైన Go పేర్లతో Go structs గా మార్చండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "rootName": "రూట్ పేరు",
+      "invalidJson": "ఇది చెల్లుబాటు అయ్యే JSON కాదు: {detail}",
+      "allRequired": "ప్రతి ఫీల్డ్‌ను తప్పనిసరిగా పరిగణించండి",
+      "pkg": "ప్యాకేజీ",
+      "omitempty": "ఐచ్ఛిక ఫీల్డ్‌లకు omitempty జోడించండి",
+      "pointers": "ఐచ్ఛిక ఫీల్డ్‌లకు పాయింటర్లు",
+      "inline": "నెస్టెడ్ structs ను ఇన్‌లైన్ చేయండి",
+      "time": "తేదీ స్ట్రింగ్‌ల కోసం time.Time ఉపయోగించండి",
+      "anyKeyword": "interface{} బదులు any ఉపయోగించండి",
+      "int64": "పూర్ణాంకాల కోసం int64 ఉపయోగించండి"
+    }
+  },
+  "json-to-csharp": {
+    "name": "JSON నుండి C# క్లాస్‌లు",
+    "desc": "నమూనా JSON నుండి C# క్లాస్‌లు లేదా రికార్డ్‌లు రూపొందించండి, System.Text.Json లేదా Newtonsoft అట్రిబ్యూట్‌లతో.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "rootName": "రూట్ పేరు",
+      "invalidJson": "ఇది చెల్లుబాటు అయ్యే JSON కాదు: {detail}",
+      "allRequired": "ప్రతి ఫీల్డ్‌ను తప్పనిసరిగా పరిగణించండి",
+      "namespace": "నేమ్‌స్పేస్",
+      "kind": "టైప్",
+      "serializer": "సీరియలైజర్",
+      "none": "ఏదీ లేదు",
+      "attrAlways": "పేరు అట్రిబ్యూట్‌లను ఎల్లప్పుడూ జోడించండి",
+      "nullable": "Nullable రిఫరెన్స్ టైప్‌లు",
+      "required": "తప్పనిసరి సభ్యులను గుర్తించండి",
+      "init": "Init-only సెట్టర్లు",
+      "dates": "తేదీ స్ట్రింగ్‌ల కోసం DateTime ఉపయోగించండి"
+    }
+  },
+  "json-to-kotlin": {
+    "name": "JSON నుండి Kotlin డేటా క్లాస్‌లు",
+    "desc": "kotlinx.serialization, Moshi, Gson లేదా Jackson కోసం నమూనా JSON నుండి Kotlin డేటా క్లాస్‌లు రూపొందించండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "rootName": "రూట్ పేరు",
+      "invalidJson": "ఇది చెల్లుబాటు అయ్యే JSON కాదు: {detail}",
+      "allRequired": "ప్రతి ఫీల్డ్‌ను తప్పనిసరిగా పరిగణించండి",
+      "pkg": "ప్యాకేజీ",
+      "lib": "లైబ్రరీ",
+      "none": "ఏదీ లేదు",
+      "mutable": "మార్చగల ప్రాపర్టీలు (var)",
+      "defaults": "ఐచ్ఛిక ఫీల్డ్‌లకు డిఫాల్ట్ విలువలు",
+      "annotateAll": "ప్రతి ప్రాపర్టీకి యాన్నోటేట్ చేయండి"
+    }
+  },
+  "json-to-swift": {
+    "name": "JSON నుండి Swift Codable",
+    "desc": "నమూనా JSON నుండి Swift Codable structs రూపొందించండి, పేర్లు భిన్నంగా ఉన్నచోట మాత్రమే CodingKeys తో.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "rootName": "రూట్ పేరు",
+      "invalidJson": "ఇది చెల్లుబాటు అయ్యే JSON కాదు: {detail}",
+      "allRequired": "ప్రతి ఫీల్డ్‌ను తప్పనిసరిగా పరిగణించండి",
+      "protocol": "ప్రోటోకాల్",
+      "mutable": "మార్చగల ప్రాపర్టీలు (var)",
+      "alwaysKeys": "CodingKeys ను ఎల్లప్పుడూ రాయండి",
+      "types": "Date మరియు URL టైప్‌లు ఉపయోగించండి",
+      "hashable": "Hashable",
+      "pub": "పబ్లిక్ టైప్‌లు"
+    }
+  },
+  "json-to-rust": {
+    "name": "JSON నుండి Rust Structs",
+    "desc": "నమూనా JSON నుండి serde derives తో Rust structs రూపొందించండి, Option ఫీల్డ్‌లు మరియు రీనేమ్‌లతో సహా.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "rootName": "రూట్ పేరు",
+      "invalidJson": "ఇది చెల్లుబాటు అయ్యే JSON కాదు: {detail}",
+      "allRequired": "ప్రతి ఫీల్డ్‌ను తప్పనిసరిగా పరిగణించండి",
+      "pub": "పబ్లిక్ ఫీల్డ్‌లు",
+      "skipNone": "సీరియలైజ్ చేసేటప్పుడు None ను దాటవేయండి",
+      "renameAll": "వీలైనప్పుడు rename_all ఉపయోగించండి",
+      "chrono": "తేదీ స్ట్రింగ్‌ల కోసం chrono ఉపయోగించండి",
+      "i32": "చిన్న పూర్ణాంకాల కోసం i32 ఉపయోగించండి"
+    }
+  },
+  "json-to-dart": {
+    "name": "JSON నుండి Dart క్లాస్‌లు",
+    "desc": "నమూనా JSON నుండి Dart మోడల్ క్లాస్‌లు రూపొందించండి, fromJson మరియు toJson లేదా json_serializable తో.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "rootName": "రూట్ పేరు",
+      "invalidJson": "ఇది చెల్లుబాటు అయ్యే JSON కాదు: {detail}",
+      "allRequired": "ప్రతి ఫీల్డ్‌ను తప్పనిసరిగా పరిగణించండి",
+      "style": "శైలి",
+      "styleManual": "చేతితో రాసిన fromJson",
+      "copyWith": "copyWith జోడించండి",
+      "dates": "తేదీ స్ట్రింగ్‌ల కోసం DateTime ఉపయోగించండి",
+      "requiredNamed": "తప్పనిసరి నేమ్డ్ పారామితులు",
+      "toStringEq": "toString, == మరియు hashCode జోడించండి"
+    }
+  },
+  "json-to-php": {
+    "name": "JSON నుండి PHP క్లాస్‌లు",
+    "desc": "నమూనా JSON నుండి టైప్ చేసిన PHP 8 క్లాస్‌లు రూపొందించండి, కన్‌స్ట్రక్టర్ ప్రమోషన్ మరియు fromArray హెల్పర్‌లతో.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "rootName": "రూట్ పేరు",
+      "invalidJson": "ఇది చెల్లుబాటు అయ్యే JSON కాదు: {detail}",
+      "allRequired": "ప్రతి ఫీల్డ్‌ను తప్పనిసరిగా పరిగణించండి",
+      "namespace": "నేమ్‌స్పేస్",
+      "propCase": "ప్రాపర్టీ పేర్లు",
+      "keepKeys": "JSON కీలను అలాగే ఉంచండి",
+      "readonly": "Readonly ప్రాపర్టీలు",
+      "final": "Final క్లాస్‌లు",
+      "fromArray": "fromArray జోడించండి",
+      "jsonSerializable": "JsonSerializable అమలు చేయండి",
+      "strictTypes": "declare(strict_types=1)",
+      "dates": "తేదీ స్ట్రింగ్‌ల కోసం DateTimeImmutable ఉపయోగించండి"
+    }
+  },
+  "fetch-to-curl": {
+    "name": "Fetch నుండి cURL",
+    "desc": "JavaScript fetch() కాల్స్‌ను Bash, cmd.exe లేదా PowerShell కోసం curl కమాండ్‌లుగా మార్చండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "inputLabel": "JavaScript",
+      "shell": "షెల్",
+      "multiline": "ప్రతి లైన్‌కు ఒక ఆప్షన్",
+      "longFlags": "పొడవైన ఆప్షన్ పేర్లు",
+      "location": "రీడైరెక్ట్‌లను అనుసరించండి (-L)",
+      "compressed": "కంప్రెస్ చేసిన ప్రతిస్పందనను అభ్యర్థించండి",
+      "silent": "నిశ్శబ్దం (-sS)",
+      "noFetch": "fetch( కాల్ కనుగొనబడలేదు. fetch(url, options) ను పిలిచే కోడ్‌ను అతికించండి.",
+      "call": "కాల్ {n}",
+      "psNote": "PowerShell తన సొంత curl అలియాస్‌ను రన్ చేయకుండా ఉండేందుకు curl.exe ఉపయోగిస్తుంది. Windows PowerShell 5.1 లో, ఆర్గ్యుమెంట్‌లలోని డబుల్ కోట్‌లు తొలగించబడవచ్చు; PowerShell 7.3 మరియు ఆ తర్వాతి వెర్షన్‌లు వాటిని రాసినట్లే పంపుతాయి.",
+      "note_unresolved": "{detail} రన్ టైమ్‌లో లెక్కించబడుతుంది మరియు ప్లేస్‌హోల్డర్‌గా వదిలివేయబడింది. రన్ చేసే ముందు దాన్ని మార్చండి.",
+      "note_template": "టెంప్లేట్ ఎక్స్‌ప్రెషన్ {detail} ను పరిష్కరించలేకపోయాం, రాసినట్లే వదిలివేయబడింది.",
+      "note_credentials": "credentials: \"{detail}\" బ్రౌజర్ కుకీలను పంపుతుంది. -b ప్లేస్‌హోల్డర్‌ను మీ అసలు కుకీలతో మార్చండి.",
+      "note_formFile": "ఫారమ్ ఫీల్డ్ {detail} ఫైల్‌ను కలిగి ఉంది: @ పాత్‌ను డిస్క్‌లోని ఫైల్‌కు సూచించండి.",
+      "note_bodyUnknown": "బాడీ ({detail}) ను కోడ్ నుండి చదవలేకపోయాం. కమాండ్‌లోని డేటాను తనిఖీ చేయండి.",
+      "note_parse": "ఈ కాల్‌ను చదవలేకపోయాం: {detail}",
+      "note_spread": "{detail} కోడ్‌లో లేని విలువ నుండి స్ప్రెడ్ చేయబడింది. ఆ హెడర్‌లను చేతితో జోడించండి.",
+      "note_mode": "mode: \"no-cors\" బ్రౌజర్‌లలో మాత్రమే వర్తిస్తుంది; curl అభ్యర్థనను సాధారణంగా పంపుతుంది."
+    }
+  },
+  "sql-to-jpa": {
+    "name": "SQL నుండి JPA ఎంటిటీలు",
+    "desc": "CREATE TABLE స్టేట్‌మెంట్‌లను ఐడీలు, కాలమ్‌లు మరియు సంబంధాలతో JPA ఎంటిటీ క్లాస్‌లుగా మార్చండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "invalidSql": "SQL ను చదవలేకపోయాం: {detail}",
+      "noTables": "CREATE TABLE స్టేట్‌మెంట్‌లు ఏవీ కనుగొనబడలేదు. ఒకటి లేదా అంతకంటే ఎక్కువ CREATE TABLE స్టేట్‌మెంట్‌లను అతికించండి.",
+      "singular": "ఏకవచన పేర్లు (users నుండి User)",
+      "pkg": "ప్యాకేజీ",
+      "ns": "Persistence API",
+      "dates": "తేదీ టైప్‌లు",
+      "relations": "ఫారిన్ కీలను సంబంధాలుగా మ్యాప్ చేయండి"
+    }
+  },
+  "sql-to-prisma": {
+    "name": "SQL నుండి Prisma స్కీమా",
+    "desc": "CREATE TABLE స్టేట్‌మెంట్‌లను మోడల్స్, రిలేషన్‌లు మరియు enums తో Prisma స్కీమాగా మార్చండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "invalidSql": "SQL ను చదవలేకపోయాం: {detail}",
+      "noTables": "CREATE TABLE స్టేట్‌మెంట్‌లు ఏవీ కనుగొనబడలేదు. ఒకటి లేదా అంతకంటే ఎక్కువ CREATE TABLE స్టేట్‌మెంట్‌లను అతికించండి.",
+      "singular": "ఏకవచన పేర్లు (users నుండి User)",
+      "provider": "డేటాబేస్",
+      "camelFields": "camelCase ఫీల్డ్‌లు (@map తో)",
+      "nativeTypes": "నేటివ్ డేటాబేస్ టైప్‌లు (@db)",
+      "relations": "రిలేషన్‌లను రూపొందించండి"
+    }
+  },
+  "sql-to-sqlalchemy": {
+    "name": "SQL నుండి SQLAlchemy మోడల్స్",
+    "desc": "CREATE TABLE స్టేట్‌మెంట్‌ల నుండి SQLAlchemy ORM మోడల్స్ రూపొందించండి, 2.0 టైప్డ్ శైలి లేదా క్లాసిక్ శైలిలో.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "invalidSql": "SQL ను చదవలేకపోయాం: {detail}",
+      "noTables": "CREATE TABLE స్టేట్‌మెంట్‌లు ఏవీ కనుగొనబడలేదు. ఒకటి లేదా అంతకంటే ఎక్కువ CREATE TABLE స్టేట్‌మెంట్‌లను అతికించండి.",
+      "singular": "ఏకవచన పేర్లు (users నుండి User)",
+      "style": "శైలి",
+      "style20": "2.0 (Mapped)",
+      "style14": "క్లాసిక్ (Column)",
+      "relationships": "relationship() జోడించండి"
+    }
+  },
+  "sql-to-typescript": {
+    "name": "SQL నుండి TypeScript టైప్‌లు",
+    "desc": "CREATE TABLE స్టేట్‌మెంట్‌ల నుండి TypeScript ఇంటర్‌ఫేస్‌లను, ఇన్‌సర్ట్ టైప్‌లను మరియు enum యూనియన్‌లను రూపొందించండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "invalidSql": "SQLను చదవలేకపోయాము: {detail}",
+      "noTables": "CREATE TABLE స్టేట్‌మెంట్‌లు కనుగొనబడలేదు. ఒకటి లేదా అంతకంటే ఎక్కువ CREATE TABLE స్టేట్‌మెంట్‌లను అతికించండి.",
+      "singular": "ఏకవచన పేర్లు (users నుండి User)",
+      "style": "డిక్లరేషన్",
+      "naming": "ఫీల్డ్ పేర్లు",
+      "dates": "తేదీ కాలమ్‌లు",
+      "nullStyle": "Null అనుమతించే కాలమ్‌లు",
+      "insertTypes": "ఇన్‌సర్ట్ టైప్‌లను జోడించండి",
+      "exported": "టైప్‌లను ఎగుమతి చేయండి"
+    }
+  },
+  "sql-to-go-struct": {
+    "name": "SQL నుండి Go Struct",
+    "desc": "CREATE TABLE స్టేట్‌మెంట్‌లను db, json మరియు GORM ట్యాగ్‌లతో Go struct‌లుగా మార్చండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "invalidSql": "SQLను చదవలేకపోయాము: {detail}",
+      "noTables": "CREATE TABLE స్టేట్‌మెంట్‌లు కనుగొనబడలేదు. ఒకటి లేదా అంతకంటే ఎక్కువ CREATE TABLE స్టేట్‌మెంట్‌లను అతికించండి.",
+      "singular": "ఏకవచన పేర్లు (users నుండి User)",
+      "pkg": "ప్యాకేజీ",
+      "nulls": "Null అనుమతించే కాలమ్‌లు",
+      "json": "json ట్యాగ్‌లను జోడించండి",
+      "jsonCase": "JSON కీ కేస్",
+      "gorm": "GORM ట్యాగ్‌లను జోడించండి"
+    }
+  },
+  "graphql-to-typescript": {
+    "name": "GraphQL నుండి TypeScript",
+    "desc": "GraphQL స్కీమా నుండి TypeScript టైప్‌లను రూపొందించండి: టైప్‌లు, ఇన్‌పుట్‌లు, enum‌లు, యూనియన్‌లు మరియు ఫీల్డ్ ఆర్గ్యుమెంట్‌లు.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "loading": "GraphQL పార్సర్ లోడ్ అవుతోంది...",
+      "invalidSchema": "స్కీమాను పార్స్ చేయలేకపోయాము: {detail}",
+      "enums": "Enum‌లు",
+      "enumUnion": "స్ట్రింగ్ యూనియన్",
+      "nullable": "Null అనుమతించే ఫీల్డ్‌లు",
+      "scalars": "కస్టమ్ స్కేలర్‌లు (Name=type)",
+      "optionalNullable": "Null అనుమతించే ఫీల్డ్‌లు ఐచ్ఛికం (?)",
+      "args": "ఆర్గ్యుమెంట్ టైప్‌లు",
+      "typename": "__typename జోడించండి",
+      "readonly": "Readonly",
+      "exported": "టైప్‌లను ఎగుమతి చేయండి"
+    }
+  },
+  "typescript-to-javascript": {
+    "name": "TypeScript నుండి JavaScript",
+    "desc": "మీ బ్రౌజర్‌లోనే TypeScript టైప్‌లను తీసివేసి, TS లేదా TSXను సాధారణ JavaScriptగా కంపైల్ చేయండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "loading": "కంపైలర్ లోడ్ అవుతోంది...",
+      "jsxPreserve": "JSXను అలాగే ఉంచండి",
+      "jsxAutomatic": "React ఆటోమేటిక్ రన్‌టైమ్",
+      "jsxClassic": "React.createElement",
+      "modules": "మాడ్యూల్స్",
+      "format": "అవుట్‌పుట్‌ను ఫార్మాట్ చేయండి (Prettier)",
+      "keepImports": "ఉపయోగించని ఇంపోర్ట్‌లను ఉంచండి"
+    }
+  },
+  "css-to-tailwind": {
+    "name": "CSS నుండి Tailwind",
+    "desc": "CSS రూల్స్‌ను Tailwind CSS యుటిలిటీ క్లాస్‌లుగా మార్చండి, hover, మీడియా క్వెరీలు మరియు మరిన్నింటికి వేరియంట్‌లతో.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "output": "అవుట్‌పుట్",
+      "classList": "క్లాస్ జాబితాలు",
+      "rootSize": "రూట్ ఫాంట్ సైజు",
+      "arbitrary": "ఖచ్చితమైన సరిపోలిక లేకపోతే ఇష్టానుసార విలువలు",
+      "nearest": "దగ్గరి రంగుకు మార్చండి",
+      "unmatched": "{n} డిక్లరేషన్‌లకు Tailwind సరిపోలిక లేదు:"
+    }
+  },
+  "tailwind-to-css": {
+    "name": "Tailwind నుండి CSS",
+    "desc": "Tailwind యుటిలిటీ క్లాస్‌లను అవి ఉత్పత్తి చేసే సాధారణ CSSగా మార్చండి, వేరియంట్‌లు మరియు బ్రేక్‌పాయింట్‌లతో సహా.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "inputLabel": "Tailwind క్లాస్‌లు లేదా HTML",
+      "mode": "అవుట్‌పుట్",
+      "combined": "ఒకే రూల్",
+      "perClass": "ప్రతి క్లాస్‌కు ఒక రూల్",
+      "selector": "సెలెక్టర్",
+      "colors": "రంగులు",
+      "unknown": "{n} క్లాస్‌లు గుర్తించబడలేదు:"
+    }
+  },
+  "css-to-js-object": {
+    "name": "CSS నుండి JS ఆబ్జెక్ట్",
+    "desc": "CSSను React లేదా CSS-in-JS కోసం JavaScript స్టైల్ ఆబ్జెక్ట్‌లుగా మార్చండి, మరియు తిరిగి కూడా మార్చండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "direction": "దిశ",
+      "cssToJs": "CSS నుండి JS",
+      "jsToCss": "JS నుండి CSS",
+      "jsObject": "JS ఆబ్జెక్ట్",
+      "format": "ఫార్మాట్",
+      "jsLiteral": "JS ఆబ్జెక్ట్",
+      "quotes": "కొటేషన్ మార్కులు",
+      "pxToNumber": "px విలువలను సంఖ్యలుగా రాయండి",
+      "nest": "సూడో-క్లాస్‌లను నెస్ట్ చేయండి (&:hover)",
+      "selector": "ఒకే ఆబ్జెక్ట్ కోసం సెలెక్టర్",
+      "addPx": "సాధారణ సంఖ్యలకు px జోడించండి",
+      "notObject": "JavaScript ఆబ్జెక్ట్ లిటరల్‌ను అతికించండి, ఉదాహరణకు { color: \"red\", padding: 8 }."
+    }
+  },
+  "scss-to-css": {
+    "name": "SCSS నుండి CSS",
+    "desc": "అధికారిక Dart Sass కంపైలర్‌తో మీ బ్రౌజర్‌లోనే SCSS లేదా ఇండెంటెడ్ Sassను CSSగా కంపైల్ చేయండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "loading": "Sass కంపైలర్ లోడ్ అవుతోంది (కొన్ని MB ఒకసారి డౌన్‌లోడ్)...",
+      "noImports": "ఇతర ఫైల్‌ల ఇంపోర్ట్‌లను ఇక్కడ పరిష్కరించలేము. బదులుగా ఇంపోర్ట్ చేసిన కోడ్‌ను ఎడిటర్‌లో అతికించండి.",
+      "syntax": "సింటాక్స్",
+      "indented": "ఇండెంటెడ్ (.sass)",
+      "style": "అవుట్‌పుట్",
+      "expanded": "విస్తరించిన",
+      "compressed": "మినిఫై చేసిన",
+      "sourceMap": "ఇన్‌లైన్ సోర్స్ మ్యాప్"
+    }
+  },
+  "less-to-css": {
+    "name": "LESS నుండి CSS",
+    "desc": "మీ బ్రౌజర్‌లోనే LESS స్టైల్‌షీట్‌లను CSSగా కంపైల్ చేయండి, వేరియబుల్స్, మిక్సిన్‌లు, గార్డ్‌లు మరియు ఫంక్షన్‌లతో.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "loading": "LESS కంపైలర్ లోడ్ అవుతోంది...",
+      "noImports": "ఇతర ఫైల్‌ల ఇంపోర్ట్‌లను ఇక్కడ పరిష్కరించలేము. బదులుగా ఇంపోర్ట్ చేసిన కోడ్‌ను ఎడిటర్‌లో అతికించండి.",
+      "output": "అవుట్‌పుట్",
+      "expanded": "విస్తరించిన",
+      "compressed": "మినిఫై చేసిన",
+      "math": "గణితం",
+      "mathParens": "కుండలీకరణాల్లో మాత్రమే భాగహారం",
+      "mathAlways": "ఎల్లప్పుడూ లెక్కించండి",
+      "strictUnits": "కఠిన యూనిట్లు"
+    }
+  },
+  "html-to-jsx": {
+    "name": "HTML నుండి JSX",
+    "desc": "HTMLను Reactకు చెల్లుబాటు అయ్యే JSXగా మార్చండి: className, స్టైల్ ఆబ్జెక్ట్‌లు, సెల్ఫ్-క్లోజింగ్ ట్యాగ్‌లు మరియు మరిన్ని.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "empty": "మార్చడానికి ఏమీ లేదు. కొంత HTMLను అతికించండి.",
+      "wrap": "అవుట్‌పుట్",
+      "wrapComponent": "React కాంపోనెంట్",
+      "wrapNone": "JSX మాత్రమే",
+      "componentName": "కాంపోనెంట్ పేరు",
+      "indent": "ఇండెంట్",
+      "spaces2": "2 స్పేస్‌లు",
+      "spaces4": "4 స్పేస్‌లు",
+      "tab": "Tab",
+      "quotes": "కొటేషన్ మార్కులు",
+      "doubleQuotes": "డబుల్",
+      "singleQuotes": "సింగిల్",
+      "selfClose": "ఖాళీ ఎలిమెంట్‌లను సెల్ఫ్-క్లోజ్ చేయండి",
+      "comments": "వ్యాఖ్యలను ఉంచండి",
+      "pxNum": "px విలువలను సంఖ్యలుగా రాయండి"
+    }
+  },
+  "svg-to-jsx": {
+    "name": "SVG నుండి JSX",
+    "desc": "SVG మార్కప్‌ను camelCase అట్రిబ్యూట్‌లు, props స్ప్రెడ్ మరియు currentColorతో React కాంపోనెంట్‌గా మార్చండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "componentName": "కాంపోనెంట్ పేరు",
+      "exportStyle": "ఎగుమతి",
+      "spread": "<svg>పై props స్ప్రెడ్ చేయండి",
+      "em": "సైజు 1em (టెక్స్ట్‌తో పాటు మారుతుంది)",
+      "currentColor": "currentColor ఉపయోగించండి",
+      "clean": "ఎడిటర్ మెటాడేటాను తీసివేయండి",
+      "preview": "ప్రివ్యూ",
+      "noSvg": "<svg> ఎలిమెంట్ కనుగొనబడలేదు. SVG మార్కప్‌ను అతికించండి."
+    }
+  },
+  "svg-to-react-native": {
+    "name": "SVG నుండి React Native",
+    "desc": "SVG మార్కప్‌ను iOS మరియు Android కోసం సిద్ధంగా ఉన్న react-native-svg కాంపోనెంట్‌గా మార్చండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "componentName": "కాంపోనెంట్ పేరు",
+      "exportStyle": "ఎగుమతి",
+      "spread": "<Svg>పై props స్ప్రెడ్ చేయండి",
+      "currentColor": "currentColor ఉపయోగించండి",
+      "clean": "ఎడిటర్ మెటాడేటాను తీసివేయండి",
+      "preview": "ప్రివ్యూ",
+      "noSvg": "<svg> ఎలిమెంట్ కనుగొనబడలేదు. SVG మార్కప్‌ను అతికించండి.",
+      "droppedTags": "react-native-svg మద్దతు ఇవ్వదు, తీసివేయబడ్డాయి: {tags}",
+      "droppedClass": "class అట్రిబ్యూట్‌లు తీసివేయబడ్డాయి: React Nativeలో CSS క్లాస్‌లు ఉండవు."
+    }
+  },
+  "openapi-to-typescript": {
+    "name": "OpenAPI నుండి TypeScript",
+    "desc": "OpenAPI 3 లేదా Swagger 2 స్పెక్ నుండి TypeScript టైప్‌లను మరియు ఐచ్ఛికంగా టైప్ చేసిన fetch క్లయింట్‌ను రూపొందించండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ",
+      "notes": "గమనికలు",
+      "inputLabel": "OpenAPI (JSON లేదా YAML)",
+      "invalidSpec": "స్పెక్‌ను చదవలేకపోయాము: {detail}",
+      "notOpenApi": "ఇది OpenAPI లేదా Swagger డాక్యుమెంట్‌లా కనిపించడం లేదు (openapi లేదా swagger ఫీల్డ్ లేదు).",
+      "style": "ఆబ్జెక్ట్ టైప్‌లు",
+      "enums": "Enum‌లు",
+      "enumUnion": "స్ట్రింగ్ యూనియన్",
+      "dates": "తేదీ-సమయ ఫీల్డ్‌లు",
+      "operations": "ఆపరేషన్ టైప్‌లు (params, body, response)",
+      "client": "టైప్ చేసిన fetch క్లయింట్",
+      "readonly": "Readonly"
+    }
+  }
+}

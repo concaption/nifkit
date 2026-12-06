@@ -98,8 +98,37 @@
       "readingTime": "Czas czytania",
       "min": "min",
       "example": "Wypróbuj przykład",
-      "openFile": "Otwórz plik"
-    }
+      "openFile": "Otwórz plik",
+      "speakingTime": "Czas mówienia",
+      "selection": "Zaznaczono: {words} słów, {chars} znaków",
+      "perSentence": "Średnia długość zdania: {n} słów. Zaznacz fragment tekstu, aby policzyć tylko jego.",
+      "savedNote": "Tekst jest zapisany w tej przeglądarce, więc odświeżenie strony go nie usunie.",
+      "goal": "Cel",
+      "goalHint": "Opcjonalny limit, np. dla eseju lub posta.",
+      "goalLeft": "Zostało {n} słów",
+      "keywords": "Najczęstsze słowa",
+      "skipCommon": "Pomiń popularne słowa",
+      "word": "Słowo",
+      "count": "Liczba",
+      "density": "Udział",
+      "noKeywords": "Żadne słowo nie zostało jeszcze użyte więcej niż raz.",
+      "goalUnit": "Liczba",
+      "charsLeft": "Zostało {n} znaków",
+      "pX": "Post na X",
+      "pXHint": "280 znaków, czyli limit standardowego posta na X.",
+      "pMeta": "Meta opis",
+      "pMetaHint": "Około 160 znaków, zanim wyniki wyszukiwania go utną.",
+      "pEssay": "Esej, 500 słów",
+      "pEssayHint": "Typowa długość eseju lub pracy domowej.",
+      "pTalk": "Wystąpienie na 5 minut",
+      "pTalkHint": "Około 650 słów w spokojnym tempie mówienia."
+    },
+    "howto": [
+      "Wpisz lub wklej tekst w polu albo otwórz plik tekstowy.",
+      "Podczas pisania sprawdzaj liczbę słów, znaków, zdań, akapitów oraz czas czytania i mówienia.",
+      "Zaznacz fragment tekstu, aby policzyć tylko go, albo ustaw cel słów, by zobaczyć, ile jeszcze zostało.",
+      "Sprawdź listę najczęstszych słów, aby znaleźć powtórzenia. Tekst zostaje w tej przeglądarce, więc odświeżenie strony go nie usunie."
+    ]
   },
   "character-counter": {
     "name": "Licznik znaków",
@@ -399,7 +428,16 @@
       "list": "Elementy listy",
       "classic": "Zacznij od „Lorem ipsum”",
       "html": "Znaczniki HTML",
-      "chars": "znaki"
+      "chars": "znaki",
+      "pHeadline": "Nagłówek",
+      "pHeadlineHint": "Osiem słów na makietę tytułu lub przycisku.",
+      "pParagraph": "Jeden akapit",
+      "pParagraphHint": "Jeden blok tekstu zastępczego.",
+      "pArticle": "Artykuł",
+      "pArticleHint": "Pięć akapitów do wypełnienia układu bloga lub strony.",
+      "pList": "Lista",
+      "pListHint": "Sześć punktów do listy funkcji.",
+      "pHtmlHint": "Pięć akapitów w znacznikach <p>, gotowych do wklejenia w kod."
     }
   },
   "slug-generator": {

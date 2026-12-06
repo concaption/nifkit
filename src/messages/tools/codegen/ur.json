@@ -1,1 +1,519 @@
-{}
+{
+  "json-to-zod": {
+    "name": "JSON سے Zod Schema",
+    "desc": "نمونہ JSON سے Zod ویلیڈیشن اسکیما بنائیں، جس میں نیسٹڈ آبجیکٹس، اختیاری فیلڈز اور اسٹرنگ فارمیٹس شامل ہیں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "rootName": "روٹ کا نام",
+      "invalidJson": "یہ درست JSON نہیں ہے: {detail}",
+      "allRequired": "ہر فیلڈ کو لازمی سمجھیں",
+      "suffix": "اسکیما نام کا لاحقہ",
+      "version": "Zod ورژن",
+      "types": "اخذ کردہ ٹائپس ایکسپورٹ کریں",
+      "formats": "فارمیٹس کی شناخت کریں (ای میل، URL، تاریخ، UUID)",
+      "strict": "سخت آبجیکٹس (نامعلوم کیز مسترد کریں)",
+      "nullish": "غائب یا null کے لیے .nullish() استعمال کریں"
+    }
+  },
+  "json-to-java": {
+    "name": "JSON سے Java کلاسز",
+    "desc": "نمونہ JSON کو Java POJOs، Lombok کلاسز یا Jackson یا Gson اینوٹیشنز والے ریکارڈز میں تبدیل کریں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "rootName": "روٹ کا نام",
+      "invalidJson": "یہ درست JSON نہیں ہے: {detail}",
+      "allRequired": "ہر فیلڈ کو لازمی سمجھیں",
+      "pkg": "پیکیج",
+      "style": "کلاس کا انداز",
+      "stylePlain": "Getters اور setters",
+      "annotations": "اینوٹیشنز",
+      "none": "کوئی نہیں",
+      "nested": "نیسٹڈ اسٹیٹک کلاسز (ایک فائل)",
+      "primitives": "پرمیٹوز استعمال کریں (int, boolean)",
+      "dates": "تاریخ کی اسٹرنگز کے لیے java.time استعمال کریں"
+    }
+  },
+  "json-to-python": {
+    "name": "JSON سے Python کلاسز",
+    "desc": "نمونہ JSON سے Python dataclasses یا TypedDicts بنائیں، آپ کے Python ورژن کے مطابق ٹائپ ہنٹس کے ساتھ۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "rootName": "روٹ کا نام",
+      "invalidJson": "یہ درست JSON نہیں ہے: {detail}",
+      "allRequired": "ہر فیلڈ کو لازمی سمجھیں",
+      "style": "انداز",
+      "version": "Python ورژن",
+      "fromDict": "from_dict اور to_dict شامل کریں",
+      "dates": "تاریخ کی اسٹرنگز کے لیے datetime استعمال کریں",
+      "frozen": "Frozen (ناقابل تبدیل)",
+      "slots": "slots استعمال کریں"
+    }
+  },
+  "json-to-pydantic": {
+    "name": "JSON سے Pydantic ماڈلز",
+    "desc": "نمونہ JSON سے Pydantic v2 ماڈلز بنائیں، جن میں فیلڈ الیاسز، اختیاری فیلڈز اور نیسٹڈ ماڈلز شامل ہیں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "rootName": "روٹ کا نام",
+      "invalidJson": "یہ درست JSON نہیں ہے: {detail}",
+      "allRequired": "ہر فیلڈ کو لازمی سمجھیں",
+      "version": "Python ورژن",
+      "dates": "تاریخ کی اسٹرنگز کے لیے datetime استعمال کریں",
+      "emailStr": "ای میلز کے لیے EmailStr استعمال کریں",
+      "optionalDefault": "اختیاری فیلڈز کی ڈیفالٹ ویلیو None رکھیں",
+      "frozen": "Frozen ماڈلز",
+      "forbidExtra": "اضافی فیلڈز ممنوع کریں"
+    }
+  },
+  "json-to-go": {
+    "name": "JSON سے Go Struct",
+    "desc": "نمونہ JSON کو json ٹیگز، omitempty اور درست Go نیمنگ کے ساتھ Go structs میں تبدیل کریں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "rootName": "روٹ کا نام",
+      "invalidJson": "یہ درست JSON نہیں ہے: {detail}",
+      "allRequired": "ہر فیلڈ کو لازمی سمجھیں",
+      "pkg": "پیکیج",
+      "omitempty": "اختیاری فیلڈز میں omitempty شامل کریں",
+      "pointers": "اختیاری فیلڈز کے لیے پوائنٹرز",
+      "inline": "نیسٹڈ structs ان لائن رکھیں",
+      "time": "تاریخ کی اسٹرنگز کے لیے time.Time استعمال کریں",
+      "anyKeyword": "interface{} کی جگہ any استعمال کریں",
+      "int64": "انٹیجرز کے لیے int64 استعمال کریں"
+    }
+  },
+  "json-to-csharp": {
+    "name": "JSON سے C# کلاسز",
+    "desc": "نمونہ JSON سے C# کلاسز یا ریکارڈز بنائیں، System.Text.Json یا Newtonsoft ایٹریبیوٹس کے ساتھ۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "rootName": "روٹ کا نام",
+      "invalidJson": "یہ درست JSON نہیں ہے: {detail}",
+      "allRequired": "ہر فیلڈ کو لازمی سمجھیں",
+      "namespace": "نیم اسپیس",
+      "kind": "ٹائپ",
+      "serializer": "سیریلائزر",
+      "none": "کوئی نہیں",
+      "attrAlways": "نام کے ایٹریبیوٹس ہمیشہ شامل کریں",
+      "nullable": "Nullable ریفرنس ٹائپس",
+      "required": "لازمی ممبرز نشان زد کریں",
+      "init": "Init-only سیٹرز",
+      "dates": "تاریخ کی اسٹرنگز کے لیے DateTime استعمال کریں"
+    }
+  },
+  "json-to-kotlin": {
+    "name": "JSON سے Kotlin ڈیٹا کلاسز",
+    "desc": "نمونہ JSON سے kotlinx.serialization، Moshi، Gson یا Jackson کے لیے Kotlin ڈیٹا کلاسز بنائیں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "rootName": "روٹ کا نام",
+      "invalidJson": "یہ درست JSON نہیں ہے: {detail}",
+      "allRequired": "ہر فیلڈ کو لازمی سمجھیں",
+      "pkg": "پیکیج",
+      "lib": "لائبریری",
+      "none": "کوئی نہیں",
+      "mutable": "تبدیل ہونے والی پراپرٹیز (var)",
+      "defaults": "اختیاری فیلڈز کی ڈیفالٹ ویلیوز",
+      "annotateAll": "ہر پراپرٹی پر اینوٹیشن لگائیں"
+    }
+  },
+  "json-to-swift": {
+    "name": "JSON سے Swift Codable",
+    "desc": "نمونہ JSON سے Swift Codable structs بنائیں، CodingKeys صرف وہیں جہاں نام مختلف ہوں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "rootName": "روٹ کا نام",
+      "invalidJson": "یہ درست JSON نہیں ہے: {detail}",
+      "allRequired": "ہر فیلڈ کو لازمی سمجھیں",
+      "protocol": "پروٹوکول",
+      "mutable": "تبدیل ہونے والی پراپرٹیز (var)",
+      "alwaysKeys": "CodingKeys ہمیشہ لکھیں",
+      "types": "Date اور URL ٹائپس استعمال کریں",
+      "hashable": "Hashable",
+      "pub": "پبلک ٹائپس"
+    }
+  },
+  "json-to-rust": {
+    "name": "JSON سے Rust Structs",
+    "desc": "نمونہ JSON سے serde derives کے ساتھ Rust structs بنائیں، جن میں Option فیلڈز اور renames شامل ہیں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "rootName": "روٹ کا نام",
+      "invalidJson": "یہ درست JSON نہیں ہے: {detail}",
+      "allRequired": "ہر فیلڈ کو لازمی سمجھیں",
+      "pub": "پبلک فیلڈز",
+      "skipNone": "سیریلائز کرتے وقت None چھوڑ دیں",
+      "renameAll": "ممکن ہو تو rename_all استعمال کریں",
+      "chrono": "تاریخ کی اسٹرنگز کے لیے chrono استعمال کریں",
+      "i32": "چھوٹے انٹیجرز کے لیے i32 استعمال کریں"
+    }
+  },
+  "json-to-dart": {
+    "name": "JSON سے Dart کلاسز",
+    "desc": "نمونہ JSON سے Dart ماڈل کلاسز بنائیں، fromJson اور toJson یا json_serializable کے ساتھ۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "rootName": "روٹ کا نام",
+      "invalidJson": "یہ درست JSON نہیں ہے: {detail}",
+      "allRequired": "ہر فیلڈ کو لازمی سمجھیں",
+      "style": "انداز",
+      "styleManual": "ہاتھ سے لکھا fromJson",
+      "copyWith": "copyWith شامل کریں",
+      "dates": "تاریخ کی اسٹرنگز کے لیے DateTime استعمال کریں",
+      "requiredNamed": "لازمی نامزد پیرامیٹرز",
+      "toStringEq": "toString، == اور hashCode شامل کریں"
+    }
+  },
+  "json-to-php": {
+    "name": "JSON سے PHP کلاسز",
+    "desc": "نمونہ JSON سے ٹائپ شدہ PHP 8 کلاسز بنائیں، کنسٹرکٹر پروموشن اور fromArray ہیلپرز کے ساتھ۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "rootName": "روٹ کا نام",
+      "invalidJson": "یہ درست JSON نہیں ہے: {detail}",
+      "allRequired": "ہر فیلڈ کو لازمی سمجھیں",
+      "namespace": "نیم اسپیس",
+      "propCase": "پراپرٹی کے نام",
+      "keepKeys": "JSON کیز برقرار رکھیں",
+      "readonly": "Readonly پراپرٹیز",
+      "final": "Final کلاسز",
+      "fromArray": "fromArray شامل کریں",
+      "jsonSerializable": "JsonSerializable نافذ کریں",
+      "strictTypes": "declare(strict_types=1)",
+      "dates": "تاریخ کی اسٹرنگز کے لیے DateTimeImmutable استعمال کریں"
+    }
+  },
+  "fetch-to-curl": {
+    "name": "Fetch سے cURL",
+    "desc": "JavaScript fetch() کالز کو Bash، cmd.exe یا PowerShell کے لیے curl کمانڈز میں تبدیل کریں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "inputLabel": "JavaScript",
+      "shell": "شیل",
+      "multiline": "ہر لائن میں ایک آپشن",
+      "longFlags": "لمبے آپشن نام",
+      "location": "ری ڈائریکٹس فالو کریں (-L)",
+      "compressed": "کمپریسڈ جواب کی درخواست کریں",
+      "silent": "خاموش (-sS)",
+      "noFetch": "کوئی fetch( کال نہیں ملی۔ وہ کوڈ پیسٹ کریں جو fetch(url, options) کو کال کرتا ہو۔",
+      "call": "کال {n}",
+      "psNote": "curl.exe استعمال کرتا ہے تاکہ PowerShell اپنا curl alias نہ چلائے۔ Windows PowerShell 5.1 میں آرگومنٹس کے اندر ڈبل کوٹس ہٹ سکتے ہیں؛ PowerShell 7.3 اور بعد کے ورژنز انہیں جیسا لکھا ہو ویسا ہی پاس کرتے ہیں۔",
+      "note_unresolved": "{detail} رن ٹائم پر حساب ہوتا ہے اور اسے پلیس ہولڈر کے طور پر چھوڑ دیا گیا ہے۔ چلانے سے پہلے اسے تبدیل کریں۔",
+      "note_template": "ٹیمپلیٹ ایکسپریشن {detail} حل نہیں ہو سکا اور جیسا تھا ویسا ہی چھوڑ دیا گیا۔",
+      "note_credentials": "credentials: \"{detail}\" براؤزر کی کوکیز بھیجتا ہے۔ -b پلیس ہولڈر کو اپنی اصل کوکیز سے بدلیں۔",
+      "note_formFile": "فارم فیلڈ {detail} میں فائل ہے: @ پاتھ کو ڈسک پر موجود فائل کی طرف کریں۔",
+      "note_bodyUnknown": "باڈی ({detail}) کوڈ سے پڑھی نہیں جا سکی۔ کمانڈ میں ڈیٹا چیک کریں۔",
+      "note_parse": "یہ کال پڑھی نہیں جا سکی: {detail}",
+      "note_spread": "{detail} ایسی ویلیو سے اسپریڈ کیا گیا ہے جو کوڈ میں موجود نہیں۔ وہ ہیڈرز خود شامل کریں۔",
+      "note_mode": "mode: \"no-cors\" صرف براؤزرز میں لاگو ہوتا ہے؛ curl درخواست معمول کے مطابق بھیجتا ہے۔"
+    }
+  },
+  "sql-to-jpa": {
+    "name": "SQL سے JPA Entities",
+    "desc": "CREATE TABLE اسٹیٹمنٹس کو ids، کالمز اور تعلقات کے ساتھ JPA entity کلاسز میں تبدیل کریں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "invalidSql": "SQL پڑھی نہیں جا سکی: {detail}",
+      "noTables": "کوئی CREATE TABLE اسٹیٹمنٹ نہیں ملی۔ ایک یا زیادہ CREATE TABLE اسٹیٹمنٹس پیسٹ کریں۔",
+      "singular": "واحد نام (users سے User)",
+      "pkg": "پیکیج",
+      "ns": "Persistence API",
+      "dates": "تاریخ کی ٹائپس",
+      "relations": "فارن کیز کو تعلقات کے طور پر میپ کریں"
+    }
+  },
+  "sql-to-prisma": {
+    "name": "SQL سے Prisma Schema",
+    "desc": "CREATE TABLE اسٹیٹمنٹس کو ماڈلز، ریلیشنز اور enums کے ساتھ Prisma اسکیما میں تبدیل کریں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "invalidSql": "SQL پڑھی نہیں جا سکی: {detail}",
+      "noTables": "کوئی CREATE TABLE اسٹیٹمنٹ نہیں ملی۔ ایک یا زیادہ CREATE TABLE اسٹیٹمنٹس پیسٹ کریں۔",
+      "singular": "واحد نام (users سے User)",
+      "provider": "ڈیٹا بیس",
+      "camelFields": "camelCase فیلڈز (@map کے ساتھ)",
+      "nativeTypes": "نیٹو ڈیٹا بیس ٹائپس (@db)",
+      "relations": "ریلیشنز بنائیں"
+    }
+  },
+  "sql-to-sqlalchemy": {
+    "name": "SQL سے SQLAlchemy ماڈلز",
+    "desc": "CREATE TABLE اسٹیٹمنٹس سے SQLAlchemy ORM ماڈلز بنائیں، 2.0 ٹائپڈ انداز یا کلاسک انداز میں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "invalidSql": "SQL پڑھی نہیں جا سکی: {detail}",
+      "noTables": "کوئی CREATE TABLE اسٹیٹمنٹ نہیں ملی۔ ایک یا زیادہ CREATE TABLE اسٹیٹمنٹس پیسٹ کریں۔",
+      "singular": "واحد نام (users سے User)",
+      "style": "انداز",
+      "style20": "2.0 (Mapped)",
+      "style14": "کلاسک (Column)",
+      "relationships": "relationship() شامل کریں"
+    }
+  },
+  "sql-to-typescript": {
+    "name": "SQL سے TypeScript ٹائپس",
+    "desc": "CREATE TABLE اسٹیٹمنٹس سے TypeScript انٹرفیسز بنائیں، انسرٹ ٹائپس اور enum یونینز کے ساتھ۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "invalidSql": "SQL پڑھی نہیں جا سکی: {detail}",
+      "noTables": "کوئی CREATE TABLE اسٹیٹمنٹ نہیں ملی۔ ایک یا زیادہ CREATE TABLE اسٹیٹمنٹس پیسٹ کریں۔",
+      "singular": "واحد نام (users سے User)",
+      "style": "ڈیکلریشن",
+      "naming": "فیلڈ کے نام",
+      "dates": "تاریخ کے کالمز",
+      "nullStyle": "Nullable کالمز",
+      "insertTypes": "انسرٹ ٹائپس شامل کریں",
+      "exported": "ٹائپس ایکسپورٹ کریں"
+    }
+  },
+  "sql-to-go-struct": {
+    "name": "SQL سے Go Struct",
+    "desc": "CREATE TABLE اسٹیٹمنٹس کو db، json اور GORM ٹیگز کے ساتھ Go structs میں تبدیل کریں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "invalidSql": "SQL پڑھی نہیں جا سکی: {detail}",
+      "noTables": "کوئی CREATE TABLE اسٹیٹمنٹ نہیں ملی۔ ایک یا زیادہ CREATE TABLE اسٹیٹمنٹس پیسٹ کریں۔",
+      "singular": "واحد نام (users سے User)",
+      "pkg": "پیکیج",
+      "nulls": "Nullable کالمز",
+      "json": "json ٹیگز شامل کریں",
+      "jsonCase": "JSON کی کیس",
+      "gorm": "GORM ٹیگز شامل کریں"
+    }
+  },
+  "graphql-to-typescript": {
+    "name": "GraphQL سے TypeScript",
+    "desc": "GraphQL اسکیما سے TypeScript ٹائپس بنائیں: ٹائپس، ان پٹس، enums، یونینز اور فیلڈ آرگومنٹس۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "loading": "GraphQL پارسر لوڈ ہو رہا ہے...",
+      "invalidSchema": "اسکیما پارس نہیں ہو سکا: {detail}",
+      "enums": "Enums",
+      "enumUnion": "اسٹرنگ یونین",
+      "nullable": "Nullable فیلڈز",
+      "scalars": "حسب ضرورت اسکیلرز (Name=type)",
+      "optionalNullable": "Nullable فیلڈز اختیاری ہیں (?)",
+      "args": "آرگومنٹ ٹائپس",
+      "typename": "__typename شامل کریں",
+      "readonly": "Readonly",
+      "exported": "ٹائپس ایکسپورٹ کریں"
+    }
+  },
+  "typescript-to-javascript": {
+    "name": "TypeScript سے JavaScript",
+    "desc": "TypeScript ٹائپس ہٹائیں اور TS یا TSX کو اپنے براؤزر میں سادہ JavaScript میں کمپائل کریں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "loading": "کمپائلر لوڈ ہو رہا ہے...",
+      "jsxPreserve": "JSX برقرار رکھیں",
+      "jsxAutomatic": "React آٹومیٹک رن ٹائم",
+      "jsxClassic": "React.createElement",
+      "modules": "ماڈیولز",
+      "format": "آؤٹ پٹ فارمیٹ کریں (Prettier)",
+      "keepImports": "غیر استعمال شدہ امپورٹس برقرار رکھیں"
+    }
+  },
+  "css-to-tailwind": {
+    "name": "CSS سے Tailwind",
+    "desc": "CSS رولز کو Tailwind CSS یوٹیلٹی کلاسز میں تبدیل کریں، hover، میڈیا کوئریز اور مزید کے ویریئنٹس کے ساتھ۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "output": "آؤٹ پٹ",
+      "classList": "کلاس لسٹس",
+      "rootSize": "روٹ فونٹ سائز",
+      "arbitrary": "عین مماثلت نہ ہونے پر من مانی ویلیوز",
+      "nearest": "قریب ترین رنگ پر سیٹ کریں",
+      "unmatched": "{n} ڈیکلریشنز کا Tailwind میں کوئی مماثل نہیں ملا:"
+    }
+  },
+  "tailwind-to-css": {
+    "name": "Tailwind سے CSS",
+    "desc": "Tailwind یوٹیلٹی کلاسز کو ان سے بننے والی سادہ CSS میں تبدیل کریں، ویریئنٹس اور بریک پوائنٹس سمیت۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "inputLabel": "Tailwind کلاسز یا HTML",
+      "mode": "آؤٹ پٹ",
+      "combined": "ایک رول",
+      "perClass": "ہر کلاس کے لیے ایک رول",
+      "selector": "سلیکٹر",
+      "colors": "رنگ",
+      "unknown": "{n} کلاسز پہچانی نہیں گئیں:"
+    }
+  },
+  "css-to-js-object": {
+    "name": "CSS سے JS Object",
+    "desc": "CSS کو React یا CSS-in-JS کے لیے JavaScript اسٹائل آبجیکٹس میں تبدیل کریں، اور واپس بھی۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "direction": "سمت",
+      "cssToJs": "CSS سے JS",
+      "jsToCss": "JS سے CSS",
+      "jsObject": "JS آبجیکٹ",
+      "format": "فارمیٹ",
+      "jsLiteral": "JS آبجیکٹ",
+      "quotes": "کوٹس",
+      "pxToNumber": "px ویلیوز کو نمبرز کے طور پر لکھیں",
+      "nest": "سوڈو کلاسز کو نیسٹ کریں (&:hover)",
+      "selector": "واحد آبجیکٹ کے لیے سلیکٹر",
+      "addPx": "سادہ نمبرز میں px شامل کریں",
+      "notObject": "JavaScript آبجیکٹ لٹریل پیسٹ کریں، مثلاً { color: \"red\", padding: 8 }۔"
+    }
+  },
+  "scss-to-css": {
+    "name": "SCSS سے CSS",
+    "desc": "سرکاری Dart Sass کمپائلر کے ساتھ SCSS یا انڈنٹڈ Sass کو اپنے براؤزر میں CSS میں کمپائل کریں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "loading": "Sass کمپائلر لوڈ ہو رہا ہے (چند MB کا ایک بار کا ڈاؤن لوڈ)...",
+      "noImports": "دوسری فائلوں کی امپورٹس یہاں حل نہیں ہو سکتیں۔ امپورٹ کیا گیا کوڈ ایڈیٹر میں پیسٹ کریں۔",
+      "syntax": "سنٹیکس",
+      "indented": "انڈنٹڈ (.sass)",
+      "style": "آؤٹ پٹ",
+      "expanded": "پھیلا ہوا",
+      "compressed": "مختصر (Minified)",
+      "sourceMap": "ان لائن سورس میپ"
+    }
+  },
+  "less-to-css": {
+    "name": "LESS سے CSS",
+    "desc": "LESS اسٹائل شیٹس کو اپنے براؤزر میں CSS میں کمپائل کریں، ویری ایبلز، مکسنز، گارڈز اور فنکشنز کے ساتھ۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "loading": "LESS کمپائلر لوڈ ہو رہا ہے...",
+      "noImports": "دوسری فائلوں کی امپورٹس یہاں حل نہیں ہو سکتیں۔ امپورٹ کیا گیا کوڈ ایڈیٹر میں پیسٹ کریں۔",
+      "output": "آؤٹ پٹ",
+      "expanded": "پھیلا ہوا",
+      "compressed": "مختصر (Minified)",
+      "math": "ریاضی",
+      "mathParens": "تقسیم صرف قوسین میں",
+      "mathAlways": "ہمیشہ حل کریں",
+      "strictUnits": "سخت یونٹس"
+    }
+  },
+  "html-to-jsx": {
+    "name": "HTML سے JSX",
+    "desc": "HTML کو React کے لیے درست JSX میں تبدیل کریں: className، اسٹائل آبجیکٹس، سیلف کلوزنگ ٹیگز اور مزید۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "empty": "تبدیل کرنے کے لیے کچھ نہیں ہے۔ کچھ HTML پیسٹ کریں۔",
+      "wrap": "آؤٹ پٹ",
+      "wrapComponent": "React کمپوننٹ",
+      "wrapNone": "صرف JSX",
+      "componentName": "کمپوننٹ کا نام",
+      "indent": "انڈنٹ",
+      "spaces2": "2 اسپیس",
+      "spaces4": "4 اسپیس",
+      "tab": "Tab",
+      "quotes": "کوٹس",
+      "doubleQuotes": "ڈبل",
+      "singleQuotes": "سنگل",
+      "selfClose": "خالی ایلیمنٹس کو سیلف کلوز کریں",
+      "comments": "کمنٹس برقرار رکھیں",
+      "pxNum": "px ویلیوز کو نمبرز کے طور پر لکھیں"
+    }
+  },
+  "svg-to-jsx": {
+    "name": "SVG سے JSX",
+    "desc": "SVG مارک اپ کو camelCase اٹریبیوٹس، props اسپریڈ اور currentColor کے ساتھ React کمپوننٹ میں تبدیل کریں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "componentName": "کمپوننٹ کا نام",
+      "exportStyle": "ایکسپورٹ",
+      "spread": "props کو <svg> پر اسپریڈ کریں",
+      "em": "سائز 1em (ٹیکسٹ کے ساتھ سکیل ہوتا ہے)",
+      "currentColor": "currentColor استعمال کریں",
+      "clean": "ایڈیٹر میٹا ڈیٹا ہٹائیں",
+      "preview": "پیش منظر",
+      "noSvg": "کوئی <svg> ایلیمنٹ نہیں ملا۔ SVG مارک اپ پیسٹ کریں۔"
+    }
+  },
+  "svg-to-react-native": {
+    "name": "SVG سے React Native",
+    "desc": "SVG مارک اپ کو iOS اور Android کے لیے تیار react-native-svg کمپوننٹ میں تبدیل کریں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "componentName": "کمپوننٹ کا نام",
+      "exportStyle": "ایکسپورٹ",
+      "spread": "props کو <Svg> پر اسپریڈ کریں",
+      "currentColor": "currentColor استعمال کریں",
+      "clean": "ایڈیٹر میٹا ڈیٹا ہٹائیں",
+      "preview": "پیش منظر",
+      "noSvg": "کوئی <svg> ایلیمنٹ نہیں ملا۔ SVG مارک اپ پیسٹ کریں۔",
+      "droppedTags": "react-native-svg میں معاون نہیں اور ہٹا دیے گئے: {tags}",
+      "droppedClass": "class اٹریبیوٹس ہٹا دیے گئے: React Native میں CSS کلاسز نہیں ہوتیں۔"
+    }
+  },
+  "openapi-to-typescript": {
+    "name": "OpenAPI سے TypeScript",
+    "desc": "OpenAPI 3 یا Swagger 2 اسپیک سے TypeScript ٹائپس اور اختیاری ٹائپڈ fetch کلائنٹ بنائیں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال",
+      "notes": "نوٹس",
+      "inputLabel": "OpenAPI (JSON یا YAML)",
+      "invalidSpec": "اسپیک پڑھی نہیں جا سکی: {detail}",
+      "notOpenApi": "یہ OpenAPI یا Swagger دستاویز نہیں لگتی (openapi یا swagger فیلڈ موجود نہیں)۔",
+      "style": "آبجیکٹ ٹائپس",
+      "enums": "Enums",
+      "enumUnion": "اسٹرنگ یونین",
+      "dates": "ڈیٹ ٹائم فیلڈز",
+      "operations": "آپریشن ٹائپس (params، body، response)",
+      "client": "ٹائپڈ fetch کلائنٹ",
+      "readonly": "Readonly"
+    }
+  }
+}

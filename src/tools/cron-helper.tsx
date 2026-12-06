@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { CopyButton, ErrorText, Field, Segmented, fmt, type ToolProps } from "./kit";
+import { CopyButton, ErrorText, Field, Presets, Segmented, fmt, usePresets, type ToolProps } from "./kit";
 import { CronError, RANGES, nextRuns, parseCron, type Cron, type Field as CronField, type FieldKind } from "./_developer/cron";
 import { Table, td } from "./_developer/ui";
 import { intlLocale } from "@/lib/i18n";
@@ -123,9 +123,25 @@ export default function CronHelper({ t, c }: ToolProps) {
   const fmtRun = (d: Date) =>
     d.toLocaleString(lang(), { timeZone: utc === "utc" ? "UTC" : undefined, weekday: "short", year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", second: res.cron?.hasSeconds ? "2-digit" : undefined });
 
+  // The most used schedules as one-click chips (?preset=every-5-minutes); the Select below keeps the full list.
+  const presets = usePresets(
+    (
+      [
+        ["every-5-minutes", "*/5 * * * *", "prEvery5"],
+        ["hourly", "0 * * * *", "prHourly"],
+        ["daily", "0 0 * * *", "prDaily"],
+        ["weekdays-9am", "0 9 * * 1-5", "prWeekdays9"],
+        ["weekly", "0 0 * * 0", "prWeekly"],
+        ["monthly", "0 0 1 * *", "prMonthly"],
+      ] as const
+    ).map(([id, v, k]) => ({ id, label: t[k], hint: v, values: { expr: v } })),
+    { expr: [expr, setExpr] },
+  );
+
   return (
     <div className="space-y-4">
       <div className="panel space-y-3">
+        <Presets ctl={presets} c={c} />
         <div className="flex flex-wrap items-end gap-3">
           <div className="min-w-0 flex-1">
             <Input label={t.expression} value={expr} onChange={(e) => setExpr(e.target.value)} dir="ltr" className="font-mono text-base" spellCheck={false} placeholder="*/5 * * * *" />

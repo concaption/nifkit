@@ -19,7 +19,17 @@
       "before": "Original",
       "after": "Komprimiert",
       "qualityUsed": "Qualität {q}%",
-      "fitCount": "{n} von {total} Bildern erreichen die Zielgröße"
+      "fitCount": "{n} von {total} Bildern erreichen die Zielgröße",
+      "pSignature": "Unterschrift",
+      "pSignatureHint": "Unter 20 KB als JPG, die übliche Obergrenze für Unterschriftsscans bei Prüfungs- und Bewerbungsformularen.",
+      "pPassport": "Passfoto oder Visumfoto",
+      "pPassportHint": "Unter 50 KB als JPG für Foto-Portale von Behörden. Das genaue Limit steht im Formular.",
+      "pForm": "Antragsformular",
+      "pFormHint": "Unter 100 KB als JPG, eine gängige Obergrenze bei Bewerbungs-, Prüfungs- und Schulportalen.",
+      "pWebsite": "Website",
+      "pWebsiteHint": "Unter 200 KB als WebP, lädt auf jeder Seite schnell.",
+      "pEmail": "E-Mail",
+      "pEmailHint": "Unter 1 MB als JPG, so lassen sich mehrere Bilder leicht an eine Nachricht anhängen."
     }
   },
   "heic-to-jpg": {
@@ -37,7 +47,13 @@
       "stop": "Stoppen",
       "downloadZip": "Alle herunterladen (ZIP)",
       "convertFailed": "Diese HEIC-Datei konnte nicht gelesen werden. Sie ist eventuell beschädigt oder nutzt eine Funktion, die der Decoder nicht unterstützt.",
-      "note": "Safari liest HEIC direkt. Andere Browser nutzen einen HEIC-Decoder (ca. 1.3 MB), der beim Umwandeln geladen wird; ein großes Foto kann die Seite für ein bis zwei Sekunden anhalten. Foto-Metadaten (Datum, Standort) werden nicht in die neue Datei übernommen."
+      "note": "Safari liest HEIC direkt. Andere Browser nutzen einen HEIC-Decoder (ca. 1.3 MB), der beim Umwandeln geladen wird; ein großes Foto kann die Seite für ein bis zwei Sekunden anhalten. Foto-Metadaten (Datum, Standort) werden nicht in die neue Datei übernommen.",
+      "pFull": "Volle Qualität",
+      "pFullHint": "JPG mit 95 %, volle Größe, zum Bearbeiten oder Drucken.",
+      "pShare": "Teilen oder per E-Mail",
+      "pShareHint": "JPG mit 85 %, bis zu 2048 px, lässt sich überall öffnen und bleibt klein.",
+      "pWeb": "Website",
+      "pWebHint": "WebP mit 80 %, bis zu 1600 px, für Blogs und Onlineshops."
     }
   },
   "photo-enhancer": {
@@ -96,7 +112,13 @@
       "before": "Original",
       "after": "{s}× vergrößert",
       "minLeft": "noch ca. {n} Min.",
-      "secLeft": "noch ca. {n} s"
+      "secLeft": "noch ca. {n} s",
+      "pPhoto": "Kleines Foto",
+      "pPhotoHint": "KI 4x, optimiert für echte Fotos.",
+      "pJpeg": "Unscharfes JPG",
+      "pJpegHint": "KI 4x, die auch Komprimierungsblöcke bereinigt.",
+      "pQuick": "Schnell 2x",
+      "pQuickHint": "Schnelle 2x-Vergrößerung mit Schärfung, in Sekunden fertig."
     }
   },
   "passport-photo-maker": {

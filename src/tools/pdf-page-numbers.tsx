@@ -5,7 +5,7 @@ import { Download } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Check, MoreOptions, Controls, ErrorText, baseName, download, type ToolProps } from "./kit";
+import { Check, MoreOptions, Controls, ErrorText, Presets, baseName, download, usePresets, type ToolProps } from "./kit";
 import { openPdfLib, pdfBlob, tryRanges } from "./_pdf/core";
 import { PdfInput, usePdfFile } from "./_pdf/PdfFile";
 import { PositionPicker, RangeField, StampLayout, StampPreview, StyleControls, defaultStyle, stampPages, type Pos, type Style } from "./_pdf/stamp";
@@ -36,6 +36,15 @@ export default function PdfPageNumbers({ t, c }: ToolProps) {
   const [style, setStyle] = useState<Style>({ ...defaultStyle, size: 10 });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const presets = usePresets(
+    [
+      { id: "report", label: t.pReport, hint: t.pReportHint, values: { pos: "bc" as Pos, format: "Page {n} of {total}", mirror: false } },
+      { id: "simple", label: t.pSimple, hint: t.pSimpleHint, values: { pos: "bc" as Pos, format: "{n}", mirror: false } },
+      { id: "book", label: t.pBook, hint: t.pBookHint, values: { pos: "br" as Pos, format: "{n}", mirror: true } },
+      { id: "roman", label: t.pRoman, hint: t.pRomanHint, values: { pos: "bc" as Pos, format: "{roman}", mirror: false } },
+    ],
+    { pos: [pos, setPos], format: [format, setFormat], mirror: [mirror, setMirror] },
+  );
 
   const targets = tryRanges(range, pdf.pages);
   // "Page {n}" and "Page {n} of {total}" are whole-sentence templates per locale (fmtPage, fmtPageOf), so word
@@ -87,6 +96,7 @@ export default function PdfPageNumbers({ t, c }: ToolProps) {
   const first = targets?.[0] ?? -1;
   return (
     <div className="space-y-4">
+      <Presets ctl={presets} c={c} />
       <PdfInput pdf={pdf} t={t} c={c} />
       {pdf.ready && (
         <>

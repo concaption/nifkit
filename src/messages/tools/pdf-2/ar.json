@@ -102,7 +102,15 @@
       "summary": "{n} صور، {size} إجمالًا",
       "pageAlt": "الصفحة {n}",
       "pageN": "الصفحة {n}",
-      "unsupported": "لا يستطيع متصفحك إنشاء صور PNG."
+      "unsupported": "لا يستطيع متصفحك إنشاء صور PNG.",
+      "pScreen": "الشاشة",
+      "pScreenHint": "150 DPI، واضحة على الشاشات وخفيفة للمشاركة.",
+      "pPrint": "طباعة 300 DPI",
+      "pPrintHint": "300 DPI، الدقة المعتادة للطباعة.",
+      "pThumbs": "صور مصغّرة",
+      "pThumbsHint": "معاينات صغيرة بدقة 72 DPI لكل صفحة.",
+      "pTransparent": "شفاف",
+      "pTransparentHint": "PNG بدقة 300 DPI بدون خلفية الصفحة البيضاء، للتراكبات والعروض التقديمية."
     }
   },
   "pdf-crop": {
@@ -284,7 +292,13 @@
       "summary": "{n} صور، {size} إجمالًا",
       "pageAlt": "الصفحة {n}",
       "pageN": "الصفحة {n}",
-      "unsupported": "لا يستطيع متصفحك إنشاء صور WebP (إصدارات Safari القديمة). استخدم تحويل PDF إلى PNG أو افتح هذه الصفحة في Chrome أو Edge أو Firefox."
+      "unsupported": "لا يستطيع متصفحك إنشاء صور WebP (إصدارات Safari القديمة). استخدم تحويل PDF إلى PNG أو افتح هذه الصفحة في Chrome أو Edge أو Firefox.",
+      "pScreen": "الشاشة",
+      "pScreenHint": "150 DPI، واضحة على الشاشات وخفيفة للمشاركة.",
+      "pPrint": "طباعة 300 DPI",
+      "pPrintHint": "300 DPI، الدقة المعتادة للطباعة.",
+      "pThumbs": "صور مصغّرة",
+      "pThumbsHint": "معاينات صغيرة بدقة 72 DPI لكل صفحة."
     }
   },
   "pdf-change-password": {

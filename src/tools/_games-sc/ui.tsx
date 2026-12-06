@@ -44,13 +44,16 @@ export function useSaved<T>(key: string, initial: T): [T, (v: T | ((p: T) => T))
 }
 
 /** Seconds elapsed while `running`; resets when `resetKey` changes. */
-export function useClock(running: boolean, resetKey: unknown): number {
+export function useClock(running: boolean, resetKey: unknown, from = 0): number {
   const [secs, setSecs] = useState(0);
   const start = useRef<number | null>(null);
   const base = useRef(0);
+  // `from` seeds the clock when `resetKey` changes (a restored game carries on from its saved time).
+  const fromRef = useRef(from);
+  fromRef.current = from;
   useEffect(() => {
-    setSecs(0);
-    base.current = 0;
+    setSecs(fromRef.current);
+    base.current = fromRef.current;
     start.current = null;
   }, [resetKey]);
   useEffect(() => {

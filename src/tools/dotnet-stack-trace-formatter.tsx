@@ -55,7 +55,7 @@ export default function DotnetStackTraceFormatter({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
-      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".txt,.log,.err,.out,text/plain" placeholder={t.placeholder} sample={DOTNET_TRACE} sampleLabel={t.sample} />
+      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".txt,.log,.err,.out,text/plain" placeholder={t.placeholder} sample={DOTNET_TRACE} />
       <Controls>
         <Check label={t.collapse} v={collapse} set={setCollapse} />
         <Check label={t.noAsync} v={noAsync} set={setNoAsync} />

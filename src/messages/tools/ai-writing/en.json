@@ -1,7 +1,7 @@
 {
   "text-summarizer": {
     "name": "Text Summarizer",
-    "desc": "Turn long text into key points, a TL;DR, a teaser or a headline with Chrome's on-device AI, or an offline extractive summary in any browser.",
+    "desc": "Turn long text into key points, a TL;DR, a teaser or a headline with Chrome's on-device AI, Gemini with your own key, or an offline extractive summary in any browser.",
     "t": {
       "aiChecking": "Checking for Chrome's built-in AI...",
       "aiReady": "Runs on your device with Chrome's built-in {api}. Your text is never sent anywhere.",
@@ -47,12 +47,36 @@
       "originalWords": "Original words",
       "summaryWords": "Summary words",
       "reduction": "Shorter by",
-      "summary": "Summary"
+      "summary": "Summary",
+      "gTitle": "Connect your own Gemini key",
+      "gIntro": "This tool uses Google's Gemini with a free API key you create yourself. It is optional and you can remove it at any time. What you send goes from your browser straight to Google with your key, never to Nifkit.",
+      "gStep1": "Create a free key in Google AI Studio",
+      "gKeyLabel": "Paste your API key",
+      "gVerify": "Verify and save",
+      "gUsing": "Using Gemini with your own key",
+      "gSent": "Sent to Google with your own key, never to Nifkit.",
+      "gModel": "Model",
+      "gRemove": "Remove key",
+      "gStoreNote": "The key is checked with a free call to Google, then kept only in this browser, encrypted. Google's terms and free-tier limits apply. Remove it here or in Settings.",
+      "gErrBadKey": "Google rejected this key. Check that you copied all of it, or create a new one in Google AI Studio.",
+      "gErrQuota": "Your key hit its rate or usage limit at Google. Wait a minute and try again, or check your quota in Google AI Studio.",
+      "gErrDenied": "Google refused the request for this key. Make sure the Gemini API is enabled for the key's project.",
+      "gErrModel": "This model is not available to your key. Pick another model.",
+      "gErrTooBig": "This file is too large to send (the limit is 14 MB). Try a smaller file.",
+      "gErrBlocked": "Gemini declined to answer ({reason}). Try rewording your request.",
+      "gErrNetwork": "Could not reach Google. Check your connection and try again.",
+      "gErrOther": "Gemini returned an error: {msg}",
+      "gErrJson": "The AI reply was not in the expected format. Press the button again.",
+      "engLabel": "AI engine",
+      "engDevice": "This device",
+      "engGemini": "Gemini (your key)",
+      "engDeviceHint": "Chrome's built-in AI: free and private, works offline once downloaded.",
+      "engGeminiHint": "More capable, handles longer input. Sent to Google with your own key."
     }
   },
   "paragraph-rewriter": {
     "name": "Paragraph Rewriter",
-    "desc": "Rewrite a paragraph to sound more formal or more casual, or make it shorter or longer, with Chrome's on-device AI.",
+    "desc": "Rewrite a paragraph to sound more formal or casual, simpler or clearer, shorter or longer, with Chrome's on-device AI or Gemini with your own key.",
     "t": {
       "aiChecking": "Checking for Chrome's built-in AI...",
       "aiReady": "Runs on your device with Chrome's built-in {api}. Your text is never sent anywhere.",
@@ -102,12 +126,42 @@
       "again": "Rewrite again",
       "wordsBefore": "Words before",
       "wordsAfter": "Words after",
-      "change": "Change"
+      "change": "Change",
+      "gTitle": "Connect your own Gemini key",
+      "gIntro": "This tool uses Google's Gemini with a free API key you create yourself. It is optional and you can remove it at any time. What you send goes from your browser straight to Google with your key, never to Nifkit.",
+      "gStep1": "Create a free key in Google AI Studio",
+      "gKeyLabel": "Paste your API key",
+      "gVerify": "Verify and save",
+      "gUsing": "Using Gemini with your own key",
+      "gSent": "Sent to Google with your own key, never to Nifkit.",
+      "gModel": "Model",
+      "gRemove": "Remove key",
+      "gStoreNote": "The key is checked with a free call to Google, then kept only in this browser, encrypted. Google's terms and free-tier limits apply. Remove it here or in Settings.",
+      "gErrBadKey": "Google rejected this key. Check that you copied all of it, or create a new one in Google AI Studio.",
+      "gErrQuota": "Your key hit its rate or usage limit at Google. Wait a minute and try again, or check your quota in Google AI Studio.",
+      "gErrDenied": "Google refused the request for this key. Make sure the Gemini API is enabled for the key's project.",
+      "gErrModel": "This model is not available to your key. Pick another model.",
+      "gErrTooBig": "This file is too large to send (the limit is 14 MB). Try a smaller file.",
+      "gErrBlocked": "Gemini declined to answer ({reason}). Try rewording your request.",
+      "gErrNetwork": "Could not reach Google. Check your connection and try again.",
+      "gErrOther": "Gemini returned an error: {msg}",
+      "gErrJson": "The AI reply was not in the expected format. Press the button again.",
+      "engLabel": "AI engine",
+      "engDevice": "This device",
+      "engGemini": "Gemini (your key)",
+      "engDeviceHint": "Chrome's built-in AI: free and private, works offline once downloaded.",
+      "engGeminiHint": "More capable, handles longer input. Sent to Google with your own key."
     }
   },
   "grammar-checker": {
     "name": "Grammar Checker",
     "desc": "Find and fix grammar, spelling and punctuation mistakes with Chrome's on-device proofreader, or offline English rules in any browser.",
+    "howto": [
+      "Paste or type your English text, or press Try an example.",
+      "Choose the method: offline rules work in any browser, and on-device AI is offered in Chrome when it is available.",
+      "Press Check text. Mistakes are marked in the text and grouped by spelling, grammar, punctuation, capitals and style.",
+      "Accept or ignore each suggestion, or accept all, then copy the corrected text."
+    ],
     "t": {
       "aiChecking": "Checking for Chrome's built-in AI...",
       "aiReady": "Runs on your device with Chrome's built-in {api}. Your text is never sent anywhere.",
@@ -181,12 +235,13 @@
       "rule_pronounI": "\"I\" is always a capital letter.",
       "rule_sentenceStart": "Start a sentence with a capital letter.",
       "rule_passive": "Passive voice. An active verb (who does what) is often clearer.",
-      "rule_longSentence": "Long sentence ({n} words). Consider splitting it."
+      "rule_longSentence": "Long sentence ({n} words). Consider splitting it.",
+      "aiOffHint": "On-device AI is not available in this browser, so the offline rules are checking your text. Pick On-device AI above to see how to turn it on."
     }
   },
   "ai-writer": {
     "name": "AI Writer",
-    "desc": "Describe what you need and get a first draft of an email, post, bio or paragraph, written on your device by Chrome's built-in AI.",
+    "desc": "Describe what you need and get a first draft of an email, reply, post, bio, product description or cover letter, written on your device by Chrome's built-in AI, or by Gemini with your own key.",
     "t": {
       "aiChecking": "Checking for Chrome's built-in AI...",
       "aiReady": "Runs on your device with Chrome's built-in {api}. Your text is never sent anywhere.",
@@ -244,7 +299,31 @@
       "draftWords": "Draft ({n} words)",
       "drafts": "Drafts",
       "draftN": "Draft {n}",
-      "editHint": "You can edit the draft here before copying it. Always check facts, names and numbers."
+      "editHint": "You can edit the draft here before copying it. Always check facts, names and numbers.",
+      "gTitle": "Connect your own Gemini key",
+      "gIntro": "This tool uses Google's Gemini with a free API key you create yourself. It is optional and you can remove it at any time. What you send goes from your browser straight to Google with your key, never to Nifkit.",
+      "gStep1": "Create a free key in Google AI Studio",
+      "gKeyLabel": "Paste your API key",
+      "gVerify": "Verify and save",
+      "gUsing": "Using Gemini with your own key",
+      "gSent": "Sent to Google with your own key, never to Nifkit.",
+      "gModel": "Model",
+      "gRemove": "Remove key",
+      "gStoreNote": "The key is checked with a free call to Google, then kept only in this browser, encrypted. Google's terms and free-tier limits apply. Remove it here or in Settings.",
+      "gErrBadKey": "Google rejected this key. Check that you copied all of it, or create a new one in Google AI Studio.",
+      "gErrQuota": "Your key hit its rate or usage limit at Google. Wait a minute and try again, or check your quota in Google AI Studio.",
+      "gErrDenied": "Google refused the request for this key. Make sure the Gemini API is enabled for the key's project.",
+      "gErrModel": "This model is not available to your key. Pick another model.",
+      "gErrTooBig": "This file is too large to send (the limit is 14 MB). Try a smaller file.",
+      "gErrBlocked": "Gemini declined to answer ({reason}). Try rewording your request.",
+      "gErrNetwork": "Could not reach Google. Check your connection and try again.",
+      "gErrOther": "Gemini returned an error: {msg}",
+      "gErrJson": "The AI reply was not in the expected format. Press the button again.",
+      "engLabel": "AI engine",
+      "engDevice": "This device",
+      "engGemini": "Gemini (your key)",
+      "engDeviceHint": "Chrome's built-in AI: free and private, works offline once downloaded.",
+      "engGeminiHint": "More capable, handles longer input. Sent to Google with your own key."
     }
   },
   "ai-translator": {

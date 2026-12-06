@@ -135,7 +135,7 @@ const smooth = (a: number, b: number, v: number) => (v <= a ? 0 : v >= b ? 1 : (
  * mode "edges" only removes background connected to the image border (keeps
  * matching colour inside the subject); "all" removes it everywhere.
  */
-export function removeColor(src: HTMLCanvasElement, o: { color: [number, number, number]; tol: number; soft: number; mode: "edges" | "all"; decontaminate: boolean }) {
+export function removeColor(src: HTMLCanvasElement, o: { color: [number, number, number]; tol: number; soft: number; mode: "edges" | "all"; decontaminate: boolean; seeds?: [number, number][] }) {
   const { out, x, img, d } = pixels(src);
   const W = out.width,
     H = out.height,
@@ -164,6 +164,8 @@ export function removeColor(src: HTMLCanvasElement, o: { color: [number, number,
     };
     for (let xx = 0; xx < W; xx++) push(xx), push((H - 1) * W + xx);
     for (let yy = 0; yy < H; yy++) push(yy * W), push(yy * W + W - 1);
+    // Extra flood starts (fractions of width/height): enclosed areas the user clicked, like the hole in a mug handle.
+    for (const [fx, fy] of o.seeds ?? []) push(Math.min(H - 1, Math.max(0, Math.floor(fy * H))) * W + Math.min(W - 1, Math.max(0, Math.floor(fx * W))));
     while (sp) {
       const p = stack[--sp];
       const px = p % W;

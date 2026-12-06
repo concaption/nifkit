@@ -1,1 +1,30 @@
-{}
+{
+  "pdf-flip": {
+    "name": "Voltear páginas de PDF",
+    "desc": "Refleja las páginas de un PDF en horizontal o en vertical, en todas las páginas o solo en las que elijas, manteniendo el texto y los vectores nítidos.",
+    "t": {
+      "direction": "Dirección",
+      "horizontal": "Reflejar de izquierda a derecha",
+      "horizontalHint": "Como el reflejo en un espejo. Ideal para transferencias con plancha e impresiones retroiluminadas.",
+      "vertical": "Voltear boca abajo",
+      "verticalHint": "La parte superior y la inferior se intercambian, y la página se lee en espejo.",
+      "both": "Ambas",
+      "bothHint": "Refleja en ambos sentidos. Se ve como un giro de 180 grados.",
+      "pagesLabel": "Páginas",
+      "allPages": "Todas las páginas",
+      "badRange": "Revisa los números de página. Usa números como 1-3, 5, 8-.",
+      "preview": "Vista previa",
+      "previewOf": "Vista previa de la página {n}",
+      "willFlip": "Se voltearán {n} de {total} páginas",
+      "save": "Guardar PDF",
+      "note": "El contenido de la página se refleja como vectores, por lo que el texto sigue siendo seleccionable y nítido. Los enlaces se mueven con el contenido. Los campos de formulario y los comentarios mantienen el texto legible.",
+      "failed": "Algo salió mal al procesar este PDF.",
+      "badPdf": "No se pudo abrir este PDF. Puede estar dañado o no ser un PDF.",
+      "pageCount": "{n} páginas",
+      "needPassword": "Este PDF está protegido con contraseña. Introduce la contraseña para abrirlo.",
+      "password": "Contraseña",
+      "wrongPassword": "La contraseña no es correcta.",
+      "unlock": "Desbloquear"
+    }
+  }
+}

@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Check, Field, Segmented, fmt, type ToolProps } from "./kit";
-import { Transform } from "./_text/Transform";
+import { TextTransform, Check, Field, Segmented, fmt, type ToolProps } from "./kit";
 import { splitLines } from "./_text/text";
 
 export default function TrimWhitespace({ t, c }: ToolProps) {
@@ -10,9 +9,9 @@ export default function TrimWhitespace({ t, c }: ToolProps) {
   const [blank, setBlank] = useState(false);
   const [nbsp, setNbsp] = useState(true);
   return (
-    <Transform
+    <TextTransform
       c={c}
-      t={t}
+      openLabel={c.openFile}
       summary={(a, b) => fmt(t.summary, { n: Math.max(0, [...a].length - [...b].length).toLocaleString() })}
       example={"   indented line   \n\ttabbed line\t\nline with trailing spaces    "}
       outName="trimmed.txt"

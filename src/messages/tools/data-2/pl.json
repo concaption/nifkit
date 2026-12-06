@@ -1,0 +1,327 @@
+{
+  "json-to-yaml": {
+    "name": "JSON na YAML",
+    "desc": "Konwertuj JSON na czytelny, przejrzysty YAML z wybranym wcięciem i cudzysłowami.",
+    "t": {
+      "openFile": "Otwórz plik",
+      "example": "Wypróbuj przykład",
+      "invalidJson": "Nieprawidłowy JSON w wierszu {line}, kolumnie {col}",
+      "indent": "Wcięcie",
+      "spaces": "spacje",
+      "quotes": "Cudzysłowy w ciągach znaków",
+      "quotesAuto": "Tylko gdy potrzeba",
+      "quotesSingle": "Zawsze 'pojedyncze'",
+      "quotesDouble": "Zawsze \"podwójne\"",
+      "sortKeys": "Sortuj klucze",
+      "flow": "Kolekcje",
+      "flowBlock": "Styl blokowy wszędzie",
+      "flowDeep": "W jednej linii poniżej 2 poziomów",
+      "flowNested": "W jednej linii poniżej 1 poziomu",
+      "wrap": "Zawijaj długie ciągi znaków po 80 kolumnach",
+      "docs": "Tablica najwyższego poziomu jako osobne dokumenty (---)"
+    }
+  },
+  "json-to-xml": {
+    "name": "JSON na XML",
+    "desc": "Zamień JSON na poprawny XML z atrybutami, własnym elementem głównym i obsługą tablic według Twoich ustawień.",
+    "t": {
+      "openFile": "Otwórz plik",
+      "example": "Wypróbuj przykład",
+      "invalidJson": "Nieprawidłowy JSON w wierszu {line}, kolumnie {col}",
+      "root": "Element główny",
+      "rootAuto": "Automatycznie",
+      "arrays": "Tablice",
+      "arraysRepeat": "Powtarzaj element",
+      "arraysWrap": "Opakuj elementy w element",
+      "indent": "Wcięcie",
+      "spaces": "spacje",
+      "tab": "Tabulator",
+      "minify": "Minifikuj",
+      "declaration": "Deklaracja XML",
+      "itemName": "Nazwa elementu tablicy",
+      "attrPrefix": "Prefiks atrybutu",
+      "attrPrefixNone": "Brak (bez atrybutów)",
+      "textKey": "Klucz tekstu",
+      "cdata": "Użyj CDATA dla tekstu z < > &"
+    }
+  },
+  "xml-to-json": {
+    "name": "XML na JSON",
+    "desc": "Konwertuj XML na JSON, zachowując atrybuty, powtarzające się elementy i tekst dokładnie tak, jak chcesz.",
+    "t": {
+      "openFile": "Otwórz plik",
+      "example": "Wypróbuj przykład",
+      "indent": "Wcięcie",
+      "spaces": "spacje",
+      "tab": "Tabulator",
+      "minify": "Minifikuj",
+      "attrPrefix": "Prefiks atrybutu",
+      "attrPrefixNone": "Brak (scal)",
+      "textKey": "Klucz tekstu",
+      "keepAttrs": "Zachowaj atrybuty",
+      "detectTypes": "Wykrywaj liczby i wartości logiczne",
+      "alwaysArray": "Zawsze używaj tablic",
+      "stripNs": "Usuń przestrzenie nazw",
+      "trimText": "Przytnij tekst",
+      "keepComments": "Zachowaj komentarze",
+      "invalidXml": "Nieprawidłowy XML",
+      "invalidXmlAt": "Nieprawidłowy XML w wierszu {line}, kolumnie {col}"
+    }
+  },
+  "json-to-toml": {
+    "name": "JSON na TOML",
+    "desc": "Konwertuj JSON na plik konfiguracyjny TOML z poprawnymi tabelami i tablicami tabel.",
+    "t": {
+      "openFile": "Otwórz plik",
+      "example": "Wypróbuj przykład",
+      "invalidJson": "Nieprawidłowy JSON w wierszu {line}, kolumnie {col}",
+      "sortKeys": "Sortuj klucze",
+      "nulls": "Wartości null",
+      "nullsDrop": "Pomiń (TOML nie ma null)",
+      "nullsEmpty": "Zapisz jako pusty ciąg znaków",
+      "rootKey": "Klucz dla tablicy najwyższego poziomu",
+      "invalidYaml": "Nie udało się sparsować YAML",
+      "invalidToml": "Nie udało się sparsować TOML",
+      "wrappedRoot": "TOML wymaga tabeli na najwyższym poziomie, więc wartość umieszczono pod kluczem \"{key}\".",
+      "nullsDropped": "Pominięto wartości null: {n}.",
+      "nullsEmptied": "Wartości null zapisane jako puste ciągi znaków: {n}."
+    }
+  },
+  "toml-to-json": {
+    "name": "TOML na JSON",
+    "desc": "Sparsuj plik TOML (Cargo.toml, pyproject.toml, pliki konfiguracyjne) i otrzymaj te same dane jako JSON.",
+    "t": {
+      "openFile": "Otwórz plik",
+      "example": "Wypróbuj przykład",
+      "indent": "Wcięcie",
+      "spaces": "spacje",
+      "tab": "Tabulator",
+      "minify": "Minifikuj",
+      "sortKeys": "Sortuj klucze",
+      "invalidToml": "Nie udało się sparsować TOML"
+    }
+  },
+  "yaml-to-toml": {
+    "name": "YAML na TOML",
+    "desc": "Konwertuj konfigurację YAML na TOML, z obsługą wartości null zgodną z wymaganiami TOML.",
+    "t": {
+      "openFile": "Otwórz plik",
+      "example": "Wypróbuj przykład",
+      "sortKeys": "Sortuj klucze",
+      "nulls": "Wartości null",
+      "nullsDrop": "Pomiń (TOML nie ma null)",
+      "nullsEmpty": "Zapisz jako pusty ciąg znaków",
+      "rootKey": "Klucz dla tablicy najwyższego poziomu",
+      "invalidYaml": "Nie udało się sparsować YAML",
+      "invalidToml": "Nie udało się sparsować TOML",
+      "wrappedRoot": "TOML wymaga tabeli na najwyższym poziomie, więc wartość umieszczono pod kluczem \"{key}\".",
+      "nullsDropped": "Pominięto wartości null: {n}.",
+      "nullsEmptied": "Wartości null zapisane jako puste ciągi znaków: {n}."
+    }
+  },
+  "toml-to-yaml": {
+    "name": "TOML na YAML",
+    "desc": "Konwertuj plik TOML na YAML, zachowując tabele, tablice i daty.",
+    "t": {
+      "openFile": "Otwórz plik",
+      "example": "Wypróbuj przykład",
+      "indent": "Wcięcie",
+      "spaces": "spacje",
+      "sortKeys": "Sortuj klucze",
+      "invalidToml": "Nie udało się sparsować TOML"
+    }
+  },
+  "xml-to-yaml": {
+    "name": "XML na YAML",
+    "desc": "Konwertuj dokumenty XML na czytelny YAML z kontrolą nad atrybutami i powtarzającymi się elementami.",
+    "t": {
+      "openFile": "Otwórz plik",
+      "example": "Wypróbuj przykład",
+      "indent": "Wcięcie",
+      "spaces": "spacje",
+      "attrPrefix": "Prefiks atrybutu",
+      "attrPrefixNone": "Brak (scal)",
+      "textKey": "Klucz tekstu",
+      "keepAttrs": "Zachowaj atrybuty",
+      "detectTypes": "Wykrywaj liczby i wartości logiczne",
+      "alwaysArray": "Zawsze używaj tablic",
+      "stripNs": "Usuń przestrzenie nazw",
+      "trimText": "Przytnij tekst",
+      "keepComments": "Zachowaj komentarze",
+      "invalidXml": "Nieprawidłowy XML",
+      "invalidXmlAt": "Nieprawidłowy XML w wierszu {line}, kolumnie {col}"
+    }
+  },
+  "json-to-excel": {
+    "name": "JSON na Excel",
+    "desc": "Zamień tablicę JSON na arkusz Excel, z zagnieżdżonymi polami jako kolumnami i jednym arkuszem na tablicę.",
+    "t": {
+      "openFile": "Otwórz plik",
+      "example": "Wypróbuj przykład",
+      "invalidJson": "Nieprawidłowy JSON w wierszu {line}, kolumnie {col}",
+      "format": "Format pliku",
+      "autoWidth": "Dopasuj szerokość kolumn",
+      "preview": "Podgląd",
+      "sheetsCount": "Arkusze: {n}",
+      "rowsCols": "Wiersze: {rows}, kolumny: {cols}",
+      "downloadFile": "Pobierz {ext}",
+      "rowsShown": "Pokazano {shown} z {total} wierszy",
+      "sheetName": "Nazwa arkusza",
+      "nested": "Wartości zagnieżdżone",
+      "nestedFlatten": "Spłaszcz do kolumn z kropkami",
+      "nestedJson": "Zachowaj jako tekst JSON",
+      "sheetPerKey": "Utworzono po jednym arkuszu dla każdej z {n} tablic w obiekcie.",
+      "needArray": "Wklej tablicę obiektów JSON lub obiekt, którego wartości są tablicami."
+    }
+  },
+  "excel-to-json": {
+    "name": "Excel na JSON",
+    "desc": "Konwertuj arkusze Excel, ODS lub Numbers na JSON, z jedną tablicą wierszy na arkusz.",
+    "t": {
+      "dropHint": "Pliki Excel .xlsx, .xls, OpenDocument .ods lub Numbers",
+      "readError": "Nie udało się odczytać tego skoroszytu",
+      "formatted": "Użyj wyświetlanych wartości (formatowanie)",
+      "hiddenSheets": "Uwzględnij ukryte arkusze",
+      "indent": "Wcięcie",
+      "spaces": "spacje",
+      "tab": "Tabulator",
+      "minify": "Minifikuj",
+      "sheet": "Arkusz",
+      "allSheets": "Wszystkie arkusze (klucze to nazwy)",
+      "shape": "Wiersze jako",
+      "shapeObjects": "Obiekty (pierwszy wiersz = klucze)",
+      "shapeArrays": "Tablice komórek",
+      "emptyCells": "Puste komórki",
+      "emptyNull": "null",
+      "emptyOmit": "Pomiń klucz",
+      "sheets": "Arkusze",
+      "rows": "Wiersze",
+      "jsonSize": "Rozmiar JSON"
+    }
+  },
+  "csv-to-excel": {
+    "name": "CSV na Excel",
+    "desc": "Konwertuj plik CSV na arkusz Excel z prawdziwymi liczbami, datami i filtrem w wierszu nagłówka.",
+    "t": {
+      "openFile": "Otwórz plik",
+      "example": "Wypróbuj przykład",
+      "format": "Format pliku",
+      "autoWidth": "Dopasuj szerokość kolumn",
+      "preview": "Podgląd",
+      "sheetsCount": "Arkusze: {n}",
+      "rowsCols": "Wiersze: {rows}, kolumny: {cols}",
+      "downloadFile": "Pobierz {ext}",
+      "rowsShown": "Pokazano {shown} z {total} wierszy",
+      "sheetName": "Nazwa arkusza",
+      "delimiter": "Separator",
+      "auto": "Wykryj automatycznie",
+      "tab": "Tabulator",
+      "hasHeader": "Pierwszy wiersz to nagłówek",
+      "detectTypes": "Wykrywaj liczby i wartości logiczne",
+      "detectDates": "Wykrywaj daty ISO"
+    }
+  },
+  "excel-to-csv": {
+    "name": "Excel na CSV",
+    "desc": "Eksportuj każdy arkusz skoroszytu Excel jako osobny plik CSV lub wszystkie naraz w jednym archiwum zip.",
+    "t": {
+      "dropHint": "Pliki Excel .xlsx, .xls, OpenDocument .ods lub Numbers",
+      "readError": "Nie udało się odczytać tego skoroszytu",
+      "formatted": "Użyj wyświetlanych wartości (formatowanie)",
+      "hiddenSheets": "Uwzględnij ukryte arkusze",
+      "delimiter": "Separator",
+      "tab": "Tabulator",
+      "lineEndings": "Zakończenia wierszy",
+      "bom": "Dodaj BOM (dla Excela w Windows)",
+      "sheetsCount": "Arkusze: {n}",
+      "rowsCount": "Wiersze: {n}",
+      "emptySheet": "Ten arkusz jest pusty.",
+      "rowsShown": "Pokazano {shown} z {total} wierszy"
+    }
+  },
+  "csv-to-markdown": {
+    "name": "CSV na tabelę Markdown",
+    "desc": "Zamień CSV na równo wyrównaną tabelę Markdown do plików README, dokumentacji i komentarzy na GitHubie.",
+    "t": {
+      "openFile": "Otwórz plik",
+      "example": "Wypróbuj przykład",
+      "align": "Wyrównanie",
+      "alignAuto": "Automatyczne (liczby do prawej)",
+      "alignNone": "Domyślne",
+      "alignLeft": "Do lewej",
+      "alignCenter": "Do środka",
+      "alignRight": "Do prawej",
+      "pretty": "Dopełnij kolumny",
+      "boldHeader": "Pogrubiony nagłówek",
+      "preview": "Podgląd",
+      "rowsShown": "Pokazano {shown} z {total} wierszy",
+      "rowsCols": "Wiersze: {rows}, kolumny: {cols}",
+      "delimiter": "Separator",
+      "auto": "Wykryj automatycznie",
+      "tab": "Tabulator",
+      "hasHeader": "Pierwszy wiersz to nagłówek",
+      "column": "Kolumna"
+    }
+  },
+  "json-to-markdown-table": {
+    "name": "JSON na tabelę Markdown",
+    "desc": "Zamień tablicę obiektów JSON na tabelę Markdown, z zagnieżdżonymi polami jako kolumnami.",
+    "t": {
+      "openFile": "Otwórz plik",
+      "example": "Wypróbuj przykład",
+      "invalidJson": "Nieprawidłowy JSON w wierszu {line}, kolumnie {col}",
+      "align": "Wyrównanie",
+      "alignAuto": "Automatyczne (liczby do prawej)",
+      "alignNone": "Domyślne",
+      "alignLeft": "Do lewej",
+      "alignCenter": "Do środka",
+      "alignRight": "Do prawej",
+      "pretty": "Dopełnij kolumny",
+      "boldHeader": "Pogrubiony nagłówek",
+      "preview": "Podgląd",
+      "rowsShown": "Pokazano {shown} z {total} wierszy",
+      "rowsCols": "Wiersze: {rows}, kolumny: {cols}",
+      "nested": "Wartości zagnieżdżone",
+      "nestedFlatten": "Spłaszcz do kolumn z kropkami",
+      "nestedJson": "Zachowaj jako tekst JSON",
+      "key": "Klucz",
+      "value": "Wartość",
+      "needArray": "Wklej tablicę obiektów JSON, tablicę tablic lub obiekt."
+    }
+  },
+  "jsonl-to-json": {
+    "name": "JSON Lines na JSON",
+    "desc": "Konwertuj NDJSON lub JSON Lines na jedną tablicę JSON i zobacz dokładnie, które wiersze są uszkodzone.",
+    "t": {
+      "openFile": "Otwórz plik",
+      "example": "Wypróbuj przykład",
+      "indent": "Wcięcie",
+      "spaces": "spacje",
+      "tab": "Tabulator",
+      "minify": "Minifikuj",
+      "wrap": "Wynik",
+      "wrapNone": "Zwykła tablica [...]",
+      "skipBad": "Pomiń uszkodzone wiersze",
+      "badLine": "Wiersz {line}: {msg}",
+      "records": "Rekordy",
+      "invalid": "Uszkodzone wiersze",
+      "blank": "Puste wiersze"
+    }
+  },
+  "json-to-jsonl": {
+    "name": "JSON na JSON Lines",
+    "desc": "Podziel tablicę JSON na NDJSON / JSON Lines, z jednym zwartym rekordem w wierszu.",
+    "t": {
+      "openFile": "Otwórz plik",
+      "example": "Wypróbuj przykład",
+      "invalidJson": "Nieprawidłowy JSON w wierszu {line}, kolumnie {col}",
+      "arrayKey": "Tablica do podziału",
+      "sortKeys": "Sortuj klucze",
+      "ascii": "Escapuj znaki spoza ASCII",
+      "crlf": "Zakończenia wierszy Windows (CRLF)",
+      "usedKey": "Podzielono tablicę \"{key}\" (rekordy: {n}).",
+      "lines": "Wiersze",
+      "longest": "Najdłuższy wiersz (znaki)"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, PresetCards, Presets, Segmented, Stat, Stats, fmt, usePresets, type ToolProps } from "./kit";
 import { money, nf, parseNum, plain, toCsv } from "./_utilities/num";
 import { payment, schedule } from "./_utilities/loan";
 import { DataTable, Headline, Num, SplitBar } from "./_utilities/ui";
@@ -40,8 +40,20 @@ export default function EmiCalculator({ t, c }: ToolProps) {
     return { emi, interest, rows, n, P, apr: R };
   }, [amount, rate, tenure, unit, method]);
 
+  // Typical loans (amounts and rates are rough examples in rupees; edit them to your quote).
+  const presets = usePresets(
+    [
+      { id: "home", label: t.pHome, hint: t.pHomeHint, values: { amount: "5000000", rate: "8.5", tenure: "20", unit: "years", method: "reducing" } },
+      { id: "car", label: t.pCar, hint: t.pCarHint, values: { amount: "800000", rate: "9", tenure: "5", unit: "years", method: "reducing" } },
+      { id: "personal", label: t.pPersonal, hint: t.pPersonalHint, values: { amount: "500000", rate: "11", tenure: "3", unit: "years", method: "reducing" } },
+      { id: "education", label: t.pEducation, hint: t.pEducationHint, values: { amount: "1000000", rate: "10", tenure: "7", unit: "years", method: "reducing" } },
+    ],
+    { amount: [amount, setAmount], rate: [rate, setRate], tenure: [tenure, setTenure], unit: [unit, setUnit], method: [method, setMethod] },
+  );
+
   return (
     <div className="space-y-4">
+      <Presets ctl={presets} c={c} />
       <Controls className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Num label={t.amount} value={amount} onChange={setAmount} />
         <Num label={t.rate} value={rate} onChange={setRate} suffix="%" />
@@ -94,6 +106,7 @@ export default function EmiCalculator({ t, c }: ToolProps) {
       ) : (
         <p className="text-sm text-text-tertiary">{t.enterValues}</p>
       )}
+      <PresetCards ctl={presets} c={c} className="pt-4" />
     </div>
   );
 }

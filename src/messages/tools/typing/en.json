@@ -2,6 +2,12 @@
   "typing-test": {
     "name": "Typing Test",
     "desc": "Check your typing speed in words per minute with a live speed chart, accuracy, mistakes and personal bests. Timed, word-count and passage tests in English, Hindi, Urdu and Bangla.",
+    "howto": [
+      "Choose a test: a time limit, a number of words or a passage, and the language.",
+      "Click the text or just start typing. The timer starts with your first key.",
+      "Type each word and press Space to move on. Press Esc to restart at any time.",
+      "Read your words per minute, accuracy and the speed chart, then press Enter for the next test."
+    ],
     "t": {
       "accuracy": "Accuracy",
       "back": "Go back to fix mistakes",

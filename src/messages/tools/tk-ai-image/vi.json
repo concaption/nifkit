@@ -1,0 +1,52 @@
+{
+  "image-describer": {
+    "name": "AI mô tả hình ảnh",
+    "desc": "Tạo văn bản thay thế (alt), chú thích, mô tả chi tiết hoặc toàn bộ chữ trong ảnh, do Gemini viết bằng khóa API miễn phí của riêng bạn. Ảnh được gửi đến Google bằng khóa của bạn, không bao giờ gửi đến Nifkit.",
+    "howto": [
+      "Kết nối khóa Gemini miễn phí của bạn một lần (khóa chỉ được lưu trong trình duyệt này).",
+      "Thả một hình ảnh vào đây, hoặc dán ảnh chụp màn hình.",
+      "Chọn nội dung bạn cần: văn bản thay thế, chú thích, mô tả chi tiết, trích xuất chữ, chú thích mạng xã hội hoặc mô tả sản phẩm.",
+      "Chỉnh sửa nếu cần, sau đó sao chép hoặc tải xuống."
+    ],
+    "t": {
+      "gTitle": "Kết nối khóa Gemini của bạn",
+      "gIntro": "Công cụ này dùng Gemini của Google với khóa API miễn phí do chính bạn tạo. Việc này là tùy chọn và bạn có thể xóa khóa bất cứ lúc nào. Nội dung bạn gửi đi sẽ được chuyển thẳng từ trình duyệt của bạn đến Google bằng khóa của bạn, không bao giờ qua Nifkit.",
+      "gStep1": "Tạo khóa miễn phí trong Google AI Studio",
+      "gKeyLabel": "Dán khóa API của bạn",
+      "gVerify": "Xác minh và lưu",
+      "gUsing": "Đang dùng Gemini với khóa của bạn",
+      "gSent": "Được gửi đến Google bằng khóa của bạn, không bao giờ gửi đến Nifkit.",
+      "gModel": "Mô hình",
+      "gRemove": "Xóa khóa",
+      "gStoreNote": "Khóa được kiểm tra bằng một lệnh gọi miễn phí đến Google, sau đó chỉ được lưu trong trình duyệt này ở dạng mã hóa. Áp dụng điều khoản của Google và giới hạn của gói miễn phí. Bạn có thể xóa khóa tại đây hoặc trong Cài đặt.",
+      "gErrBadKey": "Google đã từ chối khóa này. Hãy kiểm tra xem bạn đã sao chép đủ chưa, hoặc tạo khóa mới trong Google AI Studio.",
+      "gErrQuota": "Khóa của bạn đã đạt giới hạn tốc độ hoặc mức sử dụng tại Google. Hãy đợi một phút rồi thử lại, hoặc kiểm tra hạn mức trong Google AI Studio.",
+      "gErrDenied": "Google đã từ chối yêu cầu với khóa này. Hãy đảm bảo Gemini API đã được bật cho dự án của khóa.",
+      "gErrModel": "Khóa của bạn không dùng được mô hình này. Hãy chọn mô hình khác.",
+      "gErrTooBig": "Tệp này quá lớn để gửi (giới hạn là 14 MB). Hãy thử một tệp nhỏ hơn.",
+      "gErrBlocked": "Gemini từ chối trả lời ({reason}). Hãy thử diễn đạt lại yêu cầu của bạn.",
+      "gErrNetwork": "Không thể kết nối đến Google. Hãy kiểm tra kết nối và thử lại.",
+      "gErrOther": "Gemini trả về lỗi: {msg}",
+      "gErrJson": "Phản hồi của AI không đúng định dạng mong đợi. Hãy nhấn nút lại một lần nữa.",
+      "engLabel": "Công cụ AI",
+      "engDevice": "Thiết bị này",
+      "engGemini": "Gemini (khóa của bạn)",
+      "engDeviceHint": "AI tích hợp sẵn của Chrome: miễn phí và riêng tư, dùng được ngoại tuyến sau khi tải xuống.",
+      "engGeminiHint": "Mạnh hơn, xử lý được nội dung dài hơn. Được gửi đến Google bằng khóa của bạn.",
+      "stop": "Dừng",
+      "mode": "Viết",
+      "m_alt": "Văn bản thay thế",
+      "m_caption": "Chú thích",
+      "m_detailed": "Mô tả chi tiết",
+      "m_ocr": "Trích xuất chữ",
+      "m_social": "Chú thích mạng xã hội",
+      "m_product": "Mô tả sản phẩm",
+      "context": "Ngữ cảnh (không bắt buộc)",
+      "contextPh": "Nơi ảnh được sử dụng, ví dụ: bài blog về đi bộ đường dài",
+      "describe": "Mô tả hình ảnh",
+      "altNote": "Trình đọc màn hình sẽ đọc toàn bộ văn bản thay thế, nhưng nên giữ trong {n} ký tự trở xuống để dễ nghe.",
+      "lenChars": "{n} / {max} ký tự",
+      "lenPx": "{n} / {max} px"
+    }
+  }
+}

@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Check, MoreOptions, fmt, type ToolProps } from "./kit";
-import { Transform } from "./_text/Transform";
+import { TextTransform, Check, MoreOptions, fmt, type ToolProps } from "./kit";
 import { splitLines } from "./_text/text";
 
 export default function RemoveExtraSpaces({ t, c }: ToolProps) {
@@ -12,9 +11,9 @@ export default function RemoveExtraSpaces({ t, c }: ToolProps) {
   const [blank, setBlank] = useState(false);
   const [join, setJoin] = useState(false);
   return (
-    <Transform
+    <TextTransform
       c={c}
-      t={t}
+      openLabel={c.openFile}
       summary={(a, b) => fmt(t.summary, { n: Math.max(0, [...a].length - [...b].length).toLocaleString() })}
       example={"This   text  has    too many     spaces .\n\n\n\nAnd   a  second  paragraph ,  too."}
       outName="clean-spaces.txt"

@@ -159,7 +159,7 @@ export default function Dhammapada({ t, c }: ToolProps) {
         {doc && <Attribution doc={doc} label={t.source} />}
       </div>
 
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.display}>
           <Toggle label={t.showPali} v={s.pali} set={(v) => set({ pali: v || !s.english })} />
           <Toggle label={t.showEnglish} v={s.english} set={(v) => set({ english: v || !s.pali })} />

@@ -1,0 +1,265 @@
+{
+  "env-to-json": {
+    "name": ".env ನಿಂದ JSON",
+    "desc": "ಕಾಮೆಂಟ್‌ಗಳು, ಕೋಟ್‌ಗಳು, export ಸಾಲುಗಳು ಮತ್ತು ಬಹು-ಸಾಲಿನ ಮೌಲ್ಯಗಳನ್ನು ನಿರ್ವಹಿಸುವ ಮೂಲಕ .env ಫೈಲ್ ಅನ್ನು JSON ಗೆ ಪರಿವರ್ತಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ",
+      "indent": "ಇಂಡೆಂಟೇಶನ್",
+      "spaces": "ಸ್ಪೇಸ್‌ಗಳು",
+      "tab": "Tab",
+      "minify": "ಮಿನಿಫೈ",
+      "nest": "ನೆಸ್ಟೆಡ್ ಕೀಗಳು",
+      "nestNone": "ಕೀಗಳನ್ನು ಸಮತಟ್ಟಾಗಿ ಇರಿಸಿ",
+      "nestDouble": "__ ನಲ್ಲಿ ವಿಭಜಿಸಿ (DB__HOST)",
+      "nestSingle": "_ ನಲ್ಲಿ ವಿಭಜಿಸಿ (DB_HOST)",
+      "nestDot": ". ನಲ್ಲಿ ವಿಭಜಿಸಿ (db.host)",
+      "types": "ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಬೂಲಿಯನ್‌ಗಳನ್ನು ಪತ್ತೆಹಚ್ಚಿ",
+      "expand": "${VAR} ಉಲ್ಲೇಖಗಳನ್ನು ವಿಸ್ತರಿಸಿ",
+      "sortKeys": "ಕೀಗಳನ್ನು ವಿಂಗಡಿಸಿ",
+      "badLine": "ಸಾಲು {line} ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ: {text}",
+      "dupe": "{key} ಅನ್ನು ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ಬಾರಿ ಹೊಂದಿಸಲಾಗಿದೆ; ಕೊನೆಯ ಮೌಲ್ಯವನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.",
+      "conflict": "{key} ಬೇರೊಂದು ಕೀಯೊಂದಿಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ.",
+      "vars": "ವೇರಿಯಬಲ್‌ಗಳು",
+      "dupes": "ನಕಲುಗಳು",
+      "skipped": "ಬಿಟ್ಟುಬಿಟ್ಟ ಸಾಲುಗಳು"
+    }
+  },
+  "json-to-env": {
+    "name": "JSON ನಿಂದ .env",
+    "desc": "JSON ಆಬ್ಜೆಕ್ಟ್ ಅನ್ನು .env ಸಾಲುಗಳಾಗಿ ಪರಿವರ್ತಿಸಿ, ನೆಸ್ಟೆಡ್ ಕೀಗಳನ್ನು DB__HOST ನಂತಹ ಹೆಸರುಗಳಾಗಿ ಸಮತಟ್ಟುಗೊಳಿಸಲಾಗುತ್ತದೆ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ",
+      "invalidJson": "ಸಾಲು {line}, ಕಾಲಮ್ {col} ನಲ್ಲಿ ಅಮಾನ್ಯ JSON",
+      "needObject": "JSON ಆಬ್ಜೆಕ್ಟ್ ಅನ್ನು ಅಂಟಿಸಿ.",
+      "sep": "ನೆಸ್ಟೆಡ್ ಕೀ ವಿಭಜಕ",
+      "quote": "ಕೋಟ್ ಮಾಡುವುದು",
+      "quoteAuto": "ಅಗತ್ಯವಿದ್ದಾಗ ಮಾತ್ರ",
+      "quoteDouble": "ಯಾವಾಗಲೂ \"ಡಬಲ್\"",
+      "quoteSingle": "ಯಾವಾಗಲೂ 'ಸಿಂಗಲ್'",
+      "quoteNone": "ಎಂದಿಗೂ ಇಲ್ಲ",
+      "upper": "UPPER_SNAKE_CASE ಹೆಸರುಗಳು",
+      "arrays": "ಅರೇಗಳು",
+      "arraysIndex": "ಪ್ರತಿ ಐಟಂಗೆ ಒಂದು ವೇರಿಯಬಲ್ (_0, _1)",
+      "arraysComma": "ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಿದ",
+      "arraysJson": "JSON ಪಠ್ಯ",
+      "prefix": "ಹೆಸರಿನ ಪೂರ್ವಪ್ರತ್ಯಯ",
+      "exportPrefix": "\"export\" ಸೇರಿಸಿ",
+      "collision": "ಎರಡು ಕೀಗಳು ಒಂದೇ ಹೆಸರನ್ನು ಉತ್ಪಾದಿಸುತ್ತವೆ:"
+    }
+  },
+  "properties-to-yaml": {
+    "name": "Properties ನಿಂದ YAML",
+    "desc": "Java ಅಥವಾ Spring Boot .properties ಫೈಲ್‌ಗಳನ್ನು ನೆಸ್ಟೆಡ್ application.yml YAML ಆಗಿ ಪರಿವರ್ತಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ",
+      "indent": "ಇಂಡೆಂಟೇಶನ್",
+      "spaces": "ಸ್ಪೇಸ್‌ಗಳು",
+      "types": "ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಬೂಲಿಯನ್‌ಗಳನ್ನು ಪತ್ತೆಹಚ್ಚಿ",
+      "sortKeys": "ಕೀಗಳನ್ನು ವಿಂಗಡಿಸಿ",
+      "badLine": "ಸಾಲು {line} ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ: {text}",
+      "conflict": "{key} ಪೇರೆಂಟ್ ಕೀಯೊಂದಿಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ ಮತ್ತು ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ (YAML ಎರಡನ್ನೂ ಹೊಂದಲು ಸಾಧ್ಯವಿಲ್ಲ)."
+    }
+  },
+  "yaml-to-properties": {
+    "name": "YAML ನಿಂದ Properties",
+    "desc": "YAML (Spring Boot application.yml ನಂತಹ) ಅನ್ನು ಚುಕ್ಕಿಯುಕ್ತ ಕೀಗಳೊಂದಿಗೆ .properties ಫೈಲ್ ಆಗಿ ಸಮತಟ್ಟುಗೊಳಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ",
+      "invalidYaml": "YAML ಅನ್ನು ಪಾರ್ಸ್ ಮಾಡಲಾಗಲಿಲ್ಲ",
+      "needMap": "ಪ್ರತಿ YAML ಡಾಕ್ಯುಮೆಂಟ್ ಕೀಗಳ ಮ್ಯಾಪ್ ಆಗಿರಬೇಕು.",
+      "arrays": "ಪಟ್ಟಿಗಳು",
+      "arraysBracket": "ಇಂಡೆಕ್ಸ್ ಮಾಡಿದ: key[0]=a (Spring)",
+      "arraysDot": "ಚುಕ್ಕಿಯುಕ್ತ: key.0=a",
+      "arraysComma": "ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಿದ: key=a,b",
+      "sep": "ವಿಭಜಕ",
+      "ascii": "non-ASCII ಅನ್ನು ಎಸ್ಕೇಪ್ ಮಾಡಿ (\\uXXXX)",
+      "spaces": "ವಿಭಜಕದ ಸುತ್ತ ಸ್ಪೇಸ್‌ಗಳು",
+      "sortKeys": "ಕೀಗಳನ್ನು ವಿಂಗಡಿಸಿ"
+    }
+  },
+  "ini-to-json": {
+    "name": "INI ನಿಂದ JSON",
+    "desc": "INI ಮತ್ತು .cfg ಕಾನ್ಫಿಗ್ ಫೈಲ್‌ಗಳನ್ನು ವಿಭಾಗಗಳು, ನೆಸ್ಟೆಡ್ ವಿಭಾಗಗಳು, ಅರೇಗಳು ಮತ್ತು ಕಾಮೆಂಟ್‌ಗಳೊಂದಿಗೆ JSON ಗೆ ಪಾರ್ಸ್ ಮಾಡಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ",
+      "indent": "ಇಂಡೆಂಟೇಶನ್",
+      "spaces": "ಸ್ಪೇಸ್‌ಗಳು",
+      "tab": "Tab",
+      "minify": "ಮಿನಿಫೈ",
+      "types": "ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಬೂಲಿಯನ್‌ಗಳನ್ನು ಪತ್ತೆಹಚ್ಚಿ",
+      "nested": "ಚುಕ್ಕಿಯುಕ್ತ ವಿಭಾಗಗಳನ್ನು ನೆಸ್ಟೆಡ್ ಆಬ್ಜೆಕ್ಟ್‌ಗಳಾಗಿ",
+      "dupes": "ಪುನರಾವರ್ತಿತ ಕೀಗಳು",
+      "dupesLast": "ಕೊನೆಯ ಮೌಲ್ಯ ಗೆಲ್ಲುತ್ತದೆ",
+      "dupesArray": "ಅರೇಯಲ್ಲಿ ಸಂಗ್ರಹಿಸಿ",
+      "badLine": "ಸಾಲು {line} ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ: {text}"
+    }
+  },
+  "json-to-ini": {
+    "name": "JSON ನಿಂದ INI",
+    "desc": "JSON ಆಬ್ಜೆಕ್ಟ್ ಅನ್ನು INI ಫೈಲ್ ಆಗಿ ಪರಿವರ್ತಿಸಿ, ಆಬ್ಜೆಕ್ಟ್‌ಗಳು [ವಿಭಾಗಗಳು] ಆಗಿ ಮತ್ತು ಅರೇಗಳು ಪುನರಾವರ್ತಿತ ಕೀಗಳಾಗಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ",
+      "invalidJson": "ಸಾಲು {line}, ಕಾಲಮ್ {col} ನಲ್ಲಿ ಅಮಾನ್ಯ JSON",
+      "needObject": "JSON ಆಬ್ಜೆಕ್ಟ್ ಅನ್ನು ಅಂಟಿಸಿ.",
+      "nested": "ನೆಸ್ಟೆಡ್ ಆಬ್ಜೆಕ್ಟ್‌ಗಳು",
+      "nestedDotted": "ಚುಕ್ಕಿಯುಕ್ತ ವಿಭಾಗಗಳು [a.b]",
+      "nestedFlatten": "ವಿಭಾಗದೊಳಗೆ ಚುಕ್ಕಿಯುಕ್ತ ಕೀಗಳು",
+      "arrays": "ಅರೇಗಳು",
+      "arraysRepeat": "ಕೀಯನ್ನು ಪುನರಾವರ್ತಿಸಿ",
+      "arraysComma": "ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಿದ",
+      "spaces": "= ಸುತ್ತ ಸ್ಪೇಸ್‌ಗಳು",
+      "quote": "ಅಗತ್ಯವಿರುವ ಸ್ಟ್ರಿಂಗ್‌ಗಳನ್ನು ಕೋಟ್ ಮಾಡಿ"
+    }
+  },
+  "plist-to-json": {
+    "name": "Plist ನಿಂದ JSON",
+    "desc": "Apple ಪ್ರಾಪರ್ಟಿ ಲಿಸ್ಟ್‌ಗಳನ್ನು JSON ಗೆ ಪರಿವರ್ತಿಸಿ: XML plist ಮತ್ತು Info.plist ನಂತಹ ಬೈನರಿ bplist ಫೈಲ್‌ಗಳು.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ",
+      "indent": "ಇಂಡೆಂಟೇಶನ್",
+      "spaces": "ಸ್ಪೇಸ್‌ಗಳು",
+      "tab": "Tab",
+      "minify": "ಮಿನಿಫೈ",
+      "plist": "ಪ್ರಾಪರ್ಟಿ ಲಿಸ್ಟ್",
+      "dataAs": "ಡೇಟಾ ಮೌಲ್ಯಗಳು",
+      "sortKeys": "ಕೀಗಳನ್ನು ವಿಂಗಡಿಸಿ",
+      "invalid": "ಈ plist ಅನ್ನು ಓದಲಾಗಲಿಲ್ಲ",
+      "binary": "ಬೈನರಿ plist",
+      "placeholder": "XML plist ಅನ್ನು ಅಂಟಿಸಿ, ಅಥವಾ .plist ಫೈಲ್ ಅನ್ನು ತೆರೆಯಿರಿ ಅಥವಾ ಡ್ರಾಪ್ ಮಾಡಿ (XML ಅಥವಾ ಬೈನರಿ)",
+      "tryBinary": "ಬೈನರಿ plist ಮಾದರಿಯನ್ನು ಪ್ರಯತ್ನಿಸಿ"
+    }
+  },
+  "sql-to-json": {
+    "name": "SQL ನಿಂದ JSON",
+    "desc": "SQL INSERT ಸ್ಟೇಟ್‌ಮೆಂಟ್‌ಗಳು ಮತ್ತು ಡಂಪ್‌ಗಳಿಂದ ಸಾಲುಗಳನ್ನು JSON ಆಗಿ ಹೊರತೆಗೆಯಿರಿ, ಪ್ರತಿ ಟೇಬಲ್‌ಗೆ ಒಂದು ಅರೇ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ",
+      "indent": "ಇಂಡೆಂಟೇಶನ್",
+      "spaces": "ಸ್ಪೇಸ್‌ಗಳು",
+      "tab": "Tab",
+      "minify": "ಮಿನಿಫೈ",
+      "shape": "ಔಟ್‌ಪುಟ್",
+      "shapeAuto": "ಸಾಲುಗಳು (ಹಲವು ಟೇಬಲ್‌ಗಳಿದ್ದರೆ ಗುಂಪು ಮಾಡಲಾಗುತ್ತದೆ)",
+      "shapeGrouped": "ಯಾವಾಗಲೂ ಟೇಬಲ್ ಪ್ರಕಾರ ಗುಂಪು ಮಾಡಿ",
+      "shapeArrays": "ಅರೇಗಳು (ಹೆಡರ್ ಸಾಲು ಮೊದಲು)",
+      "backslash": "ಸ್ಟ್ರಿಂಗ್‌ಗಳಲ್ಲಿ ಬ್ಯಾಕ್‌ಸ್ಲ್ಯಾಶ್ ಎಸ್ಕೇಪ್‌ಗಳು (MySQL)",
+      "noInserts": "INSERT ... VALUES ಸ್ಟೇಟ್‌ಮೆಂಟ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ.",
+      "skippedStmt": "ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ (INSERT ... VALUES ಮಾತ್ರ ಓದಲಾಗುತ್ತದೆ): {sql}",
+      "mismatch": "{table}: ಒಂದು ಸಾಲಿನಲ್ಲಿ {got} ಮೌಲ್ಯಗಳಿವೆ ಆದರೆ {want} ಕಾಲಮ್‌ಗಳಿವೆ.",
+      "tables": "ಟೇಬಲ್‌ಗಳು",
+      "rows": "ಸಾಲುಗಳು",
+      "skipped": "ಬಿಟ್ಟುಬಿಟ್ಟ ಸ್ಟೇಟ್‌ಮೆಂಟ್‌ಗಳು"
+    }
+  },
+  "sql-to-mongodb": {
+    "name": "SQL ನಿಂದ MongoDB",
+    "desc": "SQL SELECT, INSERT, UPDATE ಮತ್ತು DELETE ಕ್ವೆರಿಗಳನ್ನು MongoDB find, aggregate ಮತ್ತು update ಕಾಲ್‌ಗಳಾಗಿ ಅನುವಾದಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ",
+      "style": "ಸಿಂಟ್ಯಾಕ್ಸ್",
+      "styleShell": "mongosh",
+      "styleNode": "Node.js ಡ್ರೈವರ್",
+      "pretty": "ಸುಂದರವಾಗಿ ಮುದ್ರಿಸಿ",
+      "cannot": "ಈ ಕ್ವೆರಿಯನ್ನು ಅನುವಾದಿಸಲಾಗಲಿಲ್ಲ",
+      "supported": "WHERE (=, <>, <, >, IN, BETWEEN, LIKE, IS NULL, AND, OR, NOT), COUNT, SUM, AVG, MIN ಮತ್ತು MAX ಜೊತೆ GROUP BY, HAVING, ORDER BY, LIMIT ಮತ್ತು OFFSET ಅನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ. JOIN ಗಳು ಮತ್ತು ಸಬ್‌ಕ್ವೆರಿಗಳನ್ನು ಅನುವಾದಿಸಲಾಗುವುದಿಲ್ಲ."
+    }
+  },
+  "docker-run-to-compose": {
+    "name": "Docker Run ನಿಂದ Compose",
+    "desc": "docker run ಕಮಾಂಡ್‌ಗಳನ್ನು ಪೋರ್ಟ್‌ಗಳು, ವಾಲ್ಯೂಮ್‌ಗಳು, env ವೇರಿಯಬಲ್‌ಗಳು ಮತ್ತು ಹೆಲ್ತ್ ಚೆಕ್‌ಗಳೊಂದಿಗೆ docker compose ಫೈಲ್ ಆಗಿ ಪರಿವರ್ತಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ",
+      "noRun": "docker run ಕಮಾಂಡ್ ಕಂಡುಬಂದಿಲ್ಲ.",
+      "env": "ಎನ್ವಿರಾನ್‌ಮೆಂಟ್",
+      "keepName": "container_name ಉಳಿಸಿ",
+      "external": "ವಾಲ್ಯೂಮ್‌ಗಳು ಮತ್ತು ನೆಟ್‌ವರ್ಕ್‌ಗಳನ್ನು external ಎಂದು ಗುರುತಿಸಿ",
+      "version": "ಹಳೆಯ version: ಕ್ಷೇತ್ರವನ್ನು ಸೇರಿಸಿ"
+    }
+  },
+  "compose-to-kubernetes": {
+    "name": "Compose ನಿಂದ Kubernetes",
+    "desc": "docker compose ಫೈಲ್ ಅನ್ನು Kubernetes Deployments, Services ಮತ್ತು PersistentVolumeClaims ಆಗಿ ಪರಿವರ್ತಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ",
+      "invalidYaml": "YAML ಅನ್ನು ಪಾರ್ಸ್ ಮಾಡಲಾಗಲಿಲ್ಲ",
+      "noServices": "ಈ compose ಫೈಲ್‌ನಲ್ಲಿ services: ವಿಭಾಗ ಕಂಡುಬಂದಿಲ್ಲ.",
+      "serviceType": "Service ಪ್ರಕಾರ",
+      "namespace": "ನೇಮ್‌ಸ್ಪೇಸ್",
+      "configMap": "ಎನ್ವಿರಾನ್‌ಮೆಂಟ್ ಅನ್ನು ConfigMap ಆಗಿ",
+      "storage": "ವಾಲ್ಯೂಮ್ ಗಾತ್ರ",
+      "probes": "ಹೆಲ್ತ್ ಚೆಕ್‌ಗಳನ್ನು ಪ್ರೋಬ್‌ಗಳಾಗಿ"
+    }
+  },
+  "postman-to-openapi": {
+    "name": "Postman ನಿಂದ OpenAPI",
+    "desc": "Postman ಕಲೆಕ್ಷನ್ (v2.0 ಅಥವಾ v2.1) ಅನ್ನು YAML ಅಥವಾ JSON ನಲ್ಲಿ OpenAPI 3.0 ಸ್ಪೆಕ್ ಆಗಿ ಪರಿವರ್ತಿಸಿ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ",
+      "invalidJson": "ಸಾಲು {line}, ಕಾಲಮ್ {col} ನಲ್ಲಿ ಅಮಾನ್ಯ JSON",
+      "collection": "Postman ಕಲೆಕ್ಷನ್",
+      "notCollection": "ಇದು Postman ಕಲೆಕ್ಷನ್ ಅಲ್ಲ (\"item\" ಪಟ್ಟಿ ಕಂಡುಬಂದಿಲ್ಲ).",
+      "converted": "{n} ವಿನಂತಿಗಳನ್ನು ಪರಿವರ್ತಿಸಲಾಗಿದೆ.",
+      "format": "ಫಾರ್ಮ್ಯಾಟ್",
+      "examples": "ಉದಾಹರಣೆಗಳನ್ನು ಸೇರಿಸಿ",
+      "tags": "ಫೋಲ್ಡರ್‌ಗಳನ್ನು ಟ್ಯಾಗ್‌ಗಳಾಗಿ"
+    }
+  },
+  "json-to-graphql": {
+    "name": "JSON ನಿಂದ GraphQL ಸ್ಕೀಮಾ",
+    "desc": "ಮಾದರಿ JSON ಪೇಲೋಡ್‌ನಿಂದ GraphQL ಟೈಪ್ ವ್ಯಾಖ್ಯಾನಗಳನ್ನು ರಚಿಸಿ, ನೆಸ್ಟೆಡ್ ಟೈಪ್‌ಗಳು ಮತ್ತು non-null ಕ್ಷೇತ್ರಗಳೊಂದಿಗೆ.",
+    "t": {
+      "openFile": "ಫೈಲ್ ತೆರೆಯಿರಿ",
+      "example": "ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ",
+      "invalidJson": "ಸಾಲು {line}, ಕಾಲಮ್ {col} ನಲ್ಲಿ ಅಮಾನ್ಯ JSON",
+      "needObject": "JSON ಆಬ್ಜೆಕ್ಟ್ ಅಥವಾ ಆಬ್ಜೆಕ್ಟ್‌ಗಳ ಅರೇ ಅನ್ನು ಅಂಟಿಸಿ.",
+      "root": "ರೂಟ್ ಟೈಪ್ ಹೆಸರು",
+      "required": "ಯಾವಾಗಲೂ ಇರುವ ಕ್ಷೇತ್ರಗಳನ್ನು non-null (!) ಎಂದು ಗುರುತಿಸಿ",
+      "ids": "id ಕ್ಷೇತ್ರಗಳಿಗೆ ID ಬಳಸಿ",
+      "dateTime": "ISO ದಿನಾಂಕಗಳಿಗೆ DateTime ಸ್ಕೇಲರ್",
+      "inputs": "input ಟೈಪ್‌ಗಳನ್ನೂ ರಚಿಸಿ",
+      "query": "Query ಟೈಪ್ ಸೇರಿಸಿ"
+    }
+  },
+  "protobuf-to-json": {
+    "name": "Protobuf ನಿಂದ JSON",
+    "desc": "ನಿಮ್ಮ .proto ಸ್ಕೀಮಾ ಬಳಸಿ ಬೈನರಿ Protocol Buffers ಸಂದೇಶವನ್ನು JSON ಗೆ ಡಿಕೋಡ್ ಮಾಡಿ, ಅಥವಾ ಸ್ಕೀಮಾ ಇಲ್ಲದೆ ಪರಿಶೀಲಿಸಿ.",
+    "t": {
+      "mode": "ಡಿಕೋಡ್",
+      "withSchema": ".proto ಸ್ಕೀಮಾದೊಂದಿಗೆ",
+      "withoutSchema": "ಸ್ಕೀಮಾ ಇಲ್ಲದೆ",
+      "messageType": "ಸಂದೇಶ ಪ್ರಕಾರ",
+      "stream": "ಉದ್ದ-ಡಿಲಿಮಿಟೆಡ್ ಸ್ಟ್ರೀಮ್",
+      "enumNames": "Enum ಹೆಸರುಗಳು",
+      "longs": "64-ಬಿಟ್ ಪೂರ್ಣಾಂಕಗಳು",
+      "longsString": "ಸ್ಟ್ರಿಂಗ್‌ಗಳಾಗಿ",
+      "longsNumber": "ಸಂಖ್ಯೆಗಳಾಗಿ",
+      "bytesAs": "ಬೈಟ್‌ಗಳು",
+      "bytesArray": "ಸಂಖ್ಯೆ ಅರೇಗಳು",
+      "defaults": "ಡೀಫಾಲ್ಟ್ ಮೌಲ್ಯಗಳನ್ನು ಸೇರಿಸಿ",
+      "schema": ".proto ಸ್ಕೀಮಾ",
+      "openProto": ".proto ತೆರೆಯಿರಿ",
+      "message": "ಸಂದೇಶ (hex ಅಥವಾ base64)",
+      "messagePlaceholder": "0a 03 41 64 61 ... ಅಥವಾ CgNBZGE=",
+      "dropHint": "ಅಥವಾ ಬೈನರಿ ಸಂದೇಶ ಫೈಲ್ ಅನ್ನು ಡ್ರಾಪ್ ಮಾಡಿ (.bin, .pb)",
+      "binaryFile": "ಬೈನರಿ ಫೈಲ್",
+      "byteCount": "{n} ಬೈಟ್‌ಗಳು",
+      "badSchema": "ಸ್ಕೀಮಾ ದೋಷ",
+      "badBytes": "ಸಂದೇಶವನ್ನು hex ಅಥವಾ base64 ನಲ್ಲಿ ನಮೂದಿಸಿ, ಅಥವಾ ಬೈನರಿ ಫೈಲ್ ಅನ್ನು ಡ್ರಾಪ್ ಮಾಡಿ.",
+      "decodeFailed": "ಡಿಕೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ",
+      "messagesDecoded": "{n} ಸಂದೇಶಗಳನ್ನು ಡಿಕೋಡ್ ಮಾಡಲಾಗಿದೆ.",
+      "rawNote": "ಸ್ಕೀಮಾ ಇಲ್ಲದೆ, ಕೀಗಳು ಕ್ಷೇತ್ರ ಸಂಖ್ಯೆಗಳಾಗಿರುತ್ತವೆ. ಪಠ್ಯದಂತಹ ಮೌಲ್ಯಗಳನ್ನು ಸ್ಟ್ರಿಂಗ್‌ಗಳಾಗಿ ತೋರಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ನೆಸ್ಟೆಡ್ ಸಂದೇಶಗಳನ್ನು ಊಹಿಸಲಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ಫಲಿತಾಂಶವನ್ನು ನಿಮ್ಮ ಸ್ಕೀಮಾದೊಂದಿಗೆ ಪರಿಶೀಲಿಸಿ."
+    }
+  }
+}

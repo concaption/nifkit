@@ -131,7 +131,7 @@ export default function BuddhistHolidays({ t }: ToolProps) {
         <Note icon={<Sparkles size={15} />}>{fmt(t.note, { n: num(list.length, lang) })}</Note>
       </div>
 
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.tradition}>
           <Select label={t.tradition} value={tr} onChange={(v) => set({ tradition: v })} options={TRADITIONS.map((x) => ({ value: x, label: t[`tr_${x}`], description: t[`trHint_${x}`] }))} searchable={false} />
           <p className="text-xs text-text-tertiary">{t[`trNote_${tr}`]}</p>

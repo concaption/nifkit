@@ -20,8 +20,24 @@
       "fair": "Razoável",
       "strong": "Forte",
       "veryStrong": "Muito forte",
-      "bits": "bits de entropia"
-    }
+      "bits": "bits de entropia",
+      "pStrong": "Forte",
+      "pStrongHint": "20 caracteres com todos os tipos de caractere, para a maioria das contas.",
+      "pEasy": "Fácil de digitar",
+      "pEasyHint": "16 letras e números, sem caracteres parecidos, para digitar no celular.",
+      "pWifi": "Senha do Wi-Fi",
+      "pWifiHint": "20 letras e números sem caracteres parecidos, fácil de digitar na TV ou na impressora.",
+      "pPin": "PIN",
+      "pPinHint": "6 números aleatórios para tela de bloqueio ou cartão.",
+      "pMax": "Máxima",
+      "pMaxHint": "64 caracteres para o cofre de um gerenciador de senhas ou uma chave secreta de API."
+    },
+    "howto": [
+      "Defina o tamanho e escolha os tipos de caracteres: maiúsculas, minúsculas, números e símbolos.",
+      "Ative Evitar caracteres parecidos ou liste os caracteres a excluir se algum site rejeitar alguns deles.",
+      "Veja a senha e a força dela. Clique em Gerar outra para criar uma nova.",
+      "Defina Quantas senhas para criar uma lista de uma vez e depois copie ou baixe."
+    ]
   },
   "passphrase-generator": {
     "name": "Gerador de Frases-senha",
@@ -320,7 +336,8 @@
       "unsupported": "Não compatível com este navegador",
       "summary": "{n} arquivos · {size} de metadados removidos",
       "note": "JPEG, PNG e WebP são limpos apagando os blocos de metadados, então os pixels não são alterados. HEIC, AVIF e TIFF não podem ser editados diretamente no navegador; eles são recodificados como JPEG, o que só funciona se o seu navegador conseguir abrir o formato (HEIC: Safari).",
-      "trySample": "Testar um arquivo de exemplo"
+      "trySample": "Testar um arquivo de exemplo",
+      "summaryOne": "1 arquivo · {size} de metadados removidos"
     }
   }
 }

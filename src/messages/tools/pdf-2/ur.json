@@ -102,7 +102,15 @@
       "summary": "{n} تصاویر، کل {size}",
       "pageAlt": "صفحہ {n}",
       "pageN": "صفحہ {n}",
-      "unsupported": "آپ کا براؤزر PNG تصاویر نہیں بنا سکتا۔"
+      "unsupported": "آپ کا براؤزر PNG تصاویر نہیں بنا سکتا۔",
+      "pScreen": "اسکرین",
+      "pScreenHint": "150 DPI، اسکرین پر صاف اور شیئر کرنے کے لیے ہلکی۔",
+      "pPrint": "پرنٹ 300 DPI",
+      "pPrintHint": "300 DPI، پرنٹنگ کے لیے عام ریزولیوشن۔",
+      "pThumbs": "تھمب نیلز",
+      "pThumbsHint": "ہر صفحے کے چھوٹے 72 DPI پیش منظر۔",
+      "pTransparent": "شفاف",
+      "pTransparentHint": "300 DPI PNG بغیر سفید صفحے کے پس منظر کے، اوورلیز اور سلائیڈز کے لیے۔"
     }
   },
   "pdf-crop": {
@@ -284,7 +292,13 @@
       "summary": "{n} تصاویر، کل {size}",
       "pageAlt": "صفحہ {n}",
       "pageN": "صفحہ {n}",
-      "unsupported": "آپ کا براؤزر WebP تصاویر نہیں بنا سکتا (پرانا Safari)۔ PDF سے PNG استعمال کریں یا یہ صفحہ Chrome، Edge یا Firefox میں کھولیں۔"
+      "unsupported": "آپ کا براؤزر WebP تصاویر نہیں بنا سکتا (پرانا Safari)۔ PDF سے PNG استعمال کریں یا یہ صفحہ Chrome، Edge یا Firefox میں کھولیں۔",
+      "pScreen": "اسکرین",
+      "pScreenHint": "150 DPI، اسکرین پر صاف اور شیئر کرنے کے لیے ہلکی۔",
+      "pPrint": "پرنٹ 300 DPI",
+      "pPrintHint": "300 DPI، پرنٹنگ کے لیے عام ریزولیوشن۔",
+      "pThumbs": "تھمب نیلز",
+      "pThumbsHint": "ہر صفحے کے چھوٹے 72 DPI پیش منظر۔"
     }
   },
   "pdf-change-password": {

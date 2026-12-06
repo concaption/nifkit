@@ -201,7 +201,8 @@
       "badArchive": "Impossible de lire cette archive. Formats pris en charge : ZIP, TAR et TAR compressé en gzip.",
       "encrypted": "Ce ZIP est protégé par mot de passe, ce qui n'est pas pris en charge.",
       "failed": "Impossible de créer l'archive. Elle est peut-être trop volumineuse pour la mémoire du navigateur.",
-      "more": "{n} autres entrées non affichées"
+      "more": "{n} autres entrées non affichées",
+      "contents_one": "{n} fichier, {size}"
     }
   }
 }

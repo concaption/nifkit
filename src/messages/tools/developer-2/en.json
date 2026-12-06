@@ -1211,6 +1211,12 @@
   "morse-code": {
     "name": "Morse Code Translator",
     "desc": "Translate text to Morse code and back, then play it as sound or save it as a WAV file.",
+    "howto": [
+      "Choose Text to Morse or Morse to text.",
+      "Type or paste your text or Morse code, or press Try an example.",
+      "Read the translation and copy it.",
+      "Set the speed and tone, then press Play to hear it, or download it as a WAV file."
+    ],
     "t": {
       "direction": "Direction",
       "toMorse": "Text to Morse",

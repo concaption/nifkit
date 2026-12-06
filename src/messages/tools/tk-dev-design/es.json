@@ -1,0 +1,57 @@
+{
+  "tailwind-shade-generator": {
+    "name": "Generador de tonos de Tailwind",
+    "desc": "Convierte un color en una escala completa de tonos de Tailwind del 50 al 950, creada en OKLCH, con comprobación de contraste y código para Tailwind v3 y v4.",
+    "t": {
+      "color": "Tu color",
+      "eyedropper": "Elegir un color de la pantalla",
+      "random": "Color aleatorio",
+      "name": "Nombre del color",
+      "pin": "Mantener mi color en",
+      "pinAuto": "Auto ({n})",
+      "hueShift": "Desplazamiento de tono hacia los extremos",
+      "chroma": "Saturación",
+      "moreHint": "El desplazamiento de tono inclina los tonos claros hacia un lado y los oscuros hacia el otro, como en las paletas propias de Tailwind. La saturación escala todos los pasos excepto el tuyo.",
+      "invalid": "Introduce un color como #2563eb, rgb(37 99 235) u oklch(55% 0.2 260).",
+      "summary": "Tu color está en {step}. Color de Tailwind más cercano: {family}. Haz clic en un tono para copiar su hex.",
+      "scale": "Escala de tonos",
+      "copyStep": "Copiar tono {step}, {hex}",
+      "onWhite": "Contraste con texto blanco",
+      "onBlack": "Contraste con texto negro",
+      "contrastHint": "W y B son las relaciones de contraste con texto blanco y negro. Un valor de 4.5 o más cumple WCAG AA para texto normal.",
+      "clipped": "Algunos tonos eran demasiado intensos para las pantallas (sRGB), así que se redujo su saturación para que encajaran.",
+      "preview": "Vista previa",
+      "sampleButton": "Empezar",
+      "sampleSecondary": "Más información",
+      "sampleBadge": "Nuevo",
+      "sampleAlertTitle": "Atención.",
+      "sampleAlert": "Tus cambios se han guardado.",
+      "sampleDark": "Sección oscura con un",
+      "sampleLink": "enlace"
+    }
+  },
+  "color-mixer": {
+    "name": "Mezclador de colores",
+    "desc": "Mezcla dos o más colores en cualquier proporción en OKLab, OKLCH o sRGB, consulta los pasos intermedios y copia HEX, RGB, OKLCH o CSS color-mix().",
+    "t": {
+      "space": "Mezclar en",
+      "spaceHint": "OKLab ofrece las mezclas más naturales. sRGB coincide con las herramientas de diseño antiguas y puede verse apagado en el medio.",
+      "colorN": "Color {n}",
+      "eyedropper": "Elegir un color de la pantalla",
+      "amount": "Cantidad",
+      "amountOf": "Cantidad del color {n}",
+      "removeN": "Quitar color {n}",
+      "add": "Añadir color",
+      "equal": "Partes iguales",
+      "result": "Color mezclado",
+      "cssHint": "La línea CSS da el mismo color en los navegadores modernos con color-mix().",
+      "allZero": "Asigna a al menos un color una cantidad mayor que cero.",
+      "stepsTitle": "Pasos intermedios",
+      "stepsHint": "Una gradación uniforme por tus colores en orden. Haz clic en un paso para copiarlo.",
+      "steps": "Pasos",
+      "copyAll": "Copiar todo",
+      "copyGradient": "Copiar degradado CSS",
+      "copyHex": "Copiar {hex}"
+    }
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "env-to-json": {
+    "name": ".env सँ JSON",
+    "desc": ".env फाइलकेँ JSON मे बदलू — कमेंट, कोट्स, export लाइन आ कतेको लाइन बला वैल्यू सेहो सम्हारल जाइत अछि।",
+    "t": {
+      "openFile": "फाइल खोलू",
+      "example": "उदाहरण आजमाउ",
+      "indent": "इंडेंटेशन",
+      "spaces": "स्पेस",
+      "tab": "Tab",
+      "minify": "मिनिफाई करू",
+      "nest": "नेस्टेड कुंजी",
+      "nestNone": "कुंजी फ्लैट राखू",
+      "nestDouble": "__ पर बाँटू (DB__HOST)",
+      "nestSingle": "_ पर बाँटू (DB_HOST)",
+      "nestDot": ". पर बाँटू (db.host)",
+      "types": "नंबर आ बूलियन पहचानू",
+      "expand": "${VAR} रेफरेंसकेँ एक्सपैंड करू",
+      "sortKeys": "कुंजी क्रम सँ लगाउ",
+      "badLine": "लाइन {line} छोड़ल गेल: {text}",
+      "dupe": "{key} एक सँ बेसी बेर सेट अछि; अंतिम वैल्यू लागू होयत।",
+      "conflict": "{key} कोनो दोसर कुंजी सँ टकराइत अछि, तेँ छोड़ि देल गेल।",
+      "vars": "वेरिएबल",
+      "dupes": "डुप्लिकेट",
+      "skipped": "छोड़ल गेल लाइन"
+    }
+  },
+  "json-to-env": {
+    "name": "JSON सँ .env",
+    "desc": "JSON ऑब्जेक्टकेँ .env लाइन मे बदलू, नेस्टेड कुंजी DB__HOST सन नाम मे फ्लैट भ' जाइत अछि।",
+    "t": {
+      "openFile": "फाइल खोलू",
+      "example": "उदाहरण आजमाउ",
+      "invalidJson": "लाइन {line}, कॉलम {col} पर अमान्य JSON",
+      "needObject": "कोनो JSON ऑब्जेक्ट पेस्ट करू।",
+      "sep": "नेस्टेड कुंजी सेपरेटर",
+      "quote": "कोट्स लगायब",
+      "quoteAuto": "मात्र जरूरति पड़ला पर",
+      "quoteDouble": "सदिखन \"डबल\"",
+      "quoteSingle": "सदिखन 'सिंगल'",
+      "quoteNone": "कहियो नहि",
+      "upper": "UPPER_SNAKE_CASE नाम",
+      "arrays": "ऐरे",
+      "arraysIndex": "सभ आइटम लेल एक वेरिएबल (_0, _1)",
+      "arraysComma": "कॉमा सँ अलग",
+      "arraysJson": "JSON टेक्स्ट",
+      "prefix": "नामक प्रीफिक्स",
+      "exportPrefix": "\"export\" जोड़ू",
+      "collision": "दू टा कुंजी सँ एके नाम बनि रहल अछि:"
+    }
+  },
+  "properties-to-yaml": {
+    "name": "Properties सँ YAML",
+    "desc": "Java वा Spring Boot क .properties फाइलकेँ नेस्टेड application.yml YAML मे बदलू।",
+    "t": {
+      "openFile": "फाइल खोलू",
+      "example": "उदाहरण आजमाउ",
+      "indent": "इंडेंटेशन",
+      "spaces": "स्पेस",
+      "types": "नंबर आ बूलियन पहचानू",
+      "sortKeys": "कुंजी क्रम सँ लगाउ",
+      "badLine": "लाइन {line} छोड़ल गेल: {text}",
+      "conflict": "{key} कोनो पैरेंट कुंजी सँ टकराइत अछि, तेँ छोड़ि देल गेल (YAML मे दुनू नहि रहि सकैत अछि)।"
+    }
+  },
+  "yaml-to-properties": {
+    "name": "YAML सँ Properties",
+    "desc": "YAML (जेना Spring Boot application.yml) केँ डॉट बला कुंजी सहित .properties फाइल मे फ्लैट करू।",
+    "t": {
+      "openFile": "फाइल खोलू",
+      "example": "उदाहरण आजमाउ",
+      "invalidYaml": "YAML पार्स नहि भ' सकल",
+      "needMap": "सभ YAML डॉक्यूमेंट कुंजीक मैप होयबाक चाही।",
+      "arrays": "सूची",
+      "arraysBracket": "इंडेक्स बला: key[0]=a (Spring)",
+      "arraysDot": "डॉट बला: key.0=a",
+      "arraysComma": "कॉमा सँ अलग: key=a,b",
+      "sep": "सेपरेटर",
+      "ascii": "गैर-ASCII केँ एस्केप करू (\\uXXXX)",
+      "spaces": "सेपरेटरक आसपास स्पेस",
+      "sortKeys": "कुंजी क्रम सँ लगाउ"
+    }
+  },
+  "ini-to-json": {
+    "name": "INI सँ JSON",
+    "desc": "INI आ .cfg कॉन्फिग फाइलकेँ JSON मे पार्स करू — सेक्शन, नेस्टेड सेक्शन, ऐरे आ कमेंट सहित।",
+    "t": {
+      "openFile": "फाइल खोलू",
+      "example": "उदाहरण आजमाउ",
+      "indent": "इंडेंटेशन",
+      "spaces": "स्पेस",
+      "tab": "Tab",
+      "minify": "मिनिफाई करू",
+      "types": "नंबर आ बूलियन पहचानू",
+      "nested": "डॉट बला सेक्शन नेस्टेड ऑब्जेक्टक रूप मे",
+      "dupes": "दोहराओल कुंजी",
+      "dupesLast": "अंतिम वैल्यू लागू होयत",
+      "dupesArray": "ऐरे मे जमा करू",
+      "badLine": "लाइन {line} छोड़ल गेल: {text}"
+    }
+  },
+  "json-to-ini": {
+    "name": "JSON सँ INI",
+    "desc": "JSON ऑब्जेक्टकेँ INI फाइल मे बदलू — ऑब्जेक्ट [sections] बनैत अछि आ ऐरे दोहराओल कुंजी।",
+    "t": {
+      "openFile": "फाइल खोलू",
+      "example": "उदाहरण आजमाउ",
+      "invalidJson": "लाइन {line}, कॉलम {col} पर अमान्य JSON",
+      "needObject": "कोनो JSON ऑब्जेक्ट पेस्ट करू।",
+      "nested": "नेस्टेड ऑब्जेक्ट",
+      "nestedDotted": "डॉट बला सेक्शन [a.b]",
+      "nestedFlatten": "सेक्शनक भीतर डॉट बला कुंजी",
+      "arrays": "ऐरे",
+      "arraysRepeat": "कुंजी दोहराउ",
+      "arraysComma": "कॉमा सँ अलग",
+      "spaces": "= क आसपास स्पेस",
+      "quote": "जाहि स्ट्रिंगकेँ जरूरति हो ओहि पर कोट्स लगाउ"
+    }
+  },
+  "plist-to-json": {
+    "name": "Plist सँ JSON",
+    "desc": "Apple प्रॉपर्टी लिस्टकेँ JSON मे बदलू: XML plist आ Info.plist सन बाइनरी bplist फाइल।",
+    "t": {
+      "openFile": "फाइल खोलू",
+      "example": "उदाहरण आजमाउ",
+      "indent": "इंडेंटेशन",
+      "spaces": "स्पेस",
+      "tab": "Tab",
+      "minify": "मिनिफाई करू",
+      "plist": "प्रॉपर्टी लिस्ट",
+      "dataAs": "डेटा वैल्यूक फॉर्मेट",
+      "sortKeys": "कुंजी क्रम सँ लगाउ",
+      "invalid": "ई plist पढ़ल नहि जा सकल",
+      "binary": "बाइनरी plist",
+      "placeholder": "XML plist पेस्ट करू, वा .plist फाइल (XML वा बाइनरी) खोलू वा ड्रॉप करू",
+      "tryBinary": "बाइनरी plist क नमूना आजमाउ"
+    }
+  },
+  "sql-to-json": {
+    "name": "SQL सँ JSON",
+    "desc": "SQL INSERT स्टेटमेंट आ डंप सँ पंक्ति JSON क रूप मे निकालू, सभ टेबल लेल एक ऐरे।",
+    "t": {
+      "openFile": "फाइल खोलू",
+      "example": "उदाहरण आजमाउ",
+      "indent": "इंडेंटेशन",
+      "spaces": "स्पेस",
+      "tab": "Tab",
+      "minify": "मिनिफाई करू",
+      "shape": "आउटपुट",
+      "shapeAuto": "पंक्ति (कतेको टेबल रहला पर समूह मे)",
+      "shapeGrouped": "सदिखन टेबलक अनुसार समूह मे",
+      "shapeArrays": "ऐरे (पहिने हेडर पंक्ति)",
+      "backslash": "स्ट्रिंग मे बैकस्लैश एस्केप (MySQL)",
+      "noInserts": "कोनो INSERT ... VALUES स्टेटमेंट नहि भेटल।",
+      "skippedStmt": "छोड़ल गेल (मात्र INSERT ... VALUES पढ़ल जाइत अछि): {sql}",
+      "mismatch": "{table}: एक पंक्ति मे {got} वैल्यू अछि, मुदा कॉलम {want} अछि।",
+      "tables": "टेबल",
+      "rows": "पंक्ति",
+      "skipped": "छोड़ल गेल स्टेटमेंट"
+    }
+  },
+  "sql-to-mongodb": {
+    "name": "SQL सँ MongoDB",
+    "desc": "SQL SELECT, INSERT, UPDATE आ DELETE क्वेरीकेँ MongoDB find, aggregate आ update कॉल मे बदलू।",
+    "t": {
+      "openFile": "फाइल खोलू",
+      "example": "उदाहरण आजमाउ",
+      "style": "सिंटैक्स",
+      "styleShell": "mongosh",
+      "styleNode": "Node.js ड्राइवर",
+      "pretty": "Pretty print",
+      "cannot": "एहि क्वेरीक अनुवाद नहि भ' सकल",
+      "supported": "WHERE (=, <>, <, >, IN, BETWEEN, LIKE, IS NULL, AND, OR, NOT), COUNT, SUM, AVG, MIN आ MAX सहित GROUP BY, HAVING, ORDER BY, LIMIT आ OFFSET समर्थित अछि। JOIN आ सबक्वेरीक अनुवाद नहि होइत अछि।"
+    }
+  },
+  "docker-run-to-compose": {
+    "name": "Docker Run सँ Compose",
+    "desc": "docker run कमांडकेँ पोर्ट, वॉल्यूम, env वेरिएबल आ हेल्थ चेक बला docker compose फाइल मे बदलू।",
+    "t": {
+      "openFile": "फाइल खोलू",
+      "example": "उदाहरण आजमाउ",
+      "noRun": "कोनो docker run कमांड नहि भेटल।",
+      "env": "एनवायरनमेंट",
+      "keepName": "container_name राखू",
+      "external": "वॉल्यूम आ नेटवर्ककेँ external मार्क करू",
+      "version": "पुरान version: फील्ड जोड़ू"
+    }
+  },
+  "compose-to-kubernetes": {
+    "name": "Compose सँ Kubernetes",
+    "desc": "docker compose फाइलकेँ Kubernetes Deployment, Service आ PersistentVolumeClaim मे बदलू।",
+    "t": {
+      "openFile": "फाइल खोलू",
+      "example": "उदाहरण आजमाउ",
+      "invalidYaml": "YAML पार्स नहि भ' सकल",
+      "noServices": "एहि compose फाइल मे कोनो services: सेक्शन नहि भेटल।",
+      "serviceType": "Service क प्रकार",
+      "namespace": "Namespace",
+      "configMap": "एनवायरनमेंटकेँ ConfigMap क रूप मे राखू",
+      "storage": "वॉल्यूमक साइज",
+      "probes": "हेल्थ चेककेँ probes क रूप मे राखू"
+    }
+  },
+  "postman-to-openapi": {
+    "name": "Postman सँ OpenAPI",
+    "desc": "Postman कलेक्शन (v2.0 वा v2.1) केँ YAML वा JSON मे OpenAPI 3.0 स्पेक मे बदलू।",
+    "t": {
+      "openFile": "फाइल खोलू",
+      "example": "उदाहरण आजमाउ",
+      "invalidJson": "लाइन {line}, कॉलम {col} पर अमान्य JSON",
+      "collection": "Postman कलेक्शन",
+      "notCollection": "ई Postman कलेक्शन नहि अछि (कोनो \"item\" सूची नहि भेटल)।",
+      "converted": "{n} रिक्वेस्ट बदलल गेल।",
+      "format": "फॉर्मेट",
+      "examples": "उदाहरण सम्मिलित करू",
+      "tags": "फोल्डरकेँ टैग बनाउ"
+    }
+  },
+  "json-to-graphql": {
+    "name": "JSON सँ GraphQL स्कीमा",
+    "desc": "नमूना JSON पेलोड सँ GraphQL टाइप डेफिनिशन बनाउ, नेस्टेड टाइप आ non-null फील्ड सहित।",
+    "t": {
+      "openFile": "फाइल खोलू",
+      "example": "उदाहरण आजमाउ",
+      "invalidJson": "लाइन {line}, कॉलम {col} पर अमान्य JSON",
+      "needObject": "कोनो JSON ऑब्जेक्ट वा ऑब्जेक्टक ऐरे पेस्ट करू।",
+      "root": "रूट टाइपक नाम",
+      "required": "सदिखन मौजूद फील्डकेँ non-null (!) मार्क करू",
+      "ids": "id फील्ड लेल ID प्रयोग करू",
+      "dateTime": "ISO तारीख लेल DateTime स्केलर",
+      "inputs": "input टाइप सेहो बनाउ",
+      "query": "Query टाइप जोड़ू"
+    }
+  },
+  "protobuf-to-json": {
+    "name": "Protobuf सँ JSON",
+    "desc": "अपन .proto स्कीमा सँ बाइनरी Protocol Buffers मैसेजकेँ JSON मे डिकोड करू, वा बिना स्कीमाक ओकर जाँच करू।",
+    "t": {
+      "mode": "डिकोड",
+      "withSchema": ".proto स्कीमा सहित",
+      "withoutSchema": "बिना स्कीमा",
+      "messageType": "मैसेज टाइप",
+      "stream": "Length-delimited स्ट्रीम",
+      "enumNames": "Enum क नाम",
+      "longs": "64-बिट इंटीजर",
+      "longsString": "स्ट्रिंगक रूप मे",
+      "longsNumber": "नंबरक रूप मे",
+      "bytesAs": "बाइट्सक फॉर्मेट",
+      "bytesArray": "नंबर ऐरे",
+      "defaults": "डिफॉल्ट वैल्यू सम्मिलित करू",
+      "schema": ".proto स्कीमा",
+      "openProto": ".proto खोलू",
+      "message": "मैसेज (hex वा base64)",
+      "messagePlaceholder": "0a 03 41 64 61 ... वा CgNBZGE=",
+      "dropHint": "वा बाइनरी मैसेज फाइल (.bin, .pb) ड्रॉप करू",
+      "binaryFile": "बाइनरी फाइल",
+      "byteCount": "{n} बाइट",
+      "badSchema": "स्कीमा मे गड़बड़ी",
+      "badBytes": "मैसेज hex वा base64 मे दिअ, वा बाइनरी फाइल ड्रॉप करू।",
+      "decodeFailed": "डिकोड नहि भ' सकल",
+      "messagesDecoded": "{n} मैसेज डिकोड भेल।",
+      "rawNote": "स्कीमाक बिना कुंजी फील्ड नंबर होइत अछि। टेक्स्ट सन वैल्यू स्ट्रिंगक रूप मे देखाओल जाइत अछि आ नेस्टेड मैसेजक अनुमान लगाओल जाइत अछि, तेँ परिणामकेँ अपन स्कीमा सँ मिला क' देखू।"
+    }
+  }
+}

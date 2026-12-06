@@ -81,7 +81,7 @@ export default function LogRedactor({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
-      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".log,.txt,.json,.jsonl,.csv,.out,.gz,text/plain" placeholder={t.placeholder} sample={SAMPLE} sampleLabel={t.sample} />
+      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".log,.txt,.json,.jsonl,.csv,.out,.gz,text/plain" placeholder={t.placeholder} sample={SAMPLE} />
       <Panel className="space-y-3">
         <PaneHeader label={t.what} />
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">

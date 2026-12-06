@@ -1,0 +1,57 @@
+{
+  "tailwind-shade-generator": {
+    "name": "Gerador de Tons do Tailwind",
+    "desc": "Transforme uma cor em uma escala completa de tons do Tailwind, de 50 a 950, criada em OKLCH, com verificação de contraste e código para Tailwind v3 e v4.",
+    "t": {
+      "color": "Sua cor",
+      "eyedropper": "Escolher uma cor da tela",
+      "random": "Cor aleatória",
+      "name": "Nome da cor",
+      "pin": "Manter minha cor em",
+      "pinAuto": "Automático ({n})",
+      "hueShift": "Deslocamento de matiz nas extremidades",
+      "chroma": "Saturação",
+      "moreHint": "O deslocamento de matiz puxa os tons claros para um lado e os escuros para o outro, como nas paletas do próprio Tailwind. A saturação ajusta todas as etapas, exceto a sua.",
+      "invalid": "Digite uma cor como #2563eb, rgb(37 99 235) ou oklch(55% 0.2 260).",
+      "summary": "Sua cor está em {step}. Cor mais próxima do Tailwind: {family}. Clique em um tom para copiar o hex.",
+      "scale": "Escala de tons",
+      "copyStep": "Copiar tom {step}, {hex}",
+      "onWhite": "Contraste com texto branco",
+      "onBlack": "Contraste com texto preto",
+      "contrastHint": "W e B são as taxas de contraste com texto branco e preto. 4,5 ou mais atende ao WCAG AA para texto normal.",
+      "clipped": "Alguns tons eram vivos demais para as telas (sRGB), então a saturação foi reduzida para se ajustar.",
+      "preview": "Pré-visualização",
+      "sampleButton": "Começar",
+      "sampleSecondary": "Saiba mais",
+      "sampleBadge": "Novo",
+      "sampleAlertTitle": "Atenção.",
+      "sampleAlert": "Suas alterações foram salvas.",
+      "sampleDark": "Seção escura com um",
+      "sampleLink": "link"
+    }
+  },
+  "color-mixer": {
+    "name": "Misturador de Cores",
+    "desc": "Misture duas ou mais cores em qualquer proporção em OKLab, OKLCH ou sRGB, veja as etapas intermediárias e copie HEX, RGB, OKLCH ou CSS color-mix().",
+    "t": {
+      "space": "Misturar em",
+      "spaceHint": "O OKLab dá as misturas mais naturais. O sRGB corresponde a ferramentas de design antigas e pode ficar opaco no meio.",
+      "colorN": "Cor {n}",
+      "eyedropper": "Escolher uma cor da tela",
+      "amount": "Quantidade",
+      "amountOf": "Quantidade da cor {n}",
+      "removeN": "Remover cor {n}",
+      "add": "Adicionar cor",
+      "equal": "Partes iguais",
+      "result": "Cor misturada",
+      "cssHint": "A linha de CSS gera a mesma cor nos navegadores modernos com color-mix().",
+      "allZero": "Dê a pelo menos uma cor uma quantidade maior que zero.",
+      "stepsTitle": "Etapas intermediárias",
+      "stepsHint": "Uma transição uniforme pelas suas cores, em ordem. Clique em uma etapa para copiá-la.",
+      "steps": "Etapas",
+      "copyAll": "Copiar tudo",
+      "copyGradient": "Copiar gradiente CSS",
+      "copyHex": "Copiar {hex}"
+    }
+  }
+}

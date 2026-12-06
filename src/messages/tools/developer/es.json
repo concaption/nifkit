@@ -759,7 +759,8 @@
       "supported": "Funciones admitidas",
       "yes": "Sí",
       "no": "No",
-      "note": "Esta información se lee localmente y nunca se envía a ningún sitio. El navegador redondea u oculta algunos valores por privacidad."
+      "note": "Esta información se lee localmente y nunca se envía a ningún sitio. El navegador redondea u oculta algunos valores por privacidad.",
+      "roundedNote": "El navegador redondea u oculta algunos valores por motivos de privacidad."
     }
   },
   "keyboard-tester": {

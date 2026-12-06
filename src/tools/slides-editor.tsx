@@ -906,7 +906,6 @@ export default function SlidesEditor({ t, c }: ToolProps) {
             loadDeck(sampleDeck(t), t.sampleName);
             return [];
           }}
-          sampleLabel={t.trySample}
         />
         {busy ? <p className="text-sm text-text-secondary" aria-live="polite">{busy}</p> : null}
         <ErrorText msg={err} />

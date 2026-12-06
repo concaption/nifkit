@@ -259,7 +259,13 @@
   },
   "text-to-speech": {
     "name": "Text to Speech",
-    "desc": "Read any text aloud with your device's voices in dozens of languages, or create natural-sounding English speech you can download as MP3 or WAV.",
+    "desc": "Read any text aloud with your device's voices in dozens of languages, create natural English speech on your device, or use OpenAI or ElevenLabs voices with your own API key. Download as MP3 or WAV.",
+    "howto": [
+      "Type or paste the text, open a .txt file or press Try sample text.",
+      "Choose device voices, the natural voice for English, or Your API key for OpenAI or ElevenLabs voices.",
+      "Set the speed, pitch and volume, then press Read aloud.",
+      "With the natural voice, press Create audio and download the speech as MP3 or WAV."
+    ],
     "t": {
       "audioHint": "MP3, WAV, M4A, Ogg, FLAC, or a video file",
       "decoding": "Reading audio…",
@@ -312,12 +318,26 @@
       "downloadingModel": "Downloading the voice model… {p}% (about {mb} MB, only the first time)",
       "generating": "Creating speech… {i} of {n} parts",
       "neuralFailed": "The natural voice could not run in this browser.",
-      "neuralNote": "The natural voice is the open Kokoro model. It runs on your device after a one-time download of about {mb} MB, then works offline. English only. It is slower on older phones: about a few seconds per sentence."
+      "neuralNote": "The natural voice is the open Kokoro model. It runs on your device after a one-time download of about {mb} MB, then works offline. English only. It is slower on older phones: about a few seconds per sentence.",
+      "engineCloud": "Your API key",
+      "cloudProvider": "Service",
+      "cloudModel": "Model",
+      "cloudPriceUsd": "About {p} per 1M characters",
+      "cloudPriceCredits": "{p} credit per character",
+      "cloudInstr": "How to speak (optional)",
+      "cloudInstrPh": "Calm and friendly, like a podcast host",
+      "cloudStability": "Stability",
+      "cloudSimilarity": "Similarity",
+      "cloudCostUsd": "About {cost} for this text (list price)",
+      "cloudCostCredits": "About {n} credits for this text",
+      "cloudQuota": "{name} says you are out of credit or over the rate limit. Check your {name} account.",
+      "cloudDownload": "Download MP3 ({size})",
+      "cloudNote": "Your text goes from this browser straight to the service you picked, with your own key, never through Nifkit. Long text is sent in parts and joined into one MP3. The audio stays in this tab until you download it."
     }
   },
   "speech-to-text": {
     "name": "Speech to Text",
-    "desc": "Turn recordings, voice notes and videos into text with timestamps, in about 50 languages, using a speech model that runs on your device. Export TXT, SRT or VTT subtitles.",
+    "desc": "Turn recordings, voice notes and videos into text with timestamps, in about 50 languages, using a speech model that runs on your device, or Gemini with your own key. Export TXT, SRT or VTT subtitles.",
     "t": {
       "audioHint": "MP3, WAV, M4A, Ogg, FLAC, or a video file",
       "decoding": "Reading audio…",
@@ -368,7 +388,33 @@
       "copy": "Copy text",
       "copied": "Copied",
       "nothingHeard": "No speech was found in this audio.",
-      "clickHint": "Click a line to play from that point."
+      "clickHint": "Click a line to play from that point.",
+      "gTitle": "Connect your own Gemini key",
+      "gIntro": "This tool uses Google's Gemini with a free API key you create yourself. It is optional and you can remove it at any time. What you send goes from your browser straight to Google with your key, never to Nifkit.",
+      "gStep1": "Create a free key in Google AI Studio",
+      "gKeyLabel": "Paste your API key",
+      "gVerify": "Verify and save",
+      "gUsing": "Using Gemini with your own key",
+      "gSent": "Sent to Google with your own key, never to Nifkit.",
+      "gModel": "Model",
+      "gRemove": "Remove key",
+      "gStoreNote": "The key is checked with a free call to Google, then kept only in this browser, encrypted. Google's terms and free-tier limits apply. Remove it here or in Settings.",
+      "gErrBadKey": "Google rejected this key. Check that you copied all of it, or create a new one in Google AI Studio.",
+      "gErrQuota": "Your key hit its rate or usage limit at Google. Wait a minute and try again, or check your quota in Google AI Studio.",
+      "gErrDenied": "Google refused the request for this key. Make sure the Gemini API is enabled for the key's project.",
+      "gErrModel": "This model is not available to your key. Pick another model.",
+      "gErrTooBig": "This file is too large to send (the limit is 14 MB). Try a smaller file.",
+      "gErrBlocked": "Gemini declined to answer ({reason}). Try rewording your request.",
+      "gErrNetwork": "Could not reach Google. Check your connection and try again.",
+      "gErrOther": "Gemini returned an error: {msg}",
+      "gErrJson": "The AI reply was not in the expected format. Press the button again.",
+      "engLabel": "AI engine",
+      "engDevice": "This device",
+      "engGemini": "Gemini (your key)",
+      "engDeviceHint": "Whisper runs in your browser: private, free, works offline after a one-time download.",
+      "engGeminiHint": "No download and faster on slow devices. The audio is sent to Google with your own key.",
+      "engWhisper": "This device (Whisper)",
+      "geminiNote": "The audio is converted in your browser and sent to Google in pieces of up to 5 minutes, with your own key, never to Nifkit. Timestamps from Gemini are close but less exact than Whisper's."
     }
   }
 }

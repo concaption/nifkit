@@ -1,16 +1,17 @@
 "use client";
 // Draw boxes on an image, then cover, pixelate or blur them. Used by image-redact and image-pixelate.
+// 2026-12-06 (design-adopt): on the inspector kit (EditorLayout + FileDrop surface, ChipGrid / ValueSlider / HexField,
+// undo/redo over boxes and settings, Add box in the canvas toolbar, URL state for mode/shape/colour, Export section).
 import { useEffect, useRef, useState } from "react";
-import { Download, MousePointerClick, Plus, Trash2, X } from "@/components/icons";
-import { cn } from "@/lib/utils";
+import { MousePointerClick, Plus, Trash2, X } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
-import { Slider } from "@/components/ui/Slider";
-import { Controls, ErrorText, MoreOptions, download, fmt, type Common } from "../kit";
+import { ChipGrid, download, EditorLayout, fmt, HexField, InspectorHint, InspectorSection, ToolbarButton, useUndo, useUrlState, ValueSlider, type Common } from "../kit";
 import { blurRGBA, pixelateRect } from "./effects";
 import RectEditor, { roundRect, type Rect } from "./RectEditor";
 import { ctx2d, encode, fitSize, makeCanvas, outName, sameType } from "./img";
-import { Chips, ColorField, FormatPicker, ImageSlot, Stage, useSingleImage, type T } from "./ui";
+import { Stage, useSingleImage, type T } from "./ui";
+import { EditToolbar, FitBox, ImageExport, ImageInfo, ImageSurface } from "./editor";
 
 export type RegionMode = "box" | "pixelate" | "blur";
 
@@ -61,36 +62,44 @@ export function renderRegions(img: CanvasImageSource, W: number, H: number, s: n
   return cv;
 }
 
+type RS = Opts & { regions: Rect[] };
+
 export default function RegionTool({ t, c, modes, suffix }: { t: T; c: Common; modes: RegionMode[]; suffix: string }) {
   const img = useSingleImage();
-  const [regions, setRegions] = useState<Rect[]>([]);
+  const u = useUndo<RS>({ regions: [], mode: modes[0], shape: "rect", strength: 16, color: "#000000" });
+  const { regions, mode, shape, strength, color } = u.state;
   const [sel, setSel] = useState(-1);
-  const [mode, setMode] = useState<RegionMode>(modes[0]);
-  const [shape, setShape] = useState<"rect" | "ellipse">("rect");
-  const [strength, setStrength] = useState(16);
-  const [color, setColor] = useState("#000000");
   const [type, setType] = useState("keep");
   const [quality, setQuality] = useState(92);
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState("");
   const view = useRef<HTMLCanvasElement>(null);
   const W = img.loaded?.w ?? 1,
     H = img.loaded?.h ?? 1;
+  const set = (p: Partial<RS>, merge?: string) => u.set((x) => ({ ...x, ...p }), merge ? { merge } : undefined);
+  const quiet = (p: Partial<RS>) => u.set((x) => ({ ...x, ...p }), { history: false });
+  const setRegions = (r: Rect[]) => set({ regions: r }, "rects");
 
   useEffect(() => {
-    setRegions([]);
     setSel(-1);
-    if (img.loaded) setStrength(Math.max(6, Math.round(Math.max(img.loaded.w, img.loaded.h) / 60)));
+    // A new photo starts a new history: no boxes, block size scaled to the photo.
+    if (img.loaded) u.reset({ ...u.state, regions: [], strength: Math.max(6, Math.round(Math.max(img.loaded.w, img.loaded.h) / 60)) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [img.loaded]);
+
+  useUrlState({
+    ...(modes.length > 1 ? { mode: { value: mode as string, default: modes[0] as string, set: (v: string) => modes.includes(v as RegionMode) && quiet({ mode: v as RegionMode }) } } : {}),
+    shape: { value: shape as string, default: "rect", set: (v: string) => (v === "rect" || v === "ellipse") && quiet({ shape: v }) },
+    color: { value: color.slice(1), default: "000000", set: (v: string) => /^[0-9a-f]{6}$/i.test(v) && quiet({ color: `#${v.toLowerCase()}` }) },
+  });
 
   const opts: Opts = { mode, shape, strength, color };
   const key = JSON.stringify([regions, opts]);
   useEffect(() => {
     if (!img.loaded || !view.current) return;
     const id = setTimeout(() => {
+      if (!view.current) return;
       const p = fitSize(W, H, 1400);
       const cv = renderRegions(img.loaded!.img, W, H, p.s, regions, opts);
-      const out = view.current!;
+      const out = view.current;
       out.width = cv.width;
       out.height = cv.height;
       out.getContext("2d")!.drawImage(cv, 0, 0);
@@ -99,104 +108,116 @@ export default function RegionTool({ t, c, modes, suffix }: { t: T; c: Common; m
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [img.loaded, key]);
 
-  const save = async () => {
-    if (!img.loaded) return;
-    setBusy(true);
-    setErr("");
-    try {
-      const full = fitSize(W, H);
-      const cv = renderRegions(img.loaded.img, W, H, full.s, regions, opts);
-      const tp = type === "keep" ? sameType(img.loaded.file) : type;
-      download(await encode(cv, tp, quality / 100), outName(img.loaded.file, tp, suffix));
-    } catch (e) {
-      setErr(e instanceof Error && e.message === "unsupported" ? t.unsupported : c.error);
-    }
-    setBusy(false);
+  const render = (tp: string) => {
+    const full = fitSize(W, H);
+    return encode(renderRegions(img.loaded!.img, W, H, full.s, regions, opts), tp, quality / 100);
+  };
+  const addBox = () => {
+    set({ regions: [...regions, { x: Math.round(W * 0.3), y: Math.round(H * 0.3), w: Math.round(W * 0.4), h: Math.round(H * 0.25) }] });
+    setSel(regions.length);
   };
 
-  return (
-    <div className="space-y-4">
-      <ImageSlot c={c} t={t} {...img} />
-      {img.loaded && (
-        <>
-          <Controls>
-            {modes.length > 1 && (
-              <div>
-                <span className="label">{t.mode}</span>
-                <Chips label={t.mode} value={mode} onChange={(v) => setMode(v as RegionMode)} options={modes.map((m) => ({ value: m, label: t[`mode_${m}`] ?? m }))} />
-              </div>
-            )}
-            <div>
-              <span className="label">{t.shape}</span>
-              <Chips
-              label={t.shape}
-              value={shape}
-              onChange={(v) => setShape(v as "rect" | "ellipse")}
-              options={[
-                { value: "rect", label: t.shape_rect },
-                { value: "ellipse", label: t.shape_ellipse },
-              ]}
-              />
-            </div>
-            {mode === "box" ? (
-              <ColorField label={t.color} value={color} onChange={setColor} />
-            ) : (
-              <div className="min-w-52 flex-1">
-                <Slider label={mode === "blur" ? t.blurRadius : t.blockSize} thumbLabel={t.blockSize} value={strength} onChange={setStrength} min={2} max={120} showValue formatValue={(v) => `${v}px`} />
-              </div>
-            )}
-          </Controls>
-          <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl px-3 py-2 text-sm", regions.length ? "text-text-tertiary" : "bg-brand-primary-light text-text-primary")}>
-            <MousePointerClick size={16} aria-hidden="true" className="shrink-0" />
-            <span className="min-w-0 flex-1">{mode === "blur" ? t.blurWarning : t.hint}</span>
-            <Button
-              size="sm"
-              variant="secondary"
-              className="gap-1.5"
-              onClick={() => {
-                const r = { x: Math.round(W * 0.3), y: Math.round(H * 0.3), w: Math.round(W * 0.4), h: Math.round(H * 0.25) };
-                setRegions([...regions, r]);
-                setSel(regions.length);
-              }}
-            >
-              <Plus size={15} aria-hidden="true" />
-              {t.addBox}
-            </Button>
-          </div>
-          <Stage>
+  const canvas = !img.loaded ? (
+    <ImageSurface c={c} t={t} take={img.take} err={img.err} />
+  ) : (
+    <FitBox ratio={W / H}>
+      {(box) => (
+        <Stage padded={false} className="min-h-0 overflow-visible rounded-lg shadow-card" style={{ width: box.w, height: box.h }}>
+          <div className="h-full w-full" onPointerUp={u.commit} onPointerCancel={u.commit}>
             <RectEditor W={W} H={H} rects={regions} onChange={setRegions} selected={sel} onSelect={setSel} mode="regions" label={t.region}>
-              <canvas ref={view} role="img" aria-label={t.region} className="block h-auto max-h-[70vh] max-w-full" />
+              <canvas ref={view} role="img" aria-label={t.region} className="block h-full w-full" style={{ width: box.w, height: box.h }} />
             </RectEditor>
-          </Stage>
-          {regions.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm text-text-secondary">{fmt(t.count, { n: regions.length })}</span>
-              {regions.map((r, i) => (
-                <span key={i} className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface-card ps-2 text-xs text-text-secondary tabular-nums">
-                  {i + 1}: {roundRect(r).w}×{roundRect(r).h}
-                  <IconButton label={c.remove} size="sm" variant="danger" onClick={() => (setRegions(regions.filter((_, j) => j !== i)), setSel(-1))}>
-                    <X aria-hidden="true" />
-                  </IconButton>
-                </span>
-              ))}
-              <Button size="sm" variant="ghost" className="gap-1.5" onClick={() => (setRegions([]), setSel(-1))}>
-                <Trash2 size={15} aria-hidden="true" />
-                {c.clear}
-              </Button>
-            </div>
-          )}
-          <Controls>
-            <Button variant="primary" className="gap-1.5" isLoading={busy} disabled={!regions.length} onClick={save}>
-              <Download size={16} aria-hidden="true" />
-              {c.download}
-            </Button>
-            <MoreOptions c={c} className="basis-full">
-              <FormatPicker t={t} type={type} setType={setType} quality={quality} setQuality={setQuality} keep />
-            </MoreOptions>
-          </Controls>
-          <ErrorText msg={err} />
-        </>
+          </div>
+        </Stage>
       )}
-    </div>
+    </FitBox>
+  );
+
+  const inspector = (
+    <>
+      {img.loaded && (
+        <InspectorSection label={t.original ?? c.input} collapsible={false}>
+          <ImageInfo c={c} loaded={img.loaded} take={img.take} />
+        </InspectorSection>
+      )}
+      <InspectorSection label={c.settings ?? "Settings"}>
+        {modes.length > 1 && <ChipGrid label={t.mode} showLabel value={mode} onChange={(v) => set({ mode: v })} options={modes.map((m) => ({ value: m, label: t[`mode_${m}`] ?? m }))} />}
+        <ChipGrid
+          label={t.shape}
+          showLabel
+          value={shape}
+          onChange={(v) => set({ shape: v })}
+          options={[
+            { value: "rect" as const, label: t.shape_rect },
+            { value: "ellipse" as const, label: t.shape_ellipse },
+          ]}
+        />
+        {mode === "box" ? (
+          <HexField label={t.color} showLabel value={color} onChange={(v) => set({ color: v }, "color")} />
+        ) : (
+          <ValueSlider label={mode === "blur" ? t.blurRadius : t.blockSize} value={strength} onChange={(v) => set({ strength: v }, "strength")} onChangeEnd={u.commit} min={2} max={120} unit="px" />
+        )}
+      </InspectorSection>
+      <InspectorSection label={t.region} action={regions.length ? { label: c.clear, onClick: () => (set({ regions: [] }), setSel(-1)) } : undefined}>
+        <InspectorHint>
+          <MousePointerClick size={14} aria-hidden="true" className="me-1 inline align-[-2px]" />
+          {t.hint}
+        </InspectorHint>
+        {mode === "blur" && <InspectorHint>{t.blurWarning}</InspectorHint>}
+        <Button size="sm" variant="secondary" className="w-full gap-1.5" disabled={!img.loaded} onClick={addBox}>
+          <Plus size={15} aria-hidden="true" />
+          {t.addBox}
+        </Button>
+        {regions.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm text-text-secondary">{fmt(t.count, { n: regions.length })}</span>
+            {regions.map((r, i) => (
+              <span key={i} className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface-card ps-2 font-mono text-xs text-text-secondary tabular-nums" dir="ltr">
+                {i + 1}: {roundRect(r).w}×{roundRect(r).h}
+                <IconButton label={c.remove} size="sm" variant="danger" onClick={() => (set({ regions: regions.filter((_, j) => j !== i) }), setSel(-1))}>
+                  <X aria-hidden="true" />
+                </IconButton>
+              </span>
+            ))}
+          </div>
+        )}
+      </InspectorSection>
+      <ImageExport
+        c={c}
+        t={t}
+        type={type}
+        setType={setType}
+        quality={quality}
+        setQuality={setQuality}
+        disabled={!img.loaded || !regions.length}
+        onDownload={async () => {
+          if (!img.loaded) return;
+          const tp = type === "keep" ? sameType(img.loaded.file) : type;
+          download(await render(tp), outName(img.loaded.file, tp, suffix));
+        }}
+        png={img.loaded ? () => render("image/png") : undefined}
+      />
+    </>
+  );
+
+  return (
+    <EditorLayout
+      canvas={canvas}
+      inspector={inspector}
+      dots={!img.loaded}
+      toolbar={
+        img.loaded ? (
+          <EditToolbar c={c} u={u} onReset={() => set({ mode: modes[0], shape: "rect", color: "#000000", strength: Math.max(6, Math.round(Math.max(W, H) / 60)) })} label={t.region}>
+            <ToolbarButton label={t.addBox} onClick={addBox}>
+              <Plus />
+            </ToolbarButton>
+            <ToolbarButton label={c.clear} disabled={!regions.length} onClick={() => (set({ regions: [] }), setSel(-1))}>
+              <Trash2 />
+            </ToolbarButton>
+          </EditToolbar>
+        ) : undefined
+      }
+      inspectorLabel={c.settings}
+    />
   );
 }

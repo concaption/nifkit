@@ -73,7 +73,9 @@
       "trace": "Spur",
       "algMult": "Algebr. Vielfachheit",
       "geoMult": "Geom. Vielfachheit",
-      "eigenvectors": "Eigenvektoren (Basis)"
+      "eigenvectors": "Eigenvektoren (Basis)",
+      "s_cofactorRow": "Kofaktorentwicklung nach Zeile {r} (die Zeile mit den meisten Nullen)",
+      "n_zeroTerms": "Nulleinträge werden übersprungen: Ihre Terme sind 0."
     }
   },
   "root-finder": {

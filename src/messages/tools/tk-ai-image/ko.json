@@ -1,0 +1,52 @@
+{
+  "image-describer": {
+    "name": "AI 이미지 설명 생성기",
+    "desc": "무료 API 키로 Gemini가 이미지의 대체 텍스트, 캡션, 상세 설명, 이미지 속 모든 텍스트를 작성해 줍니다. 이미지는 내 키를 사용해 Google로 전송되며 Nifkit으로는 전송되지 않습니다.",
+    "howto": [
+      "무료 Gemini 키를 한 번만 연결하세요(키는 이 브라우저에만 저장됩니다).",
+      "이미지를 끌어다 놓거나 스크린샷을 붙여넣으세요.",
+      "원하는 항목을 선택하세요: 대체 텍스트, 캡션, 상세 설명, 텍스트 추출, SNS 캡션, 상품 설명.",
+      "필요하면 수정한 다음 복사하거나 다운로드하세요."
+    ],
+    "t": {
+      "gTitle": "내 Gemini 키 연결하기",
+      "gIntro": "이 도구는 직접 만든 무료 API 키로 Google의 Gemini를 사용합니다. 선택 사항이며 언제든지 삭제할 수 있습니다. 보내는 내용은 브라우저에서 내 키를 사용해 Google로 바로 전송되며 Nifkit으로는 전송되지 않습니다.",
+      "gStep1": "Google AI Studio에서 무료 키 만들기",
+      "gKeyLabel": "API 키 붙여넣기",
+      "gVerify": "확인 후 저장",
+      "gUsing": "내 키로 Gemini 사용 중",
+      "gSent": "내 키를 사용해 Google로 전송되며 Nifkit으로는 전송되지 않습니다.",
+      "gModel": "모델",
+      "gRemove": "키 삭제",
+      "gStoreNote": "키는 Google에 무료 호출로 확인한 뒤, 이 브라우저에만 암호화되어 저장됩니다. Google의 약관과 무료 등급 한도가 적용됩니다. 여기 또는 설정에서 삭제할 수 있습니다.",
+      "gErrBadKey": "Google에서 이 키를 거부했습니다. 키를 전부 복사했는지 확인하거나 Google AI Studio에서 새 키를 만드세요.",
+      "gErrQuota": "내 키가 Google의 요청 또는 사용량 한도에 도달했습니다. 잠시 후 다시 시도하거나 Google AI Studio에서 할당량을 확인하세요.",
+      "gErrDenied": "Google에서 이 키의 요청을 거부했습니다. 키가 속한 프로젝트에서 Gemini API가 사용 설정되어 있는지 확인하세요.",
+      "gErrModel": "이 모델은 내 키로 사용할 수 없습니다. 다른 모델을 선택하세요.",
+      "gErrTooBig": "파일이 너무 커서 보낼 수 없습니다(최대 14MB). 더 작은 파일로 시도해 보세요.",
+      "gErrBlocked": "Gemini가 답변을 거부했습니다({reason}). 요청 내용을 다르게 표현해 보세요.",
+      "gErrNetwork": "Google에 연결할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.",
+      "gErrOther": "Gemini에서 오류가 발생했습니다: {msg}",
+      "gErrJson": "AI 응답이 예상한 형식이 아닙니다. 버튼을 다시 눌러 주세요.",
+      "engLabel": "AI 엔진",
+      "engDevice": "이 기기",
+      "engGemini": "Gemini(내 키)",
+      "engDeviceHint": "Chrome 내장 AI: 무료이며 개인정보가 보호되고, 한 번 다운로드하면 오프라인에서도 작동합니다.",
+      "engGeminiHint": "성능이 더 뛰어나고 더 긴 입력도 처리합니다. 내 키를 사용해 Google로 전송됩니다.",
+      "stop": "중지",
+      "mode": "작성 유형",
+      "m_alt": "대체 텍스트",
+      "m_caption": "캡션",
+      "m_detailed": "상세 설명",
+      "m_ocr": "텍스트 추출",
+      "m_social": "SNS 캡션",
+      "m_product": "상품 설명",
+      "context": "맥락(선택 사항)",
+      "contextPh": "이미지가 사용되는 곳, 예: 등산 블로그 게시물",
+      "describe": "이미지 설명하기",
+      "altNote": "스크린 리더는 대체 텍스트를 전부 읽지만, {n}자 이하로 작성하면 듣기 편합니다.",
+      "lenChars": "{n} / {max}자",
+      "lenPx": "{n} / {max}px"
+    }
+  }
+}

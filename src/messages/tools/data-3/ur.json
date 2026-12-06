@@ -1,1 +1,265 @@
-{}
+{
+  "env-to-json": {
+    "name": ".env سے JSON",
+    "desc": "ایک .env فائل کو JSON میں تبدیل کریں، تبصروں، کوٹس، export لائنوں اور کئی سطری ویلیوز کے ساتھ۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "indent": "انڈینٹیشن",
+      "spaces": "اسپیسز",
+      "tab": "Tab",
+      "minify": "چھوٹا کریں",
+      "nest": "نیسٹڈ کیز",
+      "nestNone": "کیز کو سیدھی رکھیں",
+      "nestDouble": "__ پر تقسیم کریں (DB__HOST)",
+      "nestSingle": "_ پر تقسیم کریں (DB_HOST)",
+      "nestDot": ". پر تقسیم کریں (db.host)",
+      "types": "نمبرز اور بولین کی شناخت کریں",
+      "expand": "${VAR} حوالہ جات کو پھیلائیں",
+      "sortKeys": "کیز کو ترتیب دیں",
+      "badLine": "لائن {line} چھوڑ دی گئی: {text}",
+      "dupe": "{key} ایک سے زیادہ بار سیٹ ہے؛ آخری ویلیو نافذ ہوگی۔",
+      "conflict": "{key} کسی دوسری کی سے ٹکرا رہی ہے اور چھوڑ دی گئی۔",
+      "vars": "ویری ایبلز",
+      "dupes": "ڈپلیکیٹس",
+      "skipped": "چھوڑی گئی لائنیں"
+    }
+  },
+  "json-to-env": {
+    "name": "JSON سے .env",
+    "desc": "JSON آبجیکٹ کو .env لائنوں میں تبدیل کریں، نیسٹڈ کیز کو DB__HOST جیسے ناموں میں ہموار کرتے ہوئے۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "invalidJson": "لائن {line}، کالم {col} پر غلط JSON",
+      "needObject": "JSON آبجیکٹ پیسٹ کریں۔",
+      "sep": "نیسٹڈ کی کا الگ کرنے والا",
+      "quote": "کوٹیشن",
+      "quoteAuto": "صرف ضرورت پر",
+      "quoteDouble": "ہمیشہ \"ڈبل\"",
+      "quoteSingle": "ہمیشہ 'سنگل'",
+      "quoteNone": "کبھی نہیں",
+      "upper": "UPPER_SNAKE_CASE نام",
+      "arrays": "ارے",
+      "arraysIndex": "ہر آئٹم کے لیے ایک ویری ایبل (_0, _1)",
+      "arraysComma": "کوما سے الگ",
+      "arraysJson": "JSON ٹیکسٹ",
+      "prefix": "نام کا سابقہ",
+      "exportPrefix": "\"export\" شامل کریں",
+      "collision": "دو کیز ایک ہی نام بناتی ہیں:"
+    }
+  },
+  "properties-to-yaml": {
+    "name": "Properties سے YAML",
+    "desc": "Java یا Spring Boot کی .properties فائلوں کو نیسٹڈ application.yml YAML میں تبدیل کریں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "indent": "انڈینٹیشن",
+      "spaces": "اسپیسز",
+      "types": "نمبرز اور بولین کی شناخت کریں",
+      "sortKeys": "کیز کو ترتیب دیں",
+      "badLine": "لائن {line} چھوڑ دی گئی: {text}",
+      "conflict": "{key} پیرنٹ کی سے ٹکرا رہی ہے اور چھوڑ دی گئی (YAML دونوں کو نہیں رکھ سکتا)۔"
+    }
+  },
+  "yaml-to-properties": {
+    "name": "YAML سے Properties",
+    "desc": "YAML (جیسے Spring Boot کی application.yml) کو ڈاٹ والی کیز کے ساتھ .properties فائل میں ہموار کریں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "invalidYaml": "YAML کو پارس نہیں کیا جا سکا",
+      "needMap": "ہر YAML دستاویز کیز کا میپ ہونا چاہیے۔",
+      "arrays": "فہرستیں",
+      "arraysBracket": "انڈیکسڈ: key[0]=a (Spring)",
+      "arraysDot": "ڈاٹ والی: key.0=a",
+      "arraysComma": "کوما سے الگ: key=a,b",
+      "sep": "الگ کرنے والا",
+      "ascii": "غیر ASCII کو ایسکیپ کریں (\\uXXXX)",
+      "spaces": "الگ کرنے والے کے گرد اسپیسز",
+      "sortKeys": "کیز کو ترتیب دیں"
+    }
+  },
+  "ini-to-json": {
+    "name": "INI سے JSON",
+    "desc": "INI اور .cfg کنفیگ فائلوں کو JSON میں پارس کریں، سیکشنز، نیسٹڈ سیکشنز، ارے اور تبصروں کے ساتھ۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "indent": "انڈینٹیشن",
+      "spaces": "اسپیسز",
+      "tab": "Tab",
+      "minify": "چھوٹا کریں",
+      "types": "نمبرز اور بولین کی شناخت کریں",
+      "nested": "ڈاٹ والے سیکشنز کو نیسٹڈ آبجیکٹس کے طور پر",
+      "dupes": "دہرائی گئی کیز",
+      "dupesLast": "آخری ویلیو نافذ ہوگی",
+      "dupesArray": "ارے میں جمع کریں",
+      "badLine": "لائن {line} چھوڑ دی گئی: {text}"
+    }
+  },
+  "json-to-ini": {
+    "name": "JSON سے INI",
+    "desc": "JSON آبجیکٹ کو INI فائل میں تبدیل کریں، آبجیکٹس کو [sections] اور ارے کو دہرائی گئی کیز کے طور پر۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "invalidJson": "لائن {line}، کالم {col} پر غلط JSON",
+      "needObject": "JSON آبجیکٹ پیسٹ کریں۔",
+      "nested": "نیسٹڈ آبجیکٹس",
+      "nestedDotted": "ڈاٹ والے سیکشنز [a.b]",
+      "nestedFlatten": "سیکشن کے اندر ڈاٹ والی کیز",
+      "arrays": "ارے",
+      "arraysRepeat": "کی کو دہرائیں",
+      "arraysComma": "کوما سے الگ",
+      "spaces": "= کے گرد اسپیسز",
+      "quote": "ضرورت والی اسٹرنگز کو کوٹ کریں"
+    }
+  },
+  "plist-to-json": {
+    "name": "Plist سے JSON",
+    "desc": "Apple پراپرٹی لسٹس کو JSON میں تبدیل کریں: XML plists اور بائنری bplist فائلیں جیسے Info.plist۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "indent": "انڈینٹیشن",
+      "spaces": "اسپیسز",
+      "tab": "Tab",
+      "minify": "چھوٹا کریں",
+      "plist": "پراپرٹی لسٹ",
+      "dataAs": "ڈیٹا ویلیوز بطور",
+      "sortKeys": "کیز کو ترتیب دیں",
+      "invalid": "یہ plist پڑھی نہیں جا سکی",
+      "binary": "بائنری plist",
+      "placeholder": "XML plist پیسٹ کریں، یا .plist فائل (XML یا بائنری) کھولیں یا ڈراپ کریں",
+      "tryBinary": "بائنری plist کا نمونہ آزمائیں"
+    }
+  },
+  "sql-to-json": {
+    "name": "SQL سے JSON",
+    "desc": "SQL INSERT اسٹیٹمنٹس اور ڈمپس سے قطاریں JSON میں نکالیں، ہر ٹیبل کے لیے ایک ارے۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "indent": "انڈینٹیشن",
+      "spaces": "اسپیسز",
+      "tab": "Tab",
+      "minify": "چھوٹا کریں",
+      "shape": "آؤٹ پٹ",
+      "shapeAuto": "قطاریں (کئی ٹیبلز ہوں تو گروپ شدہ)",
+      "shapeGrouped": "ہمیشہ ٹیبل کے لحاظ سے گروپ شدہ",
+      "shapeArrays": "ارے (ہیڈر قطار پہلے)",
+      "backslash": "اسٹرنگز میں بیک سلیش ایسکیپس (MySQL)",
+      "noInserts": "کوئی INSERT ... VALUES اسٹیٹمنٹ نہیں ملی۔",
+      "skippedStmt": "چھوڑی گئی (صرف INSERT ... VALUES پڑھی جاتی ہے): {sql}",
+      "mismatch": "{table}: ایک قطار میں {got} ویلیوز ہیں لیکن کالمز {want} ہیں۔",
+      "tables": "ٹیبلز",
+      "rows": "قطاریں",
+      "skipped": "چھوڑی گئی اسٹیٹمنٹس"
+    }
+  },
+  "sql-to-mongodb": {
+    "name": "SQL سے MongoDB",
+    "desc": "SQL کی SELECT، INSERT، UPDATE اور DELETE کوئریز کو MongoDB کی find، aggregate اور update کالز میں ترجمہ کریں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "style": "سنٹیکس",
+      "styleShell": "mongosh",
+      "styleNode": "Node.js ڈرائیور",
+      "pretty": "خوبصورت فارمیٹ",
+      "cannot": "اس کوئری کا ترجمہ نہیں ہو سکا",
+      "supported": "WHERE (=, <>, <, >, IN, BETWEEN, LIKE, IS NULL, AND, OR, NOT)، COUNT, SUM, AVG, MIN اور MAX کے ساتھ GROUP BY، HAVING، ORDER BY، LIMIT اور OFFSET کی سپورٹ ہے۔ JOINs اور سب کوئریز کا ترجمہ نہیں ہوتا۔"
+    }
+  },
+  "docker-run-to-compose": {
+    "name": "Docker Run سے Compose",
+    "desc": "docker run کمانڈز کو پورٹس، والیومز، env ویری ایبلز اور ہیلتھ چیکس کے ساتھ docker compose فائل میں تبدیل کریں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "noRun": "کوئی docker run کمانڈ نہیں ملی۔",
+      "env": "ماحول",
+      "keepName": "container_name برقرار رکھیں",
+      "external": "والیومز اور نیٹ ورکس کو external نشان زد کریں",
+      "version": "پرانا version: فیلڈ شامل کریں"
+    }
+  },
+  "compose-to-kubernetes": {
+    "name": "Compose سے Kubernetes",
+    "desc": "docker compose فائل کو Kubernetes Deployments، Services اور PersistentVolumeClaims میں تبدیل کریں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "invalidYaml": "YAML کو پارس نہیں کیا جا سکا",
+      "noServices": "اس compose فائل میں services: سیکشن نہیں ملا۔",
+      "serviceType": "سروس کی قسم",
+      "namespace": "نیم اسپیس",
+      "configMap": "ماحول بطور ConfigMap",
+      "storage": "والیوم کا سائز",
+      "probes": "ہیلتھ چیکس بطور probes"
+    }
+  },
+  "postman-to-openapi": {
+    "name": "Postman سے OpenAPI",
+    "desc": "Postman کلیکشن (v2.0 یا v2.1) کو YAML یا JSON میں OpenAPI 3.0 اسپیک میں تبدیل کریں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "invalidJson": "لائن {line}، کالم {col} پر غلط JSON",
+      "collection": "Postman کلیکشن",
+      "notCollection": "یہ Postman کلیکشن نہیں ہے (\"item\" فہرست نہیں ملی)۔",
+      "converted": "{n} ریکویسٹس تبدیل کی گئیں۔",
+      "format": "فارمیٹ",
+      "examples": "مثالیں شامل کریں",
+      "tags": "فولڈرز بطور ٹیگز"
+    }
+  },
+  "json-to-graphql": {
+    "name": "JSON سے GraphQL اسکیما",
+    "desc": "نمونہ JSON پے لوڈ سے GraphQL ٹائپ ڈیفینیشنز بنائیں، نیسٹڈ ٹائپس اور نان نل فیلڈز کے ساتھ۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "invalidJson": "لائن {line}، کالم {col} پر غلط JSON",
+      "needObject": "JSON آبجیکٹ یا آبجیکٹس کا ارے پیسٹ کریں۔",
+      "root": "روٹ ٹائپ کا نام",
+      "required": "ہمیشہ موجود فیلڈز کو نان نل (!) نشان زد کریں",
+      "ids": "id فیلڈز کے لیے ID استعمال کریں",
+      "dateTime": "ISO تاریخوں کے لیے DateTime اسکیلر",
+      "inputs": "ان پٹ ٹائپس بھی بنائیں",
+      "query": "Query ٹائپ شامل کریں"
+    }
+  },
+  "protobuf-to-json": {
+    "name": "Protobuf سے JSON",
+    "desc": "اپنی .proto اسکیما کے ذریعے بائنری Protocol Buffers میسج کو JSON میں ڈیکوڈ کریں، یا اس کے بغیر معائنہ کریں۔",
+    "t": {
+      "mode": "ڈیکوڈ",
+      "withSchema": ".proto اسکیما کے ساتھ",
+      "withoutSchema": "اسکیما کے بغیر",
+      "messageType": "میسج ٹائپ",
+      "stream": "لمبائی کے ساتھ حد بندی شدہ اسٹریم",
+      "enumNames": "Enum کے نام",
+      "longs": "64-بٹ انٹیجرز",
+      "longsString": "اسٹرنگز کے طور پر",
+      "longsNumber": "نمبرز کے طور پر",
+      "bytesAs": "بائٹس بطور",
+      "bytesArray": "نمبرز کے ارے",
+      "defaults": "ڈیفالٹ ویلیوز شامل کریں",
+      "schema": ".proto اسکیما",
+      "openProto": ".proto کھولیں",
+      "message": "میسج (hex یا base64)",
+      "messagePlaceholder": "0a 03 41 64 61 ... or CgNBZGE=",
+      "dropHint": "یا بائنری میسج فائل (.bin, .pb) ڈراپ کریں",
+      "binaryFile": "بائنری فائل",
+      "byteCount": "{n} بائٹس",
+      "badSchema": "اسکیما میں خرابی",
+      "badBytes": "میسج کو hex یا base64 میں درج کریں، یا بائنری فائل ڈراپ کریں۔",
+      "decodeFailed": "ڈیکوڈ نہیں ہو سکا",
+      "messagesDecoded": "{n} میسجز ڈیکوڈ ہوئے۔",
+      "rawNote": "اسکیما کے بغیر، کیز فیلڈ نمبرز ہوتی ہیں۔ ٹیکسٹ جیسی ویلیوز اسٹرنگز کے طور پر دکھائی جاتی ہیں اور نیسٹڈ میسجز کا اندازہ لگایا جاتا ہے، اس لیے نتیجے کو اپنی اسکیما سے چیک کریں۔"
+    }
+  }
+}

@@ -11,7 +11,7 @@ import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { COUNTRIES, DEFAULT_RADIO, RADIO_KEY, TAGS, cleanRadio, searchStations, type RadioPrefs, type Station } from "@/lib/focus/radio";
 import { cn } from "@/lib/utils";
-import { CARD, Label, MUTED, pick, useStored, type Ui } from "./common";
+import { CARD, Label, MUTED, pick, usePhone, useStored, type Ui } from "./common";
 
 type Play = { st: Station; state: "loading" | "playing" | "paused" | "error" };
 
@@ -22,6 +22,8 @@ export default function RadioWidget({ ui, locale, compact }: { ui: Ui; locale: s
   const [list, setList] = useState<Station[] | null>(null);
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const [more, setMore] = useState(false);
+  const [opened, setOpened] = useState(false);
+  const phone = usePhone();
   const [play, setPlay] = useState<Play | null>(null);
   const audio = useRef<HTMLAudioElement>(null);
   const ctl = useRef<AbortController | null>(null);
@@ -118,6 +120,24 @@ export default function RadioWidget({ ui, locale, compact }: { ui: Ui; locale: s
       </li>
     );
   };
+
+  // Phones: one row (current genre + Find stations) until the user opens it, so the dashboard stays short.
+  if (phone && !opened && !play && !list)
+    return (
+      <section>
+        <Label icon={<Radio size={13} aria-hidden="true" />}>{ui.startW_radio}</Label>
+        <div className={cn(CARD, "flex items-center gap-3 p-3")}>
+          <button type="button" onClick={() => setOpened(true)} aria-expanded={false} className="min-w-0 flex-1 truncate rounded-lg py-2 text-start text-[13.5px] font-medium text-text-primary focus-visible:shadow-focus focus-visible:outline-none">
+            {s[`tag_${prefs.tag}`] ?? prefs.tag}
+            {prefs.favs.length > 0 && <span className="text-text-tertiary"> · {s.favs} {prefs.favs.length}</span>}
+          </button>
+          <Button size="sm" variant="primary" className="gap-1.5" isLoading={status === "loading"} onClick={() => (setOpened(true), search())}>
+            <Search size={14} aria-hidden="true" />
+            {s.find}
+          </Button>
+        </div>
+      </section>
+    );
 
   return (
     <section>

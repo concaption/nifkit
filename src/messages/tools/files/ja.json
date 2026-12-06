@@ -114,7 +114,8 @@
       "cat_text": "テキスト",
       "cat_data": "データ",
       "cat_other": "その他",
-      "trySample": "サンプルファイルで試す"
+      "trySample": "サンプルファイルで試す",
+      "archiveSummary_one": "{n} 個のファイル、展開後 {size}"
     }
   },
   "file-type-detector": {
@@ -217,7 +218,9 @@
       "readFailed": "{name} を読み込めませんでした。",
       "selectAll": "すべて選択",
       "listTruncated": "最初の {n} 個のファイルを表示しています。他のファイルは検索で探せます。「すべて展開」ではすべてのファイルが含まれます。",
-      "trySample": "サンプルファイルで試す"
+      "trySample": "サンプルファイルで試す",
+      "downloadFiles_one": "{n} 個のファイルをダウンロード ({size})",
+      "extracted_one": "{n} 個のファイルを展開しました。"
     }
   },
   "zip-create": {
@@ -347,7 +350,8 @@
       "scriptHint": "元のファイル名を直接変更したい場合は、ファイルを追加したフォルダー（フォルダーをドロップした場合はその親フォルダー）でこのスクリプトを実行してください。既存のファイルが上書きされることはありません。",
       "script": "スクリプト",
       "mapping": "変更前と変更後の名前",
-      "trySample": "サンプルファイルで試す"
+      "trySample": "サンプルファイルで試す",
+      "summary_one": "{n} 個のファイル、{changed} 個の名前を変更"
     }
   },
   "duplicate-files": {
@@ -449,7 +453,8 @@
       "colPath": "パス",
       "colBytes": "サイズ（バイト）",
       "colModified": "更新日時",
-      "trySample": "サンプルファイルで試す"
+      "trySample": "サンプルファイルで試す",
+      "nFiles_one": "{n} 個のファイル"
     }
   },
   "folder-inspector": {

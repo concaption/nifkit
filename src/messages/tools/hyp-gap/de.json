@@ -1,0 +1,30 @@
+{
+  "pdf-flip": {
+    "name": "PDF-Seiten spiegeln",
+    "desc": "Spiegle PDF-Seiten horizontal oder vertikal, auf allen Seiten oder nur auf den ausgewählten, bei gleichbleibend scharfem Text und scharfen Vektoren.",
+    "t": {
+      "direction": "Richtung",
+      "horizontal": "Von links nach rechts spiegeln",
+      "horizontalHint": "Wie eine Spiegelung im Spiegel. Gut für Bügelbilder und Leuchtdrucke.",
+      "vertical": "Auf den Kopf stellen",
+      "verticalHint": "Oben und unten werden vertauscht, und die Seite erscheint spiegelverkehrt.",
+      "both": "Beides",
+      "bothHint": "Spiegelt in beide Richtungen. Sieht aus wie eine Drehung um 180 Grad.",
+      "pagesLabel": "Seiten",
+      "allPages": "Alle Seiten",
+      "badRange": "Bitte prüfe die Seitenzahlen. Verwende Angaben wie 1-3, 5, 8-.",
+      "preview": "Vorschau",
+      "previewOf": "Vorschau von Seite {n}",
+      "willFlip": "{n} von {total} Seiten werden gespiegelt",
+      "save": "PDF speichern",
+      "note": "Der Seiteninhalt wird als Vektoren gespiegelt, sodass Text auswählbar und scharf bleibt. Links wandern mit dem Inhalt mit. Formularfelder und Kommentare behalten lesbaren Text.",
+      "failed": "Beim Verarbeiten dieser PDF ist ein Fehler aufgetreten.",
+      "badPdf": "Diese PDF konnte nicht geöffnet werden. Sie ist möglicherweise beschädigt oder keine PDF.",
+      "pageCount": "{n} Seiten",
+      "needPassword": "Diese PDF ist passwortgeschützt. Gib das Passwort ein, um sie zu öffnen.",
+      "password": "Passwort",
+      "wrongPassword": "Das Passwort ist nicht korrekt.",
+      "unlock": "Entsperren"
+    }
+  }
+}

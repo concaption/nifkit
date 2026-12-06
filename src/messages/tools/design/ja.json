@@ -11,7 +11,8 @@
       "tapToPick": "タップして選択",
       "paste": "任意の色を貼り付け",
       "quick": "クイックカラー",
-      "shades": "明るく・暗く"
+      "shades": "明るく・暗く",
+      "eyedropper": "画面から色を選択"
     }
   },
   "contrast-checker": {
@@ -60,7 +61,46 @@
       "addStop": "色を追加",
       "random": "ランダム",
       "presets": "プリセット",
-      "barHint": "ハンドルをドラッグして移動。バーをタップすると色を追加します。"
+      "barHint": "ハンドルをドラッグして移動。バーをタップすると色を追加します。",
+      "mesh": "メッシュ",
+      "centerX": "中心 X",
+      "centerY": "中心 Y",
+      "removeStop": "色を削除",
+      "reverse": "反転",
+      "looks": "スタイル",
+      "blending": "ブレンド",
+      "blendHint": "sRGBでは中間がグレーにくすんで見えることがあります。OKLabとOKLCHなら色が鮮やかなままです。",
+      "noIn": "このブラウザーでは近い表示でプレビューします。CSSには両方のバージョンが含まれます。",
+      "grain": "グレイン",
+      "canvas": "キャンバス",
+      "ratio": "アスペクト比",
+      "points": "カラーポイント",
+      "point": "カラーポイント",
+      "addPoint": "色を追加",
+      "size": "サイズ",
+      "base": "ベースカラー",
+      "softness": "ぼかし",
+      "hintStops": "ドットをドラッグして移動します。ダブルクリックで色を追加できます。",
+      "hintMesh": "ドットをドラッグして移動します。ダブルクリックで追加できます。",
+      "preview": "グラデーションのプレビュー",
+      "tools": "グラデーションツール",
+      "settings": "グラデーション設定",
+      "fromPhoto": "写真から色を取得",
+      "fallbackComment": "OKLabまたはOKLCHのグラデーションに対応していないブラウザー用の代替",
+      "meshNote": "重ねた放射状グラデーションによるメッシュ(PNGとSVGの書き出しではぼかしとグレインが加わります)",
+      "grainNote": "グレインはPNGとSVGの書き出しにのみ反映されます",
+      "look_aurora": "オーロラ",
+      "look_ocean": "オーシャン",
+      "look_sunset": "サンセット",
+      "look_mint": "ミント",
+      "look_peach": "ピーチ",
+      "look_night": "ナイト",
+      "look_glow": "グロー",
+      "look_rainbow": "レインボー",
+      "look_stripes": "ストライプ",
+      "look_lime": "ライム",
+      "look_candy": "キャンディ",
+      "look_dusk": "ダスク"
     }
   },
   "px-to-rem": {
@@ -487,7 +527,15 @@
       "tooBig": "このサイズはブラウザのキャンバスには大きすぎます。各辺を 16384 px 未満にしてください。",
       "renderFail": "ブラウザがこの SVG を描画できませんでした。埋め込まれていない外部ファイルやフォントに依存している可能性があります。",
       "hint": "「変換」を押すと {w} x {h} px で描画します",
-      "limit": "SVG 内の外部画像、Web フォント、リンクは描画時に読み込まれないため、先に埋め込んでください。JPG は透過に対応していないため、背景は常に塗りつぶされます。"
+      "limit": "SVG 内の外部画像、Web フォント、リンクは描画時に読み込まれないため、先に埋め込んでください。JPG は透過に対応していないため、背景は常に塗りつぶされます。",
+      "pFavicon": "ファビコン",
+      "pFaviconHint": "ブラウザーのタブアイコン用の32 px PNG。",
+      "pAppIcon": "アプリアイコン",
+      "pAppIconHint": "512 px PNG。アプリストアやWebマニフェストで求められるサイズです。",
+      "pSocial": "SNS用画像",
+      "pSocialHint": "リンクプレビューや投稿用の幅1200 pxのJPG。",
+      "pRetina": "Retinaセット",
+      "pRetinaHint": "1x、2x、3xのPNGを1つのZIPにまとめました。高精細な画面向けです。"
     }
   },
   "svg-inspector": {

@@ -111,7 +111,7 @@ export default function FlameGraphViewer({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
-      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".txt,.folded,.collapsed,.cpuprofile,.json,.perf,.out,text/plain,application/json" placeholder={t.placeholder} sample={COLLAPSED_STACKS} sampleLabel={t.sample} hint={t.dropHint} rows={8} />
+      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".txt,.folded,.collapsed,.cpuprofile,.json,.perf,.out,text/plain,application/json" placeholder={t.placeholder} sample={COLLAPSED_STACKS} hint={t.dropHint} rows={8} />
       <ErrorText msg={parsed?.err} />
       {parsed?.p && tree && focus && lay && (
         <>

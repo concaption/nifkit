@@ -1,11 +1,14 @@
 "use client";
 // Single-image editor shell: pick one image, tweak controls, live preview on a
 // downscaled copy, full-resolution render on download. Used by most image-2 tools.
+// `editor` (2026-12-06, design-adopt): opt-in inspector layout (EditorLayout + FileDrop surface + the shared image
+// Export section); the tool then passes InspectorSections as `controls` and its own toolbar (undo, redo, reset).
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Slider } from "@/components/ui/Slider";
 import { ClipboardCopy, Download, Eye, ImagePlus } from "@/components/icons";
-import { Controls, ErrorText, FileDrop, baseName, download, formatBytes, type Common, useRecordFiles } from "../kit";
+import { Controls, EditorLayout, ErrorText, FileDrop, InspectorSection, baseName, download, formatBytes, type Common, useRecordFiles } from "../kit";
+import { ImageExport } from "../_image/editor";
 import { sampleFile, type SampleKind } from "./sample";
 import { Chips, IMG_ACCEPT } from "./ui";
 import { CHECKER, EXT, EncodeError, ctx2d, encode, flatten, loadImg, toCanvas, type OutType } from "./canvas";
@@ -29,6 +32,7 @@ export default function Studio({
   previewMax = 1400,
   checker = true,
   sample = "photo",
+  editor,
 }: {
   t: Record<string, string>;
   c: Common;
@@ -46,6 +50,8 @@ export default function Studio({
   checker?: boolean;
   /** Which built-in sample "Try a sample image" opens (needs t.sample). */
   sample?: SampleKind;
+  /** Inspector layout: `controls` are InspectorSections; `toolbar` floats on the canvas once a file is open. */
+  editor?: { toolbar?: ReactNode; label?: string; title?: string };
 }) {
   const [file, setFile] = useState<File | null>(null);
   const [full, setFull] = useState<Src | null>(null);
@@ -151,6 +157,75 @@ export default function Studio({
     ...(defaultFormat === "keep" ? [{ value: "keep", label: t.keepFormat }] : []),
     ...formats.map((f) => ({ value: f, label: EXT[f].toUpperCase() })),
   ];
+
+  if (editor) {
+    const canvas = !file ? (
+      <div className="flex h-full w-full flex-col">
+        <div className="min-h-0 flex-1">
+          <FileDrop variant="surface" c={c} accept={IMG_ACCEPT} onFiles={(f) => open(f[0])} title={editor.title} sample={t.sample ? async () => [await sampleFile(sample)] : undefined} sampleLabel={t.sample} />
+        </div>
+        <ErrorText msg={err} className="mt-2 text-center" />
+      </div>
+    ) : (
+      <canvas
+        ref={view}
+        className="block h-auto max-h-full w-auto max-w-full touch-none rounded-sm object-contain shadow-card"
+        style={{ ...(checker ? CHECKER : {}), cursor: onPointer ? cursor ?? "crosshair" : undefined }}
+        onPointerDown={(e) => pointer(e, "down")}
+        onPointerMove={(e) => pointer(e, "move")}
+        onPointerUp={(e) => pointer(e, "up")}
+        aria-label={t.preview}
+        role="img"
+      />
+    );
+    const inspector = (
+      <>
+        {file && full && (
+          <InspectorSection label={c.input ?? t.preview} collapsible={false}>
+            <div className="flex items-center gap-3">
+              <div className="min-w-0 flex-1 text-sm">
+                <p className="truncate font-medium text-text-primary" dir="auto" title={file.name}>
+                  {file.name}
+                </p>
+                <p className="font-mono text-xs text-text-tertiary tabular-nums" dir="ltr">
+                  {full.w}×{full.h} · {formatBytes(file.size)}
+                  {outDims && ` → ${outDims[0]}×${outDims[1]}`}
+                </p>
+              </div>
+              <Button size="sm" variant="secondary" onClick={() => picker.current?.click()}>
+                {c.change}
+              </Button>
+              <input ref={picker} type="file" accept={IMG_ACCEPT} hidden onChange={(e) => (open(record(e.target.files)[0]), (e.target.value = ""))} />
+            </div>
+            {below}
+          </InspectorSection>
+        )}
+        {controls}
+        <ImageExport
+          c={c}
+          t={{ ...t, unsupported: t.noEncode ?? c.error }}
+          type={type}
+          setType={setType}
+          quality={q}
+          setQuality={setQ}
+          keep={defaultFormat === "keep"}
+          disabled={!file}
+          onDownload={async () => {
+            if (!full || !file) return;
+            await new Promise((r) => setTimeout(r, 20));
+            try {
+              download(await renderFull(), `${baseName(file.name)}-${suffix}.${EXT[outType]}`);
+            } catch (e) {
+              throw e instanceof EncodeError ? new Error("unsupported") : e;
+            }
+          }}
+          png={full ? () => encode(draw(full), "image/png") : undefined}
+          note={file && err ? <ErrorText msg={err} className="mt-0" /> : undefined}
+        />
+      </>
+    );
+    return <EditorLayout canvas={canvas} inspector={inspector} dots={!file} toolbar={file ? editor.toolbar : undefined} inspectorLabel={editor.label} />;
+  }
 
   return (
     <div className="space-y-4">

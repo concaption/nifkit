@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Controls, Panel, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { money, nf, parseNum, plain } from "./_business/num";
 import { Headline, Num } from "./_business/ui";
+import { useUrlFields } from "./_tk-finance/ui";
 
 export default function FreelanceRateCalculator({ t, c }: ToolProps) {
   const [income, setIncome] = useState("60000");
@@ -13,6 +14,8 @@ export default function FreelanceRateCalculator({ t, c }: ToolProps) {
   const [days, setDays] = useState("5");
   const [hours, setHours] = useState("8");
   const [billable, setBillable] = useState("65");
+  // Shareable link: the inputs live in the query string.
+  useUrlFields({ inc: [income, setIncome], exp: [expenses, setExpenses], tax: [tax, setTax], buf: [buffer, setBuffer], off: [weeksOff, setWeeksOff], d: [days, setDays], h: [hours, setHours], bill: [billable, setBillable] });
 
   const Inc = parseNum(income),
     Exp = parseNum(expenses) || 0,

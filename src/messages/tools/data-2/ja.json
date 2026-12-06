@@ -1,1 +1,327 @@
-{}
+{
+  "json-to-yaml": {
+    "name": "JSON to YAML",
+    "desc": "JSONを読みやすいYAMLに変換します。インデントや引用符の形式を選べます。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "サンプルを試す",
+      "invalidJson": "JSONが無効です(行 {line}、列 {col})",
+      "indent": "インデント",
+      "spaces": "スペース",
+      "quotes": "文字列の引用符",
+      "quotesAuto": "必要な場合のみ",
+      "quotesSingle": "常に'シングル'",
+      "quotesDouble": "常に\"ダブル\"",
+      "sortKeys": "キーを並べ替え",
+      "flow": "コレクション",
+      "flowBlock": "すべてブロックスタイル",
+      "flowDeep": "2階層より下はインライン",
+      "flowNested": "1階層より下はインライン",
+      "wrap": "長い文字列を80桁で折り返す",
+      "docs": "トップレベルの配列を別々のドキュメントにする(---)"
+    }
+  },
+  "json-to-xml": {
+    "name": "JSON to XML",
+    "desc": "JSONを整形式のXMLに変換します。属性、ルート要素、配列の扱いを自由に設定できます。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "サンプルを試す",
+      "invalidJson": "JSONが無効です(行 {line}、列 {col})",
+      "root": "ルート要素",
+      "rootAuto": "自動",
+      "arrays": "配列",
+      "arraysRepeat": "要素を繰り返す",
+      "arraysWrap": "項目を要素で囲む",
+      "indent": "インデント",
+      "spaces": "スペース",
+      "tab": "タブ",
+      "minify": "圧縮",
+      "declaration": "XML宣言",
+      "itemName": "配列項目の名前",
+      "attrPrefix": "属性のプレフィックス",
+      "attrPrefixNone": "なし(属性を使わない)",
+      "textKey": "テキストのキー",
+      "cdata": "< > & を含むテキストにCDATAを使う"
+    }
+  },
+  "xml-to-json": {
+    "name": "XML to JSON",
+    "desc": "XMLをJSONに変換します。属性、繰り返し要素、テキストの扱いを自由に選べます。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "サンプルを試す",
+      "indent": "インデント",
+      "spaces": "スペース",
+      "tab": "タブ",
+      "minify": "圧縮",
+      "attrPrefix": "属性のプレフィックス",
+      "attrPrefixNone": "なし(統合)",
+      "textKey": "テキストのキー",
+      "keepAttrs": "属性を保持",
+      "detectTypes": "数値と真偽値を検出",
+      "alwaysArray": "常に配列を使う",
+      "stripNs": "名前空間を削除",
+      "trimText": "テキストの前後の空白を削除",
+      "keepComments": "コメントを保持",
+      "invalidXml": "XMLが無効です",
+      "invalidXmlAt": "XMLが無効です(行 {line}、列 {col})"
+    }
+  },
+  "json-to-toml": {
+    "name": "JSON to TOML",
+    "desc": "JSONを、テーブルやテーブルの配列を正しく使ったTOML設定ファイルに変換します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "サンプルを試す",
+      "invalidJson": "JSONが無効です(行 {line}、列 {col})",
+      "sortKeys": "キーを並べ替え",
+      "nulls": "null値",
+      "nullsDrop": "除外する(TOMLにnullはありません)",
+      "nullsEmpty": "空文字列として出力",
+      "rootKey": "トップレベル配列のキー",
+      "invalidYaml": "YAMLを解析できませんでした",
+      "invalidToml": "TOMLを解析できませんでした",
+      "wrappedRoot": "TOMLの最上位にはテーブルが必要なため、値を「{key}」の下に置きました。",
+      "nullsDropped": "{n}件のnull値を除外しました。",
+      "nullsEmptied": "{n}件のnull値を空文字列として出力しました。"
+    }
+  },
+  "toml-to-json": {
+    "name": "TOML to JSON",
+    "desc": "TOMLファイル(Cargo.toml、pyproject.toml、設定ファイルなど)を解析して、同じデータをJSONで取得します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "サンプルを試す",
+      "indent": "インデント",
+      "spaces": "スペース",
+      "tab": "タブ",
+      "minify": "圧縮",
+      "sortKeys": "キーを並べ替え",
+      "invalidToml": "TOMLを解析できませんでした"
+    }
+  },
+  "yaml-to-toml": {
+    "name": "YAML to TOML",
+    "desc": "YAML設定をTOMLに変換します。nullはTOMLに合わせて処理されます。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "サンプルを試す",
+      "sortKeys": "キーを並べ替え",
+      "nulls": "null値",
+      "nullsDrop": "除外する(TOMLにnullはありません)",
+      "nullsEmpty": "空文字列として出力",
+      "rootKey": "トップレベル配列のキー",
+      "invalidYaml": "YAMLを解析できませんでした",
+      "invalidToml": "TOMLを解析できませんでした",
+      "wrappedRoot": "TOMLの最上位にはテーブルが必要なため、値を「{key}」の下に置きました。",
+      "nullsDropped": "{n}件のnull値を除外しました。",
+      "nullsEmptied": "{n}件のnull値を空文字列として出力しました。"
+    }
+  },
+  "toml-to-yaml": {
+    "name": "TOML to YAML",
+    "desc": "TOMLファイルをYAMLに変換します。テーブル、配列、日付も保持されます。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "サンプルを試す",
+      "indent": "インデント",
+      "spaces": "スペース",
+      "sortKeys": "キーを並べ替え",
+      "invalidToml": "TOMLを解析できませんでした"
+    }
+  },
+  "xml-to-yaml": {
+    "name": "XML to YAML",
+    "desc": "XMLドキュメントを読みやすいYAMLに変換します。属性や繰り返し要素の扱いを設定できます。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "サンプルを試す",
+      "indent": "インデント",
+      "spaces": "スペース",
+      "attrPrefix": "属性のプレフィックス",
+      "attrPrefixNone": "なし(統合)",
+      "textKey": "テキストのキー",
+      "keepAttrs": "属性を保持",
+      "detectTypes": "数値と真偽値を検出",
+      "alwaysArray": "常に配列を使う",
+      "stripNs": "名前空間を削除",
+      "trimText": "テキストの前後の空白を削除",
+      "keepComments": "コメントを保持",
+      "invalidXml": "XMLが無効です",
+      "invalidXmlAt": "XMLが無効です(行 {line}、列 {col})"
+    }
+  },
+  "json-to-excel": {
+    "name": "JSON to Excel",
+    "desc": "JSON配列をExcelスプレッドシートに変換します。ネストされたフィールドは列になり、配列ごとに1シートが作られます。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "サンプルを試す",
+      "invalidJson": "JSONが無効です(行 {line}、列 {col})",
+      "format": "ファイル形式",
+      "autoWidth": "列幅を自動調整",
+      "preview": "プレビュー",
+      "sheetsCount": "{n}シート",
+      "rowsCols": "{rows}行、{cols}列",
+      "downloadFile": "{ext}をダウンロード",
+      "rowsShown": "{total}行中{shown}行を表示",
+      "sheetName": "シート名",
+      "nested": "ネストされた値",
+      "nestedFlatten": "ドット区切りの列に展開",
+      "nestedJson": "JSONテキストのまま保持",
+      "sheetPerKey": "オブジェクト内の{n}個の配列ごとにシートを作成しました。",
+      "needArray": "オブジェクトのJSON配列、または値が配列のオブジェクトを貼り付けてください。"
+    }
+  },
+  "excel-to-json": {
+    "name": "Excel to JSON",
+    "desc": "Excel、ODS、NumbersのシートをJSONに変換します。シートごとに行の配列になります。",
+    "t": {
+      "dropHint": "Excel .xlsx、.xls、OpenDocument .ods、またはNumbersファイル",
+      "readError": "このブックを読み込めませんでした",
+      "formatted": "表示されている値を使う(書式)",
+      "hiddenSheets": "非表示シートを含める",
+      "indent": "インデント",
+      "spaces": "スペース",
+      "tab": "タブ",
+      "minify": "圧縮",
+      "sheet": "シート",
+      "allSheets": "すべてのシート(名前をキーにする)",
+      "shape": "行の形式",
+      "shapeObjects": "オブジェクト(1行目 = キー)",
+      "shapeArrays": "セルの配列",
+      "emptyCells": "空のセル",
+      "emptyNull": "null",
+      "emptyOmit": "キーを省略",
+      "sheets": "シート",
+      "rows": "行",
+      "jsonSize": "JSONサイズ"
+    }
+  },
+  "csv-to-excel": {
+    "name": "CSV to Excel",
+    "desc": "CSVファイルを、数値や日付を正しく扱い、見出し行にフィルターを付けたExcelスプレッドシートに変換します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "サンプルを試す",
+      "format": "ファイル形式",
+      "autoWidth": "列幅を自動調整",
+      "preview": "プレビュー",
+      "sheetsCount": "{n}シート",
+      "rowsCols": "{rows}行、{cols}列",
+      "downloadFile": "{ext}をダウンロード",
+      "rowsShown": "{total}行中{shown}行を表示",
+      "sheetName": "シート名",
+      "delimiter": "区切り文字",
+      "auto": "自動検出",
+      "tab": "タブ",
+      "hasHeader": "1行目は見出し",
+      "detectTypes": "数値と真偽値を検出",
+      "detectDates": "ISO形式の日付を検出"
+    }
+  },
+  "excel-to-csv": {
+    "name": "Excel to CSV",
+    "desc": "Excelブックの各シートを個別のCSVファイルとして、またはすべてまとめて1つのzipで書き出します。",
+    "t": {
+      "dropHint": "Excel .xlsx、.xls、OpenDocument .ods、またはNumbersファイル",
+      "readError": "このブックを読み込めませんでした",
+      "formatted": "表示されている値を使う(書式)",
+      "hiddenSheets": "非表示シートを含める",
+      "delimiter": "区切り文字",
+      "tab": "タブ",
+      "lineEndings": "改行コード",
+      "bom": "BOMを追加(Windows版Excel用)",
+      "sheetsCount": "{n}シート",
+      "rowsCount": "{n}行",
+      "emptySheet": "このシートは空です。",
+      "rowsShown": "{total}行中{shown}行を表示"
+    }
+  },
+  "csv-to-markdown": {
+    "name": "CSV to Markdown Table",
+    "desc": "CSVを、README、ドキュメント、GitHubコメント向けに整列されたMarkdownテーブルに変換します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "サンプルを試す",
+      "align": "配置",
+      "alignAuto": "自動(数値は右揃え)",
+      "alignNone": "デフォルト",
+      "alignLeft": "左揃え",
+      "alignCenter": "中央揃え",
+      "alignRight": "右揃え",
+      "pretty": "列をパディング",
+      "boldHeader": "見出しを太字にする",
+      "preview": "プレビュー",
+      "rowsShown": "{total}行中{shown}行を表示",
+      "rowsCols": "{rows}行、{cols}列",
+      "delimiter": "区切り文字",
+      "auto": "自動検出",
+      "tab": "タブ",
+      "hasHeader": "1行目は見出し",
+      "column": "列"
+    }
+  },
+  "json-to-markdown-table": {
+    "name": "JSON to Markdown Table",
+    "desc": "オブジェクトのJSON配列をMarkdownテーブルに変換します。ネストされたフィールドは列になります。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "サンプルを試す",
+      "invalidJson": "JSONが無効です(行 {line}、列 {col})",
+      "align": "配置",
+      "alignAuto": "自動(数値は右揃え)",
+      "alignNone": "デフォルト",
+      "alignLeft": "左揃え",
+      "alignCenter": "中央揃え",
+      "alignRight": "右揃え",
+      "pretty": "列をパディング",
+      "boldHeader": "見出しを太字にする",
+      "preview": "プレビュー",
+      "rowsShown": "{total}行中{shown}行を表示",
+      "rowsCols": "{rows}行、{cols}列",
+      "nested": "ネストされた値",
+      "nestedFlatten": "ドット区切りの列に展開",
+      "nestedJson": "JSONテキストのまま保持",
+      "key": "キー",
+      "value": "値",
+      "needArray": "オブジェクトのJSON配列、配列の配列、またはオブジェクトを貼り付けてください。"
+    }
+  },
+  "jsonl-to-json": {
+    "name": "JSON Lines to JSON",
+    "desc": "NDJSONやJSON Linesを1つのJSON配列に変換し、壊れている行を正確に確認できます。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "サンプルを試す",
+      "indent": "インデント",
+      "spaces": "スペース",
+      "tab": "タブ",
+      "minify": "圧縮",
+      "wrap": "出力",
+      "wrapNone": "単純な配列 [...]",
+      "skipBad": "壊れた行をスキップ",
+      "badLine": "{line}行目: {msg}",
+      "records": "レコード",
+      "invalid": "壊れた行",
+      "blank": "空行"
+    }
+  },
+  "json-to-jsonl": {
+    "name": "JSON から JSON Lines へ",
+    "desc": "JSON配列を NDJSON / JSON Lines に分割し、1行に1レコードをコンパクトに出力します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例を試す",
+      "invalidJson": "{line}行目、{col}列目の JSON が無効です",
+      "arrayKey": "分割する配列",
+      "sortKeys": "キーを並べ替え",
+      "ascii": "非ASCII文字をエスケープ",
+      "crlf": "Windowsの改行コード (CRLF)",
+      "usedKey": "「{key}」配列を分割しました({n}件のレコード)。",
+      "lines": "行数",
+      "longest": "最長行(文字数)"
+    }
+  }
+}

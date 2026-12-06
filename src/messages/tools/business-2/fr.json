@@ -99,7 +99,13 @@
       "exProjectDesc": "Application de budget open source avec 2 000 étoiles sur GitHub.\nSynchronisation hors ligne en priorité, basée sur les CRDT.",
       "exCert": "AWS Certified Solutions Architect",
       "exLanguages": "Anglais (langue maternelle), espagnol (professionnel)"
-    }
+    },
+    "howto": [
+      "Renseignez vos coordonnées, votre résumé, votre expérience, votre formation et vos compétences. Votre brouillon est enregistré dans ce navigateur au fur et à mesure que vous écrivez.",
+      "Choisissez l'un des cinq modèles, une couleur d'accentuation, une police et le format de papier.",
+      "Affichez, masquez ou réorganisez les sections et vérifiez l'aperçu en direct.",
+      "Téléchargez un PDF, imprimez-le ou enregistrez une copie JSON pour la modifier plus tard."
+    ]
   },
   "cover-letter-generator": {
     "name": "Générateur de lettre de motivation",

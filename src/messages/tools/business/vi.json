@@ -77,7 +77,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, Vương quốc Anh\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\nNgười nhận: Sara Khan\n48 Market Road\nLeeds LS1 6DT, Vương quốc Anh",
       "ex_items": "Thiết kế lại trang web\nViết nội dung, theo trang\nHosting, 12 tháng",
-      "lineN": "Dòng {n}"
+      "lineN": "Dòng {n}",
+      "dir": "Hướng",
+      "dirAuto": "Tự động",
+      "dirLtr": "Trái sang phải",
+      "dirRtl": "Phải sang trái",
+      "fontNote": "PDF cần thêm phông chữ cho ngôn ngữ này. Tải PDF sẽ tải chúng một lần ({size}) và lưu trong trình duyệt này.",
+      "fontLoading": "Đang tải phông chữ cho ngôn ngữ này ({size}), chỉ lần đầu tiên...",
+      "pdfShaping": "Không thể tải trình xử lý hiển thị văn bản (bạn đang ngoại tuyến?), nên các chữ trong hệ chữ như Hindi hoặc Ả Rập có thể không nối đúng trong PDF này. Hãy dùng In và chọn Lưu dưới dạng PDF, hoặc thử lại khi có mạng."
     }
   },
   "receipt-generator": {
@@ -158,7 +165,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, Vương quốc Anh\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\nNgười nhận: Sara Khan\n48 Market Road\nLeeds LS1 6DT, Vương quốc Anh",
       "ex_items": "Cà phê hạt, 1 kg\nMáy xay cà phê espresso\nGiấy lọc, gói 100 tờ",
-      "lineN": "Dòng {n}"
+      "lineN": "Dòng {n}",
+      "dir": "Hướng",
+      "dirAuto": "Tự động",
+      "dirLtr": "Trái sang phải",
+      "dirRtl": "Phải sang trái",
+      "fontNote": "PDF cần thêm phông chữ cho ngôn ngữ này. Tải PDF sẽ tải chúng một lần ({size}) và lưu trong trình duyệt này.",
+      "fontLoading": "Đang tải phông chữ cho ngôn ngữ này ({size}), chỉ lần đầu tiên...",
+      "pdfShaping": "Không thể tải trình xử lý hiển thị văn bản (bạn đang ngoại tuyến?), nên các chữ trong hệ chữ như Hindi hoặc Ả Rập có thể không nối đúng trong PDF này. Hãy dùng In và chọn Lưu dưới dạng PDF, hoặc thử lại khi có mạng."
     }
   },
   "quote-generator": {
@@ -240,7 +254,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, Vương quốc Anh\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\nNgười nhận: Sara Khan\n48 Market Road\nLeeds LS1 6DT, Vương quốc Anh",
       "ex_items": "Thiết kế ứng dụng di động\nLập trình, theo giờ\nThiết lập trên kho ứng dụng",
-      "lineN": "Dòng {n}"
+      "lineN": "Dòng {n}",
+      "dir": "Hướng",
+      "dirAuto": "Tự động",
+      "dirLtr": "Trái sang phải",
+      "dirRtl": "Phải sang trái",
+      "fontNote": "PDF cần thêm phông chữ cho ngôn ngữ này. Tải PDF sẽ tải chúng một lần ({size}) và lưu trong trình duyệt này.",
+      "fontLoading": "Đang tải phông chữ cho ngôn ngữ này ({size}), chỉ lần đầu tiên...",
+      "pdfShaping": "Không thể tải trình xử lý hiển thị văn bản (bạn đang ngoại tuyến?), nên các chữ trong hệ chữ như Hindi hoặc Ả Rập có thể không nối đúng trong PDF này. Hãy dùng In và chọn Lưu dưới dạng PDF, hoặc thử lại khi có mạng."
     }
   },
   "bill-generator": {
@@ -319,7 +340,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, Vương quốc Anh\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\nNgười nhận: Sara Khan\n48 Market Road\nLeeds LS1 6DT, Vương quốc Anh",
       "ex_items": "Pizza margherita\nKhay đồ ăn tiệc\nNước ngọt",
-      "lineN": "Dòng {n}"
+      "lineN": "Dòng {n}",
+      "dir": "Hướng",
+      "dirAuto": "Tự động",
+      "dirLtr": "Trái sang phải",
+      "dirRtl": "Phải sang trái",
+      "fontNote": "PDF cần thêm phông chữ cho ngôn ngữ này. Tải PDF sẽ tải chúng một lần ({size}) và lưu trong trình duyệt này.",
+      "fontLoading": "Đang tải phông chữ cho ngôn ngữ này ({size}), chỉ lần đầu tiên...",
+      "pdfShaping": "Không thể tải trình xử lý hiển thị văn bản (bạn đang ngoại tuyến?), nên các chữ trong hệ chữ như Hindi hoặc Ả Rập có thể không nối đúng trong PDF này. Hãy dùng In và chọn Lưu dưới dạng PDF, hoặc thử lại khi có mạng."
     }
   },
   "expense-report": {
@@ -406,7 +434,14 @@
       "ex_from": "Sara Khan\nTrưởng phòng marketing\nsara@bluepeak.example",
       "ex_to": "Blue Peak Ltd\nBộ phận tài chính",
       "ex_items": "Vé tàu khứ hồi\nKhách sạn, 1 đêm\nĂn trưa với khách hàng",
-      "lineN": "Dòng {n}"
+      "lineN": "Dòng {n}",
+      "dir": "Hướng",
+      "dirAuto": "Tự động",
+      "dirLtr": "Trái sang phải",
+      "dirRtl": "Phải sang trái",
+      "fontNote": "PDF cần thêm phông chữ cho ngôn ngữ này. Tải PDF sẽ tải chúng một lần ({size}) và lưu trong trình duyệt này.",
+      "fontLoading": "Đang tải phông chữ cho ngôn ngữ này ({size}), chỉ lần đầu tiên...",
+      "pdfShaping": "Không thể tải trình xử lý hiển thị văn bản (bạn đang ngoại tuyến?), nên các chữ trong hệ chữ như Hindi hoặc Ả Rập có thể không nối đúng trong PDF này. Hãy dùng In và chọn Lưu dưới dạng PDF, hoặc thử lại khi có mạng."
     }
   },
   "packing-slip": {
@@ -491,7 +526,14 @@
       "ex_to": "Blue Peak Ltd\nNgười nhận: Sara Khan\n48 Market Road\nLeeds LS1 6DT, Vương quốc Anh",
       "ex_items": "Cốc sứ, màu trắng\nBộ lót ly\nHộp quà",
       "ex_ship": "Blue Peak Ltd - Kho hàng\n7 Dock Lane\nHull HU1 2AA, Vương quốc Anh",
-      "lineN": "Dòng {n}"
+      "lineN": "Dòng {n}",
+      "dir": "Hướng",
+      "dirAuto": "Tự động",
+      "dirLtr": "Trái sang phải",
+      "dirRtl": "Phải sang trái",
+      "fontNote": "PDF cần thêm phông chữ cho ngôn ngữ này. Tải PDF sẽ tải chúng một lần ({size}) và lưu trong trình duyệt này.",
+      "fontLoading": "Đang tải phông chữ cho ngôn ngữ này ({size}), chỉ lần đầu tiên...",
+      "pdfShaping": "Không thể tải trình xử lý hiển thị văn bản (bạn đang ngoại tuyến?), nên các chữ trong hệ chữ như Hindi hoặc Ả Rập có thể không nối đúng trong PDF này. Hãy dùng In và chọn Lưu dưới dạng PDF, hoặc thử lại khi có mạng."
     }
   },
   "purchase-order": {
@@ -576,7 +618,14 @@
       "ex_to": "Blue Peak Ltd\nNgười nhận: Sara Khan\n48 Market Road\nLeeds LS1 6DT, Vương quốc Anh",
       "ex_items": "Ghế văn phòng\nGiấy in, hộp\nĐèn bàn",
       "ex_ship": "Blue Peak Ltd - Kho hàng\n7 Dock Lane\nHull HU1 2AA, Vương quốc Anh",
-      "lineN": "Dòng {n}"
+      "lineN": "Dòng {n}",
+      "dir": "Hướng",
+      "dirAuto": "Tự động",
+      "dirLtr": "Trái sang phải",
+      "dirRtl": "Phải sang trái",
+      "fontNote": "PDF cần thêm phông chữ cho ngôn ngữ này. Tải PDF sẽ tải chúng một lần ({size}) và lưu trong trình duyệt này.",
+      "fontLoading": "Đang tải phông chữ cho ngôn ngữ này ({size}), chỉ lần đầu tiên...",
+      "pdfShaping": "Không thể tải trình xử lý hiển thị văn bản (bạn đang ngoại tuyến?), nên các chữ trong hệ chữ như Hindi hoặc Ả Rập có thể không nối đúng trong PDF này. Hãy dùng In và chọn Lưu dưới dạng PDF, hoặc thử lại khi có mạng."
     }
   },
   "proforma-invoice": {
@@ -663,7 +712,14 @@
       "ex_to": "Blue Peak Ltd\nNgười nhận: Sara Khan\n48 Market Road\nLeeds LS1 6DT, Vương quốc Anh",
       "ex_items": "Áo thun cotton, size M\nTúi tote vải canvas\nKhăn len",
       "ex_ship": "Blue Peak Ltd - Kho hàng\n7 Dock Lane\nHull HU1 2AA, Vương quốc Anh",
-      "lineN": "Dòng {n}"
+      "lineN": "Dòng {n}",
+      "dir": "Hướng",
+      "dirAuto": "Tự động",
+      "dirLtr": "Trái sang phải",
+      "dirRtl": "Phải sang trái",
+      "fontNote": "PDF cần thêm phông chữ cho ngôn ngữ này. Tải PDF sẽ tải chúng một lần ({size}) và lưu trong trình duyệt này.",
+      "fontLoading": "Đang tải phông chữ cho ngôn ngữ này ({size}), chỉ lần đầu tiên...",
+      "pdfShaping": "Không thể tải trình xử lý hiển thị văn bản (bạn đang ngoại tuyến?), nên các chữ trong hệ chữ như Hindi hoặc Ả Rập có thể không nối đúng trong PDF này. Hãy dùng In và chọn Lưu dưới dạng PDF, hoặc thử lại khi có mạng."
     }
   },
   "credit-note": {
@@ -745,7 +801,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, United Kingdom\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\nNgười nhận: Sara Khan\n48 Market Road\nLeeds LS1 6DT, United Kingdom",
       "ex_items": "Hoàn phí hosting, 12 tháng\nTrang nội dung không sử dụng\nGiảm giá do giao trễ",
-      "lineN": "Dòng {n}"
+      "lineN": "Dòng {n}",
+      "dir": "Hướng",
+      "dirAuto": "Tự động",
+      "dirLtr": "Trái sang phải",
+      "dirRtl": "Phải sang trái",
+      "fontNote": "PDF cần thêm phông chữ cho ngôn ngữ này. Tải PDF sẽ tải chúng một lần ({size}) và lưu trong trình duyệt này.",
+      "fontLoading": "Đang tải phông chữ cho ngôn ngữ này ({size}), chỉ lần đầu tiên...",
+      "pdfShaping": "Không thể tải trình xử lý hiển thị văn bản (bạn đang ngoại tuyến?), nên các chữ trong hệ chữ như Hindi hoặc Ả Rập có thể không nối đúng trong PDF này. Hãy dùng In và chọn Lưu dưới dạng PDF, hoặc thử lại khi có mạng."
     }
   },
   "invoice-hours": {
@@ -828,7 +891,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, United Kingdom\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\nNgười nhận: Sara Khan\n48 Market Road\nLeeds LS1 6DT, United Kingdom",
       "ex_items": "Hội thảo tìm hiểu yêu cầu\nLập trình backend\nRà soát mã và triển khai",
-      "lineN": "Dòng {n}"
+      "lineN": "Dòng {n}",
+      "dir": "Hướng",
+      "dirAuto": "Tự động",
+      "dirLtr": "Trái sang phải",
+      "dirRtl": "Phải sang trái",
+      "fontNote": "PDF cần thêm phông chữ cho ngôn ngữ này. Tải PDF sẽ tải chúng một lần ({size}) và lưu trong trình duyệt này.",
+      "fontLoading": "Đang tải phông chữ cho ngôn ngữ này ({size}), chỉ lần đầu tiên...",
+      "pdfShaping": "Không thể tải trình xử lý hiển thị văn bản (bạn đang ngoại tuyến?), nên các chữ trong hệ chữ như Hindi hoặc Ả Rập có thể không nối đúng trong PDF này. Hãy dùng In và chọn Lưu dưới dạng PDF, hoặc thử lại khi có mạng."
     }
   },
   "amount-in-words": {
@@ -857,7 +927,24 @@
       "invalid": "Nhập một số, ví dụ 1250.75.",
       "tooBig": "Số đó quá lớn, không thể viết bằng chữ.",
       "empty": "Nhập số tiền.",
-      "note": "Kết quả bằng tiếng Anh. Số tiền được làm tròn đến đơn vị nhỏ nhất của loại tiền."
+      "note": "Kết quả bằng tiếng Anh. Số tiền được làm tròn đến đơn vị nhỏ nhất của loại tiền.",
+      "alsoEn": "Viết thêm bằng tiếng Anh",
+      "alsoEnHint": "Thêm một dòng tiếng Anh cho séc và hóa đơn song ngữ.",
+      "amountHint": "Dùng dấu phẩy hoặc dấu chấm đều được: 1,250.75 hoặc 1.250,75. Chữ số địa phương cũng dùng được.",
+      "andHint": "Two hundred and five (kiểu Anh).",
+      "bilingualGroup": "Song ngữ",
+      "inEnglish": "Bằng tiếng Anh",
+      "indianHint": "1,00,000 = one lakh; 1,00,00,000 = one crore.",
+      "langGroup": "Tùy chọn {lang}",
+      "language": "Ngôn ngữ",
+      "miaLabel": "Cách viết số 100",
+      "mnHint": "Kiểu hóa đơn Mexico: MIL PESOS 00/100 M.N.",
+      "mnLabel": "Thêm M.N. sau phần thập phân",
+      "onlyToggle": "Thêm \"{phrase}\"",
+      "reset": "Đặt lại",
+      "result": "Kết quả",
+      "settings": "Cài đặt",
+      "wordingGroup": "Cách diễn đạt"
     }
   },
   "barcode-generator": {
@@ -884,8 +971,24 @@
       "errCheck": "Chữ số cuối phải là {d}. Hãy kiểm tra lại số hoặc bỏ chữ số kiểm tra.",
       "bulk": "Mã vạch hàng loạt",
       "bulkHint": "Mỗi dòng một giá trị. Tải về tệp zip chứa các tệp SVG.",
-      "bulkCount": "{ok} mã sẵn sàng, {bad} mã lỗi"
-    }
+      "bulkCount": "{ok} mã sẵn sàng, {bad} mã lỗi",
+      "pRetail": "Sản phẩm bán lẻ",
+      "pRetailHint": "EAN-13, mã vạch trên sản phẩm bán tại các cửa hàng trên toàn thế giới.",
+      "pUs": "Bán lẻ ở Mỹ và Canada",
+      "pUsHint": "UPC-A, mã sản phẩm 12 chữ số được dùng ở Bắc Mỹ.",
+      "pShipping": "Nhãn vận chuyển",
+      "pShippingHint": "Code 128 cho mã vận đơn, SKU và mọi chữ cái hoặc chữ số.",
+      "pInventory": "Thẻ kho",
+      "pInventoryHint": "Code 39 cho thẻ tài sản, thẻ nhân viên và các máy quét đời cũ.",
+      "pSmall": "Gói hàng nhỏ",
+      "pSmallHint": "EAN-8, mã ngắn cho những món hàng quá nhỏ để dùng EAN-13."
+    },
+    "howto": [
+      "Chọn loại mã vạch: Code 128, EAN-13, UPC-A, EAN-8 hoặc Code 39.",
+      "Nhập giá trị. Với EAN và UPC, chữ số kiểm tra sẽ được thêm tự động.",
+      "Đặt độ rộng vạch, chiều cao, màu sắc và chọn có hiển thị chữ bên dưới vạch hay không.",
+      "Tải mã vạch xuống dưới dạng SVG hoặc PNG. Với nhiều mã, hãy mở Bulk barcodes và tải về file zip."
+    ]
   },
   "break-even-calculator": {
     "name": "Tính điểm hòa vốn",
@@ -915,7 +1018,28 @@
       "revenue": "Doanh thu",
       "totalCost": "Tổng chi phí",
       "bePoint": "Hòa vốn",
-      "chartNote": "Trục ngang là số sản phẩm bán. Bắt đầu có lãi tại điểm đường doanh thu cắt đường chi phí."
+      "chartNote": "Trục ngang là số sản phẩm bán. Bắt đầu có lãi tại điểm đường doanh thu cắt đường chi phí.",
+      "kind": "Loại hình kinh doanh",
+      "kindUnits": "Sản phẩm (đơn vị)",
+      "kindSubs": "Gói đăng ký (khách hàng)",
+      "subFixed": "Chi phí cố định hàng tháng",
+      "subFixedHint": "Lương, tiền thuê, công cụ: những chi phí không tăng theo số khách hàng.",
+      "subPrice": "Giá mỗi khách hàng mỗi tháng",
+      "subPriceHint": "ARPU của bạn.",
+      "subVariable": "Chi phí mỗi khách hàng mỗi tháng",
+      "subVariableHint": "Hosting, hỗ trợ, phí thanh toán cho mỗi khách hàng.",
+      "subNow": "Số khách hàng hiện tại",
+      "subAdds": "Khách hàng mới ròng mỗi tháng",
+      "subAddsHint": "Khách hàng mới trừ đi số khách hủy.",
+      "subNeed": "Số khách hàng để hòa vốn",
+      "subNeedSub": "{mrr} MRR với lợi nhuận {m} mỗi khách hàng mỗi tháng",
+      "subGap": "Số khách hàng còn thiếu",
+      "subThere": "Đã đạt",
+      "subMonths": "Số tháng để hòa vốn",
+      "subMonthsHint": "Theo mức tăng trưởng ròng hiện tại của bạn.",
+      "subProfit": "Lợi nhuận tháng hiện tại",
+      "subProfitHint": "Số khách hàng hiện tại x biên lợi nhuận - chi phí cố định.",
+      "subNote": "Chi phí cố định tăng khi bạn phát triển (tuyển thêm người) sẽ làm điểm hòa vốn thay đổi; hãy kiểm tra lại mỗi quý."
     }
   },
   "commission-calculator": {
@@ -1117,8 +1241,23 @@
       "schedule": "Lịch trả nợ",
       "yearly": "Theo năm",
       "monthlyView": "Theo tháng",
-      "enterValues": "Nhập giá nhà lớn hơn tiền trả trước, lãi suất và thời hạn tối đa 50 năm."
-    }
+      "enterValues": "Nhập giá nhà lớn hơn tiền trả trước, lãi suất và thời hạn tối đa 50 năm.",
+      "costsTitle": "Thuế, bảo hiểm và chi phí khác",
+      "pConv30": "30 năm, trả trước 20%",
+      "pConv30Hint": "Khoản vay thông thường phổ biến: không cần PMI khi trả trước 20%.",
+      "pConv15": "15 năm",
+      "pConv15Hint": "Trả mỗi tháng nhiều hơn, nhưng tiền lãi trong suốt kỳ hạn vay thấp hơn nhiều.",
+      "pFha": "FHA, trả trước 3,5%",
+      "pFhaHint": "Khoản vay trả trước thấp, có bảo hiểm thế chấp hàng năm (khoảng 0,55%).",
+      "pVa": "VA, trả trước 0%",
+      "pVaHint": "Không cần trả trước và không có bảo hiểm thế chấp hàng tháng cho cựu chiến binh đủ điều kiện."
+    },
+    "howto": [
+      "Nhập giá nhà, khoản trả trước (theo số tiền hoặc phần trăm), lãi suất và thời hạn vay.",
+      "Thêm thuế bất động sản, bảo hiểm nhà, phí HOA và PMI để xem khoản thanh toán hàng tháng đầy đủ.",
+      "Xem khoản thanh toán hàng tháng, tổng tiền lãi, ngày trả hết nợ và tổng chi phí của căn nhà.",
+      "Thử trả thêm mỗi tháng để xem số tiền lãi tiết kiệm được, và mở lịch trả nợ theo năm hoặc theo tháng."
+    ]
   },
   "profit-margin": {
     "name": "Tính biên lợi nhuận",
@@ -1142,7 +1281,18 @@
       "totalProfit": "Tổng lợi nhuận",
       "loss": "Giá vốn cao hơn giá bán nên giao dịch này bị lỗ.",
       "enterValues": "Nhập số để xem kết quả.",
-      "priceTable": "Giá bán cần đặt cho từng mức biên lợi nhuận"
+      "priceTable": "Giá bán cần đặt cho từng mức biên lợi nhuận",
+      "modeGross": "Lợi nhuận gộp",
+      "revenue": "Doanh thu",
+      "revenueHint": "Tổng doanh số trong kỳ.",
+      "cogs": "Giá vốn hàng bán",
+      "cogsHint": "Chi phí trực tiếp của những gì bạn đã bán: nguyên vật liệu, sản xuất, hosting cho SaaS.",
+      "opex": "Chi phí hoạt động",
+      "opexHint": "Tùy chọn: lương, tiền thuê, tiếp thị.",
+      "grossProfit": "Lợi nhuận gộp",
+      "cogsShare": "Tỷ lệ giá vốn trên doanh thu",
+      "operatingProfit": "Lợi nhuận hoạt động",
+      "operatingMargin": "Biên lợi nhuận hoạt động"
     }
   },
   "revenue-calculator": {
@@ -1258,7 +1408,13 @@
       "note": "Lương tháng và nửa tháng là tổng lương năm chia đều. Lương tuần tính cho một tuần làm việc.",
       "enterValues": "Nhập lương, số giờ mỗi ngày (tối đa 24) và số ngày mỗi tuần (tối đa 7).",
       "table": "Lương theo từng kỳ"
-    }
+    },
+    "howto": [
+      "Nhập mức lương của bạn và chọn đơn vị tính: giờ, ngày, tuần, tháng hoặc năm.",
+      "Đặt số giờ mỗi ngày, số ngày mỗi tuần và số tuần nghỉ không lương (nếu có).",
+      "Xem lương theo năm và theo giờ, cùng mức lương cho mọi kỳ khác trong bảng.",
+      "Thêm tỷ lệ thuế và các khoản khấu trừ để xem ước tính lương thực nhận."
+    ]
   },
   "signature-extractor": {
     "name": "Tách chữ ký",

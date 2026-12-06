@@ -2,14 +2,24 @@
 import { useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
-import type { ToolProps } from "./kit";
+import { PresetCards, Presets, usePresets, type ToolProps } from "./kit";
 import { fileName, render } from "./image-batch";
 import LiveBatch from "./_image/LiveBatch";
 
 export default function ImageConverter({ t, c }: ToolProps) {
   const [type, setType] = useState("image/webp");
   const [q, setQ] = useState(90);
+  const presets = usePresets(
+    [
+      { id: "web", label: t.pWeb, hint: t.pWebHint, values: { type: "image/webp", q: 80 } },
+      { id: "share", label: t.pShare, hint: t.pShareHint, values: { type: "image/jpeg", q: 90 } },
+      { id: "transparent", label: t.pTransparent, hint: t.pTransparentHint, values: { type: "image/png" } },
+      { id: "smallest", label: t.pSmallest, hint: t.pSmallestHint, values: { type: "image/avif", q: 60 } },
+    ],
+    { type: [type, setType], q: [q, setQ] },
+  );
   return (
+    <div className="space-y-8">
     <LiveBatch
       t={t}
       c={c}
@@ -18,6 +28,7 @@ export default function ImageConverter({ t, c }: ToolProps) {
       deps={[type, q]}
       controls={
         <>
+          <Presets ctl={presets} c={c} className="basis-full" />
           <Select
             label={t.convertTo}
             value={type}
@@ -44,5 +55,7 @@ export default function ImageConverter({ t, c }: ToolProps) {
         return { blob: r.blob, name: fileName(f, type), dims: `${r.width}×${r.height}` };
       }}
     />
+    <PresetCards ctl={presets} c={c} />
+    </div>
   );
 }

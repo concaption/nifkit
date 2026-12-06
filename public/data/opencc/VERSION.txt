@@ -1,0 +1,1 @@
+OpenCC ver.1.1.9 dictionaries (Apache-2.0), trimmed by scripts/gen-opencc-data.mjs

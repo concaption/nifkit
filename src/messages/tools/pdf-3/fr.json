@@ -58,7 +58,8 @@
       "font": "Police",
       "fontFromPdf": "Du PDF ({font})",
       "fontDefault": "Police par défaut de Word",
-      "privacy": "Votre fichier ne quitte jamais cet appareil. Les réglages sont mémorisés ici."
+      "privacy": "Votre fichier ne quitte jamais cet appareil. Les réglages sont mémorisés ici.",
+      "remembered": "Les paramètres sont mémorisés dans ce navigateur."
     }
   },
   "pdf-to-excel": {
@@ -117,7 +118,8 @@
       "decAuto": "Détecter",
       "decDot": "Point (1,234.56)",
       "decComma": "Virgule (1.234,56)",
-      "privacy": "Votre fichier ne quitte jamais cet appareil. Les réglages sont mémorisés ici."
+      "privacy": "Votre fichier ne quitte jamais cet appareil. Les réglages sont mémorisés ici.",
+      "remembered": "Les paramètres sont mémorisés dans ce navigateur."
     }
   },
   "jpg-to-pdf": {

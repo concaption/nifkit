@@ -56,6 +56,12 @@
   "stopwatch": {
     "name": "Online Stopwatch",
     "desc": "A precise stopwatch with lap and split times, keyboard shortcuts and CSV export.",
+    "howto": [
+      "Press Start or the space bar to begin timing.",
+      "Press Lap to record a lap. Each row shows the lap time and the running total.",
+      "Press Pause to stop the clock and Resume to carry on. Reset clears everything.",
+      "Copy or download the laps as CSV. The stopwatch keeps running even if you reload the tab."
+    ],
     "t": {
       "start": "Start",
       "pause": "Pause",
@@ -65,12 +71,19 @@
       "startStop": "start or pause",
       "lapN": "Lap {n}",
       "split": "Lap time",
-      "total": "Total"
+      "total": "Total",
+      "persistNote": "Keeps running if you reload or close this tab."
     }
   },
   "timer": {
     "name": "Countdown Timer",
     "desc": "Set a timer in hours, minutes and seconds and hear an alarm when time is up.",
+    "howto": [
+      "Type the hours, minutes and seconds, or tap a preset such as 5 min or 25 min.",
+      "Add a label if you like, choose an alarm sound and whether the timer should repeat.",
+      "Press Start or the space bar. Use +1 min to add time while it runs, and R to reset.",
+      "When time is up the alarm rings. Bookmark the page link to reopen the same timer later."
+    ],
     "t": {
       "hours": "Hours",
       "minutes": "Minutes",
@@ -83,7 +96,12 @@
       "done": "Time is up",
       "sound": "Alarm sound",
       "repeat": "Repeat when finished",
-      "note": "Keep this tab open. The timer keeps time in the background, but some phones pause web pages when the screen locks. Allow notifications to get an alert in another tab."
+      "note": "Space starts or pauses, R resets. The page link keeps your time and label, so you can bookmark or share a timer (for example ?t=25m). Keep this tab open: some phones pause web pages when the screen locks. Allow notifications to get an alert in another tab.",
+      "presetMin": "{n} min",
+      "presetH": "{n} h",
+      "addMin": "+1 min",
+      "label": "Timer label",
+      "labelPh": "Label (optional)"
     }
   },
   "pomodoro-timer": {
@@ -109,12 +127,25 @@
       "sound": "Sound",
       "resetStats": "Reset stats",
       "notifyFocus": "Break is over. Time to focus.",
-      "notifyBreak": "Focus session done. Take a break."
+      "notifyBreak": "Focus session done. Take a break.",
+      "pClassic": "Classic 25/5",
+      "pClassicHint": "25 minutes of focus, 5-minute breaks, a long break every 4 rounds.",
+      "p5217Hint": "52 minutes on, 17 off, a rhythm many productive people report.",
+      "pDeep": "Deep work 90",
+      "pDeepHint": "90-minute focus blocks with 20-minute breaks.",
+      "pShort": "Short 15/3",
+      "pShortHint": "Short sprints for when it is hard to get started."
     }
   },
   "bmi-calculator": {
     "name": "BMI Calculator",
     "desc": "Work out your body mass index and the healthy weight range for your height, in metric or imperial units.",
+    "howto": [
+      "Choose metric or imperial units.",
+      "Enter your height and weight.",
+      "Read your BMI, its category and the healthy weight range for your height.",
+      "Switch on Asian cut-offs if they apply to you. BMI is a screening guide for adults, not a diagnosis."
+    ],
     "t": {
       "units": "Units",
       "metric": "Metric",
@@ -139,12 +170,21 @@
       "primeHint": "BMI divided by 25",
       "ponderal": "Ponderal index",
       "category": "Category",
-      "disclaimer": "BMI is a screening measure for adults. It does not tell muscle from fat and does not apply to children, pregnancy or very muscular people. Talk to a doctor about your health."
+      "disclaimer": "BMI is a screening measure for adults. It does not tell muscle from fat and does not apply to children, pregnancy or very muscular people. Talk to a doctor about your health.",
+      "asian": "Asian cut-offs (WHO)",
+      "forHeightAsian": "BMI 18.5 to 22.9 at your height",
+      "asianNote": "Asian cut-offs: the WHO suggests lower action points for Asian populations (overweight from 23, obese from 27.5), because health risks start at a lower BMI. UK NICE guidance applies the same thresholds to people of South Asian, Chinese, other Asian, Middle Eastern, Black African and African-Caribbean background."
     }
   },
   "calorie-calculator": {
     "name": "Calorie Calculator (TDEE)",
     "desc": "Estimate how many calories you burn each day and how much to eat to maintain, lose or gain weight.",
+    "howto": [
+      "Choose your sex and units, then enter your age, height and weight.",
+      "Pick the activity level that matches a normal week.",
+      "Read your maintenance calories and BMR.",
+      "Choose a goal to see the calories per day to lose, keep or gain weight, with balanced macros."
+    ],
     "t": {
       "sex": "Sex",
       "female": "Female",
@@ -216,6 +256,12 @@
   "dice-roller": {
     "name": "Dice Roller and Coin Flip",
     "desc": "Roll any dice from d4 to d100 with standard notation like 2d6+3, or flip coins.",
+    "howto": [
+      "Type the dice you want in standard notation, such as d20, 3d6 or 2d8+1d4-2.",
+      "Press Roll to see each die and the total.",
+      "Use keep-highest or keep-lowest, such as 4d6kh3, for game rules that need it.",
+      "Switch to Coin flip to flip coins instead. Earlier rolls stay in the list below."
+    ],
     "t": {
       "mode": "Mode",
       "dice": "Dice",
@@ -231,12 +277,28 @@
       "heads": "Heads",
       "tails": "Tails",
       "total": "Total",
-      "flips": "{n} flips"
+      "flips": "{n} flips",
+      "pBoard": "Board game",
+      "pBoardHint": "Two six-sided dice, as in Monopoly or Catan.",
+      "pD20": "D&D d20",
+      "pD20Hint": "One twenty-sided die for attacks and checks.",
+      "pAbility": "Ability score",
+      "pAbilityHint": "Roll four d6 and keep the best three.",
+      "pYahtzee": "Five dice",
+      "pYahtzeeHint": "Five six-sided dice, as in Yahtzee.",
+      "pPercentile": "Percentile",
+      "pPercentileHint": "A number from 1 to 100."
     }
   },
   "world-clock": {
     "name": "World Clock",
     "desc": "See the current time in cities around the world and plan meetings across time zones.",
+    "howto": [
+      "Search for a city or time zone and add it to your list.",
+      "Read the current time in each place, and how many hours it is ahead of or behind you.",
+      "Pick a date and time to compare, to see that moment everywhere. Working hours and night are shaded.",
+      "Switch between 12-hour and 24-hour time. Reset list puts the default cities back."
+    ],
     "t": {
       "addZone": "Add a city or time zone",
       "search": "Search cities",
@@ -280,6 +342,12 @@
   "fraction-calculator": {
     "name": "Fraction Calculator",
     "desc": "Add, subtract, multiply and divide fractions and mixed numbers, with simplified, mixed and decimal answers.",
+    "howto": [
+      "Type the first fraction, such as 3/4, a mixed number such as 1 1/2, or a whole number.",
+      "Choose add, subtract, multiply or divide.",
+      "Type the second fraction.",
+      "Read the simplified answer, the mixed number, the decimal and the percent, with the working shown."
+    ],
     "t": {
       "first": "First fraction",
       "second": "Second fraction",

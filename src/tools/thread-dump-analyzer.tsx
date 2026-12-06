@@ -66,7 +66,7 @@ export default function ThreadDumpAnalyzer({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
-      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".txt,.tdump,.log,.out,.jstack,text/plain" placeholder={t.placeholder} sample={THREAD_DUMP} sampleLabel={t.sample} hint={t.dropHint} />
+      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".txt,.tdump,.log,.out,.jstack,text/plain" placeholder={t.placeholder} sample={THREAD_DUMP} hint={t.dropHint} />
       {dump && !dump.threads.length && <p className="text-sm text-semantic-warning">{t.none}</p>}
       {dump && dump.threads.length > 0 && (
         <>

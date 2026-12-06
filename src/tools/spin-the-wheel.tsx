@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Play, Shuffle, Trash2 } from "@/components/icons";
-import { Check, Controls, CopyButton, Field, Panel, Segmented, fmt, type ToolProps } from "./kit";
+import { Check, Controls, CopyButton, Field, Panel, Presets, Segmented, fmt, usePresets, useUrlState, type ToolProps } from "./kit";
 import { rand, shuffle, weightedIndex } from "./_random/rng";
 
 type Entry = { label: string; weight: number };
@@ -33,10 +33,19 @@ function lum(hex: string) {
 }
 
 const TAU = Math.PI * 2;
+const SAMPLE = "Pizza\nSushi\nTacos\nBurgers\nPasta\nSalad";
+const KEY = "nifkit:wheel";
+
+/** Text without the first line whose entry is `label`. */
+function withoutEntry(text: string, label: string) {
+  const lines = text.split(/\r?\n/);
+  const idx = lines.findIndex((l) => parse(l)[0]?.label === label);
+  return idx < 0 ? text : lines.filter((_, i) => i !== idx).join("\n");
+}
 const ease = (x: number) => 1 - Math.pow(1 - x, 4);
 
 export default function SpinTheWheel({ t, c }: ToolProps) {
-  const [text, setText] = useState("Pizza\nSushi\nTacos\nBurgers\nPasta\nSalad");
+  const [text, setText] = useState(SAMPLE);
   const [palette, setPalette] = useState("bright");
   const [removeWinner, setRemoveWinner] = useState(false);
   const [showWeights, setShowWeights] = useState(true);
@@ -47,6 +56,38 @@ export default function SpinTheWheel({ t, c }: ToolProps) {
   const cv = useRef<HTMLCanvasElement>(null);
   const raf = useRef(0);
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
+
+  // The last wheel (entries and options) comes back on the next visit; a ?w= link wins over it.
+  const loaded = useRef(false);
+  useEffect(() => {
+    try {
+      const d = JSON.parse(localStorage.getItem(KEY) || "{}");
+      if (typeof d.text === "string" && !new URLSearchParams(location.search).has("w")) setText(d.text);
+      if (d.palette in PALETTES) setPalette(d.palette);
+      if (typeof d.removeWinner === "boolean") setRemoveWinner(d.removeWinner);
+      if (typeof d.showWeights === "boolean") setShowWeights(d.showWeights);
+    } catch {}
+    loaded.current = true;
+  }, []);
+  useEffect(() => {
+    if (!loaded.current) return;
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ text, palette, removeWinner, showWeights }));
+    } catch {}
+  }, [text, palette, removeWinner, showWeights]);
+  // Shareable wheel: ?w= holds the entries (one per line), so the page link reopens this wheel.
+  useUrlState({ w: { value: text.trim(), set: setText, default: SAMPLE, maxLen: 3000 } });
+  // Ready-made wheels: one click fills the entries.
+  const presets = usePresets(
+    [
+      { id: "yes-no", label: t.pYesNo ?? "Yes or no", hint: t.pYesNoHint, values: { text: t.pYesNoList ?? "Yes\nNo" } },
+      { id: "1-10", label: "1-10", hint: t.pNumbersHint, values: { text: "1\n2\n3\n4\n5\n6\n7\n8\n9\n10" } },
+      { id: "food", label: t.pFood ?? "What to eat", hint: t.pFoodHint, values: { text: SAMPLE } },
+      { id: "truth-or-dare", label: t.pTruthDare ?? "Truth or dare", hint: t.pTruthDareHint, values: { text: t.pTruthDareList ?? "Truth\nDare" } },
+      { id: "days", label: t.pDays ?? "Day of the week", hint: t.pDaysHint, values: { text: t.pDaysList ?? "Monday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday" } },
+    ],
+    { text: [text, setText] },
+  );
 
   const entries = useMemo(() => parse(text), [text]);
   const total = entries.reduce((s, e) => s + e.weight, 0);
@@ -146,25 +187,27 @@ export default function SpinTheWheel({ t, c }: ToolProps) {
         const w = entries[wi].label;
         setWinner(w);
         setHistory((h) => [w, ...h].slice(0, 100));
-        if (removeWinner) {
-          const lines = text.split(/\r?\n/);
-          let idx = -1;
-          for (let i = 0, k = -1; i < lines.length; i++) {
-            if (!lines[i].trim() || !parse(lines[i]).length) continue;
-            if (++k === wi) {
-              idx = i;
-              break;
-            }
-          }
-          if (idx >= 0) setText(lines.filter((_, i) => i !== idx).join("\n"));
-        }
+        if (removeWinner) setText((cur) => withoutEntry(cur, w));
       }
     };
     raf.current = requestAnimationFrame(step);
   };
 
-  return (
-    <div className="space-y-4">
+  const spinRef = useRef(spin);
+  spinRef.current = spin;
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      if (e.key !== " " || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      const el = e.target as HTMLElement | null;
+      if (el?.closest("input, textarea, select, button, a, [role=button], [contenteditable=true], [role=listbox], [role=option]")) return;
+      e.preventDefault();
+      spinRef.current();
+    };
+    window.addEventListener("keydown", on);
+    return () => window.removeEventListener("keydown", on);
+  }, []);
+
+  const controls = (
       <Controls>
         <Field label={t.colors}>
           <Segmented size="field"
@@ -182,6 +225,10 @@ export default function SpinTheWheel({ t, c }: ToolProps) {
         <Check label={t.removeWinner} v={removeWinner} set={setRemoveWinner} />
         <Check label={t.showWeights} v={showWeights} set={setShowWeights} />
       </Controls>
+  );
+
+  return (
+    <div className="space-y-4">
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Panel className="flex flex-col items-center gap-4">
           <div className="relative w-full max-w-[480px]">
@@ -201,19 +248,28 @@ export default function SpinTheWheel({ t, c }: ToolProps) {
             <Play size={18} aria-hidden="true" />
             {spinning ? t.spinning : t.spin}
           </Button>
-          <div className="min-h-16 text-center" aria-live="polite">
-            {winner && (
+          <div className="text-center" aria-live="polite">
+            {winner ? (
               <>
                 <p className="text-xs uppercase tracking-wide text-text-tertiary">{t.winner}</p>
                 <p className="text-3xl font-semibold text-text-primary" dir="auto">
                   {winner}
                 </p>
+                {!removeWinner && parse(text).some((e) => e.label === winner) && (
+                  <Button size="sm" variant="ghost" className="mt-2 gap-1.5" disabled={spinning} onClick={() => setText((cur) => withoutEntry(cur, winner))}>
+                    <Trash2 size={14} aria-hidden="true" />
+                    {fmt(t.removeOne, { name: winner })}
+                  </Button>
+                )}
               </>
+            ) : (
+              <p className="text-xs text-text-tertiary">{t.spaceHint}</p>
             )}
           </div>
         </Panel>
         <div className="space-y-4">
           <Panel>
+            <Presets ctl={presets} c={c} className="mb-3" />
             <Field label={fmt(t.entries, { n: entries.length })} hint={t.entriesHint}>
               <textarea className="field min-h-64 resize-y" dir="auto" value={text} onChange={(e) => setText(e.target.value)} disabled={spinning} aria-label={fmt(t.entries, { n: entries.length })} />
             </Field>
@@ -253,6 +309,7 @@ export default function SpinTheWheel({ t, c }: ToolProps) {
           )}
         </div>
       </div>
+      {controls}
       <p className="text-xs text-text-tertiary">{t.fair}</p>
     </div>
   );

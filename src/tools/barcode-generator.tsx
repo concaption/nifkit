@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
-import { Check, Controls, CopyButton, ErrorText, Field, Panel, download, fmt, type ToolProps } from "./kit";
+import { Check, Controls, CopyButton, ErrorText, Field, Panel, PresetCards, Presets, download, fmt, usePresets, type ToolProps } from "./kit";
 import { code128, code39, complete, ean13Bits, ean8Bits, svgToPng, toSvg, type Encoded } from "./_business/barcode";
 
 type Kind = "code128" | "ean13" | "upca" | "ean8" | "code39";
@@ -42,6 +42,21 @@ export default function BarcodeGenerator({ t, c }: ToolProps) {
   const [text, setText] = useState(true);
   const [bulk, setBulk] = useState("");
   const [busy, setBusy] = useState(false);
+  // Switching type keeps what the user typed when it is valid for the new type, else loads that type's sample.
+  const pickKind = (v: Kind) => {
+    setKind(v);
+    setCode((prev) => (prev && encode(v, prev, check39, t).enc ? prev : SAMPLE[v]));
+  };
+  const presets = usePresets(
+    [
+      { id: "retail", label: t.pRetail, hint: t.pRetailHint, values: { kind: "ean13" } },
+      { id: "us-retail", label: t.pUs, hint: t.pUsHint, values: { kind: "upca" } },
+      { id: "shipping", label: t.pShipping, hint: t.pShippingHint, values: { kind: "code128" } },
+      { id: "inventory", label: t.pInventory, hint: t.pInventoryHint, values: { kind: "code39" } },
+      { id: "small-pack", label: t.pSmall, hint: t.pSmallHint, values: { kind: "ean8" } },
+    ],
+    { kind: [kind, pickKind] },
+  );
 
   const opts = { module, height: height * (module / 2), fg, bg, text, quiet: 10 };
   const out = encode(kind, code, check39, t);
@@ -56,15 +71,12 @@ export default function BarcodeGenerator({ t, c }: ToolProps) {
   return (
     <div className="space-y-4">
       <Controls>
+        <Presets ctl={presets} c={c} className="basis-full" />
         <div className="w-full sm:w-44">
           <Select
             label={t.type}
             value={kind}
-            onChange={(v) => {
-              setKind(v as Kind);
-              // Keep what the user typed when it is valid for the new type.
-              setCode((prev) => (prev && encode(v as Kind, prev, check39, t).enc ? prev : SAMPLE[v as Kind]));
-            }}
+            onChange={(v) => pickKind(v as Kind)}
             options={(Object.keys(LABEL) as Kind[]).map((k) => ({ value: k, label: LABEL[k] }))}
           />
         </div>
@@ -163,6 +175,7 @@ export default function BarcodeGenerator({ t, c }: ToolProps) {
           />
         )}
       </Panel>
+      <PresetCards ctl={presets} c={c} className="pt-4" />
     </div>
   );
 }

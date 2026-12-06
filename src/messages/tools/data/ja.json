@@ -480,7 +480,21 @@
       "tableName": "テーブル名",
       "typeName": "型名",
       "dialect": "データベース",
-      "previewCut": "プレビューは省略されています。コピーとダウンロードにはすべて含まれます。"
+      "previewCut": "プレビューは省略されています。コピーとダウンロードにはすべて含まれます。",
+      "locale": "名前と地名",
+      "loc_mixed": "混合（世界各国）",
+      "loc_en-US": "英語（米国）",
+      "loc_en-GB": "英語（英国）",
+      "loc_de-DE": "ドイツ語",
+      "loc_fr-FR": "フランス語",
+      "loc_es-ES": "スペイン語",
+      "loc_it-IT": "イタリア語",
+      "loc_pt-BR": "ポルトガル語（ブラジル）",
+      "loc_nl-NL": "オランダ語",
+      "loc_ja-JP": "日本語",
+      "loc_zh-CN": "中国語",
+      "loc_hi-IN": "インド語",
+      "loc_ar-SA": "アラビア語（サウジアラビア）"
     }
   },
   "json-minifier": {

@@ -6,7 +6,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
-import { Check, Controls, MoreOptions, type ToolProps } from "./kit";
+import { Check, Controls, MoreOptions, Presets, usePresets, type ToolProps } from "./kit";
 import BatchZip from "./_image/BatchZip";
 import { encode, fitSize, makeCanvas, openImage, sameType } from "./_image/img";
 import { ColorField, FORMAT_OPTS, Stage } from "./_image/ui";
@@ -93,6 +93,15 @@ export default function ImageWatermark({ t, c }: ToolProps) {
   const view = useRef<HTMLCanvasElement>(null);
   const logoInput = useRef<HTMLInputElement>(null);
   const set = <K extends keyof Opts>(k: K, v: Opts[K]) => setO((cur) => ({ ...cur, [k]: v }));
+  const bind = <K extends keyof Opts>(k: K) => [o[k], (v: Opts[K]) => set(k, v)] as const;
+  const presets = usePresets(
+    [
+      { id: "signature", label: t.pSignature, hint: t.pSignatureHint, values: { pos: "br", size: 4, opacity: 70, rotate: 0, margin: 3 } },
+      { id: "proof", label: t.pProof, hint: t.pProofHint, values: { pos: "tile", size: 5, opacity: 25, rotate: -30, spacing: 80 } },
+      { id: "stamp", label: t.pStamp, hint: t.pStampHint, values: { pos: "mc", size: 12, opacity: 35, rotate: -30 } },
+    ],
+    { pos: bind("pos"), size: bind("size"), opacity: bind("opacity"), rotate: bind("rotate"), margin: bind("margin"), spacing: bind("spacing") },
+  );
 
   useEffect(() => {
     if (!sample) return setSampleImg(null);
@@ -139,6 +148,7 @@ export default function ImageWatermark({ t, c }: ToolProps) {
       </div>
       <div className="order-1 space-y-4 lg:order-2">
       <Controls>
+        <Presets ctl={presets} c={c} className="basis-full" />
         <div className="w-full">
           <Input label={t.text} value={o.text} onChange={(e) => set("text", e.target.value)} dir="auto" />
         </div>

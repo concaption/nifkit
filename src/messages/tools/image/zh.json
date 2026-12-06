@@ -14,7 +14,17 @@
       "badImage": "无法将此文件作为图片打开。请尝试 JPG、PNG 或 WebP 文件。",
       "unsupported": "此浏览器无法保存该格式，请选择其他格式。",
       "before": "之前",
-      "after": "之后"
+      "after": "之后",
+      "pEmail": "电子邮件",
+      "pEmailHint": "宽度最大 1280 px 的 JPG，体积小，方便一次附上多张。",
+      "pWebsite": "网站",
+      "pWebsiteHint": "宽度最大 1920 px 的 WebP，屏幕上清晰，加载也快。",
+      "pSocial": "社交媒体发帖",
+      "pSocialHint": "宽度最大 1920 px 的高质量 JPG，减少平台二次压缩的损失。",
+      "pUpload": "上传限制",
+      "pUploadHint": "最大 1024 px 的小体积 JPG，适合限制文件大小的表单。",
+      "compressBy": "压缩为",
+      "targetSize": "目标大小"
     }
   },
   "image-converter": {
@@ -29,7 +39,15 @@
       "badImage": "无法将此文件作为图片打开。请尝试 JPG、PNG 或 WebP 文件。",
       "unsupported": "此浏览器无法保存该格式，请选择其他格式。",
       "before": "之前",
-      "after": "之后"
+      "after": "之后",
+      "pWeb": "网站",
+      "pWebHint": "80% 质量的 WebP：文件小，所有现代浏览器都能显示。",
+      "pShare": "随处分享",
+      "pShareHint": "90% 质量的 JPG：在所有应用、邮件和手机上都能打开。",
+      "pTransparent": "保留透明背景",
+      "pTransparentHint": "PNG：无损，保留透明背景。",
+      "pSmallest": "最小文件",
+      "pSmallestHint": "60% 质量的 AVIF：文件最小，适用于较新的浏览器。"
     }
   },
   "image-resizer": {
@@ -47,7 +65,17 @@
       "downloadZip": "下载 ZIP",
       "badImage": "无法将此文件作为图片打开。请尝试 JPG、PNG 或 WebP 文件。",
       "unsupported": "此浏览器无法保存该格式，请选择其他格式。",
-      "resizeBy": "调整方式"
+      "resizeBy": "调整方式",
+      "pEmail": "电子邮件",
+      "pEmailHint": "宽度最大 1600 px，体积轻，方便作为附件。",
+      "pInstagram": "Instagram 帖子",
+      "pInstagramHint": "宽 1080 px，即 Instagram 信息流中显示的宽度。",
+      "pStory": "快拍或短视频",
+      "pStoryHint": "适配 1080 x 1920 以内。先裁剪为 9:16 即可铺满屏幕。",
+      "pYoutube": "YouTube 缩略图",
+      "pYoutubeHint": "适配 1280 x 720 以内。使用 16:9 的图片可精确匹配。",
+      "pHalf": "一半大小",
+      "pHalfHint": "原始宽度和高度的 50%。"
     }
   },
   "image-rotate-flip": {
@@ -259,7 +287,17 @@
       "hint": "拖动选框或其控制点。在选框外拖动可绘制新选框。方向键可微调位置。",
       "outWidth": "输出宽度",
       "cropDownload": "裁剪并下载",
-      "badImage": "无法将此文件作为图片打开。请尝试 JPG、PNG 或 WebP 文件。"
+      "badImage": "无法将此文件作为图片打开。请尝试 JPG、PNG 或 WebP 文件。",
+      "pInstagram": "Instagram 帖子",
+      "pInstagramHint": "正方形，保存为 1080 x 1080。",
+      "pPortrait": "Instagram 竖图",
+      "pPortraitHint": "4:5，保存为 1080 x 1350，是信息流中最高的帖子尺寸。",
+      "pStory": "快拍或短视频",
+      "pStoryHint": "9:16，保存为 1080 x 1920，铺满手机屏幕。",
+      "pYoutube": "YouTube 缩略图",
+      "pYoutubeHint": "16:9，保存为 1280 x 720。",
+      "pProfile": "头像照片",
+      "pProfileHint": "正方形，保存为 400 x 400，适合头像。"
     }
   },
   "image-metadata": {
@@ -588,7 +626,13 @@
       "format": "格式",
       "keepFormat": "与原图相同",
       "preview": "预览",
-      "badImage": "无法将此文件作为图片打开。请尝试 JPG、PNG 或 WebP 文件。"
+      "badImage": "无法将此文件作为图片打开。请尝试 JPG、PNG 或 WebP 文件。",
+      "pSignature": "角落签名",
+      "pSignatureHint": "位于右下角的小标记，类似摄影师署名。",
+      "pProof": "照片样张",
+      "pProofHint": "淡淡的文字铺满整张图片，无法通过裁剪去除。",
+      "pStamp": "斜向印章",
+      "pStampHint": "在中间斜放一个大标记，例如“草稿”或“样本”。"
     }
   },
   "image-filters": {

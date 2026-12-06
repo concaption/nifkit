@@ -29,8 +29,22 @@
       "enterManual": "Saisissez un montant et votre taux.",
       "enterAmount": "Saisissez un montant à convertir.",
       "needRates": "Obtenez les taux du jour ou utilisez votre propre taux pour convertir.",
-      "from": "De"
-    }
+      "from": "De",
+      "popular": "Paires populaires",
+      "missingNote": "Il manque encore une devise ? Cochez Utiliser mon propre taux pour choisir n'importe quelle devise et saisir le taux de votre banque.",
+      "loading": "Chargement des taux du jour...",
+      "srcLine": "{s} : taux du {d}",
+      "srcFx": "currency-api",
+      "source": "Source",
+      "fetchPartial": "L'une des deux sources de taux n'a pas répondu, il est donc possible que certaines devises manquent. Appuyez sur Actualiser les taux pour réessayer.",
+      "noPair": "Aucun taux publié pour {a} vers {b}. Cochez Utiliser mon propre taux pour saisir le taux de votre banque."
+    },
+    "howto": [
+      "Saisissez le montant et choisissez la devise que vous avez et celle que vous voulez.",
+      "Les taux du jour se chargent automatiquement : taux de référence de la BCE lorsque la BCE couvre la paire, et l'API ouverte currency-api pour le reste (PKR, AED, NGN et plus). Vous pouvez aussi saisir votre propre taux, celui de votre banque.",
+      "Consultez le montant converti, le taux dans les deux sens, la source et la date du taux, ainsi que des conversions rapides pour les montants courants.",
+      "Voyez le même montant dans toutes les devises ci-dessous. Sans connexion, saisissez votre propre taux et la conversion fonctionne quand même."
+    ]
   },
   "retirement-calculator": {
     "name": "Calculateur de retraite",

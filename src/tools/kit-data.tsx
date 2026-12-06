@@ -477,3 +477,54 @@ export function ProgressBar({
     </div>
   );
 }
+
+/* ------------------------------------------------------------------ MiniStats */
+
+const MINI_COLS: Record<number, string> = { 1: "grid-cols-1", 2: "grid-cols-2", 3: "grid-cols-3", 4: "grid-cols-2 sm:grid-cols-4" };
+
+/**
+ * Compact stat strip: one card, many `[label, value, hint?]` cells. The phone-friendly alternative to a `Stats` grid
+ * of full `Stat` cards, so counters stay above the fold and the text box is not pushed off screen. Values sit in
+ * `dir="ltr"` so numbers and units keep their order in RTL. `live` (default on) announces changes politely.
+ */
+export function MiniStats({ items, className, live = true }: { items: [ReactNode, ReactNode, ReactNode?][]; className?: string; live?: boolean }) {
+  return (
+    <div className="panel overflow-hidden p-0">
+      {/* Cells draw their own end/bottom borders; the -1px margins hide the outer ones under the card edge. */}
+      <dl aria-live={live ? "polite" : undefined} className={cn("-mb-px -me-px grid", MINI_COLS[items.length] ?? "grid-cols-3 sm:grid-cols-4", className)}>
+        {items.map(([label, value, hint], i) => (
+          <div key={i} className="min-w-0 border-b border-e border-border px-3 py-2.5 sm:px-4 sm:py-3">
+            <dt className="truncate text-xs text-text-secondary">{label}</dt>
+            <dd className="mt-0.5 truncate text-lg font-semibold tabular-nums leading-7 text-text-primary sm:text-xl" title={typeof value === "string" ? value : undefined}>
+              <span dir="ltr">{value}</span>
+              {hint && <span className="ms-1 text-xs font-normal text-text-tertiary">{hint}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+const STRIP_COLS: Record<number, string> = { 1: "grid-cols-1", 2: "grid-cols-2", 3: "grid-cols-3", 4: "grid-cols-4", 5: "grid-cols-5" };
+
+/**
+ * Score strip: one slim row of `[label, value]` cells (label over a 16 px value), about half the height of a
+ * `Stats` card row. For live readouts beside a board or canvas (game score, best, lives, timer). Always a single
+ * row, up to 5 cells; labels truncate on narrow phones. Not a live region by default, because game scores change
+ * many times a second; pass `live` for slow-changing values.
+ */
+export function ScoreStrip({ items, className, live = false }: { items: [ReactNode, ReactNode][]; className?: string; live?: boolean }) {
+  return (
+    <dl aria-live={live ? "polite" : undefined} className={cn("panel grid overflow-hidden p-0", STRIP_COLS[items.length] ?? "grid-cols-5", className)}>
+      {items.map(([label, value], i) => (
+        <div key={i} className="min-w-0 border-e border-border px-2 py-1.5 text-center last:border-e-0 sm:px-3">
+          <dt className="truncate text-[11px] leading-4 text-text-secondary sm:text-xs">{label}</dt>
+          <dd className="truncate text-base font-semibold leading-6 tabular-nums text-text-primary" title={typeof value === "string" ? value : undefined}>
+            <span dir="ltr">{value}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}

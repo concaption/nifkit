@@ -101,7 +101,13 @@
       "date": "Ngày",
       "hijri": "Hijri",
       "print": "In"
-    }
+    },
+    "howto": [
+      "Tìm kiếm thành phố của bạn hoặc nhấn Dùng vị trí của tôi. Bạn cũng có thể nhập tọa độ.",
+      "Kiểm tra phương pháp tính và phương pháp tính giờ Asr, Standard hoặc Hanafi, được dùng ở khu vực của bạn.",
+      "Xem giờ Fajr, Sunrise, Dhuhr, Asr, Maghrib và Isha hôm nay kèm đồng hồ đếm ngược đến giờ cầu nguyện tiếp theo.",
+      "Mở bảng giờ theo tháng để in. Thành phố của bạn được lưu lại và các giờ vẫn hiển thị khi không có mạng."
+    ]
   },
   "qibla-finder": {
     "name": "Tìm hướng Qibla",

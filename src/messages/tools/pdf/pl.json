@@ -345,7 +345,15 @@
       "strongHint": "Mniejsze obrazy w niższej jakości.",
       "unlock": "Odblokuj",
       "wrongPassword": "To hasło jest nieprawidłowe.",
-      "imagesOptimizedN": "Ponownie skompresowane obrazy: {n} z {total}"
+      "imagesOptimizedN": "Ponownie skompresowane obrazy: {n} z {total}",
+      "pEmail": "E-mail",
+      "pEmailHint": "Mocna kompresja, wystarczająco mały plik do wysłania w załączniku.",
+      "pScreen": "Ekran",
+      "pScreenHint": "Zrównoważony rozmiar, nadal wyraźny do czytania na ekranie.",
+      "pPrint": "Druk",
+      "pPrintHint": "Lekka kompresja, która zachowuje dobrą jakość obrazów do druku.",
+      "pSmallest": "Najmniejszy",
+      "pSmallestHint": "Spłaszcza strony do szarych obrazów, aby uzyskać najmniejszy plik. Tekst przestaje być zaznaczalny."
     }
   },
   "pdf-organizer": {
@@ -723,7 +731,13 @@
       "password": "Hasło",
       "quality": "Rozdzielczość",
       "unlock": "Odblokuj",
-      "wrongPassword": "Nieprawidłowe hasło."
+      "wrongPassword": "Nieprawidłowe hasło.",
+      "pScreen": "Ekran",
+      "pScreenHint": "JPG 144 DPI, wyraźny na ekranach i lekki do udostępniania.",
+      "pPrint": "Druk",
+      "pPrintHint": "JPG 288 DPI w wysokiej jakości, zbliżony do rozdzielczości druku.",
+      "pThumbs": "Miniatury",
+      "pThumbsHint": "Małe podglądy każdej strony w 72 DPI."
     }
   },
   "pdf-watermark": {
@@ -762,7 +776,19 @@
       "tl": "U góry po lewej",
       "tr": "U góry po prawej",
       "unlock": "Odblokuj",
-      "wrongPassword": "Nieprawidłowe hasło."
+      "wrongPassword": "Nieprawidłowe hasło.",
+      "pConfidential": "Poufne",
+      "pConfidentialHint": "Czerwony napis POUFNE na środku każdej strony.",
+      "pDraft": "Wersja robocza",
+      "pDraftHint": "Szary napis WERSJA ROBOCZA na każdej stronie, gdy dokument jest niedokończony.",
+      "pCopy": "Kopia",
+      "pCopyHint": "Jasnoszary napis KOPIA powtórzony na każdej stronie.",
+      "pSample": "Próbka",
+      "pSampleHint": "Napis PRÓBKA powtórzony na każdej stronie, do podglądów udostępnianych przed zapłatą.",
+      "wConfidential": "POUFNE",
+      "wDraft": "WERSJA ROBOCZA",
+      "wCopy": "KOPIA",
+      "wSample": "PRÓBKA"
     }
   },
   "pdf-page-numbers": {
@@ -804,7 +830,17 @@
       "tokensHint": "Użyj {n} dla numeru, {total} dla liczby stron, a {roman} lub {letter} dla innych stylów.",
       "tr": "U góry po prawej",
       "unlock": "Odblokuj",
-      "wrongPassword": "Nieprawidłowe hasło."
+      "wrongPassword": "Nieprawidłowe hasło.",
+      "fmtPage": "Strona {n}",
+      "fmtPageOf": "Strona {n} z {total}",
+      "pReport": "Raport",
+      "pReportHint": "\"Strona 1 z 10\" wyśrodkowane na dole.",
+      "pSimple": "Prosty",
+      "pSimpleHint": "Tylko numer, wyśrodkowany na dole.",
+      "pBook": "Książka",
+      "pBookHint": "Numery w zewnętrznym rogu, lustrzanie na lewych i prawych stronach, do druku dwustronnego.",
+      "pRoman": "Część wstępna",
+      "pRomanHint": "Cyfry rzymskie (i, ii, iii) do przedmowy lub spisu treści."
     }
   },
   "pdf-header-footer": {
@@ -1051,7 +1087,30 @@
       "thisPage": "Ta strona się zmieniła",
       "unlock": "Odblokuj",
       "view": "Widok",
-      "wrongPassword": "To hasło jest nieprawidłowe."
+      "wrongPassword": "To hasło jest nieprawidłowe.",
+      "textMode": "Tekst",
+      "readingText": "Odczytywanie tekstu obu plików PDF... {p}",
+      "noText": "Żaden z plików PDF nie ma warstwy tekstowej (mogą to być skany), więc nie ma tekstu do porównania. Najpierw przepuść je przez OCR lub skorzystaj z widoków obrazu.",
+      "oneEmpty": "Jeden z plików PDF nie ma warstwy tekstowej, więc każde słowo jest oznaczone jako dodane lub usunięte.",
+      "wordsAdded": "Dodane słowa",
+      "wordsRemoved": "Usunięte słowa",
+      "pagesWithTextChanges": "Strony ze zmianami w tekście",
+      "similarity": "Takie same słowa",
+      "scope": "Porównaj",
+      "wholeDoc": "Cały dokument",
+      "perPage": "Strona po stronie",
+      "ignoreCase": "Ignoruj wielkość liter",
+      "summaryLine": "Dodane słowa: {added}, usunięte słowa: {removed}",
+      "removedWord": "usunięto",
+      "addedWord": "dodano",
+      "approximate": "Dużo zmian: najpierw dopasowano akapit po akapicie, więc niektóre przeniesienia mogą być pokazane jako usunięcie i dodanie.",
+      "foldUnchanged": "Zwiń niezmieniony tekst",
+      "showAll": "Pokaż cały tekst",
+      "folded": "Niezmienione słowa: {n}",
+      "noTextPage": "Brak tekstu na tej stronie w obu plikach PDF.",
+      "noChangesPage": "Brak zmian w tekście na tej stronie.",
+      "textReport": "Porównanie tekstu PDF ([-usunięto-] {+dodano+})",
+      "textNote": "Tekst jest odczytywany w kolejności czytania (od góry do dołu, od lewej do prawej) i porównywany słowo po słowie. Strony wielokolumnowe są odczytywane w poprzek kolumn, a układ, czcionki i obrazy nie są tu porównywane: do tego użyj widoków obrazu."
     }
   },
   "pdf-inspector": {

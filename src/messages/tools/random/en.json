@@ -2,6 +2,12 @@
   "spin-the-wheel": {
     "name": "Spin the Wheel",
     "desc": "Spin a colourful prize wheel to pick a random winner from your own list, with optional weights.",
+    "howto": [
+      "Type your entries, one per line. Add a weight such as Pizza *3 to give an entry a bigger slice.",
+      "Pick a colour theme, and choose whether to remove each winner after a spin.",
+      "Click the wheel, press Spin or press the space bar.",
+      "Read the winner and the history of earlier spins. Your list is kept in this browser."
+    ],
     "t": {
       "colors": "Colours",
       "bright": "Bright",
@@ -19,12 +25,32 @@
       "entriesHint": "One per line. Add a weight with *3 (for example: Pizza *3) to make an entry three times as likely.",
       "shuffle": "Shuffle order",
       "history": "History ({n})",
-      "fair": "The winner is picked with your browser's cryptographic random generator before the wheel starts turning, so the animation never changes the odds."
+      "fair": "The winner is picked with your browser's cryptographic random generator before the wheel starts turning, so the animation never changes the odds.",
+      "removeOne": "Remove {name}",
+      "spaceHint": "Click the wheel or press Space to spin. Your list is kept in this browser and in the page link.",
+      "pYesNo": "Yes or no",
+      "pYesNoHint": "Let the wheel make a quick decision.",
+      "pYesNoList": "Yes\nNo",
+      "pNumbersHint": "Pick a number from 1 to 10.",
+      "pFood": "What to eat",
+      "pFoodHint": "Settle dinner in one spin.",
+      "pTruthDare": "Truth or dare",
+      "pTruthDareHint": "A party game wheel.",
+      "pTruthDareList": "Truth\nDare",
+      "pDays": "Day of the week",
+      "pDaysHint": "Pick a day for a plan or a chore.",
+      "pDaysList": "Monday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday"
     }
   },
   "coin-flip": {
     "name": "Coin Flip",
     "desc": "Flip one coin or up to fifty at once, with a 3D animation, running tally and streaks.",
+    "howto": [
+      "Choose how many coins to flip, from 1 to 50, and the coin colour.",
+      "Rename heads and tails if you want, for example Yes and No.",
+      "Tap the coin, press Flip or press the space bar.",
+      "Read the result, the running tally and the longest streak. Reset tally starts a fresh count."
+    ],
     "t": {
       "coins": "Coins",
       "metal": "Coin",
@@ -37,7 +63,7 @@
       "tails": "Tails",
       "flipping": "Flipping...",
       "multiResult": "{h} {H}, {t} {T}",
-      "empty": "Press Flip or the space bar to toss.",
+      "empty": "Tap the coin, press Flip or the space bar.",
       "flip": "Flip",
       "flipN": "Flip {n} coins",
       "reset": "Reset tally",
@@ -46,7 +72,7 @@
       "longest": "Longest streak",
       "current": "Current: {n} x {face}",
       "history": "Last {n} results",
-      "fair": "Each result comes from your browser's cryptographic random generator, so every flip is a true 50/50."
+      "fair": "Each result comes from your browser's cryptographic random generator, so every flip is a true 50/50. Name the sides under More options (for example Pizza and Tacos): the page link keeps the names, so you can share the decision."
     }
   },
   "lottery-number-generator": {

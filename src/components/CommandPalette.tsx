@@ -41,6 +41,7 @@ const PAGES: [string, string, string][] = [
   ["privacy", "privacy", "privacy data storage offline"],
   ["contact", "contact", "contact feedback email"],
   ["sponsor", "becomeSponsor", "sponsor advertise"],
+  ["sitemap", "sitemap", "sitemap site map all tools list index every tool page directory"],
 ];
 
 const RECENT_KEY = "toolkit:recent";
@@ -519,7 +520,7 @@ export default function CommandPalette({ locale, ui }: { locale: Locale; ui: Mes
         aria-haspopup="dialog"
         aria-keyshortcuts="Meta+K Control+K /"
         aria-label={ui.cmdSearch}
-        className="flex h-9 items-center gap-2 rounded-lg border border-border bg-surface-card px-2.5 text-sm text-text-tertiary shadow-xs transition-colors hover:border-border-hover hover:text-text-secondary focus-visible:shadow-focus focus-visible:outline-none sm:w-56 lg:w-64"
+        className="flex h-9 items-center gap-2 rounded-xl border border-border bg-surface-card px-2.5 text-sm text-text-tertiary shadow-xs transition-colors hover:border-border-hover hover:text-text-secondary focus-visible:shadow-focus focus-visible:outline-none touch:h-11 max-sm:w-9 max-sm:justify-center max-sm:px-0 max-sm:touch:w-11 sm:w-56 lg:w-64"
       >
         <Search size={16} aria-hidden="true" />
         <span className="hidden flex-1 truncate text-start sm:inline">{ui.cmdSearch}</span>

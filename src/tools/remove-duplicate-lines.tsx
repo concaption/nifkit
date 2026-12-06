@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Check, Segmented, fmt, type ToolProps } from "./kit";
-import { Transform } from "./_text/Transform";
+import { TextTransform, Check, Segmented, fmt, type ToolProps } from "./kit";
 
 export default function RemoveDuplicateLines({ t, c }: ToolProps) {
   const [ci, setCi] = useState(false);
@@ -9,9 +8,9 @@ export default function RemoveDuplicateLines({ t, c }: ToolProps) {
   const [blank, setBlank] = useState(true);
   const [keep, setKeep] = useState<"first" | "last" | "unique">("first");
   return (
-    <Transform
+    <TextTransform
       c={c}
-      t={t}
+      openLabel={c.openFile}
       example={"apple\nbanana\nApple\ncherry\nbanana\n\ndate\ncherry\nelderberry\napple"}
       summary={(a, b) => fmt(t.summary, { n: (a.split(/\r?\n/).length - (b ? b.split(/\r?\n/).length : 0)).toLocaleString() })}
       outName="unique-lines.txt"

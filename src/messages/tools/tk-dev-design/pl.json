@@ -1,0 +1,57 @@
+{
+  "tailwind-shade-generator": {
+    "name": "Generator odcieni Tailwind",
+    "desc": "Zamień jeden kolor w pełną skalę odcieni Tailwind od 50 do 950, utworzoną w OKLCH, z kontrolą kontrastu i kodem dla Tailwind v3 i v4.",
+    "t": {
+      "color": "Twój kolor",
+      "eyedropper": "Wybierz kolor z ekranu",
+      "random": "Losowy kolor",
+      "name": "Nazwa koloru",
+      "pin": "Umieść mój kolor na poziomie",
+      "pinAuto": "Auto ({n})",
+      "hueShift": "Przesunięcie barwy ku krańcom",
+      "chroma": "Nasycenie",
+      "moreHint": "Przesunięcie barwy odchyla jasne odcienie w jedną stronę, a ciemne w drugą, tak jak w paletach Tailwind. Nasycenie skaluje każdy stopień poza Twoim.",
+      "invalid": "Wpisz kolor, np. #2563eb, rgb(37 99 235) lub oklch(55% 0.2 260).",
+      "summary": "Twój kolor znajduje się na poziomie {step}. Najbliższy kolor Tailwind: {family}. Kliknij odcień, aby skopiować jego kod hex.",
+      "scale": "Skala odcieni",
+      "copyStep": "Kopiuj odcień {step}, {hex}",
+      "onWhite": "Kontrast z białym tekstem",
+      "onBlack": "Kontrast z czarnym tekstem",
+      "contrastHint": "W i B to współczynniki kontrastu z białym i czarnym tekstem. Wartość 4,5 lub wyższa spełnia WCAG AA dla zwykłego tekstu.",
+      "clipped": "Niektóre odcienie były zbyt intensywne dla ekranów (sRGB), więc ich nasycenie zostało obniżone, aby się zmieściły.",
+      "preview": "Podgląd",
+      "sampleButton": "Zaczynamy",
+      "sampleSecondary": "Dowiedz się więcej",
+      "sampleBadge": "Nowość",
+      "sampleAlertTitle": "Uwaga.",
+      "sampleAlert": "Twoje zmiany zostały zapisane.",
+      "sampleDark": "Ciemna sekcja z",
+      "sampleLink": "linkiem"
+    }
+  },
+  "color-mixer": {
+    "name": "Mikser kolorów",
+    "desc": "Mieszaj dwa lub więcej kolorów w dowolnych proporcjach w OKLab, OKLCH lub sRGB, zobacz kroki pośrednie i skopiuj HEX, RGB, OKLCH lub CSS color-mix().",
+    "t": {
+      "space": "Mieszaj w",
+      "spaceHint": "OKLab daje najbardziej naturalne mieszanki. sRGB odpowiada starym narzędziom graficznym i w środku może wyglądać blado i brudno.",
+      "colorN": "Kolor {n}",
+      "eyedropper": "Wybierz kolor z ekranu",
+      "amount": "Ilość",
+      "amountOf": "Ilość koloru {n}",
+      "removeN": "Usuń kolor {n}",
+      "add": "Dodaj kolor",
+      "equal": "Równe części",
+      "result": "Kolor po zmieszaniu",
+      "cssHint": "Linia CSS daje ten sam kolor w nowoczesnych przeglądarkach dzięki color-mix().",
+      "allZero": "Ustaw ilość większą od zera dla co najmniej jednego koloru.",
+      "stepsTitle": "Kroki pośrednie",
+      "stepsHint": "Równomierny przejście przez Twoje kolory w podanej kolejności. Kliknij krok, aby go skopiować.",
+      "steps": "Kroki",
+      "copyAll": "Kopiuj wszystko",
+      "copyGradient": "Kopiuj gradient CSS",
+      "copyHex": "Kopiuj {hex}"
+    }
+  }
+}

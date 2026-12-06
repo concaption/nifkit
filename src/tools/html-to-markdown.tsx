@@ -1,8 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Select } from "@/components/ui/Select";
-import { MoreOptions, type ToolProps } from "./kit";
-import { Transform } from "./_text/Transform";
+import { TextTransform, MoreOptions, type ToolProps } from "./kit";
 import { htmlToMarkdown, type H2MOpts } from "./_text/htmlToMd";
 
 export default function HtmlToMarkdown({ t, c }: ToolProps) {
@@ -19,9 +18,9 @@ export default function HtmlToMarkdown({ t, c }: ToolProps) {
     (v: string) =>
       setO((p) => ({ ...p, [k]: v as H2MOpts[K] }));
   return (
-    <Transform
+    <TextTransform
       c={c}
-      t={t}
+      openLabel={c.openFile}
       inputLabel="HTML"
       outputLabel={t.markdown}
       outName="converted.md"

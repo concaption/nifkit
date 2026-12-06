@@ -556,8 +556,20 @@
       "make": "Criar GIF",
       "frames": "{n} quadros",
       "result": "GIF animado gerado",
-      "sample": "Testar com imagens de exemplo"
-    }
+      "sample": "Testar com imagens de exemplo",
+      "pChat": "Reação para chat",
+      "pChatHint": "320 px com menos cores, pequeno o bastante para enviar em qualquer chat.",
+      "pSlideshow": "Apresentação de slides",
+      "pSlideshowHint": "640 px, 1,5 segundo por imagem, cores completas.",
+      "pBoomerang": "Boomerang",
+      "pBoomerangHint": "Quadros rápidos que passam para a frente e depois voltam."
+    },
+    "howto": [
+      "Solte duas ou mais imagens na caixa ou clique em Testar imagens de exemplo. Use as setas para colocá-las em ordem.",
+      "Defina a largura, o ajuste, o fundo e o intervalo entre os quadros.",
+      "Escolha quantas vezes o GIF se repete, o número de cores e se ele deve ser reproduzido de ida e volta.",
+      "Clique em Criar GIF, confira a prévia e baixe o arquivo."
+    ]
   },
   "image-to-ico": {
     "name": "Imagem para ICO",
@@ -597,8 +609,30 @@
       "backgroundColor": "Novo fundo",
       "pickHint": "Clique na imagem para escolher a cor de fundo. A opção de áreas que tocam as bordas preserva cores semelhantes dentro do objeto.",
       "sample": "Testar com uma imagem de exemplo",
-      "compare": "Segure para comparar"
-    }
+      "compare": "Segure para comparar",
+      "resetAreas": "Desfazer cliques de área",
+      "photoHint": "Foto com fundo complexo?",
+      "photoLink": "Ou desfoque o fundo com Desfoque de Fundo em Retratos",
+      "method": "Método",
+      "modeColor": "Cor sólida (instantâneo)",
+      "modeAi": "IA (qualquer foto)",
+      "useAi": "Usar modo IA",
+      "aiDownloadRun": "Baixar modelo ({mb} MB) e remover o fundo",
+      "aiRun": "Remover fundo com IA",
+      "aiNoteGpu": "Usa o BiRefNet-lite (licença MIT) na sua placa de vídeo. O modelo é baixado uma única vez, cerca de {mb} MB, e depois fica no cache do navegador. Sua foto nunca é enviada.",
+      "aiNoteCpu": "Usa o BiRefNet-lite (licença MIT) no seu processador, pois este navegador não tem um WebGPU compatível. O modelo é baixado uma única vez, cerca de {mb} MB, e depois fica no cache do navegador. Uma foto pode levar de 20 a 60 segundos. Sua foto nunca é enviada.",
+      "aiDownloading": "Baixando o modelo (cerca de {mb} MB)… {p}%",
+      "aiWorking": "Identificando o objeto…",
+      "aiDone": "Pronto. Baixe um PNG transparente ou ative uma nova cor de fundo.",
+      "aiFailed": "Não foi possível executar o modelo de IA neste navegador (pode ter faltado memória). Tente uma imagem menor ou use Cor sólida.",
+      "aiTryCpu": "Tentar no processador ({mb} MB)"
+    },
+    "howto": [
+      "Solte uma imagem na caixa ou clique em Testar uma imagem de exemplo.",
+      "Para um fundo liso ou branco, mantenha Cor sólida e clique no fundo para escolher a cor a ser removida. Depois, ajuste a tolerância.",
+      "Para uma foto com fundo complexo, escolha IA (qualquer foto). O modelo é baixado uma única vez, mostra o tamanho antes e roda no seu dispositivo.",
+      "Se quiser, preencha o fundo com uma nova cor e baixe um PNG transparente ou copie o resultado."
+    ]
   },
   "remove-white-background": {
     "name": "Remover fundo branco",
@@ -673,7 +707,13 @@
       "outlineColor": "Cor do contorno",
       "uppercase": "Maiúsculas",
       "sample": "Testar com uma imagem de exemplo"
-    }
+    },
+    "howto": [
+      "Solte uma imagem na caixa ou clique em Testar uma imagem de exemplo.",
+      "Digite o texto de cima e o texto de baixo.",
+      "Ajuste a fonte, o tamanho do texto, as cores, o contorno e a margem até ficar bom.",
+      "Baixe o meme ou copie a imagem para colar em um chat."
+    ]
   },
   "add-caption": {
     "name": "Adicionar legenda à imagem",

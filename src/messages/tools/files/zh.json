@@ -114,7 +114,8 @@
       "cat_text": "文本",
       "cat_data": "数据",
       "cat_other": "其他",
-      "trySample": "试用示例文件"
+      "trySample": "试用示例文件",
+      "archiveSummary_one": "{n} 个文件，解压后 {size}"
     }
   },
   "file-type-detector": {
@@ -217,7 +218,9 @@
       "readFailed": "无法读取 {name}。",
       "selectAll": "全选",
       "listTruncated": "仅显示前 {n} 个文件。可用搜索查找其他文件；全部解压仍会包含所有文件。",
-      "trySample": "试用示例文件"
+      "trySample": "试用示例文件",
+      "downloadFiles_one": "下载 {n} 个文件（{size}）",
+      "extracted_one": "已解压 {n} 个文件。"
     }
   },
   "zip-create": {
@@ -347,7 +350,8 @@
       "scriptHint": "想直接重命名原文件？请在你添加文件的文件夹中运行此脚本（如果拖入的是文件夹，则在包含它的文件夹中运行）。不会覆盖已有文件。",
       "script": "脚本",
       "mapping": "新旧名称对照",
-      "trySample": "试用示例文件"
+      "trySample": "试用示例文件",
+      "summary_one": "{n} 个文件，已重命名 {changed} 个"
     }
   },
   "duplicate-files": {
@@ -449,7 +453,8 @@
       "colPath": "路径",
       "colBytes": "大小（字节）",
       "colModified": "修改时间",
-      "trySample": "试用示例文件"
+      "trySample": "试用示例文件",
+      "nFiles_one": "{n} 个文件"
     }
   },
   "folder-inspector": {

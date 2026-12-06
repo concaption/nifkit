@@ -207,7 +207,7 @@ export default function MaaserCalculator({ t, c }: ToolProps) {
         <RabbiNote>{s.basis === "net" ? t.rabbiNet : t.rabbiGross}</RabbiNote>
       </div>
 
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.rate}>
           <Select
             label={t.rate}

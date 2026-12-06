@@ -345,7 +345,15 @@
       "strongHint": "Kleinere Bilder in geringerer Qualität.",
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist falsch.",
-      "imagesOptimizedN": "{n} von {total} Bildern neu komprimiert"
+      "imagesOptimizedN": "{n} von {total} Bildern neu komprimiert",
+      "pEmail": "E-Mail",
+      "pEmailHint": "Starke Komprimierung, klein genug für den Anhang.",
+      "pScreen": "Bildschirm",
+      "pScreenHint": "Ausgewogene Größe, weiterhin scharf zum Lesen am Bildschirm.",
+      "pPrint": "Druck",
+      "pPrintHint": "Leichte Komprimierung, die Bilder für den Druck in guter Qualität erhält.",
+      "pSmallest": "Kleinste",
+      "pSmallestHint": "Wandelt Seiten in Graustufenbilder um, für die kleinstmögliche Datei. Text lässt sich nicht mehr markieren."
     }
   },
   "pdf-organizer": {
@@ -723,7 +731,13 @@
       "password": "Passwort",
       "quality": "Auflösung",
       "unlock": "Entsperren",
-      "wrongPassword": "Das Passwort ist falsch."
+      "wrongPassword": "Das Passwort ist falsch.",
+      "pScreen": "Bildschirm",
+      "pScreenHint": "JPG mit 144 DPI, klar am Bildschirm und leicht zu teilen.",
+      "pPrint": "Druck",
+      "pPrintHint": "JPG mit 288 DPI in hoher Qualität, nahe an der Druckauflösung.",
+      "pThumbs": "Miniaturansichten",
+      "pThumbsHint": "Kleine Vorschauen jeder Seite mit 72 DPI."
     }
   },
   "pdf-watermark": {
@@ -762,7 +776,19 @@
       "tl": "Oben links",
       "tr": "Oben rechts",
       "unlock": "Entsperren",
-      "wrongPassword": "Das Passwort ist falsch."
+      "wrongPassword": "Das Passwort ist falsch.",
+      "pConfidential": "Vertraulich",
+      "pConfidentialHint": "Ein rotes VERTRAULICH quer über der Mitte jeder Seite.",
+      "pDraft": "Entwurf",
+      "pDraftHint": "Ein graues ENTWURF quer über jeder Seite, solange ein Dokument unfertig ist.",
+      "pCopy": "Kopie",
+      "pCopyHint": "Hellgraues KOPIE, gekachelt über jeder Seite.",
+      "pSample": "Muster",
+      "pSampleHint": "MUSTER, gekachelt über jeder Seite, für Vorschauen, die Sie vor der Zahlung teilen.",
+      "wConfidential": "VERTRAULICH",
+      "wDraft": "ENTWURF",
+      "wCopy": "KOPIE",
+      "wSample": "MUSTER"
     }
   },
   "pdf-page-numbers": {
@@ -804,7 +830,17 @@
       "tokensHint": "Nutze {n} für die Zahl, {total} für die Seitenanzahl, {roman} oder {letter} für andere Stile.",
       "tr": "Oben rechts",
       "unlock": "Entsperren",
-      "wrongPassword": "Das Passwort ist falsch."
+      "wrongPassword": "Das Passwort ist falsch.",
+      "fmtPage": "Seite {n}",
+      "fmtPageOf": "Seite {n} von {total}",
+      "pReport": "Bericht",
+      "pReportHint": "„Seite 1 von 10“ zentriert am unteren Rand.",
+      "pSimple": "Einfach",
+      "pSimpleHint": "Nur die Zahl, zentriert am unteren Rand.",
+      "pBook": "Buch",
+      "pBookHint": "Zahlen an der äußeren Ecke, auf linken und rechten Seiten gespiegelt, für beidseitigen Druck.",
+      "pRoman": "Vorspann",
+      "pRomanHint": "Römische Ziffern (i, ii, iii) für ein Vorwort oder Inhaltsseiten."
     }
   },
   "pdf-header-footer": {
@@ -1051,7 +1087,30 @@
       "thisPage": "Diese Seite wurde geändert",
       "unlock": "Entsperren",
       "view": "Ansicht",
-      "wrongPassword": "Das Passwort ist nicht korrekt."
+      "wrongPassword": "Das Passwort ist nicht korrekt.",
+      "textMode": "Text",
+      "readingText": "Der Text beider PDFs wird gelesen... {p}",
+      "noText": "Keines der PDFs hat eine Textebene (möglicherweise sind es gescannte Bilder), daher gibt es keinen Text zum Vergleichen. Führen Sie sie zuerst durch die OCR oder nutzen Sie die Bildansichten.",
+      "oneEmpty": "Eines der PDFs hat keine Textebene, daher werden alle Wörter als hinzugefügt oder entfernt angezeigt.",
+      "wordsAdded": "Hinzugefügte Wörter",
+      "wordsRemoved": "Entfernte Wörter",
+      "pagesWithTextChanges": "Seiten mit Textänderungen",
+      "similarity": "Gleiche Wörter",
+      "scope": "Vergleichen",
+      "wholeDoc": "Gesamtes Dokument",
+      "perPage": "Seite für Seite",
+      "ignoreCase": "Groß- und Kleinschreibung ignorieren",
+      "summaryLine": "{added} Wörter hinzugefügt, {removed} Wörter entfernt",
+      "removedWord": "entfernt",
+      "addedWord": "hinzugefügt",
+      "approximate": "Viele Änderungen: Es wurde zuerst absatzweise abgeglichen, daher werden einige Verschiebungen möglicherweise als Entfernen und Hinzufügen angezeigt.",
+      "foldUnchanged": "Unveränderten Text einklappen",
+      "showAll": "Gesamten Text anzeigen",
+      "folded": "{n} unveränderte Wörter",
+      "noTextPage": "Auf dieser Seite gibt es in keinem der PDFs Text.",
+      "noChangesPage": "Keine Textänderungen auf dieser Seite.",
+      "textReport": "PDF-Textvergleich ([-entfernt-] {+hinzugefügt+})",
+      "textNote": "Der Text wird in Leserichtung (von oben nach unten, von links nach rechts) gelesen und Wort für Wort verglichen. Mehrspaltige Seiten werden spaltenübergreifend gelesen, und Layout, Schriftarten und Bilder werden hier nicht verglichen: Nutzen Sie dafür die Bildansichten."
     }
   },
   "pdf-inspector": {

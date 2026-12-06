@@ -77,7 +77,14 @@
       "ex_from": "北风工作室\n港湾街 12 号\n上海市浦东新区\nhello@northwind.example",
       "ex_to": "蓝峰有限公司\n收件人：王莎\n市场路 48 号\n杭州市西湖区",
       "ex_items": "网站改版\n内容撰写（每页）\n主机托管，12 个月",
-      "lineN": "第 {n} 行"
+      "lineN": "第 {n} 行",
+      "dir": "方向",
+      "dirAuto": "自动",
+      "dirLtr": "从左到右",
+      "dirRtl": "从右到左",
+      "fontNote": "此语言的 PDF 需要额外的字体。下载 PDF 时会获取一次字体（{size}），并保存在此浏览器中。",
+      "fontLoading": "正在下载此语言的字体（{size}），仅首次需要……",
+      "pdfShaping": "无法下载文字排版组件（是否已离线？），因此印地语或阿拉伯语等文字的字母在此 PDF 中可能无法正确连写。请使用“打印”并选择“另存为 PDF”，或联网后重试。"
     }
   },
   "receipt-generator": {
@@ -158,7 +165,14 @@
       "ex_from": "北风工作室\n港湾街 12 号\n上海市浦东新区\nhello@northwind.example",
       "ex_to": "蓝峰有限公司\n收件人：王莎\n市场路 48 号\n杭州市西湖区",
       "ex_items": "咖啡豆，1 公斤\n意式磨豆机\n滤纸，100 张装",
-      "lineN": "第 {n} 行"
+      "lineN": "第 {n} 行",
+      "dir": "方向",
+      "dirAuto": "自动",
+      "dirLtr": "从左到右",
+      "dirRtl": "从右到左",
+      "fontNote": "此语言的 PDF 需要额外的字体。下载 PDF 时会获取一次字体（{size}），并保存在此浏览器中。",
+      "fontLoading": "正在下载此语言的字体（{size}），仅首次需要……",
+      "pdfShaping": "无法下载文字排版组件（是否已离线？），因此印地语或阿拉伯语等文字的字母在此 PDF 中可能无法正确连写。请使用“打印”并选择“另存为 PDF”，或联网后重试。"
     }
   },
   "quote-generator": {
@@ -240,7 +254,14 @@
       "ex_from": "北风工作室\n港湾街 12 号\n上海市浦东新区\nhello@northwind.example",
       "ex_to": "蓝峰有限公司\n收件人：王莎\n市场路 48 号\n杭州市西湖区",
       "ex_items": "移动应用设计\n开发（小时）\n应用商店上架",
-      "lineN": "第 {n} 行"
+      "lineN": "第 {n} 行",
+      "dir": "方向",
+      "dirAuto": "自动",
+      "dirLtr": "从左到右",
+      "dirRtl": "从右到左",
+      "fontNote": "此语言的 PDF 需要额外的字体。下载 PDF 时会获取一次字体（{size}），并保存在此浏览器中。",
+      "fontLoading": "正在下载此语言的字体（{size}），仅首次需要……",
+      "pdfShaping": "无法下载文字排版组件（是否已离线？），因此印地语或阿拉伯语等文字的字母在此 PDF 中可能无法正确连写。请使用“打印”并选择“另存为 PDF”，或联网后重试。"
     }
   },
   "bill-generator": {
@@ -319,7 +340,14 @@
       "ex_from": "北风工作室\n港湾街 12 号\n上海市浦东新区\nhello@northwind.example",
       "ex_to": "蓝峰有限公司\n收件人：王莎\n市场路 48 号\n杭州市西湖区",
       "ex_items": "玛格丽特披萨\n餐饮拼盘\n软饮料",
-      "lineN": "第 {n} 行"
+      "lineN": "第 {n} 行",
+      "dir": "方向",
+      "dirAuto": "自动",
+      "dirLtr": "从左到右",
+      "dirRtl": "从右到左",
+      "fontNote": "此语言的 PDF 需要额外的字体。下载 PDF 时会获取一次字体（{size}），并保存在此浏览器中。",
+      "fontLoading": "正在下载此语言的字体（{size}），仅首次需要……",
+      "pdfShaping": "无法下载文字排版组件（是否已离线？），因此印地语或阿拉伯语等文字的字母在此 PDF 中可能无法正确连写。请使用“打印”并选择“另存为 PDF”，或联网后重试。"
     }
   },
   "expense-report": {
@@ -406,7 +434,14 @@
       "ex_from": "王莎\n市场经理\nsara@bluepeak.example",
       "ex_to": "蓝峰有限公司\n财务部",
       "ex_items": "往返火车票\n酒店，1 晚\n客户午餐",
-      "lineN": "第 {n} 行"
+      "lineN": "第 {n} 行",
+      "dir": "方向",
+      "dirAuto": "自动",
+      "dirLtr": "从左到右",
+      "dirRtl": "从右到左",
+      "fontNote": "此语言的 PDF 需要额外的字体。下载 PDF 时会获取一次字体（{size}），并保存在此浏览器中。",
+      "fontLoading": "正在下载此语言的字体（{size}），仅首次需要……",
+      "pdfShaping": "无法下载文字排版组件（是否已离线？），因此印地语或阿拉伯语等文字的字母在此 PDF 中可能无法正确连写。请使用“打印”并选择“另存为 PDF”，或联网后重试。"
     }
   },
   "packing-slip": {
@@ -491,7 +526,14 @@
       "ex_to": "蓝峰有限公司\n收件人：王莎\n市场路 48 号\n杭州市西湖区",
       "ex_items": "白色陶瓷杯\n杯垫套装\n礼品盒",
       "ex_ship": "蓝峰有限公司 - 仓库\n码头巷 7 号\n宁波市北仑区",
-      "lineN": "第 {n} 行"
+      "lineN": "第 {n} 行",
+      "dir": "方向",
+      "dirAuto": "自动",
+      "dirLtr": "从左到右",
+      "dirRtl": "从右到左",
+      "fontNote": "此语言的 PDF 需要额外的字体。下载 PDF 时会获取一次字体（{size}），并保存在此浏览器中。",
+      "fontLoading": "正在下载此语言的字体（{size}），仅首次需要……",
+      "pdfShaping": "无法下载文字排版组件（是否已离线？），因此印地语或阿拉伯语等文字的字母在此 PDF 中可能无法正确连写。请使用“打印”并选择“另存为 PDF”，或联网后重试。"
     }
   },
   "purchase-order": {
@@ -576,7 +618,14 @@
       "ex_to": "蓝峰有限公司\n收件人：王莎\n市场路 48 号\n杭州市西湖区",
       "ex_items": "办公椅\n打印纸，整箱\n台灯",
       "ex_ship": "蓝峰有限公司 - 仓库\n码头巷 7 号\n宁波市北仑区",
-      "lineN": "第 {n} 行"
+      "lineN": "第 {n} 行",
+      "dir": "方向",
+      "dirAuto": "自动",
+      "dirLtr": "从左到右",
+      "dirRtl": "从右到左",
+      "fontNote": "此语言的 PDF 需要额外的字体。下载 PDF 时会获取一次字体（{size}），并保存在此浏览器中。",
+      "fontLoading": "正在下载此语言的字体（{size}），仅首次需要……",
+      "pdfShaping": "无法下载文字排版组件（是否已离线？），因此印地语或阿拉伯语等文字的字母在此 PDF 中可能无法正确连写。请使用“打印”并选择“另存为 PDF”，或联网后重试。"
     }
   },
   "proforma-invoice": {
@@ -663,7 +712,14 @@
       "ex_to": "蓝峰有限公司\n收件人：王莎\n市场路 48 号\n杭州市西湖区",
       "ex_items": "棉质 T 恤，M 码\n帆布手提袋\n羊毛围巾",
       "ex_ship": "蓝峰有限公司 - 仓库\n码头巷 7 号\n宁波市北仑区",
-      "lineN": "第 {n} 行"
+      "lineN": "第 {n} 行",
+      "dir": "方向",
+      "dirAuto": "自动",
+      "dirLtr": "从左到右",
+      "dirRtl": "从右到左",
+      "fontNote": "此语言的 PDF 需要额外的字体。下载 PDF 时会获取一次字体（{size}），并保存在此浏览器中。",
+      "fontLoading": "正在下载此语言的字体（{size}），仅首次需要……",
+      "pdfShaping": "无法下载文字排版组件（是否已离线？），因此印地语或阿拉伯语等文字的字母在此 PDF 中可能无法正确连写。请使用“打印”并选择“另存为 PDF”，或联网后重试。"
     }
   },
   "credit-note": {
@@ -745,7 +801,14 @@
       "ex_from": "北风工作室\n港湾街 12 号\n上海市浦东新区\nhello@northwind.example",
       "ex_to": "蓝峰有限公司\n收件人：王莎\n市场路 48 号\n杭州市西湖区",
       "ex_items": "主机托管退款，12 个月\n未使用的内容页\n延迟交付折扣",
-      "lineN": "第 {n} 行"
+      "lineN": "第 {n} 行",
+      "dir": "方向",
+      "dirAuto": "自动",
+      "dirLtr": "从左到右",
+      "dirRtl": "从右到左",
+      "fontNote": "此语言的 PDF 需要额外的字体。下载 PDF 时会获取一次字体（{size}），并保存在此浏览器中。",
+      "fontLoading": "正在下载此语言的字体（{size}），仅首次需要……",
+      "pdfShaping": "无法下载文字排版组件（是否已离线？），因此印地语或阿拉伯语等文字的字母在此 PDF 中可能无法正确连写。请使用“打印”并选择“另存为 PDF”，或联网后重试。"
     }
   },
   "invoice-hours": {
@@ -828,7 +891,14 @@
       "ex_from": "北风工作室\n港湾街 12 号\n上海市浦东新区\nhello@northwind.example",
       "ex_to": "蓝峰有限公司\n收件人：王莎\n市场路 48 号\n杭州市西湖区",
       "ex_items": "需求研讨会\n后端开发\n代码审查与部署",
-      "lineN": "第 {n} 行"
+      "lineN": "第 {n} 行",
+      "dir": "方向",
+      "dirAuto": "自动",
+      "dirLtr": "从左到右",
+      "dirRtl": "从右到左",
+      "fontNote": "此语言的 PDF 需要额外的字体。下载 PDF 时会获取一次字体（{size}），并保存在此浏览器中。",
+      "fontLoading": "正在下载此语言的字体（{size}），仅首次需要……",
+      "pdfShaping": "无法下载文字排版组件（是否已离线？），因此印地语或阿拉伯语等文字的字母在此 PDF 中可能无法正确连写。请使用“打印”并选择“另存为 PDF”，或联网后重试。"
     }
   },
   "amount-in-words": {
@@ -901,8 +971,24 @@
       "errCheck": "最后一位应为 {d}。请检查号码，或省略校验位。",
       "bulk": "批量条形码",
       "bulkHint": "每行一个值。将下载包含 SVG 文件的 zip 压缩包。",
-      "bulkCount": "{ok} 个就绪，{bad} 个有错误"
-    }
+      "bulkCount": "{ok} 个就绪，{bad} 个有错误",
+      "pRetail": "零售商品",
+      "pRetailHint": "EAN-13,全球商店所售商品上使用的条形码。",
+      "pUs": "美国和加拿大零售",
+      "pUsHint": "UPC-A,北美使用的 12 位商品代码。",
+      "pShipping": "快递面单",
+      "pShippingHint": "Code 128,适用于运单号、SKU 以及任意字母或数字。",
+      "pInventory": "库存标签",
+      "pInventoryHint": "Code 39,适用于资产标签、工牌和较旧的扫描设备。",
+      "pSmall": "小件包装",
+      "pSmallHint": "EAN-8,适用于太小而无法使用 EAN-13 的商品的短码。"
+    },
+    "howto": [
+      "选择条形码类型:Code 128、EAN-13、UPC-A、EAN-8 或 Code 39。",
+      "输入内容。EAN 和 UPC 会自动添加校验位。",
+      "设置条宽、高度、颜色,以及是否在条形码下方显示文字。",
+      "将条形码下载为 SVG 或 PNG。如需生成多个条形码,请打开“批量条形码”并下载 zip 压缩包。"
+    ]
   },
   "break-even-calculator": {
     "name": "盈亏平衡计算器",
@@ -932,7 +1018,28 @@
       "revenue": "收入",
       "totalCost": "总成本",
       "bePoint": "盈亏平衡点",
-      "chartNote": "横轴为销量。收入线与成本线交叉之后开始盈利。"
+      "chartNote": "横轴为销量。收入线与成本线交叉之后开始盈利。",
+      "kind": "业务类型",
+      "kindUnits": "产品(件数)",
+      "kindSubs": "订阅(客户数)",
+      "subFixed": "每月固定成本",
+      "subFixedHint": "工资、房租、工具:不随客户增加而增长的成本。",
+      "subPrice": "每位客户每月价格",
+      "subPriceHint": "即你的 ARPU。",
+      "subVariable": "每位客户每月成本",
+      "subVariableHint": "每位客户的服务器托管、客服和支付手续费。",
+      "subNow": "当前客户数",
+      "subAdds": "每月净新增客户",
+      "subAddsHint": "新增客户减去流失客户。",
+      "subNeed": "盈亏平衡所需客户数",
+      "subNeedSub": "{mrr} MRR,每位客户每月利润 {m}",
+      "subGap": "仍需客户数",
+      "subThere": "已达到",
+      "subMonths": "达到盈亏平衡所需月数",
+      "subMonthsHint": "按当前净增长速度计算。",
+      "subProfit": "当前月利润",
+      "subProfitHint": "当前客户数 x 利润 - 固定成本。",
+      "subNote": "随业务增长而增加的固定成本(如新员工)会改变盈亏平衡点,请每季度重新核算。"
     }
   },
   "commission-calculator": {
@@ -1134,8 +1241,23 @@
       "schedule": "还款计划表",
       "yearly": "按年",
       "monthlyView": "按月",
-      "enterValues": "请输入高于首付的房价、利率，以及不超过 50 年的贷款期限。"
-    }
+      "enterValues": "请输入高于首付的房价、利率，以及不超过 50 年的贷款期限。",
+      "costsTitle": "税费、保险及其他费用",
+      "pConv30": "30 年期,首付 20%",
+      "pConv30Hint": "常见的传统贷款:首付 20% 无需 PMI。",
+      "pConv15": "15 年期",
+      "pConv15Hint": "月供更高,但整个贷款期间的利息少得多。",
+      "pFha": "FHA,首付 3.5%",
+      "pFhaHint": "低首付贷款,需每年缴纳抵押贷款保险(约 0.55%)。",
+      "pVa": "VA,首付 0%",
+      "pVaHint": "符合条件的退伍军人无需首付,也无需每月缴纳抵押贷款保险。"
+    },
+    "howto": [
+      "输入房价、首付(金额或百分比)、利率和贷款期限。",
+      "添加房产税、房屋保险、HOA 费用和 PMI,查看完整的每月还款额。",
+      "查看每月还款额、总利息、还清日期和房屋总成本。",
+      "试试每月额外还款,看看能节省多少利息,并可按年或按月打开还款计划表。"
+    ]
   },
   "profit-margin": {
     "name": "利润率计算器",
@@ -1159,7 +1281,18 @@
       "totalProfit": "总利润",
       "loss": "成本高于售价，这笔销售会亏损。",
       "enterValues": "输入数字即可查看结果。",
-      "priceTable": "各利润率所需售价"
+      "priceTable": "各利润率所需售价",
+      "modeGross": "毛利润",
+      "revenue": "收入",
+      "revenueHint": "该期间的总销售额。",
+      "cogs": "销货成本",
+      "cogsHint": "所售商品的直接成本:材料、生产,SaaS 的托管费用等。",
+      "opex": "运营费用",
+      "opexHint": "选填:工资、房租、营销。",
+      "grossProfit": "毛利润",
+      "cogsShare": "销货成本占收入比例",
+      "operatingProfit": "营业利润",
+      "operatingMargin": "营业利润率"
     }
   },
   "revenue-calculator": {
@@ -1275,7 +1408,13 @@
       "note": "月薪和半月薪为年度总额平均分摊。周薪按一个工作周计算。",
       "enterValues": "请输入薪资、每天小时数（最多 24）和每周天数（最多 7）。",
       "table": "各周期薪资"
-    }
+    },
+    "howto": [
+      "输入你的薪酬,并选择计薪周期:小时、天、周、月或年。",
+      "设置每天工作小时数、每周工作天数以及无薪休假周数。",
+      "查看你的年薪和时薪,以及表格中其他各周期的薪酬。",
+      "添加税率和扣除比例,查看税后收入的估算。"
+    ]
   },
   "signature-extractor": {
     "name": "签名提取器",

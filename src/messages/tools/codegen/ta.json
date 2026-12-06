@@ -1,0 +1,519 @@
+{
+  "json-to-zod": {
+    "name": "JSON to Zod Schema",
+    "desc": "மாதிரி JSON-இலிருந்து உள்ளமைந்த ஆப்ஜெக்ட்கள், விருப்பப் புலங்கள் மற்றும் சரம் வடிவங்களுடன் Zod சரிபார்ப்பு ஸ்கீமாவை உருவாக்குங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "rootName": "ரூட் பெயர்",
+      "invalidJson": "இது சரியான JSON அல்ல: {detail}",
+      "allRequired": "எல்லா புலங்களையும் கட்டாயமாகக் கருது",
+      "suffix": "ஸ்கீமா பெயர் பின்னொட்டு",
+      "version": "Zod பதிப்பு",
+      "types": "ஊகிக்கப்பட்ட வகைகளை ஏற்றுமதி செய்",
+      "formats": "வடிவங்களைக் கண்டறி (email, URL, date, UUID)",
+      "strict": "கண்டிப்பான ஆப்ஜெக்ட்கள் (தெரியாத விசைகளை நிராகரி)",
+      "nullish": "விடுபட்ட அல்லது null-க்கு .nullish() பயன்படுத்து"
+    }
+  },
+  "json-to-java": {
+    "name": "JSON to Java Classes",
+    "desc": "மாதிரி JSON-ஐ Jackson அல்லது Gson குறிப்புகளுடன் Java POJO, Lombok வகுப்புகள் அல்லது records ஆக மாற்றுங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "rootName": "ரூட் பெயர்",
+      "invalidJson": "இது சரியான JSON அல்ல: {detail}",
+      "allRequired": "எல்லா புலங்களையும் கட்டாயமாகக் கருது",
+      "pkg": "தொகுப்பு",
+      "style": "வகுப்பு பாணி",
+      "stylePlain": "Getters மற்றும் setters",
+      "annotations": "குறிப்புகள்",
+      "none": "எதுவுமில்லை",
+      "nested": "உள்ளமைந்த static வகுப்புகள் (ஒரே கோப்பு)",
+      "primitives": "primitives பயன்படுத்து (int, boolean)",
+      "dates": "தேதி சரங்களுக்கு java.time பயன்படுத்து"
+    }
+  },
+  "json-to-python": {
+    "name": "JSON to Python Classes",
+    "desc": "மாதிரி JSON-இலிருந்து உங்கள் Python பதிப்புக்கான type hints உடன் Python dataclasses அல்லது TypedDicts உருவாக்குங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "rootName": "ரூட் பெயர்",
+      "invalidJson": "இது சரியான JSON அல்ல: {detail}",
+      "allRequired": "எல்லா புலங்களையும் கட்டாயமாகக் கருது",
+      "style": "பாணி",
+      "version": "Python பதிப்பு",
+      "fromDict": "from_dict மற்றும் to_dict சேர்",
+      "dates": "தேதி சரங்களுக்கு datetime பயன்படுத்து",
+      "frozen": "Frozen (மாற்ற முடியாதது)",
+      "slots": "slots பயன்படுத்து"
+    }
+  },
+  "json-to-pydantic": {
+    "name": "JSON to Pydantic Models",
+    "desc": "மாதிரி JSON-இலிருந்து புல மாற்றுப்பெயர்கள், விருப்பப் புலங்கள் மற்றும் உள்ளமைந்த மாடல்களுடன் Pydantic v2 மாடல்களை உருவாக்குங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "rootName": "ரூட் பெயர்",
+      "invalidJson": "இது சரியான JSON அல்ல: {detail}",
+      "allRequired": "எல்லா புலங்களையும் கட்டாயமாகக் கருது",
+      "version": "Python பதிப்பு",
+      "dates": "தேதி சரங்களுக்கு datetime பயன்படுத்து",
+      "emailStr": "மின்னஞ்சல்களுக்கு EmailStr பயன்படுத்து",
+      "optionalDefault": "விருப்பப் புலங்களின் இயல்புநிலையை None ஆக்கு",
+      "frozen": "Frozen மாடல்கள்",
+      "forbidExtra": "கூடுதல் புலங்களைத் தடு"
+    }
+  },
+  "json-to-go": {
+    "name": "JSON to Go Struct",
+    "desc": "மாதிரி JSON-ஐ json tags, omitempty மற்றும் சரியான Go பெயரிடலுடன் Go structs ஆக மாற்றுங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "rootName": "ரூட் பெயர்",
+      "invalidJson": "இது சரியான JSON அல்ல: {detail}",
+      "allRequired": "எல்லா புலங்களையும் கட்டாயமாகக் கருது",
+      "pkg": "தொகுப்பு",
+      "omitempty": "விருப்பப் புலங்களுக்கு omitempty சேர்",
+      "pointers": "விருப்பப் புலங்களுக்கு pointers",
+      "inline": "உள்ளமைந்த structs-ஐ inline ஆக்கு",
+      "time": "தேதி சரங்களுக்கு time.Time பயன்படுத்து",
+      "anyKeyword": "interface{} க்கு பதிலாக any பயன்படுத்து",
+      "int64": "முழு எண்களுக்கு int64 பயன்படுத்து"
+    }
+  },
+  "json-to-csharp": {
+    "name": "JSON to C# Classes",
+    "desc": "மாதிரி JSON-இலிருந்து System.Text.Json அல்லது Newtonsoft attributes உடன் C# வகுப்புகள் அல்லது records உருவாக்குங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "rootName": "ரூட் பெயர்",
+      "invalidJson": "இது சரியான JSON அல்ல: {detail}",
+      "allRequired": "எல்லா புலங்களையும் கட்டாயமாகக் கருது",
+      "namespace": "Namespace",
+      "kind": "வகை",
+      "serializer": "Serializer",
+      "none": "எதுவுமில்லை",
+      "attrAlways": "பெயர் attributes-ஐ எப்போதும் சேர்",
+      "nullable": "Nullable reference types",
+      "required": "கட்டாய உறுப்பினர்களைக் குறி",
+      "init": "Init-only setters",
+      "dates": "தேதி சரங்களுக்கு DateTime பயன்படுத்து"
+    }
+  },
+  "json-to-kotlin": {
+    "name": "JSON to Kotlin Data Classes",
+    "desc": "மாதிரி JSON-இலிருந்து kotlinx.serialization, Moshi, Gson அல்லது Jackson-க்கான Kotlin data classes உருவாக்குங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "rootName": "ரூட் பெயர்",
+      "invalidJson": "இது சரியான JSON அல்ல: {detail}",
+      "allRequired": "எல்லா புலங்களையும் கட்டாயமாகக் கருது",
+      "pkg": "தொகுப்பு",
+      "lib": "நூலகம்",
+      "none": "எதுவுமில்லை",
+      "mutable": "மாற்றக்கூடிய properties (var)",
+      "defaults": "விருப்பப் புலங்களுக்கு இயல்புநிலை மதிப்புகள்",
+      "annotateAll": "ஒவ்வொரு property-க்கும் annotation சேர்"
+    }
+  },
+  "json-to-swift": {
+    "name": "JSON to Swift Codable",
+    "desc": "மாதிரி JSON-இலிருந்து பெயர்கள் வேறுபடும் இடங்களில் மட்டும் CodingKeys உடன் Swift Codable structs உருவாக்குங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "rootName": "ரூட் பெயர்",
+      "invalidJson": "இது சரியான JSON அல்ல: {detail}",
+      "allRequired": "எல்லா புலங்களையும் கட்டாயமாகக் கருது",
+      "protocol": "Protocol",
+      "mutable": "மாற்றக்கூடிய properties (var)",
+      "alwaysKeys": "CodingKeys-ஐ எப்போதும் எழுது",
+      "types": "Date மற்றும் URL வகைகளைப் பயன்படுத்து",
+      "hashable": "Hashable",
+      "pub": "Public வகைகள்"
+    }
+  },
+  "json-to-rust": {
+    "name": "JSON to Rust Structs",
+    "desc": "மாதிரி JSON-இலிருந்து Option புலங்கள் மற்றும் பெயர்மாற்றங்களுடன் serde derives கொண்ட Rust structs உருவாக்குங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "rootName": "ரூட் பெயர்",
+      "invalidJson": "இது சரியான JSON அல்ல: {detail}",
+      "allRequired": "எல்லா புலங்களையும் கட்டாயமாகக் கருது",
+      "pub": "Public புலங்கள்",
+      "skipNone": "serialize செய்யும்போது None-ஐத் தவிர்",
+      "renameAll": "முடிந்தால் rename_all பயன்படுத்து",
+      "chrono": "தேதி சரங்களுக்கு chrono பயன்படுத்து",
+      "i32": "சிறிய முழு எண்களுக்கு i32 பயன்படுத்து"
+    }
+  },
+  "json-to-dart": {
+    "name": "JSON to Dart Classes",
+    "desc": "மாதிரி JSON-இலிருந்து fromJson மற்றும் toJson அல்லது json_serializable உடன் Dart மாடல் வகுப்புகளை உருவாக்குங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "rootName": "ரூட் பெயர்",
+      "invalidJson": "இது சரியான JSON அல்ல: {detail}",
+      "allRequired": "எல்லா புலங்களையும் கட்டாயமாகக் கருது",
+      "style": "பாணி",
+      "styleManual": "கையால் எழுதிய fromJson",
+      "copyWith": "copyWith சேர்",
+      "dates": "தேதி சரங்களுக்கு DateTime பயன்படுத்து",
+      "requiredNamed": "கட்டாய named parameters",
+      "toStringEq": "toString, == மற்றும் hashCode சேர்"
+    }
+  },
+  "json-to-php": {
+    "name": "JSON to PHP Classes",
+    "desc": "மாதிரி JSON-இலிருந்து constructor promotion மற்றும் fromArray உதவிகளுடன் வகை குறிப்பிட்ட PHP 8 வகுப்புகளை உருவாக்குங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "rootName": "ரூட் பெயர்",
+      "invalidJson": "இது சரியான JSON அல்ல: {detail}",
+      "allRequired": "எல்லா புலங்களையும் கட்டாயமாகக் கருது",
+      "namespace": "Namespace",
+      "propCase": "Property பெயர்கள்",
+      "keepKeys": "JSON விசைகளை வைத்திரு",
+      "readonly": "Readonly properties",
+      "final": "Final வகுப்புகள்",
+      "fromArray": "fromArray சேர்",
+      "jsonSerializable": "JsonSerializable-ஐ செயல்படுத்து",
+      "strictTypes": "declare(strict_types=1)",
+      "dates": "தேதி சரங்களுக்கு DateTimeImmutable பயன்படுத்து"
+    }
+  },
+  "fetch-to-curl": {
+    "name": "Fetch to cURL",
+    "desc": "JavaScript fetch() அழைப்புகளை Bash, cmd.exe அல்லது PowerShell-க்கான curl கட்டளைகளாக மாற்றுங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "inputLabel": "JavaScript",
+      "shell": "Shell",
+      "multiline": "ஒரு வரிக்கு ஒரு option",
+      "longFlags": "நீண்ட option பெயர்கள்",
+      "location": "redirects-ஐப் பின்தொடர் (-L)",
+      "compressed": "சுருக்கப்பட்ட பதிலைக் கோருக",
+      "silent": "அமைதி முறை (-sS)",
+      "noFetch": "fetch( அழைப்பு எதுவும் கிடைக்கவில்லை. fetch(url, options) என அழைக்கும் குறியீட்டை ஒட்டுங்கள்.",
+      "call": "அழைப்பு {n}",
+      "psNote": "PowerShell தனது சொந்த curl மாற்றுப்பெயரை இயக்காமல் இருக்க curl.exe பயன்படுத்துகிறது. Windows PowerShell 5.1-இல் arguments-க்குள் உள்ள இரட்டை மேற்கோள்கள் நீக்கப்படலாம்; PowerShell 7.3 மற்றும் அதற்குப் பிந்தையவை அவற்றை எழுதியபடியே அனுப்பும்.",
+      "note_unresolved": "{detail} இயக்க நேரத்தில் கணிக்கப்படுவதால் placeholder ஆக விடப்பட்டுள்ளது. இயக்குவதற்கு முன் அதை மாற்றுங்கள்.",
+      "note_template": "Template வெளிப்பாடு {detail}-ஐ தீர்க்க முடியவில்லை, எழுதியபடியே விடப்பட்டது.",
+      "note_credentials": "credentials: \"{detail}\" உலாவியின் குக்கீகளை அனுப்புகிறது. -b placeholder-ஐ உங்கள் உண்மையான குக்கீகளால் மாற்றுங்கள்.",
+      "note_formFile": "படிவப் புலம் {detail} ஒரு கோப்பைக் கொண்டுள்ளது: @ பாதையை வட்டில் உள்ள கோப்புக்கு மாற்றுங்கள்.",
+      "note_bodyUnknown": "உடல் ({detail}) குறியீட்டிலிருந்து படிக்க முடியவில்லை. கட்டளையில் உள்ள தரவைச் சரிபாருங்கள்.",
+      "note_parse": "இந்த அழைப்பைப் படிக்க முடியவில்லை: {detail}",
+      "note_spread": "{detail} குறியீட்டில் இல்லாத ஒரு மதிப்பிலிருந்து spread செய்யப்பட்டுள்ளது. அந்த headers-ஐ கைமுறையாகச் சேர்க்கவும்.",
+      "note_mode": "mode: \"no-cors\" உலாவிகளில் மட்டுமே பொருந்தும்; curl கோரிக்கையை வழக்கம்போல் அனுப்பும்."
+    }
+  },
+  "sql-to-jpa": {
+    "name": "SQL to JPA Entities",
+    "desc": "CREATE TABLE கூற்றுகளை ids, நெடுவரிசைகள் மற்றும் உறவுகளுடன் JPA entity வகுப்புகளாக மாற்றுங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "invalidSql": "SQL-ஐப் படிக்க முடியவில்லை: {detail}",
+      "noTables": "CREATE TABLE கூற்றுகள் எதுவும் கிடைக்கவில்லை. ஒன்று அல்லது அதற்கு மேற்பட்ட CREATE TABLE கூற்றுகளை ஒட்டுங்கள்.",
+      "singular": "ஒருமைப் பெயர்கள் (users to User)",
+      "pkg": "தொகுப்பு",
+      "ns": "Persistence API",
+      "dates": "தேதி வகைகள்",
+      "relations": "foreign keys-ஐ உறவுகளாக வரைபடமாக்கு"
+    }
+  },
+  "sql-to-prisma": {
+    "name": "SQL to Prisma Schema",
+    "desc": "CREATE TABLE கூற்றுகளை மாடல்கள், உறவுகள் மற்றும் enums கொண்ட Prisma ஸ்கீமாவாக மாற்றுங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "invalidSql": "SQL-ஐப் படிக்க முடியவில்லை: {detail}",
+      "noTables": "CREATE TABLE கூற்றுகள் எதுவும் கிடைக்கவில்லை. ஒன்று அல்லது அதற்கு மேற்பட்ட CREATE TABLE கூற்றுகளை ஒட்டுங்கள்.",
+      "singular": "ஒருமைப் பெயர்கள் (users to User)",
+      "provider": "தரவுத்தளம்",
+      "camelFields": "camelCase புலங்கள் (@map உடன்)",
+      "nativeTypes": "சொந்த தரவுத்தள வகைகள் (@db)",
+      "relations": "உறவுகளை உருவாக்கு"
+    }
+  },
+  "sql-to-sqlalchemy": {
+    "name": "SQL to SQLAlchemy Models",
+    "desc": "CREATE TABLE கூற்றுகளிலிருந்து 2.0 typed பாணி அல்லது classic பாணியில் SQLAlchemy ORM மாடல்களை உருவாக்குங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "invalidSql": "SQL-ஐப் படிக்க முடியவில்லை: {detail}",
+      "noTables": "CREATE TABLE கூற்றுகள் எதுவும் கிடைக்கவில்லை. ஒன்று அல்லது அதற்கு மேற்பட்ட CREATE TABLE கூற்றுகளை ஒட்டுங்கள்.",
+      "singular": "ஒருமைப் பெயர்கள் (users to User)",
+      "style": "பாணி",
+      "style20": "2.0 (Mapped)",
+      "style14": "Classic (Column)",
+      "relationships": "relationship() சேர்"
+    }
+  },
+  "sql-to-typescript": {
+    "name": "SQL இலிருந்து TypeScript வகைகள்",
+    "desc": "CREATE TABLE கூற்றுகளிலிருந்து TypeScript interface-களை உருவாக்குங்கள், insert வகைகள் மற்றும் enum union-களுடன்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "invalidSql": "SQL-ஐ படிக்க முடியவில்லை: {detail}",
+      "noTables": "CREATE TABLE கூற்றுகள் எதுவும் கிடைக்கவில்லை. ஒன்று அல்லது அதற்கு மேற்பட்ட CREATE TABLE கூற்றுகளை ஒட்டவும்.",
+      "singular": "ஒருமைப் பெயர்கள் (users என்பது User)",
+      "style": "அறிவிப்பு",
+      "naming": "புலப் பெயர்கள்",
+      "dates": "தேதி நெடுவரிசைகள்",
+      "nullStyle": "Null ஆகக்கூடிய நெடுவரிசைகள்",
+      "insertTypes": "Insert வகைகளைச் சேர்",
+      "exported": "வகைகளை ஏற்றுமதி செய்"
+    }
+  },
+  "sql-to-go-struct": {
+    "name": "SQL இலிருந்து Go Struct",
+    "desc": "CREATE TABLE கூற்றுகளை db, json மற்றும் GORM குறிச்சொற்களுடன் Go struct-களாக மாற்றுங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "invalidSql": "SQL-ஐ படிக்க முடியவில்லை: {detail}",
+      "noTables": "CREATE TABLE கூற்றுகள் எதுவும் கிடைக்கவில்லை. ஒன்று அல்லது அதற்கு மேற்பட்ட CREATE TABLE கூற்றுகளை ஒட்டவும்.",
+      "singular": "ஒருமைப் பெயர்கள் (users என்பது User)",
+      "pkg": "Package",
+      "nulls": "Null ஆகக்கூடிய நெடுவரிசைகள்",
+      "json": "json குறிச்சொற்களைச் சேர்",
+      "jsonCase": "JSON key எழுத்து வடிவம்",
+      "gorm": "GORM குறிச்சொற்களைச் சேர்"
+    }
+  },
+  "graphql-to-typescript": {
+    "name": "GraphQL இலிருந்து TypeScript",
+    "desc": "GraphQL schema-விலிருந்து TypeScript வகைகளை உருவாக்குங்கள்: types, inputs, enums, unions மற்றும் புல வாதங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "loading": "GraphQL parser ஏற்றப்படுகிறது...",
+      "invalidSchema": "Schema-வை பாகுபடுத்த முடியவில்லை: {detail}",
+      "enums": "Enums",
+      "enumUnion": "String union",
+      "nullable": "Null ஆகக்கூடிய புலங்கள்",
+      "scalars": "தனிப்பயன் scalars (Name=type)",
+      "optionalNullable": "Null ஆகக்கூடிய புலங்கள் விருப்பத்திற்குரியவை (?)",
+      "args": "வாத வகைகள்",
+      "typename": "__typename-ஐச் சேர்",
+      "readonly": "Readonly",
+      "exported": "வகைகளை ஏற்றுமதி செய்"
+    }
+  },
+  "typescript-to-javascript": {
+    "name": "TypeScript இலிருந்து JavaScript",
+    "desc": "TypeScript வகைகளை நீக்கி, TS அல்லது TSX-ஐ உங்கள் உலாவியிலேயே எளிய JavaScript ஆக மாற்றுங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "loading": "Compiler ஏற்றப்படுகிறது...",
+      "jsxPreserve": "JSX-ஐ வைத்திரு",
+      "jsxAutomatic": "React automatic runtime",
+      "jsxClassic": "React.createElement",
+      "modules": "Modules",
+      "format": "வெளியீட்டை வடிவமை (Prettier)",
+      "keepImports": "பயன்படுத்தாத imports-ஐ வைத்திரு"
+    }
+  },
+  "css-to-tailwind": {
+    "name": "CSS இலிருந்து Tailwind",
+    "desc": "CSS விதிகளை hover, media query மற்றும் பலவற்றுக்கான variants உடன் Tailwind CSS utility class-களாக மாற்றுங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "output": "வெளியீடு",
+      "classList": "Class பட்டியல்கள்",
+      "rootSize": "Root எழுத்துரு அளவு",
+      "arbitrary": "சரியான பொருத்தம் இல்லையெனில் தன்னிச்சை மதிப்புகள்",
+      "nearest": "அருகிலுள்ள நிறத்துக்கு இணை",
+      "unmatched": "{n} declarations-க்கு Tailwind பொருத்தம் இல்லை:"
+    }
+  },
+  "tailwind-to-css": {
+    "name": "Tailwind இலிருந்து CSS",
+    "desc": "Tailwind utility class-களை, variants மற்றும் breakpoints உட்பட, அவை உருவாக்கும் எளிய CSS ஆக மாற்றுங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "inputLabel": "Tailwind classes அல்லது HTML",
+      "mode": "வெளியீடு",
+      "combined": "ஒரே விதி",
+      "perClass": "ஒவ்வொரு class-க்கும் ஒரு விதி",
+      "selector": "Selector",
+      "colors": "நிறங்கள்",
+      "unknown": "{n} classes அடையாளம் காணப்படவில்லை:"
+    }
+  },
+  "css-to-js-object": {
+    "name": "CSS இலிருந்து JS Object",
+    "desc": "CSS-ஐ React அல்லது CSS-in-JS-க்கான JavaScript style object-களாக மாற்றுங்கள், மீண்டும் திருப்பவும் செய்யலாம்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "direction": "திசை",
+      "cssToJs": "CSS இலிருந்து JS",
+      "jsToCss": "JS இலிருந்து CSS",
+      "jsObject": "JS object",
+      "format": "வடிவம்",
+      "jsLiteral": "JS object",
+      "quotes": "மேற்கோள்கள்",
+      "pxToNumber": "px மதிப்புகளை எண்களாக எழுது",
+      "nest": "Pseudo-class-களை உள்ளமை (&:hover)",
+      "selector": "ஒற்றை object-க்கான selector",
+      "addPx": "எளிய எண்களுக்கு px சேர்",
+      "notObject": "JavaScript object literal-ஐ ஒட்டவும், எடுத்துக்காட்டாக { color: \"red\", padding: 8 }."
+    }
+  },
+  "scss-to-css": {
+    "name": "SCSS இலிருந்து CSS",
+    "desc": "அதிகாரப்பூர்வ Dart Sass compiler மூலம் SCSS அல்லது indented Sass-ஐ உங்கள் உலாவியிலேயே CSS ஆக compile செய்யுங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "loading": "Sass compiler ஏற்றப்படுகிறது (சில MB ஒருமுறை பதிவிறக்கம்)...",
+      "noImports": "பிற கோப்புகளின் imports-ஐ இங்கே தீர்க்க முடியாது. அதற்குப் பதிலாக import செய்யப்பட்ட குறியீட்டை editor-இல் ஒட்டவும்.",
+      "syntax": "Syntax",
+      "indented": "Indented (.sass)",
+      "style": "வெளியீடு",
+      "expanded": "விரிவாக்கப்பட்டது",
+      "compressed": "சுருக்கப்பட்டது",
+      "sourceMap": "Inline source map"
+    }
+  },
+  "less-to-css": {
+    "name": "LESS இலிருந்து CSS",
+    "desc": "LESS stylesheet-களை variables, mixins, guards மற்றும் functions உடன் உங்கள் உலாவியிலேயே CSS ஆக compile செய்யுங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "loading": "LESS compiler ஏற்றப்படுகிறது...",
+      "noImports": "பிற கோப்புகளின் imports-ஐ இங்கே தீர்க்க முடியாது. அதற்குப் பதிலாக import செய்யப்பட்ட குறியீட்டை editor-இல் ஒட்டவும்.",
+      "output": "வெளியீடு",
+      "expanded": "விரிவாக்கப்பட்டது",
+      "compressed": "சுருக்கப்பட்டது",
+      "math": "கணிதம்",
+      "mathParens": "அடைப்புக்குறிக்குள் மட்டும் வகுத்தல்",
+      "mathAlways": "எப்போதும் கணக்கிடு",
+      "strictUnits": "கண்டிப்பான அலகுகள்"
+    }
+  },
+  "html-to-jsx": {
+    "name": "HTML இலிருந்து JSX",
+    "desc": "HTML-ஐ React-க்கான சரியான JSX ஆக மாற்றுங்கள்: className, style objects, self-closing tags மற்றும் பல.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "empty": "மாற்ற எதுவுமில்லை. சிறிது HTML-ஐ ஒட்டவும்.",
+      "wrap": "வெளியீடு",
+      "wrapComponent": "React component",
+      "wrapNone": "JSX மட்டும்",
+      "componentName": "Component பெயர்",
+      "indent": "உள்தள்ளல்",
+      "spaces2": "2 இடைவெளிகள்",
+      "spaces4": "4 இடைவெளிகள்",
+      "tab": "Tab",
+      "quotes": "மேற்கோள்கள்",
+      "doubleQuotes": "இரட்டை",
+      "singleQuotes": "ஒற்றை",
+      "selfClose": "வெற்று elements-ஐ self-close செய்",
+      "comments": "கருத்துரைகளை வைத்திரு",
+      "pxNum": "px மதிப்புகளை எண்களாக எழுது"
+    }
+  },
+  "svg-to-jsx": {
+    "name": "SVG இலிருந்து JSX",
+    "desc": "SVG markup-ஐ camelCase attributes, props spread மற்றும் currentColor உடன் React component ஆக மாற்றுங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "componentName": "Component பெயர்",
+      "exportStyle": "ஏற்றுமதி",
+      "spread": "Props-ஐ <svg> மீது spread செய்",
+      "em": "அளவு 1em (உரையுடன் மாறும்)",
+      "currentColor": "currentColor-ஐப் பயன்படுத்து",
+      "clean": "Editor metadata-வை நீக்கு",
+      "preview": "முன்னோட்டம்",
+      "noSvg": "<svg> element எதுவும் கிடைக்கவில்லை. SVG markup-ஐ ஒட்டவும்."
+    }
+  },
+  "svg-to-react-native": {
+    "name": "SVG இலிருந்து React Native",
+    "desc": "SVG markup-ஐ iOS மற்றும் Android-க்குத் தயாரான react-native-svg component ஆக மாற்றுங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "componentName": "Component பெயர்",
+      "exportStyle": "ஏற்றுமதி",
+      "spread": "Props-ஐ <Svg> மீது spread செய்",
+      "currentColor": "currentColor-ஐப் பயன்படுத்து",
+      "clean": "Editor metadata-வை நீக்கு",
+      "preview": "முன்னோட்டம்",
+      "noSvg": "<svg> element எதுவும் கிடைக்கவில்லை. SVG markup-ஐ ஒட்டவும்.",
+      "droppedTags": "react-native-svg ஆதரிக்கவில்லை, நீக்கப்பட்டது: {tags}",
+      "droppedClass": "class attributes நீக்கப்பட்டன: React Native-இல் CSS classes இல்லை."
+    }
+  },
+  "openapi-to-typescript": {
+    "name": "OpenAPI இலிருந்து TypeScript",
+    "desc": "OpenAPI 3 அல்லது Swagger 2 spec-இலிருந்து TypeScript வகைகளையும், விருப்பமாக typed fetch client-ஐயும் உருவாக்குங்கள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "எடுத்துக்காட்டு",
+      "notes": "குறிப்புகள்",
+      "inputLabel": "OpenAPI (JSON அல்லது YAML)",
+      "invalidSpec": "Spec-ஐ படிக்க முடியவில்லை: {detail}",
+      "notOpenApi": "இது OpenAPI அல்லது Swagger ஆவணமாகத் தெரியவில்லை (openapi அல்லது swagger புலம் இல்லை).",
+      "style": "Object வகைகள்",
+      "enums": "Enums",
+      "enumUnion": "String union",
+      "dates": "Date-time புலங்கள்",
+      "operations": "Operation வகைகள் (params, body, response)",
+      "client": "Typed fetch client",
+      "readonly": "Readonly"
+    }
+  }
+}

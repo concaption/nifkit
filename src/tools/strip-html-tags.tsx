@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Check, MoreOptions, type ToolProps } from "./kit";
-import { Transform } from "./_text/Transform";
+import { TextTransform, Check, MoreOptions, type ToolProps } from "./kit";
 
 const BLOCKS = "address,article,aside,blockquote,dd,div,dl,dt,fieldset,figcaption,figure,footer,form,h1,h2,h3,h4,h5,h6,header,hr,li,main,nav,ol,p,pre,section,table,tr,ul";
 
@@ -48,9 +47,9 @@ export default function StripHtmlTags({ t, c }: ToolProps) {
   const [lists, setLists] = useState(true);
   const [collapse, setCollapse] = useState(true);
   return (
-    <Transform
+    <TextTransform
       c={c}
-      t={t}
+      openLabel={c.openFile}
       example={'<h1>Hello &amp; welcome</h1>\n<p>This is <strong>bold</strong> and <a href="https://example.com">a link</a>.</p>\n<ul><li>One</li><li>Two</li></ul>\n<script>alert(1)</script>'}
       outName="plain-text.txt"
       controls={

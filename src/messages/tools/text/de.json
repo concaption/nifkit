@@ -98,8 +98,37 @@
       "readingTime": "Lesezeit",
       "min": "Min.",
       "example": "Beispiel ausprobieren",
-      "openFile": "Datei öffnen"
-    }
+      "openFile": "Datei öffnen",
+      "speakingTime": "Sprechzeit",
+      "selection": "Markiert: {words} Wörter, {chars} Zeichen",
+      "perSentence": "Durchschnittlicher Satz: {n} Wörter. Markiere einen Teil des Textes, um nur diesen zu zählen.",
+      "savedNote": "Dein Text wird in diesem Browser gespeichert, sodass er beim Neuladen nicht verloren geht.",
+      "goal": "Ziel",
+      "goalHint": "Optionales Ziel, z. B. eine Grenze für einen Aufsatz oder Beitrag.",
+      "goalLeft": "Noch {n} Wörter",
+      "keywords": "Häufigste Wörter",
+      "skipCommon": "Häufige Füllwörter überspringen",
+      "word": "Wort",
+      "count": "Anzahl",
+      "density": "Anteil",
+      "noKeywords": "Bisher wird kein Wort mehr als einmal verwendet.",
+      "goalUnit": "Anzahl",
+      "charsLeft": "Noch {n} Zeichen",
+      "pX": "X-Beitrag",
+      "pXHint": "280 Zeichen, das Limit für einen Standardbeitrag auf X.",
+      "pMeta": "Meta-Beschreibung",
+      "pMetaHint": "Etwa 160 Zeichen, bevor die Suchergebnisse sie abschneiden.",
+      "pEssay": "Aufsatz, 500 Wörter",
+      "pEssayHint": "Eine übliche Länge für einen Aufsatz oder eine Hausarbeit.",
+      "pTalk": "5-Minuten-Vortrag",
+      "pTalkHint": "Etwa 650 Wörter bei entspanntem Sprechtempo."
+    },
+    "howto": [
+      "Gib deinen Text in das Feld ein, füge ihn ein oder öffne eine Textdatei.",
+      "Sieh dir Wörter, Zeichen, Sätze, Absätze sowie Lese- und Sprechzeit schon während des Tippens an.",
+      "Markiere einen Teil des Textes, um nur diesen zu zählen, oder lege ein Wortziel fest, um zu sehen, wie viele Wörter noch fehlen.",
+      "Prüfe die Liste der häufigsten Wörter auf Wiederholungen. Dein Text bleibt in diesem Browser, sodass er beim Neuladen nicht verloren geht."
+    ]
   },
   "character-counter": {
     "name": "Zeichen zählen",
@@ -399,7 +428,16 @@
       "list": "Listenpunkte",
       "classic": "Mit „Lorem ipsum“ beginnen",
       "html": "HTML-Tags",
-      "chars": "Zeichen"
+      "chars": "Zeichen",
+      "pHeadline": "Überschrift",
+      "pHeadlineHint": "Acht Wörter für den Entwurf eines Titels oder Buttons.",
+      "pParagraph": "Ein Absatz",
+      "pParagraphHint": "Ein einzelner Block Platzhaltertext.",
+      "pArticle": "Artikel",
+      "pArticleHint": "Fünf Absätze, um ein Blog- oder Seitenlayout zu füllen.",
+      "pList": "Liste",
+      "pListHint": "Sechs Aufzählungspunkte für eine Funktionsliste.",
+      "pHtmlHint": "Fünf Absätze in <p>-Tags, bereit zum Einfügen in den Code."
     }
   },
   "slug-generator": {

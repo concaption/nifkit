@@ -1,0 +1,265 @@
+{
+  "env-to-json": {
+    "name": ".env இலிருந்து JSON",
+    "desc": "கருத்துகள், மேற்கோள்கள், export வரிகள் மற்றும் பல வரி மதிப்புகளுடன் .env கோப்பை JSON ஆக மாற்றவும்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "உதாரணத்தை முயற்சிக்கவும்",
+      "indent": "இடைவெளி",
+      "spaces": "இடைவெளிகள்",
+      "tab": "Tab",
+      "minify": "சுருக்கு",
+      "nest": "உள்ளமை விசைகள்",
+      "nestNone": "விசைகளை தட்டையாக வைத்திரு",
+      "nestDouble": "__ இல் பிரி (DB__HOST)",
+      "nestSingle": "_ இல் பிரி (DB_HOST)",
+      "nestDot": ". இல் பிரி (db.host)",
+      "types": "எண்கள் மற்றும் பூலியன்களைக் கண்டறி",
+      "expand": "${VAR} குறிப்புகளை விரி",
+      "sortKeys": "விசைகளை வரிசைப்படுத்து",
+      "badLine": "வரி {line} தவிர்க்கப்பட்டது: {text}",
+      "dupe": "{key} ஒன்றுக்கு மேற்பட்ட முறை அமைக்கப்பட்டுள்ளது; கடைசி மதிப்பே பயன்படுத்தப்படும்.",
+      "conflict": "{key} மற்றொரு விசையுடன் முரண்படுகிறது, எனவே தவிர்க்கப்பட்டது.",
+      "vars": "மாறிகள்",
+      "dupes": "நகல்கள்",
+      "skipped": "தவிர்க்கப்பட்ட வரிகள்"
+    }
+  },
+  "json-to-env": {
+    "name": "JSON இலிருந்து .env",
+    "desc": "JSON பொருளை .env வரிகளாக மாற்றவும்; உள்ளமை விசைகள் DB__HOST போன்ற பெயர்களாக தட்டையாக்கப்படும்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "உதாரணத்தை முயற்சிக்கவும்",
+      "invalidJson": "செல்லாத JSON, வரி {line}, நெடுவரிசை {col}",
+      "needObject": "JSON பொருளை ஒட்டவும்.",
+      "sep": "உள்ளமை விசைப் பிரிப்பான்",
+      "quote": "மேற்கோள்கள்",
+      "quoteAuto": "தேவைப்படும்போது மட்டும்",
+      "quoteDouble": "எப்போதும் \"இரட்டை\"",
+      "quoteSingle": "எப்போதும் 'ஒற்றை'",
+      "quoteNone": "ஒருபோதும் வேண்டாம்",
+      "upper": "UPPER_SNAKE_CASE பெயர்கள்",
+      "arrays": "அணிகள்",
+      "arraysIndex": "ஒரு உருப்படிக்கு ஒரு மாறி (_0, _1)",
+      "arraysComma": "காற்புள்ளியால் பிரிக்கப்பட்டவை",
+      "arraysJson": "JSON உரை",
+      "prefix": "பெயர் முன்னொட்டு",
+      "exportPrefix": "\"export\" சேர்",
+      "collision": "இரண்டு விசைகள் ஒரே பெயரை உருவாக்குகின்றன:"
+    }
+  },
+  "properties-to-yaml": {
+    "name": "Properties இலிருந்து YAML",
+    "desc": "Java அல்லது Spring Boot .properties கோப்புகளை உள்ளமை application.yml YAML ஆக மாற்றவும்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "உதாரணத்தை முயற்சிக்கவும்",
+      "indent": "இடைவெளி",
+      "spaces": "இடைவெளிகள்",
+      "types": "எண்கள் மற்றும் பூலியன்களைக் கண்டறி",
+      "sortKeys": "விசைகளை வரிசைப்படுத்து",
+      "badLine": "வரி {line} தவிர்க்கப்பட்டது: {text}",
+      "conflict": "{key} மூல விசையுடன் முரண்படுகிறது, எனவே தவிர்க்கப்பட்டது (YAML இரண்டையும் கொண்டிருக்க முடியாது)."
+    }
+  },
+  "yaml-to-properties": {
+    "name": "YAML இலிருந்து Properties",
+    "desc": "YAML ஐ (Spring Boot application.yml போன்றவை) புள்ளியிட்ட விசைகளுடன் .properties கோப்பாக தட்டையாக்கவும்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "உதாரணத்தை முயற்சிக்கவும்",
+      "invalidYaml": "YAML ஐ பாகுபடுத்த முடியவில்லை",
+      "needMap": "ஒவ்வொரு YAML ஆவணமும் விசைகளின் மேப்பாக இருக்க வேண்டும்.",
+      "arrays": "பட்டியல்கள்",
+      "arraysBracket": "குறியீட்டுடன்: key[0]=a (Spring)",
+      "arraysDot": "புள்ளியிட்டது: key.0=a",
+      "arraysComma": "காற்புள்ளியால் பிரிக்கப்பட்டது: key=a,b",
+      "sep": "பிரிப்பான்",
+      "ascii": "ASCII அல்லாதவற்றை escape செய் (\\uXXXX)",
+      "spaces": "பிரிப்பானைச் சுற்றி இடைவெளிகள்",
+      "sortKeys": "விசைகளை வரிசைப்படுத்து"
+    }
+  },
+  "ini-to-json": {
+    "name": "INI இலிருந்து JSON",
+    "desc": "INI மற்றும் .cfg கட்டமைப்பு கோப்புகளை பிரிவுகள், உள்ளமை பிரிவுகள், அணிகள் மற்றும் கருத்துகளுடன் JSON ஆக பாகுபடுத்தவும்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "உதாரணத்தை முயற்சிக்கவும்",
+      "indent": "இடைவெளி",
+      "spaces": "இடைவெளிகள்",
+      "tab": "Tab",
+      "minify": "சுருக்கு",
+      "types": "எண்கள் மற்றும் பூலியன்களைக் கண்டறி",
+      "nested": "புள்ளியிட்ட பிரிவுகளை உள்ளமை பொருள்களாக",
+      "dupes": "மீண்டும் வரும் விசைகள்",
+      "dupesLast": "கடைசி மதிப்பே பயன்படுத்தப்படும்",
+      "dupesArray": "அணியில் சேகரி",
+      "badLine": "வரி {line} தவிர்க்கப்பட்டது: {text}"
+    }
+  },
+  "json-to-ini": {
+    "name": "JSON இலிருந்து INI",
+    "desc": "JSON பொருளை INI கோப்பாக மாற்றவும்; பொருள்கள் [பிரிவுகளாகவும்], அணிகள் மீண்டும் வரும் விசைகளாகவும் மாறும்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "உதாரணத்தை முயற்சிக்கவும்",
+      "invalidJson": "செல்லாத JSON, வரி {line}, நெடுவரிசை {col}",
+      "needObject": "JSON பொருளை ஒட்டவும்.",
+      "nested": "உள்ளமை பொருள்கள்",
+      "nestedDotted": "புள்ளியிட்ட பிரிவுகள் [a.b]",
+      "nestedFlatten": "பிரிவுக்குள் புள்ளியிட்ட விசைகள்",
+      "arrays": "அணிகள்",
+      "arraysRepeat": "விசையை மீண்டும் எழுது",
+      "arraysComma": "காற்புள்ளியால் பிரிக்கப்பட்டவை",
+      "spaces": "= ஐச் சுற்றி இடைவெளிகள்",
+      "quote": "தேவையான சரங்களுக்கு மேற்கோள் இடு"
+    }
+  },
+  "plist-to-json": {
+    "name": "Plist இலிருந்து JSON",
+    "desc": "Apple property list களை JSON ஆக மாற்றவும்: Info.plist போன்ற XML plist மற்றும் பைனரி bplist கோப்புகள்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "உதாரணத்தை முயற்சிக்கவும்",
+      "indent": "இடைவெளி",
+      "spaces": "இடைவெளிகள்",
+      "tab": "Tab",
+      "minify": "சுருக்கு",
+      "plist": "Property list",
+      "dataAs": "Data மதிப்புகள்",
+      "sortKeys": "விசைகளை வரிசைப்படுத்து",
+      "invalid": "இந்த plist ஐப் படிக்க முடியவில்லை",
+      "binary": "பைனரி plist",
+      "placeholder": "XML plist ஐ ஒட்டவும், அல்லது .plist கோப்பை (XML அல்லது பைனரி) திறக்கவும் அல்லது இழுத்து விடவும்",
+      "tryBinary": "பைனரி plist மாதிரியை முயற்சிக்கவும்"
+    }
+  },
+  "sql-to-json": {
+    "name": "SQL இலிருந்து JSON",
+    "desc": "SQL INSERT கூற்றுகள் மற்றும் டம்ப்களிலிருந்து வரிசைகளை JSON ஆக எடுக்கவும், ஒரு அட்டவணைக்கு ஒரு அணி.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "உதாரணத்தை முயற்சிக்கவும்",
+      "indent": "இடைவெளி",
+      "spaces": "இடைவெளிகள்",
+      "tab": "Tab",
+      "minify": "சுருக்கு",
+      "shape": "வெளியீடு",
+      "shapeAuto": "வரிசைகள் (பல அட்டவணைகள் இருந்தால் குழுவாக)",
+      "shapeGrouped": "எப்போதும் அட்டவணை வாரியாக குழுவாக",
+      "shapeArrays": "அணிகள் (தலைப்பு வரிசை முதலில்)",
+      "backslash": "சரங்களில் பின்சாய்வு escape (MySQL)",
+      "noInserts": "INSERT ... VALUES கூற்றுகள் எதுவும் கிடைக்கவில்லை.",
+      "skippedStmt": "தவிர்க்கப்பட்டது (INSERT ... VALUES மட்டுமே படிக்கப்படும்): {sql}",
+      "mismatch": "{table}: ஒரு வரிசையில் {got} மதிப்புகள் உள்ளன, ஆனால் {want} நெடுவரிசைகள் உள்ளன.",
+      "tables": "அட்டவணைகள்",
+      "rows": "வரிசைகள்",
+      "skipped": "தவிர்க்கப்பட்ட கூற்றுகள்"
+    }
+  },
+  "sql-to-mongodb": {
+    "name": "SQL இலிருந்து MongoDB",
+    "desc": "SQL SELECT, INSERT, UPDATE மற்றும் DELETE வினவல்களை MongoDB find, aggregate மற்றும் update அழைப்புகளாக மொழிபெயர்க்கவும்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "உதாரணத்தை முயற்சிக்கவும்",
+      "style": "தொடரியல்",
+      "styleShell": "mongosh",
+      "styleNode": "Node.js இயக்கி",
+      "pretty": "அழகாக வடிவமை",
+      "cannot": "இந்த வினவலை மொழிபெயர்க்க முடியவில்லை",
+      "supported": "WHERE (=, <>, <, >, IN, BETWEEN, LIKE, IS NULL, AND, OR, NOT), COUNT, SUM, AVG, MIN மற்றும் MAX உடன் GROUP BY, HAVING, ORDER BY, LIMIT மற்றும் OFFSET ஆதரிக்கப்படும். JOIN மற்றும் துணை வினவல்கள் மொழிபெயர்க்கப்படாது."
+    }
+  },
+  "docker-run-to-compose": {
+    "name": "Docker Run இலிருந்து Compose",
+    "desc": "docker run கட்டளைகளை போர்ட்கள், வால்யூம்கள், env மாறிகள் மற்றும் ஹெல்த் செக்குகளுடன் docker compose கோப்பாக மாற்றவும்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "உதாரணத்தை முயற்சிக்கவும்",
+      "noRun": "docker run கட்டளை எதுவும் கிடைக்கவில்லை.",
+      "env": "சூழல்",
+      "keepName": "container_name ஐ வைத்திரு",
+      "external": "வால்யூம்கள் மற்றும் நெட்வொர்க்குகளை external எனக் குறி",
+      "version": "பழைய version: புலத்தைச் சேர்"
+    }
+  },
+  "compose-to-kubernetes": {
+    "name": "Compose இலிருந்து Kubernetes",
+    "desc": "docker compose கோப்பை Kubernetes Deployments, Services மற்றும் PersistentVolumeClaims ஆக மாற்றவும்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "உதாரணத்தை முயற்சிக்கவும்",
+      "invalidYaml": "YAML ஐ பாகுபடுத்த முடியவில்லை",
+      "noServices": "இந்த compose கோப்பில் services: பிரிவு எதுவும் கிடைக்கவில்லை.",
+      "serviceType": "Service வகை",
+      "namespace": "Namespace",
+      "configMap": "சூழலை ConfigMap ஆக",
+      "storage": "வால்யூம் அளவு",
+      "probes": "ஹெல்த் செக்குகளை probes ஆக"
+    }
+  },
+  "postman-to-openapi": {
+    "name": "Postman இலிருந்து OpenAPI",
+    "desc": "Postman collection ஐ (v2.0 அல்லது v2.1) YAML அல்லது JSON வடிவில் OpenAPI 3.0 spec ஆக மாற்றவும்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "உதாரணத்தை முயற்சிக்கவும்",
+      "invalidJson": "செல்லாத JSON, வரி {line}, நெடுவரிசை {col}",
+      "collection": "Postman collection",
+      "notCollection": "இது Postman collection அல்ல (\"item\" பட்டியல் எதுவும் கிடைக்கவில்லை).",
+      "converted": "{n} கோரிக்கைகள் மாற்றப்பட்டன.",
+      "format": "வடிவம்",
+      "examples": "உதாரணங்களைச் சேர்",
+      "tags": "கோப்புறைகளை tags ஆக"
+    }
+  },
+  "json-to-graphql": {
+    "name": "JSON இலிருந்து GraphQL Schema",
+    "desc": "மாதிரி JSON payload இலிருந்து உள்ளமை வகைகள் மற்றும் non-null புலங்களுடன் GraphQL வகை வரையறைகளை உருவாக்கவும்.",
+    "t": {
+      "openFile": "கோப்பைத் திற",
+      "example": "உதாரணத்தை முயற்சிக்கவும்",
+      "invalidJson": "செல்லாத JSON, வரி {line}, நெடுவரிசை {col}",
+      "needObject": "JSON பொருளை அல்லது பொருள்களின் அணியை ஒட்டவும்.",
+      "root": "Root வகைப் பெயர்",
+      "required": "எப்போதும் இருக்கும் புலங்களை non-null (!) எனக் குறி",
+      "ids": "id புலங்களுக்கு ID ஐப் பயன்படுத்து",
+      "dateTime": "ISO தேதிகளுக்கு DateTime scalar",
+      "inputs": "input வகைகளையும் உருவாக்கு",
+      "query": "Query வகையைச் சேர்"
+    }
+  },
+  "protobuf-to-json": {
+    "name": "Protobuf இலிருந்து JSON",
+    "desc": "உங்கள் .proto schema ஐப் பயன்படுத்தி பைனரி Protocol Buffers செய்தியை JSON ஆக டிகோட் செய்யவும், அல்லது அது இல்லாமலே ஆய்வு செய்யவும்.",
+    "t": {
+      "mode": "டிகோட்",
+      "withSchema": ".proto schema உடன்",
+      "withoutSchema": "Schema இல்லாமல்",
+      "messageType": "செய்தி வகை",
+      "stream": "நீளம் வரையறுக்கப்பட்ட stream",
+      "enumNames": "Enum பெயர்கள்",
+      "longs": "64-பிட் முழு எண்கள்",
+      "longsString": "சரங்களாக",
+      "longsNumber": "எண்களாக",
+      "bytesAs": "Bytes வடிவம்",
+      "bytesArray": "எண் அணிகள்",
+      "defaults": "இயல்புநிலை மதிப்புகளைச் சேர்",
+      "schema": ".proto schema",
+      "openProto": ".proto ஐத் திற",
+      "message": "செய்தி (hex அல்லது base64)",
+      "messagePlaceholder": "0a 03 41 64 61 ... அல்லது CgNBZGE=",
+      "dropHint": "அல்லது பைனரி செய்தி கோப்பை (.bin, .pb) இழுத்து விடவும்",
+      "binaryFile": "பைனரி கோப்பு",
+      "byteCount": "{n} பைட்டுகள்",
+      "badSchema": "Schema பிழை",
+      "badBytes": "செய்தியை hex அல்லது base64 ஆக உள்ளிடவும், அல்லது பைனரி கோப்பை இழுத்து விடவும்.",
+      "decodeFailed": "டிகோட் செய்ய முடியவில்லை",
+      "messagesDecoded": "{n} செய்திகள் டிகோட் செய்யப்பட்டன.",
+      "rawNote": "Schema இல்லாமல், விசைகள் புல எண்களாக இருக்கும். உரை போன்ற மதிப்புகள் சரங்களாகக் காட்டப்படும், உள்ளமை செய்திகள் ஊகிக்கப்படும்; எனவே முடிவை உங்கள் schema உடன் சரிபார்க்கவும்."
+    }
+  }
+}

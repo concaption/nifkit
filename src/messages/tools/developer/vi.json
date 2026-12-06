@@ -759,7 +759,8 @@
       "supported": "Tính năng được hỗ trợ",
       "yes": "Có",
       "no": "Không",
-      "note": "Thông tin này được đọc ngay trên máy bạn và không bao giờ gửi đi đâu. Trình duyệt có thể làm tròn hoặc ẩn một số giá trị để bảo vệ quyền riêng tư."
+      "note": "Thông tin này được đọc ngay trên máy bạn và không bao giờ gửi đi đâu. Trình duyệt có thể làm tròn hoặc ẩn một số giá trị để bảo vệ quyền riêng tư.",
+      "roundedNote": "Một số giá trị bị trình duyệt làm tròn hoặc ẩn đi để bảo vệ quyền riêng tư."
     }
   },
   "keyboard-tester": {

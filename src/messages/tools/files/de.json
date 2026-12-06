@@ -114,7 +114,8 @@
       "cat_text": "Text",
       "cat_data": "Daten",
       "cat_other": "Sonstiges",
-      "trySample": "Beispieldatei testen"
+      "trySample": "Beispieldatei testen",
+      "archiveSummary_one": "{n} Datei, {size} entpackt"
     }
   },
   "file-type-detector": {
@@ -217,7 +218,9 @@
       "readFailed": "{name} konnte nicht gelesen werden.",
       "selectAll": "Alle auswählen",
       "listTruncated": "Die ersten {n} Dateien werden angezeigt. Nutze die Suche für weitere; „Alles entpacken“ umfasst weiterhin jede Datei.",
-      "trySample": "Beispieldatei testen"
+      "trySample": "Beispieldatei testen",
+      "downloadFiles_one": "{n} Datei herunterladen ({size})",
+      "extracted_one": "{n} Datei extrahiert."
     }
   },
   "zip-create": {
@@ -347,7 +350,8 @@
       "scriptHint": "Lieber die Originale umbenennen? Führe dieses Skript in dem Ordner aus, aus dem du die Dateien hinzugefügt hast (bei einem hineingezogenen Ordner in dem Ordner, der ihn enthält). Vorhandene Dateien werden nie überschrieben.",
       "script": "Skript",
       "mapping": "Alte und neue Namen",
-      "trySample": "Beispieldatei testen"
+      "trySample": "Beispieldatei testen",
+      "summary_one": "{n} Datei, {changed} umbenannt"
     }
   },
   "duplicate-files": {
@@ -449,7 +453,8 @@
       "colPath": "Pfad",
       "colBytes": "Größe (Bytes)",
       "colModified": "Geändert",
-      "trySample": "Beispieldatei testen"
+      "trySample": "Beispieldatei testen",
+      "nFiles_one": "{n} Datei"
     }
   },
   "folder-inspector": {

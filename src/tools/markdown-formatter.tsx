@@ -1,17 +1,16 @@
 "use client";
 import { useState } from "react";
 import { Select } from "@/components/ui/Select";
-import { Check, MoreOptions, type ToolProps } from "./kit";
-import { Transform } from "./_text/Transform";
+import { TextTransform, Check, MoreOptions, type ToolProps } from "./kit";
 import { formatMarkdown, type FormatOpts } from "./_text/mdFormat";
 
 export default function MarkdownFormatter({ t, c }: ToolProps) {
   const [o, setO] = useState<FormatOpts>({ bullet: "-", numbering: "sequential", atx: true, emphasis: true, spacing: true, collapse: true, trailing: true, tables: true, tabs: true });
   const flag = (k: keyof FormatOpts) => (v: boolean) => setO((p) => ({ ...p, [k]: v }));
   return (
-    <Transform
+    <TextTransform
       c={c}
-      t={t}
+      openLabel={c.openFile}
       inputLabel={t.markdown}
       outName="formatted.md"
       example={"Title\n=====\n#Intro\nSome __bold__ and _italic_ text.   \n* one\n+ two\n- three\n\n\n\n1. first\n1. second\n5. third\n## Table ##\n|Name|Qty|\n|:-|-:|\n|Apple|3|\n|Banana|12|\n```\nkeep   *this*   as is\n```\n"}

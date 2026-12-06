@@ -145,7 +145,7 @@ export default function LogViewer({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
-      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".log,.txt,.json,.jsonl,.ndjson,.out,.gz,text/plain" placeholder={t.placeholder} sample={APP_LOG} sampleLabel={t.sample} hint={t.dropHint} />
+      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".log,.txt,.json,.jsonl,.ndjson,.out,.gz,text/plain" placeholder={t.placeholder} sample={APP_LOG} hint={t.dropHint} />
       {parsed.entries.length > 0 && (
         <>
           <Controls>

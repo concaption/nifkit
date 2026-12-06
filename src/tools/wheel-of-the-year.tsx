@@ -101,7 +101,7 @@ export default function WheelOfTheYear({ t }: ToolProps) {
         </section>
         <Note icon={<Info size={15} />}>{t.note}</Note>
       </div>
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.settings}>
           <Select
             label={t.hemisphere}

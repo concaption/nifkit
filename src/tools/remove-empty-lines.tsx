@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Check, Field, Segmented, fmt, type ToolProps } from "./kit";
-import { Transform } from "./_text/Transform";
+import { TextTransform, Check, Field, Segmented, fmt, type ToolProps } from "./kit";
 import { splitLines } from "./_text/text";
 
 export default function RemoveEmptyLines({ t, c }: ToolProps) {
@@ -9,9 +8,9 @@ export default function RemoveEmptyLines({ t, c }: ToolProps) {
   const [ws, setWs] = useState(true);
   const [ends, setEnds] = useState(true);
   return (
-    <Transform
+    <TextTransform
       c={c}
-      t={t}
+      openLabel={c.openFile}
       summary={(a, b) => fmt(t.summary, { n: Math.max(0, a.split(/\r?\n/).length - (b ? b.split(/\r?\n/).length : 0)).toLocaleString() })}
       example={"First paragraph line\n\n\n\nSecond paragraph line\n   \nThird line\n\n"}
       outName="no-empty-lines.txt"

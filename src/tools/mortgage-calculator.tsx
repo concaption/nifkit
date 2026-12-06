@@ -1,7 +1,7 @@
 "use client";
 import { MonthPicker } from "@/components/ui/DatePicker";
 import { useMemo, useState } from "react";
-import { Controls, Field, Panel, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, Field, Panel, PresetCards, Presets, Segmented, Stat, Stats, fmt, usePresets, useUrlState, type ToolProps } from "./kit";
 import { money, nf, parseNum, plain, toCsv } from "./_business/num";
 import { DataTable, Headline, Num, SplitBar, StackedBars } from "./_business/ui";
 
@@ -36,6 +36,30 @@ export default function MortgageCalculator({ t, c }: ToolProps) {
   const [pmi, setPmi] = useState("0.5");
   const [extra, setExtra] = useState("");
   const [view, setView] = useState<"year" | "month">("year");
+  // The page link carries the inputs, so a quote can be bookmarked or shared.
+  const str = (value: string, set: (v: string) => void, def: string) => ({ value, set, default: def, maxLen: 40 });
+  useUrlState({
+    price: str(price, setPrice, "400000"),
+    down: str(down, setDown, "20"),
+    du: { value: downUnit, set: setDownUnit, default: "pct" as const, parse: (v): "pct" | "amt" | null => (v === "amt" || v === "pct" ? v : null) },
+    rate: str(rate, setRate, "6.5"),
+    years: str(years, setYears, "30"),
+    tax: str(ptax, setPtax, "4800"),
+    ins: str(ins, setIns, "1500"),
+    hoa: str(hoa, setHoa, ""),
+    pmi: str(pmi, setPmi, "0.5"),
+    extra: str(extra, setExtra, ""),
+  });
+
+  const presets = usePresets(
+    [
+      { id: "conventional-30", label: t.pConv30, hint: t.pConv30Hint, values: { down: "20", downUnit: "pct", years: "30", pmi: "0.5" } },
+      { id: "conventional-15", label: t.pConv15, hint: t.pConv15Hint, values: { down: "20", downUnit: "pct", years: "15", pmi: "0.5" } },
+      { id: "fha", label: t.pFha, hint: t.pFhaHint, values: { down: "3.5", downUnit: "pct", years: "30", pmi: "0.55" } },
+      { id: "va", label: t.pVa, hint: t.pVaHint, values: { down: "0", downUnit: "pct", years: "30", pmi: "0" } },
+    ],
+    { down: [down, setDown], downUnit: [downUnit, setDownUnit], years: [years, setYears], pmi: [pmi, setPmi] },
+  );
 
   const r = useMemo(() => {
     const P = parseNum(price),
@@ -72,6 +96,7 @@ export default function MortgageCalculator({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
+      <Presets ctl={presets} c={c} />
       <Controls className="grid grid-cols-2 items-start gap-4 lg:grid-cols-4">
         <Num label={t.price} value={price} onChange={setPrice} className="col-span-2 sm:col-span-1" />
         <div className="col-span-2 flex min-w-0 items-end gap-2 sm:col-span-1">
@@ -80,7 +105,13 @@ export default function MortgageCalculator({ t, c }: ToolProps) {
           </div>
           <Segmented
             value={downUnit}
-            onChange={setDownUnit}
+            onChange={(u) => {
+              // Convert the figure so switching units keeps the same down payment.
+              const P = parseNum(price),
+                d = parseNum(down);
+              if (u !== downUnit && P > 0 && Number.isFinite(d)) setDown(u === "amt" ? String(Math.round((P * d) / 100)) : String(+((d / P) * 100).toFixed(2)));
+              setDownUnit(u);
+            }}
             label={t.downUnit}
             options={[
               { value: "pct", label: "%" },
@@ -90,6 +121,10 @@ export default function MortgageCalculator({ t, c }: ToolProps) {
         </div>
         <Num label={t.rate} value={rate} onChange={setRate} suffix="%" />
         <Num label={t.years} value={years} onChange={setYears} />
+      </Controls>
+      {r && <Headline label={t.monthly} value={money(r.total)} sub={fmt(t.piSub, { v: money(r.pay) })} copy={plain(r.total)} c={c} />}
+      <Controls className="grid grid-cols-2 items-start gap-4 lg:grid-cols-4">
+        <p className="col-span-2 text-sm font-semibold text-text-primary lg:col-span-4">{t.costsTitle ?? "Taxes, insurance and extras"}</p>
         <Field label={t.start} className="col-span-2 sm:col-span-1">
           <MonthPicker value={start} onChange={setStart} aria-label={t.start} />
         </Field>
@@ -101,7 +136,6 @@ export default function MortgageCalculator({ t, c }: ToolProps) {
       </Controls>
       {r ? (
         <>
-          <Headline label={t.monthly} value={money(r.total)} sub={fmt(t.piSub, { v: money(r.pay) })} copy={plain(r.total)} c={c} />
           <Stats>
             <Stat label={t.loan} value={money(r.loan)} hint={fmt(t.ltv, { v: nf(r.ltv * 100, 1) })} />
             <Stat label={t.totalInterest} value={money(r.interest)} />
@@ -169,6 +203,7 @@ export default function MortgageCalculator({ t, c }: ToolProps) {
       ) : (
         <p className="text-sm text-text-tertiary">{t.enterValues}</p>
       )}
+      <PresetCards ctl={presets} c={c} className="pt-4" />
     </div>
   );
 }

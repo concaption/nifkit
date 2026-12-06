@@ -14,7 +14,17 @@
       "badImage": "Diese Datei konnte nicht als Bild geöffnet werden. Versuche es mit einer JPG-, PNG- oder WebP-Datei.",
       "unsupported": "Dieser Browser kann dieses Format nicht speichern. Wähle ein anderes.",
       "before": "Vorher",
-      "after": "Nachher"
+      "after": "Nachher",
+      "pEmail": "E-Mail",
+      "pEmailHint": "JPG bis 1280 px Breite, klein genug, um mehrere anzuhängen.",
+      "pWebsite": "Website",
+      "pWebsiteHint": "WebP bis 1920 px, scharf auf Bildschirmen und schnell geladen.",
+      "pSocial": "Social-Media-Beitrag",
+      "pSocialHint": "Hochwertiges JPG bis 1920 px, damit die Plattform weniger neu komprimieren muss.",
+      "pUpload": "Upload-Limit",
+      "pUploadHint": "Kleines JPG bis 1024 px für Formulare mit Dateigrößenbegrenzung.",
+      "compressBy": "Komprimieren auf",
+      "targetSize": "Zielgröße"
     }
   },
   "image-converter": {
@@ -29,7 +39,15 @@
       "badImage": "Diese Datei konnte nicht als Bild geöffnet werden. Versuche es mit einer JPG-, PNG- oder WebP-Datei.",
       "unsupported": "Dieser Browser kann dieses Format nicht speichern. Wähle ein anderes.",
       "before": "Vorher",
-      "after": "Nachher"
+      "after": "Nachher",
+      "pWeb": "Website",
+      "pWebHint": "WebP mit 80 %: kleine Dateien, die jeder moderne Browser anzeigt.",
+      "pShare": "Überall teilen",
+      "pShareHint": "JPG mit 90 %: lässt sich in jeder App, E-Mail und auf jedem Handy öffnen.",
+      "pTransparent": "Transparenz behalten",
+      "pTransparentHint": "PNG: verlustfrei, behält transparente Hintergründe bei.",
+      "pSmallest": "Kleinste Datei",
+      "pSmallestHint": "AVIF mit 60 %: die kleinsten Dateien, für neuere Browser."
     }
   },
   "image-resizer": {
@@ -47,7 +65,17 @@
       "downloadZip": "ZIP herunterladen",
       "badImage": "Diese Datei konnte nicht als Bild geöffnet werden. Versuche es mit einer JPG-, PNG- oder WebP-Datei.",
       "unsupported": "Dieser Browser kann dieses Format nicht speichern. Wähle ein anderes.",
-      "resizeBy": "Skalieren nach"
+      "resizeBy": "Skalieren nach",
+      "pEmail": "E-Mail",
+      "pEmailHint": "Bis 1600 px Breite, leicht genug zum Anhängen.",
+      "pInstagram": "Instagram-Beitrag",
+      "pInstagramHint": "1080 px breit, die Breite, die Instagram im Feed anzeigt.",
+      "pStory": "Story oder Reel",
+      "pStoryHint": "Passt in 1080 x 1920. Zuerst auf 9:16 zuschneiden, um den Bildschirm zu füllen.",
+      "pYoutube": "YouTube-Thumbnail",
+      "pYoutubeHint": "Passt in 1280 x 720. Für eine exakte Passform ein 16:9-Bild verwenden.",
+      "pHalf": "Halbe Größe",
+      "pHalfHint": "50 % der ursprünglichen Breite und Höhe."
     }
   },
   "image-rotate-flip": {
@@ -259,7 +287,17 @@
       "hint": "Ziehe den Rahmen oder seine Griffe. Ziehe außerhalb, um einen neuen aufzuziehen. Mit den Pfeiltasten verschiebst du ihn schrittweise.",
       "outWidth": "Ausgabebreite",
       "cropDownload": "Zuschneiden und herunterladen",
-      "badImage": "Diese Datei konnte nicht als Bild geöffnet werden. Versuche es mit einer JPG-, PNG- oder WebP-Datei."
+      "badImage": "Diese Datei konnte nicht als Bild geöffnet werden. Versuche es mit einer JPG-, PNG- oder WebP-Datei.",
+      "pInstagram": "Instagram-Beitrag",
+      "pInstagramHint": "Quadratisch, gespeichert mit 1080 x 1080.",
+      "pPortrait": "Instagram-Hochformat",
+      "pPortraitHint": "4:5, gespeichert mit 1080 x 1350, der höchste Feed-Beitrag.",
+      "pStory": "Story oder Reel",
+      "pStoryHint": "9:16, gespeichert mit 1080 x 1920, füllt einen Handybildschirm.",
+      "pYoutube": "YouTube-Thumbnail",
+      "pYoutubeHint": "16:9, gespeichert mit 1280 x 720.",
+      "pProfile": "Profilfoto",
+      "pProfileHint": "Quadratisch, gespeichert mit 400 x 400 für Avatare."
     }
   },
   "image-metadata": {
@@ -588,7 +626,13 @@
       "format": "Format",
       "keepFormat": "Wie das Original",
       "preview": "Vorschau",
-      "badImage": "Diese Datei konnte nicht als Bild geöffnet werden. Versuche es mit einer JPG-, PNG- oder WebP-Datei."
+      "badImage": "Diese Datei konnte nicht als Bild geöffnet werden. Versuche es mit einer JPG-, PNG- oder WebP-Datei.",
+      "pSignature": "Signatur in der Ecke",
+      "pSignatureHint": "Kleines Zeichen in der unteren Ecke, wie ein Fotografen-Credit.",
+      "pProof": "Fotoabzüge zur Freigabe",
+      "pProofHint": "Blasser Text, über das ganze Bild gekachelt, sodass er sich nicht wegschneiden lässt.",
+      "pStamp": "Diagonaler Stempel",
+      "pStampHint": "Ein großes schräges Zeichen quer über der Mitte, wie ENTWURF oder MUSTER."
     }
   },
   "image-filters": {

@@ -334,7 +334,8 @@
       "xfadeLength": "Długość przenikania",
       "matchLevels": "Wyrównaj głośność",
       "join": "Połącz pliki",
-      "summary": "Pliki: {n} · łącznie {d}"
+      "summary": "Pliki: {n} · łącznie {d}",
+      "summary_one": "{n} plik · łącznie {d}"
     }
   },
   "audio-speed": {
@@ -890,7 +891,16 @@
       "pBalancedHint": "720p, dobry do udostępniania",
       "pHigh": "Wysoka jakość",
       "pHighHint": "1080p, niewielka oszczędność",
-      "pSizeHint": "Wybierz rozmiar w MB"
+      "pSizeHint": "Wybierz rozmiar w MB",
+      "uEmail": "E-mail (25 MB)",
+      "uEmailHint": "Mieści się w limicie załącznika 25 MB w większości usług pocztowych.",
+      "uDiscordHint": "Mieści się w limicie przesyłania 10 MB na darmowym koncie Discord.",
+      "uChat": "Komunikatory (16 MB)",
+      "uChatHint": "Mieści się w limicie wideo 16 MB w popularnych komunikatorach.",
+      "uWeb": "Web 1080p",
+      "uWebHint": "Dobra jakość do 1080p na stronę internetową lub podstronę z wideo.",
+      "compressBy": "Kompresuj do",
+      "byQuality": "Jakość"
     }
   },
   "video-converter": {
@@ -1065,7 +1075,15 @@
       "capped": "Limit klatek: {n}. Skróć klip lub zmniejsz liczbę klatek na sekundę.",
       "trySampleClip": "Wypróbuj przykładowy klip",
       "makingSample": "Nagrywanie 4-sekundowego przykładowego klipu...",
-      "sampleFailed": "Ta przeglądarka nie może nagrać przykładu. Upuść własne wideo."
+      "sampleFailed": "Ta przeglądarka nie może nagrać przykładu. Upuść własne wideo.",
+      "pSticker": "Naklejka",
+      "pStickerHint": "240 px, 10 kl./s, 64 kolory: malutki plik na reakcje.",
+      "pChat": "Slack i Discord",
+      "pChatHint": "360 px, 12 kl./s: wystarczająco mały do przesyłania na czat.",
+      "pSmooth": "Płynny",
+      "pSmoothHint": "480 px przy 20 kl./s dla płynniejszego ruchu.",
+      "pHq": "Wysoka jakość",
+      "pHqHint": "640 px, 24 kl./s, pełne kolory. Większy plik."
     }
   },
   "gif-maker-media": {
@@ -1365,8 +1383,22 @@
       "qHigh": "Wysoka",
       "systemAudio": "Nagrywaj dźwięk systemu lub karty",
       "audioNote": "Dźwięk systemowy zależy od przeglądarki i tego, co udostępniasz: Chrome i Edge mogą przechwytywać dźwięk karty wszędzie, a dźwięk całego ekranu w Windows i ChromeOS. Firefox i Safari nagrywają tylko obraz. Telefony nie mogą udostępniać ekranu z przeglądarki.",
-      "shareDenied": "Udostępnianie ekranu zostało anulowane lub zablokowane."
-    }
+      "shareDenied": "Udostępnianie ekranu zostało anulowane lub zablokowane.",
+      "pTutorial": "Samouczek",
+      "pTutorialHint": "Ekran, dźwięk komputera i Twój głos w 30 kl./s.",
+      "pBug": "Zgłoszenie błędu",
+      "pBugHint": "Bez dźwięku, 15 kl./s i mały rozmiar, łatwy do dołączenia do zgłoszenia.",
+      "pMeeting": "Spotkanie",
+      "pMeetingHint": "Dźwięk komputera i Twój mikrofon w 15 kl./s, mały plik na długie rozmowy.",
+      "pSmooth": "Płynny ruch",
+      "pSmoothHint": "60 kl./s w wysokiej jakości do dem i gier. Większe pliki."
+    },
+    "howto": [
+      "Wybierz format, jakość i liczbę klatek na sekundę oraz włącz mikrofon lub dźwięk systemowy, jeśli potrzebujesz dźwięku.",
+      "Naciśnij Rozpocznij nagrywanie i wybierz ekran, okno lub kartę do udostępnienia.",
+      "Wstrzymuj i wznawiaj nagrywanie według potrzeb, a potem naciśnij Zatrzymaj.",
+      "Odtwórz nagranie i pobierz je. Nic nie jest przesyłane."
+    ]
   },
   "webcam-recorder": {
     "name": "Nagrywanie z kamery",
@@ -1440,7 +1472,13 @@
       "noiseSuppression": "Redukcja szumów",
       "echoCancellation": "Usuwanie echa",
       "autoGain": "Automatyczne wzmocnienie",
-      "convertLatest": "Twoje ostatnie nagranie, gotowe do zapisania jako WAV, MP3 lub w innym formacie:"
+      "convertLatest": "Twoje ostatnie nagranie, gotowe do zapisania jako WAV, MP3 lub w innym formacie:",
+      "pVoice": "Notatka głosowa",
+      "pVoiceHint": "Usuwanie szumu i echa oraz kontrola poziomu, do mowy w zwykłym pomieszczeniu.",
+      "pPodcast": "Podcast",
+      "pPodcastHint": "Tylko usuwanie szumu, dzięki czemu głos zachowuje naturalną dynamikę.",
+      "pMusic": "Muzyka",
+      "pMusicHint": "Bez żadnej obróbki, do instrumentów i śpiewu."
     }
   }
 }

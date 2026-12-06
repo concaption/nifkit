@@ -237,7 +237,13 @@
       "f3": "IVF: Termin = Transferdatum + 266 Tage − Embryonenalter (3 oder 5 Tage)",
       "f4": "Ultraschall: Termin = Ultraschalldatum + 280 Tage − Schwangerschaftsalter beim Ultraschall",
       "enterValues": "Wählen Sie ein Datum (und eine Zykluslänge von 20-45 Tagen), um Ihren Geburtstermin zu sehen."
-    }
+    },
+    "howto": [
+      "Wähle, wovon aus berechnet werden soll: letzte Periode, Empfängnis, IVF-Transfer oder Ultraschall.",
+      "Wähle das Datum und gib bei Bedarf deine Zykluslänge, das Embryoalter oder das Alter beim Ultraschall an.",
+      "Lies den voraussichtlichen Geburtstermin, deine aktuelle Schwangerschaftswoche und dein Trimester ab.",
+      "Sieh dir den Zeitplan für Untersuchungen und Meilensteine an. Dies ist eine Schätzung und keine medizinische Beratung."
+    ]
   },
   "ovulation-calculator": {
     "name": "Eisprungrechner",
@@ -273,7 +279,13 @@
       "f2": "Fruchtbares Fenster = 5 Tage vor bis 1 Tag nach dem Eisprung (Spermien überleben bis zu 5 Tage, die Eizelle etwa 1 Tag)",
       "f3": "Nächste Periode = Beginn der letzten Periode + Zykluslänge",
       "enterValues": "Geben Sie einen Zyklus von 20-45 Tagen, eine Periode von 1-10 Tagen und eine Lutealphase von 9-18 Tagen ein."
-    }
+    },
+    "howto": [
+      "Wähle den ersten Tag deiner letzten Periode.",
+      "Gib deine übliche Zykluslänge und Periodendauer ein. Ändere die Lutealphase nur, wenn du deine eigene kennst.",
+      "Lies dein fruchtbares Fenster, den Eisprung und die nächste Periode ab, im Kalender markiert.",
+      "Wirf einen Blick auf die nächsten 12 Zyklen. Dies ist eine Schätzung und weder medizinische Beratung noch Verhütung."
+    ]
   },
   "one-rep-max-calculator": {
     "name": "1RM-Rechner",

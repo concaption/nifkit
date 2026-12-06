@@ -1,0 +1,30 @@
+{
+  "pdf-flip": {
+    "name": "Odbij strony PDF",
+    "desc": "Odbijaj strony PDF w poziomie lub w pionie, na wszystkich stronach albo tylko na wybranych, bez utraty ostrości tekstu i grafiki wektorowej.",
+    "t": {
+      "direction": "Kierunek",
+      "horizontal": "Odbij od lewej do prawej",
+      "horizontalHint": "Jak odbicie w lustrze. Dobre do nadruków termotransferowych i wydruków podświetlanych od tyłu.",
+      "vertical": "Odbij do góry nogami",
+      "verticalHint": "Góra i dół zamieniają się miejscami, a strona jest odbita lustrzanie.",
+      "both": "Oba",
+      "bothHint": "Odbija w obu kierunkach. Wygląda jak obrót o 180 stopni.",
+      "pagesLabel": "Strony",
+      "allPages": "Wszystkie strony",
+      "badRange": "Sprawdź numery stron. Użyj zapisu takiego jak 1-3, 5, 8-.",
+      "preview": "Podgląd",
+      "previewOf": "Podgląd strony {n}",
+      "willFlip": "Odbitych zostanie {n} z {total} stron",
+      "save": "Zapisz PDF",
+      "note": "Zawartość strony jest odbijana jako wektory, więc tekst pozostaje zaznaczalny i ostry. Linki przesuwają się razem z zawartością. Pola formularzy i komentarze zachowują czytelny tekst.",
+      "failed": "Coś poszło nie tak podczas przetwarzania tego pliku PDF.",
+      "badPdf": "Nie można otworzyć tego pliku PDF. Może być uszkodzony lub nie być plikiem PDF.",
+      "pageCount": "Liczba stron: {n}",
+      "needPassword": "Ten plik PDF jest chroniony hasłem. Podaj hasło, aby go otworzyć.",
+      "password": "Hasło",
+      "wrongPassword": "Nieprawidłowe hasło.",
+      "unlock": "Odblokuj"
+    }
+  }
+}

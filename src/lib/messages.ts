@@ -5,7 +5,7 @@ import { PACKS } from "./tools";
 
 export type Messages = typeof enBase & { tools: Record<string, ToolMessages> };
 export type ToolStrings = Record<string, string>;
-export type ToolMessages = { name: string; desc: string; t?: ToolStrings };
+export type ToolMessages = { name: string; desc: string; howto?: string[]; t?: ToolStrings };
 
 // Deep-merge so a locale file may be partial; missing keys fall back to English.
 function merge<T>(base: T, over: unknown): T {

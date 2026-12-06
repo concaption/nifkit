@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Controls, Check, Segmented, fmt, type ToolProps } from "./kit";
 import { GameBar, GameCanvas, Help, TouchPad, prep, rand, rr, statusOverlay, useBest, useKeys, useLoop, usePalette, useStatus, type PointerInfo } from "./_arcade-sc/shell";
 import { newSnake, step, turn, type Dir, type Snake } from "./_arcade-sc/snake";
@@ -25,9 +25,31 @@ export default function SnakeGame({ t }: ToolProps) {
   const game = useRef<Snake>(newSnake(COLS, ROWS, false, rand));
   const acc = useRef(0);
   const swipe = useRef<{ x: number; y: number } | null>(null);
+  // When the last game ended, so a key still held from the crash does not restart at once.
+  const overAt = useRef(0);
+  const newBest = useRef(false);
 
-  const start = () => {
+  // Remember speed and wrap mode in this browser.
+  useEffect(() => {
+    try {
+      const v = JSON.parse(localStorage.getItem("arcade:snake:opts") || "{}");
+      if (v.speed in SPEEDS) setSpeed(v.speed);
+      if (typeof v.wrap === "boolean") setWrap(v.wrap);
+    } catch {
+      /* storage blocked */
+    }
+  }, []);
+  useEffect(() => {
+    try {
+      localStorage.setItem("arcade:snake:opts", JSON.stringify({ speed, wrap }));
+    } catch {
+      /* storage blocked */
+    }
+  }, [speed, wrap]);
+
+  const start = (dir?: Dir) => {
     game.current = newSnake(COLS, ROWS, wrap, rand);
+    if (dir) turn(game.current, dir);
     acc.current = 0;
     setScore(0);
     setStatus("playing");
@@ -35,14 +57,17 @@ export default function SnakeGame({ t }: ToolProps) {
   };
   const pause = () => setStatus(st.current === "paused" ? "playing" : "paused");
   const end = () => {
+    newBest.current = game.current.score > 0 && game.current.score > best;
     submit(game.current.score);
+    overAt.current = performance.now();
     setStatus("over");
   };
 
-  const key = (k: string, down: boolean) => {
+  const key = (k: string, down: boolean, e?: KeyboardEvent) => {
     if (!down) return;
+    const idle = st.current === "ready" || st.current === "over";
     if (k === " " || k === "Enter") {
-      if (st.current === "ready" || st.current === "over") start();
+      if (idle && performance.now() - overAt.current > 500) start();
       else if (k === " ") pause();
       return;
     }
@@ -51,14 +76,23 @@ export default function SnakeGame({ t }: ToolProps) {
       return;
     }
     const d = KEY_DIR[k];
-    if (d && st.current === "playing") turn(game.current, d);
+    if (!d) return;
+    if (st.current === "playing") turn(game.current, d);
+    else if (st.current === "paused") {
+      setStatus("playing");
+      turn(game.current, d);
+    } else if (idle && performance.now() - overAt.current > 500) {
+      // Like most snake games: the first arrow key starts the game heading that way.
+      e?.preventDefault();
+      start(d);
+    }
   };
   useKeys(key, status === "playing");
 
   const onPointer = (p: PointerInfo) => {
     if (p.type === "down") {
       swipe.current = { x: p.x, y: p.y };
-      if (st.current !== "playing" && st.current !== "paused") start();
+      if (st.current !== "playing" && st.current !== "paused" && performance.now() - overAt.current > 500) start();
     } else if (p.type === "move" && swipe.current) {
       const dx = p.x - swipe.current.x;
       const dy = p.y - swipe.current.y;
@@ -107,7 +141,7 @@ export default function SnakeGame({ t }: ToolProps) {
       ctx.fill();
     });
     ctx.globalAlpha = 1;
-    statusOverlay(ctx, W, H, p, st.current, t, st.current === "over" ? { sub: fmt(t.finalScore, { score: g.score }) } : undefined);
+    statusOverlay(ctx, W, H, p, st.current, t, st.current === "over" ? { title: newBest.current ? t.newBest : t.gameOver, sub: fmt(t.overSub ?? t.finalScore, { score: g.score }) } : undefined);
   });
 
   return (
@@ -116,7 +150,7 @@ export default function SnakeGame({ t }: ToolProps) {
         <Segmented label={t.speed} showLabel value={speed} onChange={(v) => setSpeed(v)} options={[{ value: "slow", label: t.slow }, { value: "normal", label: t.normal }, { value: "fast", label: t.fast }]} />
         <Check label={t.wrapWalls} v={wrap} set={(v) => (setWrap(v), status !== "ready" && setStatus("ready"))} />
       </Controls>
-      <GameBar t={t} status={status} onStart={start} onPause={pause} onRestart={start} stats={[{ label: t.score, value: score }, { label: t.best, value: best }, { label: t.length, value: game.current.body.length }]} />
+      <GameBar t={t} status={status} onStart={() => start()} onPause={pause} onRestart={() => start()} stats={[{ label: t.score, value: score }, { label: t.best, value: best }, { label: t.length, value: game.current.body.length }]} />
       <GameCanvas canvasRef={canvas} w={W} h={H} label={t.canvasLabel} onPointer={onPointer} />
       <TouchPad t={t} onKey={key} />
       <Help>{t.help}</Help>

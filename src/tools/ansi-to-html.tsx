@@ -24,7 +24,7 @@ export default function AnsiToHtml({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
-      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".txt,.log,.ans,.out,text/plain" placeholder={t.placeholder} sample={ANSI_SAMPLE} sampleLabel={t.sample} rows={8} />
+      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".txt,.log,.ans,.out,text/plain" placeholder={t.placeholder} sample={ANSI_SAMPLE} rows={8} />
       <Controls>
         <Select label={t.palette} value={palette} onChange={(v) => setPalette(v as PaletteName)} containerClassName="w-44" options={[{ value: "vscode", label: "VS Code" }, { value: "xterm", label: "xterm" }, { value: "solarized", label: "Solarized" }]} />
         <Segmented label={t.mode} showLabel value={mode} onChange={setMode} options={[{ value: "inline", label: t.inline }, { value: "classes", label: t.classes }]} />

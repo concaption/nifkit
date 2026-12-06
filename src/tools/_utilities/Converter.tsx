@@ -5,14 +5,48 @@ import { useState } from "react";
 import { ArrowLeftRight } from "@/components/icons";
 import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
-import { CopyButton, ErrorText, fmt, type Common } from "../kit";
+import { CopyButton, ErrorText, fmt, useUrlState, type Common } from "../kit";
 import { cn } from "@/lib/utils";
 import { parseNum, plain, sig } from "./num";
 import { GROUPS, convert } from "./units";
 import { ModeSwitch, Num } from "./ui";
 import { useUnitPreset } from "@/lib/unit-preset";
 
-export function Converter({ groups, t, c, initial = "1" }: { groups: string[]; t: Record<string, string>; c: Common; initial?: string }) {
+/** Feet and inches typed as 5'9", 5' 9, 5ft 9in or 5 ft 9.5 in, returned in feet. null when the text is not that form. */
+export function parseFtIn(raw: string): number | null {
+  const m = raw.trim().match(/^(\d+(?:[.,]\d+)?)\s*(?:'|′|ft|feet|foot)\s*(?:(\d+(?:[.,]\d+)?)\s*(?:"|″|''|in|inch|inches)?)?$/i);
+  if (!m) return null;
+  return Number(m[1].replace(",", ".")) + (m[2] ? Number(m[2].replace(",", ".")) / 12 : 0);
+}
+
+/** Nearest 1/16 inch as a tape-measure fraction: 3.937 -> "3 15/16". */
+function inchFraction(x: number): string | null {
+  const sixteenths = Math.round(x * 16);
+  if (sixteenths <= 0 || Math.abs(sixteenths / 16 - x) < 1e-9) return null;
+  const whole = Math.floor(sixteenths / 16);
+  let num = sixteenths % 16,
+    den = 16;
+  if (!num) return null;
+  while (num % 2 === 0) (num /= 2), (den /= 2);
+  return `${whole ? `${whole.toLocaleString()} ` : ""}${num}/${den}`;
+}
+
+export function Converter({
+  groups,
+  t,
+  c,
+  initial = "1",
+  from: defFrom,
+  to: defTo,
+}: {
+  groups: string[];
+  t: Record<string, string>;
+  c: Common;
+  initial?: string;
+  /** Default units for this page when the URL or a unit-pair page does not set them (e.g. cm to in on length-converter). */
+  from?: string;
+  to?: string;
+}) {
   // ?from=&to= (or a unit-pair page preset) picks the first group that has both units, else the one with either.
   const has = (k: string, id: string) => GROUPS[k].units.some((u) => u.id === id);
   const preset = useUnitPreset((id) => groups.some((k) => has(k, id)));
@@ -21,11 +55,22 @@ export function Converter({ groups, t, c, initial = "1" }: { groups: string[]; t
     return groups.find((k) => (!a || has(k, a)) && (!b || has(k, b))) ?? groups.find((k) => (a && has(k, a)) || (b && has(k, b))) ?? groups[0];
   });
   const g = GROUPS[gid];
-  const [from, setFrom] = useState(() => (preset.from && has(gid, preset.from) ? preset.from : g.from));
-  const [to, setTo] = useState(() => (preset.to && has(gid, preset.to) && preset.to !== from ? preset.to : g.to));
+  const [from, setFrom] = useState(() => (preset.from && has(gid, preset.from) ? preset.from : defFrom && has(gid, defFrom) && !preset.to ? defFrom : g.from));
+  const [to, setTo] = useState(() => (preset.to && has(gid, preset.to) && preset.to !== from ? preset.to : defTo && has(gid, defTo) && defTo !== from && !preset.from ? defTo : g.to));
   const [val, setVal] = useState(initial);
+  // ?v= sets the value; the URL then follows value and units so the page link reopens this conversion.
+  // Units are written only once they differ from what the page opened with (unit-pair pages keep clean
+  // URLs), or when the URL already had them; ?from/?to are read by useUnitPreset above.
+  const [opened] = useState(() => ({ f: from, t: to }));
+  useUrlState({
+    v: { value: val.trim(), set: setVal, default: initial, parse: (v) => (Number.isFinite(parseNum(v)) || parseFtIn(v) != null ? v.slice(0, 40) : null) },
+    from: { value: from, default: opened.f, sticky: true },
+    to: { value: to, default: opened.t, sticky: true },
+  });
   const ids = g.units.map((u) => u.id);
-  const f = ids.includes(from) ? from : g.from;
+  // 5'9" style input counts as feet whatever the From unit says.
+  const ftIn = gid === "length" ? parseFtIn(val) : null;
+  const f = ftIn != null && ids.includes("ft") ? "ft" : ids.includes(from) ? from : g.from;
   const tt = ids.includes(to) ? to : g.to;
   const name = (id: string) => {
     const u = g.units.find((x) => x.id === id)!;
@@ -34,10 +79,40 @@ export function Converter({ groups, t, c, initial = "1" }: { groups: string[]; t
   };
   const sym = (id: string) => g.units.find((x) => x.id === id)!.sym;
   const opts = g.units.map((u) => ({ value: u.id, label: name(u.id) }));
-  const n = parseNum(val);
+  const n = ftIn ?? parseNum(val);
   const valid = Number.isFinite(n);
   const res = valid ? convert(gid, n, f, tt) : NaN;
   const belowZero = gid === "temperature" && valid && convert(gid, n, f, "K") < 0;
+  // Everyday mixed units: 2 lb 3.3 oz, 11 st 0.3 lb, 5 ft 9 in.
+  const mixed = (() => {
+    if (!valid || !Number.isFinite(res) || res <= 0) return null;
+    const split = (big: string, small: string, per: number, bigVal: number) => {
+      let whole = Math.floor(bigVal + 1e-9);
+      let rest = Math.round((bigVal - whole) * per * 10) / 10;
+      if (rest >= per) (whole += 1), (rest = 0);
+      return whole >= 1 ? `${whole.toLocaleString()} ${big} ${rest.toLocaleString(undefined, { maximumFractionDigits: 1 })} ${small}` : null;
+    };
+    if (gid === "weight" && tt === "lb") return split("lb", "oz", 16, res);
+    if (gid === "weight" && tt === "st") return split("st", "lb", 14, res);
+    if (gid === "length" && (tt === "ft" || tt === "in")) return split("ft", "in", 12, tt === "ft" ? res : res / 12);
+    return null;
+  })();
+  const frac = gid === "length" && tt === "in" && valid && res > 0 && res < 1e5 ? inchFraction(res) : null;
+  // The arithmetic with the user's own numbers.
+  const worked = (() => {
+    if (gid !== "temperature" || !valid || !Number.isFinite(res)) return null;
+    const a = `${sig(n)} ${sym(f)}`,
+      b = `${sig(res)} ${sym(tt)}`;
+    const k = `${f}>${tt}`;
+    if (k === "C>F") return `${a} × 9/5 + 32 = ${b}`;
+    if (k === "F>C") return `(${a} - 32) × 5/9 = ${b}`;
+    if (k === "C>K") return `${a} + 273.15 = ${b}`;
+    if (k === "K>C") return `${a} - 273.15 = ${b}`;
+    if (k === "F>K") return `(${a} - 32) × 5/9 + 273.15 = ${b}`;
+    if (k === "K>F") return `(${a} - 273.15) × 9/5 + 32 = ${b}`;
+    return null;
+  })();
+  const common = gid === "temperature" ? [-40, -10, 0, 10, 20, 25, 30, 37, 40, 100] : [1, 2, 5, 10, 20, 50, 100, 1000];
 
   const switchGroup = (k: string) => {
     setGid(k);
@@ -85,8 +160,21 @@ export function Converter({ groups, t, c, initial = "1" }: { groups: string[]; t
           )}
         </div>
         <CopyButton text={valid ? plain(res) : ""} c={c} />
+        {(mixed || frac) && (
+          <p className="w-full text-sm text-text-secondary tabular-nums" dir="ltr">
+            {mixed && <>= {mixed}</>}
+            {mixed && frac && <span className="mx-2 text-text-tertiary">·</span>}
+            {frac && <>≈ {frac} in</>}
+          </p>
+        )}
       </div>
+      {worked && (
+        <p className="text-sm tabular-nums text-text-secondary" dir="ltr">
+          {worked}
+        </p>
+      )}
       {gid === "temperature" && t.formula && valid && <p className="text-sm text-text-tertiary">{fmt(t.formula, {})}</p>}
+      {gid === "length" && t.ftInHint && <p className="text-sm text-text-tertiary">{t.ftInHint}</p>}
       <div>
         <h2 className="mb-2 text-sm font-medium text-text-primary">{t.allUnits}</h2>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
@@ -109,6 +197,26 @@ export function Converter({ groups, t, c, initial = "1" }: { groups: string[]; t
                 </div>
               </button>
             ))}
+        </div>
+      </div>
+      <div>
+        <h2 className="mb-2 text-sm font-medium text-text-primary">{fmt(t.commonValues ?? c.commonValues ?? "{from} to {to}", { from: sym(f), to: sym(tt) })}</h2>
+        <div className="grid grid-cols-2 gap-x-6 rounded-xl border border-border bg-surface-card px-3 py-1 text-sm tabular-nums shadow-xs sm:grid-cols-4" dir="ltr">
+          {common.map((x) => (
+            <button
+              key={x}
+              type="button"
+              onClick={() => setVal(String(x))}
+              className="flex justify-between gap-2 border-b border-border py-1.5 text-start last:border-b-0 hover:text-brand-primary focus-visible:shadow-focus focus-visible:outline-none"
+            >
+              <span className="text-text-secondary">
+                {x.toLocaleString()} {sym(f)}
+              </span>
+              <span className="text-text-primary">
+                {sig(convert(gid, x, f, tt), 6)} {sym(tt)}
+              </span>
+            </button>
+          ))}
         </div>
       </div>
     </div>

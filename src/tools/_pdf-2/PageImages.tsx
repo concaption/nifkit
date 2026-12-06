@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Slider } from "@/components/ui/Slider";
 import { cn } from "@/lib/utils";
-import { Check, Controls, ErrorText, MoreOptions, Segmented, baseName, download, fmt, formatBytes, type Common } from "../kit";
+import { Check, Controls, ErrorText, MoreOptions, Presets, Segmented, baseName, download, fmt, formatBytes, usePresets, type Common } from "../kit";
 import { canvasToBlob } from "../image-batch";
 import { parseRanges } from "../pdf";
 import { PdfPicker, pickerText, usePdfFile } from "./file";
@@ -40,6 +40,16 @@ export default function PageImages({ t, c, type, ext }: { t: Record<string, stri
   const [supported, setSupported] = useState(true);
 
   useEffect(() => setSupported(supportsType(type)), [type]);
+  // Use cases (?preset=print). Settings changes re-render on their own, so a preset just sets them.
+  const presets = usePresets(
+    [
+      { id: "screen", label: t.pScreen, hint: t.pScreenHint, values: { dpi: "150", transparent: false } },
+      { id: "print", label: t.pPrint, hint: t.pPrintHint, values: { dpi: "300", transparent: false } },
+      { id: "thumbnails", label: t.pThumbs, hint: t.pThumbsHint, values: { dpi: "72", transparent: false } },
+      ...(type === "image/png" ? [{ id: "transparent", label: t.pTransparent, hint: t.pTransparentHint, values: { dpi: "300", transparent: true } }] : []),
+    ],
+    { dpi: [dpi, setDpi], transparent: [transparent, setTransparent] },
+  );
   const urls = useRef<string[]>([]);
   const clear = () => {
     urls.current.forEach((u) => URL.revokeObjectURL(u));
@@ -113,6 +123,7 @@ export default function PageImages({ t, c, type, ext }: { t: Record<string, stri
 
   return (
     <div className="space-y-4">
+      <Presets ctl={presets} c={c} />
       <PdfPicker c={c} pdf={pdf} tx={pickerText(t)} />
       {!supported && <ErrorText msg={t.unsupported} />}
       {pdf.bytes && (

@@ -6,7 +6,7 @@ import { Check, Panel, Stat, Stats, type ToolProps } from "./kit";
 import { TextInput } from "./_text/TextInput";
 import { MiniStats } from "./_text/MiniStats";
 import { PROSE_SAMPLE } from "./_text/samples";
-import { STOPWORDS, duration, easeLabelKey, graphemes, paragraphs, readability, round, sentences, words } from "./_text/text";
+import { STOPWORDS, duration, easeLabelKey, graphemes, paragraphs, readability, round, sentences, words, countWords } from "./_text/text";
 
 export default function TextAnalyzer({ t, c }: ToolProps) {
   const [s, setS] = useState(PROSE_SAMPLE);
@@ -22,7 +22,7 @@ export default function TextAnalyzer({ t, c }: ToolProps) {
     lower.forEach((w) => freq.set(w, (freq.get(w) ?? 0) + 1));
     const letters = ws.reduce((n, w) => n + [...w].length, 0);
     const longestWord = ws.reduce((m, w) => ([...w].length > [...m].length ? w : m), "");
-    const longestSentence = ss.reduce((m, x) => (words(x).length > words(m).length ? x : m), "");
+    const longestSentence = ss.reduce((m, x) => (countWords(x) > countWords(m) ? x : m), "");
     return {
       ws,
       ss,
@@ -117,7 +117,7 @@ export default function TextAnalyzer({ t, c }: ToolProps) {
               <h2 className="text-sm font-medium text-text-primary">{t.longestSentence}</h2>
               <p className="mt-1 break-words text-text-secondary" dir="auto">{a.longestSentence}</p>
               <p className="mt-1 text-xs text-text-tertiary">
-                {words(a.longestSentence).length} {t.wordsUnit}
+                {countWords(a.longestSentence)} {t.wordsUnit}
               </p>
             </div>
           </Panel>

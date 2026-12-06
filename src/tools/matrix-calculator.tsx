@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Controls, CopyButton, ErrorText, Field, Panel, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, CopyButton, ErrorText, Field, Panel, Segmented, Stat, Stats, fmt, useUrlState, type ToolProps } from "./kit";
 import { type Field as NumField, type Frac, Q, R, fmtNum, frac, parseFrac } from "./_eng-math/field";
 import { addM, charPoly, clone, det, identity, inverse, lu, mul, nullSpace, opText, rowReduce, scaleM, trace, transpose, type Mat, type RowOp } from "./_eng-math/linalg";
 import { type C, eigen, eigenvalues } from "./_eng-math/eigen";
@@ -67,6 +67,10 @@ export default function MatrixCalculator({ t, c }: ToolProps) {
   const [k, setK] = useState("2");
   const [pow, setPow] = useState<number | null>(3);
   const [dec, setDec] = useState(4);
+  // ?op=det opens the determinant directly (linked from search pages and other tools).
+  useUrlState({
+    op: { value: op, set: (v: Op) => { setOp(v); if (v === "det") setA(EXAMPLES.det4.a); }, default: "inverse" as Op, parse: (v) => (["add", "sub", "mul", "scalar", "transpose", "det", "inverse", "rref", "rank", "lu", "eigen", "power"].includes(v) ? (v as Op) : null) },
+  });
 
   const result = useMemo(() => {
     const cells = BINARY.includes(op) ? [...a.flat(), ...b.flat()] : a.flat();
@@ -135,15 +139,18 @@ export default function MatrixCalculator({ t, c }: ToolProps) {
         case "det": {
           const r = det(F, A);
           if (n === 2) steps.push({ title: t.s_det2, lines: [`det = (${F.str(A[0][0], dec)})(${F.str(A[1][1], dec)}) - (${F.str(A[0][1], dec)})(${F.str(A[1][0], dec)}) = ${F.str(r.value, dec)}`] });
-          if (n === 3) {
-            const m = (i: number, j: number) => A[i][j];
-            const minor = (j: number) => {
-              const cs = [0, 1, 2].filter((x) => x !== j);
-              return F.sub(F.mul(m(1, cs[0]), m(2, cs[1])), F.mul(m(1, cs[1]), m(2, cs[0])));
-            };
+          if (n >= 3 && n <= 5) {
+            // Laplace (cofactor) expansion along the row with the most zeros.
+            const zeros = A.map((row) => row.filter((v) => F.isZero(v)).length);
+            const ri = zeros.indexOf(Math.max(...zeros));
+            const minor = (j: number) => det(F, A.filter((_, i) => i !== ri).map((row) => row.filter((_, jj) => jj !== j))).value;
+            const terms = A[ri].map((v, j) => ({ j, v, sign: (ri + j) % 2 ? "-" : "+" })).filter((x) => !F.isZero(x.v));
             steps.push({
-              title: t.s_cofactor,
-              lines: [0, 1, 2].map((j) => `${j % 2 ? "-" : "+"} (${F.str(m(0, j), dec)}) × M1${j + 1},  M1${j + 1} = ${F.str(minor(j), dec)}`).concat([`det = ${F.str(r.value, dec)}`]),
+              title: fmt(t.s_cofactorRow, { r: ri + 1 }),
+              lines: terms
+                .map(({ j, v, sign }) => `${sign} (${F.str(v, dec)}) × M${ri + 1}${j + 1},  M${ri + 1}${j + 1} = ${F.str(minor(j), dec)}`)
+                .concat([`det = ${F.str(r.value, dec)}`]),
+              note: terms.length < n ? t.n_zeroTerms : undefined,
             });
           }
           steps.push({ title: t.s_elim, mats: [{ m: S(A) }] });

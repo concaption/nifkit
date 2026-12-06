@@ -1,8 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Select } from "@/components/ui/Select";
-import { Check, fmt, type ToolProps } from "./kit";
-import { Transform } from "./_text/Transform";
+import { TextTransform, Check, fmt, type ToolProps } from "./kit";
 
 export default function SortLines({ t, c }: ToolProps) {
   const [mode, setMode] = useState("az");
@@ -11,9 +10,9 @@ export default function SortLines({ t, c }: ToolProps) {
   const [dedupe, setDedupe] = useState(false);
   const [trim, setTrim] = useState(false);
   return (
-    <Transform
+    <TextTransform
       c={c}
-      t={t}
+      openLabel={c.openFile}
       example={"Zoe Martin\nadam Lee\nfile10.txt\nfile2.txt\nCarlos Ruiz\n42 apples\n7 apples\nBeatrice Hall\nfile1.txt"}
       summary={(_, b) => fmt(t.summary, { n: (b ? b.split(/\r?\n/).length : 0).toLocaleString() })}
       outName="sorted.txt"

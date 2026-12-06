@@ -101,7 +101,13 @@
       "date": "Date",
       "hijri": "Hégire",
       "print": "Imprimer"
-    }
+    },
+    "howto": [
+      "Recherchez votre ville ou appuyez sur Utiliser ma position. Vous pouvez aussi saisir des coordonnées.",
+      "Vérifiez la méthode de calcul et la méthode de l'Asr, Standard ou Hanafi, utilisée dans votre région.",
+      "Consultez les horaires du jour : Fajr, lever du soleil, Dhuhr, Asr, Maghrib et Isha, avec un compte à rebours jusqu'à la prochaine prière.",
+      "Ouvrez le calendrier mensuel pour l'imprimer. Votre ville est enregistrée et les horaires fonctionnent hors ligne."
+    ]
   },
   "qibla-finder": {
     "name": "Direction de la Qibla",

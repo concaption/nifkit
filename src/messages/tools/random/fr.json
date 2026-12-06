@@ -19,8 +19,28 @@
       "entriesHint": "Un par ligne. Ajoutez un poids avec *3 (par exemple : Pizza *3) pour qu'une entrée ait trois fois plus de chances.",
       "shuffle": "Mélanger l'ordre",
       "history": "Historique ({n})",
-      "fair": "Le gagnant est tiré avec le générateur aléatoire cryptographique de votre navigateur avant que la roue ne commence à tourner : l'animation ne change jamais les probabilités."
-    }
+      "fair": "Le gagnant est tiré avec le générateur aléatoire cryptographique de votre navigateur avant que la roue ne commence à tourner : l'animation ne change jamais les probabilités.",
+      "removeOne": "Retirer {name}",
+      "spaceHint": "Cliquez sur la roue ou appuyez sur Espace pour la faire tourner. Votre liste est conservée dans ce navigateur et dans le lien de la page.",
+      "pYesNo": "Oui ou non",
+      "pYesNoHint": "Laissez la roue prendre une décision rapide.",
+      "pYesNoList": "Oui\nNon",
+      "pNumbersHint": "Choisissez un nombre de 1 à 10.",
+      "pFood": "Quoi manger",
+      "pFoodHint": "Décidez du dîner en un tour.",
+      "pTruthDare": "Action ou vérité",
+      "pTruthDareHint": "Une roue pour vos soirées jeux.",
+      "pTruthDareList": "Vérité\nAction",
+      "pDays": "Jour de la semaine",
+      "pDaysHint": "Choisissez un jour pour une sortie ou une corvée.",
+      "pDaysList": "Lundi\nMardi\nMercredi\nJeudi\nVendredi\nSamedi\nDimanche"
+    },
+    "howto": [
+      "Saisissez vos entrées, une par ligne. Ajoutez un poids, par exemple Pizza *3, pour donner une plus grande part à une entrée.",
+      "Choisissez un thème de couleurs et indiquez si chaque gagnant doit être retiré après un tour.",
+      "Cliquez sur la roue, appuyez sur Tourner ou sur la barre d'espace.",
+      "Consultez le gagnant et l'historique des tours précédents. Votre liste est conservée dans ce navigateur."
+    ]
   },
   "coin-flip": {
     "name": "Pile ou face",
@@ -47,7 +67,13 @@
       "current": "En cours : {n} x {face}",
       "history": "{n} derniers résultats",
       "fair": "Chaque résultat provient du générateur aléatoire cryptographique de votre navigateur : chaque lancer est un vrai 50/50."
-    }
+    },
+    "howto": [
+      "Choisissez le nombre de pièces à lancer, de 1 à 50, ainsi que leur couleur.",
+      "Renommez pile et face si vous le souhaitez, par exemple Oui et Non.",
+      "Touchez la pièce, appuyez sur Lancer ou sur la barre d'espace.",
+      "Consultez le résultat, le décompte cumulé et la plus longue série. Réinitialiser le décompte repart de zéro."
+    ]
   },
   "lottery-number-generator": {
     "name": "Générateur de numéros de loterie",

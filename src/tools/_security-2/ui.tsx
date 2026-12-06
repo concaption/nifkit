@@ -43,6 +43,7 @@ export function TextFile({
   /** PEM label used when a binary (DER) file is opened. */
   binaryLabel?: string;
   sample?: string;
+  /** Defaults to the common "Try a sample". */
   sampleLabel?: string;
   mono?: boolean;
   extra?: ReactNode;
@@ -55,10 +56,10 @@ export function TextFile({
     <div className="min-w-0">
       <PaneHeader label={label} htmlFor={id}>
         {extra}
-        {sample && sampleLabel && !value && (
+        {sample && !value && (
           <Button type="button" size="sm" variant="secondary" className="gap-1.5" onClick={() => set(sample)}>
             <Sparkles size={15} aria-hidden="true" />
-            {sampleLabel}
+            {sampleLabel ?? c.trySample}
           </Button>
         )}
         <Button type="button" size="sm" variant="ghost" className="gap-1.5" onClick={() => input.current?.click()}>

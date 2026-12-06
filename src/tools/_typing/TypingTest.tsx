@@ -555,6 +555,15 @@ function Keyboard({ map, next, lang, t }: { map: KeyMap; next: { code: string; s
 function Results({ r, t, c, words, lang, unit, best, onNext, onRepeat }: { r: Result; t: Record<string, string>; c: Record<string, string>; words: string[]; lang: LangId; unit: string; best: number | null; onNext: () => void; onRepeat: () => void }) {
   const next = useRef<HTMLButtonElement>(null);
   useEffect(() => next.current?.focus({ preventScroll: true }), []);
+  // A typist is usually mid-word when time runs out: the Space or Enter that follows would press the focused
+  // "Next test" button and wipe the result before it was seen. Ignore presses for a moment after it appears.
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
+  const guard = (fn: () => void) => () => {
+    if (Date.now() - shownAt.current > 900) fn();
+  };
   const secs = r.ms / 1000;
   const unitLabel = unit === "words" ? t.wpmWords : t.wpm;
   const summary = fmt(t.shareText, { wpm: Math.round(r.wpm), acc: Math.round(r.acc), lang: LANGS[lang].label, time: secs.toFixed(0) });
@@ -599,10 +608,10 @@ function Results({ r, t, c, words, lang, unit, best, onNext, onRepeat }: { r: Re
         </div>
       )}
       <div className="flex flex-wrap items-center gap-2">
-        <Button ref={next} type="button" variant="primary" onClick={onNext}>
+        <Button ref={next} type="button" variant="primary" onClick={guard(onNext)}>
           {t.nextTest}
         </Button>
-        <Button type="button" variant="secondary" className="gap-1.5" onClick={onRepeat}>
+        <Button type="button" variant="secondary" className="gap-1.5" onClick={guard(onRepeat)}>
           <RotateCw size={15} aria-hidden="true" />
           {t.repeat}
         </Button>

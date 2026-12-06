@@ -134,7 +134,7 @@ export default function YahrzeitCalculator({ t }: ToolProps) {
         <RabbiNote>{kind === "yahrzeit" ? t.rabbiNoteY : t.rabbiNoteB}</RabbiNote>
       </div>
 
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.custom}>
           <Select
             label={t.adarRule}

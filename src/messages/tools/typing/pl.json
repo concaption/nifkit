@@ -70,7 +70,13 @@
       "wordsTyped": "Słowa poprawne: {right}, błędne: {wrong}",
       "wpm": "WPM",
       "wpmWords": "słów/min"
-    }
+    },
+    "howto": [
+      "Wybierz test: limit czasu, liczbę słów lub fragment tekstu oraz język.",
+      "Kliknij tekst lub po prostu zacznij pisać. Czas zaczyna się liczyć od pierwszego naciśnięcia klawisza.",
+      "Wpisuj każde słowo i naciśnij Spację, aby przejść dalej. Naciśnij Esc, aby w każdej chwili zacząć od nowa.",
+      "Sprawdź swoje słowa na minutę, dokładność i wykres prędkości, a potem naciśnij Enter, aby rozpocząć kolejny test."
+    ]
   },
   "hindi-typing-test": {
     "name": "Test pisania w hindi",

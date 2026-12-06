@@ -345,7 +345,15 @@
       "strongHint": "Smaller images at lower quality.",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct.",
-      "imagesOptimizedN": "{n} of {total} images re-compressed"
+      "imagesOptimizedN": "{n} of {total} images re-compressed",
+      "pEmail": "Email",
+      "pEmailHint": "Strong compression, small enough to attach.",
+      "pScreen": "Screen",
+      "pScreenHint": "Balanced size, still sharp for reading on screens.",
+      "pPrint": "Print",
+      "pPrintHint": "Light compression that keeps images good for printing.",
+      "pSmallest": "Smallest",
+      "pSmallestHint": "Flattens pages to grey images for the smallest file. Text stops being selectable."
     }
   },
   "pdf-organizer": {
@@ -723,7 +731,13 @@
       "password": "Password",
       "quality": "Resolution",
       "unlock": "Unlock",
-      "wrongPassword": "That password is not correct."
+      "wrongPassword": "That password is not correct.",
+      "pScreen": "Screen",
+      "pScreenHint": "144 DPI JPG, clear on screens and light to share.",
+      "pPrint": "Print",
+      "pPrintHint": "288 DPI JPG at high quality, close to print resolution.",
+      "pThumbs": "Thumbnails",
+      "pThumbsHint": "Small 72 DPI previews of each page."
     }
   },
   "pdf-watermark": {
@@ -762,7 +776,19 @@
       "tl": "Top left",
       "tr": "Top right",
       "unlock": "Unlock",
-      "wrongPassword": "That password is not correct."
+      "wrongPassword": "That password is not correct.",
+      "pConfidential": "Confidential",
+      "pConfidentialHint": "A red CONFIDENTIAL across the middle of each page.",
+      "pDraft": "Draft",
+      "pDraftHint": "A grey DRAFT across each page while a document is unfinished.",
+      "pCopy": "Copy",
+      "pCopyHint": "Light grey COPY tiled over every page.",
+      "pSample": "Sample",
+      "pSampleHint": "SAMPLE tiled over every page, for previews you share before payment.",
+      "wConfidential": "CONFIDENTIAL",
+      "wDraft": "DRAFT",
+      "wCopy": "COPY",
+      "wSample": "SAMPLE"
     }
   },
   "pdf-page-numbers": {
@@ -806,7 +832,15 @@
       "tokensHint": "Use {n} for the number, {total} for the page count, {roman} or {letter} for other styles.",
       "tr": "Top right",
       "unlock": "Unlock",
-      "wrongPassword": "That password is not correct."
+      "wrongPassword": "That password is not correct.",
+      "pReport": "Report",
+      "pReportHint": "\"Page 1 of 10\" centred at the bottom.",
+      "pSimple": "Simple",
+      "pSimpleHint": "Just the number, centred at the bottom.",
+      "pBook": "Book",
+      "pBookHint": "Numbers on the outer corner, mirrored on left and right pages for printing both sides.",
+      "pRoman": "Front matter",
+      "pRomanHint": "Roman numerals (i, ii, iii) for a preface or contents pages."
     }
   },
   "pdf-header-footer": {

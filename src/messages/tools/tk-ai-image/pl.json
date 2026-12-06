@@ -1,0 +1,52 @@
+{
+  "image-describer": {
+    "name": "Opisywacz obrazów AI",
+    "desc": "Uzyskaj tekst alternatywny, podpis, szczegółowy opis lub cały tekst z obrazu, przygotowany przez Gemini za pomocą Twojego własnego darmowego klucza API. Obraz trafia do Google z Twoim kluczem, nigdy do Nifkit.",
+    "howto": [
+      "Podłącz swój darmowy klucz Gemini raz (zostaje w tej przeglądarce).",
+      "Upuść obraz lub wklej zrzut ekranu.",
+      "Wybierz, czego potrzebujesz: tekst alternatywny, podpis, szczegółowy opis, wyodrębniony tekst, podpis do mediów społecznościowych lub opis produktu.",
+      "W razie potrzeby edytuj, a potem skopiuj lub pobierz."
+    ],
+    "t": {
+      "gTitle": "Podłącz własny klucz Gemini",
+      "gIntro": "To narzędzie korzysta z Gemini od Google z darmowym kluczem API, który tworzysz samodzielnie. Jest opcjonalny i możesz go usunąć w dowolnym momencie. To, co wysyłasz, trafia z Twojej przeglądarki prosto do Google z Twoim kluczem, nigdy do Nifkit.",
+      "gStep1": "Utwórz darmowy klucz w Google AI Studio",
+      "gKeyLabel": "Wklej swój klucz API",
+      "gVerify": "Zweryfikuj i zapisz",
+      "gUsing": "Używasz Gemini z własnym kluczem",
+      "gSent": "Wysyłane do Google z Twoim własnym kluczem, nigdy do Nifkit.",
+      "gModel": "Model",
+      "gRemove": "Usuń klucz",
+      "gStoreNote": "Klucz jest sprawdzany darmowym zapytaniem do Google, a następnie przechowywany wyłącznie w tej przeglądarce, w postaci zaszyfrowanej. Obowiązują warunki Google i limity darmowego planu. Możesz go usunąć tutaj lub w Ustawieniach.",
+      "gErrBadKey": "Google odrzuciło ten klucz. Sprawdź, czy skopiowano go w całości, lub utwórz nowy w Google AI Studio.",
+      "gErrQuota": "Twój klucz osiągnął limit zapytań lub użycia w Google. Odczekaj minutę i spróbuj ponownie albo sprawdź swój limit w Google AI Studio.",
+      "gErrDenied": "Google odmówiło wykonania żądania dla tego klucza. Upewnij się, że Gemini API jest włączone w projekcie tego klucza.",
+      "gErrModel": "Ten model jest niedostępny dla Twojego klucza. Wybierz inny model.",
+      "gErrTooBig": "Ten plik jest za duży, aby go wysłać (limit to 14 MB). Spróbuj użyć mniejszego pliku.",
+      "gErrBlocked": "Gemini odmówiło odpowiedzi ({reason}). Spróbuj przeformułować polecenie.",
+      "gErrNetwork": "Nie udało się połączyć z Google. Sprawdź połączenie i spróbuj ponownie.",
+      "gErrOther": "Gemini zwróciło błąd: {msg}",
+      "gErrJson": "Odpowiedź AI nie miała oczekiwanego formatu. Naciśnij przycisk ponownie.",
+      "engLabel": "Silnik AI",
+      "engDevice": "To urządzenie",
+      "engGemini": "Gemini (Twój klucz)",
+      "engDeviceHint": "Wbudowane AI Chrome: darmowe i prywatne, po pobraniu działa offline.",
+      "engGeminiHint": "Bardziej wydajne, obsługuje dłuższe dane wejściowe. Wysyłane do Google z Twoim własnym kluczem.",
+      "stop": "Zatrzymaj",
+      "mode": "Napisz",
+      "m_alt": "Tekst alternatywny",
+      "m_caption": "Podpis",
+      "m_detailed": "Szczegółowy opis",
+      "m_ocr": "Wyodrębnij tekst",
+      "m_social": "Podpis do social mediów",
+      "m_product": "Opis produktu",
+      "context": "Kontekst (opcjonalnie)",
+      "contextPh": "Gdzie obraz będzie użyty, np. we wpisie na blogu o wędrówkach",
+      "describe": "Opisz obraz",
+      "altNote": "Czytniki ekranu odczytują tekst alternatywny w całości, ale {n} znaków lub mniej ułatwia słuchanie.",
+      "lenChars": "{n} / {max} znaków",
+      "lenPx": "{n} / {max} px"
+    }
+  }
+}

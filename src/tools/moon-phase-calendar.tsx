@@ -55,7 +55,7 @@ export default function MoonPhaseCalendar({ t }: ToolProps) {
         {view === "month" ? <Month t={t} lang={lang} astro={astro} tz={tz} south={south} mode={s.clock} /> : <Year t={t} lang={lang} astro={astro} tz={tz} mode={s.clock} />}
         <Note icon={<Moon size={15} />}>{t.note}</Note>
       </div>
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.display}>
           <ZoneSelect label={t.timeZone} search={t.searchZone} value={tz} onChange={(v) => set({ tz: v })} />
           <Select

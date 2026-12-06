@@ -98,8 +98,37 @@
       "readingTime": "읽는 시간",
       "min": "분",
       "example": "예시 사용해 보기",
-      "openFile": "파일 열기"
-    }
+      "openFile": "파일 열기",
+      "speakingTime": "말하기 시간",
+      "selection": "선택됨: {words}단어, {chars}자",
+      "perSentence": "문장당 평균: {n}단어. 텍스트 일부를 선택하면 그 부분만 세어 줘요.",
+      "savedNote": "텍스트는 이 브라우저에 저장되므로 새로고침해도 사라지지 않아요.",
+      "goal": "목표",
+      "goalHint": "에세이나 게시글 글자 수 제한 같은 선택 목표예요.",
+      "goalLeft": "{n}단어 남음",
+      "keywords": "자주 쓴 단어",
+      "skipCommon": "흔한 단어 제외",
+      "word": "단어",
+      "count": "횟수",
+      "density": "비율",
+      "noKeywords": "아직 두 번 이상 사용된 단어가 없어요.",
+      "goalUnit": "기준",
+      "charsLeft": "{n}자 남음",
+      "pX": "X 게시물",
+      "pXHint": "280자, X 일반 게시물의 글자 수 제한이에요.",
+      "pMeta": "메타 설명",
+      "pMetaHint": "검색 결과에서 잘리기 전까지 약 160자예요.",
+      "pEssay": "에세이, 500단어",
+      "pEssayHint": "일반적인 에세이나 과제 분량이에요.",
+      "pTalk": "5분 발표",
+      "pTalkHint": "여유로운 말하기 속도로 약 650단어예요."
+    },
+    "howto": [
+      "텍스트를 입력창에 입력하거나 붙여넣거나, 텍스트 파일을 열어 주세요.",
+      "입력하는 동안 단어 수, 글자 수, 문장 수, 문단 수, 읽는 시간과 말하는 시간을 확인하세요.",
+      "텍스트 일부를 선택하면 그 부분만 세어 주며, 목표 단어 수를 설정하면 남은 단어 수를 볼 수 있어요.",
+      "자주 쓴 단어 목록에서 반복되는 단어를 확인하세요. 텍스트는 이 브라우저에 저장되므로 새로고침해도 사라지지 않아요."
+    ]
   },
   "character-counter": {
     "name": "글자 수 세기",
@@ -399,7 +428,16 @@
       "list": "목록 항목",
       "classic": "\"Lorem ipsum\"으로 시작",
       "html": "HTML 태그",
-      "chars": "자"
+      "chars": "자",
+      "pHeadline": "헤드라인",
+      "pHeadlineHint": "제목이나 버튼 목업용 여덟 단어예요.",
+      "pParagraph": "한 문단",
+      "pParagraphHint": "채움 텍스트 한 블록이에요.",
+      "pArticle": "글",
+      "pArticleHint": "블로그나 페이지 레이아웃을 채우는 다섯 문단이에요.",
+      "pList": "목록",
+      "pListHint": "기능 목록용 글머리 기호 항목 여섯 개예요.",
+      "pHtmlHint": "<p> 태그로 감싼 다섯 문단으로, 코드에 바로 붙여넣을 수 있어요."
     }
   },
   "slug-generator": {

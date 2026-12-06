@@ -65,8 +65,15 @@
       "startStop": "iniciar ou pausar",
       "lapN": "Volta {n}",
       "split": "Tempo da volta",
-      "total": "Total"
-    }
+      "total": "Total",
+      "persistNote": "Continua rodando se você recarregar ou fechar esta aba."
+    },
+    "howto": [
+      "Pressione Iniciar ou a barra de espaço para começar a cronometrar.",
+      "Pressione Volta para registrar uma volta. Cada linha mostra o tempo da volta e o total acumulado.",
+      "Pressione Pausar para parar o relógio e Continuar para retomar. Zerar limpa tudo.",
+      "Copie ou baixe as voltas em CSV. O cronômetro continua rodando mesmo se você recarregar a aba."
+    ]
   },
   "timer": {
     "name": "Timer Regressivo",
@@ -83,8 +90,19 @@
       "done": "O tempo acabou",
       "sound": "Som do alarme",
       "repeat": "Repetir ao terminar",
-      "note": "Mantenha esta aba aberta. O timer continua contando em segundo plano, mas alguns celulares pausam páginas quando a tela é bloqueada. Permita notificações para receber o aviso em outra aba."
-    }
+      "note": "Mantenha esta aba aberta. O timer continua contando em segundo plano, mas alguns celulares pausam páginas quando a tela é bloqueada. Permita notificações para receber o aviso em outra aba.",
+      "presetMin": "{n} min",
+      "presetH": "{n} h",
+      "addMin": "+1 min",
+      "label": "Nome do timer",
+      "labelPh": "Nome (opcional)"
+    },
+    "howto": [
+      "Digite as horas, os minutos e os segundos, ou toque em uma predefinição, como 5 min ou 25 min.",
+      "Adicione um rótulo se quiser, escolha um som de alarme e se o timer deve se repetir.",
+      "Pressione Iniciar ou a barra de espaço. Use +1 min para adicionar tempo enquanto ele roda e R para zerar.",
+      "Quando o tempo acabar, o alarme toca. Salve o link da página nos favoritos para reabrir o mesmo timer depois."
+    ]
   },
   "pomodoro-timer": {
     "name": "Timer Pomodoro",
@@ -109,7 +127,14 @@
       "sound": "Som",
       "resetStats": "Zerar estatísticas",
       "notifyFocus": "A pausa acabou. Hora de focar.",
-      "notifyBreak": "Sessão de foco concluída. Faça uma pausa."
+      "notifyBreak": "Sessão de foco concluída. Faça uma pausa.",
+      "pClassic": "Clássico 25/5",
+      "pClassicHint": "25 minutos de foco, pausas de 5 minutos e uma pausa longa a cada 4 rodadas.",
+      "p5217Hint": "52 minutos de trabalho, 17 de descanso, um ritmo que muitas pessoas produtivas relatam usar.",
+      "pDeep": "Trabalho focado 90",
+      "pDeepHint": "Blocos de foco de 90 minutos com pausas de 20 minutos.",
+      "pShort": "Curto 15/3",
+      "pShortHint": "Sprints curtos para quando é difícil começar."
     }
   },
   "bmi-calculator": {
@@ -139,8 +164,17 @@
       "primeHint": "IMC dividido por 25",
       "ponderal": "Índice ponderal",
       "category": "Categoria",
-      "disclaimer": "O IMC é uma medida de triagem para adultos. Ele não distingue músculo de gordura e não se aplica a crianças, gestantes ou pessoas muito musculosas. Converse com um médico sobre sua saúde."
-    }
+      "disclaimer": "O IMC é uma medida de triagem para adultos. Ele não distingue músculo de gordura e não se aplica a crianças, gestantes ou pessoas muito musculosas. Converse com um médico sobre sua saúde.",
+      "asian": "Pontos de corte asiáticos (OMS)",
+      "forHeightAsian": "IMC de 18,5 a 22,9 na sua altura",
+      "asianNote": "Pontos de corte asiáticos: a OMS sugere pontos de ação mais baixos para populações asiáticas (sobrepeso a partir de 23, obesidade a partir de 27,5), porque os riscos à saúde começam em um IMC menor. A diretriz do NICE, do Reino Unido, aplica os mesmos limites a pessoas de origem sul-asiática, chinesa, de outras origens asiáticas, do Oriente Médio, africana negra e afro-caribenha."
+    },
+    "howto": [
+      "Escolha as unidades métricas ou imperiais.",
+      "Informe sua altura e seu peso.",
+      "Veja seu IMC, a categoria e a faixa de peso saudável para a sua altura.",
+      "Ative os pontos de corte asiáticos se eles se aplicarem a você. O IMC é um guia de triagem para adultos, não um diagnóstico."
+    ]
   },
   "calorie-calculator": {
     "name": "Calculadora de Calorias (TDEE)",
@@ -189,7 +223,13 @@
       "carbs": "Carboidratos",
       "fat": "Gorduras",
       "disclaimer": "Estas são estimativas de fórmulas padrão. As necessidades reais variam de pessoa para pessoa. Consulte um médico ou nutricionista antes de fazer uma grande mudança na dieta."
-    }
+    },
+    "howto": [
+      "Escolha seu sexo e as unidades, depois informe sua idade, altura e peso.",
+      "Selecione o nível de atividade que corresponde a uma semana normal.",
+      "Veja suas calorias de manutenção e a TMB.",
+      "Escolha uma meta para ver as calorias por dia para perder, manter ou ganhar peso, com macros equilibrados."
+    ]
   },
   "random-picker": {
     "name": "Sorteador",
@@ -231,8 +271,24 @@
       "heads": "Cara",
       "tails": "Coroa",
       "total": "Total",
-      "flips": "{n} lançamentos"
-    }
+      "flips": "{n} lançamentos",
+      "pBoard": "Jogo de tabuleiro",
+      "pBoardHint": "Dois dados de seis lados, como no Monopoly ou no Catan.",
+      "pD20": "d20 de D&D",
+      "pD20Hint": "Um dado de vinte lados para ataques e testes.",
+      "pAbility": "Valor de atributo",
+      "pAbilityHint": "Role quatro d6 e fique com os três melhores.",
+      "pYahtzee": "Cinco dados",
+      "pYahtzeeHint": "Cinco dados de seis lados, como no Yahtzee.",
+      "pPercentile": "Percentil",
+      "pPercentileHint": "Um número de 1 a 100."
+    },
+    "howto": [
+      "Digite os dados que você quer na notação padrão, como d20, 3d6 ou 2d8+1d4-2.",
+      "Pressione Rolar para ver cada dado e o total.",
+      "Use manter os maiores ou manter os menores, como 4d6kh3, para regras de jogo que exigem isso.",
+      "Mude para Cara ou coroa para lançar moedas. As rolagens anteriores ficam na lista abaixo."
+    ]
   },
   "world-clock": {
     "name": "Relógio Mundial",
@@ -254,7 +310,13 @@
       "workHours": "Horário comercial",
       "night": "Noite",
       "offHours": "Fora do horário comercial"
-    }
+    },
+    "howto": [
+      "Pesquise uma cidade ou fuso horário e adicione à sua lista.",
+      "Veja a hora atual em cada lugar e quantas horas ele está à frente ou atrás de você.",
+      "Escolha uma data e hora para comparar e ver esse momento em todos os lugares. O horário comercial e a noite aparecem sombreados.",
+      "Alterne entre o formato de 12 horas e o de 24 horas. Redefinir lista restaura as cidades padrão."
+    ]
   },
   "countdown-timer": {
     "name": "Contagem Regressiva para uma Data",
@@ -293,7 +355,13 @@
       "decimal": "Decimal",
       "percent": "Porcentagem",
       "steps": "Resolução"
-    }
+    },
+    "howto": [
+      "Digite a primeira fração, como 3/4, um número misto, como 1 1/2, ou um número inteiro.",
+      "Escolha somar, subtrair, multiplicar ou dividir.",
+      "Digite a segunda fração.",
+      "Veja a resposta simplificada, o número misto, o decimal e a porcentagem, com o passo a passo."
+    ]
   },
   "roman-numerals": {
     "name": "Conversor de Números Romanos",

@@ -3,8 +3,7 @@ import { useState } from "react";
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Check, Field, MoreOptions, Segmented, type ToolProps } from "./kit";
-import { Transform } from "./_text/Transform";
+import { TextTransform, Check, Field, MoreOptions, Segmented, type ToolProps } from "./kit";
 import { splitLines } from "./_text/text";
 
 export default function LineNumbers({ t, c }: ToolProps) {
@@ -16,9 +15,9 @@ export default function LineNumbers({ t, c }: ToolProps) {
   const [skipBlank, setSkipBlank] = useState(false);
   const [prefix, setPrefix] = useState("");
   return (
-    <Transform
+    <TextTransform
       c={c}
-      t={t}
+      openLabel={c.openFile}
       example={"Preheat the oven\nMix the dry ingredients\nAdd the eggs\n\nBake for 25 minutes"}
       outName="numbered.txt"
       controls={

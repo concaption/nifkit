@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { NumberField } from "@/components/ui/NumberField";
 import { Slider } from "@/components/ui/Slider";
-import { Check, Segmented, type ToolProps } from "./kit";
+import { Check, PresetCards, Presets, Segmented, usePresets, type ToolProps } from "./kit";
 import { fileName, render } from "./image-batch";
 import LiveBatch from "./_image/LiveBatch";
 import { fileBitmap } from "./kit-image";
@@ -13,7 +13,18 @@ export default function ImageResizer({ t, c }: ToolProps) {
   const [h, setH] = useState<number | null>(null);
   const [pct, setPct] = useState(50);
   const [lock, setLock] = useState(true);
+  const presets = usePresets(
+    [
+      { id: "email", label: t.pEmail, hint: t.pEmailHint, values: { mode: "px", w: 1600, h: null, lock: true } },
+      { id: "instagram", label: t.pInstagram, hint: t.pInstagramHint, values: { mode: "px", w: 1080, h: null, lock: true } },
+      { id: "story", label: t.pStory, hint: t.pStoryHint, values: { mode: "px", w: 1080, h: 1920, lock: true } },
+      { id: "youtube", label: t.pYoutube, hint: t.pYoutubeHint, values: { mode: "px", w: 1280, h: 720, lock: true } },
+      { id: "half", label: t.pHalf, hint: t.pHalfHint, values: { mode: "pct", pct: 50 } },
+    ],
+    { mode: [mode, setMode], w: [w, setW], h: [h, setH], pct: [pct, setPct], lock: [lock, setLock] },
+  );
   return (
+    <div className="space-y-8">
     <LiveBatch
       t={t}
       c={c}
@@ -21,6 +32,7 @@ export default function ImageResizer({ t, c }: ToolProps) {
       deps={[mode, w, h, pct, lock]}
       controls={
         <>
+          <Presets ctl={presets} c={c} className="basis-full" />
           <Segmented label={t.resizeBy} value={mode} onChange={setMode} options={[{ value: "px", label: t.pixels }, { value: "pct", label: t.percent }]} />
           {mode === "px" ? (
             <>
@@ -56,5 +68,7 @@ export default function ImageResizer({ t, c }: ToolProps) {
         return { blob: r.blob, name: fileName(f, type, `-${r.width}x${r.height}`), dims: `${r.width}×${r.height}` };
       }}
     />
+    <PresetCards ctl={presets} c={c} />
+    </div>
   );
 }

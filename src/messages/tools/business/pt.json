@@ -77,7 +77,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, Reino Unido\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\nA/C: Sara Khan\n48 Market Road\nLeeds LS1 6DT, Reino Unido",
       "ex_items": "Redesign do site\nRedação de conteúdo, por página\nHospedagem, 12 meses",
-      "lineN": "Linha {n}"
+      "lineN": "Linha {n}",
+      "dir": "Direção",
+      "dirAuto": "Automática",
+      "dirLtr": "Da esquerda para a direita",
+      "dirRtl": "Da direita para a esquerda",
+      "fontNote": "O PDF precisa de fontes extras para este idioma. Ao baixar o PDF, elas são obtidas uma única vez ({size}) e ficam guardadas neste navegador.",
+      "fontLoading": "Baixando fontes para este idioma ({size}), somente na primeira vez...",
+      "pdfShaping": "Não foi possível baixar o processador de texto (você está offline?), então as letras de escritas como hindi ou árabe podem não se conectar corretamente neste PDF. Use Imprimir e escolha Salvar como PDF, ou tente novamente online."
     }
   },
   "receipt-generator": {
@@ -158,7 +165,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, Reino Unido\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\nA/C: Sara Khan\n48 Market Road\nLeeds LS1 6DT, Reino Unido",
       "ex_items": "Café em grãos, 1 kg\nMoedor para espresso\nFiltros de papel, pacote com 100",
-      "lineN": "Linha {n}"
+      "lineN": "Linha {n}",
+      "dir": "Direção",
+      "dirAuto": "Automática",
+      "dirLtr": "Da esquerda para a direita",
+      "dirRtl": "Da direita para a esquerda",
+      "fontNote": "O PDF precisa de fontes extras para este idioma. Ao baixar o PDF, elas são obtidas uma única vez ({size}) e ficam guardadas neste navegador.",
+      "fontLoading": "Baixando fontes para este idioma ({size}), somente na primeira vez...",
+      "pdfShaping": "Não foi possível baixar o processador de texto (você está offline?), então as letras de escritas como hindi ou árabe podem não se conectar corretamente neste PDF. Use Imprimir e escolha Salvar como PDF, ou tente novamente online."
     }
   },
   "quote-generator": {
@@ -240,7 +254,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, Reino Unido\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\nA/C: Sara Khan\n48 Market Road\nLeeds LS1 6DT, Reino Unido",
       "ex_items": "Design de aplicativo móvel\nDesenvolvimento, horas\nConfiguração na loja de apps",
-      "lineN": "Linha {n}"
+      "lineN": "Linha {n}",
+      "dir": "Direção",
+      "dirAuto": "Automática",
+      "dirLtr": "Da esquerda para a direita",
+      "dirRtl": "Da direita para a esquerda",
+      "fontNote": "O PDF precisa de fontes extras para este idioma. Ao baixar o PDF, elas são obtidas uma única vez ({size}) e ficam guardadas neste navegador.",
+      "fontLoading": "Baixando fontes para este idioma ({size}), somente na primeira vez...",
+      "pdfShaping": "Não foi possível baixar o processador de texto (você está offline?), então as letras de escritas como hindi ou árabe podem não se conectar corretamente neste PDF. Use Imprimir e escolha Salvar como PDF, ou tente novamente online."
     }
   },
   "bill-generator": {
@@ -319,7 +340,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, Reino Unido\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\nA/C: Sara Khan\n48 Market Road\nLeeds LS1 6DT, Reino Unido",
       "ex_items": "Pizza margherita\nBandeja para eventos\nRefrigerante",
-      "lineN": "Linha {n}"
+      "lineN": "Linha {n}",
+      "dir": "Direção",
+      "dirAuto": "Automática",
+      "dirLtr": "Da esquerda para a direita",
+      "dirRtl": "Da direita para a esquerda",
+      "fontNote": "O PDF precisa de fontes extras para este idioma. Ao baixar o PDF, elas são obtidas uma única vez ({size}) e ficam guardadas neste navegador.",
+      "fontLoading": "Baixando fontes para este idioma ({size}), somente na primeira vez...",
+      "pdfShaping": "Não foi possível baixar o processador de texto (você está offline?), então as letras de escritas como hindi ou árabe podem não se conectar corretamente neste PDF. Use Imprimir e escolha Salvar como PDF, ou tente novamente online."
     }
   },
   "expense-report": {
@@ -406,7 +434,14 @@
       "ex_from": "Sara Khan\nGerente de marketing\nsara@bluepeak.example",
       "ex_to": "Blue Peak Ltd\nEquipe financeira",
       "ex_items": "Passagem de trem ida e volta\nHotel, 1 noite\nAlmoço com cliente",
-      "lineN": "Linha {n}"
+      "lineN": "Linha {n}",
+      "dir": "Direção",
+      "dirAuto": "Automática",
+      "dirLtr": "Da esquerda para a direita",
+      "dirRtl": "Da direita para a esquerda",
+      "fontNote": "O PDF precisa de fontes extras para este idioma. Ao baixar o PDF, elas são obtidas uma única vez ({size}) e ficam guardadas neste navegador.",
+      "fontLoading": "Baixando fontes para este idioma ({size}), somente na primeira vez...",
+      "pdfShaping": "Não foi possível baixar o processador de texto (você está offline?), então as letras de escritas como hindi ou árabe podem não se conectar corretamente neste PDF. Use Imprimir e escolha Salvar como PDF, ou tente novamente online."
     }
   },
   "packing-slip": {
@@ -491,7 +526,14 @@
       "ex_to": "Blue Peak Ltd\nA/C: Sara Khan\n48 Market Road\nLeeds LS1 6DT, Reino Unido",
       "ex_items": "Caneca de cerâmica, branca\nJogo de porta-copos\nCaixa de presente",
       "ex_ship": "Blue Peak Ltd - Armazém\n7 Dock Lane\nHull HU1 2AA, Reino Unido",
-      "lineN": "Linha {n}"
+      "lineN": "Linha {n}",
+      "dir": "Direção",
+      "dirAuto": "Automática",
+      "dirLtr": "Da esquerda para a direita",
+      "dirRtl": "Da direita para a esquerda",
+      "fontNote": "O PDF precisa de fontes extras para este idioma. Ao baixar o PDF, elas são obtidas uma única vez ({size}) e ficam guardadas neste navegador.",
+      "fontLoading": "Baixando fontes para este idioma ({size}), somente na primeira vez...",
+      "pdfShaping": "Não foi possível baixar o processador de texto (você está offline?), então as letras de escritas como hindi ou árabe podem não se conectar corretamente neste PDF. Use Imprimir e escolha Salvar como PDF, ou tente novamente online."
     }
   },
   "purchase-order": {
@@ -576,7 +618,14 @@
       "ex_to": "Blue Peak Ltd\nA/C: Sara Khan\n48 Market Road\nLeeds LS1 6DT, Reino Unido",
       "ex_items": "Cadeira de escritório\nPapel para impressora, caixa\nLuminária de mesa",
       "ex_ship": "Blue Peak Ltd - Armazém\n7 Dock Lane\nHull HU1 2AA, Reino Unido",
-      "lineN": "Linha {n}"
+      "lineN": "Linha {n}",
+      "dir": "Direção",
+      "dirAuto": "Automática",
+      "dirLtr": "Da esquerda para a direita",
+      "dirRtl": "Da direita para a esquerda",
+      "fontNote": "O PDF precisa de fontes extras para este idioma. Ao baixar o PDF, elas são obtidas uma única vez ({size}) e ficam guardadas neste navegador.",
+      "fontLoading": "Baixando fontes para este idioma ({size}), somente na primeira vez...",
+      "pdfShaping": "Não foi possível baixar o processador de texto (você está offline?), então as letras de escritas como hindi ou árabe podem não se conectar corretamente neste PDF. Use Imprimir e escolha Salvar como PDF, ou tente novamente online."
     }
   },
   "proforma-invoice": {
@@ -663,7 +712,14 @@
       "ex_to": "Blue Peak Ltd\nA/C: Sara Khan\n48 Market Road\nLeeds LS1 6DT, Reino Unido",
       "ex_items": "Camiseta de algodão, tamanho M\nSacola de lona\nCachecol de lã",
       "ex_ship": "Blue Peak Ltd - Armazém\n7 Dock Lane\nHull HU1 2AA, Reino Unido",
-      "lineN": "Linha {n}"
+      "lineN": "Linha {n}",
+      "dir": "Direção",
+      "dirAuto": "Automática",
+      "dirLtr": "Da esquerda para a direita",
+      "dirRtl": "Da direita para a esquerda",
+      "fontNote": "O PDF precisa de fontes extras para este idioma. Ao baixar o PDF, elas são obtidas uma única vez ({size}) e ficam guardadas neste navegador.",
+      "fontLoading": "Baixando fontes para este idioma ({size}), somente na primeira vez...",
+      "pdfShaping": "Não foi possível baixar o processador de texto (você está offline?), então as letras de escritas como hindi ou árabe podem não se conectar corretamente neste PDF. Use Imprimir e escolha Salvar como PDF, ou tente novamente online."
     }
   },
   "credit-note": {
@@ -745,7 +801,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, Reino Unido\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\nA/C: Sara Khan\n48 Market Road\nLeeds LS1 6DT, Reino Unido",
       "ex_items": "Reembolso de hospedagem, 12 meses\nPáginas de conteúdo não utilizadas\nDesconto por atraso na entrega",
-      "lineN": "Linha {n}"
+      "lineN": "Linha {n}",
+      "dir": "Direção",
+      "dirAuto": "Automática",
+      "dirLtr": "Da esquerda para a direita",
+      "dirRtl": "Da direita para a esquerda",
+      "fontNote": "O PDF precisa de fontes extras para este idioma. Ao baixar o PDF, elas são obtidas uma única vez ({size}) e ficam guardadas neste navegador.",
+      "fontLoading": "Baixando fontes para este idioma ({size}), somente na primeira vez...",
+      "pdfShaping": "Não foi possível baixar o processador de texto (você está offline?), então as letras de escritas como hindi ou árabe podem não se conectar corretamente neste PDF. Use Imprimir e escolha Salvar como PDF, ou tente novamente online."
     }
   },
   "invoice-hours": {
@@ -828,7 +891,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, Reino Unido\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\nA/C: Sara Khan\n48 Market Road\nLeeds LS1 6DT, Reino Unido",
       "ex_items": "Workshop de descoberta\nDesenvolvimento back-end\nRevisão de código e deploy",
-      "lineN": "Linha {n}"
+      "lineN": "Linha {n}",
+      "dir": "Direção",
+      "dirAuto": "Automática",
+      "dirLtr": "Da esquerda para a direita",
+      "dirRtl": "Da direita para a esquerda",
+      "fontNote": "O PDF precisa de fontes extras para este idioma. Ao baixar o PDF, elas são obtidas uma única vez ({size}) e ficam guardadas neste navegador.",
+      "fontLoading": "Baixando fontes para este idioma ({size}), somente na primeira vez...",
+      "pdfShaping": "Não foi possível baixar o processador de texto (você está offline?), então as letras de escritas como hindi ou árabe podem não se conectar corretamente neste PDF. Use Imprimir e escolha Salvar como PDF, ou tente novamente online."
     }
   },
   "amount-in-words": {
@@ -857,7 +927,24 @@
       "invalid": "Digite um número como 1250.75.",
       "tooBig": "Esse número é grande demais para escrever por extenso.",
       "empty": "Digite um valor.",
-      "note": "O resultado é em inglês. Os valores são arredondados para a menor unidade da moeda."
+      "note": "O resultado é em inglês. Os valores são arredondados para a menor unidade da moeda.",
+      "alsoEn": "Escrever também em inglês",
+      "alsoEnHint": "Uma segunda linha em inglês para cheques e faturas bilíngues.",
+      "amountHint": "Vírgulas ou pontos funcionam: 1,250.75 ou 1.250,75. Dígitos locais também funcionam.",
+      "andHint": "Two hundred and five (estilo britânico).",
+      "bilingualGroup": "Bilíngue",
+      "inEnglish": "Em inglês",
+      "indianHint": "1,00,000 = um lakh; 1,00,00,000 = um crore.",
+      "langGroup": "Opções de {lang}",
+      "language": "Idioma",
+      "miaLabel": "Grafia de 100",
+      "mnHint": "Estilo de fatura mexicana: MIL PESOS 00/100 M.N.",
+      "mnLabel": "Adicionar M.N. após a fração",
+      "onlyToggle": "Adicionar \"{phrase}\"",
+      "reset": "Redefinir",
+      "result": "Resultado",
+      "settings": "Configurações",
+      "wordingGroup": "Redação"
     }
   },
   "barcode-generator": {
@@ -884,8 +971,24 @@
       "errCheck": "O último dígito deveria ser {d}. Confira o número ou deixe o dígito verificador de fora.",
       "bulk": "Códigos de barras em lote",
       "bulkHint": "Um valor por linha. Baixa um zip com arquivos SVG.",
-      "bulkCount": "{ok} prontos, {bad} com erros"
-    }
+      "bulkCount": "{ok} prontos, {bad} com erros",
+      "pRetail": "Produto de varejo",
+      "pRetailHint": "EAN-13, o código de barras dos produtos vendidos em lojas do mundo todo.",
+      "pUs": "Varejo nos EUA e no Canadá",
+      "pUsHint": "UPC-A, o código de produto de 12 dígitos usado na América do Norte.",
+      "pShipping": "Etiqueta de envio",
+      "pShippingHint": "Code 128 para códigos de rastreamento, SKUs e quaisquer letras ou números.",
+      "pInventory": "Etiqueta de inventário",
+      "pInventoryHint": "Code 39 para etiquetas de patrimônio, crachás e leitores mais antigos.",
+      "pSmall": "Embalagem pequena",
+      "pSmallHint": "EAN-8, o código curto para itens pequenos demais para o EAN-13."
+    },
+    "howto": [
+      "Escolha o tipo de código de barras: Code 128, EAN-13, UPC-A, EAN-8 ou Code 39.",
+      "Digite o valor. Para EAN e UPC, o dígito verificador é adicionado automaticamente.",
+      "Defina a largura e a altura das barras, as cores e se o texto deve aparecer abaixo das barras.",
+      "Baixe o código de barras em SVG ou PNG. Para muitos códigos, abra Códigos de barras em lote e baixe um zip."
+    ]
   },
   "break-even-calculator": {
     "name": "Calculadora de ponto de equilíbrio",
@@ -915,7 +1018,28 @@
       "revenue": "Receita",
       "totalCost": "Custo total",
       "bePoint": "Ponto de equilíbrio",
-      "chartNote": "Unidades vendidas no eixo horizontal. O lucro começa onde a linha de receita cruza a linha de custo."
+      "chartNote": "Unidades vendidas no eixo horizontal. O lucro começa onde a linha de receita cruza a linha de custo.",
+      "kind": "Tipo de negócio",
+      "kindUnits": "Produtos (unidades)",
+      "kindSubs": "Assinaturas (clientes)",
+      "subFixed": "Custos fixos mensais",
+      "subFixedHint": "Salários, aluguel, ferramentas: custos que não crescem com o número de clientes.",
+      "subPrice": "Preço por cliente por mês",
+      "subPriceHint": "Seu ARPU.",
+      "subVariable": "Custo por cliente por mês",
+      "subVariableHint": "Hospedagem, suporte e taxas de pagamento por cliente.",
+      "subNow": "Clientes atuais",
+      "subAdds": "Novos clientes líquidos por mês",
+      "subAddsHint": "Novos clientes menos cancelamentos.",
+      "subNeed": "Clientes para atingir o ponto de equilíbrio",
+      "subNeedSub": "{mrr} de MRR com {m} de lucro por cliente a cada mês",
+      "subGap": "Clientes que ainda faltam",
+      "subThere": "Você já chegou lá",
+      "subMonths": "Meses até o ponto de equilíbrio",
+      "subMonthsHint": "Com o seu crescimento líquido atual.",
+      "subProfit": "Lucro mensal atual",
+      "subProfitHint": "Clientes atuais x margem - custos fixos.",
+      "subNote": "Custos fixos que aumentam conforme você cresce (novas contratações) mudam o ponto de equilíbrio; revise-o a cada trimestre."
     }
   },
   "commission-calculator": {
@@ -1117,8 +1241,23 @@
       "schedule": "Tabela de amortização",
       "yearly": "Por ano",
       "monthlyView": "Por mês",
-      "enterValues": "Informe um valor de imóvel maior que a entrada, uma taxa e um prazo de até 50 anos."
-    }
+      "enterValues": "Informe um valor de imóvel maior que a entrada, uma taxa e um prazo de até 50 anos.",
+      "costsTitle": "Impostos, seguro e extras",
+      "pConv30": "30 anos, 20% de entrada",
+      "pConv30Hint": "O financiamento convencional mais comum: sem PMI com 20% de entrada.",
+      "pConv15": "15 anos",
+      "pConv15Hint": "Parcela maior, bem menos juros ao longo do financiamento.",
+      "pFha": "FHA, 3,5% de entrada",
+      "pFhaHint": "Financiamento com entrada baixa e seguro hipotecário anual (cerca de 0,55%).",
+      "pVa": "VA, 0% de entrada",
+      "pVaHint": "Sem entrada e sem seguro hipotecário mensal para veteranos elegíveis."
+    },
+    "howto": [
+      "Informe o preço do imóvel, a entrada (em valor ou porcentagem), a taxa de juros e o prazo do financiamento.",
+      "Adicione IPTU, seguro residencial, taxa de condomínio e PMI para ver a parcela mensal completa.",
+      "Veja a parcela mensal, o total de juros, a data de quitação e o custo total do imóvel.",
+      "Teste um pagamento extra mensal para ver quanto você economiza em juros e abra a tabela de amortização por ano ou por mês."
+    ]
   },
   "profit-margin": {
     "name": "Calculadora de Margem de Lucro",
@@ -1142,7 +1281,18 @@
       "totalProfit": "Lucro total",
       "loss": "O custo é maior que o preço, então essa venda dá prejuízo.",
       "enterValues": "Digite os números para ver o resultado.",
-      "priceTable": "Preço necessário para cada margem"
+      "priceTable": "Preço necessário para cada margem",
+      "modeGross": "Lucro bruto",
+      "revenue": "Receita",
+      "revenueHint": "Total de vendas no período.",
+      "cogs": "Custo das mercadorias vendidas",
+      "cogsHint": "Custos diretos do que você vendeu: materiais, produção, hospedagem no caso de SaaS.",
+      "opex": "Despesas operacionais",
+      "opexHint": "Opcional: salários, aluguel, marketing.",
+      "grossProfit": "Lucro bruto",
+      "cogsShare": "Participação do CMV na receita",
+      "operatingProfit": "Lucro operacional",
+      "operatingMargin": "Margem operacional"
     }
   },
   "revenue-calculator": {
@@ -1258,7 +1408,13 @@
       "note": "Os valores mensais e de meio mês são o total anual dividido igualmente. Os valores semanais referem-se a uma semana trabalhada.",
       "enterValues": "Informe o pagamento, as horas por dia (até 24) e os dias por semana (até 7).",
       "table": "Pagamento por período"
-    }
+    },
+    "howto": [
+      "Informe seu pagamento e escolha o período: hora, dia, semana, mês ou ano.",
+      "Defina suas horas por dia, dias por semana e eventuais semanas de folga não remuneradas.",
+      "Veja seu pagamento anual e por hora, e o valor de cada um dos outros períodos na tabela.",
+      "Adicione uma taxa de impostos e descontos para ver uma estimativa do valor líquido."
+    ]
   },
   "signature-extractor": {
     "name": "Extrator de Assinatura",

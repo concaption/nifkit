@@ -102,7 +102,15 @@
       "summary": "{n} इमेज, कुल {size}",
       "pageAlt": "पेज {n}",
       "pageN": "पेज {n}",
-      "unsupported": "आपका ब्राउज़र PNG इमेज नहीं बना सकता।"
+      "unsupported": "आपका ब्राउज़र PNG इमेज नहीं बना सकता।",
+      "pScreen": "स्क्रीन",
+      "pScreenHint": "150 DPI, स्क्रीन पर साफ़ और शेयर करने के लिए हल्का।",
+      "pPrint": "प्रिंट 300 DPI",
+      "pPrintHint": "300 DPI, प्रिंटिंग के लिए सामान्य रिज़ॉल्यूशन।",
+      "pThumbs": "थंबनेल",
+      "pThumbsHint": "हर पेज के छोटे 72 DPI पूर्वावलोकन।",
+      "pTransparent": "पारदर्शी",
+      "pTransparentHint": "बिना सफ़ेद पेज बैकग्राउंड वाला 300 DPI PNG, ओवरले और स्लाइड के लिए।"
     }
   },
   "pdf-crop": {
@@ -284,7 +292,13 @@
       "summary": "{n} इमेज, कुल {size}",
       "pageAlt": "पेज {n}",
       "pageN": "पेज {n}",
-      "unsupported": "आपका ब्राउज़र WebP इमेज नहीं बना सकता (पुराना Safari)। PDF से PNG इस्तेमाल करें या यह पेज Chrome, Edge या Firefox में खोलें।"
+      "unsupported": "आपका ब्राउज़र WebP इमेज नहीं बना सकता (पुराना Safari)। PDF से PNG इस्तेमाल करें या यह पेज Chrome, Edge या Firefox में खोलें।",
+      "pScreen": "स्क्रीन",
+      "pScreenHint": "150 DPI, स्क्रीन पर साफ़ और शेयर करने के लिए हल्का।",
+      "pPrint": "प्रिंट 300 DPI",
+      "pPrintHint": "300 DPI, प्रिंटिंग के लिए सामान्य रिज़ॉल्यूशन।",
+      "pThumbs": "थंबनेल",
+      "pThumbsHint": "हर पेज के छोटे 72 DPI पूर्वावलोकन।"
     }
   },
   "pdf-change-password": {

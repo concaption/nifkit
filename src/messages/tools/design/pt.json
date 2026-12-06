@@ -11,7 +11,8 @@
       "tapToPick": "Toque para escolher",
       "paste": "Cole qualquer cor",
       "quick": "Cores rápidas",
-      "shades": "Mais claras e mais escuras"
+      "shades": "Mais claras e mais escuras",
+      "eyedropper": "Escolher uma cor da tela"
     }
   },
   "contrast-checker": {
@@ -60,7 +61,46 @@
       "addStop": "Adicionar cor",
       "random": "Aleatório",
       "presets": "Predefinições",
-      "barHint": "Arraste um marcador para movê-lo. Toque na barra para adicionar uma cor."
+      "barHint": "Arraste um marcador para movê-lo. Toque na barra para adicionar uma cor.",
+      "mesh": "Malha",
+      "centerX": "Centro X",
+      "centerY": "Centro Y",
+      "removeStop": "Remover cor",
+      "reverse": "Inverter",
+      "looks": "Estilos",
+      "blending": "Mistura",
+      "blendHint": "O sRGB pode ficar acinzentado ou opaco no meio. OKLab e OKLCH mantêm as cores vivas.",
+      "noIn": "Este navegador mostra uma prévia aproximada; o CSS inclui as duas versões.",
+      "grain": "Granulação",
+      "canvas": "Tela",
+      "ratio": "Proporção",
+      "points": "Pontos de cor",
+      "point": "Ponto de cor",
+      "addPoint": "Adicionar cor",
+      "size": "Tamanho",
+      "base": "Cor base",
+      "softness": "Suavidade",
+      "hintStops": "Arraste um ponto para movê-lo. Clique duas vezes para adicionar uma cor.",
+      "hintMesh": "Arraste um ponto para movê-lo. Clique duas vezes para adicionar um.",
+      "preview": "Prévia do gradiente",
+      "tools": "Ferramentas de gradiente",
+      "settings": "Configurações do gradiente",
+      "fromPhoto": "Cores de uma foto",
+      "fallbackComment": "Alternativa para navegadores sem gradientes OKLab ou OKLCH",
+      "meshNote": "Malha como gradientes radiais empilhados (as exportações em PNG e SVG adicionam suavidade e granulação)",
+      "grainNote": "A granulação aparece apenas nas exportações em PNG e SVG",
+      "look_aurora": "Aurora",
+      "look_ocean": "Oceano",
+      "look_sunset": "Pôr do sol",
+      "look_mint": "Menta",
+      "look_peach": "Pêssego",
+      "look_night": "Noite",
+      "look_glow": "Brilho",
+      "look_rainbow": "Arco-íris",
+      "look_stripes": "Listras",
+      "look_lime": "Limão",
+      "look_candy": "Doce",
+      "look_dusk": "Entardecer"
     }
   },
   "px-to-rem": {
@@ -487,7 +527,15 @@
       "tooBig": "Esse tamanho é grande demais para o canvas do navegador. Mantenha cada lado abaixo de 16384 px.",
       "renderFail": "O navegador não conseguiu desenhar este SVG. Ele pode depender de arquivos externos ou fontes não incorporadas.",
       "hint": "Clique em Converter para renderizar em {w} x {h} px",
-      "limit": "Imagens externas, fontes da web e links dentro do SVG não são carregados no desenho, então incorpore-os antes. JPG não tem transparência, por isso o fundo é sempre preenchido."
+      "limit": "Imagens externas, fontes da web e links dentro do SVG não são carregados no desenho, então incorpore-os antes. JPG não tem transparência, por isso o fundo é sempre preenchido.",
+      "pFavicon": "Favicon",
+      "pFaviconHint": "PNG de 32 px para o ícone da aba do navegador.",
+      "pAppIcon": "Ícone de app",
+      "pAppIconHint": "PNG de 512 px, o tamanho exigido pelas lojas de apps e manifestos web.",
+      "pSocial": "Imagem para redes sociais",
+      "pSocialHint": "JPG com 1200 px de largura para prévias de links e posts.",
+      "pRetina": "Conjunto Retina",
+      "pRetinaHint": "PNG em 1x, 2x e 3x em um único ZIP para telas nítidas."
     }
   },
   "svg-inspector": {

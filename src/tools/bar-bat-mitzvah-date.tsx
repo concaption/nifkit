@@ -139,7 +139,7 @@ export default function BarBatMitzvahDate({ t }: ToolProps) {
         <RabbiNote>{t.rabbiNote}</RabbiNote>
       </div>
 
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.custom}>
           <Select
             label={t.batAge}

@@ -13,7 +13,7 @@ export default function BreathingWidget({ ui, compact }: { ui: Ui; compact: bool
     <section>
       <Label icon={<Activity size={13} aria-hidden="true" />}>{ui.startW_breathing}</Label>
       <div className={cn(CARD, compact ? "p-3" : "p-4")}>
-        <Breathing s={pick(ui, "startB_")} compact onBreak={onBreak} />
+        <Breathing s={pick(ui, "startB_")} compact dense onBreak={onBreak} />
       </div>
     </section>
   );

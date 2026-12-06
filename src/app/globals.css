@@ -642,3 +642,13 @@ html[data-start-fx] body { background: transparent; }
 @media (prefers-reduced-transparency: reduce) {
   [data-cards="glass"] .start-card { background-color: rgb(var(--fx-surface-card)); backdrop-filter: none; }
 }
+/* Start page layout templates (components/start/Layouts.tsx): Night dims everything but the clock; docks are frosted bars. */
+.start-night-quiet { opacity: 0.78; transition: opacity 0.3s ease; }
+.start-night-quiet:hover, .start-night-quiet:focus-within { opacity: 1; }
+.start-swipe { scrollbar-width: none; overscroll-behavior-x: contain; }
+.start-swipe::-webkit-scrollbar { display: none; }
+[data-cards="bare"] .start-dock { background-color: rgb(var(--fx-surface-card) / 0.55); }
+.dark .start-dock { border-color: rgb(255 255 255 / 0.08); }
+@media (prefers-reduced-transparency: reduce) {
+  .start-dock { background-color: rgb(var(--fx-surface-card)); backdrop-filter: none; }
+}

@@ -1,0 +1,519 @@
+{
+  "json-to-zod": {
+    "name": "JSON sang Zod Schema",
+    "desc": "Tạo schema xác thực Zod từ JSON mẫu, hỗ trợ đối tượng lồng nhau, trường tùy chọn và định dạng chuỗi.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "rootName": "Tên gốc",
+      "invalidJson": "JSON không hợp lệ: {detail}",
+      "allRequired": "Coi mọi trường là bắt buộc",
+      "suffix": "Hậu tố tên schema",
+      "version": "Phiên bản Zod",
+      "types": "Xuất kiểu được suy ra",
+      "formats": "Nhận diện định dạng (email, URL, ngày, UUID)",
+      "strict": "Đối tượng nghiêm ngặt (từ chối khóa lạ)",
+      "nullish": "Dùng .nullish() cho giá trị thiếu hoặc null"
+    }
+  },
+  "json-to-java": {
+    "name": "JSON sang lớp Java",
+    "desc": "Chuyển JSON mẫu thành POJO Java, lớp Lombok hoặc record với chú thích Jackson hoặc Gson.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "rootName": "Tên gốc",
+      "invalidJson": "JSON không hợp lệ: {detail}",
+      "allRequired": "Coi mọi trường là bắt buộc",
+      "pkg": "Package",
+      "style": "Kiểu lớp",
+      "stylePlain": "Getter và setter",
+      "annotations": "Chú thích",
+      "none": "Không có",
+      "nested": "Lớp static lồng nhau (một tệp)",
+      "primitives": "Dùng kiểu nguyên thủy (int, boolean)",
+      "dates": "Dùng java.time cho chuỗi ngày"
+    }
+  },
+  "json-to-python": {
+    "name": "JSON sang lớp Python",
+    "desc": "Tạo dataclass hoặc TypedDict Python từ JSON mẫu, kèm gợi ý kiểu cho phiên bản Python của bạn.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "rootName": "Tên gốc",
+      "invalidJson": "JSON không hợp lệ: {detail}",
+      "allRequired": "Coi mọi trường là bắt buộc",
+      "style": "Kiểu",
+      "version": "Phiên bản Python",
+      "fromDict": "Thêm from_dict và to_dict",
+      "dates": "Dùng datetime cho chuỗi ngày",
+      "frozen": "Đóng băng (bất biến)",
+      "slots": "Dùng slots"
+    }
+  },
+  "json-to-pydantic": {
+    "name": "JSON sang model Pydantic",
+    "desc": "Tạo model Pydantic v2 từ JSON mẫu, với alias trường, trường tùy chọn và model lồng nhau.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "rootName": "Tên gốc",
+      "invalidJson": "JSON không hợp lệ: {detail}",
+      "allRequired": "Coi mọi trường là bắt buộc",
+      "version": "Phiên bản Python",
+      "dates": "Dùng datetime cho chuỗi ngày",
+      "emailStr": "Dùng EmailStr cho email",
+      "optionalDefault": "Đặt mặc định None cho trường tùy chọn",
+      "frozen": "Model đóng băng",
+      "forbidExtra": "Cấm trường thừa"
+    }
+  },
+  "json-to-go": {
+    "name": "JSON sang Go Struct",
+    "desc": "Chuyển JSON mẫu thành struct Go với tag json, omitempty và cách đặt tên chuẩn của Go.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "rootName": "Tên gốc",
+      "invalidJson": "JSON không hợp lệ: {detail}",
+      "allRequired": "Coi mọi trường là bắt buộc",
+      "pkg": "Package",
+      "omitempty": "Thêm omitempty cho trường tùy chọn",
+      "pointers": "Dùng con trỏ cho trường tùy chọn",
+      "inline": "Struct lồng nhau nội tuyến",
+      "time": "Dùng time.Time cho chuỗi ngày",
+      "anyKeyword": "Dùng any thay cho interface{}",
+      "int64": "Dùng int64 cho số nguyên"
+    }
+  },
+  "json-to-csharp": {
+    "name": "JSON sang lớp C#",
+    "desc": "Tạo lớp hoặc record C# từ JSON mẫu, với thuộc tính System.Text.Json hoặc Newtonsoft.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "rootName": "Tên gốc",
+      "invalidJson": "JSON không hợp lệ: {detail}",
+      "allRequired": "Coi mọi trường là bắt buộc",
+      "namespace": "Namespace",
+      "kind": "Kiểu",
+      "serializer": "Bộ tuần tự hóa",
+      "none": "Không có",
+      "attrAlways": "Luôn thêm thuộc tính tên",
+      "nullable": "Kiểu tham chiếu nullable",
+      "required": "Đánh dấu thành viên bắt buộc",
+      "init": "Setter chỉ khởi tạo (init)",
+      "dates": "Dùng DateTime cho chuỗi ngày"
+    }
+  },
+  "json-to-kotlin": {
+    "name": "JSON sang Kotlin Data Class",
+    "desc": "Tạo data class Kotlin từ JSON mẫu cho kotlinx.serialization, Moshi, Gson hoặc Jackson.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "rootName": "Tên gốc",
+      "invalidJson": "JSON không hợp lệ: {detail}",
+      "allRequired": "Coi mọi trường là bắt buộc",
+      "pkg": "Package",
+      "lib": "Thư viện",
+      "none": "Không có",
+      "mutable": "Thuộc tính có thể thay đổi (var)",
+      "defaults": "Giá trị mặc định cho trường tùy chọn",
+      "annotateAll": "Chú thích mọi thuộc tính"
+    }
+  },
+  "json-to-swift": {
+    "name": "JSON sang Swift Codable",
+    "desc": "Tạo struct Swift Codable từ JSON mẫu, chỉ thêm CodingKeys khi tên khác nhau.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "rootName": "Tên gốc",
+      "invalidJson": "JSON không hợp lệ: {detail}",
+      "allRequired": "Coi mọi trường là bắt buộc",
+      "protocol": "Protocol",
+      "mutable": "Thuộc tính có thể thay đổi (var)",
+      "alwaysKeys": "Luôn viết CodingKeys",
+      "types": "Dùng kiểu Date và URL",
+      "hashable": "Hashable",
+      "pub": "Kiểu public"
+    }
+  },
+  "json-to-rust": {
+    "name": "JSON sang Rust Struct",
+    "desc": "Tạo struct Rust với serde derive từ JSON mẫu, gồm trường Option và đổi tên.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "rootName": "Tên gốc",
+      "invalidJson": "JSON không hợp lệ: {detail}",
+      "allRequired": "Coi mọi trường là bắt buộc",
+      "pub": "Trường public",
+      "skipNone": "Bỏ qua None khi tuần tự hóa",
+      "renameAll": "Dùng rename_all khi có thể",
+      "chrono": "Dùng chrono cho chuỗi ngày",
+      "i32": "Dùng i32 cho số nguyên nhỏ"
+    }
+  },
+  "json-to-dart": {
+    "name": "JSON sang lớp Dart",
+    "desc": "Tạo lớp model Dart từ JSON mẫu, với fromJson và toJson hoặc json_serializable.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "rootName": "Tên gốc",
+      "invalidJson": "JSON không hợp lệ: {detail}",
+      "allRequired": "Coi mọi trường là bắt buộc",
+      "style": "Kiểu",
+      "styleManual": "fromJson viết tay",
+      "copyWith": "Thêm copyWith",
+      "dates": "Dùng DateTime cho chuỗi ngày",
+      "requiredNamed": "Tham số có tên bắt buộc",
+      "toStringEq": "Thêm toString, == và hashCode"
+    }
+  },
+  "json-to-php": {
+    "name": "JSON sang lớp PHP",
+    "desc": "Tạo lớp PHP 8 có kiểu từ JSON mẫu, với constructor promotion và hàm hỗ trợ fromArray.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "rootName": "Tên gốc",
+      "invalidJson": "JSON không hợp lệ: {detail}",
+      "allRequired": "Coi mọi trường là bắt buộc",
+      "namespace": "Namespace",
+      "propCase": "Tên thuộc tính",
+      "keepKeys": "Giữ nguyên khóa JSON",
+      "readonly": "Thuộc tính chỉ đọc",
+      "final": "Lớp final",
+      "fromArray": "Thêm fromArray",
+      "jsonSerializable": "Triển khai JsonSerializable",
+      "strictTypes": "declare(strict_types=1)",
+      "dates": "Dùng DateTimeImmutable cho chuỗi ngày"
+    }
+  },
+  "fetch-to-curl": {
+    "name": "Fetch sang cURL",
+    "desc": "Chuyển lệnh gọi fetch() của JavaScript thành lệnh curl cho Bash, cmd.exe hoặc PowerShell.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "inputLabel": "JavaScript",
+      "shell": "Shell",
+      "multiline": "Mỗi tùy chọn một dòng",
+      "longFlags": "Tên tùy chọn dạng dài",
+      "location": "Theo chuyển hướng (-L)",
+      "compressed": "Yêu cầu phản hồi nén",
+      "silent": "Im lặng (-sS)",
+      "noFetch": "Không tìm thấy lệnh gọi fetch(. Hãy dán mã có gọi fetch(url, options).",
+      "call": "Lệnh gọi {n}",
+      "psNote": "Dùng curl.exe để PowerShell không chạy alias curl của riêng nó. Trên Windows PowerShell 5.1, dấu nháy kép trong đối số có thể bị loại bỏ; PowerShell 7.3 trở lên giữ nguyên như đã viết.",
+      "note_unresolved": "{detail} được tính toán khi chạy và đã được để lại dưới dạng chỗ giữ chỗ. Hãy thay thế trước khi chạy.",
+      "note_template": "Biểu thức mẫu {detail} không thể phân giải và được giữ nguyên như đã viết.",
+      "note_credentials": "credentials: \"{detail}\" sẽ gửi cookie của trình duyệt. Hãy thay chỗ giữ chỗ -b bằng cookie thật của bạn.",
+      "note_formFile": "Trường biểu mẫu {detail} chứa một tệp: hãy trỏ đường dẫn @ tới một tệp trên ổ đĩa.",
+      "note_bodyUnknown": "Không thể đọc phần thân ({detail}) từ mã. Hãy kiểm tra dữ liệu trong lệnh.",
+      "note_parse": "Không thể đọc lệnh gọi này: {detail}",
+      "note_spread": "{detail} được trải ra từ một giá trị không có trong mã. Hãy thêm các header đó thủ công.",
+      "note_mode": "mode: \"no-cors\" chỉ áp dụng trong trình duyệt; curl vẫn gửi yêu cầu bình thường."
+    }
+  },
+  "sql-to-jpa": {
+    "name": "SQL sang JPA Entity",
+    "desc": "Chuyển câu lệnh CREATE TABLE thành lớp JPA entity với id, cột và quan hệ.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "invalidSql": "Không thể đọc SQL: {detail}",
+      "noTables": "Không tìm thấy câu lệnh CREATE TABLE. Hãy dán một hoặc nhiều câu lệnh CREATE TABLE.",
+      "singular": "Tên số ít (users thành User)",
+      "pkg": "Package",
+      "ns": "Persistence API",
+      "dates": "Kiểu ngày",
+      "relations": "Ánh xạ khóa ngoại thành quan hệ"
+    }
+  },
+  "sql-to-prisma": {
+    "name": "SQL sang Prisma Schema",
+    "desc": "Chuyển câu lệnh CREATE TABLE thành Prisma schema với model, quan hệ và enum.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "invalidSql": "Không thể đọc SQL: {detail}",
+      "noTables": "Không tìm thấy câu lệnh CREATE TABLE. Hãy dán một hoặc nhiều câu lệnh CREATE TABLE.",
+      "singular": "Tên số ít (users thành User)",
+      "provider": "Cơ sở dữ liệu",
+      "camelFields": "Trường camelCase (với @map)",
+      "nativeTypes": "Kiểu gốc của cơ sở dữ liệu (@db)",
+      "relations": "Tạo quan hệ"
+    }
+  },
+  "sql-to-sqlalchemy": {
+    "name": "SQL sang model SQLAlchemy",
+    "desc": "Tạo model SQLAlchemy ORM từ câu lệnh CREATE TABLE, theo kiểu 2.0 có định kiểu hoặc kiểu cổ điển.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "invalidSql": "Không thể đọc SQL: {detail}",
+      "noTables": "Không tìm thấy câu lệnh CREATE TABLE. Hãy dán một hoặc nhiều câu lệnh CREATE TABLE.",
+      "singular": "Tên số ít (users thành User)",
+      "style": "Kiểu",
+      "style20": "2.0 (Mapped)",
+      "style14": "Cổ điển (Column)",
+      "relationships": "Thêm relationship()"
+    }
+  },
+  "sql-to-typescript": {
+    "name": "SQL sang kiểu TypeScript",
+    "desc": "Tạo interface TypeScript từ câu lệnh CREATE TABLE, kèm kiểu insert và union enum.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "invalidSql": "Không thể đọc SQL: {detail}",
+      "noTables": "Không tìm thấy câu lệnh CREATE TABLE. Hãy dán một hoặc nhiều câu lệnh CREATE TABLE.",
+      "singular": "Tên số ít (users thành User)",
+      "style": "Khai báo",
+      "naming": "Tên trường",
+      "dates": "Cột ngày",
+      "nullStyle": "Cột nullable",
+      "insertTypes": "Thêm kiểu insert",
+      "exported": "Xuất kiểu"
+    }
+  },
+  "sql-to-go-struct": {
+    "name": "SQL sang Go Struct",
+    "desc": "Chuyển câu lệnh CREATE TABLE thành struct Go với tag db, json và GORM.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "invalidSql": "Không thể đọc SQL: {detail}",
+      "noTables": "Không tìm thấy câu lệnh CREATE TABLE. Hãy dán một hoặc nhiều câu lệnh CREATE TABLE.",
+      "singular": "Tên số ít (users thành User)",
+      "pkg": "Package",
+      "nulls": "Cột nullable",
+      "json": "Thêm tag json",
+      "jsonCase": "Kiểu chữ khóa JSON",
+      "gorm": "Thêm tag GORM"
+    }
+  },
+  "graphql-to-typescript": {
+    "name": "GraphQL sang TypeScript",
+    "desc": "Tạo kiểu TypeScript từ schema GraphQL: type, input, enum, union và đối số của trường.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "loading": "Đang tải trình phân tích GraphQL...",
+      "invalidSchema": "Không thể phân tích schema: {detail}",
+      "enums": "Enum",
+      "enumUnion": "Union chuỗi",
+      "nullable": "Trường nullable",
+      "scalars": "Scalar tùy chỉnh (Name=type)",
+      "optionalNullable": "Trường nullable là tùy chọn (?)",
+      "args": "Kiểu đối số",
+      "typename": "Thêm __typename",
+      "readonly": "Chỉ đọc",
+      "exported": "Xuất kiểu"
+    }
+  },
+  "typescript-to-javascript": {
+    "name": "TypeScript sang JavaScript",
+    "desc": "Loại bỏ kiểu TypeScript và biên dịch TS hoặc TSX thành JavaScript thuần ngay trong trình duyệt.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "loading": "Đang tải trình biên dịch...",
+      "jsxPreserve": "Giữ nguyên JSX",
+      "jsxAutomatic": "React automatic runtime",
+      "jsxClassic": "React.createElement",
+      "modules": "Module",
+      "format": "Định dạng kết quả (Prettier)",
+      "keepImports": "Giữ import không dùng"
+    }
+  },
+  "css-to-tailwind": {
+    "name": "CSS sang Tailwind",
+    "desc": "Chuyển quy tắc CSS thành class tiện ích Tailwind CSS, hỗ trợ biến thể hover, media query và hơn thế nữa.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "output": "Kết quả",
+      "classList": "Danh sách class",
+      "rootSize": "Cỡ chữ gốc",
+      "arbitrary": "Giá trị tùy ý khi không khớp chính xác",
+      "nearest": "Chọn màu gần nhất",
+      "unmatched": "{n} khai báo không có Tailwind tương ứng:"
+    }
+  },
+  "tailwind-to-css": {
+    "name": "Tailwind sang CSS",
+    "desc": "Chuyển class tiện ích Tailwind thành CSS thuần mà chúng tạo ra, gồm cả biến thể và breakpoint.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "inputLabel": "Class Tailwind hoặc HTML",
+      "mode": "Kết quả",
+      "combined": "Một quy tắc",
+      "perClass": "Một quy tắc cho mỗi class",
+      "selector": "Bộ chọn",
+      "colors": "Màu sắc",
+      "unknown": "{n} class không được nhận diện:"
+    }
+  },
+  "css-to-js-object": {
+    "name": "CSS sang đối tượng JS",
+    "desc": "Chuyển CSS thành đối tượng style JavaScript cho React hoặc CSS-in-JS, và ngược lại.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "direction": "Chiều chuyển đổi",
+      "cssToJs": "CSS sang JS",
+      "jsToCss": "JS sang CSS",
+      "jsObject": "Đối tượng JS",
+      "format": "Định dạng",
+      "jsLiteral": "Đối tượng JS",
+      "quotes": "Dấu nháy",
+      "pxToNumber": "Ghi giá trị px dưới dạng số",
+      "nest": "Lồng pseudo-class (&:hover)",
+      "selector": "Bộ chọn cho một đối tượng đơn",
+      "addPx": "Thêm px vào số thuần",
+      "notObject": "Hãy dán một object literal JavaScript, ví dụ { color: \"red\", padding: 8 }."
+    }
+  },
+  "scss-to-css": {
+    "name": "SCSS sang CSS",
+    "desc": "Biên dịch SCSS hoặc Sass thụt lề thành CSS ngay trong trình duyệt bằng trình biên dịch Dart Sass chính thức.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "loading": "Đang tải trình biên dịch Sass (tải một lần, vài MB)...",
+      "noImports": "Không thể phân giải import từ tệp khác tại đây. Hãy dán mã được import vào trình soạn thảo.",
+      "syntax": "Cú pháp",
+      "indented": "Thụt lề (.sass)",
+      "style": "Kết quả",
+      "expanded": "Mở rộng",
+      "compressed": "Rút gọn",
+      "sourceMap": "Source map nội tuyến"
+    }
+  },
+  "less-to-css": {
+    "name": "LESS sang CSS",
+    "desc": "Biên dịch stylesheet LESS thành CSS ngay trong trình duyệt, hỗ trợ biến, mixin, guard và hàm.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "loading": "Đang tải trình biên dịch LESS...",
+      "noImports": "Không thể phân giải import từ tệp khác tại đây. Hãy dán mã được import vào trình soạn thảo.",
+      "output": "Kết quả",
+      "expanded": "Mở rộng",
+      "compressed": "Rút gọn",
+      "math": "Toán học",
+      "mathParens": "Chỉ chia trong ngoặc đơn",
+      "mathAlways": "Luôn tính toán",
+      "strictUnits": "Đơn vị nghiêm ngặt"
+    }
+  },
+  "html-to-jsx": {
+    "name": "HTML sang JSX",
+    "desc": "Chuyển HTML thành JSX hợp lệ cho React: className, đối tượng style, thẻ tự đóng và hơn thế nữa.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "empty": "Không có gì để chuyển đổi. Hãy dán HTML.",
+      "wrap": "Kết quả",
+      "wrapComponent": "Component React",
+      "wrapNone": "Chỉ JSX",
+      "componentName": "Tên component",
+      "indent": "Thụt lề",
+      "spaces2": "2 dấu cách",
+      "spaces4": "4 dấu cách",
+      "tab": "Tab",
+      "quotes": "Dấu nháy",
+      "doubleQuotes": "Kép",
+      "singleQuotes": "Đơn",
+      "selfClose": "Tự đóng các phần tử rỗng",
+      "comments": "Giữ chú thích",
+      "pxNum": "Ghi giá trị px dưới dạng số"
+    }
+  },
+  "svg-to-jsx": {
+    "name": "SVG sang JSX",
+    "desc": "Chuyển mã SVG thành component React với thuộc tính camelCase, trải props và currentColor.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "componentName": "Tên component",
+      "exportStyle": "Xuất",
+      "spread": "Trải props vào <svg>",
+      "em": "Kích thước 1em (co giãn theo chữ)",
+      "currentColor": "Dùng currentColor",
+      "clean": "Xóa metadata của trình soạn thảo",
+      "preview": "Xem trước",
+      "noSvg": "Không tìm thấy phần tử <svg>. Hãy dán mã SVG."
+    }
+  },
+  "svg-to-react-native": {
+    "name": "SVG sang React Native",
+    "desc": "Chuyển mã SVG thành component react-native-svg sẵn sàng cho iOS và Android.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "componentName": "Tên component",
+      "exportStyle": "Xuất",
+      "spread": "Trải props vào <Svg>",
+      "currentColor": "Dùng currentColor",
+      "clean": "Xóa metadata của trình soạn thảo",
+      "preview": "Xem trước",
+      "noSvg": "Không tìm thấy phần tử <svg>. Hãy dán mã SVG.",
+      "droppedTags": "react-native-svg không hỗ trợ và đã bị xóa: {tags}",
+      "droppedClass": "Các thuộc tính class đã bị xóa: React Native không có class CSS."
+    }
+  },
+  "openapi-to-typescript": {
+    "name": "OpenAPI sang TypeScript",
+    "desc": "Tạo kiểu TypeScript và client fetch có định kiểu (tùy chọn) từ đặc tả OpenAPI 3 hoặc Swagger 2.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Ví dụ",
+      "notes": "Ghi chú",
+      "inputLabel": "OpenAPI (JSON hoặc YAML)",
+      "invalidSpec": "Không thể đọc đặc tả: {detail}",
+      "notOpenApi": "Đây không giống tài liệu OpenAPI hoặc Swagger (không có trường openapi hoặc swagger).",
+      "style": "Kiểu đối tượng",
+      "enums": "Enum",
+      "enumUnion": "Union chuỗi",
+      "dates": "Trường ngày giờ",
+      "operations": "Kiểu thao tác (tham số, body, phản hồi)",
+      "client": "Client fetch có định kiểu",
+      "readonly": "Chỉ đọc"
+    }
+  }
+}

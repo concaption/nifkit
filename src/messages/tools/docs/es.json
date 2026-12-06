@@ -201,7 +201,8 @@
       "badArchive": "No se pudo leer este archivo. Formatos compatibles: ZIP, TAR y TAR con gzip.",
       "encrypted": "Este ZIP está protegido con contraseña, lo cual no es compatible.",
       "failed": "No se pudo generar el archivo. Puede que sea demasiado grande para la memoria del navegador.",
-      "more": "{n} entradas más sin mostrar"
+      "more": "{n} entradas más sin mostrar",
+      "contents_one": "{n} archivo, {size}"
     }
   }
 }

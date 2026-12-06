@@ -233,7 +233,7 @@ export default function TibetanCalendar({ t }: ToolProps) {
         <Note icon={<Sparkles size={15} />}>{t.note}</Note>
       </div>
 
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.display}>
           <Toggle label={t.showAuspicious} hint={t.showAuspiciousHint} v={s.showAuspicious} set={(v) => set({ showAuspicious: v })} />
           <Select label={t.listLength} value={String(s.months)} onChange={(v) => set({ months: +v })} options={[1, 3, 6, 12].map((n) => ({ value: String(n), label: fmt(t.monthsN, { n: String(n) }) }))} searchable={false} />

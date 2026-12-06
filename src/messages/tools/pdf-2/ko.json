@@ -102,7 +102,15 @@
       "summary": "이미지 {n}개, 총 {size}",
       "pageAlt": "{n}페이지",
       "pageN": "{n}페이지",
-      "unsupported": "사용 중인 브라우저에서는 PNG 이미지를 만들 수 없습니다."
+      "unsupported": "사용 중인 브라우저에서는 PNG 이미지를 만들 수 없습니다.",
+      "pScreen": "화면용",
+      "pScreenHint": "150 DPI, 화면에서 선명하고 공유하기 가벼워요.",
+      "pPrint": "인쇄용 300 DPI",
+      "pPrintHint": "300 DPI, 인쇄에 가장 많이 쓰는 해상도예요.",
+      "pThumbs": "썸네일",
+      "pThumbsHint": "각 페이지의 72 DPI 소형 미리보기예요.",
+      "pTransparent": "투명 배경",
+      "pTransparentHint": "흰색 페이지 배경이 없는 300 DPI PNG로, 오버레이와 슬라이드에 적합해요."
     }
   },
   "pdf-crop": {
@@ -284,7 +292,13 @@
       "summary": "이미지 {n}개, 총 {size}",
       "pageAlt": "{n}페이지",
       "pageN": "{n}페이지",
-      "unsupported": "사용 중인 브라우저(구버전 Safari)에서는 WebP 이미지를 만들 수 없습니다. PDF to PNG를 사용하거나 Chrome, Edge, Firefox에서 이 페이지를 열어 주세요."
+      "unsupported": "사용 중인 브라우저(구버전 Safari)에서는 WebP 이미지를 만들 수 없습니다. PDF to PNG를 사용하거나 Chrome, Edge, Firefox에서 이 페이지를 열어 주세요.",
+      "pScreen": "화면용",
+      "pScreenHint": "150 DPI, 화면에서 선명하고 공유하기 가벼워요.",
+      "pPrint": "인쇄용 300 DPI",
+      "pPrintHint": "300 DPI, 인쇄에 가장 많이 쓰는 해상도예요.",
+      "pThumbs": "썸네일",
+      "pThumbsHint": "각 페이지의 72 DPI 소형 미리보기예요."
     }
   },
   "pdf-change-password": {

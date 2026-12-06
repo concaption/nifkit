@@ -345,7 +345,15 @@
       "strongHint": "이미지 품질을 낮춰 용량을 더 줄입니다.",
       "unlock": "잠금 해제",
       "wrongPassword": "암호가 올바르지 않습니다.",
-      "imagesOptimizedN": "이미지 {total}개 중 {n}개를 다시 압축함"
+      "imagesOptimizedN": "이미지 {total}개 중 {n}개를 다시 압축함",
+      "pEmail": "이메일",
+      "pEmailHint": "강력하게 압축하여 첨부하기 좋은 크기로 만듭니다.",
+      "pScreen": "화면",
+      "pScreenHint": "크기와 화질의 균형이 좋아 화면에서 읽기에 선명합니다.",
+      "pPrint": "인쇄",
+      "pPrintHint": "인쇄에 적합하도록 이미지 화질을 유지하는 가벼운 압축입니다.",
+      "pSmallest": "최소 크기",
+      "pSmallestHint": "페이지를 회색조 이미지로 변환해 가장 작은 파일을 만듭니다. 텍스트를 선택할 수 없게 됩니다."
     }
   },
   "pdf-organizer": {
@@ -723,7 +731,13 @@
       "password": "암호",
       "quality": "해상도",
       "unlock": "잠금 해제",
-      "wrongPassword": "암호가 올바르지 않습니다."
+      "wrongPassword": "암호가 올바르지 않습니다.",
+      "pScreen": "화면",
+      "pScreenHint": "144 DPI JPG로, 화면에서 선명하고 공유하기 가볍습니다.",
+      "pPrint": "인쇄",
+      "pPrintHint": "288 DPI 고화질 JPG로, 인쇄 해상도에 가깝습니다.",
+      "pThumbs": "미리보기 이미지",
+      "pThumbsHint": "각 페이지의 작은 72 DPI 미리보기입니다."
     }
   },
   "pdf-watermark": {
@@ -762,7 +776,19 @@
       "tl": "왼쪽 위",
       "tr": "오른쪽 위",
       "unlock": "잠금 해제",
-      "wrongPassword": "암호가 올바르지 않습니다."
+      "wrongPassword": "암호가 올바르지 않습니다.",
+      "pConfidential": "기밀",
+      "pConfidentialHint": "각 페이지 가운데에 빨간색 CONFIDENTIAL을 넣습니다.",
+      "pDraft": "초안",
+      "pDraftHint": "문서가 완성되기 전까지 각 페이지에 회색 DRAFT를 넣습니다.",
+      "pCopy": "사본",
+      "pCopyHint": "모든 페이지에 연한 회색 COPY를 바둑판 형태로 넣습니다.",
+      "pSample": "샘플",
+      "pSampleHint": "모든 페이지에 SAMPLE을 바둑판 형태로 넣습니다. 결제 전에 공유하는 미리보기용입니다.",
+      "wConfidential": "CONFIDENTIAL",
+      "wDraft": "DRAFT",
+      "wCopy": "COPY",
+      "wSample": "SAMPLE"
     }
   },
   "pdf-page-numbers": {
@@ -804,7 +830,17 @@
       "tokensHint": "번호는 {n}, 전체 페이지 수는 {total}, 다른 스타일은 {roman} 또는 {letter}를 사용하세요.",
       "tr": "오른쪽 위",
       "unlock": "잠금 해제",
-      "wrongPassword": "암호가 올바르지 않습니다."
+      "wrongPassword": "암호가 올바르지 않습니다.",
+      "fmtPage": "{n}페이지",
+      "fmtPageOf": "{n} / {total}페이지",
+      "pReport": "보고서",
+      "pReportHint": "하단 가운데에 \"Page 1 of 10\" 형식으로 표시합니다.",
+      "pSimple": "간단",
+      "pSimpleHint": "하단 가운데에 숫자만 표시합니다.",
+      "pBook": "책",
+      "pBookHint": "바깥쪽 모서리에 번호를 넣고, 양면 인쇄를 위해 왼쪽과 오른쪽 페이지에 대칭으로 배치합니다.",
+      "pRoman": "앞부분",
+      "pRomanHint": "서문이나 목차 페이지에 쓰는 로마 숫자(i, ii, iii)입니다."
     }
   },
   "pdf-header-footer": {
@@ -1051,7 +1087,30 @@
       "thisPage": "이 페이지의 변경 비율",
       "unlock": "잠금 해제",
       "view": "보기",
-      "wrongPassword": "암호가 올바르지 않습니다."
+      "wrongPassword": "암호가 올바르지 않습니다.",
+      "textMode": "텍스트",
+      "readingText": "두 PDF의 텍스트를 읽는 중... {p}",
+      "noText": "두 PDF 모두 텍스트 레이어가 없어(스캔한 이미지일 수 있음) 비교할 텍스트가 없습니다. 먼저 OCR을 실행하거나 이미지 보기를 사용해 주세요.",
+      "oneEmpty": "PDF 중 하나에 텍스트 레이어가 없어 모든 단어가 추가 또는 삭제된 것으로 표시됩니다.",
+      "wordsAdded": "추가된 단어",
+      "wordsRemoved": "삭제된 단어",
+      "pagesWithTextChanges": "텍스트가 변경된 페이지",
+      "similarity": "동일한 단어",
+      "scope": "비교 범위",
+      "wholeDoc": "전체 문서",
+      "perPage": "페이지별",
+      "ignoreCase": "대소문자 무시",
+      "summaryLine": "{added}개 단어 추가, {removed}개 단어 삭제",
+      "removedWord": "삭제됨",
+      "addedWord": "추가됨",
+      "approximate": "변경 사항이 많습니다. 먼저 문단 단위로 일치시켰기 때문에 일부 이동한 내용은 삭제와 추가로 표시될 수 있습니다.",
+      "foldUnchanged": "변경 없는 텍스트 접기",
+      "showAll": "모든 텍스트 보기",
+      "folded": "변경 없는 단어 {n}개",
+      "noTextPage": "두 PDF 모두 이 페이지에 텍스트가 없습니다.",
+      "noChangesPage": "이 페이지에는 텍스트 변경 사항이 없습니다.",
+      "textReport": "PDF 텍스트 비교 ([-삭제-] {+추가+})",
+      "textNote": "텍스트는 읽는 순서(위에서 아래, 왼쪽에서 오른쪽)로 읽어 단어 단위로 비교합니다. 여러 단으로 구성된 페이지는 단을 가로질러 읽으며, 레이아웃, 글꼴, 이미지는 여기서 비교하지 않습니다. 이러한 항목은 이미지 보기를 사용해 주세요."
     }
   },
   "pdf-inspector": {

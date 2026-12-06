@@ -102,7 +102,15 @@
       "summary": "{n} imagens, {size} no total",
       "pageAlt": "Página {n}",
       "pageN": "Página {n}",
-      "unsupported": "Seu navegador não consegue criar imagens PNG."
+      "unsupported": "Seu navegador não consegue criar imagens PNG.",
+      "pScreen": "Tela",
+      "pScreenHint": "150 DPI, nítido em telas e leve para compartilhar.",
+      "pPrint": "Impressão 300 DPI",
+      "pPrintHint": "300 DPI, a resolução usual para impressão.",
+      "pThumbs": "Miniaturas",
+      "pThumbsHint": "Pequenas prévias de 72 DPI de cada página.",
+      "pTransparent": "Transparente",
+      "pTransparentHint": "PNG de 300 DPI sem o fundo branco da página, para sobreposições e slides."
     }
   },
   "pdf-crop": {
@@ -284,7 +292,13 @@
       "summary": "{n} imagens, {size} no total",
       "pageAlt": "Página {n}",
       "pageN": "Página {n}",
-      "unsupported": "Seu navegador não consegue criar imagens WebP (Safari antigo). Use PDF para PNG ou abra esta página no Chrome, Edge ou Firefox."
+      "unsupported": "Seu navegador não consegue criar imagens WebP (Safari antigo). Use PDF para PNG ou abra esta página no Chrome, Edge ou Firefox.",
+      "pScreen": "Tela",
+      "pScreenHint": "150 DPI, nítido em telas e leve para compartilhar.",
+      "pPrint": "Impressão 300 DPI",
+      "pPrintHint": "300 DPI, a resolução usual para impressão.",
+      "pThumbs": "Miniaturas",
+      "pThumbsHint": "Pequenas prévias de 72 DPI de cada página."
     }
   },
   "pdf-change-password": {

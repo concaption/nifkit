@@ -480,7 +480,21 @@
       "tableName": "表名",
       "typeName": "类型名",
       "dialect": "数据库",
-      "previewCut": "预览已截断；复制和下载会包含全部内容。"
+      "previewCut": "预览已截断；复制和下载会包含全部内容。",
+      "locale": "姓名和地点",
+      "loc_mixed": "混合（全球）",
+      "loc_en-US": "英语（美国）",
+      "loc_en-GB": "英语（英国）",
+      "loc_de-DE": "德语",
+      "loc_fr-FR": "法语",
+      "loc_es-ES": "西班牙语",
+      "loc_it-IT": "意大利语",
+      "loc_pt-BR": "葡萄牙语（巴西）",
+      "loc_nl-NL": "荷兰语",
+      "loc_ja-JP": "日语",
+      "loc_zh-CN": "中文",
+      "loc_hi-IN": "印度语",
+      "loc_ar-SA": "阿拉伯语（沙特阿拉伯）"
     }
   },
   "json-minifier": {

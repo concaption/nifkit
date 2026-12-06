@@ -13,6 +13,38 @@ export default function Stopwatch({ t, c }: ToolProps) {
   const [laps, setLaps] = useState<number[]>([]); // cumulative times
   const startAt = useRef(0); // performance.now() minus already elapsed
   const raf = useRef(0);
+  const restored = useRef(false);
+
+  // Keep the stopwatch across reloads and closed tabs: a running one keeps counting from its wall-clock start.
+  const KEY = "nifkit:stopwatch";
+  useEffect(() => {
+    try {
+      const v = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (v && typeof v.elapsed === "number" && Array.isArray(v.laps)) {
+        const laps = v.laps.filter((x: unknown) => typeof x === "number").slice(0, 1000);
+        setLaps(laps);
+        if (v.running && typeof v.wallStart === "number" && v.wallStart <= Date.now()) {
+          startAt.current = performance.now() - (Date.now() - v.wallStart);
+          setElapsed(Date.now() - v.wallStart);
+          setRunning(true);
+        } else setElapsed(Math.max(0, v.elapsed));
+      }
+    } catch {
+      /* storage blocked or corrupt */
+    }
+    restored.current = true;
+  }, []);
+  useEffect(() => {
+    if (!restored.current) return;
+    try {
+      if (!running && !elapsed && !laps.length) localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, JSON.stringify({ running, laps, elapsed: running ? 0 : elapsed, wallStart: running ? Date.now() - (performance.now() - startAt.current) : null }));
+    } catch {
+      /* storage blocked */
+    }
+    // elapsed only matters while paused; saving it every frame while running is not needed
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [running, laps, running ? 0 : elapsed]);
 
   useEffect(() => {
     if (!running) return;
@@ -43,6 +75,7 @@ export default function Stopwatch({ t, c }: ToolProps) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest("input,textarea,select,[contenteditable]")) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.code === "Space") (e.preventDefault(), toggle());
       else if (e.key.toLowerCase() === "l") lap();
       else if (e.key.toLowerCase() === "r") reset();
@@ -94,6 +127,7 @@ export default function Stopwatch({ t, c }: ToolProps) {
             <Kbd>R</Kbd> {t.reset}
           </span>
         </p>
+        <p className="text-center text-xs text-text-tertiary">{t.persistNote ?? "Keeps running if you reload or close this tab."}</p>
       </Panel>
       {laps.length > 0 && (
         <DataTable

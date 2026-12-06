@@ -87,8 +87,18 @@
       "scaleHint_bd": "A+ = từ 80% trở lên, D = 40%",
       "scaleHint_bdssc": "A+ = 80%, áp dụng quy tắc môn thứ 4",
       "scaleHint_ng": "A = 70%, B = 60%, C = 50%",
-      "scaleHint_ph": "1.00 = từ 97% trở lên, 3.00 = đạt"
-    }
+      "scaleHint_ph": "1.00 = từ 97% trở lên, 3.00 = đạt",
+      "scaleNow": "Thang điểm: {scale}.",
+      "changeScale": "Đổi",
+      "tryExample": "Thử ví dụ",
+      "exampleCourses": "Toán,Tiếng Anh,Sinh học,Lịch sử,Mỹ thuật"
+    },
+    "howto": [
+      "Chọn thang điểm của bạn, chẳng hạn như thang 4.0 của Mỹ, thang 10 của Ấn Độ hoặc HEC của Pakistan.",
+      "Thêm các môn học cùng số tín chỉ và điểm, hoặc nhập điểm theo phần trăm. Thêm một học kỳ cho mỗi kỳ học.",
+      "Xem GPA của từng học kỳ và CGPA tổng của bạn. Thêm CGPA trước đó để tính cả các học kỳ trước.",
+      "Dùng công cụ lập kế hoạch để xem bạn cần đạt GPA bao nhiêu ở học kỳ tới để đạt mục tiêu."
+    ]
   },
   "graphing-calculator": {
     "name": "Máy tính vẽ đồ thị",
@@ -179,6 +189,12 @@
       "inputGroup": "Nhập liệu",
       "keypadToggle": "Hiện phím toán",
       "privacy": "Mọi thứ được vẽ ngay trong trình duyệt. Không có gì bị tải lên."
-    }
+    },
+    "howto": [
+      "Nhập một phương trình như y = x^2 vào dòng đầu tiên, hoặc mở Ví dụ để dùng các đồ thị có sẵn.",
+      "Thêm dòng để vẽ thêm đường cong. Bất kỳ chữ cái nào khác, như a trong y = a x, sẽ trở thành thanh trượt để bạn kéo hoặc chạy tự động.",
+      "Kéo để di chuyển đồ thị, cuộn hoặc chụm hai ngón để thu phóng. Chạm vào một đường cong để xem nghiệm, cực đại và điểm giao nhau của các đường cong.",
+      "Mở bảng giá trị, xuất đồ thị thành PNG hoặc sao chép liên kết chia sẻ."
+    ]
   }
 }

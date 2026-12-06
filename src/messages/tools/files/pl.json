@@ -114,7 +114,8 @@
       "cat_text": "Tekst",
       "cat_data": "Dane",
       "cat_other": "Inne",
-      "trySample": "Wypróbuj przykładowy plik"
+      "trySample": "Wypróbuj przykładowy plik",
+      "archiveSummary_one": "{n} plik, {size} po rozpakowaniu"
     }
   },
   "file-type-detector": {
@@ -217,7 +218,9 @@
       "readFailed": "Nie udało się odczytać: {name}.",
       "selectAll": "Zaznacz wszystko",
       "listTruncated": "Wyświetlane pierwsze pliki: {n}. Inne znajdziesz przez wyszukiwanie; rozpakowanie wszystkiego nadal obejmuje każdy plik.",
-      "trySample": "Wypróbuj przykładowy plik"
+      "trySample": "Wypróbuj przykładowy plik",
+      "downloadFiles_one": "Pobierz {n} plik ({size})",
+      "extracted_one": "Wyodrębniono {n} plik."
     }
   },
   "zip-create": {
@@ -347,7 +350,8 @@
       "scriptHint": "Wolisz zmienić nazwy oryginałów? Uruchom ten skrypt w folderze, z którego dodano pliki (dla upuszczonego folderu: w folderze, który go zawiera). Istniejące pliki nigdy nie są nadpisywane.",
       "script": "Skrypt",
       "mapping": "Stare i nowe nazwy",
-      "trySample": "Wypróbuj przykładowy plik"
+      "trySample": "Wypróbuj przykładowy plik",
+      "summary_one": "{n} plik, zmieniono nazwę: {changed}"
     }
   },
   "duplicate-files": {
@@ -449,7 +453,8 @@
       "colPath": "Ścieżka",
       "colBytes": "Rozmiar (bajty)",
       "colModified": "Zmodyfikowano",
-      "trySample": "Wypróbuj przykładowy plik"
+      "trySample": "Wypróbuj przykładowy plik",
+      "nFiles_one": "{n} plik"
     }
   },
   "folder-inspector": {

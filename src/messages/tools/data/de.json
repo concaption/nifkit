@@ -480,7 +480,21 @@
       "tableName": "Tabellenname",
       "typeName": "Typname",
       "dialect": "Datenbank",
-      "previewCut": "Die Vorschau ist gekürzt; Kopieren und Herunterladen enthalten alles."
+      "previewCut": "Die Vorschau ist gekürzt; Kopieren und Herunterladen enthalten alles.",
+      "locale": "Namen und Orte",
+      "loc_mixed": "Gemischt (weltweit)",
+      "loc_en-US": "Englisch (USA)",
+      "loc_en-GB": "Englisch (Großbritannien)",
+      "loc_de-DE": "Deutsch",
+      "loc_fr-FR": "Französisch",
+      "loc_es-ES": "Spanisch",
+      "loc_it-IT": "Italienisch",
+      "loc_pt-BR": "Portugiesisch (Brasilien)",
+      "loc_nl-NL": "Niederländisch",
+      "loc_ja-JP": "Japanisch",
+      "loc_zh-CN": "Chinesisch",
+      "loc_hi-IN": "Indisch",
+      "loc_ar-SA": "Arabisch (Saudi-Arabien)"
     }
   },
   "json-minifier": {

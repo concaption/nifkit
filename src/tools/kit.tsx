@@ -4,6 +4,7 @@
 import { currentTool, track } from "@/lib/analytics";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { AlertCircle, Check as CheckIcon, ChevronDown, Copy, Download, File as FileIcon, Sparkles, Upload, Wand2 } from "@/components/icons";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Segmented as FxSegmented } from "@/components/ui/Segmented";
@@ -17,8 +18,15 @@ import { repairJson } from "./kit-json";
 // Shared parts added by the UI consistency pass (2026-12-06). Split out to keep this file readable; import them
 // from "./kit" (or "../kit") like everything else.
 export { Chip, ChipGroup, chipClass, type ChipProps, type ChipOption, type ChipGroupProps, type ChipSize } from "./kit-chips";
-export { DataTable, KeyValue, ResultHero, ProgressBar, type DataColumn, type DataTableProps, type KeyValueItem } from "./kit-data";
+export { DataTable, KeyValue, ResultHero, ProgressBar, MiniStats, ScoreStrip, type DataColumn, type DataTableProps, type KeyValueItem } from "./kit-data";
 export { EmptyState, SettingsCard, SettingsGroup, Disclosure, ColorField, normalizeHex, cssColorToHex, Stage, STAGE_CHECKER, type ColorFieldProps } from "./kit-layout";
+export { useUrlState, type UrlField, type UrlStateOptions } from "./kit-url";
+export { usePresets, Presets, PresetCards, type Preset, type PresetBindings, type PresetsCtl, type UsePresetsOptions } from "./kit-presets";
+// Inspector/editor parts (design-kit, 2026-12-06). See design-system/README.md "Inspector kit".
+export { ValueSlider, type ValueSliderProps } from "@/components/ui/ValueSlider";
+export { ChipGrid, InspectorSection, InspectorAction, InspectorHint, EditorLayout, CanvasToolbar, ToolbarButton, ToolbarDivider, PairedNumber, SwatchRow, HexField, PresetGallery, AngleDial, thumbnail, useIsPhone, type ChipGridOption, type GalleryItem } from "./kit-inspector";
+export { useUndo, modKey, type UndoCtl, type UndoOptions } from "./kit-undo";
+export { ExportPanel, ColoursFromPhoto, type ExportFormat, type ExportCode } from "./kit-export";
 
 export type Common = Record<string, string>;
 export type ToolProps = { t: Record<string, string>; c: Common };
@@ -187,6 +195,9 @@ export function FileDrop({
   sample,
   sampleLabel,
   action,
+  variant = "zone",
+  title,
+  buttonLabel,
 }: {
   accept?: string;
   multiple?: boolean;
@@ -199,6 +210,16 @@ export function FileDrop({
   sampleLabel?: string;
   /** Extra controls inside the zone, under the sample button (a custom sample action, a "paste text" link). */
   action?: ReactNode;
+  /**
+   * "zone" (default): the dashed drop box. "surface": the empty-canvas look for editors (a dotted-grid area that fills
+   * its parent, one big sentence, one primary pill button, "Try a sample" as a quiet link), meant for the canvas side
+   * of an EditorLayout so the inspector stays usable before a file is chosen.
+   */
+  variant?: "zone" | "surface";
+  /** Surface only: the big sentence ("Drop a photo to compress"). Default `c.dropFile` / `c.dropFiles`. */
+  title?: string;
+  /** Surface only: the pill label. Default `c.chooseFile`. */
+  buttonLabel?: string;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
@@ -283,6 +304,84 @@ export function FileDrop({
     }
   }
   const chips = compact ? [] : formatChips(accept, c);
+  const fileInput = (
+    <input
+      ref={input}
+      type="file"
+      hidden
+      accept={accept}
+      multiple={multiple}
+      onChange={(e) => {
+        take(e.target.files);
+        e.target.value = "";
+      }}
+    />
+  );
+  if (variant === "surface")
+    return (
+      <div
+        onDragOver={(e) => {
+          e.preventDefault();
+          setOver(true);
+        }}
+        onDragLeave={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOver(false);
+        }}
+        onDrop={(e) => {
+          e.preventDefault();
+          setOver(false);
+          take(e.dataTransfer.files);
+        }}
+        className={cn(
+          "flex h-full min-h-56 w-full flex-col items-center justify-center gap-3 rounded-2xl px-6 py-10 text-center transition-[background-color,box-shadow] duration-150",
+          over && "bg-brand-primary-light/50 shadow-[inset_0_0_0_2px_rgb(var(--fx-brand-primary))]",
+        )}
+        style={{ backgroundImage: "radial-gradient(rgb(var(--fx-text-primary) / 0.09) 1px, transparent 1.2px)", backgroundSize: "16px 16px" }}
+      >
+        <p className="max-w-md text-balance text-xl font-semibold tracking-tight text-text-primary sm:text-2xl">{title ?? (multiple ? c.dropFiles : c.dropFile)}</p>
+        <p className="max-w-sm text-sm text-text-tertiary">{hint ?? c.stays ?? c.orBrowse}</p>
+        <button
+          type="button"
+          onClick={() => input.current?.click()}
+          className="mt-2 inline-flex h-11 items-center gap-2 rounded-full bg-text-primary px-6 text-[15px] font-medium text-surface-card shadow-card transition-[transform,opacity] hover:opacity-90 focus-visible:shadow-focus focus-visible:outline-none active:scale-[0.98] touch:h-12"
+        >
+          <Upload size={16} aria-hidden="true" />
+          {buttonLabel ?? c.chooseFile ?? c.openFile}
+        </button>
+        {chips.length > 0 && (
+          <span className="flex max-w-md flex-wrap justify-center gap-1" dir="ltr">
+            {chips.map((f) => (
+              <span key={f} className="rounded-md px-1 text-[11px] font-medium tracking-wide text-text-muted">
+                {f}
+              </span>
+            ))}
+          </span>
+        )}
+        {sample && (
+          <button type="button" onClick={loadSample} disabled={busy} className="rounded-md px-2 py-1 text-[13px] text-text-tertiary underline-offset-4 transition-colors hover:text-text-primary hover:underline focus-visible:shadow-focus focus-visible:outline-none disabled:opacity-60 touch:min-h-11">
+            {sampleLabel ?? c.trySample}
+          </button>
+        )}
+        {action && <div className="flex flex-wrap items-center justify-center gap-2">{action}</div>}
+        {recent.length > 0 && (
+          <div className="mt-1 flex flex-wrap items-center justify-center gap-1.5">
+            <span className="me-0.5 text-xs text-text-tertiary">{c.recentFiles}</span>
+            {recent.map((r) => (
+              <button
+                key={r.id}
+                type="button"
+                onClick={() => reopen(r.id)}
+                title={r.name}
+                className="inline-flex max-w-[200px] items-center gap-1.5 rounded-lg border border-border bg-surface-card px-2 py-1 text-xs font-medium text-text-primary shadow-xs hover:border-border-hover focus-visible:shadow-focus focus-visible:outline-none"
+              >
+                <span className="truncate" dir="auto">{r.name}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        {fileInput}
+      </div>
+    );
   return (
     <>
     <div
@@ -345,17 +444,7 @@ export function FileDrop({
           {action}
         </div>
       )}
-      <input
-        ref={input}
-        type="file"
-        hidden
-        accept={accept}
-        multiple={multiple}
-        onChange={(e) => {
-          take(e.target.files);
-          e.target.value = "";
-        }}
-      />
+      {fileInput}
     </div>
     {recent.length > 0 && (
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
@@ -540,16 +629,137 @@ export function Output({ value, c, label, filename, rows = 8, mono = true }: { v
   );
 }
 
-/** Two-pane input -> output tool. transform may throw; the message is shown. Large inputs are debounced. */
+/**
+ * Labelled textarea with Open file + Clear, drop-a-file-onto-it, and an optional "Try a sample" button while empty.
+ * `openLabel` defaults to `c.openFile`; `exampleLabel` to `c.trySample`. Records opened files as recent files.
+ */
+export function TextInput({
+  value,
+  set,
+  c,
+  label,
+  openLabel,
+  placeholder,
+  accept = ".txt,.md,.markdown,.csv,.html,.htm,.json,.xml,.log,text/*",
+  className,
+  mono,
+  id = "text-in",
+  example,
+  exampleLabel,
+  rows,
+  spellCheck = false,
+  textareaRef,
+}: {
+  value: string;
+  set: (s: string) => void;
+  c: Common;
+  label?: string;
+  openLabel?: string;
+  placeholder?: string;
+  accept?: string;
+  className?: string;
+  mono?: boolean;
+  id?: string;
+  /** Sample text offered by a "Try a sample" button while the box is empty. */
+  example?: string;
+  exampleLabel?: string;
+  rows?: number;
+  /** Let the browser underline misspellings. */
+  spellCheck?: boolean;
+  textareaRef?: React.Ref<HTMLTextAreaElement>;
+}) {
+  const input = useRef<HTMLInputElement>(null);
+  const [over, setOver] = useState(false);
+  const read = async (f?: File) => f && set(await f.text());
+  const record = useRecordFiles({ accept, restore: (fs) => void read(fs[0]) });
+  return (
+    <div className="min-w-0">
+      <PaneHeader label={label ?? c.input} htmlFor={id}>
+        {example && !value && (
+          <Button type="button" size="sm" variant="secondary" className="gap-1.5" onClick={() => set(example)}>
+            <Sparkles size={15} aria-hidden="true" />
+            {exampleLabel ?? c.trySample}
+          </Button>
+        )}
+        <Button type="button" size="sm" variant="ghost" className="gap-1.5" onClick={() => input.current?.click()}>
+          <Upload size={15} aria-hidden="true" />
+          {openLabel ?? c.openFile}
+        </Button>
+        <Button type="button" size="sm" variant="ghost" disabled={!value} onClick={() => set("")}>
+          {c.clear}
+        </Button>
+      </PaneHeader>
+      <textarea
+        id={id}
+        className={cn(
+          // Both grow with their content (field-sizing), so a short example does not sit in a giant empty box.
+          mono ? "code-field" : "field min-h-40 max-h-[70vh] resize-y text-[15px] leading-6 [field-sizing:content]",
+          over && "border-brand-primary shadow-focus",
+          className,
+        )}
+        value={value}
+        onChange={(e) => set(e.target.value)}
+        // While the example is showing, the first click selects it all, so typing or pasting replaces it.
+        onFocus={(e) => {
+          if (example && value === example) {
+            const el = e.currentTarget;
+            requestAnimationFrame(() => el.select());
+          }
+        }}
+        onDragOver={(e) => {
+          if (e.dataTransfer.types.includes("Files")) {
+            e.preventDefault();
+            setOver(true);
+          }
+        }}
+        onDragLeave={() => setOver(false)}
+        onDrop={(e) => {
+          if (!e.dataTransfer.files.length) return;
+          e.preventDefault();
+          setOver(false);
+          read(record(e.dataTransfer.files)[0]);
+        }}
+        spellCheck={spellCheck}
+        ref={textareaRef}
+        dir="auto"
+        rows={rows}
+        placeholder={placeholder}
+      />
+      <input
+        ref={input}
+        type="file"
+        hidden
+        accept={accept}
+        onChange={(e) => {
+          read(record(e.target.files)[0]);
+          e.target.value = "";
+        }}
+      />
+    </div>
+  );
+}
+
+/**
+ * Two-pane input -> output tool. transform may throw; the message is shown. Large inputs are debounced.
+ * With `example` or `openLabel` the input pane gains Open file / drop a file and a "Try a sample" button while empty
+ * (and starts on the example when `initial` is not given). `summary(input, output)` shows a short note over the
+ * output ("3 duplicates removed"). `mono={false}` uses the prose text box for the input.
+ */
 export function TextTransform({
   c,
   transform,
-  initial = "",
+  initial,
   inputLabel,
   outputLabel,
   controls,
   outName = "output.txt",
   placeholder,
+  example,
+  exampleLabel,
+  openLabel,
+  accept,
+  summary,
+  mono = true,
 }: {
   c: Common;
   transform: (s: string) => string;
@@ -559,9 +769,19 @@ export function TextTransform({
   controls?: ReactNode;
   outName?: string;
   placeholder?: string;
+  /** Sample input: offered by a "Try a sample" button while empty, and the starting text when `initial` is unset. */
+  example?: string;
+  /** Defaults to `c.trySample`. */
+  exampleLabel?: string;
+  /** Label for the Open file button (defaults to `c.openFile`); giving it turns on the file-aware input pane. */
+  openLabel?: string;
+  accept?: string;
+  summary?: (input: string, output: string) => ReactNode;
+  mono?: boolean;
 }) {
-  const [input, setInput] = useState(initial);
-  const [deferred, setDeferred] = useState(initial);
+  const start = initial ?? example ?? "";
+  const [input, setInput] = useState(start);
+  const [deferred, setDeferred] = useState(start);
   useEffect(() => {
     if (input.length < 200_000) return setDeferred(input);
     const id = setTimeout(() => setDeferred(input), 250);
@@ -574,24 +794,35 @@ export function TextTransform({
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
   }
+  const note = deferred && !error ? summary?.(deferred, output) : null;
+  const rich = example !== undefined || openLabel !== undefined;
   return (
     <div className="space-y-4">
       {controls && <Controls>{controls}</Controls>}
       <div className="grid gap-4 lg:grid-cols-2">
+        {rich ? (
+          <TextInput id="tt-in" value={input} set={setInput} c={c} label={inputLabel} openLabel={openLabel} placeholder={placeholder} example={example} exampleLabel={exampleLabel} accept={accept} mono={mono} />
+        ) : (
+          <div className="min-w-0">
+            <PaneHeader label={inputLabel ?? c.input}>
+              <Button type="button" size="sm" variant="ghost" disabled={!input} onClick={() => setInput("")}>
+                {c.clear}
+              </Button>
+            </PaneHeader>
+            <textarea className={mono ? "code-field" : "field min-h-40 max-h-[70vh] resize-y text-[15px] leading-6 [field-sizing:content]"} value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} dir="auto" placeholder={placeholder} aria-label={inputLabel ?? c.input} />
+          </div>
+        )}
         <div className="min-w-0">
-          <PaneHeader label={inputLabel ?? c.input}>
-            <Button type="button" size="sm" variant="ghost" disabled={!input} onClick={() => setInput("")}>
-              {c.clear}
-            </Button>
-          </PaneHeader>
-          <textarea className="code-field" value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} dir="auto" placeholder={placeholder} aria-label={inputLabel ?? c.input} />
-        </div>
-        <div className="min-w-0">
-          <PaneHeader label={outputLabel ?? c.output}>
+          <PaneHeader label={outputLabel ?? c.output} htmlFor="tt-out">
             <DownloadButton data={output} filename={outName} c={c} />
             <CopyButton text={output} c={c} />
           </PaneHeader>
-          <textarea className="code-field bg-surface-section" value={output} readOnly spellCheck={false} dir="auto" aria-label={outputLabel ?? c.output} />
+          <textarea id="tt-out" className="code-field bg-surface-section" value={output} readOnly spellCheck={false} dir="auto" />
+          {summary && (
+            <div className="mt-2 min-h-6" aria-live="polite">
+              {note ? <Badge variant="brand">{note}</Badge> : null}
+            </div>
+          )}
           <ErrorText msg={error} />
         </div>
       </div>

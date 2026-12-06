@@ -114,7 +114,8 @@
       "cat_text": "Văn bản",
       "cat_data": "Dữ liệu",
       "cat_other": "Khác",
-      "trySample": "Thử tệp mẫu"
+      "trySample": "Thử tệp mẫu",
+      "archiveSummary_one": "{n} tệp, {size} sau khi giải nén"
     }
   },
   "file-type-detector": {
@@ -217,7 +218,9 @@
       "readFailed": "Không đọc được {name}.",
       "selectAll": "Chọn tất cả",
       "listTruncated": "Đang hiện {n} tệp đầu. Dùng tìm kiếm để thấy các tệp khác; giải nén tất cả vẫn gồm mọi tệp.",
-      "trySample": "Thử tệp mẫu"
+      "trySample": "Thử tệp mẫu",
+      "downloadFiles_one": "Tải xuống {n} tệp ({size})",
+      "extracted_one": "Đã giải nén {n} tệp."
     }
   },
   "zip-create": {
@@ -347,7 +350,8 @@
       "scriptHint": "Muốn đổi tên tệp gốc? Chạy script này trong thư mục mà bạn đã thêm tệp từ đó (với thư mục được kéo thả, là thư mục chứa nó). Tệp đã tồn tại không bao giờ bị ghi đè.",
       "script": "Script",
       "mapping": "Tên cũ và tên mới",
-      "trySample": "Thử tệp mẫu"
+      "trySample": "Thử tệp mẫu",
+      "summary_one": "{n} tệp, {changed} đã đổi tên"
     }
   },
   "duplicate-files": {
@@ -449,7 +453,8 @@
       "colPath": "Đường dẫn",
       "colBytes": "Kích thước (byte)",
       "colModified": "Ngày sửa",
-      "trySample": "Thử tệp mẫu"
+      "trySample": "Thử tệp mẫu",
+      "nFiles_one": "{n} tệp"
     }
   },
   "folder-inspector": {

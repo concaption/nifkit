@@ -2,6 +2,12 @@
   "qr-code-generator": {
     "name": "QR Code Generator",
     "desc": "Make QR codes for links and text, set colors and error correction, and download PNG or SVG.",
+    "howto": [
+      "Type or paste a link or any text. For Wi-Fi, a contact card or an event, pick that kind of code instead.",
+      "Set the size, colours, quiet zone and error correction. Add a logo in the middle if you like.",
+      "Check the live preview. A warning shows if the colours are too low in contrast to scan.",
+      "Download the code as PNG or SVG, or copy the image."
+    ],
     "t": {
       "content": "Link or text",
       "placeholder": "https://",
@@ -19,12 +25,39 @@
       "margin": "Quiet zone (modules)",
       "previewAlt": "QR code preview",
       "copyImage": "Copy image",
-      "lowContrast": "Low contrast: some scanners may not read this code. Use a dark color on a light background."
+      "lowContrast": "Low contrast: some scanners may not read this code. Use a dark color on a light background.",
+      "fix_https": "Phones open links only with https:// in front.",
+      "fix_mailto": "Make it an email link:",
+      "fix_tel": "Make it a call link:",
+      "otherKinds": "Need another kind of code?",
+      "kindWifi": "Wi-Fi network",
+      "kindContact": "Contact card",
+      "kindEvent": "Calendar event",
+      "transparent": "Transparent",
+      "logo": "Logo",
+      "addLogo": "Add logo",
+      "changeLogo": "Change logo",
+      "removeLogo": "Remove",
+      "logoHint": "Placed in the middle on a small pad. Error correction switches to H so the code still scans; test it with your phone.",
+      "pScreen": "Screen or chat",
+      "pScreenHint": "512 px with standard error correction, for sharing on screens.",
+      "pCard": "Business card",
+      "pCardHint": "1024 px with extra error correction for small printed codes.",
+      "pPrint": "Flyer or poster",
+      "pPrintHint": "2048 px with a wider quiet zone so it scans from a distance.",
+      "pOutdoor": "Signs and stickers",
+      "pOutdoorHint": "2048 px with the strongest error correction, still scans when scuffed."
     }
   },
   "unit-converter": {
     "name": "Unit Converter",
     "desc": "Convert length, weight, temperature, area, volume, speed, data and time.",
+    "howto": [
+      "Choose the unit type: length, weight, temperature, area, volume, speed, data or time.",
+      "Type the value and pick the unit you have and the unit you want. Swap flips them.",
+      "Read the answer, and the same value in every other unit of that type.",
+      "Copy any value with one click."
+    ],
     "t": {
       "value": "Value",
       "from": "From",
@@ -143,21 +176,37 @@
       "u_Gibit": "Gibibit",
       "u_Tibit": "Tebibit",
       "u_Pibit": "Pebibit",
-      "u_fortnight": "Fortnight"
+      "u_fortnight": "Fortnight",
+      "commonValues": "{from} to {to}: common values"
     }
   },
   "percentage-calculator": {
     "name": "Percentage Calculator",
     "desc": "Percent of a number, what percent one number is of another, and percent change.",
+    "howto": [
+      "Find the question you want to answer, such as What is 15% of 200.",
+      "Type your numbers into the gaps in that sentence.",
+      "Read the answer as you type. Each line works on its own.",
+      "Use the increase and decrease lines for tax, raises and discounts."
+    ],
     "t": {
       "q1": "What is|% of|?",
       "q2": "|is what % of|?",
-      "q3": "From|to|is a change of"
+      "q3": "From|to|is a change of",
+      "q4": "|is|% of what?",
+      "q5": "Increase|by|% (for example tax or a raise)",
+      "q6": "Decrease|by|% (for example a discount)"
     }
   },
   "scientific-calculator": {
     "name": "Scientific Calculator",
     "desc": "Trigonometry, hyperbolic functions, logs, powers, roots, factorials and memory. Type from anywhere, history is saved.",
+    "howto": [
+      "Type an expression on your keyboard from anywhere on the page, or use the on-screen keys.",
+      "Pick degrees or radians for trigonometry, and use the second functions key for inverse and hyperbolic functions.",
+      "Press Equals or Enter to see the result.",
+      "Click a line in the history to use it again. Memory keys keep a value between calculations."
+    ],
     "t": {
       "angle": "Angle unit",
       "expression": "Expression",
@@ -197,6 +246,12 @@
   "loan-calculator": {
     "name": "Loan Calculator",
     "desc": "Payment, total interest, payoff date and a full amortization schedule for any loan.",
+    "howto": [
+      "Enter the loan amount, the annual interest rate and the term in years or months.",
+      "Choose the payment frequency and the date of the first payment.",
+      "Read the payment, total interest, total paid and payoff date. Switch to How much I can borrow to work from a payment instead.",
+      "Add an extra payment to see the interest saved, and open the amortization schedule by year or by payment."
+    ],
     "t": {
       "amount": "Loan amount",
       "rate": "Annual interest rate",
@@ -225,12 +280,37 @@
       "year": "Year",
       "date": "Date",
       "paymentCol": "Payment",
-      "enterValues": "Enter a loan amount, a rate and a term (up to 100 years)."
+      "enterValues": "Enter a loan amount, a rate and a term (up to 100 years).",
+      "solveFor": "Work out",
+      "solvePay": "My payment",
+      "solveAmount": "How much I can borrow",
+      "budget": "Payment I can afford",
+      "budgetHint": "Per period, before any extra payment.",
+      "termMonths": "Term (months)",
+      "termUnit": "Term unit",
+      "unitYears": "Years",
+      "unitMonths": "Months",
+      "canBorrow": "You can borrow",
+      "canBorrowSub": "With a payment of {pay} per period at this rate and term.",
+      "pCar": "Car loan",
+      "pCarHint": "$30,000 over 5 years at about 7%.",
+      "pPersonal": "Personal loan",
+      "pPersonalHint": "$10,000 over 3 years at about 12%.",
+      "pStudent": "Student loan",
+      "pStudentHint": "$30,000 over 10 years at about 6%.",
+      "pHome": "Home loan",
+      "pHomeHint": "$250,000 over 30 years at about 6.5%."
     }
   },
   "compound-interest": {
     "name": "Compound Interest Calculator",
     "desc": "See how savings grow with compound interest and regular deposits, year by year.",
+    "howto": [
+      "Enter the starting amount, the annual interest rate and the number of years.",
+      "Choose how often interest compounds, and add a regular deposit with its frequency and timing.",
+      "Read the future value, total deposits, total interest and effective annual rate.",
+      "Add a yearly deposit increase or inflation, then look at the growth by year table."
+    ],
     "t": {
       "principal": "Starting amount",
       "rate": "Annual interest rate",
@@ -256,12 +336,34 @@
       "year": "Year",
       "byYear": "Growth by year",
       "balance": "Balance",
-      "enterValues": "Enter an amount, a rate and a number of years (up to 200)."
+      "enterValues": "Enter an amount, a rate and a number of years (up to 200).",
+      "realLine": "{v} in today's money after inflation",
+      "stepUp": "Raise deposit each year",
+      "stepUpHint": "For example 3% if you add more as your pay rises.",
+      "inflation": "Inflation",
+      "inflationHint": "Shows what the result is worth in today's money.",
+      "doubling": "Doubling time",
+      "doublingHint": "Starting amount alone, at this rate",
+      "yearsN": "{n} years",
+      "pSavings": "Savings account",
+      "pSavingsHint": "High-yield savings at about 4.5%, compounded daily, $200 a month for 5 years.",
+      "pCd": "1-year CD",
+      "pCdHint": "A certificate of deposit at about 4%, compounded monthly, no extra deposits.",
+      "pIndex": "Index fund",
+      "pIndexHint": "About 7% a year, a common long-run stock market assumption, $500 a month for 20 years.",
+      "pRetire": "Retirement",
+      "pRetireHint": "30 years of $500 a month, raised 3% a year, shown in today's money at 2.5% inflation."
     }
   },
   "age-calculator": {
     "name": "Age Calculator",
     "desc": "Exact age in years, months and days, and days to the next birthday.",
+    "howto": [
+      "Pick the date of birth.",
+      "Keep today as the date to measure to, or pick another date.",
+      "Read the exact age in years, months and days, plus totals in months, weeks, days and hours.",
+      "See the weekday you were born on and how many days are left until the next birthday."
+    ],
     "t": {
       "birthDate": "Date of birth",
       "ageAt": "Age on",
@@ -281,6 +383,12 @@
   "date-difference": {
     "name": "Date Difference",
     "desc": "Count days, weeks, working days and weekends between two dates.",
+    "howto": [
+      "Pick the start date and the end date.",
+      "Choose whether to count the end date as well.",
+      "Read the gap in years, months and days, plus total days, weeks, hours and minutes.",
+      "See the working days and weekend days between the dates. Holidays are not removed."
+    ],
     "t": {
       "start": "Start date",
       "end": "End date",
@@ -300,6 +408,12 @@
   "timezone-converter": {
     "name": "Time Zone Converter",
     "desc": "Convert a date and time from one time zone to many others, with daylight saving handled.",
+    "howto": [
+      "Choose the time zone you are converting from.",
+      "Pick the date and time, or press Now.",
+      "Add the time zones you want to compare.",
+      "Read the same moment in each zone, marked as working hours, outside work hours or night. Daylight saving is handled for you."
+    ],
     "t": {
       "from": "From time zone",
       "date": "Date",
@@ -320,6 +434,12 @@
   "length-converter": {
     "name": "Length Converter",
     "desc": "Convert between metres, feet, inches, miles, kilometres and more.",
+    "howto": [
+      "Type the length you want to convert. For heights you can type 5'9\" or 5 ft 9 in.",
+      "Choose the unit you have and the unit you want, such as centimetres to inches. Swap flips them.",
+      "Read the answer, and the same length in every other unit below.",
+      "Copy any value with one click. The page link keeps your numbers."
+    ],
     "t": {
       "value": "Value",
       "from": "From",
@@ -339,12 +459,20 @@
       "u_mi": "Mile",
       "u_nmi": "Nautical mile",
       "u_au": "Astronomical unit",
-      "u_ly": "Light-year"
+      "u_ly": "Light-year",
+      "commonValues": "{from} to {to}: common values",
+      "ftInHint": "Tip: type a height like 5'9\" or 5 ft 9 in to convert feet and inches in one go."
     }
   },
   "weight-converter": {
     "name": "Weight Converter",
     "desc": "Convert between kilograms, pounds, ounces, grams, stones and more.",
+    "howto": [
+      "Type the weight you want to convert.",
+      "Choose the unit you have and the unit you want, such as kilograms to pounds. Swap flips them.",
+      "Read the answer, and the same weight in every other unit below.",
+      "Copy any value with one click. The page link keeps your numbers."
+    ],
     "t": {
       "value": "Value",
       "from": "From",
@@ -363,12 +491,19 @@
       "u_lb": "Pound",
       "u_st": "Stone",
       "u_tonUS": "Short ton (US)",
-      "u_tonUK": "Long ton (UK)"
+      "u_tonUK": "Long ton (UK)",
+      "commonValues": "{from} to {to}: common values"
     }
   },
   "temperature-converter": {
     "name": "Temperature Converter",
     "desc": "Convert between Celsius, Fahrenheit, Kelvin and Rankine.",
+    "howto": [
+      "Type the temperature you want to convert.",
+      "Choose the scale you have and the one you want, such as Celsius to Fahrenheit. Swap flips them.",
+      "Read the answer, and the same temperature in Kelvin and Rankine too.",
+      "See the formula under the result and copy any value with one click."
+    ],
     "t": {
       "value": "Value",
       "from": "From",
@@ -380,7 +515,8 @@
       "u_C": "Celsius",
       "u_F": "Fahrenheit",
       "u_K": "Kelvin",
-      "u_R": "Rankine"
+      "u_R": "Rankine",
+      "commonValues": "{from} to {to}: common values"
     }
   },
   "emi-calculator": {
@@ -408,7 +544,15 @@
       "balance": "Balance",
       "schedule": "Repayment schedule",
       "month": "Month",
-      "enterValues": "Enter a loan amount, a rate and a tenure (up to 1,200 months)."
+      "enterValues": "Enter a loan amount, a rate and a tenure (up to 1,200 months).",
+      "pHome": "Home loan",
+      "pHomeHint": "50 lakh over 20 years at about 8.5%.",
+      "pCar": "Car loan",
+      "pCarHint": "8 lakh over 5 years at about 9%.",
+      "pPersonal": "Personal loan",
+      "pPersonalHint": "5 lakh over 3 years at about 11%.",
+      "pEducation": "Education loan",
+      "pEducationHint": "10 lakh over 7 years at about 10%."
     }
   },
   "discount-calculator": {
@@ -440,6 +584,12 @@
   "tip-calculator": {
     "name": "Tip Calculator",
     "desc": "Work out the tip and split the bill between any number of people.",
+    "howto": [
+      "Enter the bill amount and the number of people.",
+      "Choose a tip percentage or type a custom one. Add the tax if you want to tip on the amount before tax.",
+      "Read the tip, the total and what each person pays.",
+      "Switch on Round each share up for easy cash, and compare common tip rates in the table."
+    ],
     "t": {
       "bill": "Bill amount",
       "people": "Number of people",
@@ -494,8 +644,8 @@
     }
   },
   "average-calculator": {
-    "name": "Average Calculator",
-    "desc": "Mean, median, mode, sum, range, standard deviation and more for a list of numbers.",
+    "name": "Average Calculator (Mean, Median, Mode, Range)",
+    "desc": "Mean, median, mode and range of a list of numbers with the working shown, plus sum, standard deviation, variance, quartiles and more.",
     "t": {
       "numbers": "Numbers",
       "numbersHint": "Separate with commas, spaces or new lines. Paste a column from a spreadsheet.",
@@ -520,7 +670,15 @@
       "q1": "First quartile",
       "q3": "Third quartile",
       "sorted": "Sorted",
-      "enterValues": "Enter some numbers."
+      "enterValues": "Enter some numbers.",
+      "steps": "Steps",
+      "stepMean": "Mean: add the values and divide by how many there are.",
+      "stepSort": "Sort the values from smallest to largest.",
+      "stepMedianOdd": "Median: with an odd count, it is the middle value (position {pos}).",
+      "stepMedianEven": "Median: with an even count, average the two middle values (positions {a} and {b}).",
+      "stepMode": "Mode: the value or values that appear most often ({n} times).",
+      "stepNoMode": "Mode: every value appears equally often, so there is no mode.",
+      "stepRange": "Range: largest value minus smallest value."
     }
   },
   "time-calculator": {
@@ -549,6 +707,12 @@
   "random-number": {
     "name": "Random Number Generator",
     "desc": "Secure random numbers in any range, with decimals, no repeats or sorted output.",
+    "howto": [
+      "Set the lowest and highest number, or tap a quick range such as 1 to 100.",
+      "Choose how many numbers you need, and switch on No repeats, Sorted or decimals if you want them.",
+      "Press Generate, or the space bar to draw again.",
+      "Copy the numbers with the separator you picked. The page link keeps your range."
+    ],
     "t": {
       "min": "Min",
       "max": "Max",
@@ -562,7 +726,16 @@
       "separator": "Separator",
       "sepComma": "Comma",
       "sepSpace": "Space",
-      "sepLine": "New line"
+      "sepLine": "New line",
+      "presets": "Quick ranges",
+      "previous": "Before",
+      "spaceHint": "Press Space to draw again. The page link keeps your range.",
+      "pDice": "Dice",
+      "pDiceHint": "One roll of a six-sided die.",
+      "pLottery": "Lottery 6/49",
+      "pLotteryHint": "Six different numbers from 1 to 49, sorted.",
+      "pPin": "4-digit PIN",
+      "pPinHint": "Four random digits for a code or PIN."
     }
   },
   "speed-converter": {
@@ -580,7 +753,8 @@
       "u_fts": "Feet per second",
       "u_mach": "Speed of sound (20 °C)",
       "u_c": "Speed of light",
-      "u_mps": "Metres per second"
+      "u_mps": "Metres per second",
+      "commonValues": "{from} to {to}: common values"
     }
   },
   "area-converter": {
@@ -602,7 +776,8 @@
       "u_ft2": "Square foot",
       "u_yd2": "Square yard",
       "u_ac": "Acre",
-      "u_mi2": "Square mile"
+      "u_mi2": "Square mile",
+      "commonValues": "{from} to {to}: common values"
     }
   },
   "volume-converter": {
@@ -630,7 +805,8 @@
       "u_galUS": "US gallon",
       "u_flozUK": "UK fluid ounce",
       "u_ptUK": "UK pint",
-      "u_galUK": "UK gallon"
+      "u_galUK": "UK gallon",
+      "commonValues": "{from} to {to}: common values"
     }
   },
   "bytes-converter": {
@@ -664,7 +840,8 @@
       "u_Mibit": "Mebibit",
       "u_Gibit": "Gibibit",
       "u_Tibit": "Tebibit",
-      "u_Pibit": "Pebibit"
+      "u_Pibit": "Pebibit",
+      "commonValues": "{from} to {to}: common values"
     }
   },
   "sip-calculator": {
@@ -917,13 +1094,13 @@
     }
   },
   "gcd-lcm": {
-    "name": "GCD and LCM Calculator",
-    "desc": "Greatest common divisor and least common multiple of two or more whole numbers, with Euclid's steps.",
+    "name": "GCF and LCM Calculator (GCD)",
+    "desc": "Greatest common factor (GCF, also called GCD) and least common multiple of two or more whole numbers, with prime factorizations, the factor lists and Euclid's steps.",
     "t": {
       "numbers": "Whole numbers",
       "numbersHint": "Two or more, separated by commas, spaces or new lines. Any size.",
       "ignored": "Ignored, not whole numbers: {list}",
-      "gcd": "GCD (greatest common divisor)",
+      "gcd": "Greatest common factor (GCF / GCD)",
       "gcdHint": "Largest number that divides all of them",
       "lcm": "LCM (least common multiple)",
       "lcmHint": "Smallest number all of them divide into",
@@ -935,7 +1112,15 @@
       "reduced": "Divided by the GCD",
       "reducedHint": "Simplest ratio",
       "steps": "Euclidean algorithm",
-      "enterValues": "Enter at least two whole numbers."
+      "enterValues": "Enter at least two whole numbers.",
+      "primeMethod": "Prime factorization method",
+      "number": "Number",
+      "factorization": "Prime factors",
+      "gcfShort": "GCF",
+      "lcmShort": "LCM",
+      "primeRule": "GCF: multiply the primes every number shares, each to its smallest power. LCM: multiply every prime that appears, each to its largest power.",
+      "listMethod": "Listing factors",
+      "listRule": "Factors in brackets divide every number; the largest of them, {g}, is the GCF."
     }
   },
   "factorial-calculator": {

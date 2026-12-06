@@ -56,7 +56,7 @@ export default function CsrDecoder({ t, c }: ToolProps) {
     : [];
   return (
     <div className="space-y-4">
-      <TextFile id="csr-in" label={t.input} value={text} set={setText} c={c} accept=".csr,.pem,.req,.der,.p10" binaryLabel="CERTIFICATE REQUEST" openLabel={t.open} placeholder={t.placeholder} sample={SAMPLE_CSR} sampleLabel={t.sample} />
+      <TextFile id="csr-in" label={t.input} value={text} set={setText} c={c} accept=".csr,.pem,.req,.der,.p10" binaryLabel="CERTIFICATE REQUEST" openLabel={t.open} placeholder={t.placeholder} sample={SAMPLE_CSR} />
       <ErrorText msg={parsed.err} />
       {csr && (
         <Section

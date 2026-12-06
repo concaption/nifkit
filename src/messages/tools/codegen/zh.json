@@ -1,1 +1,519 @@
-{}
+{
+  "json-to-zod": {
+    "name": "JSON 转 Zod Schema",
+    "desc": "根据示例 JSON 生成 Zod 校验 schema，支持嵌套对象、可选字段和字符串格式。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "rootName": "根名称",
+      "invalidJson": "这不是有效的 JSON：{detail}",
+      "allRequired": "将所有字段视为必填",
+      "suffix": "Schema 名称后缀",
+      "version": "Zod 版本",
+      "types": "导出推断类型",
+      "formats": "检测格式（邮箱、URL、日期、UUID）",
+      "strict": "严格对象（拒绝未知键）",
+      "nullish": "对缺失或为 null 的值使用 .nullish()"
+    }
+  },
+  "json-to-java": {
+    "name": "JSON 转 Java 类",
+    "desc": "将示例 JSON 转换为 Java POJO、Lombok 类或 record，并支持 Jackson 或 Gson 注解。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "rootName": "根名称",
+      "invalidJson": "这不是有效的 JSON：{detail}",
+      "allRequired": "将所有字段视为必填",
+      "pkg": "包名",
+      "style": "类样式",
+      "stylePlain": "Getter 和 Setter",
+      "annotations": "注解",
+      "none": "无",
+      "nested": "嵌套静态类（单个文件）",
+      "primitives": "使用基本类型（int、boolean）",
+      "dates": "日期字符串使用 java.time"
+    }
+  },
+  "json-to-python": {
+    "name": "JSON 转 Python 类",
+    "desc": "根据示例 JSON 生成 Python dataclass 或 TypedDict，并附带适配你的 Python 版本的类型提示。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "rootName": "根名称",
+      "invalidJson": "这不是有效的 JSON：{detail}",
+      "allRequired": "将所有字段视为必填",
+      "style": "样式",
+      "version": "Python 版本",
+      "fromDict": "添加 from_dict 和 to_dict",
+      "dates": "日期字符串使用 datetime",
+      "frozen": "冻结（不可变）",
+      "slots": "使用 slots"
+    }
+  },
+  "json-to-pydantic": {
+    "name": "JSON 转 Pydantic 模型",
+    "desc": "根据示例 JSON 生成 Pydantic v2 模型，支持字段别名、可选字段和嵌套模型。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "rootName": "根名称",
+      "invalidJson": "这不是有效的 JSON：{detail}",
+      "allRequired": "将所有字段视为必填",
+      "version": "Python 版本",
+      "dates": "日期字符串使用 datetime",
+      "emailStr": "邮箱使用 EmailStr",
+      "optionalDefault": "可选字段默认为 None",
+      "frozen": "冻结模型",
+      "forbidExtra": "禁止额外字段"
+    }
+  },
+  "json-to-go": {
+    "name": "JSON 转 Go 结构体",
+    "desc": "将示例 JSON 转换为带 json 标签、omitempty 并符合 Go 命名规范的 Go 结构体。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "rootName": "根名称",
+      "invalidJson": "这不是有效的 JSON：{detail}",
+      "allRequired": "将所有字段视为必填",
+      "pkg": "包名",
+      "omitempty": "为可选字段添加 omitempty",
+      "pointers": "可选字段使用指针",
+      "inline": "内联嵌套结构体",
+      "time": "日期字符串使用 time.Time",
+      "anyKeyword": "使用 any 代替 interface{}",
+      "int64": "整数使用 int64"
+    }
+  },
+  "json-to-csharp": {
+    "name": "JSON 转 C# 类",
+    "desc": "根据示例 JSON 生成 C# 类或 record，并支持 System.Text.Json 或 Newtonsoft 特性。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "rootName": "根名称",
+      "invalidJson": "这不是有效的 JSON：{detail}",
+      "allRequired": "将所有字段视为必填",
+      "namespace": "命名空间",
+      "kind": "类型",
+      "serializer": "序列化器",
+      "none": "无",
+      "attrAlways": "始终添加名称特性",
+      "nullable": "可为 null 的引用类型",
+      "required": "标记必需成员",
+      "init": "仅初始化 setter",
+      "dates": "日期字符串使用 DateTime"
+    }
+  },
+  "json-to-kotlin": {
+    "name": "JSON 转 Kotlin 数据类",
+    "desc": "根据示例 JSON 生成适用于 kotlinx.serialization、Moshi、Gson 或 Jackson 的 Kotlin 数据类。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "rootName": "根名称",
+      "invalidJson": "这不是有效的 JSON：{detail}",
+      "allRequired": "将所有字段视为必填",
+      "pkg": "包名",
+      "lib": "库",
+      "none": "无",
+      "mutable": "可变属性（var）",
+      "defaults": "为可选字段设置默认值",
+      "annotateAll": "为每个属性添加注解"
+    }
+  },
+  "json-to-swift": {
+    "name": "JSON 转 Swift Codable",
+    "desc": "根据示例 JSON 生成 Swift Codable 结构体，仅在名称不同时生成 CodingKeys。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "rootName": "根名称",
+      "invalidJson": "这不是有效的 JSON：{detail}",
+      "allRequired": "将所有字段视为必填",
+      "protocol": "协议",
+      "mutable": "可变属性（var）",
+      "alwaysKeys": "始终生成 CodingKeys",
+      "types": "使用 Date 和 URL 类型",
+      "hashable": "Hashable",
+      "pub": "公开类型"
+    }
+  },
+  "json-to-rust": {
+    "name": "JSON 转 Rust 结构体",
+    "desc": "根据示例 JSON 生成带 serde derive 的 Rust 结构体，包括 Option 字段和重命名。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "rootName": "根名称",
+      "invalidJson": "这不是有效的 JSON：{detail}",
+      "allRequired": "将所有字段视为必填",
+      "pub": "公开字段",
+      "skipNone": "序列化时跳过 None",
+      "renameAll": "尽可能使用 rename_all",
+      "chrono": "日期字符串使用 chrono",
+      "i32": "小整数使用 i32"
+    }
+  },
+  "json-to-dart": {
+    "name": "JSON 转 Dart 类",
+    "desc": "根据示例 JSON 生成 Dart 模型类，包含 fromJson 和 toJson，或使用 json_serializable。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "rootName": "根名称",
+      "invalidJson": "这不是有效的 JSON：{detail}",
+      "allRequired": "将所有字段视为必填",
+      "style": "样式",
+      "styleManual": "手写 fromJson",
+      "copyWith": "添加 copyWith",
+      "dates": "日期字符串使用 DateTime",
+      "requiredNamed": "必需的命名参数",
+      "toStringEq": "添加 toString、== 和 hashCode"
+    }
+  },
+  "json-to-php": {
+    "name": "JSON 转 PHP 类",
+    "desc": "根据示例 JSON 生成带类型的 PHP 8 类，支持构造器属性提升和 fromArray 辅助方法。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "rootName": "根名称",
+      "invalidJson": "这不是有效的 JSON：{detail}",
+      "allRequired": "将所有字段视为必填",
+      "namespace": "命名空间",
+      "propCase": "属性命名",
+      "keepKeys": "保留 JSON 键名",
+      "readonly": "只读属性",
+      "final": "Final 类",
+      "fromArray": "添加 fromArray",
+      "jsonSerializable": "实现 JsonSerializable",
+      "strictTypes": "declare(strict_types=1)",
+      "dates": "日期字符串使用 DateTimeImmutable"
+    }
+  },
+  "fetch-to-curl": {
+    "name": "Fetch 转 cURL",
+    "desc": "将 JavaScript fetch() 调用转换为适用于 Bash、cmd.exe 或 PowerShell 的 curl 命令。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "inputLabel": "JavaScript",
+      "shell": "Shell",
+      "multiline": "每行一个选项",
+      "longFlags": "使用长选项名",
+      "location": "跟随重定向 (-L)",
+      "compressed": "请求压缩响应",
+      "silent": "静默模式 (-sS)",
+      "noFetch": "未找到 fetch( 调用。请粘贴调用 fetch(url, options) 的代码。",
+      "call": "调用 {n}",
+      "psNote": "使用 curl.exe，以免 PowerShell 运行其自带的 curl 别名。在 Windows PowerShell 5.1 中，参数内的双引号可能会被去除；PowerShell 7.3 及更高版本会按原样传递。",
+      "note_unresolved": "{detail} 在运行时才会计算，已保留为占位符。请在运行前替换。",
+      "note_template": "模板表达式 {detail} 无法解析，已保持原样。",
+      "note_credentials": "credentials: \"{detail}\" 会发送浏览器的 Cookie。请将 -b 占位符替换为你真实的 Cookie。",
+      "note_formFile": "表单字段 {detail} 包含文件：请将 @ 路径指向磁盘上的文件。",
+      "note_bodyUnknown": "无法从代码中读取请求体（{detail}）。请检查命令中的数据。",
+      "note_parse": "无法读取此调用：{detail}",
+      "note_spread": "{detail} 是从代码中不存在的值展开而来。请手动添加这些请求头。",
+      "note_mode": "mode: \"no-cors\" 仅适用于浏览器；curl 会正常发送请求。"
+    }
+  },
+  "sql-to-jpa": {
+    "name": "SQL 转 JPA 实体",
+    "desc": "将 CREATE TABLE 语句转换为带主键、列和关联关系的 JPA 实体类。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "invalidSql": "无法读取 SQL：{detail}",
+      "noTables": "未找到 CREATE TABLE 语句。请粘贴一条或多条 CREATE TABLE 语句。",
+      "singular": "使用单数名称（users 转为 User）",
+      "pkg": "包名",
+      "ns": "持久化 API",
+      "dates": "日期类型",
+      "relations": "将外键映射为关联关系"
+    }
+  },
+  "sql-to-prisma": {
+    "name": "SQL 转 Prisma Schema",
+    "desc": "将 CREATE TABLE 语句转换为包含模型、关联和枚举的 Prisma schema。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "invalidSql": "无法读取 SQL：{detail}",
+      "noTables": "未找到 CREATE TABLE 语句。请粘贴一条或多条 CREATE TABLE 语句。",
+      "singular": "使用单数名称（users 转为 User）",
+      "provider": "数据库",
+      "camelFields": "camelCase 字段（带 @map）",
+      "nativeTypes": "原生数据库类型（@db）",
+      "relations": "生成关联"
+    }
+  },
+  "sql-to-sqlalchemy": {
+    "name": "SQL 转 SQLAlchemy 模型",
+    "desc": "根据 CREATE TABLE 语句生成 SQLAlchemy ORM 模型，支持 2.0 类型化风格或经典风格。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "invalidSql": "无法读取 SQL：{detail}",
+      "noTables": "未找到 CREATE TABLE 语句。请粘贴一条或多条 CREATE TABLE 语句。",
+      "singular": "使用单数名称（users 转为 User）",
+      "style": "样式",
+      "style20": "2.0（Mapped）",
+      "style14": "经典（Column）",
+      "relationships": "添加 relationship()"
+    }
+  },
+  "sql-to-typescript": {
+    "name": "SQL 转 TypeScript 类型",
+    "desc": "根据 CREATE TABLE 语句生成 TypeScript 接口，支持插入类型和枚举联合类型。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "invalidSql": "无法读取 SQL：{detail}",
+      "noTables": "未找到 CREATE TABLE 语句。请粘贴一条或多条 CREATE TABLE 语句。",
+      "singular": "单数名称（users 转为 User）",
+      "style": "声明方式",
+      "naming": "字段命名",
+      "dates": "日期列",
+      "nullStyle": "可为空的列",
+      "insertTypes": "添加插入类型",
+      "exported": "导出类型"
+    }
+  },
+  "sql-to-go-struct": {
+    "name": "SQL 转 Go 结构体",
+    "desc": "将 CREATE TABLE 语句转换为带有 db、json 和 GORM 标签的 Go 结构体。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "invalidSql": "无法读取 SQL：{detail}",
+      "noTables": "未找到 CREATE TABLE 语句。请粘贴一条或多条 CREATE TABLE 语句。",
+      "singular": "单数名称（users 转为 User）",
+      "pkg": "包名",
+      "nulls": "可为空的列",
+      "json": "添加 json 标签",
+      "jsonCase": "JSON 键名格式",
+      "gorm": "添加 GORM 标签"
+    }
+  },
+  "graphql-to-typescript": {
+    "name": "GraphQL 转 TypeScript",
+    "desc": "根据 GraphQL 模式生成 TypeScript 类型：类型、输入、枚举、联合类型和字段参数。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "loading": "正在加载 GraphQL 解析器...",
+      "invalidSchema": "无法解析模式：{detail}",
+      "enums": "枚举",
+      "enumUnion": "字符串联合类型",
+      "nullable": "可为空的字段",
+      "scalars": "自定义标量（Name=type）",
+      "optionalNullable": "可为空的字段设为可选（?）",
+      "args": "参数类型",
+      "typename": "添加 __typename",
+      "readonly": "只读",
+      "exported": "导出类型"
+    }
+  },
+  "typescript-to-javascript": {
+    "name": "TypeScript 转 JavaScript",
+    "desc": "在浏览器中去除 TypeScript 类型，将 TS 或 TSX 编译为纯 JavaScript。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "loading": "正在加载编译器...",
+      "jsxPreserve": "保留 JSX",
+      "jsxAutomatic": "React 自动运行时",
+      "jsxClassic": "React.createElement",
+      "modules": "模块",
+      "format": "格式化输出（Prettier）",
+      "keepImports": "保留未使用的导入"
+    }
+  },
+  "css-to-tailwind": {
+    "name": "CSS 转 Tailwind",
+    "desc": "将 CSS 规则转换为 Tailwind CSS 工具类，支持 hover、媒体查询等变体。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "output": "输出",
+      "classList": "类名列表",
+      "rootSize": "根字体大小",
+      "arbitrary": "无精确匹配时使用任意值",
+      "nearest": "吸附到最接近的颜色",
+      "unmatched": "有 {n} 条声明没有匹配的 Tailwind 类："
+    }
+  },
+  "tailwind-to-css": {
+    "name": "Tailwind 转 CSS",
+    "desc": "将 Tailwind 工具类转换为其生成的原生 CSS，包括变体和断点。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "inputLabel": "Tailwind 类名或 HTML",
+      "mode": "输出",
+      "combined": "合并为一条规则",
+      "perClass": "每个类一条规则",
+      "selector": "选择器",
+      "colors": "颜色",
+      "unknown": "有 {n} 个类名未被识别："
+    }
+  },
+  "css-to-js-object": {
+    "name": "CSS 转 JS 对象",
+    "desc": "将 CSS 转换为适用于 React 或 CSS-in-JS 的 JavaScript 样式对象，也可反向转换。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "direction": "方向",
+      "cssToJs": "CSS 转 JS",
+      "jsToCss": "JS 转 CSS",
+      "jsObject": "JS 对象",
+      "format": "格式",
+      "jsLiteral": "JS 对象",
+      "quotes": "引号",
+      "pxToNumber": "将 px 值写为数字",
+      "nest": "嵌套伪类（&:hover）",
+      "selector": "单个对象的选择器",
+      "addPx": "为纯数字添加 px",
+      "notObject": "请粘贴 JavaScript 对象字面量，例如 { color: \"red\", padding: 8 }。"
+    }
+  },
+  "scss-to-css": {
+    "name": "SCSS 转 CSS",
+    "desc": "使用官方 Dart Sass 编译器在浏览器中将 SCSS 或缩进式 Sass 编译为 CSS。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "loading": "正在加载 Sass 编译器（一次性下载几 MB）...",
+      "noImports": "此处无法解析其他文件的导入。请将导入的代码粘贴到编辑器中。",
+      "syntax": "语法",
+      "indented": "缩进式 (.sass)",
+      "style": "输出",
+      "expanded": "展开",
+      "compressed": "压缩",
+      "sourceMap": "内联 source map"
+    }
+  },
+  "less-to-css": {
+    "name": "LESS 转 CSS",
+    "desc": "在浏览器中将 LESS 样式表编译为 CSS，支持变量、混合、守卫和函数。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "loading": "正在加载 LESS 编译器...",
+      "noImports": "此处无法解析其他文件的导入。请将导入的代码粘贴到编辑器中。",
+      "output": "输出",
+      "expanded": "展开",
+      "compressed": "压缩",
+      "math": "数学运算",
+      "mathParens": "仅在括号内做除法",
+      "mathAlways": "始终计算",
+      "strictUnits": "严格单位"
+    }
+  },
+  "html-to-jsx": {
+    "name": "HTML 转 JSX",
+    "desc": "将 HTML 转换为有效的 React JSX：className、style 对象、自闭合标签等。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "empty": "没有可转换的内容。请粘贴一些 HTML。",
+      "wrap": "输出",
+      "wrapComponent": "React 组件",
+      "wrapNone": "仅 JSX",
+      "componentName": "组件名称",
+      "indent": "缩进",
+      "spaces2": "2 个空格",
+      "spaces4": "4 个空格",
+      "tab": "制表符",
+      "quotes": "引号",
+      "doubleQuotes": "双引号",
+      "singleQuotes": "单引号",
+      "selfClose": "自闭合空元素",
+      "comments": "保留注释",
+      "pxNum": "将 px 值写为数字"
+    }
+  },
+  "svg-to-jsx": {
+    "name": "SVG 转 JSX",
+    "desc": "将 SVG 标记转换为 React 组件，支持驼峰属性、props 展开和 currentColor。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "componentName": "组件名称",
+      "exportStyle": "导出方式",
+      "spread": "将 props 展开到 <svg>",
+      "em": "尺寸 1em（随文字缩放）",
+      "currentColor": "使用 currentColor",
+      "clean": "移除编辑器元数据",
+      "preview": "预览",
+      "noSvg": "未找到 <svg> 元素。请粘贴 SVG 标记。"
+    }
+  },
+  "svg-to-react-native": {
+    "name": "SVG 转 React Native",
+    "desc": "将 SVG 标记转换为可用于 iOS 和 Android 的 react-native-svg 组件。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "componentName": "组件名称",
+      "exportStyle": "导出方式",
+      "spread": "将 props 展开到 <Svg>",
+      "currentColor": "使用 currentColor",
+      "clean": "移除编辑器元数据",
+      "preview": "预览",
+      "noSvg": "未找到 <svg> 元素。请粘贴 SVG 标记。",
+      "droppedTags": "react-native-svg 不支持，已移除：{tags}",
+      "droppedClass": "已移除 class 属性：React Native 没有 CSS 类。"
+    }
+  },
+  "openapi-to-typescript": {
+    "name": "OpenAPI 转 TypeScript",
+    "desc": "根据 OpenAPI 3 或 Swagger 2 规范生成 TypeScript 类型和可选的带类型 fetch 客户端。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "示例",
+      "notes": "说明",
+      "inputLabel": "OpenAPI（JSON 或 YAML）",
+      "invalidSpec": "无法读取规范：{detail}",
+      "notOpenApi": "这看起来不是 OpenAPI 或 Swagger 文档（没有 openapi 或 swagger 字段）。",
+      "style": "对象类型",
+      "enums": "枚举",
+      "enumUnion": "字符串联合类型",
+      "dates": "日期时间字段",
+      "operations": "操作类型（参数、请求体、响应）",
+      "client": "带类型的 fetch 客户端",
+      "readonly": "只读"
+    }
+  }
+}

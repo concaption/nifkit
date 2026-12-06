@@ -11,7 +11,8 @@
       "tapToPick": "탭하여 선택",
       "paste": "아무 색상이나 붙여넣기",
       "quick": "빠른 색상",
-      "shades": "밝게 및 어둡게"
+      "shades": "밝게 및 어둡게",
+      "eyedropper": "화면에서 색상 추출"
     }
   },
   "contrast-checker": {
@@ -60,7 +61,46 @@
       "addStop": "색상 추가",
       "random": "랜덤",
       "presets": "프리셋",
-      "barHint": "핸들을 드래그해 옮기세요. 막대를 탭하면 색상이 추가됩니다."
+      "barHint": "핸들을 드래그해 옮기세요. 막대를 탭하면 색상이 추가됩니다.",
+      "mesh": "메시",
+      "centerX": "중심 X",
+      "centerY": "중심 Y",
+      "removeStop": "색상 삭제",
+      "reverse": "반전",
+      "looks": "스타일",
+      "blending": "혼합 방식",
+      "blendHint": "sRGB는 중간 부분이 회색빛이 돌거나 탁해질 수 있어요. OKLab과 OKLCH는 색상을 선명하게 유지해 줍니다.",
+      "noIn": "이 브라우저에서는 비슷한 미리보기가 표시되며, CSS에는 두 가지 버전이 모두 포함됩니다.",
+      "grain": "그레인",
+      "canvas": "캔버스",
+      "ratio": "가로세로 비율",
+      "points": "색상 포인트",
+      "point": "색상 포인트",
+      "addPoint": "색상 추가",
+      "size": "크기",
+      "base": "기본 색상",
+      "softness": "부드러움",
+      "hintStops": "점을 드래그해 이동하세요. 더블클릭하면 색상이 추가됩니다.",
+      "hintMesh": "점을 드래그해 이동하세요. 더블클릭하면 추가됩니다.",
+      "preview": "그라데이션 미리보기",
+      "tools": "그라데이션 도구",
+      "settings": "그라데이션 설정",
+      "fromPhoto": "사진에서 색상 추출",
+      "fallbackComment": "OKLab 또는 OKLCH 그라데이션을 지원하지 않는 브라우저용 대체 코드",
+      "meshNote": "겹쳐진 원형 그라데이션으로 만든 메시 (PNG와 SVG 내보내기에는 부드러움과 그레인이 추가됩니다)",
+      "grainNote": "그레인은 PNG와 SVG 내보내기에만 적용됩니다",
+      "look_aurora": "오로라",
+      "look_ocean": "바다",
+      "look_sunset": "노을",
+      "look_mint": "민트",
+      "look_peach": "피치",
+      "look_night": "밤",
+      "look_glow": "글로우",
+      "look_rainbow": "무지개",
+      "look_stripes": "줄무늬",
+      "look_lime": "라임",
+      "look_candy": "캔디",
+      "look_dusk": "해질녘"
     }
   },
   "px-to-rem": {
@@ -487,7 +527,15 @@
       "tooBig": "브라우저 캔버스에서 처리하기에는 너무 큰 크기입니다. 각 변을 16384 px 미만으로 설정하세요.",
       "renderFail": "브라우저에서 이 SVG를 그리지 못했습니다. 포함되지 않은 외부 파일이나 글꼴을 사용하고 있을 수 있습니다.",
       "hint": "변환을 누르면 {w} x {h} px로 렌더링합니다",
-      "limit": "SVG 안의 외부 이미지, 웹 글꼴, 링크는 그릴 때 불러오지 않으므로 먼저 파일에 포함하세요. JPG는 투명도를 지원하지 않아 항상 배경이 채워집니다."
+      "limit": "SVG 안의 외부 이미지, 웹 글꼴, 링크는 그릴 때 불러오지 않으므로 먼저 파일에 포함하세요. JPG는 투명도를 지원하지 않아 항상 배경이 채워집니다.",
+      "pFavicon": "파비콘",
+      "pFaviconHint": "브라우저 탭 아이콘용 32px PNG입니다.",
+      "pAppIcon": "앱 아이콘",
+      "pAppIconHint": "앱 스토어와 웹 매니페스트에서 요구하는 크기인 512px PNG입니다.",
+      "pSocial": "소셜 이미지",
+      "pSocialHint": "링크 미리보기와 게시물용 가로 1200px JPG입니다.",
+      "pRetina": "레티나 세트",
+      "pRetinaHint": "선명한 화면을 위한 1x, 2x, 3x PNG를 하나의 ZIP으로 제공합니다."
     }
   },
   "svg-inspector": {

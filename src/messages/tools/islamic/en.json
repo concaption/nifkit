@@ -2,6 +2,12 @@
   "prayer-times": {
     "name": "Prayer Times",
     "desc": "Accurate prayer times for any city: Fajr, Dhuhr, Asr, Maghrib and Isha with a live countdown, a monthly timetable to print, every major calculation method and Hanafi Asr. Works offline.",
+    "howto": [
+      "Search for your city, or press Use my location. You can also enter coordinates.",
+      "Check the calculation method and the Asr method, Standard or Hanafi, used in your area.",
+      "Read today's Fajr, Sunrise, Dhuhr, Asr, Maghrib and Isha times with a countdown to the next prayer.",
+      "Open the monthly timetable to print it. Your city is saved, and the times work offline."
+    ],
     "t": {
       "city": "City",
       "searchCity": "Search a city or country",

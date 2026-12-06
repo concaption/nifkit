@@ -334,7 +334,8 @@
       "xfadeLength": "Độ dài chuyển tiếp chéo",
       "matchLevels": "Cân bằng độ lớn",
       "join": "Ghép tệp",
-      "summary": "{n} tệp · tổng cộng {d}"
+      "summary": "{n} tệp · tổng cộng {d}",
+      "summary_one": "{n} tệp · tổng cộng {d}"
     }
   },
   "audio-speed": {
@@ -890,7 +891,16 @@
       "pBalancedHint": "720p, phù hợp để chia sẻ",
       "pHigh": "Chất lượng cao",
       "pHighHint": "1080p, giảm dung lượng ít",
-      "pSizeHint": "Chọn dung lượng theo MB"
+      "pSizeHint": "Chọn dung lượng theo MB",
+      "uEmail": "Email (25 MB)",
+      "uEmailHint": "Phù hợp với giới hạn tệp đính kèm 25 MB của hầu hết dịch vụ email.",
+      "uDiscordHint": "Phù hợp với giới hạn tải lên 10 MB của tài khoản Discord miễn phí.",
+      "uChat": "Ứng dụng nhắn tin (16 MB)",
+      "uChatHint": "Phù hợp với giới hạn video 16 MB của các ứng dụng nhắn tin phổ biến.",
+      "uWeb": "Web 1080p",
+      "uWebHint": "Chất lượng tốt ở độ phân giải tối đa 1080p cho website hoặc trang video.",
+      "compressBy": "Nén theo",
+      "byQuality": "Chất lượng"
     }
   },
   "video-converter": {
@@ -1065,7 +1075,15 @@
       "capped": "Giới hạn {n} khung hình. Hãy rút ngắn clip hoặc giảm tốc độ khung hình.",
       "trySampleClip": "Thử clip mẫu",
       "makingSample": "Đang ghi clip mẫu 4 giây...",
-      "sampleFailed": "Trình duyệt này không ghi được clip mẫu. Hãy thả video của bạn vào."
+      "sampleFailed": "Trình duyệt này không ghi được clip mẫu. Hãy thả video của bạn vào.",
+      "pSticker": "Sticker",
+      "pStickerHint": "240 px, 10 fps, 64 màu: tệp rất nhẹ để làm biểu cảm.",
+      "pChat": "Slack và Discord",
+      "pChatHint": "360 px, 12 fps: đủ nhỏ để tải lên khung chat.",
+      "pSmooth": "Mượt",
+      "pSmoothHint": "480 px ở 20 fps cho chuyển động mượt hơn.",
+      "pHq": "Chất lượng cao",
+      "pHqHint": "640 px, 24 fps, đủ màu. Tệp lớn hơn."
     }
   },
   "gif-maker-media": {
@@ -1365,8 +1383,22 @@
       "qHigh": "Cao",
       "systemAudio": "Ghi âm thanh hệ thống hoặc thẻ",
       "audioNote": "Âm thanh hệ thống tùy thuộc vào trình duyệt và nội dung bạn chia sẻ: Chrome và Edge ghi được âm thanh thẻ trên mọi nền tảng, và âm thanh toàn màn hình trên Windows và ChromeOS. Firefox và Safari chỉ quay hình. Trình duyệt trên điện thoại không chia sẻ được màn hình.",
-      "shareDenied": "Việc chia sẻ màn hình đã bị hủy hoặc bị chặn."
-    }
+      "shareDenied": "Việc chia sẻ màn hình đã bị hủy hoặc bị chặn.",
+      "pTutorial": "Hướng dẫn",
+      "pTutorialHint": "Màn hình, âm thanh máy tính và giọng nói của bạn ở 30 fps.",
+      "pBug": "Báo lỗi",
+      "pBugHint": "Không có tiếng, 15 fps và nhẹ, dễ đính kèm vào phiếu hỗ trợ.",
+      "pMeeting": "Cuộc họp",
+      "pMeetingHint": "Âm thanh máy tính và micrô của bạn ở 15 fps, nhẹ cho các cuộc gọi dài.",
+      "pSmooth": "Chuyển động mượt",
+      "pSmoothHint": "60 fps ở chất lượng cao cho bản demo và game. Tệp lớn hơn."
+    },
+    "howto": [
+      "Chọn định dạng, chất lượng và tốc độ khung hình, rồi bật micrô hoặc âm thanh hệ thống nếu bạn cần có tiếng.",
+      "Nhấn Bắt đầu ghi và chọn màn hình, cửa sổ hoặc tab để chia sẻ.",
+      "Tạm dừng và tiếp tục tùy ý, sau đó nhấn Dừng.",
+      "Xem lại bản ghi và tải xuống. Không có gì được tải lên."
+    ]
   },
   "webcam-recorder": {
     "name": "Quay webcam",
@@ -1440,7 +1472,13 @@
       "noiseSuppression": "Khử tiếng ồn",
       "echoCancellation": "Khử tiếng vọng",
       "autoGain": "Tự động điều chỉnh âm lượng",
-      "convertLatest": "Bản ghi mới nhất của bạn, sẵn sàng lưu dưới dạng WAV, MP3 hoặc định dạng khác:"
+      "convertLatest": "Bản ghi mới nhất của bạn, sẵn sàng lưu dưới dạng WAV, MP3 hoặc định dạng khác:",
+      "pVoice": "Ghi chú giọng nói",
+      "pVoiceHint": "Khử nhiễu và tiếng vang, kèm điều chỉnh mức âm lượng, dành cho giọng nói trong phòng bình thường.",
+      "pPodcast": "Podcast",
+      "pPodcastHint": "Chỉ khử nhiễu để giọng bạn giữ được độ biến thiên tự nhiên.",
+      "pMusic": "Âm nhạc",
+      "pMusicHint": "Hoàn toàn không xử lý, dành cho nhạc cụ và ca hát."
     }
   }
 }

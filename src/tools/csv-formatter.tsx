@@ -62,7 +62,7 @@ export default function CsvFormatter({ t, c }: ToolProps) {
           <Check label={t.trim} v={trim} set={setTrim} />
           <Check label={t.dropEmpty} v={dropEmpty} set={setDropEmpty} />
           <Check label={t.pad} v={pad} set={setPad} />
-          <MoreOptions t={t}>
+          <MoreOptions c={c}>
             <Select label={t.outputDelimiter} size="sm" containerClassName="w-44" value={outDelim} onChange={setOutDelim} options={[{ value: "same", label: t.same }, ...delimOptions(t, false)]} />
             <Select label={t.lineEndings} size="sm" containerClassName="w-48" value={eol} onChange={(v) => setEol(v as "\n" | "\r\n")} options={eolOptions} />
             <Check label={t.collapse} v={collapse} set={setCollapse} />

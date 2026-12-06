@@ -73,7 +73,9 @@
       "trace": "Traza",
       "algMult": "Mult. algebraica",
       "geoMult": "Mult. geométrica",
-      "eigenvectors": "Vectores propios (base)"
+      "eigenvectors": "Vectores propios (base)",
+      "s_cofactorRow": "Desarrollo por cofactores a lo largo de la fila {r} (la fila con más ceros)",
+      "n_zeroTerms": "Se omiten las entradas con valor cero: sus términos valen 0."
     }
   },
   "root-finder": {

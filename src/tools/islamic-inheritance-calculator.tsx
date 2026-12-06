@@ -171,7 +171,7 @@ export default function IslamicInheritanceCalculator({ t, c }: ToolProps) {
         <Note icon={<Info size={15} />}>{t.scopeNote}</Note>
       </div>
 
-      <SettingsPanel title={t.rules} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.rules} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.school}>
           <Select
             label={t.school}

@@ -102,7 +102,15 @@
       "summary": "{n} 张图片，共 {size}",
       "pageAlt": "第 {n} 页",
       "pageN": "第 {n} 页",
-      "unsupported": "你的浏览器无法生成 PNG 图片。"
+      "unsupported": "你的浏览器无法生成 PNG 图片。",
+      "pScreen": "屏幕",
+      "pScreenHint": "150 DPI,屏幕显示清晰,文件小巧便于分享。",
+      "pPrint": "打印 300 DPI",
+      "pPrintHint": "300 DPI,打印常用的分辨率。",
+      "pThumbs": "缩略图",
+      "pThumbsHint": "每页生成 72 DPI 的小尺寸预览图。",
+      "pTransparent": "透明背景",
+      "pTransparentHint": "300 DPI 的 PNG,无白色页面背景,适用于叠加图层和幻灯片。"
     }
   },
   "pdf-crop": {
@@ -284,7 +292,13 @@
       "summary": "{n} 张图片，共 {size}",
       "pageAlt": "第 {n} 页",
       "pageN": "第 {n} 页",
-      "unsupported": "你的浏览器无法生成 WebP 图片（旧版 Safari）。请使用 PDF 转 PNG，或在 Chrome、Edge 或 Firefox 中打开此页面。"
+      "unsupported": "你的浏览器无法生成 WebP 图片（旧版 Safari）。请使用 PDF 转 PNG，或在 Chrome、Edge 或 Firefox 中打开此页面。",
+      "pScreen": "屏幕",
+      "pScreenHint": "150 DPI,屏幕显示清晰,文件小巧便于分享。",
+      "pPrint": "打印 300 DPI",
+      "pPrintHint": "300 DPI,打印常用的分辨率。",
+      "pThumbs": "缩略图",
+      "pThumbsHint": "每页生成 72 DPI 的小尺寸预览图。"
     }
   },
   "pdf-change-password": {

@@ -345,7 +345,15 @@
       "strongHint": "گھٹ کوالٹی تے نکیاں تصویراں۔",
       "unlock": "ان لاک کرو",
       "wrongPassword": "ایہ پاس ورڈ ٹھیک کائنی۔",
-      "imagesOptimizedN": "{total} وچوں {n} تصویراں ولا کمپریس تھیاں"
+      "imagesOptimizedN": "{total} وچوں {n} تصویراں ولا کمپریس تھیاں",
+      "pEmail": "ای میل",
+      "pEmailHint": "زیادہ کمپریشن، اتنی نکی فائل جو اٹیچ تھی سڳے۔",
+      "pScreen": "اسکرین",
+      "pScreenHint": "درمیانہ سائز، اسکرین تے پڑھݨ کیتے ہݨ وی صاف۔",
+      "pPrint": "پرنٹ",
+      "pPrintHint": "ہلکی کمپریشن جیہڑی پرنٹ کیتے تصویراں کوں چنگا رکھیندی اے۔",
+      "pSmallest": "سب توں نکی",
+      "pSmallestHint": "سب توں نکی فائل کیتے صفحیاں کوں بھورے رنگ دیاں تصویراں وچ بدل ݙیندا اے۔ ٹیکسٹ سلیکٹ کائنی تھیسی۔"
     }
   },
   "pdf-organizer": {
@@ -723,7 +731,13 @@
       "password": "پاس ورڈ",
       "quality": "ریزولوشن",
       "unlock": "ان لاک کرو",
-      "wrongPassword": "ایہ پاس ورڈ صحیح کائنی۔"
+      "wrongPassword": "ایہ پاس ورڈ صحیح کائنی۔",
+      "pScreen": "اسکرین",
+      "pScreenHint": "144 DPI JPG، اسکرین تے صاف تے شیئر کرݨ کیتے ہلکی۔",
+      "pPrint": "پرنٹ",
+      "pPrintHint": "288 DPI JPG اُچی کوالٹی وچ، پرنٹ ریزولوشن دے نیڑے۔",
+      "pThumbs": "تھمب نیلز",
+      "pThumbsHint": "ہر صفحے دے نکے 72 DPI پیش منظر۔"
     }
   },
   "pdf-watermark": {
@@ -762,7 +776,19 @@
       "tl": "اُتے کھٻے",
       "tr": "اُتے سڄے",
       "unlock": "ان لاک کرو",
-      "wrongPassword": "ایہ پاس ورڈ صحیح کائنی۔"
+      "wrongPassword": "ایہ پاس ورڈ صحیح کائنی۔",
+      "pConfidential": "خفیہ",
+      "pConfidentialHint": "ہر صفحے دے وچکار لال CONFIDENTIAL۔",
+      "pDraft": "مسودہ",
+      "pDraftHint": "جݙاں تئیں دستاویز پوری نہ تھیوے، ہر صفحے تے بھورا DRAFT۔",
+      "pCopy": "کاپی",
+      "pCopyHint": "ہر صفحے تے ہلکے بھورے رنگ وچ بار بار COPY۔",
+      "pSample": "نمونہ",
+      "pSampleHint": "ہر صفحے تے بار بار SAMPLE، اُنہاں پیش منظراں کیتے جیہڑے تساں ادائیگی توں پہلے شیئر کریندے ہو۔",
+      "wConfidential": "CONFIDENTIAL",
+      "wDraft": "DRAFT",
+      "wCopy": "COPY",
+      "wSample": "SAMPLE"
     }
   },
   "pdf-page-numbers": {
@@ -806,7 +832,15 @@
       "tokensHint": "نمبر کیتے {n}، کل صفحیاں کیتے {total}، تے ٻئے انداز کیتے {roman} یا {letter} ورتو۔",
       "tr": "اُتے سڄے",
       "unlock": "ان لاک کرو",
-      "wrongPassword": "ایہ پاس ورڈ صحیح کائنی۔"
+      "wrongPassword": "ایہ پاس ورڈ صحیح کائنی۔",
+      "pReport": "رپورٹ",
+      "pReportHint": "تلے وچکار \"Page 1 of 10\"۔",
+      "pSimple": "سادہ",
+      "pSimpleHint": "صرف نمبر، تلے وچکار۔",
+      "pBook": "کتاب",
+      "pBookHint": "باہرلے کونے تے نمبر، ݙوہاں پاسیاں تے پرنٹ کرݨ کیتے کھٻے تے سڄے صفحیاں تے اُلٹے رخ وچ۔",
+      "pRoman": "شروع دے صفحے",
+      "pRomanHint": "دیباچے یا فہرست دے صفحیاں کیتے رومن عدد (i, ii, iii)۔"
     }
   },
   "pdf-header-footer": {

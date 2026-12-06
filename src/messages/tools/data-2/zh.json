@@ -1,1 +1,327 @@
-{}
+{
+  "json-to-yaml": {
+    "name": "JSON 转 YAML",
+    "desc": "将 JSON 转换为简洁易读的 YAML，可自定义缩进和引号样式。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "invalidJson": "JSON 无效：第 {line} 行，第 {col} 列",
+      "indent": "缩进",
+      "spaces": "个空格",
+      "quotes": "字符串引号",
+      "quotesAuto": "仅在需要时",
+      "quotesSingle": "始终使用'单引号'",
+      "quotesDouble": "始终使用\"双引号\"",
+      "sortKeys": "键排序",
+      "flow": "集合",
+      "flowBlock": "全部使用块样式",
+      "flowDeep": "2 层以下使用行内样式",
+      "flowNested": "1 层以下使用行内样式",
+      "wrap": "在 80 列处自动换行长字符串",
+      "docs": "将顶层数组拆分为多个文档 (---)"
+    }
+  },
+  "json-to-xml": {
+    "name": "JSON 转 XML",
+    "desc": "将 JSON 转换为格式规范的 XML，可自定义属性、根元素和数组处理方式。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "invalidJson": "JSON 无效：第 {line} 行，第 {col} 列",
+      "root": "根元素",
+      "rootAuto": "自动",
+      "arrays": "数组",
+      "arraysRepeat": "重复该元素",
+      "arraysWrap": "用该元素包裹各项",
+      "indent": "缩进",
+      "spaces": "个空格",
+      "tab": "制表符",
+      "minify": "压缩",
+      "declaration": "XML 声明",
+      "itemName": "数组项名称",
+      "attrPrefix": "属性前缀",
+      "attrPrefixNone": "无（不生成属性）",
+      "textKey": "文本键",
+      "cdata": "对包含 < > & 的文本使用 CDATA"
+    }
+  },
+  "xml-to-json": {
+    "name": "XML 转 JSON",
+    "desc": "将 XML 转换为 JSON，属性、重复元素和文本的处理方式由你决定。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "indent": "缩进",
+      "spaces": "个空格",
+      "tab": "制表符",
+      "minify": "压缩",
+      "attrPrefix": "属性前缀",
+      "attrPrefixNone": "无（合并）",
+      "textKey": "文本键",
+      "keepAttrs": "保留属性",
+      "detectTypes": "识别数字和布尔值",
+      "alwaysArray": "始终使用数组",
+      "stripNs": "移除命名空间",
+      "trimText": "去除文本首尾空白",
+      "keepComments": "保留注释",
+      "invalidXml": "XML 无效",
+      "invalidXmlAt": "XML 无效：第 {line} 行，第 {col} 列"
+    }
+  },
+  "json-to-toml": {
+    "name": "JSON 转 TOML",
+    "desc": "将 JSON 转换为 TOML 配置文件，正确生成表和表数组。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "invalidJson": "JSON 无效：第 {line} 行，第 {col} 列",
+      "sortKeys": "键排序",
+      "nulls": "空值",
+      "nullsDrop": "省略（TOML 没有 null）",
+      "nullsEmpty": "写为空字符串",
+      "rootKey": "顶层数组的键名",
+      "invalidYaml": "无法解析 YAML",
+      "invalidToml": "无法解析 TOML",
+      "wrappedRoot": "TOML 顶层必须是表，因此该值已放在 \"{key}\" 下。",
+      "nullsDropped": "已省略 {n} 个空值。",
+      "nullsEmptied": "已将 {n} 个空值写为空字符串。"
+    }
+  },
+  "toml-to-json": {
+    "name": "TOML 转 JSON",
+    "desc": "解析 TOML 文件（Cargo.toml、pyproject.toml、配置文件），得到相同数据的 JSON。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "indent": "缩进",
+      "spaces": "个空格",
+      "tab": "制表符",
+      "minify": "压缩",
+      "sortKeys": "键排序",
+      "invalidToml": "无法解析 TOML"
+    }
+  },
+  "yaml-to-toml": {
+    "name": "YAML 转 TOML",
+    "desc": "将 YAML 配置转换为 TOML，并按 TOML 的要求处理空值。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "sortKeys": "键排序",
+      "nulls": "空值",
+      "nullsDrop": "省略（TOML 没有 null）",
+      "nullsEmpty": "写为空字符串",
+      "rootKey": "顶层数组的键名",
+      "invalidYaml": "无法解析 YAML",
+      "invalidToml": "无法解析 TOML",
+      "wrappedRoot": "TOML 顶层必须是表，因此该值已放在 \"{key}\" 下。",
+      "nullsDropped": "已省略 {n} 个空值。",
+      "nullsEmptied": "已将 {n} 个空值写为空字符串。"
+    }
+  },
+  "toml-to-yaml": {
+    "name": "TOML 转 YAML",
+    "desc": "将 TOML 文件转换为 YAML，保留表、数组和日期。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "indent": "缩进",
+      "spaces": "个空格",
+      "sortKeys": "键排序",
+      "invalidToml": "无法解析 TOML"
+    }
+  },
+  "xml-to-yaml": {
+    "name": "XML 转 YAML",
+    "desc": "将 XML 文档转换为易读的 YAML，可控制属性和重复元素的处理方式。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "indent": "缩进",
+      "spaces": "个空格",
+      "attrPrefix": "属性前缀",
+      "attrPrefixNone": "无（合并）",
+      "textKey": "文本键",
+      "keepAttrs": "保留属性",
+      "detectTypes": "识别数字和布尔值",
+      "alwaysArray": "始终使用数组",
+      "stripNs": "移除命名空间",
+      "trimText": "去除文本首尾空白",
+      "keepComments": "保留注释",
+      "invalidXml": "XML 无效",
+      "invalidXmlAt": "XML 无效：第 {line} 行，第 {col} 列"
+    }
+  },
+  "json-to-excel": {
+    "name": "JSON 转 Excel",
+    "desc": "将 JSON 数组转换为 Excel 表格，嵌套字段变为列，每个数组生成一个工作表。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "invalidJson": "JSON 无效：第 {line} 行，第 {col} 列",
+      "format": "文件格式",
+      "autoWidth": "自适应列宽",
+      "preview": "预览",
+      "sheetsCount": "{n} 个工作表",
+      "rowsCols": "{rows} 行，{cols} 列",
+      "downloadFile": "下载 {ext}",
+      "rowsShown": "显示 {shown} / {total} 行",
+      "sheetName": "工作表名称",
+      "nested": "嵌套值",
+      "nestedFlatten": "展开为带点号的列",
+      "nestedJson": "保留为 JSON 文本",
+      "sheetPerKey": "已为对象中的 {n} 个数组各生成一个工作表。",
+      "needArray": "请粘贴由对象组成的 JSON 数组，或值为数组的对象。"
+    }
+  },
+  "excel-to-json": {
+    "name": "Excel 转 JSON",
+    "desc": "将 Excel、ODS 或 Numbers 表格转换为 JSON，每个工作表对应一个行数组。",
+    "t": {
+      "dropHint": "Excel .xlsx、.xls、OpenDocument .ods 或 Numbers 文件",
+      "readError": "无法读取此工作簿",
+      "formatted": "使用显示值（含格式）",
+      "hiddenSheets": "包含隐藏的工作表",
+      "indent": "缩进",
+      "spaces": "个空格",
+      "tab": "制表符",
+      "minify": "压缩",
+      "sheet": "工作表",
+      "allSheets": "所有工作表（按名称作为键）",
+      "shape": "行的格式",
+      "shapeObjects": "对象（首行作为键）",
+      "shapeArrays": "单元格数组",
+      "emptyCells": "空单元格",
+      "emptyNull": "null",
+      "emptyOmit": "省略该键",
+      "sheets": "工作表",
+      "rows": "行",
+      "jsonSize": "JSON 大小"
+    }
+  },
+  "csv-to-excel": {
+    "name": "CSV 转 Excel",
+    "desc": "将 CSV 文件转换为 Excel 表格，生成真正的数字和日期，并为标题行添加筛选。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "format": "文件格式",
+      "autoWidth": "自适应列宽",
+      "preview": "预览",
+      "sheetsCount": "{n} 个工作表",
+      "rowsCols": "{rows} 行，{cols} 列",
+      "downloadFile": "下载 {ext}",
+      "rowsShown": "显示 {shown} / {total} 行",
+      "sheetName": "工作表名称",
+      "delimiter": "分隔符",
+      "auto": "自动检测",
+      "tab": "制表符",
+      "hasHeader": "首行为标题行",
+      "detectTypes": "识别数字和布尔值",
+      "detectDates": "识别 ISO 日期"
+    }
+  },
+  "excel-to-csv": {
+    "name": "Excel 转 CSV",
+    "desc": "将 Excel 工作簿的每个工作表导出为单独的 CSV 文件，或打包为一个 zip。",
+    "t": {
+      "dropHint": "Excel .xlsx、.xls、OpenDocument .ods 或 Numbers 文件",
+      "readError": "无法读取此工作簿",
+      "formatted": "使用显示值（含格式）",
+      "hiddenSheets": "包含隐藏的工作表",
+      "delimiter": "分隔符",
+      "tab": "制表符",
+      "lineEndings": "换行符",
+      "bom": "添加 BOM（适用于 Windows 上的 Excel）",
+      "sheetsCount": "{n} 个工作表",
+      "rowsCount": "{n} 行",
+      "emptySheet": "此工作表为空。",
+      "rowsShown": "显示 {shown} / {total} 行"
+    }
+  },
+  "csv-to-markdown": {
+    "name": "CSV 转 Markdown 表格",
+    "desc": "将 CSV 转换为对齐整齐的 Markdown 表格，适用于 README、文档和 GitHub 评论。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "align": "对齐方式",
+      "alignAuto": "自动（数字右对齐）",
+      "alignNone": "默认",
+      "alignLeft": "左对齐",
+      "alignCenter": "居中",
+      "alignRight": "右对齐",
+      "pretty": "填充列宽",
+      "boldHeader": "标题加粗",
+      "preview": "预览",
+      "rowsShown": "显示 {shown} / {total} 行",
+      "rowsCols": "{rows} 行，{cols} 列",
+      "delimiter": "分隔符",
+      "auto": "自动检测",
+      "tab": "制表符",
+      "hasHeader": "首行为标题行",
+      "column": "列"
+    }
+  },
+  "json-to-markdown-table": {
+    "name": "JSON 转 Markdown 表格",
+    "desc": "将由对象组成的 JSON 数组转换为 Markdown 表格，嵌套字段变为列。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "invalidJson": "JSON 无效：第 {line} 行，第 {col} 列",
+      "align": "对齐方式",
+      "alignAuto": "自动（数字右对齐）",
+      "alignNone": "默认",
+      "alignLeft": "左对齐",
+      "alignCenter": "居中",
+      "alignRight": "右对齐",
+      "pretty": "填充列宽",
+      "boldHeader": "标题加粗",
+      "preview": "预览",
+      "rowsShown": "显示 {shown} / {total} 行",
+      "rowsCols": "{rows} 行，{cols} 列",
+      "nested": "嵌套值",
+      "nestedFlatten": "展开为带点号的列",
+      "nestedJson": "保留为 JSON 文本",
+      "key": "键",
+      "value": "值",
+      "needArray": "请粘贴由对象组成的 JSON 数组、二维数组或一个对象。"
+    }
+  },
+  "jsonl-to-json": {
+    "name": "JSON Lines 转 JSON",
+    "desc": "将 NDJSON 或 JSON Lines 转换为一个 JSON 数组，并准确指出哪些行有错误。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "indent": "缩进",
+      "spaces": "个空格",
+      "tab": "制表符",
+      "minify": "压缩",
+      "wrap": "输出",
+      "wrapNone": "普通数组 [...]",
+      "skipBad": "跳过错误行",
+      "badLine": "第 {line} 行：{msg}",
+      "records": "记录",
+      "invalid": "错误行",
+      "blank": "空行"
+    }
+  },
+  "json-to-jsonl": {
+    "name": "JSON 转 JSON Lines",
+    "desc": "将 JSON 数组拆分为 NDJSON / JSON Lines,每行一条紧凑记录。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "invalidJson": "第 {line} 行第 {col} 列的 JSON 无效",
+      "arrayKey": "要拆分的数组",
+      "sortKeys": "对键排序",
+      "ascii": "转义非 ASCII 字符",
+      "crlf": "Windows 换行符 (CRLF)",
+      "usedKey": "已拆分 \"{key}\" 数组({n} 条记录)。",
+      "lines": "行数",
+      "longest": "最长行(字符数)"
+    }
+  }
+}

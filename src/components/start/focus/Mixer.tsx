@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 
 type S = Record<string, string>;
 // Explicit map (not `import *`) so only these icons land in the chunk.
-const ICON: Record<SoundId, IconComponent> = {
+export const ICON: Record<SoundId, IconComponent> = {
   rain: Cloud,
   heavyRain: CloudDownload,
   thunder: Zap,

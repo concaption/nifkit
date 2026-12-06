@@ -19,8 +19,35 @@
       "margin": "Ruhezone (Module)",
       "previewAlt": "QR-Code-Vorschau",
       "copyImage": "Bild kopieren",
-      "lowContrast": "Geringer Kontrast: Manche Scanner können diesen Code eventuell nicht lesen. Verwende eine dunkle Farbe auf hellem Hintergrund."
-    }
+      "lowContrast": "Geringer Kontrast: Manche Scanner können diesen Code eventuell nicht lesen. Verwende eine dunkle Farbe auf hellem Hintergrund.",
+      "fix_https": "Smartphones öffnen Links nur mit vorangestelltem https://.",
+      "fix_mailto": "Als E-Mail-Link verwenden:",
+      "fix_tel": "Als Anruf-Link verwenden:",
+      "otherKinds": "Brauchst du eine andere Art von Code?",
+      "kindWifi": "WLAN-Netzwerk",
+      "kindContact": "Visitenkarte",
+      "kindEvent": "Kalendertermin",
+      "transparent": "Transparent",
+      "logo": "Logo",
+      "addLogo": "Logo hinzufügen",
+      "changeLogo": "Logo ändern",
+      "removeLogo": "Entfernen",
+      "logoHint": "Wird in der Mitte auf einer kleinen Unterlage platziert. Die Fehlerkorrektur wechselt auf H, damit der Code weiterhin lesbar bleibt; teste ihn mit deinem Smartphone.",
+      "pScreen": "Bildschirm oder Chat",
+      "pScreenHint": "512 px mit Standard-Fehlerkorrektur, zum Teilen auf Bildschirmen.",
+      "pCard": "Visitenkarte",
+      "pCardHint": "1024 px mit zusätzlicher Fehlerkorrektur für kleine gedruckte Codes.",
+      "pPrint": "Flyer oder Poster",
+      "pPrintHint": "2048 px mit breiterer Ruhezone, damit er auch aus der Ferne gescannt wird.",
+      "pOutdoor": "Schilder und Aufkleber",
+      "pOutdoorHint": "2048 px mit der stärksten Fehlerkorrektur, lässt sich auch zerkratzt noch scannen."
+    },
+    "howto": [
+      "Gib einen Link oder beliebigen Text ein oder füge ihn ein. Für WLAN, eine Visitenkarte oder einen Termin wähle stattdessen die passende Code-Art.",
+      "Lege Größe, Farben, Ruhezone und Fehlerkorrektur fest. Auf Wunsch kannst du in der Mitte ein Logo einfügen.",
+      "Prüfe die Live-Vorschau. Eine Warnung erscheint, wenn der Farbkontrast zu gering zum Scannen ist.",
+      "Lade den Code als PNG oder SVG herunter oder kopiere das Bild."
+    ]
   },
   "unit-converter": {
     "name": "Einheitenumrechner",
@@ -134,8 +161,24 @@
       "u_yr": "Jahr (365.25 Tage)",
       "u_dec": "Jahrzehnt",
       "u_cent": "Jahrhundert",
-      "u_mps": "Meter pro Sekunde"
-    }
+      "u_mps": "Meter pro Sekunde",
+      "u_nibble": "Nibble",
+      "u_Tbit": "Terabit",
+      "u_Pbit": "Petabit",
+      "u_Kibit": "Kibibit",
+      "u_Mibit": "Mebibit",
+      "u_Gibit": "Gibibit",
+      "u_Tibit": "Tebibit",
+      "u_Pibit": "Pebibit",
+      "u_fortnight": "Vierzehn Tage",
+      "commonValues": "{from} in {to}: gängige Werte"
+    },
+    "howto": [
+      "Wähle die Einheitenart: Länge, Gewicht, Temperatur, Fläche, Volumen, Geschwindigkeit, Daten oder Zeit.",
+      "Gib den Wert ein und wähle die vorhandene und die gewünschte Einheit. Mit Tauschen vertauschst du sie.",
+      "Lies das Ergebnis ab, dazu denselben Wert in allen anderen Einheiten dieser Art.",
+      "Kopiere jeden Wert mit einem Klick."
+    ]
   },
   "percentage-calculator": {
     "name": "Prozentrechner",
@@ -143,8 +186,17 @@
     "t": {
       "q1": "Wie viel sind|% von|?",
       "q2": "|sind wie viel % von|?",
-      "q3": "Von|auf|ist eine Änderung von"
-    }
+      "q3": "Von|auf|ist eine Änderung von",
+      "q4": "|ist|% von wie viel?",
+      "q5": "Erhöhen|um|% (z. B. Steuer oder Gehaltserhöhung)",
+      "q6": "Verringern|um|% (z. B. ein Rabatt)"
+    },
+    "howto": [
+      "Suche die Frage heraus, die du beantworten möchtest, zum Beispiel: Wie viel sind 15 % von 200?",
+      "Trage deine Zahlen in die Lücken des Satzes ein.",
+      "Das Ergebnis erscheint schon während der Eingabe. Jede Zeile funktioniert für sich.",
+      "Nutze die Zeilen für Erhöhung und Verringerung bei Steuern, Gehaltserhöhungen und Rabatten."
+    ]
   },
   "scientific-calculator": {
     "name": "Wissenschaftlicher Taschenrechner",
@@ -183,7 +235,13 @@
       "cube": "Hoch drei",
       "nthRoot": "Wurzel: root(x, n)",
       "absolute": "Betrag"
-    }
+    },
+    "howto": [
+      "Gib einen Ausdruck an beliebiger Stelle der Seite über die Tastatur ein oder nutze die Tasten auf dem Bildschirm.",
+      "Wähle Grad oder Bogenmaß für die Trigonometrie und nutze die Zweitfunktionstaste für Umkehr- und Hyperbelfunktionen.",
+      "Drücke Gleich oder die Eingabetaste, um das Ergebnis zu sehen.",
+      "Klicke auf eine Zeile im Verlauf, um sie erneut zu verwenden. Die Speichertasten behalten einen Wert zwischen Berechnungen."
+    ]
   },
   "loan-calculator": {
     "name": "Kreditrechner",
@@ -216,8 +274,33 @@
       "year": "Jahr",
       "date": "Datum",
       "paymentCol": "Rate",
-      "enterValues": "Gib Kreditbetrag, Zinssatz und Laufzeit (bis zu 100 Jahre) ein."
-    }
+      "enterValues": "Gib Kreditbetrag, Zinssatz und Laufzeit (bis zu 100 Jahre) ein.",
+      "solveFor": "Berechnen",
+      "solvePay": "Meine Rate",
+      "solveAmount": "Wie viel ich leihen kann",
+      "budget": "Rate, die ich mir leisten kann",
+      "budgetHint": "Pro Zeitraum, vor einer möglichen Sonderzahlung.",
+      "termMonths": "Laufzeit (Monate)",
+      "termUnit": "Laufzeiteinheit",
+      "unitYears": "Jahre",
+      "unitMonths": "Monate",
+      "canBorrow": "Du kannst leihen",
+      "canBorrowSub": "Bei einer Rate von {pay} pro Zeitraum mit diesem Zinssatz und dieser Laufzeit.",
+      "pCar": "Autokredit",
+      "pCarHint": "30.000 $ über 5 Jahre bei etwa 7 %.",
+      "pPersonal": "Privatkredit",
+      "pPersonalHint": "10.000 $ über 3 Jahre bei etwa 12 %.",
+      "pStudent": "Studienkredit",
+      "pStudentHint": "30.000 $ über 10 Jahre bei etwa 6 %.",
+      "pHome": "Immobilienkredit",
+      "pHomeHint": "250.000 $ über 30 Jahre bei etwa 6,5 %."
+    },
+    "howto": [
+      "Gib den Kreditbetrag, den jährlichen Zinssatz und die Laufzeit in Jahren oder Monaten ein.",
+      "Wähle die Zahlungshäufigkeit und das Datum der ersten Zahlung.",
+      "Lies Rate, Gesamtzinsen, Gesamtbetrag und Rückzahlungsdatum ab. Wechsle zu Wie viel ich leihen kann, um von einer Rate auszugehen.",
+      "Füge eine Sonderzahlung hinzu, um die Zinsersparnis zu sehen, und öffne den Tilgungsplan nach Jahr oder nach Zahlung."
+    ]
   },
   "compound-interest": {
     "name": "Zinseszinsrechner",
@@ -247,8 +330,30 @@
       "year": "Jahr",
       "byYear": "Wachstum pro Jahr",
       "balance": "Kontostand",
-      "enterValues": "Gib einen Betrag, einen Zinssatz und die Anzahl der Jahre (bis zu 200) ein."
-    }
+      "enterValues": "Gib einen Betrag, einen Zinssatz und die Anzahl der Jahre (bis zu 200) ein.",
+      "realLine": "{v} in heutiger Kaufkraft nach Inflation",
+      "stepUp": "Einzahlung jährlich erhöhen",
+      "stepUpHint": "Zum Beispiel 3 %, wenn du mit steigendem Gehalt mehr einzahlst.",
+      "inflation": "Inflation",
+      "inflationHint": "Zeigt, was das Ergebnis in heutiger Kaufkraft wert ist.",
+      "doubling": "Verdopplungszeit",
+      "doublingHint": "Nur der Startbetrag, bei diesem Zinssatz",
+      "yearsN": "{n} Jahre",
+      "pSavings": "Sparkonto",
+      "pSavingsHint": "Hochverzinstes Sparkonto mit etwa 4,5 %, täglich verzinst, 200 $ pro Monat über 5 Jahre.",
+      "pCd": "Termineinlage (1 Jahr)",
+      "pCdHint": "Eine Termineinlage mit etwa 4 %, monatlich verzinst, ohne weitere Einzahlungen.",
+      "pIndex": "Indexfonds",
+      "pIndexHint": "Etwa 7 % pro Jahr, eine übliche langfristige Annahme für den Aktienmarkt, 500 $ pro Monat über 20 Jahre.",
+      "pRetire": "Altersvorsorge",
+      "pRetireHint": "30 Jahre lang 500 $ pro Monat, jährlich um 3 % erhöht, dargestellt in heutiger Kaufkraft bei 2,5 % Inflation."
+    },
+    "howto": [
+      "Gib den Startbetrag, den jährlichen Zinssatz und die Anzahl der Jahre ein.",
+      "Wähle, wie oft die Zinsen kapitalisiert werden, und füge eine regelmäßige Einzahlung mit Häufigkeit und Zeitpunkt hinzu.",
+      "Lies Endwert, Gesamteinzahlungen, Gesamtzinsen und effektiven Jahreszins ab.",
+      "Füge eine jährliche Erhöhung der Einzahlung oder die Inflation hinzu und sieh dir dann die Tabelle zum Wachstum pro Jahr an."
+    ]
   },
   "age-calculator": {
     "name": "Altersrechner",
@@ -267,7 +372,13 @@
       "totalHours": "Stunden",
       "today": "Heute",
       "turning": "Wird {n} an einem {day}"
-    }
+    },
+    "howto": [
+      "Wähle das Geburtsdatum.",
+      "Lass heute als Stichtag stehen oder wähle ein anderes Datum.",
+      "Lies das genaue Alter in Jahren, Monaten und Tagen ab, dazu die Summen in Monaten, Wochen, Tagen und Stunden.",
+      "Sieh den Wochentag deiner Geburt und wie viele Tage es bis zum nächsten Geburtstag sind."
+    ]
   },
   "date-difference": {
     "name": "Datumsdifferenz",
@@ -286,7 +397,13 @@
       "workdaysHint": "Montag bis Freitag, Feiertage nicht abgezogen",
       "weekendDays": "Wochenendtage",
       "minutes": "Minuten"
-    }
+    },
+    "howto": [
+      "Wähle das Startdatum und das Enddatum.",
+      "Lege fest, ob das Enddatum mitgezählt werden soll.",
+      "Lies den Abstand in Jahren, Monaten und Tagen ab, dazu die Gesamtzahl an Tagen, Wochen, Stunden und Minuten.",
+      "Sieh die Arbeitstage und Wochenendtage zwischen den Daten. Feiertage werden nicht abgezogen."
+    ]
   },
   "timezone-converter": {
     "name": "Zeitzonenrechner",
@@ -306,7 +423,13 @@
       "addZone": "Zeitzone hinzufügen",
       "addZonePlaceholder": "Städte und Zonen suchen",
       "dstGap": "Diese Uhrzeit gibt es in dieser Zone nicht (die Uhren werden für die Sommerzeit vorgestellt), daher wird die nächste gültige Zeit verwendet."
-    }
+    },
+    "howto": [
+      "Wähle die Zeitzone, aus der du umrechnen möchtest.",
+      "Wähle Datum und Uhrzeit oder drücke Jetzt.",
+      "Füge die Zeitzonen hinzu, die du vergleichen möchtest.",
+      "Lies denselben Zeitpunkt in jeder Zone ab, markiert als Arbeitszeit, außerhalb der Arbeitszeit oder Nacht. Die Sommerzeit wird automatisch berücksichtigt."
+    ]
   },
   "length-converter": {
     "name": "Längenumrechner",
@@ -330,8 +453,16 @@
       "u_mi": "Meile",
       "u_nmi": "Seemeile",
       "u_au": "Astronomische Einheit",
-      "u_ly": "Lichtjahr"
-    }
+      "u_ly": "Lichtjahr",
+      "commonValues": "{from} in {to}: gängige Werte",
+      "ftInHint": "Tipp: Gib eine Körpergröße wie 5'9\" oder 5 ft 9 in ein, um Fuß und Zoll in einem Schritt umzurechnen."
+    },
+    "howto": [
+      "Gib die Länge ein, die du umrechnen möchtest. Bei Körpergrößen kannst du 5'9\" oder 5 ft 9 in eingeben.",
+      "Wähle die vorhandene und die gewünschte Einheit, zum Beispiel Zentimeter in Zoll. Mit Tauschen vertauschst du sie.",
+      "Lies das Ergebnis ab, dazu dieselbe Länge in allen anderen Einheiten unten.",
+      "Kopiere jeden Wert mit einem Klick. Der Seitenlink behält deine Zahlen."
+    ]
   },
   "weight-converter": {
     "name": "Gewichtsumrechner",
@@ -354,8 +485,15 @@
       "u_lb": "Pfund (lb)",
       "u_st": "Stone",
       "u_tonUS": "Short Ton (US)",
-      "u_tonUK": "Long Ton (UK)"
-    }
+      "u_tonUK": "Long Ton (UK)",
+      "commonValues": "{from} in {to}: gängige Werte"
+    },
+    "howto": [
+      "Gib das Gewicht ein, das du umrechnen möchtest.",
+      "Wähle die vorhandene und die gewünschte Einheit, zum Beispiel Kilogramm in Pfund. Mit Tauschen vertauschst du sie.",
+      "Lies das Ergebnis ab, dazu dasselbe Gewicht in allen anderen Einheiten unten.",
+      "Kopiere jeden Wert mit einem Klick. Der Seitenlink behält deine Zahlen."
+    ]
   },
   "temperature-converter": {
     "name": "Temperaturumrechner",
@@ -371,8 +509,15 @@
       "u_C": "Celsius",
       "u_F": "Fahrenheit",
       "u_K": "Kelvin",
-      "u_R": "Rankine"
-    }
+      "u_R": "Rankine",
+      "commonValues": "{from} in {to}: gängige Werte"
+    },
+    "howto": [
+      "Gib die Temperatur ein, die du umrechnen möchtest.",
+      "Wähle die vorhandene und die gewünschte Skala, zum Beispiel Celsius in Fahrenheit. Mit Tauschen vertauschst du sie.",
+      "Lies das Ergebnis ab, dazu dieselbe Temperatur auch in Kelvin und Rankine.",
+      "Sieh die Formel unter dem Ergebnis und kopiere jeden Wert mit einem Klick."
+    ]
   },
   "emi-calculator": {
     "name": "EMI-Rechner",
@@ -399,7 +544,15 @@
       "balance": "Restschuld",
       "schedule": "Rückzahlungsplan",
       "month": "Monat",
-      "enterValues": "Gib Kreditbetrag, Zinssatz und Laufzeit (bis zu 1,200 Monate) ein."
+      "enterValues": "Gib Kreditbetrag, Zinssatz und Laufzeit (bis zu 1,200 Monate) ein.",
+      "pHome": "Immobilienkredit",
+      "pHomeHint": "50 Lakh über 20 Jahre bei etwa 8,5 %.",
+      "pCar": "Autokredit",
+      "pCarHint": "8 Lakh über 5 Jahre bei etwa 9 %.",
+      "pPersonal": "Privatkredit",
+      "pPersonalHint": "5 Lakh über 3 Jahre bei etwa 11 %.",
+      "pEducation": "Bildungskredit",
+      "pEducationHint": "10 Lakh über 7 Jahre bei etwa 10 %."
     }
   },
   "discount-calculator": {
@@ -448,7 +601,13 @@
       "actualTip": "Tatsächliches Trinkgeld nach Runden",
       "compare": "Trinkgeldsätze vergleichen",
       "enterValues": "Gib den Rechnungsbetrag ein."
-    }
+    },
+    "howto": [
+      "Gib den Rechnungsbetrag und die Anzahl der Personen ein.",
+      "Wähle einen Trinkgeld-Prozentsatz oder gib einen eigenen ein. Füge die Steuer hinzu, wenn du auf den Betrag vor Steuern Trinkgeld geben möchtest.",
+      "Lies Trinkgeld, Gesamtbetrag und den Anteil pro Person ab.",
+      "Aktiviere Jeden Anteil aufrunden für einfaches Bargeld und vergleiche gängige Trinkgeldsätze in der Tabelle."
+    ]
   },
   "percentage-change": {
     "name": "Prozentuale Veränderung berechnen",
@@ -511,7 +670,15 @@
       "q1": "Erstes Quartil",
       "q3": "Drittes Quartil",
       "sorted": "Sortiert",
-      "enterValues": "Gib einige Zahlen ein."
+      "enterValues": "Gib einige Zahlen ein.",
+      "steps": "Schritte",
+      "stepMean": "Mittelwert: Addiere die Werte und teile durch ihre Anzahl.",
+      "stepSort": "Sortiere die Werte vom kleinsten zum größten.",
+      "stepMedianOdd": "Median: Bei ungerader Anzahl ist es der mittlere Wert (Position {pos}).",
+      "stepMedianEven": "Median: Bei gerader Anzahl bilde den Durchschnitt der beiden mittleren Werte (Positionen {a} und {b}).",
+      "stepMode": "Modus: der Wert oder die Werte, die am häufigsten vorkommen ({n}-mal).",
+      "stepNoMode": "Modus: Jeder Wert kommt gleich oft vor, daher gibt es keinen Modus.",
+      "stepRange": "Spannweite: größter Wert minus kleinster Wert."
     }
   },
   "time-calculator": {
@@ -553,8 +720,23 @@
       "separator": "Trennzeichen",
       "sepComma": "Komma",
       "sepSpace": "Leerzeichen",
-      "sepLine": "Neue Zeile"
-    }
+      "sepLine": "Neue Zeile",
+      "presets": "Schnellbereiche",
+      "previous": "Zuvor",
+      "spaceHint": "Drücke die Leertaste, um erneut zu ziehen. Der Seitenlink behält deinen Bereich.",
+      "pDice": "Würfel",
+      "pDiceHint": "Ein Wurf mit einem sechsseitigen Würfel.",
+      "pLottery": "Lotto 6 aus 49",
+      "pLotteryHint": "Sechs verschiedene Zahlen von 1 bis 49, sortiert.",
+      "pPin": "4-stellige PIN",
+      "pPinHint": "Vier zufällige Ziffern für einen Code oder eine PIN."
+    },
+    "howto": [
+      "Lege die kleinste und die größte Zahl fest oder tippe auf einen Schnellbereich wie 1 bis 100.",
+      "Wähle, wie viele Zahlen du brauchst, und aktiviere bei Bedarf Keine Wiederholungen, Sortiert oder Dezimalzahlen.",
+      "Drücke Generieren oder die Leertaste, um erneut zu ziehen.",
+      "Kopiere die Zahlen mit dem gewählten Trennzeichen. Der Seitenlink behält deinen Bereich."
+    ]
   },
   "speed-converter": {
     "name": "Geschwindigkeitsumrechner",
@@ -571,7 +753,8 @@
       "u_fts": "Fuß pro Sekunde",
       "u_mach": "Schallgeschwindigkeit (20 °C)",
       "u_c": "Lichtgeschwindigkeit",
-      "u_mps": "Meter pro Sekunde"
+      "u_mps": "Meter pro Sekunde",
+      "commonValues": "{from} in {to}: gängige Werte"
     }
   },
   "area-converter": {
@@ -593,7 +776,8 @@
       "u_ft2": "Quadratfuß",
       "u_yd2": "Quadratyard",
       "u_ac": "Acre",
-      "u_mi2": "Quadratmeile"
+      "u_mi2": "Quadratmeile",
+      "commonValues": "{from} in {to}: gängige Werte"
     }
   },
   "volume-converter": {
@@ -621,7 +805,8 @@
       "u_galUS": "US-Gallone",
       "u_flozUK": "UK-Flüssigunze",
       "u_ptUK": "UK-Pint",
-      "u_galUK": "UK-Gallone"
+      "u_galUK": "UK-Gallone",
+      "commonValues": "{from} in {to}: gängige Werte"
     }
   },
   "bytes-converter": {
@@ -647,7 +832,16 @@
       "u_MiB": "Mebibyte",
       "u_GiB": "Gibibyte",
       "u_TiB": "Tebibyte",
-      "u_PiB": "Pebibyte"
+      "u_PiB": "Pebibyte",
+      "u_nibble": "Nibble",
+      "u_Tbit": "Terabit",
+      "u_Pbit": "Petabit",
+      "u_Kibit": "Kibibit",
+      "u_Mibit": "Mebibit",
+      "u_Gibit": "Gibibit",
+      "u_Tibit": "Tebibit",
+      "u_Pibit": "Pebibit",
+      "commonValues": "{from} in {to}: gängige Werte"
     }
   },
   "sip-calculator": {
@@ -918,7 +1112,15 @@
       "reduced": "Geteilt durch den ggT",
       "reducedHint": "Gekürztes Verhältnis",
       "steps": "Euklidischer Algorithmus",
-      "enterValues": "Gib mindestens zwei ganze Zahlen ein."
+      "enterValues": "Gib mindestens zwei ganze Zahlen ein.",
+      "primeMethod": "Primfaktorzerlegung",
+      "number": "Zahl",
+      "factorization": "Primfaktoren",
+      "gcfShort": "ggT",
+      "lcmShort": "kgV",
+      "primeRule": "ggT: Multipliziere die Primzahlen, die alle Zahlen gemeinsam haben, jeweils mit der kleinsten Potenz. kgV: Multipliziere alle vorkommenden Primzahlen, jeweils mit der größten Potenz.",
+      "listMethod": "Teiler auflisten",
+      "listRule": "Teiler in Klammern teilen jede Zahl; der größte davon, {g}, ist der ggT."
     }
   },
   "factorial-calculator": {

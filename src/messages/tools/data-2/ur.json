@@ -1,1 +1,327 @@
-{}
+{
+  "json-to-yaml": {
+    "name": "JSON سے YAML",
+    "desc": "JSON کو صاف اور آسان پڑھنے والے YAML میں تبدیل کریں، انڈینٹیشن اور کوٹس اپنی پسند کے مطابق چنیں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "invalidJson": "لائن {line}، کالم {col} پر غلط JSON",
+      "indent": "انڈینٹیشن",
+      "spaces": "اسپیسز",
+      "quotes": "اسٹرنگ کوٹس",
+      "quotesAuto": "صرف ضرورت پر",
+      "quotesSingle": "ہمیشہ 'سنگل'",
+      "quotesDouble": "ہمیشہ \"ڈبل\"",
+      "sortKeys": "کیز ترتیب دیں",
+      "flow": "کلیکشنز",
+      "flowBlock": "ہر جگہ بلاک اسٹائل",
+      "flowDeep": "2 لیول کے نیچے ان لائن",
+      "flowNested": "1 لیول کے نیچے ان لائن",
+      "wrap": "لمبی اسٹرنگز کو 80 کالمز پر ریپ کریں",
+      "docs": "اوپری سطح کی ارے کو الگ الگ دستاویزات کے طور پر لکھیں (---)"
+    }
+  },
+  "json-to-xml": {
+    "name": "JSON سے XML",
+    "desc": "JSON کو درست XML میں بدلیں، اٹریبیوٹس، حسبِ ضرورت روٹ ایلیمنٹ اور ارے ہینڈلنگ آپ کے اختیار میں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "invalidJson": "لائن {line}، کالم {col} پر غلط JSON",
+      "root": "روٹ ایلیمنٹ",
+      "rootAuto": "خودکار",
+      "arrays": "ارے",
+      "arraysRepeat": "ایلیمنٹ کو دہرائیں",
+      "arraysWrap": "آئٹمز کو ایلیمنٹ میں لپیٹیں",
+      "indent": "انڈینٹیشن",
+      "spaces": "اسپیسز",
+      "tab": "ٹیب",
+      "minify": "مختصر کریں",
+      "declaration": "XML ڈیکلیریشن",
+      "itemName": "ارے آئٹم کا نام",
+      "attrPrefix": "اٹریبیوٹ پریفکس",
+      "attrPrefixNone": "کوئی نہیں (اٹریبیوٹس نہیں)",
+      "textKey": "ٹیکسٹ کی",
+      "cdata": "< > & والے ٹیکسٹ کے لیے CDATA استعمال کریں"
+    }
+  },
+  "xml-to-json": {
+    "name": "XML سے JSON",
+    "desc": "XML کو JSON میں بدلیں، اٹریبیوٹس، دہرائے گئے ایلیمنٹس اور ٹیکسٹ کو اپنی مرضی کے مطابق رکھیں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "indent": "انڈینٹیشن",
+      "spaces": "اسپیسز",
+      "tab": "ٹیب",
+      "minify": "مختصر کریں",
+      "attrPrefix": "اٹریبیوٹ پریفکس",
+      "attrPrefixNone": "کوئی نہیں (ضم کریں)",
+      "textKey": "ٹیکسٹ کی",
+      "keepAttrs": "اٹریبیوٹس رکھیں",
+      "detectTypes": "نمبرز اور بولینز کی شناخت کریں",
+      "alwaysArray": "ہمیشہ ارے استعمال کریں",
+      "stripNs": "نیم اسپیسز ہٹائیں",
+      "trimText": "ٹیکسٹ ٹرم کریں",
+      "keepComments": "کمنٹس رکھیں",
+      "invalidXml": "غلط XML",
+      "invalidXmlAt": "لائن {line}، کالم {col} پر غلط XML"
+    }
+  },
+  "json-to-toml": {
+    "name": "JSON سے TOML",
+    "desc": "JSON کو درست ٹیبلز اور ٹیبلز کی ارے کے ساتھ TOML کانفگ فائل میں تبدیل کریں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "invalidJson": "لائن {line}، کالم {col} پر غلط JSON",
+      "sortKeys": "کیز ترتیب دیں",
+      "nulls": "Null ویلیوز",
+      "nullsDrop": "چھوڑ دیں (TOML میں null نہیں ہوتا)",
+      "nullsEmpty": "خالی اسٹرنگ کے طور پر لکھیں",
+      "rootKey": "اوپری سطح کی ارے کے لیے کی",
+      "invalidYaml": "YAML پارس نہیں ہو سکا",
+      "invalidToml": "TOML پارس نہیں ہو سکا",
+      "wrappedRoot": "TOML کو اوپر ایک ٹیبل چاہیے، اس لیے ویلیو کو \"{key}\" کے تحت رکھا گیا۔",
+      "nullsDropped": "{n} null ویلیوز چھوڑ دی گئیں۔",
+      "nullsEmptied": "{n} null ویلیوز خالی اسٹرنگ کے طور پر لکھی گئیں۔"
+    }
+  },
+  "toml-to-json": {
+    "name": "TOML سے JSON",
+    "desc": "TOML فائل (Cargo.toml، pyproject.toml، کانفگ فائلیں) پارس کریں اور وہی ڈیٹا JSON میں حاصل کریں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "indent": "انڈینٹیشن",
+      "spaces": "اسپیسز",
+      "tab": "ٹیب",
+      "minify": "مختصر کریں",
+      "sortKeys": "کیز ترتیب دیں",
+      "invalidToml": "TOML پارس نہیں ہو سکا"
+    }
+  },
+  "yaml-to-toml": {
+    "name": "YAML سے TOML",
+    "desc": "YAML کانفیگریشن کو TOML میں بدلیں، nulls کو اسی طرح سنبھالا جائے گا جیسا TOML کو درکار ہے۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "sortKeys": "کیز ترتیب دیں",
+      "nulls": "Null ویلیوز",
+      "nullsDrop": "چھوڑ دیں (TOML میں null نہیں ہوتا)",
+      "nullsEmpty": "خالی اسٹرنگ کے طور پر لکھیں",
+      "rootKey": "اوپری سطح کی ارے کے لیے کی",
+      "invalidYaml": "YAML پارس نہیں ہو سکا",
+      "invalidToml": "TOML پارس نہیں ہو سکا",
+      "wrappedRoot": "TOML کو اوپر ایک ٹیبل چاہیے، اس لیے ویلیو کو \"{key}\" کے تحت رکھا گیا۔",
+      "nullsDropped": "{n} null ویلیوز چھوڑ دی گئیں۔",
+      "nullsEmptied": "{n} null ویلیوز خالی اسٹرنگ کے طور پر لکھی گئیں۔"
+    }
+  },
+  "toml-to-yaml": {
+    "name": "TOML سے YAML",
+    "desc": "TOML فائل کو YAML میں بدلیں، ٹیبلز، ارے اور تاریخیں برقرار رہیں گی۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "indent": "انڈینٹیشن",
+      "spaces": "اسپیسز",
+      "sortKeys": "کیز ترتیب دیں",
+      "invalidToml": "TOML پارس نہیں ہو سکا"
+    }
+  },
+  "xml-to-yaml": {
+    "name": "XML سے YAML",
+    "desc": "XML دستاویزات کو پڑھنے میں آسان YAML میں بدلیں، اٹریبیوٹس اور دہرائے گئے ایلیمنٹس پر مکمل کنٹرول کے ساتھ۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "indent": "انڈینٹیشن",
+      "spaces": "اسپیسز",
+      "attrPrefix": "اٹریبیوٹ پریفکس",
+      "attrPrefixNone": "کوئی نہیں (ضم کریں)",
+      "textKey": "ٹیکسٹ کی",
+      "keepAttrs": "اٹریبیوٹس رکھیں",
+      "detectTypes": "نمبرز اور بولینز کی شناخت کریں",
+      "alwaysArray": "ہمیشہ ارے استعمال کریں",
+      "stripNs": "نیم اسپیسز ہٹائیں",
+      "trimText": "ٹیکسٹ ٹرم کریں",
+      "keepComments": "کمنٹس رکھیں",
+      "invalidXml": "غلط XML",
+      "invalidXmlAt": "لائن {line}، کالم {col} پر غلط XML"
+    }
+  },
+  "json-to-excel": {
+    "name": "JSON سے Excel",
+    "desc": "JSON ارے کو Excel اسپریڈشیٹ میں بدلیں، نیسٹڈ فیلڈز کالمز بن جائیں گی اور ہر ارے کے لیے ایک شیٹ بنے گی۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "invalidJson": "لائن {line}، کالم {col} پر غلط JSON",
+      "format": "فائل فارمیٹ",
+      "autoWidth": "کالم کی چوڑائی ایڈجسٹ کریں",
+      "preview": "پیش منظر",
+      "sheetsCount": "{n} شیٹس",
+      "rowsCols": "{rows} صفیں، {cols} کالمز",
+      "downloadFile": "{ext} ڈاؤن لوڈ کریں",
+      "rowsShown": "{total} میں سے {shown} صفیں دکھائی جا رہی ہیں",
+      "sheetName": "شیٹ کا نام",
+      "nested": "نیسٹڈ ویلیوز",
+      "nestedFlatten": "ڈاٹڈ کالمز میں پھیلائیں",
+      "nestedJson": "JSON ٹیکسٹ کے طور پر رکھیں",
+      "sheetPerKey": "آبجیکٹ کی {n} ارے میں سے ہر ایک کے لیے ایک شیٹ بنائی گئی۔",
+      "needArray": "آبجیکٹس کی JSON ارے پیسٹ کریں، یا ایسا آبجیکٹ جس کی ویلیوز ارے ہوں۔"
+    }
+  },
+  "excel-to-json": {
+    "name": "Excel سے JSON",
+    "desc": "Excel، ODS یا Numbers شیٹس کو JSON میں بدلیں، ہر شیٹ کے لیے صفوں کی ایک ارے۔",
+    "t": {
+      "dropHint": "Excel .xlsx، .xls، OpenDocument .ods یا Numbers فائلیں",
+      "readError": "یہ ورک بک پڑھی نہیں جا سکی",
+      "formatted": "دکھائی گئی ویلیوز استعمال کریں (فارمیٹنگ)",
+      "hiddenSheets": "چھپی ہوئی شیٹس شامل کریں",
+      "indent": "انڈینٹیشن",
+      "spaces": "اسپیسز",
+      "tab": "ٹیب",
+      "minify": "مختصر کریں",
+      "sheet": "شیٹ",
+      "allSheets": "تمام شیٹس (نام کے مطابق)",
+      "shape": "صفیں بطور",
+      "shapeObjects": "آبجیکٹس (پہلی صف = کیز)",
+      "shapeArrays": "سیلز کی ارے",
+      "emptyCells": "خالی سیلز",
+      "emptyNull": "null",
+      "emptyOmit": "کی کو چھوڑ دیں",
+      "sheets": "شیٹس",
+      "rows": "صفیں",
+      "jsonSize": "JSON کا سائز"
+    }
+  },
+  "csv-to-excel": {
+    "name": "CSV سے Excel",
+    "desc": "CSV فائل کو Excel اسپریڈشیٹ میں بدلیں، اصل نمبرز، تاریخوں اور ہیڈر صف پر فلٹر کے ساتھ۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "format": "فائل فارمیٹ",
+      "autoWidth": "کالم کی چوڑائی ایڈجسٹ کریں",
+      "preview": "پیش منظر",
+      "sheetsCount": "{n} شیٹس",
+      "rowsCols": "{rows} صفیں، {cols} کالمز",
+      "downloadFile": "{ext} ڈاؤن لوڈ کریں",
+      "rowsShown": "{total} میں سے {shown} صفیں دکھائی جا رہی ہیں",
+      "sheetName": "شیٹ کا نام",
+      "delimiter": "ڈیلیمیٹر",
+      "auto": "خودکار شناخت",
+      "tab": "ٹیب",
+      "hasHeader": "پہلی صف ہیڈر ہے",
+      "detectTypes": "نمبرز اور بولینز کی شناخت کریں",
+      "detectDates": "ISO تاریخوں کی شناخت کریں"
+    }
+  },
+  "excel-to-csv": {
+    "name": "Excel سے CSV",
+    "desc": "Excel ورک بک کی ہر شیٹ کو الگ CSV فائل کے طور پر ایکسپورٹ کریں، یا سب کو ایک zip میں۔",
+    "t": {
+      "dropHint": "Excel .xlsx، .xls، OpenDocument .ods یا Numbers فائلیں",
+      "readError": "یہ ورک بک پڑھی نہیں جا سکی",
+      "formatted": "دکھائی گئی ویلیوز استعمال کریں (فارمیٹنگ)",
+      "hiddenSheets": "چھپی ہوئی شیٹس شامل کریں",
+      "delimiter": "ڈیلیمیٹر",
+      "tab": "ٹیب",
+      "lineEndings": "لائن اینڈنگز",
+      "bom": "BOM شامل کریں (Windows پر Excel کے لیے)",
+      "sheetsCount": "{n} شیٹس",
+      "rowsCount": "{n} صفیں",
+      "emptySheet": "یہ شیٹ خالی ہے۔",
+      "rowsShown": "{total} میں سے {shown} صفیں دکھائی جا رہی ہیں"
+    }
+  },
+  "csv-to-markdown": {
+    "name": "CSV سے Markdown ٹیبل",
+    "desc": "CSV کو README، دستاویزات اور GitHub کمنٹس کے لیے خوبصورتی سے ترتیب شدہ Markdown ٹیبل میں بدلیں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "align": "ترتیب",
+      "alignAuto": "خودکار (نمبرز دائیں)",
+      "alignNone": "ڈیفالٹ",
+      "alignLeft": "بائیں",
+      "alignCenter": "درمیان",
+      "alignRight": "دائیں",
+      "pretty": "کالمز کو پیڈ کریں",
+      "boldHeader": "ہیڈر بولڈ",
+      "preview": "پیش منظر",
+      "rowsShown": "{total} میں سے {shown} صفیں دکھائی جا رہی ہیں",
+      "rowsCols": "{rows} صفیں، {cols} کالمز",
+      "delimiter": "ڈیلیمیٹر",
+      "auto": "خودکار شناخت",
+      "tab": "ٹیب",
+      "hasHeader": "پہلی صف ہیڈر ہے",
+      "column": "کالم"
+    }
+  },
+  "json-to-markdown-table": {
+    "name": "JSON سے Markdown ٹیبل",
+    "desc": "آبجیکٹس کی JSON ارے کو Markdown ٹیبل میں بدلیں، نیسٹڈ فیلڈز کالمز کے طور پر۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "invalidJson": "لائن {line}، کالم {col} پر غلط JSON",
+      "align": "ترتیب",
+      "alignAuto": "خودکار (نمبرز دائیں)",
+      "alignNone": "ڈیفالٹ",
+      "alignLeft": "بائیں",
+      "alignCenter": "درمیان",
+      "alignRight": "دائیں",
+      "pretty": "کالمز کو پیڈ کریں",
+      "boldHeader": "ہیڈر بولڈ",
+      "preview": "پیش منظر",
+      "rowsShown": "{total} میں سے {shown} صفیں دکھائی جا رہی ہیں",
+      "rowsCols": "{rows} صفیں، {cols} کالمز",
+      "nested": "نیسٹڈ ویلیوز",
+      "nestedFlatten": "ڈاٹڈ کالمز میں پھیلائیں",
+      "nestedJson": "JSON ٹیکسٹ کے طور پر رکھیں",
+      "key": "کی",
+      "value": "ویلیو",
+      "needArray": "آبجیکٹس کی JSON ارے، ارے کی ارے، یا ایک آبجیکٹ پیسٹ کریں۔"
+    }
+  },
+  "jsonl-to-json": {
+    "name": "JSON Lines سے JSON",
+    "desc": "NDJSON یا JSON Lines کو ایک JSON ارے میں بدلیں، اور دیکھیں کہ کون سی لائنیں خراب ہیں۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "indent": "انڈینٹیشن",
+      "spaces": "اسپیسز",
+      "tab": "ٹیب",
+      "minify": "مختصر کریں",
+      "wrap": "آؤٹ پٹ",
+      "wrapNone": "سادہ ارے [...]",
+      "skipBad": "خراب لائنیں چھوڑ دیں",
+      "badLine": "لائن {line}: {msg}",
+      "records": "ریکارڈز",
+      "invalid": "خراب لائنیں",
+      "blank": "خالی لائنیں"
+    }
+  },
+  "json-to-jsonl": {
+    "name": "JSON سے JSON Lines",
+    "desc": "JSON array کو NDJSON / JSON Lines میں تقسیم کریں، ہر سطر میں ایک مختصر ریکارڈ۔",
+    "t": {
+      "openFile": "فائل کھولیں",
+      "example": "مثال آزمائیں",
+      "invalidJson": "سطر {line}، کالم {col} پر غلط JSON",
+      "arrayKey": "تقسیم کرنے کے لیے array",
+      "sortKeys": "keys کو ترتیب دیں",
+      "ascii": "غیر ASCII کو escape کریں",
+      "crlf": "Windows لائن اینڈنگز (CRLF)",
+      "usedKey": "\"{key}\" array کو تقسیم کیا گیا ({n} ریکارڈ)۔",
+      "lines": "سطریں",
+      "longest": "سب سے لمبی سطر (حروف)"
+    }
+  }
+}

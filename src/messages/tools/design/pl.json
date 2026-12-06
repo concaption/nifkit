@@ -11,7 +11,8 @@
       "tapToPick": "Dotknij, aby wybrać",
       "paste": "Wklej dowolny kolor",
       "quick": "Szybkie kolory",
-      "shades": "Jaśniejsze i ciemniejsze"
+      "shades": "Jaśniejsze i ciemniejsze",
+      "eyedropper": "Pobierz kolor z ekranu"
     }
   },
   "contrast-checker": {
@@ -60,7 +61,46 @@
       "addStop": "Dodaj kolor",
       "random": "Losuj",
       "presets": "Gotowe style",
-      "barHint": "Przeciągnij uchwyt, aby go przesunąć. Dotknij paska, aby dodać kolor."
+      "barHint": "Przeciągnij uchwyt, aby go przesunąć. Dotknij paska, aby dodać kolor.",
+      "mesh": "Siatka",
+      "centerX": "Środek X",
+      "centerY": "Środek Y",
+      "removeStop": "Usuń kolor",
+      "reverse": "Odwróć",
+      "looks": "Style",
+      "blending": "Mieszanie",
+      "blendHint": "W sRGB środek gradientu może robić się szary lub matowy. OKLab i OKLCH zachowują żywe kolory.",
+      "noIn": "Ta przeglądarka pokazuje zbliżony podgląd; CSS zawiera obie wersje.",
+      "grain": "Ziarno",
+      "canvas": "Kanwa",
+      "ratio": "Proporcje",
+      "points": "Punkty koloru",
+      "point": "Punkt koloru",
+      "addPoint": "Dodaj kolor",
+      "size": "Rozmiar",
+      "base": "Kolor bazowy",
+      "softness": "Miękkość",
+      "hintStops": "Przeciągnij kropkę, aby ją przesunąć. Kliknij dwukrotnie, aby dodać kolor.",
+      "hintMesh": "Przeciągnij kropkę, aby ją przesunąć. Kliknij dwukrotnie, aby dodać nową.",
+      "preview": "Podgląd gradientu",
+      "tools": "Narzędzia gradientu",
+      "settings": "Ustawienia gradientu",
+      "fromPhoto": "Kolory ze zdjęcia",
+      "fallbackComment": "Wersja zapasowa dla przeglądarek bez gradientów OKLab lub OKLCH",
+      "meshNote": "Siatka jako nałożone gradienty radialne (eksporty PNG i SVG dodają miękkość i ziarno)",
+      "grainNote": "Ziarno jest tylko w eksportach PNG i SVG",
+      "look_aurora": "Zorza",
+      "look_ocean": "Ocean",
+      "look_sunset": "Zachód słońca",
+      "look_mint": "Mięta",
+      "look_peach": "Brzoskwinia",
+      "look_night": "Noc",
+      "look_glow": "Poświata",
+      "look_rainbow": "Tęcza",
+      "look_stripes": "Paski",
+      "look_lime": "Limonka",
+      "look_candy": "Cukierek",
+      "look_dusk": "Zmierzch"
     }
   },
   "px-to-rem": {
@@ -487,7 +527,15 @@
       "tooBig": "Ten rozmiar jest za duży dla canvas w przeglądarce. Każdy bok musi być mniejszy niż 16384 px.",
       "renderFail": "Przeglądarka nie mogła narysować tego SVG. Może zależeć od zewnętrznych plików lub czcionek, które nie są osadzone.",
       "hint": "Naciśnij Konwertuj, aby wyrenderować w rozmiarze {w} x {h} px",
-      "limit": "Zewnętrzne obrazy, czcionki internetowe i linki w SVG nie są wczytywane podczas rysowania, więc najpierw je osadź. JPG nie obsługuje przezroczystości, dlatego tło jest zawsze wypełniane."
+      "limit": "Zewnętrzne obrazy, czcionki internetowe i linki w SVG nie są wczytywane podczas rysowania, więc najpierw je osadź. JPG nie obsługuje przezroczystości, dlatego tło jest zawsze wypełniane.",
+      "pFavicon": "Favicon",
+      "pFaviconHint": "PNG 32 px na ikonę karty przeglądarki.",
+      "pAppIcon": "Ikona aplikacji",
+      "pAppIconHint": "PNG 512 px, czyli rozmiar wymagany przez sklepy z aplikacjami i manifesty webowe.",
+      "pSocial": "Obraz do social media",
+      "pSocialHint": "JPG o szerokości 1200 px do podglądów linków i postów.",
+      "pRetina": "Zestaw Retina",
+      "pRetinaHint": "PNG w skali 1x, 2x i 3x w jednym pliku ZIP na ostre ekrany."
     }
   },
   "svg-inspector": {

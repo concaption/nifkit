@@ -14,7 +14,17 @@
       "badImage": "Nie można otworzyć tego pliku jako obrazu. Spróbuj z plikiem JPG, PNG lub WebP.",
       "unsupported": "Ta przeglądarka nie może zapisać tego formatu. Wybierz inny.",
       "before": "Przed",
-      "after": "Po"
+      "after": "Po",
+      "pEmail": "Email",
+      "pEmailHint": "JPG do 1280 px szerokości, wystarczająco mały, by dołączyć kilka naraz.",
+      "pWebsite": "Strona internetowa",
+      "pWebsiteHint": "WebP do 1920 px, ostry na ekranach i szybki w ładowaniu.",
+      "pSocial": "Post w mediach społecznościowych",
+      "pSocialHint": "JPG wysokiej jakości do 1920 px, dzięki czemu platforma ma mniej do ponownej kompresji.",
+      "pUpload": "Limit przesyłania",
+      "pUploadHint": "Mały JPG do 1024 px do formularzy z limitem rozmiaru pliku.",
+      "compressBy": "Kompresuj do",
+      "targetSize": "Docelowy rozmiar"
     }
   },
   "image-converter": {
@@ -29,7 +39,15 @@
       "badImage": "Nie można otworzyć tego pliku jako obrazu. Spróbuj z plikiem JPG, PNG lub WebP.",
       "unsupported": "Ta przeglądarka nie może zapisać tego formatu. Wybierz inny.",
       "before": "Przed",
-      "after": "Po"
+      "after": "Po",
+      "pWeb": "Strona internetowa",
+      "pWebHint": "WebP w 80%: małe pliki, które wyświetli każda nowoczesna przeglądarka.",
+      "pShare": "Udostępnianie wszędzie",
+      "pShareHint": "JPG w 90%: otwiera się w każdej aplikacji, poczcie e-mail i telefonie.",
+      "pTransparent": "Zachowaj przezroczystość",
+      "pTransparentHint": "PNG: bezstratny, zachowuje przezroczyste tła.",
+      "pSmallest": "Najmniejszy plik",
+      "pSmallestHint": "AVIF w 60%: najmniejsze pliki, dla nowszych przeglądarek."
     }
   },
   "image-resizer": {
@@ -47,7 +65,17 @@
       "downloadZip": "Pobierz ZIP",
       "badImage": "Nie można otworzyć tego pliku jako obrazu. Spróbuj z plikiem JPG, PNG lub WebP.",
       "unsupported": "Ta przeglądarka nie może zapisać tego formatu. Wybierz inny.",
-      "resizeBy": "Zmień rozmiar według"
+      "resizeBy": "Zmień rozmiar według",
+      "pEmail": "Email",
+      "pEmailHint": "Do 1600 px szerokości, wystarczająco lekki, by dołączyć do wiadomości.",
+      "pInstagram": "Post na Instagramie",
+      "pInstagramHint": "Szerokość 1080 px, czyli taka, jaką Instagram pokazuje w aktualnościach.",
+      "pStory": "Relacja lub rolka",
+      "pStoryHint": "Mieści się w 1080 x 1920. Najpierw przytnij do 9:16, aby wypełnić ekran.",
+      "pYoutube": "Miniatura YouTube",
+      "pYoutubeHint": "Mieści się w 1280 x 720. Użyj obrazu 16:9, aby uzyskać dokładne dopasowanie.",
+      "pHalf": "Połowa rozmiaru",
+      "pHalfHint": "50% oryginalnej szerokości i wysokości."
     }
   },
   "image-rotate-flip": {
@@ -259,7 +287,17 @@
       "hint": "Przeciągnij ramkę lub jej uchwyty. Przeciągnij poza nią, aby narysować nową. Strzałki przesuwają ją o krok.",
       "outWidth": "Szerokość wyjściowa",
       "cropDownload": "Przytnij i pobierz",
-      "badImage": "Nie można otworzyć tego pliku jako obrazu. Spróbuj z plikiem JPG, PNG lub WebP."
+      "badImage": "Nie można otworzyć tego pliku jako obrazu. Spróbuj z plikiem JPG, PNG lub WebP.",
+      "pInstagram": "Post na Instagramie",
+      "pInstagramHint": "Kwadrat, zapisany w 1080 x 1080.",
+      "pPortrait": "Portret na Instagramie",
+      "pPortraitHint": "4:5, zapisany w 1080 x 1350, najwyższy post w aktualnościach.",
+      "pStory": "Relacja lub rolka",
+      "pStoryHint": "9:16, zapisany w 1080 x 1920, wypełnia ekran telefonu.",
+      "pYoutube": "Miniatura YouTube",
+      "pYoutubeHint": "16:9, zapisany w 1280 x 720.",
+      "pProfile": "Zdjęcie profilowe",
+      "pProfileHint": "Kwadrat, zapisany w 400 x 400 na awatary."
     }
   },
   "image-metadata": {
@@ -588,7 +626,13 @@
       "format": "Format",
       "keepFormat": "Jak w oryginale",
       "preview": "Podgląd",
-      "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
+      "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP.",
+      "pSignature": "Podpis w rogu",
+      "pSignatureHint": "Mały znak w dolnym rogu, jak podpis fotografa.",
+      "pProof": "Próbki zdjęć",
+      "pProofHint": "Delikatny tekst powtórzony na całym obrazie, aby nie dało się go wyciąć.",
+      "pStamp": "Ukośna pieczęć",
+      "pStampHint": "Jeden duży ukośny znak na środku, jak SZKIC lub PRÓBKA."
     }
   },
   "image-filters": {

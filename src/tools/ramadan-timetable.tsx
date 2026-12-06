@@ -129,7 +129,7 @@ export default function RamadanTimetable({ t }: ToolProps) {
         </section>
         <Note icon={<Info size={15} />}>{t.sightingNote}</Note>
       </div>
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.calculation}>
           <Select
             label={t.method}

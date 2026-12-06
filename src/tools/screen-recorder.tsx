@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { Circle, Monitor } from "@/components/icons";
-import { Check, ErrorText, MoreOptions, type ToolProps } from "./kit";
+import { Check, ErrorText, MoreOptions, Presets, usePresets, type ToolProps } from "./kit";
 import { audioCtx } from "./_media/audio";
 import { LevelMeter, RecBar, Stage, TakeList, mediaSupported, supportedTypes, typeLabel, useCountdown, useDevices, useLevel, useRecorder, useTakes } from "./_media/rec";
 
@@ -17,6 +17,15 @@ export default function ScreenRecorder({ t, c }: ToolProps) {
   const [fps, setFps] = useState("30");
   const [quality, setQuality] = useState("5000000");
   const [delay, setDelay] = useState("3");
+  const presets = usePresets(
+    [
+      { id: "tutorial", label: t.pTutorial, hint: t.pTutorialHint, values: { sysAudio: true, mic: true, fps: "30", quality: "5000000" } },
+      { id: "bug-report", label: t.pBug, hint: t.pBugHint, values: { sysAudio: false, mic: false, fps: "15", quality: "2500000" } },
+      { id: "meeting", label: t.pMeeting, hint: t.pMeetingHint, values: { sysAudio: true, mic: true, fps: "15", quality: "2500000" } },
+      { id: "smooth", label: t.pSmooth, hint: t.pSmoothHint, values: { sysAudio: true, mic: false, fps: "60", quality: "10000000" } },
+    ],
+    { sysAudio: [sysAudio, setSysAudio], mic: [mic, setMic], fps: [fps, setFps], quality: [quality, setQuality] },
+  );
   const [err, setErr] = useState<string | null>(null);
   const [live, setLive] = useState<MediaStream | null>(null);
   const [micStream, setMicStream] = useState<MediaStream | null>(null);
@@ -121,6 +130,7 @@ export default function ScreenRecorder({ t, c }: ToolProps) {
   );
   return (
     <div className="space-y-4">
+      {!busy && <Presets ctl={presets} c={c} />}
       <div className="panel space-y-4">
         {rec.state === "idle" && !live ? (
           <Stage icon={<Monitor size={26} />} countdown={cd.n}>

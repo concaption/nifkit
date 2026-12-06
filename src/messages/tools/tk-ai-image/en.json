@@ -1,0 +1,52 @@
+{
+  "image-describer": {
+    "name": "AI Image Describer",
+    "desc": "Get alt text, a caption, a detailed description or all the text in an image, written by Gemini with your own free API key. The image goes to Google with your key, never to Nifkit.",
+    "howto": [
+      "Connect your free Gemini key once (it stays in this browser).",
+      "Drop an image, or paste a screenshot.",
+      "Pick what you need: alt text, caption, detailed description, extracted text, social caption or product description.",
+      "Edit if needed, then copy or download."
+    ],
+    "t": {
+      "gTitle": "Connect your own Gemini key",
+      "gIntro": "This tool uses Google's Gemini with a free API key you create yourself. It is optional and you can remove it at any time. What you send goes from your browser straight to Google with your key, never to Nifkit.",
+      "gStep1": "Create a free key in Google AI Studio",
+      "gKeyLabel": "Paste your API key",
+      "gVerify": "Verify and save",
+      "gUsing": "Using Gemini with your own key",
+      "gSent": "Sent to Google with your own key, never to Nifkit.",
+      "gModel": "Model",
+      "gRemove": "Remove key",
+      "gStoreNote": "The key is checked with a free call to Google, then kept only in this browser, encrypted. Google's terms and free-tier limits apply. Remove it here or in Settings.",
+      "gErrBadKey": "Google rejected this key. Check that you copied all of it, or create a new one in Google AI Studio.",
+      "gErrQuota": "Your key hit its rate or usage limit at Google. Wait a minute and try again, or check your quota in Google AI Studio.",
+      "gErrDenied": "Google refused the request for this key. Make sure the Gemini API is enabled for the key's project.",
+      "gErrModel": "This model is not available to your key. Pick another model.",
+      "gErrTooBig": "This file is too large to send (the limit is 14 MB). Try a smaller file.",
+      "gErrBlocked": "Gemini declined to answer ({reason}). Try rewording your request.",
+      "gErrNetwork": "Could not reach Google. Check your connection and try again.",
+      "gErrOther": "Gemini returned an error: {msg}",
+      "gErrJson": "The AI reply was not in the expected format. Press the button again.",
+      "engLabel": "AI engine",
+      "engDevice": "This device",
+      "engGemini": "Gemini (your key)",
+      "engDeviceHint": "Chrome's built-in AI: free and private, works offline once downloaded.",
+      "engGeminiHint": "More capable, handles longer input. Sent to Google with your own key.",
+      "stop": "Stop",
+      "mode": "Write",
+      "m_alt": "Alt text",
+      "m_caption": "Caption",
+      "m_detailed": "Detailed description",
+      "m_ocr": "Extract text",
+      "m_social": "Social caption",
+      "m_product": "Product description",
+      "context": "Context (optional)",
+      "contextPh": "Where the image is used, e.g. a hiking blog post",
+      "describe": "Describe image",
+      "altNote": "Screen readers read alt text in full, but {n} characters or fewer keeps it easy to listen to.",
+      "lenChars": "{n} / {max} chars",
+      "lenPx": "{n} / {max} px"
+    }
+  }
+}

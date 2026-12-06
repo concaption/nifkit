@@ -77,7 +77,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, 영국\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\n담당: Sara Khan\n48 Market Road\nLeeds LS1 6DT, 영국",
       "ex_items": "웹사이트 리디자인\n콘텐츠 작성, 페이지당\n호스팅, 12개월",
-      "lineN": "{n}번 행"
+      "lineN": "{n}번 행",
+      "dir": "방향",
+      "dirAuto": "자동",
+      "dirLtr": "왼쪽에서 오른쪽",
+      "dirRtl": "오른쪽에서 왼쪽",
+      "fontNote": "이 언어로 PDF를 만들려면 추가 글꼴이 필요합니다. PDF 다운로드 시 글꼴을 한 번만 받아({size}) 이 브라우저에 저장해 둡니다.",
+      "fontLoading": "이 언어의 글꼴을 다운로드하는 중입니다({size}). 처음 한 번만 받습니다...",
+      "pdfShaping": "텍스트 셰이퍼를 다운로드하지 못해(오프라인인가요?) 힌디어나 아랍어 같은 문자는 이 PDF에서 글자가 올바르게 이어지지 않을 수 있습니다. 인쇄를 사용해 PDF로 저장을 선택하거나, 온라인 상태에서 다시 시도하세요."
     }
   },
   "receipt-generator": {
@@ -158,7 +165,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, 영국\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\n담당: Sara Khan\n48 Market Road\nLeeds LS1 6DT, 영국",
       "ex_items": "원두 커피, 1 kg\n에스프레소 그라인더\n종이 필터, 100매입",
-      "lineN": "{n}번 행"
+      "lineN": "{n}번 행",
+      "dir": "방향",
+      "dirAuto": "자동",
+      "dirLtr": "왼쪽에서 오른쪽",
+      "dirRtl": "오른쪽에서 왼쪽",
+      "fontNote": "이 언어로 PDF를 만들려면 추가 글꼴이 필요합니다. PDF 다운로드 시 글꼴을 한 번만 받아({size}) 이 브라우저에 저장해 둡니다.",
+      "fontLoading": "이 언어의 글꼴을 다운로드하는 중입니다({size}). 처음 한 번만 받습니다...",
+      "pdfShaping": "텍스트 셰이퍼를 다운로드하지 못해(오프라인인가요?) 힌디어나 아랍어 같은 문자는 이 PDF에서 글자가 올바르게 이어지지 않을 수 있습니다. 인쇄를 사용해 PDF로 저장을 선택하거나, 온라인 상태에서 다시 시도하세요."
     }
   },
   "quote-generator": {
@@ -240,7 +254,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, 영국\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\n담당: Sara Khan\n48 Market Road\nLeeds LS1 6DT, 영국",
       "ex_items": "모바일 앱 디자인\n개발 시간\n앱 스토어 설정",
-      "lineN": "{n}행"
+      "lineN": "{n}행",
+      "dir": "방향",
+      "dirAuto": "자동",
+      "dirLtr": "왼쪽에서 오른쪽",
+      "dirRtl": "오른쪽에서 왼쪽",
+      "fontNote": "이 언어로 PDF를 만들려면 추가 글꼴이 필요합니다. PDF 다운로드 시 글꼴을 한 번만 받아({size}) 이 브라우저에 저장해 둡니다.",
+      "fontLoading": "이 언어의 글꼴을 다운로드하는 중입니다({size}). 처음 한 번만 받습니다...",
+      "pdfShaping": "텍스트 셰이퍼를 다운로드하지 못해(오프라인인가요?) 힌디어나 아랍어 같은 문자는 이 PDF에서 글자가 올바르게 이어지지 않을 수 있습니다. 인쇄를 사용해 PDF로 저장을 선택하거나, 온라인 상태에서 다시 시도하세요."
     }
   },
   "bill-generator": {
@@ -319,7 +340,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, 영국\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\n담당: Sara Khan\n48 Market Road\nLeeds LS1 6DT, 영국",
       "ex_items": "마르게리타 피자\n케이터링 플래터\n탄산음료",
-      "lineN": "{n}행"
+      "lineN": "{n}행",
+      "dir": "방향",
+      "dirAuto": "자동",
+      "dirLtr": "왼쪽에서 오른쪽",
+      "dirRtl": "오른쪽에서 왼쪽",
+      "fontNote": "이 언어로 PDF를 만들려면 추가 글꼴이 필요합니다. PDF 다운로드 시 글꼴을 한 번만 받아({size}) 이 브라우저에 저장해 둡니다.",
+      "fontLoading": "이 언어의 글꼴을 다운로드하는 중입니다({size}). 처음 한 번만 받습니다...",
+      "pdfShaping": "텍스트 셰이퍼를 다운로드하지 못해(오프라인인가요?) 힌디어나 아랍어 같은 문자는 이 PDF에서 글자가 올바르게 이어지지 않을 수 있습니다. 인쇄를 사용해 PDF로 저장을 선택하거나, 온라인 상태에서 다시 시도하세요."
     }
   },
   "expense-report": {
@@ -406,7 +434,14 @@
       "ex_from": "Sara Khan\n마케팅 매니저\nsara@bluepeak.example",
       "ex_to": "Blue Peak Ltd\n재무팀",
       "ex_items": "왕복 기차표\n호텔 1박\n고객 점심 식사",
-      "lineN": "{n}번 행"
+      "lineN": "{n}번 행",
+      "dir": "방향",
+      "dirAuto": "자동",
+      "dirLtr": "왼쪽에서 오른쪽",
+      "dirRtl": "오른쪽에서 왼쪽",
+      "fontNote": "이 언어로 PDF를 만들려면 추가 글꼴이 필요합니다. PDF 다운로드 시 글꼴을 한 번만 받아({size}) 이 브라우저에 저장해 둡니다.",
+      "fontLoading": "이 언어의 글꼴을 다운로드하는 중입니다({size}). 처음 한 번만 받습니다...",
+      "pdfShaping": "텍스트 셰이퍼를 다운로드하지 못해(오프라인인가요?) 힌디어나 아랍어 같은 문자는 이 PDF에서 글자가 올바르게 이어지지 않을 수 있습니다. 인쇄를 사용해 PDF로 저장을 선택하거나, 온라인 상태에서 다시 시도하세요."
     }
   },
   "packing-slip": {
@@ -491,7 +526,14 @@
       "ex_to": "Blue Peak Ltd\n담당: Sara Khan\n48 Market Road\nLeeds LS1 6DT, 영국",
       "ex_items": "세라믹 머그컵, 흰색\n컵받침 세트\n선물 상자",
       "ex_ship": "Blue Peak Ltd - 물류창고\n7 Dock Lane\nHull HU1 2AA, 영국",
-      "lineN": "{n}번 행"
+      "lineN": "{n}번 행",
+      "dir": "방향",
+      "dirAuto": "자동",
+      "dirLtr": "왼쪽에서 오른쪽",
+      "dirRtl": "오른쪽에서 왼쪽",
+      "fontNote": "이 언어로 PDF를 만들려면 추가 글꼴이 필요합니다. PDF 다운로드 시 글꼴을 한 번만 받아({size}) 이 브라우저에 저장해 둡니다.",
+      "fontLoading": "이 언어의 글꼴을 다운로드하는 중입니다({size}). 처음 한 번만 받습니다...",
+      "pdfShaping": "텍스트 셰이퍼를 다운로드하지 못해(오프라인인가요?) 힌디어나 아랍어 같은 문자는 이 PDF에서 글자가 올바르게 이어지지 않을 수 있습니다. 인쇄를 사용해 PDF로 저장을 선택하거나, 온라인 상태에서 다시 시도하세요."
     }
   },
   "purchase-order": {
@@ -576,7 +618,14 @@
       "ex_to": "Blue Peak Ltd\n담당: Sara Khan\n48 Market Road\nLeeds LS1 6DT, 영국",
       "ex_items": "사무용 의자\n복사 용지, 박스\n책상 스탠드",
       "ex_ship": "Blue Peak Ltd - 창고\n7 Dock Lane\nHull HU1 2AA, 영국",
-      "lineN": "{n}행"
+      "lineN": "{n}행",
+      "dir": "방향",
+      "dirAuto": "자동",
+      "dirLtr": "왼쪽에서 오른쪽",
+      "dirRtl": "오른쪽에서 왼쪽",
+      "fontNote": "이 언어로 PDF를 만들려면 추가 글꼴이 필요합니다. PDF 다운로드 시 글꼴을 한 번만 받아({size}) 이 브라우저에 저장해 둡니다.",
+      "fontLoading": "이 언어의 글꼴을 다운로드하는 중입니다({size}). 처음 한 번만 받습니다...",
+      "pdfShaping": "텍스트 셰이퍼를 다운로드하지 못해(오프라인인가요?) 힌디어나 아랍어 같은 문자는 이 PDF에서 글자가 올바르게 이어지지 않을 수 있습니다. 인쇄를 사용해 PDF로 저장을 선택하거나, 온라인 상태에서 다시 시도하세요."
     }
   },
   "proforma-invoice": {
@@ -663,7 +712,14 @@
       "ex_to": "Blue Peak Ltd\n담당: Sara Khan\n48 Market Road\nLeeds LS1 6DT, 영국",
       "ex_items": "면 티셔츠, M 사이즈\n캔버스 토트백\n울 스카프",
       "ex_ship": "Blue Peak Ltd - 창고\n7 Dock Lane\nHull HU1 2AA, 영국",
-      "lineN": "{n}행"
+      "lineN": "{n}행",
+      "dir": "방향",
+      "dirAuto": "자동",
+      "dirLtr": "왼쪽에서 오른쪽",
+      "dirRtl": "오른쪽에서 왼쪽",
+      "fontNote": "이 언어로 PDF를 만들려면 추가 글꼴이 필요합니다. PDF 다운로드 시 글꼴을 한 번만 받아({size}) 이 브라우저에 저장해 둡니다.",
+      "fontLoading": "이 언어의 글꼴을 다운로드하는 중입니다({size}). 처음 한 번만 받습니다...",
+      "pdfShaping": "텍스트 셰이퍼를 다운로드하지 못해(오프라인인가요?) 힌디어나 아랍어 같은 문자는 이 PDF에서 글자가 올바르게 이어지지 않을 수 있습니다. 인쇄를 사용해 PDF로 저장을 선택하거나, 온라인 상태에서 다시 시도하세요."
     }
   },
   "credit-note": {
@@ -745,7 +801,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, 영국\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\n담당: Sara Khan\n48 Market Road\nLeeds LS1 6DT, 영국",
       "ex_items": "호스팅 환불, 12개월\n미사용 콘텐츠 페이지\n납품 지연 할인",
-      "lineN": "{n}번 행"
+      "lineN": "{n}번 행",
+      "dir": "방향",
+      "dirAuto": "자동",
+      "dirLtr": "왼쪽에서 오른쪽",
+      "dirRtl": "오른쪽에서 왼쪽",
+      "fontNote": "이 언어로 PDF를 만들려면 추가 글꼴이 필요합니다. PDF 다운로드 시 글꼴을 한 번만 받아({size}) 이 브라우저에 저장해 둡니다.",
+      "fontLoading": "이 언어의 글꼴을 다운로드하는 중입니다({size}). 처음 한 번만 받습니다...",
+      "pdfShaping": "텍스트 셰이퍼를 다운로드하지 못해(오프라인인가요?) 힌디어나 아랍어 같은 문자는 이 PDF에서 글자가 올바르게 이어지지 않을 수 있습니다. 인쇄를 사용해 PDF로 저장을 선택하거나, 온라인 상태에서 다시 시도하세요."
     }
   },
   "invoice-hours": {
@@ -828,7 +891,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, 영국\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\n담당: Sara Khan\n48 Market Road\nLeeds LS1 6DT, 영국",
       "ex_items": "요구사항 분석 워크숍\n백엔드 개발\n코드 리뷰 및 배포",
-      "lineN": "{n}번 행"
+      "lineN": "{n}번 행",
+      "dir": "방향",
+      "dirAuto": "자동",
+      "dirLtr": "왼쪽에서 오른쪽",
+      "dirRtl": "오른쪽에서 왼쪽",
+      "fontNote": "이 언어로 PDF를 만들려면 추가 글꼴이 필요합니다. PDF 다운로드 시 글꼴을 한 번만 받아({size}) 이 브라우저에 저장해 둡니다.",
+      "fontLoading": "이 언어의 글꼴을 다운로드하는 중입니다({size}). 처음 한 번만 받습니다...",
+      "pdfShaping": "텍스트 셰이퍼를 다운로드하지 못해(오프라인인가요?) 힌디어나 아랍어 같은 문자는 이 PDF에서 글자가 올바르게 이어지지 않을 수 있습니다. 인쇄를 사용해 PDF로 저장을 선택하거나, 온라인 상태에서 다시 시도하세요."
     }
   },
   "amount-in-words": {
@@ -857,7 +927,24 @@
       "invalid": "1250.75와 같은 숫자를 입력하세요.",
       "tooBig": "숫자가 너무 커서 단어로 쓸 수 없습니다.",
       "empty": "금액을 입력하세요.",
-      "note": "결과는 영어로 표시됩니다. 금액은 해당 통화의 최소 단위로 반올림됩니다."
+      "note": "결과는 영어로 표시됩니다. 금액은 해당 통화의 최소 단위로 반올림됩니다.",
+      "alsoEn": "영어로도 함께 쓰기",
+      "alsoEnHint": "이중 언어 수표와 청구서를 위해 영어로 된 두 번째 줄을 추가합니다.",
+      "amountHint": "쉼표와 점 모두 사용할 수 있습니다: 1,250.75 또는 1.250,75. 현지 숫자도 사용할 수 있습니다.",
+      "andHint": "Two hundred and five (영국식).",
+      "bilingualGroup": "이중 언어",
+      "inEnglish": "영어로",
+      "indianHint": "1,00,000 = 1 lakh, 1,00,00,000 = 1 crore.",
+      "langGroup": "{lang} 옵션",
+      "language": "언어",
+      "miaLabel": "100의 표기",
+      "mnHint": "멕시코식 청구서 형식: MIL PESOS 00/100 M.N.",
+      "mnLabel": "소수 뒤에 M.N. 추가",
+      "onlyToggle": "\"{phrase}\" 추가",
+      "reset": "초기화",
+      "result": "결과",
+      "settings": "설정",
+      "wordingGroup": "표현"
     }
   },
   "barcode-generator": {
@@ -884,8 +971,24 @@
       "errCheck": "마지막 숫자는 {d}이어야 합니다. 번호를 확인하거나 검사 숫자를 빼고 입력하세요.",
       "bulk": "바코드 대량 생성",
       "bulkHint": "한 줄에 값 하나씩 입력하세요. SVG 파일을 zip으로 다운로드합니다.",
-      "bulkCount": "{ok}개 준비 완료, {bad}개 오류"
-    }
+      "bulkCount": "{ok}개 준비 완료, {bad}개 오류",
+      "pRetail": "소매 상품",
+      "pRetailHint": "EAN-13, 전 세계 매장에서 판매되는 상품에 사용하는 바코드입니다.",
+      "pUs": "미국·캐나다 소매",
+      "pUsHint": "UPC-A, 북미에서 사용하는 12자리 상품 코드입니다.",
+      "pShipping": "배송 라벨",
+      "pShippingHint": "운송장 번호, SKU, 모든 문자와 숫자에 적합한 Code 128입니다.",
+      "pInventory": "재고 태그",
+      "pInventoryHint": "자산 태그, 명찰, 구형 스캐너에 적합한 Code 39입니다.",
+      "pSmall": "소형 포장",
+      "pSmallHint": "EAN-13을 쓰기에 너무 작은 제품을 위한 짧은 코드인 EAN-8입니다."
+    },
+    "howto": [
+      "바코드 종류를 선택하세요: Code 128, EAN-13, UPC-A, EAN-8 또는 Code 39.",
+      "값을 입력하세요. EAN과 UPC는 체크 디지트가 자동으로 추가됩니다.",
+      "막대 너비, 높이, 색상과 막대 아래 텍스트 표시 여부를 설정하세요.",
+      "바코드를 SVG 또는 PNG로 다운로드하세요. 여러 개의 코드가 필요하면 대량 바코드를 열어 zip으로 다운로드하세요."
+    ]
   },
   "break-even-calculator": {
     "name": "손익분기점 계산기",
@@ -915,7 +1018,28 @@
       "revenue": "매출",
       "totalCost": "총비용",
       "bePoint": "손익분기점",
-      "chartNote": "가로축은 판매 수량입니다. 매출선이 비용선을 넘는 지점부터 이익이 납니다."
+      "chartNote": "가로축은 판매 수량입니다. 매출선이 비용선을 넘는 지점부터 이익이 납니다.",
+      "kind": "사업 유형",
+      "kindUnits": "제품 (개수)",
+      "kindSubs": "구독 (고객 수)",
+      "subFixed": "월 고정비",
+      "subFixedHint": "급여, 임대료, 도구 비용 등 고객 수가 늘어도 증가하지 않는 비용입니다.",
+      "subPrice": "고객당 월 요금",
+      "subPriceHint": "ARPU입니다.",
+      "subVariable": "고객당 월 비용",
+      "subVariableHint": "고객 1명당 호스팅, 지원, 결제 수수료 비용입니다.",
+      "subNow": "현재 고객 수",
+      "subAdds": "월 순증 고객 수",
+      "subAddsHint": "신규 고객에서 해지 고객을 뺀 수입니다.",
+      "subNeed": "손익분기점 고객 수",
+      "subNeedSub": "고객당 월 이익 {m} 기준 MRR {mrr}",
+      "subGap": "추가로 필요한 고객 수",
+      "subThere": "이미 달성",
+      "subMonths": "손익분기점까지 걸리는 기간(개월)",
+      "subMonthsHint": "현재 순증가율 기준입니다.",
+      "subProfit": "현재 월 이익",
+      "subProfitHint": "현재 고객 수 x 마진 - 고정비.",
+      "subNote": "성장하면서 늘어나는 고정비(신규 채용 등)는 손익분기점을 바꿉니다. 분기마다 다시 확인하세요."
     }
   },
   "commission-calculator": {
@@ -1117,8 +1241,23 @@
       "schedule": "상환 일정표",
       "yearly": "연도별",
       "monthlyView": "월별",
-      "enterValues": "자기자금보다 큰 주택 가격, 금리, 50년 이하의 기간을 입력하세요."
-    }
+      "enterValues": "자기자금보다 큰 주택 가격, 금리, 50년 이하의 기간을 입력하세요.",
+      "costsTitle": "세금, 보험 및 기타 비용",
+      "pConv30": "30년, 계약금 20%",
+      "pConv30Hint": "일반적인 컨벤셔널 대출: 계약금 20%면 PMI가 없습니다.",
+      "pConv15": "15년",
+      "pConv15Hint": "납입액은 더 높지만 대출 기간 전체의 이자는 훨씬 적습니다.",
+      "pFha": "FHA, 계약금 3.5%",
+      "pFhaHint": "계약금이 낮은 대출로, 연간 모기지 보험(약 0.55%)이 붙습니다.",
+      "pVa": "VA, 계약금 0%",
+      "pVaHint": "자격을 갖춘 재향군인은 계약금과 월 모기지 보험이 없습니다."
+    },
+    "howto": [
+      "주택 가격, 계약금(금액 또는 비율), 이자율, 대출 기간을 입력하세요.",
+      "재산세, 주택 보험, HOA 비용, PMI를 추가하면 월 총 납입액을 확인할 수 있습니다.",
+      "월 납입액, 총 이자, 상환 완료일, 주택 총비용을 확인하세요.",
+      "매달 추가 상환을 입력해 절약되는 이자를 확인하고, 연도별 또는 월별 상환 일정표를 열어 보세요."
+    ]
   },
   "profit-margin": {
     "name": "이익률 계산기",
@@ -1142,7 +1281,18 @@
       "totalProfit": "총이익",
       "loss": "원가가 가격보다 높아 이 판매는 손해입니다.",
       "enterValues": "숫자를 입력하면 결과가 표시됩니다.",
-      "priceTable": "마진별 필요 가격"
+      "priceTable": "마진별 필요 가격",
+      "modeGross": "매출총이익",
+      "revenue": "매출",
+      "revenueHint": "해당 기간의 총 판매액입니다.",
+      "cogs": "매출원가",
+      "cogsHint": "판매한 상품의 직접 비용: 재료비, 생산비, SaaS의 경우 호스팅 비용.",
+      "opex": "운영비",
+      "opexHint": "선택 사항: 급여, 임대료, 마케팅 비용.",
+      "grossProfit": "매출총이익",
+      "cogsShare": "매출 대비 매출원가 비중",
+      "operatingProfit": "영업이익",
+      "operatingMargin": "영업이익률"
     }
   },
   "revenue-calculator": {
@@ -1258,7 +1408,13 @@
       "note": "월급과 반월급은 연간 총액을 균등하게 나눈 금액입니다. 주급은 근무한 주 기준입니다.",
       "enterValues": "급여, 하루 근무 시간(최대 24), 주당 근무일(최대 7)을 입력하세요.",
       "table": "기간별 급여"
-    }
+    },
+    "howto": [
+      "급여를 입력하고 기준 단위를 선택하세요: 시간, 일, 주, 월 또는 연.",
+      "하루 근무 시간, 주당 근무 일수, 무급 휴무 주 수를 설정하세요.",
+      "연봉과 시급, 그리고 표에서 다른 모든 기간별 급여를 확인하세요.",
+      "세율과 공제율을 추가하면 실수령액 추정치를 볼 수 있습니다."
+    ]
   },
   "signature-extractor": {
     "name": "서명 추출기",

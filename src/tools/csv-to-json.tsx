@@ -45,7 +45,7 @@ export default function CsvToJson({ t, c }: ToolProps) {
             ]}
           />
           <Check label={t.hasHeader} v={header} set={setHeader} />
-          <MoreOptions t={t}>
+          <MoreOptions c={c}>
             <Select
               label={t.indent}
               size="sm"

@@ -75,7 +75,7 @@ export default function GcLogVisualizer({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
-      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".log,.txt,.gz,.current,.0,.1,text/plain" placeholder={t.placeholder} sample={GC_LOG} sampleLabel={t.sample} hint={t.dropHint} />
+      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".log,.txt,.gz,.current,.0,.1,text/plain" placeholder={t.placeholder} sample={GC_LOG} hint={t.dropHint} />
       {gc && !gc.events.length && <p className="text-sm text-semantic-warning">{t.none}</p>}
       {gc && st && gc.events.length > 0 && (
         <>

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AlertCircle, CheckCircle, Discord, Facebook, ImageOff, Linkedin, Search, Slack, Upload, XCircle, XLogo } from "@/components/icons";
+import { AlertCircle, CheckCircle, Discord, Facebook, ImageOff, Linkedin, Search, Slack, Upload, Whatsapp, XCircle, XLogo } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
@@ -86,7 +86,7 @@ const SAMPLE_HTML = `<!doctype html>
 </html>`;
 
 /**
- * Colours and shapes of the third-party share cards (X, LinkedIn, Facebook, Slack, Discord, Google). These are
+ * Colours and shapes of the third-party share cards (X, LinkedIn, Facebook, Slack, Discord, WhatsApp, Google). These are
  * previews of other sites' UIs, so they are content, not Nifkit chrome: they keep each platform's own hexes and
  * radii and do not follow the theme or style tokens.
  */
@@ -97,6 +97,7 @@ const MOCK = {
   facebook: { card: "border border-[#dadde1] bg-white", foot: "border-t border-[#dadde1] bg-[#f0f2f5]", muted: "text-[#65676b]", title: "text-[#050505]" },
   slack: { card: "rounded bg-white", bar: "rounded bg-[#dddddd]", text: "text-[#1d1c1d]", link: "text-[#1264a3]" },
   discord: { card: "rounded bg-[#2b2d31]", barFallback: "#1e1f22", muted: "text-[#b5bac1]", link: "text-[#00a8fc]", text: "text-[#dbdee1]", img: "rounded" },
+  whatsapp: { chat: "bg-[#efeae2]", bubble: "rounded-lg rounded-se-none bg-[#d9fdd3] shadow-sm", card: "rounded-md bg-[#d1f4cc]", title: "text-[#111b21]", muted: "text-[#667781]", link: "text-[#027eb5]" },
   google: { card: "rounded-lg bg-white", favicon: "bg-[#f1f3f4] text-[#4d5156]", name: "text-[#202124]", muted: "text-[#4d5156]", link: "text-[#1a0dab]" },
 } as const;
 
@@ -431,6 +432,34 @@ export default function LinkPreviewChecker({ t, c }: ToolProps) {
               </div>
               <div className={cn("mt-3 max-w-[400px] overflow-hidden", MOCK.discord.img)}>
                 <Pic img={shown} ratio="1.91/1" label={t.noImage} />
+              </div>
+            </div>
+          </div>
+        </Preview>
+
+        <Preview icon={<Whatsapp size={16} aria-hidden="true" />} name="WhatsApp">
+          {/* WhatsApp shows a wide image on top when the shared image is large enough, otherwise a small square thumbnail. */}
+          <div className={cn("rounded-lg p-3", MOCK.whatsapp.chat)}>
+            <div className={cn("ms-auto max-w-[340px] p-1", MOCK.whatsapp.bubble)}>
+              <div className={cn("overflow-hidden", MOCK.whatsapp.card)}>
+                {shown && shown.w >= 300 ? <Pic img={shown} ratio="1.91/1" label={t.noImage} /> : null}
+                <div className="flex gap-2 p-2">
+                  {shown && shown.w < 300 && <Pic img={shown} ratio="1/1" className="w-16 shrink-0 rounded" label={t.noImage} />}
+                  <div className="min-w-0 flex-1 text-[13px] leading-[18px]">
+                    <div className={cn("font-semibold", MOCK.whatsapp.title)} style={clamp(2)}>
+                      {m.title}
+                    </div>
+                    <div className={MOCK.whatsapp.muted} style={clamp(2)}>
+                      {m.description}
+                    </div>
+                    <div className={cn("truncate", MOCK.whatsapp.muted)} dir="ltr">
+                      {domain}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className={cn("truncate px-1.5 pt-1 text-[14px]", MOCK.whatsapp.link)} dir="ltr">
+                {m.url || `https://${domain}/`}
               </div>
             </div>
           </div>

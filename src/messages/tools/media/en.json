@@ -891,7 +891,16 @@
       "pBalancedHint": "720p, good for sharing",
       "pHigh": "High quality",
       "pHighHint": "1080p, light savings",
-      "pSizeHint": "Pick a size in MB"
+      "pSizeHint": "Pick a size in MB",
+      "uEmail": "Email (25 MB)",
+      "uEmailHint": "Fits the 25 MB attachment limit of most mail services.",
+      "uDiscordHint": "Fits the 10 MB upload limit of a free Discord account.",
+      "uChat": "Chat apps (16 MB)",
+      "uChatHint": "Fits the 16 MB video limit of common messaging apps.",
+      "uWeb": "Web 1080p",
+      "uWebHint": "Good quality at up to 1080p for a website or a video page.",
+      "compressBy": "Compress to",
+      "byQuality": "Quality"
     }
   },
   "video-converter": {
@@ -1066,7 +1075,15 @@
       "capped": "Limited to {n} frames. Shorten the clip or lower the frame rate.",
       "trySampleClip": "Try a sample clip",
       "makingSample": "Recording a 4-second sample clip...",
-      "sampleFailed": "This browser cannot record a sample. Drop your own video instead."
+      "sampleFailed": "This browser cannot record a sample. Drop your own video instead.",
+      "pSticker": "Sticker",
+      "pStickerHint": "240 px, 10 fps, 64 colours: a tiny file for reactions.",
+      "pChat": "Slack and Discord",
+      "pChatHint": "360 px, 12 fps: small enough for chat uploads.",
+      "pSmooth": "Smooth",
+      "pSmoothHint": "480 px at 20 fps for smoother motion.",
+      "pHq": "High quality",
+      "pHqHint": "640 px, 24 fps, full colour. Bigger file."
     }
   },
   "gif-maker-media": {
@@ -1342,6 +1359,12 @@
   "screen-recorder": {
     "name": "Screen Recorder",
     "desc": "Record your screen, a window or a browser tab, with system audio and your microphone.",
+    "howto": [
+      "Choose the format, quality and frame rate, and switch on the microphone or system audio if you need sound.",
+      "Press Start recording and pick the screen, window or tab to share.",
+      "Pause and resume as you need, then press Stop.",
+      "Play back the recording and download it. Nothing is uploaded."
+    ],
     "t": {
       "startRec": "Start recording",
       "stopRec": "Stop",
@@ -1366,7 +1389,15 @@
       "qHigh": "High",
       "systemAudio": "Record system or tab audio",
       "audioNote": "System audio depends on the browser and what you share: Chrome and Edge can capture tab audio everywhere and full-screen audio on Windows and ChromeOS. Firefox and Safari record video only. Phones can't share their screen from a browser.",
-      "shareDenied": "Screen sharing was cancelled or blocked."
+      "shareDenied": "Screen sharing was cancelled or blocked.",
+      "pTutorial": "Tutorial",
+      "pTutorialHint": "Screen, computer sound and your voice at 30 fps.",
+      "pBug": "Bug report",
+      "pBugHint": "Silent, 15 fps and small, easy to attach to a ticket.",
+      "pMeeting": "Meeting",
+      "pMeetingHint": "Computer sound and your mic at 15 fps, small for long calls.",
+      "pSmooth": "Smooth motion",
+      "pSmoothHint": "60 fps at high quality for demos and games. Bigger files."
     }
   },
   "webcam-recorder": {
@@ -1441,7 +1472,13 @@
       "noiseSuppression": "Noise suppression",
       "echoCancellation": "Echo cancellation",
       "autoGain": "Automatic gain",
-      "convertLatest": "Your latest recording, ready to save as WAV, MP3 or another format:"
+      "convertLatest": "Your latest recording, ready to save as WAV, MP3 or another format:",
+      "pVoice": "Voice note",
+      "pVoiceHint": "Noise and echo cleanup plus level control, for speech in a normal room.",
+      "pPodcast": "Podcast",
+      "pPodcastHint": "Noise cleanup only, so your voice keeps its natural dynamics.",
+      "pMusic": "Music",
+      "pMusicHint": "No processing at all, for instruments and singing."
     }
   }
 }

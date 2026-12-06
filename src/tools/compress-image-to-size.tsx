@@ -6,7 +6,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/utils";
-import { Check, Controls, download, ErrorText, FileResult, fmt, formatBytes, MoreOptions, Segmented, type ToolProps } from "./kit";
+import { Check, Controls, download, ErrorText, FileResult, fmt, formatBytes, MoreOptions, PresetCards, Presets, Segmented, usePresets, type ToolProps } from "./kit";
 import { canEncode, closeBitmap, dims, encode, isImageFile, makeCanvas, openBitmap, outName, sampleLandscape, yieldUI, zipBlobs } from "./_image-3/img";
 import { BeforeAfter, Chips, ImageDrop, Stage, Thumb, useObjectUrl } from "./_image-3/ui";
 
@@ -126,6 +126,16 @@ export default function CompressImageToSize({ t, c }: ToolProps) {
   const [zipping, setZipping] = useState(false);
   const [webp, setWebp] = useState(true);
   const run = useRef(0);
+  const presets = usePresets(
+    [
+      { id: "signature", label: t.pSignature, hint: t.pSignatureHint, values: { amount: 20, unit: "KB", type: "image/jpeg" } },
+      { id: "passport", label: t.pPassport, hint: t.pPassportHint, values: { amount: 50, unit: "KB", type: "image/jpeg" } },
+      { id: "form", label: t.pForm, hint: t.pFormHint, values: { amount: 100, unit: "KB", type: "image/jpeg" } },
+      { id: "website", label: t.pWebsite, hint: t.pWebsiteHint, values: { amount: 200, unit: "KB", type: "image/webp" } },
+      { id: "email", label: t.pEmail, hint: t.pEmailHint, values: { amount: 1, unit: "MB", type: "image/jpeg" } },
+    ],
+    { amount: [amount, setAmount], unit: [unit, setUnit], type: [type, setType] },
+  );
   useEffect(() => {
     canEncode("image/webp").then(setWebp);
   }, []);
@@ -180,6 +190,7 @@ export default function CompressImageToSize({ t, c }: ToolProps) {
   return (
     <div className="space-y-4">
       <Controls>
+        <Presets ctl={presets} c={c} className="basis-full" />
         <div className="w-36">
           <NumberField label={t.target} value={amount} onChange={setAmount} min={unit === "KB" ? 5 : 0.01} max={unit === "KB" ? 100000 : 100} step={unit === "KB" ? 5 : 0.1} allowEmpty suffix={unitLabel} />
         </div>
@@ -292,6 +303,7 @@ export default function CompressImageToSize({ t, c }: ToolProps) {
         </div>
       )}
       {items.length > 0 && <ImageDrop c={c} t={t} multiple compact onFiles={add} />}
+      <PresetCards ctl={presets} c={c} className="pt-4" />
     </div>
   );
 }

@@ -124,7 +124,8 @@
       "invalid": "Impossible de lire cette durée.",
       "readable": "Lisible",
       "clock": "Horloge",
-      "calendarNote": "Les mois et les années utilisent des durées moyennes (30.44 et 365.25 jours). Les mois du calendrier varient : pour des dates exactes, utilisez un calculateur de dates."
+      "calendarNote": "Les mois et les années utilisent des durées moyennes (30.44 et 365.25 jours). Les mois du calendrier varient : pour des dates exactes, utilisez un calculateur de dates.",
+      "u_fortnight": "Quinzaines"
     }
   },
   "bitwise-calculator": {

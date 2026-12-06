@@ -1,0 +1,52 @@
+{
+  "image-describer": {
+    "name": "Descripteur d'images IA",
+    "desc": "Obtenez un texte alternatif, une légende, une description détaillée ou tout le texte d'une image, rédigés par Gemini avec votre propre clé API gratuite. L'image est envoyée à Google avec votre clé, jamais à Nifkit.",
+    "howto": [
+      "Connectez une seule fois votre clé Gemini gratuite (elle reste dans ce navigateur).",
+      "Déposez une image ou collez une capture d'écran.",
+      "Choisissez ce qu'il vous faut : texte alternatif, légende, description détaillée, texte extrait, légende pour les réseaux sociaux ou description de produit.",
+      "Modifiez si besoin, puis copiez ou téléchargez."
+    ],
+    "t": {
+      "gTitle": "Connectez votre propre clé Gemini",
+      "gIntro": "Cet outil utilise Gemini de Google avec une clé API gratuite que vous créez vous-même. C'est facultatif et vous pouvez la supprimer à tout moment. Ce que vous envoyez part directement de votre navigateur vers Google avec votre clé, jamais vers Nifkit.",
+      "gStep1": "Créez une clé gratuite dans Google AI Studio",
+      "gKeyLabel": "Collez votre clé API",
+      "gVerify": "Vérifier et enregistrer",
+      "gUsing": "Utilisation de Gemini avec votre propre clé",
+      "gSent": "Envoyé à Google avec votre propre clé, jamais à Nifkit.",
+      "gModel": "Modèle",
+      "gRemove": "Supprimer la clé",
+      "gStoreNote": "La clé est vérifiée par un appel gratuit à Google, puis conservée uniquement dans ce navigateur, chiffrée. Les conditions de Google et les limites de l'offre gratuite s'appliquent. Supprimez-la ici ou dans les Paramètres.",
+      "gErrBadKey": "Google a rejeté cette clé. Vérifiez que vous l'avez copiée en entier, ou créez-en une nouvelle dans Google AI Studio.",
+      "gErrQuota": "Votre clé a atteint sa limite de débit ou d'utilisation chez Google. Patientez une minute et réessayez, ou vérifiez votre quota dans Google AI Studio.",
+      "gErrDenied": "Google a refusé la requête pour cette clé. Vérifiez que l'API Gemini est activée pour le projet de la clé.",
+      "gErrModel": "Ce modèle n'est pas disponible avec votre clé. Choisissez un autre modèle.",
+      "gErrTooBig": "Ce fichier est trop volumineux pour être envoyé (la limite est de 14 Mo). Essayez un fichier plus petit.",
+      "gErrBlocked": "Gemini a refusé de répondre ({reason}). Essayez de reformuler votre demande.",
+      "gErrNetwork": "Impossible de joindre Google. Vérifiez votre connexion et réessayez.",
+      "gErrOther": "Gemini a renvoyé une erreur : {msg}",
+      "gErrJson": "La réponse de l'IA n'était pas au format attendu. Appuyez de nouveau sur le bouton.",
+      "engLabel": "Moteur IA",
+      "engDevice": "Cet appareil",
+      "engGemini": "Gemini (votre clé)",
+      "engDeviceHint": "L'IA intégrée de Chrome : gratuite et privée, fonctionne hors ligne une fois téléchargée.",
+      "engGeminiHint": "Plus performant, gère les contenus plus longs. Envoyé à Google avec votre propre clé.",
+      "stop": "Arrêter",
+      "mode": "Rédiger",
+      "m_alt": "Texte alternatif",
+      "m_caption": "Légende",
+      "m_detailed": "Description détaillée",
+      "m_ocr": "Extraire le texte",
+      "m_social": "Légende pour réseaux sociaux",
+      "m_product": "Description de produit",
+      "context": "Contexte (facultatif)",
+      "contextPh": "Où l'image est utilisée, p. ex. un article de blog sur la randonnée",
+      "describe": "Décrire l'image",
+      "altNote": "Les lecteurs d'écran lisent le texte alternatif en entier, mais {n} caractères ou moins le rend plus facile à écouter.",
+      "lenChars": "{n} / {max} car.",
+      "lenPx": "{n} / {max} px"
+    }
+  }
+}

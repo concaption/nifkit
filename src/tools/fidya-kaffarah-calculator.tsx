@@ -86,7 +86,7 @@ export default function FidyaKaffarahCalculator({ t, c }: ToolProps) {
         <Note icon={<Info size={15} />}>{t[`school_${s.kind}`]}</Note>
         <Note icon={<Scale size={15} />}>{t.scholarNote}</Note>
       </div>
-      <SettingsPanel title={t.measures} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.measures} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.measures}>
           <NumberField label={t.hanafiKg} hint={t.hanafiKgHint} value={s.hanafiKg} min={0.5} max={5} step={0.01} suffix="kg" onChange={(v) => set({ hanafiKg: v ?? 1.63 })} />
           <NumberField label={t.muddKg} hint={t.muddKgHint} value={s.muddKg} min={0.3} max={2} step={0.01} suffix="kg" onChange={(v) => set({ muddKg: v ?? 0.51 })} />

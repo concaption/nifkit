@@ -10,6 +10,7 @@ import { FallbackStatus, useAiWithFallback } from "./_ai-writing/gen";
 import { WRITER_PROMPT } from "./_ai-writing/samples";
 import { words } from "./_ai-writing/text";
 import { TextInput } from "./_ai-writing/TextInput";
+import { aiErrorText, GeminiSwitch, useGeminiChoice } from "./_tk-ai/engine";
 
 type Tone = "formal" | "neutral" | "casual";
 type Len = "short" | "medium" | "long";
@@ -48,10 +49,12 @@ export default function AiWriter({ t, c }: ToolProps) {
 
   const opts = useMemo(() => ({ tone, length: len, format, sharedContext: KIND_CONTEXT[kind] || undefined, outputLanguage: pageLang() }), [tone, len, format, kind]);
   const ai = useAiWithFallback("Writer", opts, SYSTEM);
+  // Optional second engine: Gemini with the user's own key (more capable, any browser; text goes to Google).
+  const g = useGeminiChoice(!!ai.active, ai.checking);
 
   async function run() {
     setErr(null);
-    if (!prompt.trim() || !ai.active) return;
+    if (!prompt.trim() || !g.ready) return;
     const ac = new AbortController();
     abort.current = ac;
     setBusy(true);
@@ -65,7 +68,16 @@ export default function AiWriter({ t, c }: ToolProps) {
         return n;
       });
     try {
-      if (ai.active === "primary") {
+      if (g.on) {
+        const lines = [
+          prompt.trim(),
+          "",
+          KIND_CONTEXT[kind],
+          `Tone: ${tone}. Length: ${LEN_WORDS[len]}. Format: ${format === "markdown" ? "Markdown" : "plain text, no Markdown"}. Write in the language of the request.`,
+          context.trim() ? `Background: ${context.trim()}` : "",
+        ];
+        await g.run({ system: SYSTEM, prompt: lines.filter(Boolean).join("\n"), temperature: 0.8, signal: ac.signal, onText: write });
+      } else if (ai.active === "primary") {
         const w = await ai.p.get();
         await readStream(w.writeStreaming(prompt, { context: context.trim() || undefined, signal: ac.signal }), write);
       } else {
@@ -83,8 +95,8 @@ export default function AiWriter({ t, c }: ToolProps) {
       }
     } catch (e) {
       const k = classifyError(e);
-      if (k.kind !== "aborted") {
-        setErr(k.kind === "activation" ? t.aiNeedsClick : k.kind === "quota" ? t.aiTooLong : fmt(t.aiFailed, { msg: k.message }));
+      if (k.kind !== "aborted" && !ac.signal.aborted) {
+        setErr(g.on ? aiErrorText(e, t) : k.kind === "activation" ? t.aiNeedsClick : k.kind === "quota" ? t.aiTooLong : fmt(t.aiFailed, { msg: k.message }));
         setDrafts((d) => (d[d.length - 1] ? d : d.slice(0, -1)));
       }
     } finally {
@@ -134,7 +146,9 @@ export default function AiWriter({ t, c }: ToolProps) {
         />
       </Controls>
 
-      <FallbackStatus t={t} primary="Writer" ai={ai} onDownload={() => (ai.active === "lm" ? ai.lm : ai.p).get().catch(() => {})} />
+      <GeminiSwitch g={g} t={t}>
+        <FallbackStatus t={t} primary="Writer" ai={ai} onDownload={() => (ai.active === "lm" ? ai.lm : ai.p).get().catch(() => {})} />
+      </GeminiSwitch>
 
       <TextInput value={prompt} set={setPrompt} c={c} label={t.prompt} openLabel={t.openFile} placeholder={t.promptPh} example={WRITER_PROMPT} exampleLabel={t.example} />
       <Field label={t.context} hint={t.contextHint}>
@@ -142,7 +156,7 @@ export default function AiWriter({ t, c }: ToolProps) {
       </Field>
 
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" variant="primary" className="gap-1.5" isLoading={busy} disabled={!prompt.trim() || busy || !ai.active} onClick={run}>
+        <Button type="button" variant="primary" className="gap-1.5" isLoading={busy} disabled={!prompt.trim() || busy || !g.ready} onClick={run}>
           {drafts.length ? <RefreshCw size={15} aria-hidden="true" /> : <Sparkles size={15} aria-hidden="true" />}
           {drafts.length ? t.another : t.write}
         </Button>

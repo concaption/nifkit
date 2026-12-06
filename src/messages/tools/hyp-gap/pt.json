@@ -1,0 +1,30 @@
+{
+  "pdf-flip": {
+    "name": "Espelhar páginas de PDF",
+    "desc": "Espelhe páginas de PDF na horizontal ou na vertical, em todas as páginas ou só nas que você escolher, mantendo texto e vetores nítidos.",
+    "t": {
+      "direction": "Direção",
+      "horizontal": "Espelhar da esquerda para a direita",
+      "horizontalHint": "Como o reflexo em um espelho. Ideal para transferência por ferro de passar e impressões com luz de fundo.",
+      "vertical": "Virar de cabeça para baixo",
+      "verticalHint": "Topo e base trocam de lugar, e a página fica espelhada.",
+      "both": "Ambos",
+      "bothHint": "Espelha nos dois sentidos. Parece uma rotação de 180 graus.",
+      "pagesLabel": "Páginas",
+      "allPages": "Todas as páginas",
+      "badRange": "Confira os números das páginas. Use números como 1-3, 5, 8-.",
+      "preview": "Pré-visualização",
+      "previewOf": "Pré-visualização da página {n}",
+      "willFlip": "{n} de {total} páginas serão espelhadas",
+      "save": "Salvar PDF",
+      "note": "O conteúdo da página é espelhado como vetores, então o texto continua selecionável e nítido. Os links acompanham o conteúdo. Campos de formulário e comentários mantêm o texto legível.",
+      "failed": "Algo deu errado ao processar este PDF.",
+      "badPdf": "Não foi possível abrir este PDF. Ele pode estar danificado ou não ser um PDF.",
+      "pageCount": "{n} páginas",
+      "needPassword": "Este PDF é protegido por senha. Digite a senha para abri-lo.",
+      "password": "Senha",
+      "wrongPassword": "Essa senha não está correta.",
+      "unlock": "Desbloquear"
+    }
+  }
+}

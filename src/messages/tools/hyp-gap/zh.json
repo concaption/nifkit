@@ -1,1 +1,30 @@
-{}
+{
+  "pdf-flip": {
+    "name": "翻转 PDF 页面",
+    "desc": "将 PDF 页面水平或垂直镜像,可应用于所有页面或仅选定页面,文字和矢量图保持清晰。",
+    "t": {
+      "direction": "方向",
+      "horizontal": "左右镜像",
+      "horizontalHint": "就像镜子里的倒影,适合烫印转印和背光打印。",
+      "vertical": "上下翻转",
+      "verticalHint": "上下颠倒,页面内容呈镜像显示。",
+      "both": "两者",
+      "bothHint": "同时进行水平和垂直镜像,效果相当于旋转 180 度。",
+      "pagesLabel": "页面",
+      "allPages": "所有页面",
+      "badRange": "请检查页码。可使用如 1-3, 5, 8- 的格式。",
+      "preview": "预览",
+      "previewOf": "第 {n} 页预览",
+      "willFlip": "将翻转 {total} 页中的 {n} 页",
+      "save": "保存 PDF",
+      "note": "页面内容以矢量方式镜像,因此文字仍可选中且保持清晰。链接会随内容一起移动。表单字段和批注的文字保持可读。",
+      "failed": "处理此 PDF 时出错。",
+      "badPdf": "无法打开此 PDF。文件可能已损坏,或不是 PDF 文件。",
+      "pageCount": "{n} 页",
+      "needPassword": "此 PDF 受密码保护。请输入密码以打开。",
+      "password": "密码",
+      "wrongPassword": "密码不正确。",
+      "unlock": "解锁"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "stock-quotes": {
+    "name": "Cotizaciones de bolsa",
+    "desc": "Precios de acciones en vivo y una lista de seguimiento con tu propia clave gratuita de Finnhub o Twelve Data. Busca por nombre de empresa, consulta la variación y el rango del día, un gráfico de 90 días y exporta a CSV. Tu clave permanece cifrada en tu navegador.",
+    "howto": [
+      "Elige Finnhub o Twelve Data y pega tu clave de API gratuita una sola vez. Se cifra en este dispositivo y solo se envía a ese servicio.",
+      "Busca por nombre de empresa o escribe un símbolo y pulsa Enter para añadirlo a la lista de seguimiento.",
+      "Haz clic en un símbolo para ver los detalles: apertura, cierre anterior, rango del día y de 52 semanas, y un gráfico de 90 días (Twelve Data).",
+      "Actualiza, activa la actualización automática, o copia y descarga las cotizaciones. La lista de seguimiento se guarda en el enlace de la página."
+    ],
+    "t": {
+      "provider": "Fuente de datos",
+      "add": "Añadir un símbolo",
+      "addPh": "Busca una empresa o escribe un símbolo (AAPL, VOD.L, BTC/USD)",
+      "refresh": "Actualizar",
+      "auto": "Actualizar cada minuto",
+      "updated": "Actualizado {time}",
+      "slowTd": "El plan gratuito de Twelve Data permite 8 solicitudes por minuto, así que una lista de seguimiento larga se actualiza despacio.",
+      "close": "Cerrar",
+      "loading": "Cargando...",
+      "loadingChart": "Cargando gráfico...",
+      "noChart": "No hay historial de precios para este símbolo.",
+      "chartTdOnly": "Los gráficos requieren Twelve Data: el plan gratuito de Finnhub no incluye historial de precios.",
+      "chartLabel": "Precio de cierre diario de {sym} del {from} al {to}",
+      "open": "Apertura",
+      "prevClose": "Cierre anterior",
+      "dayRange": "Rango del día",
+      "range52": "Rango de 52 semanas",
+      "volume": "Volumen",
+      "empty": "Tu lista de seguimiento está vacía. Añade un símbolo arriba.",
+      "remove": "Quitar {sym}",
+      "copy": "Copiar tabla",
+      "csv": "Descargar CSV",
+      "errLimit": "Se alcanzó el límite de solicitudes de {name}. Espera un minuto y actualiza.",
+      "errSymbol": "Símbolo desconocido",
+      "errPaid": "Requiere un plan de pago para este mercado",
+      "privacy": "Las solicitudes van desde este navegador directamente a {name} con tu propia clave, nunca a través de Nifkit. Los precios pueden tener retraso según la bolsa y tu plan. Solo con fines informativos, no es asesoramiento de inversión."
+    }
+  }
+}

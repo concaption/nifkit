@@ -402,7 +402,7 @@ export default function ImageEditor({ t, c, presets, mode = "design", custom, st
                     </Button>
                   </div>
                   <div>
-                    <MoreBtn open={moreImage} set={setMoreImage} t={t} />
+                    <MoreBtn open={moreImage} set={setMoreImage} c={c} />
                   </div>
                   {moreImage && (
                     <>
@@ -563,7 +563,7 @@ export default function ImageEditor({ t, c, presets, mode = "design", custom, st
                     </div>
                   )}
                   <div>
-                    <MoreBtn open={moreText} set={setMoreText} t={t} />
+                    <MoreBtn open={moreText} set={setMoreText} c={c} />
                   </div>
                   {moreText && (
                     <>

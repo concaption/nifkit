@@ -23,6 +23,7 @@ const REPO = "https://github.com/concaption/nifkit";
  */
 export default function SiteFooter({ locale, m }: { locale: Locale; m: Messages }) {
   const ui = m.ui;
+  const fb = feedbackUi(ui as unknown as Record<string, string>);
   const nf = new Intl.NumberFormat(intlLocale(locale));
   const pages = [
     { href: `/${locale}/start/`, label: ui.startLink },
@@ -66,7 +67,7 @@ export default function SiteFooter({ locale, m }: { locale: Locale; m: Messages 
                 {ui.footerGithub}
               </a>
               <AppInstall label={ui.installApp} />
-              <Feedback locale={locale} ui={feedbackUi(ui as unknown as Record<string, string>)} />
+              <Feedback locale={locale} ui={fb} />
             </div>
           </div>
 
@@ -111,6 +112,13 @@ export default function SiteFooter({ locale, m }: { locale: Locale; m: Messages 
                   </a>
                 </li>
               ))}
+              {/* Open the feedback dialog on the right type; on a tool page it is filed against that tool. */}
+              <li>
+                <Feedback variant="link" kind="bug" label={ui.contactBug} className={`inline-block text-start ${link}`} locale={locale} ui={fb} />
+              </li>
+              <li>
+                <Feedback variant="link" kind="idea" label={ui.contactTool} className={`inline-block text-start ${link}`} locale={locale} ui={fb} />
+              </li>
             </ul>
           </nav>
         </div>

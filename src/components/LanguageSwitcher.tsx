@@ -10,6 +10,7 @@ export default function LanguageSwitcher({ locale, label }: { locale: Locale; la
     <div className="shrink-0">
       <Select
         size="sm"
+        className="h-9 rounded-xl touch:h-11"
         aria-label={label}
         value={locale}
         options={LOCALES.map((l) => ({ value: l.code, label: l.name }))}

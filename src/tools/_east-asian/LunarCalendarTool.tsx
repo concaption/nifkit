@@ -73,7 +73,7 @@ export function LunarCalendarTool({ t, c, cfg }: ToolProps & { cfg: LunarToolCon
         {view === "month" ? <MonthView {...ctx} /> : view === "convert" ? <Convert {...ctx} /> : <YearView {...ctx} />}
         <Note icon={<Info size={15} />}>{cfg.note}</Note>
       </div>
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.display}>
           {cfg.scripts.length > 1 && (
             <Select label={t.script} value={script} onChange={(v) => set({ script: v })} options={cfg.scripts.map((x) => ({ value: x, label: t[`script_${x}`] ?? x }))} searchable={false} />

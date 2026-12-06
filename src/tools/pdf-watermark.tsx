@@ -5,7 +5,7 @@ import { Download } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Slider } from "@/components/ui/Slider";
 import { Textarea } from "@/components/ui/Textarea";
-import { Check, MoreOptions, Controls, ErrorText, Segmented, baseName, download, type ToolProps } from "./kit";
+import { Check, MoreOptions, Controls, ErrorText, Presets, Segmented, baseName, download, usePresets, type ToolProps } from "./kit";
 import { openPdfLib, pageFrame, pdfBlob, tryRanges } from "./_pdf/core";
 import { textPainter } from "./_pdf/draw";
 import { PdfInput, usePdfFile } from "./_pdf/PdfFile";
@@ -66,6 +66,21 @@ export default function PdfWatermark({ t, c }: ToolProps) {
   const [style, setStyle] = useState<Style>({ ...defaultStyle, size: 48, color: "#d32f2f", opacity: 0.25, bold: true, margin: 24 });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const presets = usePresets(
+    [
+      { id: "confidential", label: t.pConfidential, hint: t.pConfidentialHint, values: { text: t.wConfidential ?? "CONFIDENTIAL", layout: "single" as const, angle: 45, color: "#d32f2f", opacity: 0.25 } },
+      { id: "draft", label: t.pDraft, hint: t.pDraftHint, values: { text: t.wDraft ?? "DRAFT", layout: "single" as const, angle: 45, color: "#6b7280", opacity: 0.2 } },
+      { id: "copy", label: t.pCopy, hint: t.pCopyHint, values: { text: t.wCopy ?? "COPY", layout: "tile" as const, angle: 30, color: "#6b7280", opacity: 0.15 } },
+      { id: "sample", label: t.pSample, hint: t.pSampleHint, values: { text: t.wSample ?? "SAMPLE", layout: "tile" as const, angle: 30, color: "#d32f2f", opacity: 0.15 } },
+    ],
+    {
+      text: [text, setText],
+      layout: [layout, setLayout],
+      angle: [angle, setAngle],
+      color: [style.color, (v: string) => setStyle((s) => ({ ...s, color: v }))],
+      opacity: [style.opacity, (v: number) => setStyle((s) => ({ ...s, opacity: v }))],
+    },
+  );
   const targets = tryRanges(range, pdf.pages);
   const opts: Opts = { text, angle, layout, pos, fit, style };
   const run = async () => {
@@ -83,6 +98,7 @@ export default function PdfWatermark({ t, c }: ToolProps) {
   };
   return (
     <div className="space-y-4">
+      <Presets ctl={presets} c={c} />
       <PdfInput pdf={pdf} t={t} c={c} />
       {pdf.ready && (
         <>

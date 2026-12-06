@@ -98,8 +98,37 @@
       "readingTime": "Thời gian đọc",
       "min": "phút",
       "example": "Thử ví dụ",
-      "openFile": "Mở tệp"
-    }
+      "openFile": "Mở tệp",
+      "speakingTime": "Thời gian nói",
+      "selection": "Đã chọn: {words} từ, {chars} ký tự",
+      "perSentence": "Độ dài câu trung bình: {n} từ. Chọn một phần văn bản để chỉ đếm phần đó.",
+      "savedNote": "Văn bản của bạn được giữ trong trình duyệt này nên tải lại trang cũng không bị mất.",
+      "goal": "Mục tiêu",
+      "goalHint": "Mục tiêu tùy chọn, ví dụ giới hạn của bài luận hoặc bài đăng.",
+      "goalLeft": "Còn {n} từ",
+      "keywords": "Từ xuất hiện nhiều nhất",
+      "skipCommon": "Bỏ qua từ thông dụng",
+      "word": "Từ",
+      "count": "Số lần",
+      "density": "Tỷ lệ",
+      "noKeywords": "Chưa có từ nào được dùng quá một lần.",
+      "goalUnit": "Đếm theo",
+      "charsLeft": "Còn {n} ký tự",
+      "pX": "Bài đăng X",
+      "pXHint": "280 ký tự, giới hạn của một bài đăng thông thường trên X.",
+      "pMeta": "Mô tả meta",
+      "pMetaHint": "Khoảng 160 ký tự trước khi kết quả tìm kiếm cắt bớt.",
+      "pEssay": "Bài luận 500 từ",
+      "pEssayHint": "Độ dài thường gặp của một bài luận hoặc bài tập.",
+      "pTalk": "Bài nói 5 phút",
+      "pTalkHint": "Khoảng 650 từ với tốc độ nói thong thả."
+    },
+    "howto": [
+      "Nhập hoặc dán văn bản vào ô, hoặc mở một tệp văn bản.",
+      "Xem số từ, ký tự, câu, đoạn văn cùng thời gian đọc và thời gian nói ngay khi bạn gõ.",
+      "Chọn một phần văn bản để chỉ đếm phần đó, hoặc đặt mục tiêu số từ để xem còn lại bao nhiêu từ.",
+      "Xem danh sách từ xuất hiện nhiều nhất để phát hiện từ bị lặp. Văn bản của bạn được giữ trong trình duyệt này nên tải lại trang cũng không bị mất."
+    ]
   },
   "character-counter": {
     "name": "Đếm ký tự",
@@ -399,7 +428,16 @@
       "list": "Mục danh sách",
       "classic": "Bắt đầu bằng \"Lorem ipsum\"",
       "html": "Thẻ HTML",
-      "chars": "ký tự"
+      "chars": "ký tự",
+      "pHeadline": "Tiêu đề",
+      "pHeadlineHint": "Tám từ để làm mẫu tiêu đề hoặc nút bấm.",
+      "pParagraph": "Một đoạn văn",
+      "pParagraphHint": "Một khối văn bản giả duy nhất.",
+      "pArticle": "Bài viết",
+      "pArticleHint": "Năm đoạn văn để lấp đầy bố cục blog hoặc trang.",
+      "pList": "Danh sách",
+      "pListHint": "Sáu mục đầu dòng cho danh sách tính năng.",
+      "pHtmlHint": "Năm đoạn văn được bọc trong thẻ <p>, sẵn sàng dán vào mã."
     }
   },
   "slug-generator": {

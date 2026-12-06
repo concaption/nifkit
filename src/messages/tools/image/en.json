@@ -14,7 +14,17 @@
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file.",
       "unsupported": "This browser cannot save that format. Choose another one.",
       "before": "Before",
-      "after": "After"
+      "after": "After",
+      "pEmail": "Email",
+      "pEmailHint": "JPG up to 1280 px wide, small enough to attach several.",
+      "pWebsite": "Website",
+      "pWebsiteHint": "WebP up to 1920 px, sharp on screens and quick to load.",
+      "pSocial": "Social post",
+      "pSocialHint": "High-quality JPG up to 1920 px, so the platform has less to recompress.",
+      "pUpload": "Upload limit",
+      "pUploadHint": "Small JPG up to 1024 px for forms that cap file size.",
+      "compressBy": "Compress to",
+      "targetSize": "Target size"
     }
   },
   "image-converter": {
@@ -29,7 +39,15 @@
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file.",
       "unsupported": "This browser cannot save that format. Choose another one.",
       "before": "Before",
-      "after": "After"
+      "after": "After",
+      "pWeb": "Website",
+      "pWebHint": "WebP at 80%: small files that every modern browser shows.",
+      "pShare": "Share anywhere",
+      "pShareHint": "JPG at 90%: opens in every app, email and phone.",
+      "pTransparent": "Keep transparency",
+      "pTransparentHint": "PNG: lossless, keeps transparent backgrounds.",
+      "pSmallest": "Smallest file",
+      "pSmallestHint": "AVIF at 60%: the smallest files, for newer browsers."
     }
   },
   "image-resizer": {
@@ -47,7 +65,17 @@
       "downloadZip": "Download ZIP",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file.",
       "unsupported": "This browser cannot save that format. Choose another one.",
-      "resizeBy": "Resize by"
+      "resizeBy": "Resize by",
+      "pEmail": "Email",
+      "pEmailHint": "Up to 1600 px wide, light enough to attach.",
+      "pInstagram": "Instagram post",
+      "pInstagramHint": "1080 px wide, the width Instagram shows in the feed.",
+      "pStory": "Story or reel",
+      "pStoryHint": "Fits inside 1080 x 1920. Crop to 9:16 first to fill the screen.",
+      "pYoutube": "YouTube thumbnail",
+      "pYoutubeHint": "Fits inside 1280 x 720. Use a 16:9 image for an exact fit.",
+      "pHalf": "Half size",
+      "pHalfHint": "50% of the original width and height."
     }
   },
   "image-rotate-flip": {
@@ -259,7 +287,17 @@
       "hint": "Drag the box or its handles. Drag outside it to draw a new one. Arrow keys nudge it.",
       "outWidth": "Output width",
       "cropDownload": "Crop and download",
-      "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
+      "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file.",
+      "pInstagram": "Instagram post",
+      "pInstagramHint": "Square, saved at 1080 x 1080.",
+      "pPortrait": "Instagram portrait",
+      "pPortraitHint": "4:5, saved at 1080 x 1350, the tallest feed post.",
+      "pStory": "Story or reel",
+      "pStoryHint": "9:16, saved at 1080 x 1920, fills a phone screen.",
+      "pYoutube": "YouTube thumbnail",
+      "pYoutubeHint": "16:9, saved at 1280 x 720.",
+      "pProfile": "Profile photo",
+      "pProfileHint": "Square, saved at 400 x 400 for avatars."
     }
   },
   "image-metadata": {
@@ -588,7 +626,13 @@
       "format": "Format",
       "keepFormat": "Same as original",
       "preview": "Preview",
-      "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
+      "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file.",
+      "pSignature": "Corner signature",
+      "pSignatureHint": "Small mark in the bottom corner, like a photographer credit.",
+      "pProof": "Photo proofs",
+      "pProofHint": "Faint text tiled across the whole image so it cannot be cropped out.",
+      "pStamp": "Diagonal stamp",
+      "pStampHint": "One large slanted mark across the middle, like DRAFT or SAMPLE."
     }
   },
   "image-filters": {

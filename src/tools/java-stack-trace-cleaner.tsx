@@ -41,7 +41,7 @@ export default function JavaStackTraceCleaner({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
-      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".txt,.log,.trace,.out,text/plain" placeholder={t.placeholder} sample={JAVA_TRACE} sampleLabel={t.sample} />
+      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".txt,.log,.trace,.out,text/plain" placeholder={t.placeholder} sample={JAVA_TRACE} />
       <Controls>
         <div className="w-80 max-w-full">
           <Input label={t.packages} value={pkgs} onChange={(e) => setPkgs(e.target.value)} placeholder={guess ? fmt(t.packagesGuess, { p: guess }) : "com.mycompany"} dir="ltr" />

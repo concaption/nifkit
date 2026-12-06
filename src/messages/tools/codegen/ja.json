@@ -1,1 +1,519 @@
-{}
+{
+  "json-to-zod": {
+    "name": "JSON から Zod スキーマ",
+    "desc": "サンプル JSON から、ネストしたオブジェクト、任意フィールド、文字列フォーマットに対応した Zod バリデーションスキーマを生成します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "rootName": "ルート名",
+      "invalidJson": "有効な JSON ではありません: {detail}",
+      "allRequired": "すべてのフィールドを必須として扱う",
+      "suffix": "スキーマ名のサフィックス",
+      "version": "Zod のバージョン",
+      "types": "推論された型をエクスポート",
+      "formats": "フォーマットを検出 (メール、URL、日付、UUID)",
+      "strict": "厳格なオブジェクト (未知のキーを拒否)",
+      "nullish": "欠落または null には .nullish() を使用"
+    }
+  },
+  "json-to-java": {
+    "name": "JSON から Java クラス",
+    "desc": "サンプル JSON から、Jackson または Gson アノテーション付きの Java POJO、Lombok クラス、レコードを生成します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "rootName": "ルート名",
+      "invalidJson": "有効な JSON ではありません: {detail}",
+      "allRequired": "すべてのフィールドを必須として扱う",
+      "pkg": "パッケージ",
+      "style": "クラスのスタイル",
+      "stylePlain": "ゲッターとセッター",
+      "annotations": "アノテーション",
+      "none": "なし",
+      "nested": "ネストした静的クラス (1 ファイル)",
+      "primitives": "プリミティブ型を使用 (int, boolean)",
+      "dates": "日付文字列に java.time を使用"
+    }
+  },
+  "json-to-python": {
+    "name": "JSON から Python クラス",
+    "desc": "サンプル JSON から、お使いの Python バージョンに合わせた型ヒント付きの Python dataclass または TypedDict を生成します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "rootName": "ルート名",
+      "invalidJson": "有効な JSON ではありません: {detail}",
+      "allRequired": "すべてのフィールドを必須として扱う",
+      "style": "スタイル",
+      "version": "Python のバージョン",
+      "fromDict": "from_dict と to_dict を追加",
+      "dates": "日付文字列に datetime を使用",
+      "frozen": "Frozen (イミュータブル)",
+      "slots": "slots を使用"
+    }
+  },
+  "json-to-pydantic": {
+    "name": "JSON から Pydantic モデル",
+    "desc": "サンプル JSON から、フィールドエイリアス、任意フィールド、ネストしたモデルに対応した Pydantic v2 モデルを生成します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "rootName": "ルート名",
+      "invalidJson": "有効な JSON ではありません: {detail}",
+      "allRequired": "すべてのフィールドを必須として扱う",
+      "version": "Python のバージョン",
+      "dates": "日付文字列に datetime を使用",
+      "emailStr": "メールに EmailStr を使用",
+      "optionalDefault": "任意フィールドのデフォルトを None にする",
+      "frozen": "Frozen モデル",
+      "forbidExtra": "余分なフィールドを禁止"
+    }
+  },
+  "json-to-go": {
+    "name": "JSON から Go 構造体",
+    "desc": "サンプル JSON を、json タグ、omitempty、適切な Go の命名規則に沿った Go 構造体に変換します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "rootName": "ルート名",
+      "invalidJson": "有効な JSON ではありません: {detail}",
+      "allRequired": "すべてのフィールドを必須として扱う",
+      "pkg": "パッケージ",
+      "omitempty": "任意フィールドに omitempty を追加",
+      "pointers": "任意フィールドにポインタを使用",
+      "inline": "ネストした構造体をインライン化",
+      "time": "日付文字列に time.Time を使用",
+      "anyKeyword": "interface{} の代わりに any を使用",
+      "int64": "整数に int64 を使用"
+    }
+  },
+  "json-to-csharp": {
+    "name": "JSON から C# クラス",
+    "desc": "サンプル JSON から、System.Text.Json または Newtonsoft の属性付きの C# クラスやレコードを生成します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "rootName": "ルート名",
+      "invalidJson": "有効な JSON ではありません: {detail}",
+      "allRequired": "すべてのフィールドを必須として扱う",
+      "namespace": "名前空間",
+      "kind": "型",
+      "serializer": "シリアライザー",
+      "none": "なし",
+      "attrAlways": "名前属性を常に追加",
+      "nullable": "Null 許容参照型",
+      "required": "必須メンバーを明示",
+      "init": "init 専用セッター",
+      "dates": "日付文字列に DateTime を使用"
+    }
+  },
+  "json-to-kotlin": {
+    "name": "JSON から Kotlin データクラス",
+    "desc": "サンプル JSON から、kotlinx.serialization、Moshi、Gson、Jackson 向けの Kotlin データクラスを生成します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "rootName": "ルート名",
+      "invalidJson": "有効な JSON ではありません: {detail}",
+      "allRequired": "すべてのフィールドを必須として扱う",
+      "pkg": "パッケージ",
+      "lib": "ライブラリ",
+      "none": "なし",
+      "mutable": "可変プロパティ (var)",
+      "defaults": "任意フィールドにデフォルト値を設定",
+      "annotateAll": "すべてのプロパティにアノテーションを付与"
+    }
+  },
+  "json-to-swift": {
+    "name": "JSON から Swift Codable",
+    "desc": "サンプル JSON から Swift の Codable 構造体を生成します。名前が異なる場合のみ CodingKeys を出力します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "rootName": "ルート名",
+      "invalidJson": "有効な JSON ではありません: {detail}",
+      "allRequired": "すべてのフィールドを必須として扱う",
+      "protocol": "プロトコル",
+      "mutable": "可変プロパティ (var)",
+      "alwaysKeys": "CodingKeys を常に出力",
+      "types": "Date 型と URL 型を使用",
+      "hashable": "Hashable",
+      "pub": "public な型"
+    }
+  },
+  "json-to-rust": {
+    "name": "JSON から Rust 構造体",
+    "desc": "サンプル JSON から、serde の derive、Option フィールド、リネームを含む Rust 構造体を生成します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "rootName": "ルート名",
+      "invalidJson": "有効な JSON ではありません: {detail}",
+      "allRequired": "すべてのフィールドを必須として扱う",
+      "pub": "public フィールド",
+      "skipNone": "シリアライズ時に None をスキップ",
+      "renameAll": "可能な場合は rename_all を使用",
+      "chrono": "日付文字列に chrono を使用",
+      "i32": "小さい整数に i32 を使用"
+    }
+  },
+  "json-to-dart": {
+    "name": "JSON から Dart クラス",
+    "desc": "サンプル JSON から、fromJson と toJson、または json_serializable を使った Dart モデルクラスを生成します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "rootName": "ルート名",
+      "invalidJson": "有効な JSON ではありません: {detail}",
+      "allRequired": "すべてのフィールドを必須として扱う",
+      "style": "スタイル",
+      "styleManual": "手書きの fromJson",
+      "copyWith": "copyWith を追加",
+      "dates": "日付文字列に DateTime を使用",
+      "requiredNamed": "必須の名前付きパラメータ",
+      "toStringEq": "toString、==、hashCode を追加"
+    }
+  },
+  "json-to-php": {
+    "name": "JSON から PHP クラス",
+    "desc": "サンプル JSON から、コンストラクタプロモーションと fromArray ヘルパー付きの型付き PHP 8 クラスを生成します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "rootName": "ルート名",
+      "invalidJson": "有効な JSON ではありません: {detail}",
+      "allRequired": "すべてのフィールドを必須として扱う",
+      "namespace": "名前空間",
+      "propCase": "プロパティ名",
+      "keepKeys": "JSON のキーをそのまま使う",
+      "readonly": "読み取り専用プロパティ",
+      "final": "final クラス",
+      "fromArray": "fromArray を追加",
+      "jsonSerializable": "JsonSerializable を実装",
+      "strictTypes": "declare(strict_types=1)",
+      "dates": "日付文字列に DateTimeImmutable を使用"
+    }
+  },
+  "fetch-to-curl": {
+    "name": "Fetch から cURL",
+    "desc": "JavaScript の fetch() 呼び出しを、Bash、cmd.exe、PowerShell 用の curl コマンドに変換します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "inputLabel": "JavaScript",
+      "shell": "シェル",
+      "multiline": "オプションごとに改行",
+      "longFlags": "長いオプション名を使用",
+      "location": "リダイレクトに従う (-L)",
+      "compressed": "圧縮レスポンスを要求",
+      "silent": "サイレント (-sS)",
+      "noFetch": "fetch( の呼び出しが見つかりません。fetch(url, options) を呼び出すコードを貼り付けてください。",
+      "call": "呼び出し {n}",
+      "psNote": "PowerShell 独自の curl エイリアスが実行されないよう、curl.exe を使用します。Windows PowerShell 5.1 では、引数内の二重引用符が削除されることがあります。PowerShell 7.3 以降では、そのまま渡されます。",
+      "note_unresolved": "{detail} は実行時に計算されるため、プレースホルダーのままにしています。実行前に置き換えてください。",
+      "note_template": "テンプレート式 {detail} を解決できなかったため、そのまま残しています。",
+      "note_credentials": "credentials: \"{detail}\" はブラウザーの Cookie を送信します。-b のプレースホルダーを実際の Cookie に置き換えてください。",
+      "note_formFile": "フォームフィールド {detail} にはファイルが含まれています。@ のパスをディスク上のファイルに指定してください。",
+      "note_bodyUnknown": "本文 ({detail}) をコードから読み取れませんでした。コマンド内のデータを確認してください。",
+      "note_parse": "この呼び出しを読み取れませんでした: {detail}",
+      "note_spread": "{detail} はコード内にない値から展開されています。それらのヘッダーは手動で追加してください。",
+      "note_mode": "mode: \"no-cors\" はブラウザーでのみ有効です。curl では通常どおりリクエストが送信されます。"
+    }
+  },
+  "sql-to-jpa": {
+    "name": "SQL から JPA エンティティ",
+    "desc": "CREATE TABLE 文を、ID、カラム、リレーションを含む JPA エンティティクラスに変換します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "invalidSql": "SQL を読み取れませんでした: {detail}",
+      "noTables": "CREATE TABLE 文が見つかりません。CREATE TABLE 文を 1 つ以上貼り付けてください。",
+      "singular": "単数形の名前 (users を User に)",
+      "pkg": "パッケージ",
+      "ns": "Persistence API",
+      "dates": "日付型",
+      "relations": "外部キーをリレーションとしてマッピング"
+    }
+  },
+  "sql-to-prisma": {
+    "name": "SQL から Prisma スキーマ",
+    "desc": "CREATE TABLE 文を、モデル、リレーション、enum を含む Prisma スキーマに変換します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "invalidSql": "SQL を読み取れませんでした: {detail}",
+      "noTables": "CREATE TABLE 文が見つかりません。CREATE TABLE 文を 1 つ以上貼り付けてください。",
+      "singular": "単数形の名前 (users を User に)",
+      "provider": "データベース",
+      "camelFields": "camelCase のフィールド (@map 付き)",
+      "nativeTypes": "データベースネイティブ型 (@db)",
+      "relations": "リレーションを生成"
+    }
+  },
+  "sql-to-sqlalchemy": {
+    "name": "SQL から SQLAlchemy モデル",
+    "desc": "CREATE TABLE 文から、2.0 の型付きスタイルまたはクラシックスタイルの SQLAlchemy ORM モデルを生成します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "invalidSql": "SQL を読み取れませんでした: {detail}",
+      "noTables": "CREATE TABLE 文が見つかりません。CREATE TABLE 文を 1 つ以上貼り付けてください。",
+      "singular": "単数形の名前 (users を User に)",
+      "style": "スタイル",
+      "style20": "2.0 (Mapped)",
+      "style14": "クラシック (Column)",
+      "relationships": "relationship() を追加"
+    }
+  },
+  "sql-to-typescript": {
+    "name": "SQLからTypeScript型へ",
+    "desc": "CREATE TABLE文からTypeScriptのインターフェースを生成します。挿入用の型とenumのユニオン型にも対応しています。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "invalidSql": "SQLを読み取れませんでした: {detail}",
+      "noTables": "CREATE TABLE文が見つかりません。CREATE TABLE文を1つ以上貼り付けてください。",
+      "singular": "単数形の名前 (users → User)",
+      "style": "宣言",
+      "naming": "フィールド名",
+      "dates": "日付カラム",
+      "nullStyle": "NULL許容カラム",
+      "insertTypes": "挿入用の型を追加",
+      "exported": "型をエクスポート"
+    }
+  },
+  "sql-to-go-struct": {
+    "name": "SQLからGo構造体へ",
+    "desc": "CREATE TABLE文を、db・json・GORMタグ付きのGo構造体に変換します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "invalidSql": "SQLを読み取れませんでした: {detail}",
+      "noTables": "CREATE TABLE文が見つかりません。CREATE TABLE文を1つ以上貼り付けてください。",
+      "singular": "単数形の名前 (users → User)",
+      "pkg": "パッケージ",
+      "nulls": "NULL許容カラム",
+      "json": "jsonタグを追加",
+      "jsonCase": "JSONキーの表記",
+      "gorm": "GORMタグを追加"
+    }
+  },
+  "graphql-to-typescript": {
+    "name": "GraphQLからTypeScriptへ",
+    "desc": "GraphQLスキーマからTypeScriptの型を生成します。type、input、enum、union、フィールド引数に対応しています。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "loading": "GraphQLパーサーを読み込み中...",
+      "invalidSchema": "スキーマを解析できませんでした: {detail}",
+      "enums": "Enum",
+      "enumUnion": "文字列ユニオン",
+      "nullable": "NULL許容フィールド",
+      "scalars": "カスタムスカラー (Name=type)",
+      "optionalNullable": "NULL許容フィールドを省略可能にする (?)",
+      "args": "引数の型",
+      "typename": "__typenameを追加",
+      "readonly": "読み取り専用",
+      "exported": "型をエクスポート"
+    }
+  },
+  "typescript-to-javascript": {
+    "name": "TypeScriptからJavaScriptへ",
+    "desc": "TypeScriptの型を取り除き、TSやTSXをブラウザ上で素のJavaScriptにコンパイルします。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "loading": "コンパイラーを読み込み中...",
+      "jsxPreserve": "JSXを保持",
+      "jsxAutomatic": "Reactの自動ランタイム",
+      "jsxClassic": "React.createElement",
+      "modules": "モジュール",
+      "format": "出力を整形 (Prettier)",
+      "keepImports": "未使用のインポートを残す"
+    }
+  },
+  "css-to-tailwind": {
+    "name": "CSSからTailwindへ",
+    "desc": "CSSルールをTailwind CSSのユーティリティクラスに変換します。hover、メディアクエリなどのバリアントにも対応しています。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "output": "出力",
+      "classList": "クラス一覧",
+      "rootSize": "ルートのフォントサイズ",
+      "arbitrary": "完全一致がない場合は任意の値を使う",
+      "nearest": "最も近い色に合わせる",
+      "unmatched": "{n}件の宣言に対応するTailwindクラスがありませんでした:"
+    }
+  },
+  "tailwind-to-css": {
+    "name": "TailwindからCSSへ",
+    "desc": "Tailwindのユーティリティクラスを、生成される素のCSSに変換します。バリアントやブレークポイントにも対応しています。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "inputLabel": "TailwindクラスまたはHTML",
+      "mode": "出力",
+      "combined": "1つのルール",
+      "perClass": "クラスごとにルールを作成",
+      "selector": "セレクター",
+      "colors": "色",
+      "unknown": "{n}件のクラスが認識されませんでした:"
+    }
+  },
+  "css-to-js-object": {
+    "name": "CSSからJSオブジェクトへ",
+    "desc": "CSSをReactやCSS-in-JS向けのJavaScriptスタイルオブジェクトに変換します。逆方向の変換もできます。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "direction": "変換方向",
+      "cssToJs": "CSSからJSへ",
+      "jsToCss": "JSからCSSへ",
+      "jsObject": "JSオブジェクト",
+      "format": "形式",
+      "jsLiteral": "JSオブジェクト",
+      "quotes": "引用符",
+      "pxToNumber": "px値を数値で出力",
+      "nest": "疑似クラスをネストする (&:hover)",
+      "selector": "単一オブジェクト用のセレクター",
+      "addPx": "数値のみの値にpxを追加",
+      "notObject": "JavaScriptのオブジェクトリテラルを貼り付けてください。例: { color: \"red\", padding: 8 }"
+    }
+  },
+  "scss-to-css": {
+    "name": "SCSSからCSSへ",
+    "desc": "公式のDart Sassコンパイラーを使って、SCSSやインデント形式のSassをブラウザ上でCSSにコンパイルします。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "loading": "Sassコンパイラーを読み込み中 (初回のみ数MBのダウンロードがあります)...",
+      "noImports": "他のファイルのインポートはここでは解決できません。インポートするコードをエディターに貼り付けてください。",
+      "syntax": "構文",
+      "indented": "インデント形式 (.sass)",
+      "style": "出力",
+      "expanded": "展開",
+      "compressed": "圧縮",
+      "sourceMap": "インラインソースマップ"
+    }
+  },
+  "less-to-css": {
+    "name": "LESSからCSSへ",
+    "desc": "LESSスタイルシートをブラウザ上でCSSにコンパイルします。変数、ミックスイン、ガード、関数に対応しています。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "loading": "LESSコンパイラーを読み込み中...",
+      "noImports": "他のファイルのインポートはここでは解決できません。インポートするコードをエディターに貼り付けてください。",
+      "output": "出力",
+      "expanded": "展開",
+      "compressed": "圧縮",
+      "math": "計算",
+      "mathParens": "除算は括弧内のみ",
+      "mathAlways": "常に計算する",
+      "strictUnits": "厳密な単位"
+    }
+  },
+  "html-to-jsx": {
+    "name": "HTMLからJSXへ",
+    "desc": "HTMLをReact用の有効なJSXに変換します。className、styleオブジェクト、自己閉じタグなどに対応しています。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "empty": "変換する内容がありません。HTMLを貼り付けてください。",
+      "wrap": "出力",
+      "wrapComponent": "Reactコンポーネント",
+      "wrapNone": "JSXのみ",
+      "componentName": "コンポーネント名",
+      "indent": "インデント",
+      "spaces2": "スペース2つ",
+      "spaces4": "スペース4つ",
+      "tab": "タブ",
+      "quotes": "引用符",
+      "doubleQuotes": "ダブル",
+      "singleQuotes": "シングル",
+      "selfClose": "空の要素を自己閉じタグにする",
+      "comments": "コメントを残す",
+      "pxNum": "px値を数値で出力"
+    }
+  },
+  "svg-to-jsx": {
+    "name": "SVGからJSXへ",
+    "desc": "SVGマークアップを、キャメルケースの属性、props展開、currentColorに対応したReactコンポーネントに変換します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "componentName": "コンポーネント名",
+      "exportStyle": "エクスポート",
+      "spread": "propsを<svg>に展開",
+      "em": "サイズを1emにする (文字に合わせて拡大縮小)",
+      "currentColor": "currentColorを使う",
+      "clean": "エディターのメタデータを削除",
+      "preview": "プレビュー",
+      "noSvg": "<svg>要素が見つかりません。SVGマークアップを貼り付けてください。"
+    }
+  },
+  "svg-to-react-native": {
+    "name": "SVGからReact Nativeへ",
+    "desc": "SVGマークアップを、iOSとAndroidですぐ使えるreact-native-svgコンポーネントに変換します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "componentName": "コンポーネント名",
+      "exportStyle": "エクスポート",
+      "spread": "propsを<Svg>に展開",
+      "currentColor": "currentColorを使う",
+      "clean": "エディターのメタデータを削除",
+      "preview": "プレビュー",
+      "noSvg": "<svg>要素が見つかりません。SVGマークアップを貼り付けてください。",
+      "droppedTags": "react-native-svgが未対応のため削除しました: {tags}",
+      "droppedClass": "class属性を削除しました。React Nativeにはクラスの概念がありません。"
+    }
+  },
+  "openapi-to-typescript": {
+    "name": "OpenAPIからTypeScriptへ",
+    "desc": "OpenAPI 3またはSwagger 2の仕様から、TypeScriptの型と、必要に応じて型付きfetchクライアントを生成します。",
+    "t": {
+      "openFile": "ファイルを開く",
+      "example": "例",
+      "notes": "メモ",
+      "inputLabel": "OpenAPI (JSONまたはYAML)",
+      "invalidSpec": "仕様を読み取れませんでした: {detail}",
+      "notOpenApi": "OpenAPIまたはSwaggerのドキュメントではないようです (openapiまたはswaggerフィールドがありません)。",
+      "style": "オブジェクト型",
+      "enums": "Enum",
+      "enumUnion": "文字列ユニオン",
+      "dates": "日時フィールド",
+      "operations": "オペレーション型 (パラメーター、ボディ、レスポンス)",
+      "client": "型付きfetchクライアント",
+      "readonly": "読み取り専用"
+    }
+  }
+}

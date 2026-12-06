@@ -154,7 +154,7 @@ export default function BookOfMormonReadingPlan({ t }: ToolProps) {
         )}
         <Note icon={<Info size={15} />}>{t.note}</Note>
       </div>
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.restDays}>
           <div className="flex flex-wrap gap-1.5">
             {[0, 1, 2, 3, 4, 5, 6].map((wd) => {

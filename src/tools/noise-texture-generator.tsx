@@ -1,12 +1,12 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { NumberField } from "@/components/ui/NumberField";
-import { Slider } from "@/components/ui/Slider";
-import { Shuffle } from "@/components/icons";
-import { Check, CopyButton, DownloadButton, PaneHeader, Segmented, formatBytes, fmt, type ToolProps } from "./kit";
+// Noise texture generator on the design-kit editor (2026-12-06, design-adopt): tiled canvas, looks gallery rendered
+// by the generator itself, ChipGrid / ValueSlider / HexField, undo/redo, URL state, ExportPanel (W/H, PNG/WebP/JPG,
+// Copy image, Copy CSS data URI for small tiles).
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Redo, RotateCcw, Shuffle, Undo } from "@/components/icons";
+import { CanvasToolbar, Check, ChipGrid, EditorLayout, ExportPanel, HexField, InspectorHint, InspectorSection, PresetGallery, ToolbarButton, ToolbarDivider, formatBytes, fmt, useUndo, useUrlState, ValueSlider, type ToolProps } from "./kit";
 import { parseColor } from "./_design/color";
-import { CHECKER, ColorField, canvasBlob, useObjectUrl } from "./_design/ui";
+import { CHECKER, canvasBlob, useObjectUrl } from "./_design/ui";
 
 type Kind = "grain" | "smooth" | "clouds";
 
@@ -41,23 +41,90 @@ function valueNoise(w: number, h: number, cell: number, octaves: number, seed: n
   return out;
 }
 
+type S = { w: number; h: number; kind: Kind; scale: number; octaves: number; intensity: number; contrastV: number; mono: boolean; transparent: boolean; base: string; seed: number };
+const INIT: S = { w: 512, h: 512, kind: "grain", scale: 32, octaves: 4, intensity: 60, contrastV: 100, mono: true, transparent: false, base: "#808080", seed: 7 };
+const KINDS: Kind[] = ["grain", "smooth", "clouds"];
+const LOOKS: Partial<S>[] = [
+  { kind: "grain", intensity: 60, contrastV: 100, mono: true, transparent: false, base: "#808080" },
+  { kind: "grain", intensity: 35, contrastV: 100, mono: true, transparent: true },
+  { kind: "grain", intensity: 45, contrastV: 120, mono: false, transparent: false, base: "#1e293b" },
+  { kind: "smooth", scale: 4, intensity: 18, contrastV: 100, mono: true, transparent: false, base: "#f1ebe0" },
+  { kind: "smooth", scale: 32, intensity: 50, contrastV: 100, mono: true, transparent: false, base: "#808080" },
+  { kind: "clouds", scale: 64, octaves: 5, intensity: 45, contrastV: 120, mono: true, transparent: false, base: "#7c9cff" },
+  { kind: "clouds", scale: 8, octaves: 6, intensity: 35, contrastV: 140, mono: true, transparent: false, base: "#9ca3af" },
+  { kind: "clouds", scale: 16, octaves: 4, intensity: 70, contrastV: 250, mono: false, transparent: false, base: "#808080" },
+];
+
+/** One noise field (channel `ch`) for the settings. */
+function field(o: S, W: number, H: number, ch: number) {
+  if (o.kind === "grain") {
+    const f = new Float32Array(W * H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) f[y * W + x] = hash(x, y, o.seed * 31 + ch);
+    return f;
+  }
+  return valueNoise(W, H, o.kind === "smooth" ? o.scale : o.scale * 4, o.kind === "smooth" ? 1 : o.octaves, o.seed * 31 + ch * 101);
+}
+
+/** Fields to pixels (same maths as before the editor move). */
+function compose(o: S, fields: Float32Array[], W: number, H: number, img: ImageData) {
+  const d = img.data;
+  const bc = parseColor(o.base) ?? { r: 128, g: 128, b: 128, a: 1 };
+  const k = o.intensity / 100, ct = o.contrastV / 100;
+  for (let i = 0, p = 0; i < W * H; i++, p += 4) {
+    for (let ch = 0; ch < 3; ch++) {
+      const n = (fields[o.mono ? 0 : ch][i] - 0.5) * ct;
+      const v = o.transparent ? 0.5 + n : n;
+      if (o.transparent) d[p + ch] = v > 0.5 ? 255 : 0;
+      else d[p + ch] = Math.max(0, Math.min(255, [bc.r, bc.g, bc.b][ch] + n * 255 * k * 2));
+    }
+    if (o.transparent) {
+      const n = Math.abs(fields[0][i] - 0.5) * 2 * ct;
+      d[p + 3] = Math.max(0, Math.min(255, n * 255 * k));
+    } else d[p + 3] = 255;
+  }
+}
+
+/** Small synchronous render for gallery thumbnails (a real crop of the output at its true scale). */
+function thumb(o: S, side = 96) {
+  const cv = document.createElement("canvas");
+  cv.width = side;
+  cv.height = side;
+  const ctx = cv.getContext("2d")!;
+  const img = ctx.createImageData(side, side);
+  const fields = Array.from({ length: o.mono ? 1 : 3 }, (_, ch) => field(o, side, side, ch));
+  compose(o, fields, side, side, img);
+  ctx.putImageData(img, 0, 0);
+  return cv.toDataURL("image/png");
+}
+const hex6 = (v: string) => (/^[0-9a-f]{6}$/i.test(v) ? `#${v.toLowerCase()}` : null);
+
 export default function NoiseTextureGenerator({ t, c }: ToolProps) {
-  const [w, setW] = useState(512);
-  const [h, setH] = useState(512);
-  const [kind, setKind] = useState<Kind>("grain");
-  const [scale, setScale] = useState(32);
-  const [octaves, setOctaves] = useState(4);
-  const [intensity, setIntensity] = useState(60);
-  const [contrastV, setContrastV] = useState(100);
-  const [mono, setMono] = useState(true);
-  const [transparent, setTransparent] = useState(false);
-  const [base, setBase] = useState("#808080");
-  const [seed, setSeed] = useState(7);
+  const u = useUndo<S>(INIT);
+  const s = u.state;
+  const set = (p: Partial<S>, merge?: string) => u.set((x) => ({ ...x, ...p }), merge ? { merge } : undefined);
+  const quiet = (p: Partial<S>) => u.set((x) => ({ ...x, ...p }), { history: false });
+  const num = (k: keyof S, lo: number, hi: number) => ({ value: s[k] as number, default: INIT[k] as number, set: (v: number) => quiet({ [k]: Math.round(Math.min(hi, Math.max(lo, v))) } as Partial<S>) });
+  useUrlState({
+    k: { value: s.kind as string, default: INIT.kind as string, set: (v: string) => KINDS.includes(v as Kind) && quiet({ kind: v as Kind }) },
+    w: num("w", 8, 4096),
+    h: num("h", 8, 4096),
+    sc: num("scale", 2, 256),
+    oc: num("octaves", 1, 8),
+    i: num("intensity", 1, 100),
+    ct: num("contrastV", 10, 300),
+    mono: { value: s.mono, default: INIT.mono, set: (v: boolean) => quiet({ mono: v }) },
+    tr: { value: s.transparent, default: INIT.transparent, set: (v: boolean) => quiet({ transparent: v }) },
+    base: { value: s.base.slice(1), default: INIT.base.slice(1), set: (v: string) => hex6(v) && quiet({ base: hex6(v)! }) },
+    seed: num("seed", 0, 999999),
+  });
+
   const [blob, setBlob] = useState<Blob | null>(null);
   const [busy, setBusy] = useState(false);
   const [dataUrl, setDataUrl] = useState("");
   const url = useObjectUrl(blob);
   const gen = useRef(0);
+  const last = useRef<HTMLCanvasElement | null>(null);
+  const { w, h } = s;
 
   useEffect(() => {
     const id = ++gen.current;
@@ -69,101 +136,99 @@ export default function NoiseTextureGenerator({ t, c }: ToolProps) {
       cv.height = H;
       const ctx = cv.getContext("2d")!;
       const img = ctx.createImageData(W, H);
-      const d = img.data;
-      const bc = parseColor(base) ?? { r: 128, g: 128, b: 128, a: 1 };
-      const k = intensity / 100, ct = contrastV / 100;
-      const chan = mono ? 1 : 3;
       const fields: Float32Array[] = [];
-      for (let ch = 0; ch < chan; ch++) {
-        if (kind === "grain") {
-          const f = new Float32Array(W * H);
-          for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) f[y * W + x] = hash(x, y, seed * 31 + ch);
-          fields.push(f);
-        } else fields.push(valueNoise(W, H, kind === "smooth" ? scale : scale * 4, kind === "smooth" ? 1 : octaves, seed * 31 + ch * 101));
+      for (let ch = 0; ch < (s.mono ? 1 : 3); ch++) {
+        fields.push(field(s, W, H, ch));
         await new Promise((r) => setTimeout(r, 0));
         if (id !== gen.current) return;
       }
-      for (let i = 0, p = 0; i < W * H; i++, p += 4) {
-        for (let ch = 0; ch < 3; ch++) {
-          const n = (fields[mono ? 0 : ch][i] - 0.5) * ct;
-          const v = transparent ? 0.5 + n : n;
-          if (transparent) d[p + ch] = v > 0.5 ? 255 : 0;
-          else d[p + ch] = Math.max(0, Math.min(255, [bc.r, bc.g, bc.b][ch] + n * 255 * k * 2));
-        }
-        if (transparent) {
-          const n = Math.abs(fields[0][i] - 0.5) * 2 * ct;
-          d[p + 3] = Math.max(0, Math.min(255, n * 255 * k));
-        } else d[p + 3] = 255;
-      }
+      compose(s, fields, W, H, img);
       ctx.putImageData(img, 0, 0);
       const b = await canvasBlob(cv);
       if (id !== gen.current) return;
+      last.current = cv;
       setBlob(b);
       setDataUrl(W * H <= 256 * 256 ? cv.toDataURL("image/png") : "");
       setBusy(false);
     }, 150);
     return () => clearTimeout(timer);
-  }, [w, h, kind, scale, octaves, intensity, contrastV, mono, transparent, base, seed]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [w, h, s.kind, s.scale, s.octaves, s.intensity, s.contrastV, s.mono, s.transparent, s.base, s.seed]);
 
   const css = dataUrl ? `background-image: url("${dataUrl}");\nbackground-repeat: repeat;` : "";
+  const look = LOOKS.findIndex((l) => (Object.keys(l) as (keyof S)[]).every((k) => l[k] === s[k]));
+  const thumbs = useMemo(() => (typeof document === "undefined" ? [] : LOOKS.map((l) => thumb({ ...INIT, ...l, seed: s.seed }))), [s.seed]);
+  const reseed = () => set({ seed: Math.floor(Math.random() * 100000) });
+  const raster = (fw: number, fh: number) => {
+    const cv = document.createElement("canvas");
+    cv.width = fw;
+    cv.height = fh;
+    const ctx = cv.getContext("2d")!;
+    if (last.current) ctx.drawImage(last.current, 0, 0, fw, fh);
+    return cv;
+  };
 
-  return (
-    <div className="space-y-4">
-      <div className="panel flex flex-wrap items-end gap-4">
-        <div>
-          <span className="label">{t.type}</span>
-          <Segmented<Kind> label={t.type} value={kind} onChange={setKind} options={[{ value: "grain", label: t.grain }, { value: "smooth", label: t.smooth }, { value: "clouds", label: t.clouds }]} />
-        </div>
-        <NumberField className="w-36" label={t.width} value={w} min={8} max={4096} suffix="px" onChange={(v) => setW(v ?? 8)} />
-        <NumberField className="w-36" label={t.height} value={h} min={8} max={4096} suffix="px" onChange={(v) => setH(v ?? 8)} />
-        <Button type="button" variant="secondary" className="gap-1.5" onClick={() => setSeed(Math.floor(Math.random() * 100000))}>
-          <Shuffle size={15} aria-hidden="true" />
-          {t.randomize}
-        </Button>
-      </div>
-      <div className="panel flex flex-wrap items-end gap-4">
-        <div className="min-w-44 flex-1">
-          <Slider label={t.intensity} value={intensity} onChange={setIntensity} min={1} max={100} showValue formatValue={(v) => `${v}%`} thumbLabel={t.intensity} />
-        </div>
-        <div className="min-w-44 flex-1">
-          <Slider label={t.contrast} value={contrastV} onChange={setContrastV} min={10} max={300} showValue formatValue={(v) => `${v}%`} thumbLabel={t.contrast} />
-        </div>
-        {kind !== "grain" && (
-          <div className="min-w-44 flex-1">
-            <Slider label={t.scale} value={scale} onChange={setScale} min={2} max={256} showValue formatValue={(v) => `${v}px`} thumbLabel={t.scale} />
-          </div>
-        )}
-        {kind === "clouds" && (
-          <div className="min-w-44 flex-1">
-            <Slider label={t.detail} value={octaves} onChange={setOctaves} min={1} max={8} showValue thumbLabel={t.detail} />
-          </div>
-        )}
-      </div>
-      <div className="panel flex flex-wrap items-end gap-4">
-        <Check label={t.mono} v={mono} set={setMono} />
-        <Check label={t.transparent} v={transparent} set={setTransparent} />
-        {!transparent && <ColorField className="w-52" label={t.base} value={base} onChange={setBase} />}
-      </div>
-      <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
-        <div className="overflow-hidden rounded-2xl border border-border" style={CHECKER}>
-          {url && <div className="h-80 w-full sm:h-[420px]" style={{ backgroundImage: `url(${url})`, backgroundRepeat: "repeat" }} role="img" aria-label={t.preview} />}
-        </div>
-        <div className="panel space-y-3">
-          <p className="text-sm text-text-secondary">{busy ? c.processing : blob ? fmt(t.info, { w, h, size: formatBytes(blob.size) }) : ""}</p>
-          <DownloadButton size="md" variant="primary" data={blob} filename={`noise-${kind}-${w}x${h}.png`} c={c} label={t.downloadPng} />
-          <p className="text-xs text-text-tertiary">{t.tileable}</p>
-          {css ? (
-            <div>
-              <PaneHeader label="CSS">
-                <CopyButton text={css} c={c} />
-              </PaneHeader>
-              <p className="text-xs text-text-tertiary">{t.cssHint}</p>
-            </div>
-          ) : (
-            <p className="text-xs text-text-tertiary">{t.cssTooBig}</p>
-          )}
-        </div>
-      </div>
+  const canvas = (
+    <div className="h-full w-full overflow-hidden rounded-xl shadow-card ring-1 ring-black/5" style={CHECKER}>
+      {url && <div className="h-full w-full" style={{ backgroundImage: `url(${url})`, backgroundRepeat: "repeat" }} role="img" aria-label={t.preview} />}
     </div>
   );
+  const toolbar = (
+    <CanvasToolbar label={t.randomize}>
+      <ToolbarButton label={t.randomize} onClick={reseed}>
+        <Shuffle />
+      </ToolbarButton>
+      <ToolbarDivider />
+      <ToolbarButton label={c.undo ?? "Undo"} shortcut="mod+Z" disabled={!u.canUndo} onClick={u.undo}>
+        <Undo />
+      </ToolbarButton>
+      <ToolbarButton label={c.redo ?? "Redo"} shortcut="mod+Shift+Z" disabled={!u.canRedo} onClick={u.redo}>
+        <Redo />
+      </ToolbarButton>
+      <ToolbarDivider />
+      <ToolbarButton label={c.reset ?? "Reset"} onClick={() => set(INIT)}>
+        <RotateCcw />
+      </ToolbarButton>
+    </CanvasToolbar>
+  );
+
+  const inspector = (
+    <>
+      <InspectorSection label={c.presets ?? "Presets"}>
+        <PresetGallery label={c.presets ?? "Presets"} value={look >= 0 ? String(look) : null} onPick={(i) => set(LOOKS[Number(i)])} items={LOOKS.map((l, i) => ({ value: String(i), label: `${t[l.kind ?? "grain"]}${l.transparent ? ` · ${t.transparent}` : l.base ? ` · ${l.base}` : ""}`, src: thumbs[i] }))} />
+      </InspectorSection>
+      <InspectorSection label={t.type} action={{ label: t.randomize, onClick: reseed }}>
+        <ChipGrid label={t.type} value={s.kind} onChange={(v) => set({ kind: v })} options={KINDS.map((k) => ({ value: k, label: t[k] }))} />
+        <ValueSlider label={t.intensity} value={s.intensity} onChange={(v) => set({ intensity: v }, "i")} onChangeEnd={u.commit} min={1} max={100} unit="%" defaultValue={INIT.intensity} />
+        <ValueSlider label={t.contrast} value={s.contrastV} onChange={(v) => set({ contrastV: v }, "ct")} onChangeEnd={u.commit} min={10} max={300} unit="%" defaultValue={INIT.contrastV} />
+        {s.kind !== "grain" && <ValueSlider label={t.scale} value={s.scale} onChange={(v) => set({ scale: v }, "sc")} onChangeEnd={u.commit} min={2} max={256} unit="px" defaultValue={INIT.scale} />}
+        {s.kind === "clouds" && <ValueSlider label={t.detail} value={s.octaves} onChange={(v) => set({ octaves: v }, "oc")} onChangeEnd={u.commit} min={1} max={8} defaultValue={INIT.octaves} />}
+      </InspectorSection>
+      <InspectorSection label={t.base}>
+        <div className="flex flex-col items-start gap-2">
+          <Check label={t.mono} v={s.mono} set={(v) => set({ mono: v })} />
+          <Check label={t.transparent} v={s.transparent} set={(v) => set({ transparent: v })} />
+        </div>
+        {!s.transparent && <HexField label={t.base} value={s.base} onChange={(v) => set({ base: v }, "base")} eyedropperLabel={c.pickScreenColor} />}
+      </InspectorSection>
+      <InspectorSection label={c.export ?? "Export"}>
+        <ExportPanel
+          c={c}
+          name={`noise-${s.kind}`}
+          size={[w, h]}
+          onSizeChange={([nw, nh]) => set({ w: Math.min(4096, Math.max(8, nw)), h: Math.min(4096, Math.max(8, nh)) })}
+          scales={[1]}
+          formats={["png", "webp", "jpg"]}
+          raster={raster}
+          jpgBackground={s.base}
+          code={css ? [{ id: "css", label: "CSS", code: css }] : undefined}
+        />
+        <InspectorHint>{busy ? c.processing : blob ? fmt(t.info, { w, h, size: formatBytes(blob.size) }) : ""}</InspectorHint>
+        <InspectorHint>{t.tileable}</InspectorHint>
+        <InspectorHint>{css ? t.cssHint : t.cssTooBig}</InspectorHint>
+      </InspectorSection>
+    </>
+  );
+
+  return <EditorLayout canvas={canvas} inspector={inspector} toolbar={toolbar} inspectorLabel={c.settings} />;
 }

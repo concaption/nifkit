@@ -87,8 +87,18 @@
       "scaleHint_bd": "A+ = od 80%, D = 40%",
       "scaleHint_bdssc": "A+ = 80%, z zasadą 4. przedmiotu",
       "scaleHint_ng": "A = 70%, B = 60%, C = 50%",
-      "scaleHint_ph": "1.00 = od 97%, 3.00 = zaliczenie"
-    }
+      "scaleHint_ph": "1.00 = od 97%, 3.00 = zaliczenie",
+      "scaleNow": "Skala: {scale}.",
+      "changeScale": "Zmień",
+      "tryExample": "Wypróbuj przykład",
+      "exampleCourses": "Matematyka,Angielski,Biologia,Historia,Plastyka"
+    },
+    "howto": [
+      "Wybierz skalę ocen, np. amerykańską 4.0, indyjską 10-punktową lub pakistańską HEC.",
+      "Dodaj swoje przedmioty wraz z punktami ECTS i ocenami albo wpisz wyniki w procentach. Dodaj semestr dla każdego okresu.",
+      "Sprawdź swoją średnią GPA za każdy semestr oraz ogólną średnią CGPA. Dodaj poprzednią średnią CGPA, aby uwzględnić wcześniejsze semestry.",
+      "Skorzystaj z planera, aby zobaczyć, jaką średnią GPA musisz uzyskać w kolejnym semestrze, by osiągnąć wybrany cel."
+    ]
   },
   "graphing-calculator": {
     "name": "Kalkulator graficzny",
@@ -179,6 +189,12 @@
       "inputGroup": "Wprowadzanie",
       "keypadToggle": "Pokaż klawisze matematyczne",
       "privacy": "Wszystko jest rysowane w Twojej przeglądarce. Nic nie jest wysyłane."
-    }
+    },
+    "howto": [
+      "Wpisz równanie, np. y = x^2, w pierwszym wierszu lub otwórz Przykłady, aby wybrać gotowe wykresy.",
+      "Dodaj kolejne wiersze, aby narysować więcej krzywych. Każda dodatkowa litera, np. a w y = a x, staje się suwakiem, który możesz przeciągać lub odtwarzać.",
+      "Przeciągnij, aby przesunąć wykres, a przewiń lub ściągnij palce, aby przybliżyć. Dotknij krzywej, aby zobaczyć miejsca zerowe, maksima i punkty przecięcia krzywych.",
+      "Otwórz tabelę wartości, wyeksportuj wykres jako PNG lub skopiuj link do udostępnienia."
+    ]
   }
 }

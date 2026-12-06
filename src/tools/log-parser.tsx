@@ -69,7 +69,7 @@ export default function LogParser({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
-      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".log,.txt,.json,.jsonl,.ndjson,.out,.gz,text/plain" placeholder={t.placeholder} sample={APP_LOG} sampleLabel={t.sample} />
+      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".log,.txt,.json,.jsonl,.ndjson,.out,.gz,text/plain" placeholder={t.placeholder} sample={APP_LOG} />
       <Controls>
         <Select
           label={t.format}

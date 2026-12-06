@@ -179,7 +179,7 @@ export default function UposathaCalendar({ t }: ToolProps) {
         <Note icon={<Moon size={15} />}>{t[`note_${tr}`]}</Note>
       </div>
 
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.tradition}>
           <Select
             label={t.tradition}

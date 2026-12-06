@@ -19,8 +19,35 @@
       "margin": "Zona de silencio (módulos)",
       "previewAlt": "Vista previa del código QR",
       "copyImage": "Copiar imagen",
-      "lowContrast": "Contraste bajo: algunos lectores podrían no leer este código. Usa un color oscuro sobre un fondo claro."
-    }
+      "lowContrast": "Contraste bajo: algunos lectores podrían no leer este código. Usa un color oscuro sobre un fondo claro.",
+      "fix_https": "Los móviles solo abren enlaces que empiecen por https://.",
+      "fix_mailto": "Conviértelo en un enlace de correo:",
+      "fix_tel": "Conviértelo en un enlace de llamada:",
+      "otherKinds": "¿Necesitas otro tipo de código?",
+      "kindWifi": "Red Wi-Fi",
+      "kindContact": "Tarjeta de contacto",
+      "kindEvent": "Evento de calendario",
+      "transparent": "Transparente",
+      "logo": "Logo",
+      "addLogo": "Añadir logo",
+      "changeLogo": "Cambiar logo",
+      "removeLogo": "Quitar",
+      "logoHint": "Se coloca en el centro sobre una pequeña base. La corrección de errores cambia a H para que el código se siga escaneando; pruébalo con tu móvil.",
+      "pScreen": "Pantalla o chat",
+      "pScreenHint": "512 px con corrección de errores estándar, para compartir en pantallas.",
+      "pCard": "Tarjeta de visita",
+      "pCardHint": "1024 px con corrección de errores extra para códigos impresos pequeños.",
+      "pPrint": "Folleto o cartel",
+      "pPrintHint": "2048 px con una zona de silencio más amplia para escanear a distancia.",
+      "pOutdoor": "Letreros y pegatinas",
+      "pOutdoorHint": "2048 px con la corrección de errores más fuerte; se escanea incluso si está rayado."
+    },
+    "howto": [
+      "Escribe o pega un enlace o cualquier texto. Para Wi-Fi, una tarjeta de contacto o un evento, elige ese tipo de código.",
+      "Define el tamaño, los colores, la zona de silencio y la corrección de errores. Si quieres, añade un logo en el centro.",
+      "Revisa la vista previa en vivo. Aparece una advertencia si el contraste de los colores es demasiado bajo para escanear.",
+      "Descarga el código como PNG o SVG, o copia la imagen."
+    ]
   },
   "unit-converter": {
     "name": "Conversor de unidades",
@@ -134,8 +161,24 @@
       "u_yr": "Año (365,25 días)",
       "u_dec": "Década",
       "u_cent": "Siglo",
-      "u_mps": "Metros por segundo"
-    }
+      "u_mps": "Metros por segundo",
+      "u_nibble": "Nibble",
+      "u_Tbit": "Terabit",
+      "u_Pbit": "Petabit",
+      "u_Kibit": "Kibibit",
+      "u_Mibit": "Mebibit",
+      "u_Gibit": "Gibibit",
+      "u_Tibit": "Tebibit",
+      "u_Pibit": "Pebibit",
+      "u_fortnight": "Quincena",
+      "commonValues": "{from} a {to}: valores comunes"
+    },
+    "howto": [
+      "Elige el tipo de unidad: longitud, peso, temperatura, área, volumen, velocidad, datos o tiempo.",
+      "Escribe el valor y elige la unidad que tienes y la que quieres. Intercambiar las invierte.",
+      "Lee el resultado y el mismo valor en el resto de unidades de ese tipo.",
+      "Copia cualquier valor con un clic."
+    ]
   },
   "percentage-calculator": {
     "name": "Calculadora de porcentajes",
@@ -143,8 +186,17 @@
     "t": {
       "q1": "¿Cuánto es el|% de|?",
       "q2": "¿|es qué % de|?",
-      "q3": "De|a|hay una variación del"
-    }
+      "q3": "De|a|hay una variación del",
+      "q4": "|es el|% de qué número?",
+      "q5": "Aumentar|en un|% (por ejemplo impuestos o una subida de sueldo)",
+      "q6": "Disminuir|en un|% (por ejemplo un descuento)"
+    },
+    "howto": [
+      "Busca la pregunta que quieres responder, como ¿Cuánto es el 15 % de 200?",
+      "Escribe tus números en los espacios de esa frase.",
+      "Lee el resultado mientras escribes. Cada línea funciona por separado.",
+      "Usa las líneas de aumento y disminución para impuestos, subidas de sueldo y descuentos."
+    ]
   },
   "scientific-calculator": {
     "name": "Calculadora científica",
@@ -183,7 +235,13 @@
       "cube": "Cubo",
       "nthRoot": "Raíz: root(x, n)",
       "absolute": "Valor absoluto"
-    }
+    },
+    "howto": [
+      "Escribe una expresión con el teclado desde cualquier parte de la página, o usa las teclas en pantalla.",
+      "Elige grados o radianes para la trigonometría y usa la tecla de segunda función para las funciones inversas e hiperbólicas.",
+      "Pulsa Igual o Intro para ver el resultado.",
+      "Haz clic en una línea del historial para volver a usarla. Las teclas de memoria guardan un valor entre cálculos."
+    ]
   },
   "loan-calculator": {
     "name": "Calculadora de préstamos",
@@ -216,8 +274,33 @@
       "year": "Año",
       "date": "Fecha",
       "paymentCol": "Pago",
-      "enterValues": "Introduce un importe, una tasa y un plazo (hasta 100 años)."
-    }
+      "enterValues": "Introduce un importe, una tasa y un plazo (hasta 100 años).",
+      "solveFor": "Calcular",
+      "solvePay": "Mi cuota",
+      "solveAmount": "Cuánto puedo pedir prestado",
+      "budget": "Cuota que puedo pagar",
+      "budgetHint": "Por periodo, antes de cualquier pago extra.",
+      "termMonths": "Plazo (meses)",
+      "termUnit": "Unidad del plazo",
+      "unitYears": "Años",
+      "unitMonths": "Meses",
+      "canBorrow": "Puedes pedir prestado",
+      "canBorrowSub": "Con una cuota de {pay} por periodo a esta tasa y plazo.",
+      "pCar": "Préstamo de coche",
+      "pCarHint": "30 000 $ a 5 años con un 7 % aproximado.",
+      "pPersonal": "Préstamo personal",
+      "pPersonalHint": "10 000 $ a 3 años con un 12 % aproximado.",
+      "pStudent": "Préstamo estudiantil",
+      "pStudentHint": "30 000 $ a 10 años con un 6 % aproximado.",
+      "pHome": "Préstamo hipotecario",
+      "pHomeHint": "250 000 $ a 30 años con un 6,5 % aproximado."
+    },
+    "howto": [
+      "Introduce el importe del préstamo, la tasa de interés anual y el plazo en años o meses.",
+      "Elige la frecuencia de pago y la fecha del primer pago.",
+      "Lee la cuota, el interés total, el total pagado y la fecha de liquidación. Cambia a Cuánto puedo pedir prestado para calcular a partir de una cuota.",
+      "Añade un pago extra para ver el interés ahorrado y abre la tabla de amortización por año o por pago."
+    ]
   },
   "compound-interest": {
     "name": "Calculadora de interés compuesto",
@@ -247,8 +330,30 @@
       "year": "Año",
       "byYear": "Crecimiento por año",
       "balance": "Saldo",
-      "enterValues": "Introduce un importe, una tasa y un número de años (hasta 200)."
-    }
+      "enterValues": "Introduce un importe, una tasa y un número de años (hasta 200).",
+      "realLine": "{v} en dinero de hoy tras la inflación",
+      "stepUp": "Aumentar el depósito cada año",
+      "stepUpHint": "Por ejemplo, un 3 % si aportas más cuando te suben el sueldo.",
+      "inflation": "Inflación",
+      "inflationHint": "Muestra cuánto vale el resultado en dinero de hoy.",
+      "doubling": "Tiempo para duplicar",
+      "doublingHint": "Solo el importe inicial, a esta tasa",
+      "yearsN": "{n} años",
+      "pSavings": "Cuenta de ahorros",
+      "pSavingsHint": "Ahorro de alto rendimiento al 4,5 % aproximado, capitalizado a diario, 200 $ al mes durante 5 años.",
+      "pCd": "Depósito a plazo de 1 año",
+      "pCdHint": "Un certificado de depósito al 4 % aproximado, capitalizado mensualmente, sin depósitos adicionales.",
+      "pIndex": "Fondo indexado",
+      "pIndexHint": "Alrededor de un 7 % anual, una suposición habitual a largo plazo en la bolsa, 500 $ al mes durante 20 años.",
+      "pRetire": "Jubilación",
+      "pRetireHint": "30 años de 500 $ al mes, con un aumento del 3 % anual, mostrado en dinero de hoy con una inflación del 2,5 %."
+    },
+    "howto": [
+      "Introduce el importe inicial, la tasa de interés anual y el número de años.",
+      "Elige con qué frecuencia se capitaliza el interés y añade un depósito periódico con su frecuencia y momento.",
+      "Lee el valor futuro, el total de depósitos, el interés total y la tasa anual efectiva.",
+      "Añade un aumento anual del depósito o la inflación y consulta la tabla de crecimiento por año."
+    ]
   },
   "age-calculator": {
     "name": "Calculadora de edad",
@@ -267,7 +372,13 @@
       "totalHours": "Horas",
       "today": "Hoy",
       "turning": "Cumple {n} un {day}"
-    }
+    },
+    "howto": [
+      "Elige la fecha de nacimiento.",
+      "Deja hoy como fecha hasta la que medir, o elige otra fecha.",
+      "Lee la edad exacta en años, meses y días, además de los totales en meses, semanas, días y horas.",
+      "Mira el día de la semana en que naciste y cuántos días faltan para tu próximo cumpleaños."
+    ]
   },
   "date-difference": {
     "name": "Diferencia entre fechas",
@@ -286,7 +397,13 @@
       "workdaysHint": "De lunes a viernes, sin excluir festivos",
       "weekendDays": "Días de fin de semana",
       "minutes": "Minutos"
-    }
+    },
+    "howto": [
+      "Elige la fecha de inicio y la fecha de fin.",
+      "Elige si quieres contar también la fecha de fin.",
+      "Lee la diferencia en años, meses y días, además del total de días, semanas, horas y minutos.",
+      "Consulta los días laborables y los fines de semana entre las fechas. Los festivos no se descuentan."
+    ]
   },
   "timezone-converter": {
     "name": "Conversor de zonas horarias",
@@ -306,7 +423,13 @@
       "addZone": "Añadir una zona horaria",
       "addZonePlaceholder": "Buscar ciudades y zonas",
       "dstGap": "Esa hora no existe en esta zona (los relojes se adelantan por el horario de verano), así que se usa la hora válida más cercana."
-    }
+    },
+    "howto": [
+      "Elige la zona horaria desde la que conviertes.",
+      "Elige la fecha y la hora, o pulsa Ahora.",
+      "Añade las zonas horarias que quieras comparar.",
+      "Lee el mismo momento en cada zona, marcado como horario laboral, fuera del horario laboral o noche. El horario de verano se tiene en cuenta automáticamente."
+    ]
   },
   "length-converter": {
     "name": "Conversor de longitud",
@@ -330,8 +453,16 @@
       "u_mi": "Milla",
       "u_nmi": "Milla náutica",
       "u_au": "Unidad astronómica",
-      "u_ly": "Año luz"
-    }
+      "u_ly": "Año luz",
+      "commonValues": "{from} a {to}: valores comunes",
+      "ftInHint": "Consejo: escribe una altura como 5'9\" o 5 ft 9 in para convertir pies y pulgadas de una vez."
+    },
+    "howto": [
+      "Escribe la longitud que quieres convertir. Para alturas puedes escribir 5'9\" o 5 ft 9 in.",
+      "Elige la unidad que tienes y la que quieres, por ejemplo de centímetros a pulgadas. Intercambiar las invierte.",
+      "Lee el resultado y la misma longitud en el resto de unidades de abajo.",
+      "Copia cualquier valor con un clic. El enlace de la página conserva tus números."
+    ]
   },
   "weight-converter": {
     "name": "Conversor de peso",
@@ -354,8 +485,15 @@
       "u_lb": "Libra",
       "u_st": "Stone",
       "u_tonUS": "Tonelada corta (EE. UU.)",
-      "u_tonUK": "Tonelada larga (Reino Unido)"
-    }
+      "u_tonUK": "Tonelada larga (Reino Unido)",
+      "commonValues": "{from} a {to}: valores comunes"
+    },
+    "howto": [
+      "Escribe el peso que quieres convertir.",
+      "Elige la unidad que tienes y la que quieres, por ejemplo de kilogramos a libras. Intercambiar las invierte.",
+      "Lee el resultado y el mismo peso en el resto de unidades de abajo.",
+      "Copia cualquier valor con un clic. El enlace de la página conserva tus números."
+    ]
   },
   "temperature-converter": {
     "name": "Conversor de temperatura",
@@ -371,8 +509,15 @@
       "u_C": "Celsius",
       "u_F": "Fahrenheit",
       "u_K": "Kelvin",
-      "u_R": "Rankine"
-    }
+      "u_R": "Rankine",
+      "commonValues": "{from} a {to}: valores comunes"
+    },
+    "howto": [
+      "Escribe la temperatura que quieres convertir.",
+      "Elige la escala que tienes y la que quieres, por ejemplo de Celsius a Fahrenheit. Intercambiar las invierte.",
+      "Lee el resultado y la misma temperatura también en Kelvin y Rankine.",
+      "Consulta la fórmula bajo el resultado y copia cualquier valor con un clic."
+    ]
   },
   "emi-calculator": {
     "name": "Calculadora de EMI",
@@ -399,7 +544,15 @@
       "balance": "Saldo",
       "schedule": "Calendario de pagos",
       "month": "Mes",
-      "enterValues": "Introduce un importe, una tasa y un plazo (hasta 1.200 meses)."
+      "enterValues": "Introduce un importe, una tasa y un plazo (hasta 1.200 meses).",
+      "pHome": "Préstamo hipotecario",
+      "pHomeHint": "50 lakh a 20 años con un 8,5 % aproximado.",
+      "pCar": "Préstamo de coche",
+      "pCarHint": "8 lakh a 5 años con un 9 % aproximado.",
+      "pPersonal": "Préstamo personal",
+      "pPersonalHint": "5 lakh a 3 años con un 11 % aproximado.",
+      "pEducation": "Préstamo educativo",
+      "pEducationHint": "10 lakh a 7 años con un 10 % aproximado."
     }
   },
   "discount-calculator": {
@@ -448,7 +601,13 @@
       "actualTip": "Propina real tras redondear",
       "compare": "Comparar porcentajes de propina",
       "enterValues": "Introduce el importe de la cuenta."
-    }
+    },
+    "howto": [
+      "Introduce el importe de la cuenta y el número de personas.",
+      "Elige un porcentaje de propina o escribe uno personalizado. Añade el impuesto si quieres calcular la propina sobre el importe sin impuestos.",
+      "Lee la propina, el total y lo que paga cada persona.",
+      "Activa Redondear cada parte hacia arriba para pagar fácil en efectivo, y compara las propinas habituales en la tabla."
+    ]
   },
   "percentage-change": {
     "name": "Calculadora de variación porcentual",
@@ -511,7 +670,15 @@
       "q1": "Primer cuartil",
       "q3": "Tercer cuartil",
       "sorted": "Ordenados",
-      "enterValues": "Introduce algunos números."
+      "enterValues": "Introduce algunos números.",
+      "steps": "Pasos",
+      "stepMean": "Media: suma los valores y divide entre la cantidad de valores.",
+      "stepSort": "Ordena los valores de menor a mayor.",
+      "stepMedianOdd": "Mediana: con una cantidad impar, es el valor central (posición {pos}).",
+      "stepMedianEven": "Mediana: con una cantidad par, se promedian los dos valores centrales (posiciones {a} y {b}).",
+      "stepMode": "Moda: el valor o los valores que aparecen con más frecuencia ({n} veces).",
+      "stepNoMode": "Moda: todos los valores aparecen con la misma frecuencia, así que no hay moda.",
+      "stepRange": "Rango: valor mayor menos valor menor."
     }
   },
   "time-calculator": {
@@ -553,8 +720,23 @@
       "separator": "Separador",
       "sepComma": "Coma",
       "sepSpace": "Espacio",
-      "sepLine": "Salto de línea"
-    }
+      "sepLine": "Salto de línea",
+      "presets": "Rangos rápidos",
+      "previous": "Anteriores",
+      "spaceHint": "Pulsa Espacio para sacar otros. El enlace de la página conserva tu rango.",
+      "pDice": "Dado",
+      "pDiceHint": "Una tirada de un dado de seis caras.",
+      "pLottery": "Lotería 6/49",
+      "pLotteryHint": "Seis números distintos del 1 al 49, ordenados.",
+      "pPin": "PIN de 4 dígitos",
+      "pPinHint": "Cuatro dígitos aleatorios para un código o PIN."
+    },
+    "howto": [
+      "Define el número más bajo y el más alto, o toca un rango rápido como de 1 a 100.",
+      "Elige cuántos números necesitas y activa Sin repetir, Ordenados o decimales si los quieres.",
+      "Pulsa Generar, o la barra espaciadora para sacar otros.",
+      "Copia los números con el separador que elegiste. El enlace de la página conserva tu rango."
+    ]
   },
   "speed-converter": {
     "name": "Conversor de velocidad",
@@ -571,7 +753,8 @@
       "u_fts": "Pies por segundo",
       "u_mach": "Velocidad del sonido (20 °C)",
       "u_c": "Velocidad de la luz",
-      "u_mps": "Metros por segundo"
+      "u_mps": "Metros por segundo",
+      "commonValues": "{from} a {to}: valores comunes"
     }
   },
   "area-converter": {
@@ -593,7 +776,8 @@
       "u_ft2": "Pie cuadrado",
       "u_yd2": "Yarda cuadrada",
       "u_ac": "Acre",
-      "u_mi2": "Milla cuadrada"
+      "u_mi2": "Milla cuadrada",
+      "commonValues": "{from} a {to}: valores comunes"
     }
   },
   "volume-converter": {
@@ -621,7 +805,8 @@
       "u_galUS": "Galón (EE. UU.)",
       "u_flozUK": "Onza líquida (Reino Unido)",
       "u_ptUK": "Pinta (Reino Unido)",
-      "u_galUK": "Galón (Reino Unido)"
+      "u_galUK": "Galón (Reino Unido)",
+      "commonValues": "{from} a {to}: valores comunes"
     }
   },
   "bytes-converter": {
@@ -647,7 +832,16 @@
       "u_MiB": "Mebibyte",
       "u_GiB": "Gibibyte",
       "u_TiB": "Tebibyte",
-      "u_PiB": "Pebibyte"
+      "u_PiB": "Pebibyte",
+      "u_nibble": "Nibble",
+      "u_Tbit": "Terabit",
+      "u_Pbit": "Petabit",
+      "u_Kibit": "Kibibit",
+      "u_Mibit": "Mebibit",
+      "u_Gibit": "Gibibit",
+      "u_Tibit": "Tebibit",
+      "u_Pibit": "Pebibit",
+      "commonValues": "{from} a {to}: valores comunes"
     }
   },
   "sip-calculator": {
@@ -918,7 +1112,15 @@
       "reduced": "Divididos entre el MCD",
       "reducedHint": "Razón más simple",
       "steps": "Algoritmo de Euclides",
-      "enterValues": "Introduce al menos dos números enteros."
+      "enterValues": "Introduce al menos dos números enteros.",
+      "primeMethod": "Método de factorización en primos",
+      "number": "Número",
+      "factorization": "Factores primos",
+      "gcfShort": "MCD",
+      "lcmShort": "MCM",
+      "primeRule": "MCD: multiplica los primos que comparten todos los números, cada uno con su menor exponente. MCM: multiplica todos los primos que aparecen, cada uno con su mayor exponente.",
+      "listMethod": "Listado de divisores",
+      "listRule": "Los divisores entre corchetes dividen a todos los números; el mayor de ellos, {g}, es el MCD."
     }
   },
   "factorial-calculator": {

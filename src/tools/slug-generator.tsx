@@ -1,8 +1,7 @@
 "use client";
 import { useState } from "react";
 import { NumberField } from "@/components/ui/NumberField";
-import { Check, Segmented, type ToolProps } from "./kit";
-import { Transform } from "./_text/Transform";
+import { TextTransform, Check, Segmented, type ToolProps } from "./kit";
 
 export function slugify(s: string, sep = "-", lower = true) {
   let out = s.normalize("NFKD").replace(/[̀-ͯ]/g, "");
@@ -23,9 +22,9 @@ export default function SlugGenerator({ t, c }: ToolProps) {
   const [ascii, setAscii] = useState(true);
   const [max, setMax] = useState<number | null>(null);
   return (
-    <Transform
+    <TextTransform
       c={c}
-      t={t}
+      openLabel={c.openFile}
       inputLabel={t.inputLabel}
       example={"How to Write a Great Blog Post in 2026!\nCafé & Crème Brûlée Recipe"}
       outName="slugs.txt"

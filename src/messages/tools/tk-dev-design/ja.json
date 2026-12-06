@@ -1,0 +1,57 @@
+{
+  "tailwind-shade-generator": {
+    "name": "Tailwind シェードジェネレーター",
+    "desc": "1つの色から、OKLCHで作成したTailwindの50〜950のシェードスケールを生成。コントラストチェックとTailwind v3・v4用のコードも出力します。",
+    "t": {
+      "color": "あなたの色",
+      "eyedropper": "画面から色を選択",
+      "random": "ランダムな色",
+      "name": "色の名前",
+      "pin": "自分の色を固定する位置",
+      "pinAuto": "自動 ({n})",
+      "hueShift": "両端に向けた色相シフト",
+      "chroma": "彩度",
+      "moreHint": "色相シフトは、Tailwind標準のパレットと同じように、明るいシェードと暗いシェードの色相を逆方向にずらします。彩度は、あなたが指定した色以外のすべてのステップに適用されます。",
+      "invalid": "#2563eb、rgb(37 99 235)、oklch(55% 0.2 260) のような形式で色を入力してください。",
+      "summary": "あなたの色は {step} の位置にあります。最も近いTailwindの色: {family}。シェードをクリックすると16進コードをコピーできます。",
+      "scale": "シェードスケール",
+      "copyStep": "シェード {step}（{hex}）をコピー",
+      "onWhite": "白い文字とのコントラスト",
+      "onBlack": "黒い文字とのコントラスト",
+      "contrastHint": "WとBは、白い文字と黒い文字に対するコントラスト比です。4.5以上なら通常テキストのWCAG AAを満たします。",
+      "clipped": "一部のシェードは画面（sRGB）で表示するには鮮やかすぎたため、収まるように彩度を下げました。",
+      "preview": "プレビュー",
+      "sampleButton": "今すぐ始める",
+      "sampleSecondary": "詳しく見る",
+      "sampleBadge": "新着",
+      "sampleAlertTitle": "ご注意ください。",
+      "sampleAlert": "変更を保存しました。",
+      "sampleDark": "ダークセクションと",
+      "sampleLink": "リンク"
+    }
+  },
+  "color-mixer": {
+    "name": "カラーミキサー",
+    "desc": "2色以上の色を、OKLab、OKLCH、sRGBで好きな比率でブレンド。途中のステップを確認して、HEX、RGB、OKLCH、CSSのcolor-mix()をコピーできます。",
+    "t": {
+      "space": "混色空間",
+      "spaceHint": "OKLabは最も自然なブレンドになります。sRGBは従来のデザインツールと同じ結果になりますが、中間がくすんで見えることがあります。",
+      "colorN": "色 {n}",
+      "eyedropper": "画面から色を選択",
+      "amount": "割合",
+      "amountOf": "色 {n} の割合",
+      "removeN": "色 {n} を削除",
+      "add": "色を追加",
+      "equal": "均等にする",
+      "result": "混ぜた色",
+      "cssHint": "CSSの行は、color-mix()に対応した最新のブラウザーで同じ色になります。",
+      "allZero": "少なくとも1色は割合を0より大きくしてください。",
+      "stepsTitle": "途中のステップ",
+      "stepsHint": "指定した色を順に通る均等なグラデーションです。ステップをクリックするとコピーできます。",
+      "steps": "ステップ数",
+      "copyAll": "すべてコピー",
+      "copyGradient": "CSSグラデーションをコピー",
+      "copyHex": "{hex} をコピー"
+    }
+  }
+}

@@ -480,7 +480,21 @@
       "tableName": "Nome da tabela",
       "typeName": "Nome do tipo",
       "dialect": "Banco de dados",
-      "previewCut": "A prévia foi encurtada; copiar e baixar incluem tudo."
+      "previewCut": "A prévia foi encurtada; copiar e baixar incluem tudo.",
+      "locale": "Nomes e locais",
+      "loc_mixed": "Misto (mundial)",
+      "loc_en-US": "Inglês (EUA)",
+      "loc_en-GB": "Inglês (Reino Unido)",
+      "loc_de-DE": "Alemão",
+      "loc_fr-FR": "Francês",
+      "loc_es-ES": "Espanhol",
+      "loc_it-IT": "Italiano",
+      "loc_pt-BR": "Português (Brasil)",
+      "loc_nl-NL": "Holandês",
+      "loc_ja-JP": "Japonês",
+      "loc_zh-CN": "Chinês",
+      "loc_hi-IN": "Indiano",
+      "loc_ar-SA": "Árabe (Arábia Saudita)"
     }
   },
   "json-minifier": {

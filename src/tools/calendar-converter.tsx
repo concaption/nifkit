@@ -66,7 +66,7 @@ export default function CalendarConverter({ t, c }: ToolProps) {
         <Note icon={<Info size={15} />}>{t.note}</Note>
       </div>
 
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.dayStart}>
           <Toggle label={t.afterSunset} hint={t.afterSunsetHint} v={s.afterSunset} set={(v) => set({ afterSunset: v })} />
         </Group>

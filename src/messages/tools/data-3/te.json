@@ -1,0 +1,265 @@
+{
+  "env-to-json": {
+    "name": ".env నుండి JSON",
+    "desc": "వ్యాఖ్యలు, కొటేషన్లు, export లైన్లు మరియు బహుళ-లైన్ విలువలతో .env ఫైల్‌ను JSON‌గా మార్చండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ ప్రయత్నించండి",
+      "indent": "ఇండెంటేషన్",
+      "spaces": "స్పేస్‌లు",
+      "tab": "Tab",
+      "minify": "కుదించు",
+      "nest": "నెస్టెడ్ కీలు",
+      "nestNone": "కీలను ఫ్లాట్‌గా ఉంచు",
+      "nestDouble": "__ వద్ద విభజించు (DB__HOST)",
+      "nestSingle": "_ వద్ద విభజించు (DB_HOST)",
+      "nestDot": ". వద్ద విభజించు (db.host)",
+      "types": "సంఖ్యలు మరియు బూలియన్లను గుర్తించు",
+      "expand": "${VAR} రెఫరెన్స్‌లను విస్తరించు",
+      "sortKeys": "కీలను క్రమబద్ధీకరించు",
+      "badLine": "లైన్ {line} దాటవేయబడింది: {text}",
+      "dupe": "{key} ఒకటి కంటే ఎక్కువసార్లు సెట్ చేయబడింది; చివరి విలువే వర్తిస్తుంది.",
+      "conflict": "{key} మరో కీతో ఘర్షణ పడింది, కాబట్టి దాటవేయబడింది.",
+      "vars": "వేరియబుల్స్",
+      "dupes": "డూప్లికేట్లు",
+      "skipped": "దాటవేసిన లైన్లు"
+    }
+  },
+  "json-to-env": {
+    "name": "JSON నుండి .env",
+    "desc": "JSON ఆబ్జెక్ట్‌ను .env లైన్లుగా మార్చండి, నెస్టెడ్ కీలను DB__HOST వంటి పేర్లుగా ఫ్లాట్ చేస్తుంది.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ ప్రయత్నించండి",
+      "invalidJson": "లైన్ {line}, నిలువు వరుస {col} వద్ద చెల్లని JSON",
+      "needObject": "JSON ఆబ్జెక్ట్‌ను అతికించండి.",
+      "sep": "నెస్టెడ్ కీ విభజన చిహ్నం",
+      "quote": "కొటేషన్లు",
+      "quoteAuto": "అవసరమైనప్పుడు మాత్రమే",
+      "quoteDouble": "ఎల్లప్పుడూ \"double\"",
+      "quoteSingle": "ఎల్లప్పుడూ 'single'",
+      "quoteNone": "ఎప్పుడూ వద్దు",
+      "upper": "UPPER_SNAKE_CASE పేర్లు",
+      "arrays": "అరేలు",
+      "arraysIndex": "ప్రతి అంశానికి ఒక వేరియబుల్ (_0, _1)",
+      "arraysComma": "కామాలతో వేరు చేసినవి",
+      "arraysJson": "JSON టెక్స్ట్",
+      "prefix": "పేరు ప్రిఫిక్స్",
+      "exportPrefix": "\"export\" జోడించు",
+      "collision": "రెండు కీలు ఒకే పేరును ఉత్పత్తి చేస్తున్నాయి:"
+    }
+  },
+  "properties-to-yaml": {
+    "name": "Properties నుండి YAML",
+    "desc": "Java లేదా Spring Boot .properties ఫైళ్లను నెస్టెడ్ application.yml YAML‌గా మార్చండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ ప్రయత్నించండి",
+      "indent": "ఇండెంటేషన్",
+      "spaces": "స్పేస్‌లు",
+      "types": "సంఖ్యలు మరియు బూలియన్లను గుర్తించు",
+      "sortKeys": "కీలను క్రమబద్ధీకరించు",
+      "badLine": "లైన్ {line} దాటవేయబడింది: {text}",
+      "conflict": "{key} పేరెంట్ కీతో ఘర్షణ పడింది, కాబట్టి దాటవేయబడింది (YAML రెండింటినీ కలిగి ఉండలేదు)."
+    }
+  },
+  "yaml-to-properties": {
+    "name": "YAML నుండి Properties",
+    "desc": "YAML‌ను (Spring Boot application.yml వంటివి) చుక్కలతో ఉన్న కీలతో .properties ఫైల్‌గా ఫ్లాట్ చేయండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ ప్రయత్నించండి",
+      "invalidYaml": "YAML‌ను పార్స్ చేయడం సాధ్యం కాలేదు",
+      "needMap": "ప్రతి YAML డాక్యుమెంట్ కీల మ్యాప్‌గా ఉండాలి.",
+      "arrays": "జాబితాలు",
+      "arraysBracket": "ఇండెక్స్‌తో: key[0]=a (Spring)",
+      "arraysDot": "చుక్కతో: key.0=a",
+      "arraysComma": "కామాలతో వేరు చేసినవి: key=a,b",
+      "sep": "విభజన చిహ్నం",
+      "ascii": "non-ASCII ఎస్కేప్ చేయి (\\uXXXX)",
+      "spaces": "విభజన చిహ్నం చుట్టూ స్పేస్‌లు",
+      "sortKeys": "కీలను క్రమబద్ధీకరించు"
+    }
+  },
+  "ini-to-json": {
+    "name": "INI నుండి JSON",
+    "desc": "INI మరియు .cfg కాన్ఫిగ్ ఫైళ్లను సెక్షన్లు, నెస్టెడ్ సెక్షన్లు, అరేలు మరియు వ్యాఖ్యలతో JSON‌గా పార్స్ చేయండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ ప్రయత్నించండి",
+      "indent": "ఇండెంటేషన్",
+      "spaces": "స్పేస్‌లు",
+      "tab": "Tab",
+      "minify": "కుదించు",
+      "types": "సంఖ్యలు మరియు బూలియన్లను గుర్తించు",
+      "nested": "చుక్కలున్న సెక్షన్లను నెస్టెడ్ ఆబ్జెక్ట్‌లుగా",
+      "dupes": "పునరావృతమైన కీలు",
+      "dupesLast": "చివరి విలువే వర్తిస్తుంది",
+      "dupesArray": "అరేలో సేకరించు",
+      "badLine": "లైన్ {line} దాటవేయబడింది: {text}"
+    }
+  },
+  "json-to-ini": {
+    "name": "JSON నుండి INI",
+    "desc": "JSON ఆబ్జెక్ట్‌ను INI ఫైల్‌గా మార్చండి, ఆబ్జెక్ట్‌లు [సెక్షన్లు]గా మరియు అరేలు పునరావృత కీలుగా ఉంటాయి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ ప్రయత్నించండి",
+      "invalidJson": "లైన్ {line}, నిలువు వరుస {col} వద్ద చెల్లని JSON",
+      "needObject": "JSON ఆబ్జెక్ట్‌ను అతికించండి.",
+      "nested": "నెస్టెడ్ ఆబ్జెక్ట్‌లు",
+      "nestedDotted": "చుక్కలున్న సెక్షన్లు [a.b]",
+      "nestedFlatten": "సెక్షన్ లోపల చుక్కలున్న కీలు",
+      "arrays": "అరేలు",
+      "arraysRepeat": "కీని పునరావృతం చేయి",
+      "arraysComma": "కామాలతో వేరు చేసినవి",
+      "spaces": "= చుట్టూ స్పేస్‌లు",
+      "quote": "అవసరమైన స్ట్రింగ్‌లకు కొటేషన్లు పెట్టు"
+    }
+  },
+  "plist-to-json": {
+    "name": "Plist నుండి JSON",
+    "desc": "Apple ప్రాపర్టీ లిస్ట్‌లను JSON‌గా మార్చండి: Info.plist వంటి XML plist మరియు బైనరీ bplist ఫైళ్లు.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ ప్రయత్నించండి",
+      "indent": "ఇండెంటేషన్",
+      "spaces": "స్పేస్‌లు",
+      "tab": "Tab",
+      "minify": "కుదించు",
+      "plist": "ప్రాపర్టీ లిస్ట్",
+      "dataAs": "డేటా విలువలు ఇలా",
+      "sortKeys": "కీలను క్రమబద్ధీకరించు",
+      "invalid": "ఈ plist‌ను చదవడం సాధ్యం కాలేదు",
+      "binary": "బైనరీ plist",
+      "placeholder": "XML plist‌ను అతికించండి, లేదా .plist ఫైల్‌ను (XML లేదా బైనరీ) తెరవండి లేదా డ్రాప్ చేయండి",
+      "tryBinary": "బైనరీ plist నమూనాను ప్రయత్నించండి"
+    }
+  },
+  "sql-to-json": {
+    "name": "SQL నుండి JSON",
+    "desc": "SQL INSERT స్టేట్‌మెంట్లు మరియు డంప్‌ల నుండి వరుసలను JSON‌గా తీయండి, ప్రతి టేబుల్‌కు ఒక అరే.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ ప్రయత్నించండి",
+      "indent": "ఇండెంటేషన్",
+      "spaces": "స్పేస్‌లు",
+      "tab": "Tab",
+      "minify": "కుదించు",
+      "shape": "అవుట్‌పుట్",
+      "shapeAuto": "వరుసలు (అనేక టేబుల్స్ ఉంటే సమూహపరచబడతాయి)",
+      "shapeGrouped": "ఎల్లప్పుడూ టేబుల్ వారీగా సమూహపరచు",
+      "shapeArrays": "అరేలు (మొదట హెడర్ వరుస)",
+      "backslash": "స్ట్రింగ్‌లలో బ్యాక్‌స్లాష్ ఎస్కేప్‌లు (MySQL)",
+      "noInserts": "INSERT ... VALUES స్టేట్‌మెంట్లు ఏవీ కనబడలేదు.",
+      "skippedStmt": "దాటవేయబడింది (INSERT ... VALUES మాత్రమే చదవబడుతుంది): {sql}",
+      "mismatch": "{table}: ఒక వరుసలో {got} విలువలు ఉన్నాయి కానీ {want} నిలువు వరుసలు ఉన్నాయి.",
+      "tables": "టేబుల్స్",
+      "rows": "వరుసలు",
+      "skipped": "దాటవేసిన స్టేట్‌మెంట్లు"
+    }
+  },
+  "sql-to-mongodb": {
+    "name": "SQL నుండి MongoDB",
+    "desc": "SQL SELECT, INSERT, UPDATE మరియు DELETE క్వెరీలను MongoDB find, aggregate మరియు update కాల్స్‌గా అనువదించండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ ప్రయత్నించండి",
+      "style": "సింటాక్స్",
+      "styleShell": "mongosh",
+      "styleNode": "Node.js డ్రైవర్",
+      "pretty": "అందంగా ప్రింట్ చేయి",
+      "cannot": "ఈ క్వెరీని అనువదించడం సాధ్యం కాలేదు",
+      "supported": "WHERE (=, <>, <, >, IN, BETWEEN, LIKE, IS NULL, AND, OR, NOT), COUNT, SUM, AVG, MIN మరియు MAX తో GROUP BY, HAVING, ORDER BY, LIMIT మరియు OFFSET లకు మద్దతు ఉంది. JOINలు మరియు సబ్‌క్వెరీలు అనువదించబడవు."
+    }
+  },
+  "docker-run-to-compose": {
+    "name": "Docker Run నుండి Compose",
+    "desc": "docker run కమాండ్లను పోర్ట్‌లు, వాల్యూమ్‌లు, env వేరియబుల్స్ మరియు హెల్త్ చెక్‌లతో docker compose ఫైల్‌గా మార్చండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ ప్రయత్నించండి",
+      "noRun": "docker run కమాండ్ ఏదీ కనబడలేదు.",
+      "env": "ఎన్విరాన్‌మెంట్",
+      "keepName": "container_name ఉంచు",
+      "external": "వాల్యూమ్‌లు మరియు నెట్‌వర్క్‌లను external గా గుర్తించు",
+      "version": "పాత version: ఫీల్డ్‌ను జోడించు"
+    }
+  },
+  "compose-to-kubernetes": {
+    "name": "Compose నుండి Kubernetes",
+    "desc": "docker compose ఫైల్‌ను Kubernetes Deployments, Services మరియు PersistentVolumeClaims‌గా మార్చండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ ప్రయత్నించండి",
+      "invalidYaml": "YAML‌ను పార్స్ చేయడం సాధ్యం కాలేదు",
+      "noServices": "ఈ compose ఫైల్‌లో services: విభాగం కనబడలేదు.",
+      "serviceType": "సర్వీస్ రకం",
+      "namespace": "నేమ్‌స్పేస్",
+      "configMap": "ఎన్విరాన్‌మెంట్‌ను ConfigMap‌గా",
+      "storage": "వాల్యూమ్ పరిమాణం",
+      "probes": "హెల్త్ చెక్‌లను probes‌గా"
+    }
+  },
+  "postman-to-openapi": {
+    "name": "Postman నుండి OpenAPI",
+    "desc": "Postman కలెక్షన్‌ను (v2.0 లేదా v2.1) YAML లేదా JSONలో OpenAPI 3.0 స్పెక్‌గా మార్చండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ ప్రయత్నించండి",
+      "invalidJson": "లైన్ {line}, నిలువు వరుస {col} వద్ద చెల్లని JSON",
+      "collection": "Postman కలెక్షన్",
+      "notCollection": "ఇది Postman కలెక్షన్ కాదు (\"item\" జాబితా కనబడలేదు).",
+      "converted": "{n} రిక్వెస్ట్‌లు మార్చబడ్డాయి.",
+      "format": "ఫార్మాట్",
+      "examples": "ఉదాహరణలను చేర్చు",
+      "tags": "ఫోల్డర్‌లను ట్యాగ్‌లుగా"
+    }
+  },
+  "json-to-graphql": {
+    "name": "JSON నుండి GraphQL స్కీమా",
+    "desc": "నమూనా JSON పేలోడ్ నుండి నెస్టెడ్ టైప్‌లు మరియు non-null ఫీల్డ్‌లతో GraphQL టైప్ డెఫినిషన్‌లను రూపొందించండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ ప్రయత్నించండి",
+      "invalidJson": "లైన్ {line}, నిలువు వరుస {col} వద్ద చెల్లని JSON",
+      "needObject": "JSON ఆబ్జెక్ట్‌ను లేదా ఆబ్జెక్ట్‌ల అరేను అతికించండి.",
+      "root": "రూట్ టైప్ పేరు",
+      "required": "ఎల్లప్పుడూ ఉండే ఫీల్డ్‌లను non-null (!) గా గుర్తించు",
+      "ids": "id ఫీల్డ్‌లకు ID ఉపయోగించు",
+      "dateTime": "ISO తేదీలకు DateTime స్కేలర్",
+      "inputs": "input టైప్‌లను కూడా రూపొందించు",
+      "query": "Query టైప్‌ను జోడించు"
+    }
+  },
+  "protobuf-to-json": {
+    "name": "Protobuf నుండి JSON",
+    "desc": "మీ .proto స్కీమా ఉపయోగించి బైనరీ Protocol Buffers సందేశాన్ని JSON‌గా డీకోడ్ చేయండి, లేదా స్కీమా లేకుండా పరిశీలించండి.",
+    "t": {
+      "mode": "డీకోడ్",
+      "withSchema": ".proto స్కీమాతో",
+      "withoutSchema": "స్కీమా లేకుండా",
+      "messageType": "సందేశ రకం",
+      "stream": "Length-delimited స్ట్రీమ్",
+      "enumNames": "Enum పేర్లు",
+      "longs": "64-బిట్ పూర్ణాంకాలు",
+      "longsString": "స్ట్రింగ్‌లుగా",
+      "longsNumber": "సంఖ్యలుగా",
+      "bytesAs": "బైట్‌లు ఇలా",
+      "bytesArray": "సంఖ్యల అరేలు",
+      "defaults": "డిఫాల్ట్ విలువలను చేర్చు",
+      "schema": ".proto స్కీమా",
+      "openProto": ".proto తెరవండి",
+      "message": "సందేశం (hex లేదా base64)",
+      "messagePlaceholder": "0a 03 41 64 61 ... లేదా CgNBZGE=",
+      "dropHint": "లేదా బైనరీ సందేశ ఫైల్‌ను (.bin, .pb) డ్రాప్ చేయండి",
+      "binaryFile": "బైనరీ ఫైల్",
+      "byteCount": "{n} బైట్‌లు",
+      "badSchema": "స్కీమా లోపం",
+      "badBytes": "సందేశాన్ని hex లేదా base64గా నమోదు చేయండి, లేదా బైనరీ ఫైల్‌ను డ్రాప్ చేయండి.",
+      "decodeFailed": "డీకోడ్ చేయడం సాధ్యం కాలేదు",
+      "messagesDecoded": "{n} సందేశాలు డీకోడ్ చేయబడ్డాయి.",
+      "rawNote": "స్కీమా లేకుండా, కీలు ఫీల్డ్ నంబర్లుగా ఉంటాయి. టెక్స్ట్ లాంటి విలువలు స్ట్రింగ్‌లుగా చూపబడతాయి మరియు నెస్టెడ్ సందేశాలు ఊహించబడతాయి, కాబట్టి ఫలితాన్ని మీ స్కీమాతో సరిచూసుకోండి."
+    }
+  }
+}

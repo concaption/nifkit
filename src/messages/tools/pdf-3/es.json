@@ -58,7 +58,8 @@
       "font": "Fuente",
       "fontFromPdf": "Del PDF ({font})",
       "fontDefault": "Predeterminada de Word",
-      "privacy": "Tu archivo nunca sale de este dispositivo. Los ajustes se recuerdan aquí."
+      "privacy": "Tu archivo nunca sale de este dispositivo. Los ajustes se recuerdan aquí.",
+      "remembered": "La configuración se recuerda en este navegador."
     }
   },
   "pdf-to-excel": {
@@ -117,7 +118,8 @@
       "decAuto": "Detectar",
       "decDot": "Punto (1,234.56)",
       "decComma": "Coma (1.234,56)",
-      "privacy": "Tu archivo nunca sale de este dispositivo. Los ajustes se recuerdan aquí."
+      "privacy": "Tu archivo nunca sale de este dispositivo. Los ajustes se recuerdan aquí.",
+      "remembered": "La configuración se recuerda en este navegador."
     }
   },
   "jpg-to-pdf": {

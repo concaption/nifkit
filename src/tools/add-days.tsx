@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
-import { Check, Controls, CopyButton, Field, KeyValue, Segmented, fmt, type ToolProps } from "./kit";
+import { Check, Controls, CopyButton, Field, KeyValue, Segmented, fmt, useUrlState, type ToolProps } from "./kit";
 import { DAY, fromInput, toInput } from "./dates";
 import { DateInput, Readout } from "./_utilities-2/ui";
 import { isoWeek } from "./_utilities-2/week";
@@ -34,7 +34,21 @@ export default function AddDays({ t, c }: ToolProps) {
   const [w, setW] = useState<number | null>(0);
   const [d, setD] = useState<number | null>(30);
   const [business, setBusiness] = useState(false);
-  useEffect(() => setStart(toInput(new Date())), []);
+  useEffect(() => setStart((v) => v || toInput(new Date())), []);
+  const numField = (v: number | null, set: (n: number | null) => void, def: number) => ({
+    value: v ?? 0,
+    set: (x: number) => Number.isFinite(x) && x >= 0 && set(Math.floor(x)),
+    default: def,
+  });
+  useUrlState({
+    from: { value: start === toInput(new Date()) ? "" : start, set: (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) && setStart(v), default: "" },
+    op: { value: op, set: (v: string) => (v === "add" || v === "sub") && setOp(v), default: "add" as "add" | "sub" },
+    y: numField(y, setY, 0),
+    m: numField(m, setM, 0),
+    w: numField(w, setW, 0),
+    d: numField(d, setD, 30),
+    bd: { value: business ? "1" : "", set: (v: string) => setBusiness(v === "1"), default: "" },
+  });
   const s = fromInput(start);
   const sign = op === "add" ? 1 : -1;
   const r = s ? shift(s, sign, y ?? 0, m ?? 0, w ?? 0, d ?? 0, business) : null;

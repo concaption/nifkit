@@ -2,7 +2,7 @@
 // Compact mode menu at the top of the Start page. Keyboard: Enter/Space/ArrowDown opens, arrows move,
 // Enter picks, Escape closes; Alt+Shift+M opens it from anywhere on the page.
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { BookOpen, Check, ChevronDown, LayoutDashboard, LayoutGrid, Moon, Settings2, SlidersHorizontal, Sparkles, Square, Target, User } from "@/components/icons";
+import { BookOpen, Check, ChevronDown, LayoutDashboard, LayoutGrid, Moon, Plus, Settings2, SlidersHorizontal, Sparkles, Square, Target, User } from "@/components/icons";
 import type { IconComponent } from "@/components/icons";
 import { setActive, type Mode, type ModesState } from "@/lib/focus/modes";
 import { cn } from "@/lib/utils";
@@ -12,15 +12,15 @@ export const MODE_ICON: Record<string, IconComponent> = { minimal: Square, focus
 export const modeIcon = (m: Mode) => (m.builtin ? MODE_ICON[m.builtin] : User);
 export const modeName = (m: Mode, ui: Ui) => m.name || (m.builtin ? ui[`startMode_${m.builtin}`] : m.id === "mine" ? ui.startModeMine : "") || m.id;
 
-export default function ModeSwitcher({ ui, state, onCustomize, onManage, onEditLayout }: { ui: Ui; state: ModesState; onCustomize: () => void; onManage: () => void; onEditLayout: () => void }) {
+export default function ModeSwitcher({ ui, state, onCustomize, onManage, onEditLayout, onAddWidget, onBrowse }: { ui: Ui; state: ModesState; onCustomize: () => void; onManage: () => void; onEditLayout: () => void; onAddWidget: () => void; onBrowse: () => void }) {
   const [open, setOpen] = useState(false);
   const [hi, setHi] = useState(0);
   const btn = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   const active = state.modes.find((m) => m.id === state.active) ?? state.modes[0];
   const Icon = modeIcon(active);
-  // Items: every mode, then the three actions (edit layout, customize, manage modes).
-  const count = state.modes.length + 3;
+  // Items: every mode, then the five actions (browse designs, add widget, edit layout, customize, manage modes).
+  const count = state.modes.length + 5;
 
   useEffect(() => {
     if (!open) return;
@@ -53,8 +53,10 @@ export default function ModeSwitcher({ ui, state, onCustomize, onManage, onEditL
   const choose = (i: number) => {
     const n = state.modes.length;
     if (i < n) setActive(state.modes[i].id);
-    else if (i === n) onEditLayout();
-    else if (i === n + 1) onCustomize();
+    else if (i === n) onBrowse();
+    else if (i === n + 1) onAddWidget();
+    else if (i === n + 2) onEditLayout();
+    else if (i === n + 3) onCustomize();
     else onManage();
     close(i < state.modes.length);
   };
@@ -88,7 +90,7 @@ export default function ModeSwitcher({ ui, state, onCustomize, onManage, onEditL
         <ChevronDown size={14} aria-hidden="true" className={cn("transition-transform", open && "rotate-180")} />
       </button>
       {open && (
-        <div ref={menu} role="menu" aria-label={ui.startModes} onKeyDown={onKey} className="animate-pop-in absolute start-0 top-full z-40 mt-2 w-64 rounded-2xl border border-border bg-surface-card p-1.5 shadow-2xl">
+        <div ref={menu} role="menu" aria-label={ui.startModes} onKeyDown={onKey} className="animate-pop-in absolute start-0 top-full z-40 mt-2 max-h-[min(36rem,calc(100dvh-5rem))] w-64 overflow-y-auto rounded-2xl border border-border bg-surface-card p-1.5 shadow-2xl">
           <p className="px-2.5 pb-1 pt-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-text-tertiary">{ui.startModes}</p>
           {state.modes.map((m, i) => {
             const I = modeIcon(m);
@@ -105,6 +107,8 @@ export default function ModeSwitcher({ ui, state, onCustomize, onManage, onEditL
           })}
           <div className="my-1 h-px bg-border" role="separator" />
           {([
+            [Sparkles, ui.startDesigns],
+            [Plus, ui.startAddWidget],
             [LayoutGrid, ui.startEditLayout],
             [SlidersHorizontal, ui.startModeCustomize],
             [Settings2, ui.startModeManage],

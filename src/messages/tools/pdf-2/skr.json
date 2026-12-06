@@ -102,7 +102,15 @@
       "summary": "{n} تصویراں، کل {size}",
       "pageAlt": "صفحہ {n}",
       "pageN": "صفحہ {n}",
-      "unsupported": "تہاݙا براؤزر PNG تصویراں نئیں بݨا سڳدا۔"
+      "unsupported": "تہاݙا براؤزر PNG تصویراں نئیں بݨا سڳدا۔",
+      "pScreen": "سکرین",
+      "pScreenHint": "150 DPI، سکرین تے صاف تے شیئر کرݨ کیتے ہلکی۔",
+      "pPrint": "پرنٹ 300 DPI",
+      "pPrintHint": "300 DPI، پرنٹ کرݨ کیتے عام ریزولوشن۔",
+      "pThumbs": "تھمب نیل",
+      "pThumbsHint": "ہر صفحے دے نکے 72 DPI پیش منظر۔",
+      "pTransparent": "شفاف",
+      "pTransparentHint": "300 DPI PNG، صفحے دے چٹے پس منظر دے بغیر، اوورلے تے سلائیڈاں کیتے۔"
     }
   },
   "pdf-crop": {
@@ -284,7 +292,13 @@
       "summary": "{n} تصویراں، کل {size}",
       "pageAlt": "صفحہ {n}",
       "pageN": "صفحہ {n}",
-      "unsupported": "تہاݙا براؤزر WebP تصویراں نئیں بݨا سڳدا (پراݨا Safari)۔ PDF توں PNG ورتو یا ایہ صفحہ Chrome، Edge یا Firefox وچ کھولو۔"
+      "unsupported": "تہاݙا براؤزر WebP تصویراں نئیں بݨا سڳدا (پراݨا Safari)۔ PDF توں PNG ورتو یا ایہ صفحہ Chrome، Edge یا Firefox وچ کھولو۔",
+      "pScreen": "سکرین",
+      "pScreenHint": "150 DPI، سکرین تے صاف تے شیئر کرݨ کیتے ہلکی۔",
+      "pPrint": "پرنٹ 300 DPI",
+      "pPrintHint": "300 DPI، پرنٹ کرݨ کیتے عام ریزولوشن۔",
+      "pThumbs": "تھمب نیل",
+      "pThumbsHint": "ہر صفحے دے نکے 72 DPI پیش منظر۔"
     }
   },
   "pdf-change-password": {

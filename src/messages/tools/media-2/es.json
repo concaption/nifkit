@@ -312,8 +312,28 @@
       "downloadingModel": "Descargando el modelo de voz… {p}% (unos {mb} MB, solo la primera vez)",
       "generating": "Generando voz… {i} de {n} partes",
       "neuralFailed": "La voz natural no pudo funcionar en este navegador.",
-      "neuralNote": "La voz natural es el modelo abierto Kokoro. Funciona en tu dispositivo tras una única descarga de unos {mb} MB, y luego sin conexión. Solo en inglés. Es más lenta en teléfonos antiguos: unos cuantos segundos por frase."
-    }
+      "neuralNote": "La voz natural es el modelo abierto Kokoro. Funciona en tu dispositivo tras una única descarga de unos {mb} MB, y luego sin conexión. Solo en inglés. Es más lenta en teléfonos antiguos: unos cuantos segundos por frase.",
+      "engineCloud": "Tu clave de API",
+      "cloudProvider": "Servicio",
+      "cloudModel": "Modelo",
+      "cloudPriceUsd": "Aprox. {p} por 1M de caracteres",
+      "cloudPriceCredits": "{p} crédito por carácter",
+      "cloudInstr": "Cómo debe hablar (opcional)",
+      "cloudInstrPh": "Tono tranquilo y amistoso, como un presentador de pódcast",
+      "cloudStability": "Estabilidad",
+      "cloudSimilarity": "Similitud",
+      "cloudCostUsd": "Aprox. {cost} por este texto (precio de lista)",
+      "cloudCostCredits": "Aprox. {n} créditos por este texto",
+      "cloudQuota": "{name} indica que te has quedado sin crédito o has superado el límite de uso. Revisa tu cuenta de {name}.",
+      "cloudDownload": "Descargar MP3 ({size})",
+      "cloudNote": "Tu texto va directamente desde este navegador al servicio que elegiste, con tu propia clave, y nunca pasa por Nifkit. Los textos largos se envían por partes y se unen en un solo MP3. El audio permanece en esta pestaña hasta que lo descargues."
+    },
+    "howto": [
+      "Escribe o pega el texto, abre un archivo .txt o pulsa Probar con texto de ejemplo.",
+      "Elige las voces del dispositivo, la voz natural para inglés o Tu clave de API para las voces de OpenAI o ElevenLabs.",
+      "Ajusta la velocidad, el tono y el volumen, y pulsa Leer en voz alta.",
+      "Con la voz natural, pulsa Crear audio y descarga la locución en MP3 o WAV."
+    ]
   },
   "speech-to-text": {
     "name": "Voz a texto",
@@ -368,7 +388,33 @@
       "copy": "Copiar texto",
       "copied": "Copiado",
       "nothingHeard": "No se encontró voz en este audio.",
-      "clickHint": "Haz clic en una línea para reproducir desde ese punto."
+      "clickHint": "Haz clic en una línea para reproducir desde ese punto.",
+      "gTitle": "Conecta tu propia clave de Gemini",
+      "gIntro": "Esta herramienta usa Gemini de Google con una clave de API gratuita que creas tú mismo. Es opcional y puedes eliminarla en cualquier momento. Lo que envías va desde tu navegador directamente a Google con tu clave, nunca a Nifkit.",
+      "gStep1": "Crea una clave gratuita en Google AI Studio",
+      "gKeyLabel": "Pega tu clave de API",
+      "gVerify": "Verificar y guardar",
+      "gUsing": "Usando Gemini con tu propia clave",
+      "gSent": "Enviado a Google con tu propia clave, nunca a Nifkit.",
+      "gModel": "Modelo",
+      "gRemove": "Eliminar clave",
+      "gStoreNote": "La clave se comprueba con una llamada gratuita a Google y después se guarda cifrada solo en este navegador. Se aplican los términos de Google y los límites del nivel gratuito. Elimínala aquí o en Ajustes.",
+      "gErrBadKey": "Google rechazó esta clave. Comprueba que la copiaste completa o crea una nueva en Google AI Studio.",
+      "gErrQuota": "Tu clave alcanzó el límite de uso en Google. Espera un minuto e inténtalo de nuevo, o revisa tu cuota en Google AI Studio.",
+      "gErrDenied": "Google rechazó la solicitud para esta clave. Asegúrate de que la API de Gemini esté activada en el proyecto de la clave.",
+      "gErrModel": "Este modelo no está disponible para tu clave. Elige otro modelo.",
+      "gErrTooBig": "Este archivo es demasiado grande para enviarlo (el límite es de 14 MB). Prueba con un archivo más pequeño.",
+      "gErrBlocked": "Gemini no quiso responder ({reason}). Prueba a reformular tu solicitud.",
+      "gErrNetwork": "No se pudo conectar con Google. Revisa tu conexión e inténtalo de nuevo.",
+      "gErrOther": "Gemini devolvió un error: {msg}",
+      "gErrJson": "La respuesta de la IA no tenía el formato esperado. Vuelve a pulsar el botón.",
+      "engLabel": "Motor de IA",
+      "engDevice": "Este dispositivo",
+      "engGemini": "Gemini (tu clave)",
+      "engDeviceHint": "Whisper se ejecuta en tu navegador: es privado, gratuito y funciona sin conexión tras una descarga inicial.",
+      "engGeminiHint": "Sin descargas y más rápido en dispositivos lentos. El audio se envía a Google con tu propia clave.",
+      "engWhisper": "Este dispositivo (Whisper)",
+      "geminiNote": "El audio se convierte en tu navegador y se envía a Google en fragmentos de hasta 5 minutos, con tu propia clave, nunca a Nifkit. Las marcas de tiempo de Gemini son cercanas, pero menos precisas que las de Whisper."
     }
   }
 }

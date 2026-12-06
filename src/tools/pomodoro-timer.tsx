@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Pause, Play, RotateCcw } from "@/components/icons";
-import { Check, Controls, Panel, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Check, Controls, Panel, Presets, Segmented, Stat, Stats, fmt, usePresets, type ToolProps } from "./kit";
 import { beep, notify, unlockAudio } from "./_utilities-2/audio";
 import { useTitle, useWakeLock } from "./_utilities-2/hooks";
 import { clock } from "./_utilities-2/num";
@@ -13,7 +13,7 @@ import { Ring } from "./_utilities-2/Ring";
 type Phase = "focus" | "short" | "long";
 const KEY = "toolkit:pomodoro";
 
-export default function PomodoroTimer({ t }: ToolProps) {
+export default function PomodoroTimer({ t, c }: ToolProps) {
   const [len, setLen] = useState<Record<Phase, number | null>>({ focus: 25, short: 5, long: 15 });
   const [every, setEvery] = useState<number | null>(4);
   const [auto, setAuto] = useState(true);
@@ -98,9 +98,20 @@ export default function PomodoroTimer({ t }: ToolProps) {
   useWakeLock(running);
   useTitle(running ? `${clock(Math.ceil(left / 1000) * 1000)} · ${t[phase]}` : null);
   const cycle = Math.max(1, every ?? 4);
+  const setPart = (p: Phase) => (v: number | null) => setLen((l) => ({ ...l, [p]: v }));
+  const presets = usePresets(
+    [
+      { id: "classic", label: t.pClassic ?? "Classic 25/5", hint: t.pClassicHint, values: { focus: 25, short: 5, long: 15, every: 4 } },
+      { id: "52-17", label: "52/17", hint: t.p5217Hint, values: { focus: 52, short: 17, long: 30, every: 4 } },
+      { id: "deep-work", label: t.pDeep ?? "Deep work 90", hint: t.pDeepHint, values: { focus: 90, short: 20, long: 30, every: 2 } },
+      { id: "short", label: t.pShort ?? "Short 15/3", hint: t.pShortHint, values: { focus: 15, short: 3, long: 10, every: 4 } },
+    ],
+    { focus: [len.focus, setPart("focus")], short: [len.short, setPart("short")], long: [len.long, setPart("long")], every: [every, setEvery] },
+  );
 
   return (
     <div className="space-y-4">
+      <Presets ctl={presets} c={c} />
       <Panel className="space-y-6 py-8">
         <div className="flex justify-center">
           <Segmented

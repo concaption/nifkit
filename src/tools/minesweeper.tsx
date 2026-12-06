@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Flag, RefreshCw } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { Controls, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { ChipGroup, Controls, ScoreStrip, fmt, type ToolProps } from "./kit";
 import { chord, isWon, layMines, reveal, type Cell } from "./_games-sc/mines";
 import { randInt } from "./_games-sc/rng";
 import { Banner, clock, useClock, useSaved } from "./_games-sc/ui";
@@ -21,8 +21,9 @@ const NUM_COLOUR = ["", "#2563eb", "#16a34a", "#dc2626", "#7c3aed", "#b45309", "
 const blank = (w: number, h: number): Cell[] => Array.from({ length: w * h }, () => ({ mine: false, n: 0, open: false, flag: false }));
 
 export default function Minesweeper({ t }: ToolProps) {
-  const [level, setLevel] = useState<Level>("beginner");
-  const [custom, setCustom] = useState({ w: 12, h: 12, m: 25 });
+  // Level and custom size are remembered in this browser.
+  const [level, setLevel] = useSaved<Level>("minesweeper:level", "beginner");
+  const [custom, setCustom] = useSaved("minesweeper:custom", { w: 12, h: 12, m: 25 });
   const cfg = level === "custom" ? custom : PRESETS[level];
   const { w, h, m } = cfg;
   const [cells, setCells] = useState<Cell[]>(() => blank(9, 9));
@@ -92,6 +93,7 @@ export default function Minesweeper({ t }: ToolProps) {
     else if (e.key === "ArrowDown") n = Math.min(h - 1, y + 1) * w + x;
     else if (e.key === "Enter" || e.key === " ") return e.preventDefault(), act(focus, flagMode);
     else if (e.key === "f" || e.key === "F") return e.preventDefault(), toggleFlag(focus);
+    else if (e.key === "n" || e.key === "N" || e.key === "F2") return e.preventDefault(), reset();
     else return;
     e.preventDefault();
     setFocus(n);
@@ -115,13 +117,14 @@ export default function Minesweeper({ t }: ToolProps) {
     if (press.current?.timer) clearTimeout(press.current.timer);
   };
 
-  const size = w > 20 ? "h-7 w-7 text-xs" : w > 12 ? "h-7 w-7 text-sm sm:h-8 sm:w-8" : "h-9 w-9 text-base";
+  // Cells as big as the board allows: phones scroll wide boards inside the panel, desktops get bigger targets.
+  const size = w > 20 ? "h-7 w-7 text-xs" : w > 12 ? "h-7 w-7 text-sm sm:h-8 sm:w-8 lg:h-9 lg:w-9 lg:text-base" : "h-9 w-9 text-base sm:h-11 sm:w-11 sm:text-lg";
   const smiley = state === "won" ? t.won : state === "lost" ? t.lost : null;
 
   return (
     <div className="space-y-4">
       <Controls>
-        <Segmented value={level} onChange={setLevel} label={t.level} showLabel options={[{ value: "beginner", label: t.beginner }, { value: "intermediate", label: t.intermediate }, { value: "expert", label: t.expert }, { value: "custom", label: t.custom }]} />
+        <ChipGroup value={level} onChange={setLevel} label={t.level} showLabel options={[{ value: "beginner", label: t.beginner }, { value: "intermediate", label: t.intermediate }, { value: "expert", label: t.expert }, { value: "custom", label: t.custom }]} />
         {level === "custom" && (
           <>
             <div className="w-28"><NumberField label={t.width} value={custom.w} min={5} max={40} onChange={(v) => setCustom((s) => ({ ...s, w: Math.max(5, Math.min(40, v ?? 5)) }))} /></div>
@@ -131,22 +134,26 @@ export default function Minesweeper({ t }: ToolProps) {
         )}
       </Controls>
 
-      <Stats>
-        <Stat label={t.minesLeft} value={m - flags} />
-        <Stat label={t.time} value={clock(secs)} />
-        <Stat label={t.board} value={`${w} x ${h}`} />
-        <Stat label={t.bestTime} value={best[key] != null ? clock(best[key]) : "-"} />
-      </Stats>
-
-      <div className="flex flex-wrap items-center gap-2">
-        <Button variant="primary" onClick={reset} className="gap-1.5">
-          <RefreshCw size={15} aria-hidden="true" />
-          {t.newGame}
-        </Button>
-        <Button variant={flagMode ? "accent" : "secondary"} aria-pressed={flagMode} onClick={() => setFlagMode((f) => !f)} className="gap-1.5">
-          <Flag size={15} aria-hidden="true" />
-          {flagMode ? t.flagOn : t.flagOff}
-        </Button>
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+        <ScoreStrip
+          className="sm:min-w-0 sm:max-w-lg sm:flex-1"
+          items={[
+            [t.minesLeft, m - flags],
+            [t.time, clock(secs)],
+            [t.board, `${w} x ${h}`],
+            [t.bestTime, best[key] != null ? clock(best[key]) : "-"],
+          ]}
+        />
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant="primary" onClick={reset} className="gap-1.5">
+            <RefreshCw size={15} aria-hidden="true" />
+            {t.newGame}
+          </Button>
+          <Button variant={flagMode ? "accent" : "secondary"} aria-pressed={flagMode} onClick={() => setFlagMode((f) => !f)} className="gap-1.5">
+            <Flag size={15} aria-hidden="true" />
+            {flagMode ? t.flagOn : t.flagOff}
+          </Button>
+        </div>
       </div>
 
       {smiley && <Banner tone={state === "won" ? "win" : "lose"}>{state === "won" ? fmt(t.won, { time: clock(secs) }) : t.lost}</Banner>}
@@ -188,12 +195,18 @@ export default function Minesweeper({ t }: ToolProps) {
                 className={cn(
                   "grid place-items-center rounded-sm font-bold leading-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
                   size,
-                  c.open ? "bg-surface-card" : "bg-surface-muted shadow-xs hover:bg-surface-elevated",
+                  c.open ? "bg-surface-card" : "bg-brand-primary/20 shadow-xs hover:bg-brand-primary/35",
                   c.open && c.mine && "bg-semantic-error-muted",
                 )}
                 style={c.open && !c.mine && c.n ? { color: NUM_COLOUR[c.n] } : undefined}
               >
-                {c.open ? (c.mine ? <span className="h-3 w-3 rounded-full bg-text-primary" aria-hidden="true" /> : c.n || "") : c.flag ? <Flag size={14} className="text-semantic-error" aria-hidden="true" /> : ""}
+                {c.open ? (
+                  c.mine ? <span className="h-3 w-3 rounded-full bg-text-primary" aria-hidden="true" /> : c.n || ""
+                ) : c.flag ? (
+                  <Flag size={14} className={state === "lost" && !c.mine ? "text-text-tertiary line-through opacity-60" : "text-semantic-error"} aria-hidden="true" />
+                ) : (
+                  ""
+                )}
               </button>
             );
           })}

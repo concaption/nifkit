@@ -93,7 +93,7 @@ export default function ZmanimTool({ t }: ToolProps) {
         <RabbiNote>{t.rabbiNote}</RabbiNote>
       </div>
 
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.opinions}>
           <Select label={t.alot} value={s.alot} onChange={(v) => set({ alot: v })} searchable={false} options={[{ value: "alot161", label: t.deg161 }, { value: "alot72", label: t.min72 }, { value: "alot198", label: t.deg198 }, { value: "alot90", label: t.min90 }, { value: "alotTanya", label: t.deg169 }]} />
           <Select label={t.misheyakir} value={s.misheyakir} onChange={(v) => set({ misheyakir: v })} searchable={false} options={[{ value: "misheyakir115", label: t.deg115 }, { value: "misheyakir110", label: t.deg11 }, { value: "misheyakir102", label: t.deg102 }]} />

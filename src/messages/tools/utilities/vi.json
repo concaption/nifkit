@@ -19,8 +19,35 @@
       "margin": "Vùng trống viền (ô)",
       "previewAlt": "Xem trước mã QR",
       "copyImage": "Sao chép ảnh",
-      "lowContrast": "Độ tương phản thấp: một số máy quét có thể không đọc được mã này. Hãy dùng màu đậm trên nền sáng."
-    }
+      "lowContrast": "Độ tương phản thấp: một số máy quét có thể không đọc được mã này. Hãy dùng màu đậm trên nền sáng.",
+      "fix_https": "Điện thoại chỉ mở liên kết khi có https:// ở phía trước.",
+      "fix_mailto": "Chuyển thành liên kết email:",
+      "fix_tel": "Chuyển thành liên kết gọi điện:",
+      "otherKinds": "Cần loại mã khác?",
+      "kindWifi": "Mạng Wi-Fi",
+      "kindContact": "Danh thiếp",
+      "kindEvent": "Sự kiện lịch",
+      "transparent": "Trong suốt",
+      "logo": "Logo",
+      "addLogo": "Thêm logo",
+      "changeLogo": "Đổi logo",
+      "removeLogo": "Xóa",
+      "logoHint": "Logo được đặt ở giữa trên một nền nhỏ. Mức sửa lỗi chuyển sang H để mã vẫn quét được; hãy thử bằng điện thoại của bạn.",
+      "pScreen": "Màn hình hoặc tin nhắn",
+      "pScreenHint": "512 px với mức sửa lỗi tiêu chuẩn, để chia sẻ trên màn hình.",
+      "pCard": "Danh thiếp",
+      "pCardHint": "1024 px với mức sửa lỗi cao hơn cho mã in nhỏ.",
+      "pPrint": "Tờ rơi hoặc áp phích",
+      "pPrintHint": "2048 px với vùng trống rộng hơn để quét được từ xa.",
+      "pOutdoor": "Biển hiệu và nhãn dán",
+      "pOutdoorHint": "2048 px với mức sửa lỗi cao nhất, vẫn quét được khi bị trầy xước."
+    },
+    "howto": [
+      "Nhập hoặc dán một liên kết hay bất kỳ văn bản nào. Với Wi-Fi, danh thiếp hoặc sự kiện, hãy chọn loại mã tương ứng.",
+      "Đặt kích thước, màu sắc, vùng trống và mức sửa lỗi. Bạn có thể thêm logo vào giữa mã.",
+      "Xem bản xem trước trực tiếp. Nếu màu có độ tương phản quá thấp để quét, sẽ có cảnh báo hiện ra.",
+      "Tải mã về dạng PNG hoặc SVG, hoặc sao chép hình ảnh."
+    ]
   },
   "unit-converter": {
     "name": "Chuyển đổi đơn vị",
@@ -134,8 +161,24 @@
       "u_yr": "Năm (365.25 ngày)",
       "u_dec": "Thập kỷ",
       "u_cent": "Thế kỷ",
-      "u_mps": "Mét trên giây"
-    }
+      "u_mps": "Mét trên giây",
+      "u_nibble": "Nibble",
+      "u_Tbit": "Terabit",
+      "u_Pbit": "Petabit",
+      "u_Kibit": "Kibibit",
+      "u_Mibit": "Mebibit",
+      "u_Gibit": "Gibibit",
+      "u_Tibit": "Tebibit",
+      "u_Pibit": "Pebibit",
+      "u_fortnight": "Hai tuần",
+      "commonValues": "{from} sang {to}: các giá trị thường dùng"
+    },
+    "howto": [
+      "Chọn loại đơn vị: chiều dài, khối lượng, nhiệt độ, diện tích, thể tích, tốc độ, dữ liệu hoặc thời gian.",
+      "Nhập giá trị rồi chọn đơn vị bạn có và đơn vị bạn muốn đổi sang. Nút Đảo sẽ hoán đổi hai đơn vị.",
+      "Xem kết quả, cùng giá trị đó ở mọi đơn vị khác cùng loại.",
+      "Sao chép bất kỳ giá trị nào chỉ với một cú nhấp."
+    ]
   },
   "percentage-calculator": {
     "name": "Máy tính phần trăm",
@@ -143,8 +186,17 @@
     "t": {
       "q1": "|% của|là bao nhiêu?",
       "q2": "|bằng bao nhiêu % của|?",
-      "q3": "Từ|đến|là thay đổi"
-    }
+      "q3": "Từ|đến|là thay đổi",
+      "q4": "|là|% của số nào?",
+      "q5": "Tăng|thêm|% (ví dụ thuế hoặc tăng lương)",
+      "q6": "Giảm|đi|% (ví dụ giảm giá)"
+    },
+    "howto": [
+      "Tìm câu hỏi bạn muốn giải đáp, chẳng hạn 15% của 200 là bao nhiêu.",
+      "Nhập số của bạn vào các chỗ trống trong câu đó.",
+      "Xem kết quả ngay khi bạn gõ. Mỗi dòng hoạt động độc lập.",
+      "Dùng các dòng tăng và giảm cho thuế, tăng lương và giảm giá."
+    ]
   },
   "scientific-calculator": {
     "name": "Máy tính khoa học",
@@ -183,7 +235,13 @@
       "cube": "Lập phương",
       "nthRoot": "Căn: root(x, n)",
       "absolute": "Giá trị tuyệt đối"
-    }
+    },
+    "howto": [
+      "Gõ biểu thức bằng bàn phím từ bất kỳ đâu trên trang, hoặc dùng các phím trên màn hình.",
+      "Chọn độ hoặc radian cho lượng giác, và dùng phím chức năng thứ hai cho hàm ngược và hàm hyperbol.",
+      "Nhấn dấu bằng hoặc Enter để xem kết quả.",
+      "Nhấp vào một dòng trong lịch sử để dùng lại. Các phím nhớ giữ lại một giá trị giữa các phép tính."
+    ]
   },
   "loan-calculator": {
     "name": "Máy tính khoản vay",
@@ -216,8 +274,33 @@
       "year": "Năm",
       "date": "Ngày",
       "paymentCol": "Số tiền trả",
-      "enterValues": "Nhập số tiền vay, lãi suất và thời hạn (tối đa 100 năm)."
-    }
+      "enterValues": "Nhập số tiền vay, lãi suất và thời hạn (tối đa 100 năm).",
+      "solveFor": "Tính",
+      "solvePay": "Khoản thanh toán của tôi",
+      "solveAmount": "Tôi có thể vay bao nhiêu",
+      "budget": "Khoản thanh toán tôi chi trả được",
+      "budgetHint": "Mỗi kỳ, chưa tính khoản trả thêm.",
+      "termMonths": "Thời hạn (tháng)",
+      "termUnit": "Đơn vị thời hạn",
+      "unitYears": "Năm",
+      "unitMonths": "Tháng",
+      "canBorrow": "Bạn có thể vay",
+      "canBorrowSub": "Với khoản thanh toán {pay} mỗi kỳ ở mức lãi suất và thời hạn này.",
+      "pCar": "Vay mua xe",
+      "pCarHint": "$30,000 trong 5 năm với lãi suất khoảng 7%.",
+      "pPersonal": "Vay cá nhân",
+      "pPersonalHint": "$10,000 trong 3 năm với lãi suất khoảng 12%.",
+      "pStudent": "Vay sinh viên",
+      "pStudentHint": "$30,000 trong 10 năm với lãi suất khoảng 6%.",
+      "pHome": "Vay mua nhà",
+      "pHomeHint": "$250,000 trong 30 năm với lãi suất khoảng 6.5%."
+    },
+    "howto": [
+      "Nhập số tiền vay, lãi suất hằng năm và thời hạn theo năm hoặc tháng.",
+      "Chọn tần suất thanh toán và ngày thanh toán đầu tiên.",
+      "Xem khoản thanh toán, tổng lãi, tổng số tiền đã trả và ngày tất toán. Chuyển sang Tôi có thể vay bao nhiêu để tính từ khoản thanh toán.",
+      "Thêm khoản trả thêm để xem số lãi tiết kiệm được, và mở lịch trả nợ theo năm hoặc theo kỳ thanh toán."
+    ]
   },
   "compound-interest": {
     "name": "Máy tính lãi kép",
@@ -247,8 +330,30 @@
       "year": "Năm",
       "byYear": "Tăng trưởng theo năm",
       "balance": "Số dư",
-      "enterValues": "Nhập số tiền, lãi suất và số năm (tối đa 200)."
-    }
+      "enterValues": "Nhập số tiền, lãi suất và số năm (tối đa 200).",
+      "realLine": "{v} theo giá trị tiền hôm nay sau lạm phát",
+      "stepUp": "Tăng khoản gửi mỗi năm",
+      "stepUpHint": "Ví dụ 3% nếu bạn gửi thêm khi lương tăng.",
+      "inflation": "Lạm phát",
+      "inflationHint": "Cho biết kết quả có giá trị bao nhiêu theo tiền hôm nay.",
+      "doubling": "Thời gian nhân đôi",
+      "doublingHint": "Chỉ tính số tiền ban đầu, với lãi suất này",
+      "yearsN": "{n} năm",
+      "pSavings": "Tài khoản tiết kiệm",
+      "pSavingsHint": "Tiết kiệm lãi cao khoảng 4.5%, lãi kép hằng ngày, $200 mỗi tháng trong 5 năm.",
+      "pCd": "Chứng chỉ tiền gửi 1 năm",
+      "pCdHint": "Chứng chỉ tiền gửi lãi khoảng 4%, lãi kép hằng tháng, không gửi thêm.",
+      "pIndex": "Quỹ chỉ số",
+      "pIndexHint": "Khoảng 7% một năm, giả định phổ biến của thị trường chứng khoán dài hạn, $500 mỗi tháng trong 20 năm.",
+      "pRetire": "Hưu trí",
+      "pRetireHint": "30 năm gửi $500 mỗi tháng, tăng 3% mỗi năm, tính theo giá trị tiền hôm nay với lạm phát 2.5%."
+    },
+    "howto": [
+      "Nhập số tiền ban đầu, lãi suất hằng năm và số năm.",
+      "Chọn tần suất tính lãi kép, và thêm khoản gửi định kỳ cùng tần suất và thời điểm gửi.",
+      "Xem giá trị tương lai, tổng tiền gửi, tổng tiền lãi và lãi suất thực hằng năm.",
+      "Thêm mức tăng khoản gửi hằng năm hoặc lạm phát, rồi xem bảng tăng trưởng theo năm."
+    ]
   },
   "age-calculator": {
     "name": "Tính tuổi",
@@ -267,7 +372,13 @@
       "totalHours": "Số giờ",
       "today": "Hôm nay",
       "turning": "Tròn {n} tuổi vào {day}"
-    }
+    },
+    "howto": [
+      "Chọn ngày sinh.",
+      "Giữ nguyên hôm nay làm ngày để tính đến, hoặc chọn ngày khác.",
+      "Xem tuổi chính xác theo năm, tháng và ngày, cùng tổng số tháng, tuần, ngày và giờ.",
+      "Xem bạn sinh vào thứ mấy và còn bao nhiêu ngày nữa đến sinh nhật tiếp theo."
+    ]
   },
   "date-difference": {
     "name": "Khoảng cách giữa hai ngày",
@@ -286,7 +397,13 @@
       "workdaysHint": "Thứ Hai đến thứ Sáu, không trừ ngày lễ",
       "weekendDays": "Ngày cuối tuần",
       "minutes": "Phút"
-    }
+    },
+    "howto": [
+      "Chọn ngày bắt đầu và ngày kết thúc.",
+      "Chọn có tính cả ngày kết thúc hay không.",
+      "Xem khoảng cách theo năm, tháng và ngày, cùng tổng số ngày, tuần, giờ và phút.",
+      "Xem số ngày làm việc và ngày cuối tuần giữa hai ngày. Ngày lễ không được loại trừ."
+    ]
   },
   "timezone-converter": {
     "name": "Chuyển đổi múi giờ",
@@ -306,7 +423,13 @@
       "addZone": "Thêm múi giờ",
       "addZonePlaceholder": "Tìm thành phố và múi giờ",
       "dstGap": "Giờ này không tồn tại ở múi giờ đã chọn (đồng hồ nhảy tới do giờ mùa hè), nên dùng giờ hợp lệ gần nhất."
-    }
+    },
+    "howto": [
+      "Chọn múi giờ bạn muốn đổi từ đó.",
+      "Chọn ngày và giờ, hoặc nhấn Bây giờ.",
+      "Thêm các múi giờ bạn muốn so sánh.",
+      "Xem cùng một thời điểm ở từng múi giờ, được đánh dấu là giờ làm việc, ngoài giờ làm việc hoặc ban đêm. Giờ mùa hè được tự động xử lý."
+    ]
   },
   "length-converter": {
     "name": "Chuyển đổi chiều dài",
@@ -330,8 +453,16 @@
       "u_mi": "Dặm",
       "u_nmi": "Hải lý",
       "u_au": "Đơn vị thiên văn",
-      "u_ly": "Năm ánh sáng"
-    }
+      "u_ly": "Năm ánh sáng",
+      "commonValues": "{from} sang {to}: các giá trị thường dùng",
+      "ftInHint": "Mẹo: nhập chiều cao như 5'9\" hoặc 5 ft 9 in để đổi feet và inch cùng lúc."
+    },
+    "howto": [
+      "Nhập chiều dài bạn muốn đổi. Với chiều cao, bạn có thể nhập 5'9\" hoặc 5 ft 9 in.",
+      "Chọn đơn vị bạn có và đơn vị bạn muốn, chẳng hạn từ centimet sang inch. Nút Đảo sẽ hoán đổi hai đơn vị.",
+      "Xem kết quả, cùng chiều dài đó ở mọi đơn vị khác bên dưới.",
+      "Sao chép bất kỳ giá trị nào chỉ với một cú nhấp. Liên kết của trang sẽ lưu các số của bạn."
+    ]
   },
   "weight-converter": {
     "name": "Chuyển đổi khối lượng",
@@ -354,8 +485,15 @@
       "u_lb": "Pound",
       "u_st": "Stone",
       "u_tonUS": "Tấn ngắn (Mỹ)",
-      "u_tonUK": "Tấn dài (Anh)"
-    }
+      "u_tonUK": "Tấn dài (Anh)",
+      "commonValues": "{from} sang {to}: các giá trị thường dùng"
+    },
+    "howto": [
+      "Nhập khối lượng bạn muốn đổi.",
+      "Chọn đơn vị bạn có và đơn vị bạn muốn, chẳng hạn từ kilogam sang pound. Nút Đảo sẽ hoán đổi hai đơn vị.",
+      "Xem kết quả, cùng khối lượng đó ở mọi đơn vị khác bên dưới.",
+      "Sao chép bất kỳ giá trị nào chỉ với một cú nhấp. Liên kết của trang sẽ lưu các số của bạn."
+    ]
   },
   "temperature-converter": {
     "name": "Chuyển đổi nhiệt độ",
@@ -371,8 +509,15 @@
       "u_C": "Celsius",
       "u_F": "Fahrenheit",
       "u_K": "Kelvin",
-      "u_R": "Rankine"
-    }
+      "u_R": "Rankine",
+      "commonValues": "{from} sang {to}: các giá trị thường dùng"
+    },
+    "howto": [
+      "Nhập nhiệt độ bạn muốn đổi.",
+      "Chọn thang đo bạn có và thang đo bạn muốn, chẳng hạn từ độ C sang độ F. Nút Đảo sẽ hoán đổi hai thang đo.",
+      "Xem kết quả, cùng nhiệt độ đó theo Kelvin và Rankine nữa.",
+      "Xem công thức bên dưới kết quả và sao chép bất kỳ giá trị nào chỉ với một cú nhấp."
+    ]
   },
   "emi-calculator": {
     "name": "Máy tính EMI",
@@ -399,7 +544,15 @@
       "balance": "Dư nợ",
       "schedule": "Lịch trả nợ",
       "month": "Tháng",
-      "enterValues": "Nhập số tiền vay, lãi suất và thời hạn (tối đa 1,200 tháng)."
+      "enterValues": "Nhập số tiền vay, lãi suất và thời hạn (tối đa 1,200 tháng).",
+      "pHome": "Vay mua nhà",
+      "pHomeHint": "50 lakh trong 20 năm với lãi suất khoảng 8.5%.",
+      "pCar": "Vay mua xe",
+      "pCarHint": "8 lakh trong 5 năm với lãi suất khoảng 9%.",
+      "pPersonal": "Vay cá nhân",
+      "pPersonalHint": "5 lakh trong 3 năm với lãi suất khoảng 11%.",
+      "pEducation": "Vay học tập",
+      "pEducationHint": "10 lakh trong 7 năm với lãi suất khoảng 10%."
     }
   },
   "discount-calculator": {
@@ -448,7 +601,13 @@
       "actualTip": "Tip thực tế sau làm tròn",
       "compare": "So sánh các mức tip",
       "enterValues": "Nhập số tiền hóa đơn."
-    }
+    },
+    "howto": [
+      "Nhập số tiền hóa đơn và số người.",
+      "Chọn phần trăm tiền boa hoặc tự nhập. Thêm thuế nếu bạn muốn tính tiền boa trên số tiền trước thuế.",
+      "Xem tiền boa, tổng cộng và số tiền mỗi người phải trả.",
+      "Bật Làm tròn lên phần mỗi người để dễ trả tiền mặt, và so sánh các mức tiền boa phổ biến trong bảng."
+    ]
   },
   "percentage-change": {
     "name": "Máy tính phần trăm thay đổi",
@@ -511,7 +670,15 @@
       "q1": "Tứ phân vị thứ nhất",
       "q3": "Tứ phân vị thứ ba",
       "sorted": "Đã sắp xếp",
-      "enterValues": "Nhập vài con số."
+      "enterValues": "Nhập vài con số.",
+      "steps": "Các bước",
+      "stepMean": "Trung bình cộng: cộng các giá trị rồi chia cho số lượng giá trị.",
+      "stepSort": "Sắp xếp các giá trị từ nhỏ đến lớn.",
+      "stepMedianOdd": "Trung vị: với số lượng lẻ, đó là giá trị ở giữa (vị trí {pos}).",
+      "stepMedianEven": "Trung vị: với số lượng chẵn, lấy trung bình của hai giá trị ở giữa (vị trí {a} và {b}).",
+      "stepMode": "Yếu vị: giá trị hoặc các giá trị xuất hiện nhiều nhất ({n} lần).",
+      "stepNoMode": "Yếu vị: mọi giá trị xuất hiện như nhau, nên không có yếu vị.",
+      "stepRange": "Khoảng biến thiên: giá trị lớn nhất trừ giá trị nhỏ nhất."
     }
   },
   "time-calculator": {
@@ -553,8 +720,23 @@
       "separator": "Dấu phân tách",
       "sepComma": "Dấu phẩy",
       "sepSpace": "Dấu cách",
-      "sepLine": "Xuống dòng"
-    }
+      "sepLine": "Xuống dòng",
+      "presets": "Khoảng nhanh",
+      "previous": "Trước đó",
+      "spaceHint": "Nhấn Space để bốc lại. Liên kết của trang sẽ lưu khoảng số của bạn.",
+      "pDice": "Xúc xắc",
+      "pDiceHint": "Một lần tung xúc xắc sáu mặt.",
+      "pLottery": "Xổ số 6/49",
+      "pLotteryHint": "Sáu số khác nhau từ 1 đến 49, đã sắp xếp.",
+      "pPin": "Mã PIN 4 chữ số",
+      "pPinHint": "Bốn chữ số ngẫu nhiên cho mã hoặc PIN."
+    },
+    "howto": [
+      "Đặt số nhỏ nhất và lớn nhất, hoặc chạm vào một khoảng nhanh như 1 đến 100.",
+      "Chọn cần bao nhiêu số, và bật Không lặp, Sắp xếp hoặc số thập phân nếu muốn.",
+      "Nhấn Tạo, hoặc nhấn phím cách để bốc lại.",
+      "Sao chép các số với dấu phân cách bạn đã chọn. Liên kết của trang sẽ lưu khoảng số của bạn."
+    ]
   },
   "speed-converter": {
     "name": "Chuyển đổi tốc độ",
@@ -571,7 +753,8 @@
       "u_fts": "Foot trên giây",
       "u_mach": "Tốc độ âm thanh (20 °C)",
       "u_c": "Tốc độ ánh sáng",
-      "u_mps": "Mét trên giây"
+      "u_mps": "Mét trên giây",
+      "commonValues": "{from} sang {to}: các giá trị thường dùng"
     }
   },
   "area-converter": {
@@ -593,7 +776,8 @@
       "u_ft2": "Foot vuông",
       "u_yd2": "Yard vuông",
       "u_ac": "Mẫu Anh",
-      "u_mi2": "Dặm vuông"
+      "u_mi2": "Dặm vuông",
+      "commonValues": "{from} sang {to}: các giá trị thường dùng"
     }
   },
   "volume-converter": {
@@ -621,7 +805,8 @@
       "u_galUS": "Gallon Mỹ",
       "u_flozUK": "Fluid ounce Anh",
       "u_ptUK": "Pint Anh",
-      "u_galUK": "Gallon Anh"
+      "u_galUK": "Gallon Anh",
+      "commonValues": "{from} sang {to}: các giá trị thường dùng"
     }
   },
   "bytes-converter": {
@@ -647,7 +832,16 @@
       "u_MiB": "Mebibyte",
       "u_GiB": "Gibibyte",
       "u_TiB": "Tebibyte",
-      "u_PiB": "Pebibyte"
+      "u_PiB": "Pebibyte",
+      "u_nibble": "Nibble",
+      "u_Tbit": "Terabit",
+      "u_Pbit": "Petabit",
+      "u_Kibit": "Kibibit",
+      "u_Mibit": "Mebibit",
+      "u_Gibit": "Gibibit",
+      "u_Tibit": "Tebibit",
+      "u_Pibit": "Pebibit",
+      "commonValues": "{from} sang {to}: các giá trị thường dùng"
     }
   },
   "sip-calculator": {
@@ -918,7 +1112,15 @@
       "reduced": "Sau khi chia cho ƯCLN",
       "reducedHint": "Tỷ lệ tối giản",
       "steps": "Thuật toán Euclid",
-      "enterValues": "Nhập ít nhất hai số nguyên."
+      "enterValues": "Nhập ít nhất hai số nguyên.",
+      "primeMethod": "Phương pháp phân tích ra thừa số nguyên tố",
+      "number": "Số",
+      "factorization": "Thừa số nguyên tố",
+      "gcfShort": "ƯCLN",
+      "lcmShort": "BCNN",
+      "primeRule": "ƯCLN: nhân các số nguyên tố chung của mọi số, mỗi số lấy lũy thừa nhỏ nhất. BCNN: nhân tất cả các số nguyên tố xuất hiện, mỗi số lấy lũy thừa lớn nhất.",
+      "listMethod": "Liệt kê các ước",
+      "listRule": "Các ước trong ngoặc chia hết cho mọi số; ước lớn nhất trong số đó, {g}, là ƯCLN."
     }
   },
   "factorial-calculator": {

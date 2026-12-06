@@ -185,11 +185,12 @@ export function ClearOrExample({ empty, sample, t, c, onClear, onSample }: { emp
 
 /**
  * Toggle that reveals rarely used options. Inside a `Controls` row the options wrap onto their own line.
- * Reads t.moreOptions and t.fewerOptions.
+ * Labels come from the common strings (`c.moreOptions` / `c.fewerOptions`); `t` is accepted for old call sites
+ * and only used when `c` is missing.
  */
-export function MoreOptions({ t, children }: { t: T; children: ReactNode }) {
+export function MoreOptions({ c, t, children }: { c?: Common; t?: T; children: ReactNode }) {
   return (
-    <KitMoreOptions more={t.moreOptions} fewer={t.fewerOptions} className="basis-full">
+    <KitMoreOptions c={c} more={c ? undefined : t?.moreOptions} fewer={c ? undefined : t?.fewerOptions} className="basis-full">
       {children}
     </KitMoreOptions>
   );

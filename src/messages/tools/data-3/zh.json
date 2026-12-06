@@ -1,1 +1,265 @@
-{}
+{
+  "env-to-json": {
+    "name": ".env 转 JSON",
+    "desc": "将 .env 文件转换为 JSON，支持处理注释、引号、export 行和多行值。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "indent": "缩进",
+      "spaces": "个空格",
+      "tab": "制表符",
+      "minify": "压缩",
+      "nest": "嵌套键",
+      "nestNone": "保持键扁平",
+      "nestDouble": "按 __ 拆分（DB__HOST）",
+      "nestSingle": "按 _ 拆分（DB_HOST）",
+      "nestDot": "按 . 拆分（db.host）",
+      "types": "识别数字和布尔值",
+      "expand": "展开 ${VAR} 引用",
+      "sortKeys": "键排序",
+      "badLine": "已跳过第 {line} 行：{text}",
+      "dupe": "{key} 被设置了多次，以最后一个值为准。",
+      "conflict": "{key} 与其他键冲突，已跳过。",
+      "vars": "变量",
+      "dupes": "重复项",
+      "skipped": "已跳过的行"
+    }
+  },
+  "json-to-env": {
+    "name": "JSON 转 .env",
+    "desc": "将 JSON 对象转换为 .env 行，并把嵌套键展开为 DB__HOST 这样的名称。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "invalidJson": "第 {line} 行第 {col} 列的 JSON 无效",
+      "needObject": "请粘贴 JSON 对象。",
+      "sep": "嵌套键分隔符",
+      "quote": "引号",
+      "quoteAuto": "仅在需要时",
+      "quoteDouble": "始终使用\"双引号\"",
+      "quoteSingle": "始终使用'单引号'",
+      "quoteNone": "从不",
+      "upper": "UPPER_SNAKE_CASE 名称",
+      "arrays": "数组",
+      "arraysIndex": "每项一个变量（_0、_1）",
+      "arraysComma": "逗号分隔",
+      "arraysJson": "JSON 文本",
+      "prefix": "名称前缀",
+      "exportPrefix": "添加 \"export\"",
+      "collision": "两个键生成了相同的名称："
+    }
+  },
+  "properties-to-yaml": {
+    "name": "Properties 转 YAML",
+    "desc": "将 Java 或 Spring Boot 的 .properties 文件转换为嵌套的 application.yml YAML。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "indent": "缩进",
+      "spaces": "个空格",
+      "types": "识别数字和布尔值",
+      "sortKeys": "键排序",
+      "badLine": "已跳过第 {line} 行：{text}",
+      "conflict": "{key} 与上级键冲突，已跳过（YAML 无法同时包含两者）。"
+    }
+  },
+  "yaml-to-properties": {
+    "name": "YAML 转 Properties",
+    "desc": "将 YAML（如 Spring Boot 的 application.yml）展平为带点号键的 .properties 文件。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "invalidYaml": "无法解析 YAML",
+      "needMap": "每个 YAML 文档必须是键的映射。",
+      "arrays": "列表",
+      "arraysBracket": "带索引：key[0]=a（Spring）",
+      "arraysDot": "点号：key.0=a",
+      "arraysComma": "逗号分隔：key=a,b",
+      "sep": "分隔符",
+      "ascii": "转义非 ASCII 字符（\\uXXXX）",
+      "spaces": "分隔符两侧加空格",
+      "sortKeys": "键排序"
+    }
+  },
+  "ini-to-json": {
+    "name": "INI 转 JSON",
+    "desc": "将 INI 和 .cfg 配置文件解析为 JSON，支持节、嵌套节、数组和注释。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "indent": "缩进",
+      "spaces": "个空格",
+      "tab": "制表符",
+      "minify": "压缩",
+      "types": "识别数字和布尔值",
+      "nested": "将带点号的节转为嵌套对象",
+      "dupes": "重复的键",
+      "dupesLast": "以最后一个值为准",
+      "dupesArray": "合并为数组",
+      "badLine": "已跳过第 {line} 行：{text}"
+    }
+  },
+  "json-to-ini": {
+    "name": "JSON 转 INI",
+    "desc": "将 JSON 对象转换为 INI 文件，对象转为 [节]，数组转为重复的键。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "invalidJson": "第 {line} 行第 {col} 列的 JSON 无效",
+      "needObject": "请粘贴 JSON 对象。",
+      "nested": "嵌套对象",
+      "nestedDotted": "带点号的节 [a.b]",
+      "nestedFlatten": "节内使用带点号的键",
+      "arrays": "数组",
+      "arraysRepeat": "重复该键",
+      "arraysComma": "逗号分隔",
+      "spaces": "= 两侧加空格",
+      "quote": "为需要的字符串加引号"
+    }
+  },
+  "plist-to-json": {
+    "name": "Plist 转 JSON",
+    "desc": "将 Apple 属性列表转换为 JSON：支持 XML plist 和二进制 bplist 文件，如 Info.plist。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "indent": "缩进",
+      "spaces": "个空格",
+      "tab": "制表符",
+      "minify": "压缩",
+      "plist": "属性列表",
+      "dataAs": "Data 值输出为",
+      "sortKeys": "键排序",
+      "invalid": "无法读取此 plist",
+      "binary": "二进制 plist",
+      "placeholder": "粘贴 XML plist，或打开或拖入 .plist 文件（XML 或二进制）",
+      "tryBinary": "试试二进制 plist 示例"
+    }
+  },
+  "sql-to-json": {
+    "name": "SQL 转 JSON",
+    "desc": "从 SQL INSERT 语句和转储文件中提取数据行并输出为 JSON，每个表对应一个数组。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "indent": "缩进",
+      "spaces": "个空格",
+      "tab": "制表符",
+      "minify": "压缩",
+      "shape": "输出",
+      "shapeAuto": "行（多个表时分组）",
+      "shapeGrouped": "始终按表分组",
+      "shapeArrays": "数组（首行为表头）",
+      "backslash": "字符串中的反斜杠转义（MySQL）",
+      "noInserts": "未找到 INSERT ... VALUES 语句。",
+      "skippedStmt": "已跳过（仅读取 INSERT ... VALUES）：{sql}",
+      "mismatch": "{table}：有一行包含 {got} 个值，但共有 {want} 列。",
+      "tables": "表",
+      "rows": "行",
+      "skipped": "已跳过的语句"
+    }
+  },
+  "sql-to-mongodb": {
+    "name": "SQL 转 MongoDB",
+    "desc": "将 SQL 的 SELECT、INSERT、UPDATE 和 DELETE 查询转换为 MongoDB 的 find、aggregate 和更新调用。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "style": "语法",
+      "styleShell": "mongosh",
+      "styleNode": "Node.js 驱动",
+      "pretty": "美化输出",
+      "cannot": "无法转换此查询",
+      "supported": "支持 WHERE（=、<>、<、>、IN、BETWEEN、LIKE、IS NULL、AND、OR、NOT）、GROUP BY 搭配 COUNT、SUM、AVG、MIN 和 MAX、HAVING、ORDER BY、LIMIT 和 OFFSET。不支持转换 JOIN 和子查询。"
+    }
+  },
+  "docker-run-to-compose": {
+    "name": "Docker Run 转 Compose",
+    "desc": "将 docker run 命令转换为包含端口、卷、环境变量和健康检查的 docker compose 文件。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "noRun": "未找到 docker run 命令。",
+      "env": "环境变量",
+      "keepName": "保留 container_name",
+      "external": "将卷和网络标记为 external",
+      "version": "添加旧版 version: 字段"
+    }
+  },
+  "compose-to-kubernetes": {
+    "name": "Compose 转 Kubernetes",
+    "desc": "将 docker compose 文件转换为 Kubernetes 的 Deployment、Service 和 PersistentVolumeClaim。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "invalidYaml": "无法解析 YAML",
+      "noServices": "在此 compose 文件中未找到 services: 部分。",
+      "serviceType": "Service 类型",
+      "namespace": "命名空间",
+      "configMap": "将环境变量转为 ConfigMap",
+      "storage": "卷大小",
+      "probes": "将健康检查转为探针"
+    }
+  },
+  "postman-to-openapi": {
+    "name": "Postman 转 OpenAPI",
+    "desc": "将 Postman 集合（v2.0 或 v2.1）转换为 YAML 或 JSON 格式的 OpenAPI 3.0 规范。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "invalidJson": "第 {line} 行第 {col} 列的 JSON 无效",
+      "collection": "Postman 集合",
+      "notCollection": "这不是 Postman 集合（未找到 \"item\" 列表）。",
+      "converted": "已转换 {n} 个请求。",
+      "format": "格式",
+      "examples": "包含示例",
+      "tags": "将文件夹转为标签"
+    }
+  },
+  "json-to-graphql": {
+    "name": "JSON 转 GraphQL Schema",
+    "desc": "根据示例 JSON 数据生成 GraphQL 类型定义，支持嵌套类型和非空字段。",
+    "t": {
+      "openFile": "打开文件",
+      "example": "试试示例",
+      "invalidJson": "第 {line} 行第 {col} 列的 JSON 无效",
+      "needObject": "请粘贴 JSON 对象或对象数组。",
+      "root": "根类型名称",
+      "required": "将始终存在的字段标记为非空（!）",
+      "ids": "id 字段使用 ID 类型",
+      "dateTime": "ISO 日期使用 DateTime 标量",
+      "inputs": "同时生成输入类型",
+      "query": "添加 Query 类型"
+    }
+  },
+  "protobuf-to-json": {
+    "name": "Protobuf 转 JSON",
+    "desc": "使用 .proto 模式将二进制 Protocol Buffers 消息解码为 JSON，也可在没有模式的情况下查看。",
+    "t": {
+      "mode": "解码",
+      "withSchema": "使用 .proto 模式",
+      "withoutSchema": "不使用模式",
+      "messageType": "消息类型",
+      "stream": "长度前缀流",
+      "enumNames": "枚举名称",
+      "longs": "64 位整数",
+      "longsString": "字符串",
+      "longsNumber": "数字",
+      "bytesAs": "字节输出为",
+      "bytesArray": "数字数组",
+      "defaults": "包含默认值",
+      "schema": ".proto 模式",
+      "openProto": "打开 .proto",
+      "message": "消息（十六进制或 base64）",
+      "messagePlaceholder": "0a 03 41 64 61 ... 或 CgNBZGE=",
+      "dropHint": "或拖入二进制消息文件（.bin、.pb）",
+      "binaryFile": "二进制文件",
+      "byteCount": "{n} 字节",
+      "badSchema": "模式错误",
+      "badBytes": "请输入十六进制或 base64 格式的消息，或拖入二进制文件。",
+      "decodeFailed": "无法解码",
+      "messagesDecoded": "已解码 {n} 条消息。",
+      "rawNote": "没有模式时，键为字段编号。类似文本的值会显示为字符串，嵌套消息为推测结果，请对照你的模式核对结果。"
+    }
+  }
+}

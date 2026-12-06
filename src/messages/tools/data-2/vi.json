@@ -1,0 +1,327 @@
+{
+  "json-to-yaml": {
+    "name": "JSON sang YAML",
+    "desc": "Chuyển JSON thành YAML gọn gàng, dễ đọc với tùy chọn thụt lề và dấu ngoặc kép.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "invalidJson": "JSON không hợp lệ tại dòng {line}, cột {col}",
+      "indent": "Thụt lề",
+      "spaces": "dấu cách",
+      "quotes": "Dấu ngoặc của chuỗi",
+      "quotesAuto": "Chỉ khi cần",
+      "quotesSingle": "Luôn dùng 'ngoặc đơn'",
+      "quotesDouble": "Luôn dùng \"ngoặc kép\"",
+      "sortKeys": "Sắp xếp khóa",
+      "flow": "Tập hợp",
+      "flowBlock": "Dạng khối ở mọi cấp",
+      "flowDeep": "Gộp một dòng từ dưới 2 cấp",
+      "flowNested": "Gộp một dòng từ dưới 1 cấp",
+      "wrap": "Ngắt dòng chuỗi dài ở 80 cột",
+      "docs": "Mảng cấp cao nhất thành các tài liệu riêng (---)"
+    }
+  },
+  "json-to-xml": {
+    "name": "JSON sang XML",
+    "desc": "Chuyển JSON thành XML hợp lệ, với thuộc tính, phần tử gốc tùy chỉnh và cách xử lý mảng do bạn chọn.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "invalidJson": "JSON không hợp lệ tại dòng {line}, cột {col}",
+      "root": "Phần tử gốc",
+      "rootAuto": "Tự động",
+      "arrays": "Mảng",
+      "arraysRepeat": "Lặp lại phần tử",
+      "arraysWrap": "Bọc các mục trong phần tử",
+      "indent": "Thụt lề",
+      "spaces": "dấu cách",
+      "tab": "Tab",
+      "minify": "Rút gọn",
+      "declaration": "Khai báo XML",
+      "itemName": "Tên mục của mảng",
+      "attrPrefix": "Tiền tố thuộc tính",
+      "attrPrefixNone": "Không (không có thuộc tính)",
+      "textKey": "Khóa văn bản",
+      "cdata": "Dùng CDATA cho văn bản có < > &"
+    }
+  },
+  "xml-to-json": {
+    "name": "XML sang JSON",
+    "desc": "Chuyển XML thành JSON, giữ nguyên thuộc tính, phần tử lặp và văn bản theo cách bạn chọn.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "indent": "Thụt lề",
+      "spaces": "dấu cách",
+      "tab": "Tab",
+      "minify": "Rút gọn",
+      "attrPrefix": "Tiền tố thuộc tính",
+      "attrPrefixNone": "Không (gộp chung)",
+      "textKey": "Khóa văn bản",
+      "keepAttrs": "Giữ thuộc tính",
+      "detectTypes": "Nhận diện số và boolean",
+      "alwaysArray": "Luôn dùng mảng",
+      "stripNs": "Bỏ namespace",
+      "trimText": "Cắt khoảng trắng thừa",
+      "keepComments": "Giữ chú thích",
+      "invalidXml": "XML không hợp lệ",
+      "invalidXmlAt": "XML không hợp lệ tại dòng {line}, cột {col}"
+    }
+  },
+  "json-to-toml": {
+    "name": "JSON sang TOML",
+    "desc": "Chuyển JSON thành tệp cấu hình TOML với bảng và mảng bảng đúng chuẩn.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "invalidJson": "JSON không hợp lệ tại dòng {line}, cột {col}",
+      "sortKeys": "Sắp xếp khóa",
+      "nulls": "Giá trị null",
+      "nullsDrop": "Bỏ qua (TOML không có null)",
+      "nullsEmpty": "Ghi thành chuỗi rỗng",
+      "rootKey": "Khóa cho mảng cấp cao nhất",
+      "invalidYaml": "Không thể phân tích YAML",
+      "invalidToml": "Không thể phân tích TOML",
+      "wrappedRoot": "TOML cần một bảng ở cấp cao nhất nên giá trị đã được đặt trong \"{key}\".",
+      "nullsDropped": "Đã bỏ qua {n} giá trị null.",
+      "nullsEmptied": "Đã ghi {n} giá trị null thành chuỗi rỗng."
+    }
+  },
+  "toml-to-json": {
+    "name": "TOML sang JSON",
+    "desc": "Phân tích tệp TOML (Cargo.toml, pyproject.toml, tệp cấu hình) và nhận cùng dữ liệu dưới dạng JSON.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "indent": "Thụt lề",
+      "spaces": "dấu cách",
+      "tab": "Tab",
+      "minify": "Rút gọn",
+      "sortKeys": "Sắp xếp khóa",
+      "invalidToml": "Không thể phân tích TOML"
+    }
+  },
+  "yaml-to-toml": {
+    "name": "YAML sang TOML",
+    "desc": "Chuyển cấu hình YAML thành TOML, xử lý giá trị null theo cách TOML yêu cầu.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "sortKeys": "Sắp xếp khóa",
+      "nulls": "Giá trị null",
+      "nullsDrop": "Bỏ qua (TOML không có null)",
+      "nullsEmpty": "Ghi thành chuỗi rỗng",
+      "rootKey": "Khóa cho mảng cấp cao nhất",
+      "invalidYaml": "Không thể phân tích YAML",
+      "invalidToml": "Không thể phân tích TOML",
+      "wrappedRoot": "TOML cần một bảng ở cấp cao nhất nên giá trị đã được đặt trong \"{key}\".",
+      "nullsDropped": "Đã bỏ qua {n} giá trị null.",
+      "nullsEmptied": "Đã ghi {n} giá trị null thành chuỗi rỗng."
+    }
+  },
+  "toml-to-yaml": {
+    "name": "TOML sang YAML",
+    "desc": "Chuyển tệp TOML thành YAML, giữ nguyên bảng, mảng và ngày tháng.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "indent": "Thụt lề",
+      "spaces": "dấu cách",
+      "sortKeys": "Sắp xếp khóa",
+      "invalidToml": "Không thể phân tích TOML"
+    }
+  },
+  "xml-to-yaml": {
+    "name": "XML sang YAML",
+    "desc": "Chuyển tài liệu XML thành YAML dễ đọc, với tùy chọn kiểm soát thuộc tính và phần tử lặp.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "indent": "Thụt lề",
+      "spaces": "dấu cách",
+      "attrPrefix": "Tiền tố thuộc tính",
+      "attrPrefixNone": "Không (gộp chung)",
+      "textKey": "Khóa văn bản",
+      "keepAttrs": "Giữ thuộc tính",
+      "detectTypes": "Nhận diện số và boolean",
+      "alwaysArray": "Luôn dùng mảng",
+      "stripNs": "Bỏ namespace",
+      "trimText": "Cắt khoảng trắng thừa",
+      "keepComments": "Giữ chú thích",
+      "invalidXml": "XML không hợp lệ",
+      "invalidXmlAt": "XML không hợp lệ tại dòng {line}, cột {col}"
+    }
+  },
+  "json-to-excel": {
+    "name": "JSON sang Excel",
+    "desc": "Chuyển mảng JSON thành bảng tính Excel, với các trường lồng nhau thành cột và mỗi mảng một trang tính.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "invalidJson": "JSON không hợp lệ tại dòng {line}, cột {col}",
+      "format": "Định dạng tệp",
+      "autoWidth": "Vừa độ rộng cột",
+      "preview": "Xem trước",
+      "sheetsCount": "{n} trang tính",
+      "rowsCols": "{rows} hàng, {cols} cột",
+      "downloadFile": "Tải xuống {ext}",
+      "rowsShown": "Hiển thị {shown} trên {total} hàng",
+      "sheetName": "Tên trang tính",
+      "nested": "Giá trị lồng nhau",
+      "nestedFlatten": "Làm phẳng thành các cột có dấu chấm",
+      "nestedJson": "Giữ dưới dạng văn bản JSON",
+      "sheetPerKey": "Đã tạo một trang tính cho mỗi mảng trong số {n} mảng của đối tượng.",
+      "needArray": "Hãy dán một mảng JSON gồm các đối tượng, hoặc một đối tượng có các giá trị là mảng."
+    }
+  },
+  "excel-to-json": {
+    "name": "Excel sang JSON",
+    "desc": "Chuyển trang tính Excel, ODS hoặc Numbers thành JSON, mỗi trang tính là một mảng các hàng.",
+    "t": {
+      "dropHint": "Tệp Excel .xlsx, .xls, OpenDocument .ods hoặc Numbers",
+      "readError": "Không thể đọc sổ làm việc này",
+      "formatted": "Dùng giá trị hiển thị (theo định dạng)",
+      "hiddenSheets": "Bao gồm trang tính ẩn",
+      "indent": "Thụt lề",
+      "spaces": "dấu cách",
+      "tab": "Tab",
+      "minify": "Rút gọn",
+      "sheet": "Trang tính",
+      "allSheets": "Tất cả trang tính (theo tên)",
+      "shape": "Hàng dưới dạng",
+      "shapeObjects": "Đối tượng (hàng đầu = khóa)",
+      "shapeArrays": "Mảng các ô",
+      "emptyCells": "Ô trống",
+      "emptyNull": "null",
+      "emptyOmit": "Bỏ khóa",
+      "sheets": "Trang tính",
+      "rows": "Hàng",
+      "jsonSize": "Kích thước JSON"
+    }
+  },
+  "csv-to-excel": {
+    "name": "CSV sang Excel",
+    "desc": "Chuyển tệp CSV thành bảng tính Excel với số, ngày thật và bộ lọc ở hàng tiêu đề.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "format": "Định dạng tệp",
+      "autoWidth": "Vừa độ rộng cột",
+      "preview": "Xem trước",
+      "sheetsCount": "{n} trang tính",
+      "rowsCols": "{rows} hàng, {cols} cột",
+      "downloadFile": "Tải xuống {ext}",
+      "rowsShown": "Hiển thị {shown} trên {total} hàng",
+      "sheetName": "Tên trang tính",
+      "delimiter": "Ký tự phân cách",
+      "auto": "Tự động nhận diện",
+      "tab": "Tab",
+      "hasHeader": "Hàng đầu tiên là tiêu đề",
+      "detectTypes": "Nhận diện số và boolean",
+      "detectDates": "Nhận diện ngày ISO"
+    }
+  },
+  "excel-to-csv": {
+    "name": "Excel sang CSV",
+    "desc": "Xuất mỗi trang tính của sổ làm việc Excel thành một tệp CSV riêng, hoặc tất cả trong một tệp zip.",
+    "t": {
+      "dropHint": "Tệp Excel .xlsx, .xls, OpenDocument .ods hoặc Numbers",
+      "readError": "Không thể đọc sổ làm việc này",
+      "formatted": "Dùng giá trị hiển thị (theo định dạng)",
+      "hiddenSheets": "Bao gồm trang tính ẩn",
+      "delimiter": "Ký tự phân cách",
+      "tab": "Tab",
+      "lineEndings": "Kiểu kết thúc dòng",
+      "bom": "Thêm BOM (cho Excel trên Windows)",
+      "sheetsCount": "{n} trang tính",
+      "rowsCount": "{n} hàng",
+      "emptySheet": "Trang tính này trống.",
+      "rowsShown": "Hiển thị {shown} trên {total} hàng"
+    }
+  },
+  "csv-to-markdown": {
+    "name": "CSV sang bảng Markdown",
+    "desc": "Chuyển CSV thành bảng Markdown căn chỉnh gọn gàng cho README, tài liệu và bình luận GitHub.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "align": "Căn lề",
+      "alignAuto": "Tự động (số căn phải)",
+      "alignNone": "Mặc định",
+      "alignLeft": "Trái",
+      "alignCenter": "Giữa",
+      "alignRight": "Phải",
+      "pretty": "Đệm cột cho đều",
+      "boldHeader": "In đậm tiêu đề",
+      "preview": "Xem trước",
+      "rowsShown": "Hiển thị {shown} trên {total} hàng",
+      "rowsCols": "{rows} hàng, {cols} cột",
+      "delimiter": "Ký tự phân cách",
+      "auto": "Tự động nhận diện",
+      "tab": "Tab",
+      "hasHeader": "Hàng đầu tiên là tiêu đề",
+      "column": "Cột"
+    }
+  },
+  "json-to-markdown-table": {
+    "name": "JSON sang bảng Markdown",
+    "desc": "Chuyển mảng JSON gồm các đối tượng thành bảng Markdown, với các trường lồng nhau thành cột.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "invalidJson": "JSON không hợp lệ tại dòng {line}, cột {col}",
+      "align": "Căn lề",
+      "alignAuto": "Tự động (số căn phải)",
+      "alignNone": "Mặc định",
+      "alignLeft": "Trái",
+      "alignCenter": "Giữa",
+      "alignRight": "Phải",
+      "pretty": "Đệm cột cho đều",
+      "boldHeader": "In đậm tiêu đề",
+      "preview": "Xem trước",
+      "rowsShown": "Hiển thị {shown} trên {total} hàng",
+      "rowsCols": "{rows} hàng, {cols} cột",
+      "nested": "Giá trị lồng nhau",
+      "nestedFlatten": "Làm phẳng thành các cột có dấu chấm",
+      "nestedJson": "Giữ dưới dạng văn bản JSON",
+      "key": "Khóa",
+      "value": "Giá trị",
+      "needArray": "Hãy dán một mảng JSON gồm các đối tượng, một mảng các mảng, hoặc một đối tượng."
+    }
+  },
+  "jsonl-to-json": {
+    "name": "JSON Lines sang JSON",
+    "desc": "Chuyển NDJSON hoặc JSON Lines thành một mảng JSON và xem chính xác những dòng nào bị lỗi.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "indent": "Thụt lề",
+      "spaces": "dấu cách",
+      "tab": "Tab",
+      "minify": "Rút gọn",
+      "wrap": "Kết quả",
+      "wrapNone": "Mảng thường [...]",
+      "skipBad": "Bỏ qua các dòng lỗi",
+      "badLine": "Dòng {line}: {msg}",
+      "records": "Bản ghi",
+      "invalid": "Dòng lỗi",
+      "blank": "Dòng trống"
+    }
+  },
+  "json-to-jsonl": {
+    "name": "JSON sang JSON Lines",
+    "desc": "Tách mảng JSON thành NDJSON / JSON Lines, mỗi dòng một bản ghi gọn.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "invalidJson": "JSON không hợp lệ tại dòng {line}, cột {col}",
+      "arrayKey": "Mảng cần tách",
+      "sortKeys": "Sắp xếp khóa",
+      "ascii": "Escape ký tự non-ASCII",
+      "crlf": "Kết thúc dòng kiểu Windows (CRLF)",
+      "usedKey": "Đã tách mảng \"{key}\" ({n} bản ghi).",
+      "lines": "Dòng",
+      "longest": "Dòng dài nhất (ký tự)"
+    }
+  }
+}

@@ -345,7 +345,15 @@
       "strongHint": "Images plus petites, de qualité inférieure.",
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe est incorrect.",
-      "imagesOptimizedN": "{n} images sur {total} recompressées"
+      "imagesOptimizedN": "{n} images sur {total} recompressées",
+      "pEmail": "E-mail",
+      "pEmailHint": "Forte compression, assez léger pour être joint à un e-mail.",
+      "pScreen": "Écran",
+      "pScreenHint": "Taille équilibrée, reste net pour la lecture sur écran.",
+      "pPrint": "Impression",
+      "pPrintHint": "Compression légère qui préserve la qualité des images pour l'impression.",
+      "pSmallest": "Le plus petit",
+      "pSmallestHint": "Aplatit les pages en images grises pour obtenir le fichier le plus léger. Le texte n'est plus sélectionnable."
     }
   },
   "pdf-organizer": {
@@ -723,7 +731,13 @@
       "password": "Mot de passe",
       "quality": "Résolution",
       "unlock": "Déverrouiller",
-      "wrongPassword": "Ce mot de passe est incorrect."
+      "wrongPassword": "Ce mot de passe est incorrect.",
+      "pScreen": "Écran",
+      "pScreenHint": "JPG en 144 DPI, net sur écran et léger à partager.",
+      "pPrint": "Impression",
+      "pPrintHint": "JPG en 288 DPI haute qualité, proche de la résolution d'impression.",
+      "pThumbs": "Miniatures",
+      "pThumbsHint": "Petits aperçus de chaque page en 72 DPI."
     }
   },
   "pdf-watermark": {
@@ -762,7 +776,19 @@
       "tl": "En haut à gauche",
       "tr": "En haut à droite",
       "unlock": "Déverrouiller",
-      "wrongPassword": "Ce mot de passe est incorrect."
+      "wrongPassword": "Ce mot de passe est incorrect.",
+      "pConfidential": "Confidentiel",
+      "pConfidentialHint": "Un CONFIDENTIEL rouge au milieu de chaque page.",
+      "pDraft": "Brouillon",
+      "pDraftHint": "Un BROUILLON gris sur chaque page tant que le document n'est pas terminé.",
+      "pCopy": "Copie",
+      "pCopyHint": "COPIE en gris clair répété sur toutes les pages.",
+      "pSample": "Échantillon",
+      "pSampleHint": "ÉCHANTILLON répété sur toutes les pages, pour les aperçus partagés avant paiement.",
+      "wConfidential": "CONFIDENTIEL",
+      "wDraft": "BROUILLON",
+      "wCopy": "COPIE",
+      "wSample": "ÉCHANTILLON"
     }
   },
   "pdf-page-numbers": {
@@ -804,7 +830,17 @@
       "tokensHint": "Utilisez {n} pour le numéro, {total} pour le nombre de pages, {roman} ou {letter} pour d'autres styles.",
       "tr": "En haut à droite",
       "unlock": "Déverrouiller",
-      "wrongPassword": "Ce mot de passe est incorrect."
+      "wrongPassword": "Ce mot de passe est incorrect.",
+      "fmtPage": "Page {n}",
+      "fmtPageOf": "Page {n} sur {total}",
+      "pReport": "Rapport",
+      "pReportHint": "« Page 1 sur 10 » centré en bas.",
+      "pSimple": "Simple",
+      "pSimpleHint": "Uniquement le numéro, centré en bas.",
+      "pBook": "Livre",
+      "pBookHint": "Numéros dans le coin extérieur, en miroir sur les pages de gauche et de droite pour une impression recto verso.",
+      "pRoman": "Pages liminaires",
+      "pRomanHint": "Chiffres romains (i, ii, iii) pour une préface ou une table des matières."
     }
   },
   "pdf-header-footer": {
@@ -1051,7 +1087,30 @@
       "thisPage": "Cette page a changé",
       "unlock": "Déverrouiller",
       "view": "Vue",
-      "wrongPassword": "Ce mot de passe est incorrect."
+      "wrongPassword": "Ce mot de passe est incorrect.",
+      "textMode": "Texte",
+      "readingText": "Lecture du texte des deux PDF... {p}",
+      "noText": "Aucun des deux PDF n'a de couche de texte (il s'agit peut-être d'images numérisées), il n'y a donc aucun texte à comparer. Passez-les d'abord par l'OCR, ou utilisez les vues en image.",
+      "oneEmpty": "L'un des PDF n'a pas de couche de texte : tous les mots apparaissent donc comme ajoutés ou supprimés.",
+      "wordsAdded": "Mots ajoutés",
+      "wordsRemoved": "Mots supprimés",
+      "pagesWithTextChanges": "Pages avec modifications du texte",
+      "similarity": "Mots identiques",
+      "scope": "Comparer",
+      "wholeDoc": "Document entier",
+      "perPage": "Page par page",
+      "ignoreCase": "Ignorer les majuscules et minuscules",
+      "summaryLine": "{added} mots ajoutés, {removed} mots supprimés",
+      "removedWord": "supprimé",
+      "addedWord": "ajouté",
+      "approximate": "Nombreuses modifications : la correspondance s'est d'abord faite paragraphe par paragraphe, donc quelques déplacements peuvent apparaître comme une suppression suivie d'un ajout.",
+      "foldUnchanged": "Replier le texte inchangé",
+      "showAll": "Afficher tout le texte",
+      "folded": "{n} mots inchangés",
+      "noTextPage": "Aucun texte sur cette page dans les deux PDF.",
+      "noChangesPage": "Aucune modification du texte sur cette page.",
+      "textReport": "Comparaison du texte des PDF ([-supprimé-] {+ajouté+})",
+      "textNote": "Le texte est lu dans l'ordre de lecture (de haut en bas, de gauche à droite) et comparé mot à mot. Les pages à plusieurs colonnes sont lues en traversant les colonnes, et la mise en page, les polices et les images ne sont pas comparées ici : utilisez les vues en image pour cela."
     }
   },
   "pdf-inspector": {

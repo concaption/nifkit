@@ -1,10 +1,11 @@
 "use client";
-import { useState } from "react";
-import { Shuffle } from "@/components/icons";
+import { useEffect, useState } from "react";
+import { ScanSearch, Shuffle } from "@/components/icons";
 import { IconButton } from "@/components/ui/IconButton";
 import { Slider } from "@/components/ui/Slider";
 import { ErrorText, Panel, type ToolProps } from "./kit";
-import { hex, parseColor, randomColor, rgbToCmyk, rgbToHsl, rgbToHsv, setLightness, toOklch, type RGB } from "./_design/color";
+import { hex, randomColor, rgbToCmyk, rgbToHsl, rgbToHsv, setLightness, toOklch, type RGB } from "./_design/color";
+import { fmtHwb, fmtLab, fmtLch, fmtOklab, parseAny as parseColor } from "./_tk-dev-design/color";
 import { BigSwatch, CopyRows, QUICK_COLORS, SwatchRow } from "./_design/w2";
 
 function formats(col: RGB): [string, string][] {
@@ -18,6 +19,10 @@ function formats(col: RGB): [string, string][] {
     ["RGB", `rgb(${col.r} ${col.g} ${col.b}${a})`],
     ["HSL", `hsl(${h.h} ${h.s}% ${h.l}%${a})`],
     ["OKLCH", `oklch(${(o.l * 100).toFixed(1)}% ${o.c.toFixed(3)} ${o.h.toFixed(1)}${a})`],
+    ["HWB", fmtHwb(col)],
+    ["LAB", fmtLab(col)],
+    ["LCH", fmtLch(col)],
+    ["OKLAB", fmtOklab(col)],
     ["HSV", `hsv(${v.h} ${v.s}% ${v.v}%)`],
     ["CMYK", `cmyk(${k.c}% ${k.m}% ${k.y}% ${k.k}%)`],
     ["CSS var", `--color: ${hex(col)};`],
@@ -32,6 +37,18 @@ export default function ColorConverter({ t, c }: ToolProps) {
     const p = parseColor(v);
     setS(p && col && col.a < 1 ? hex({ ...p, a: col.a }) : v);
   };
+  // Screen colour picker (Chromium only): EyeDropper is not in TypeScript's DOM types yet.
+  const [canDrop, setCanDrop] = useState(false);
+  useEffect(() => setCanDrop(typeof window !== "undefined" && "EyeDropper" in window), []);
+  const drop = async () => {
+    try {
+      const Ed = (window as unknown as { EyeDropper: new () => { open: () => Promise<{ sRGBHex: string }> } }).EyeDropper;
+      const r = await new Ed().open();
+      pick(r.sRGBHex);
+    } catch {
+      /* cancelled */
+    }
+  };
   const steps = col ? [94, 82, 68, 54, 40, 26, 14].map((x) => hex({ ...setLightness(col, x), a: 1 })) : [];
   return (
     <div className="grid gap-4 lg:grid-cols-[320px_1fr]">
@@ -41,6 +58,11 @@ export default function ColorConverter({ t, c }: ToolProps) {
         </BigSwatch>
         <div className="flex gap-2">
           <input className="field min-w-0 flex-1 font-mono" value={s} onChange={(e) => setS(e.target.value)} aria-label={t.paste} placeholder={t.paste} dir="ltr" spellCheck={false} />
+          {canDrop && (
+            <IconButton label={t.eyedropper} variant="secondary" onClick={drop}>
+              <ScanSearch size={16} aria-hidden="true" />
+            </IconButton>
+          )}
           <IconButton label={t.random} variant="secondary" onClick={() => setS(hex(randomColor()))}>
             <Shuffle size={16} aria-hidden="true" />
           </IconButton>

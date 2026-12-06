@@ -65,8 +65,15 @@
       "startStop": "iniciar o pausar",
       "lapN": "Vuelta {n}",
       "split": "Tiempo de vuelta",
-      "total": "Total"
-    }
+      "total": "Total",
+      "persistNote": "Sigue funcionando si recargas o cierras esta pestaña."
+    },
+    "howto": [
+      "Pulsa Iniciar o la barra espaciadora para empezar a medir el tiempo.",
+      "Pulsa Vuelta para registrar una vuelta. Cada fila muestra el tiempo de la vuelta y el total acumulado.",
+      "Pulsa Pausa para detener el reloj y Reanudar para continuar. Restablecer lo borra todo.",
+      "Copia o descarga las vueltas como CSV. El cronómetro sigue funcionando aunque recargues la pestaña."
+    ]
   },
   "timer": {
     "name": "Temporizador",
@@ -83,8 +90,19 @@
       "done": "Se acabó el tiempo",
       "sound": "Sonido de alarma",
       "repeat": "Repetir al terminar",
-      "note": "Mantén esta pestaña abierta. El temporizador sigue contando en segundo plano, pero algunos teléfonos pausan las páginas web cuando se bloquea la pantalla. Permite las notificaciones para recibir un aviso en otra pestaña."
-    }
+      "note": "Mantén esta pestaña abierta. El temporizador sigue contando en segundo plano, pero algunos teléfonos pausan las páginas web cuando se bloquea la pantalla. Permite las notificaciones para recibir un aviso en otra pestaña.",
+      "presetMin": "{n} min",
+      "presetH": "{n} h",
+      "addMin": "+1 min",
+      "label": "Etiqueta del temporizador",
+      "labelPh": "Etiqueta (opcional)"
+    },
+    "howto": [
+      "Escribe las horas, los minutos y los segundos, o toca un ajuste predefinido como 5 min o 25 min.",
+      "Añade una etiqueta si quieres, elige un sonido de alarma y si el temporizador debe repetirse.",
+      "Pulsa Iniciar o la barra espaciadora. Usa +1 min para añadir tiempo mientras corre, y R para restablecer.",
+      "Cuando se acaba el tiempo suena la alarma. Guarda el enlace de la página en marcadores para reabrir el mismo temporizador más tarde."
+    ]
   },
   "pomodoro-timer": {
     "name": "Temporizador Pomodoro",
@@ -109,7 +127,14 @@
       "sound": "Sonido",
       "resetStats": "Restablecer estadísticas",
       "notifyFocus": "Se acabó el descanso. Hora de concentrarse.",
-      "notifyBreak": "Sesión de concentración completada. Tómate un descanso."
+      "notifyBreak": "Sesión de concentración completada. Tómate un descanso.",
+      "pClassic": "Clásico 25/5",
+      "pClassicHint": "25 minutos de concentración, descansos de 5 minutos y un descanso largo cada 4 rondas.",
+      "p5217Hint": "52 minutos de trabajo y 17 de descanso, un ritmo que muchas personas productivas dicen seguir.",
+      "pDeep": "Trabajo profundo 90",
+      "pDeepHint": "Bloques de concentración de 90 minutos con descansos de 20 minutos.",
+      "pShort": "Corto 15/3",
+      "pShortHint": "Sprints cortos para cuando cuesta empezar."
     }
   },
   "bmi-calculator": {
@@ -139,8 +164,17 @@
       "primeHint": "IMC dividido entre 25",
       "ponderal": "Índice ponderal",
       "category": "Categoría",
-      "disclaimer": "El IMC es una medida orientativa para adultos. No distingue el músculo de la grasa y no se aplica a niños, embarazadas ni personas muy musculosas. Consulta a un médico sobre tu salud."
-    }
+      "disclaimer": "El IMC es una medida orientativa para adultos. No distingue el músculo de la grasa y no se aplica a niños, embarazadas ni personas muy musculosas. Consulta a un médico sobre tu salud.",
+      "asian": "Puntos de corte asiáticos (OMS)",
+      "forHeightAsian": "IMC de 18,5 a 22,9 para tu altura",
+      "asianNote": "Puntos de corte asiáticos: la OMS sugiere puntos de actuación más bajos para las poblaciones asiáticas (sobrepeso desde 23, obesidad desde 27,5), porque los riesgos para la salud empiezan con un IMC más bajo. La guía NICE del Reino Unido aplica los mismos umbrales a personas de origen sudasiático, chino, de otras zonas de Asia, de Oriente Medio, africano negro y afrocaribeño."
+    },
+    "howto": [
+      "Elige unidades métricas o imperiales.",
+      "Introduce tu altura y tu peso.",
+      "Consulta tu IMC, su categoría y el rango de peso saludable para tu altura.",
+      "Activa los puntos de corte asiáticos si te corresponden. El IMC es una guía de cribado para adultos, no un diagnóstico."
+    ]
   },
   "calorie-calculator": {
     "name": "Calculadora de calorías (TDEE)",
@@ -189,7 +223,13 @@
       "carbs": "Carbohidratos",
       "fat": "Grasas",
       "disclaimer": "Son estimaciones basadas en fórmulas estándar. Las necesidades reales varían de una persona a otra. Consulta a un médico o dietista antes de hacer un gran cambio en tu dieta."
-    }
+    },
+    "howto": [
+      "Elige tu sexo y las unidades, y luego introduce tu edad, altura y peso.",
+      "Elige el nivel de actividad que corresponda a una semana normal.",
+      "Consulta tus calorías de mantenimiento y tu TMB.",
+      "Elige un objetivo para ver las calorías diarias para perder, mantener o ganar peso, con macros equilibrados."
+    ]
   },
   "random-picker": {
     "name": "Selector aleatorio",
@@ -231,8 +271,24 @@
       "heads": "Cara",
       "tails": "Cruz",
       "total": "Total",
-      "flips": "{n} lanzamientos"
-    }
+      "flips": "{n} lanzamientos",
+      "pBoard": "Juego de mesa",
+      "pBoardHint": "Dos dados de seis caras, como en el Monopoly o Catan.",
+      "pD20": "D&D d20",
+      "pD20Hint": "Un dado de veinte caras para ataques y pruebas.",
+      "pAbility": "Puntuación de característica",
+      "pAbilityHint": "Lanza cuatro d6 y quédate con los tres mejores.",
+      "pYahtzee": "Cinco dados",
+      "pYahtzeeHint": "Cinco dados de seis caras, como en el Yahtzee.",
+      "pPercentile": "Percentil",
+      "pPercentileHint": "Un número del 1 al 100."
+    },
+    "howto": [
+      "Escribe los dados que quieras en notación estándar, como d20, 3d6 o 2d8+1d4-2.",
+      "Pulsa Lanzar para ver cada dado y el total.",
+      "Usa conservar los más altos o los más bajos, como 4d6kh3, para las reglas de juego que lo requieran.",
+      "Cambia a Lanzar moneda para lanzar monedas. Los lanzamientos anteriores se quedan en la lista de abajo."
+    ]
   },
   "world-clock": {
     "name": "Reloj mundial",
@@ -254,7 +310,13 @@
       "workHours": "Horario laboral",
       "night": "Noche",
       "offHours": "Fuera del horario laboral"
-    }
+    },
+    "howto": [
+      "Busca una ciudad o zona horaria y añádela a tu lista.",
+      "Consulta la hora actual en cada lugar y cuántas horas de adelanto o de retraso tiene respecto a ti.",
+      "Elige una fecha y una hora para comparar y ver ese momento en todas partes. El horario laboral y la noche aparecen sombreados.",
+      "Cambia entre formato de 12 y de 24 horas. Restablecer lista recupera las ciudades predeterminadas."
+    ]
   },
   "countdown-timer": {
     "name": "Cuenta regresiva para una fecha",
@@ -293,7 +355,13 @@
       "decimal": "Decimal",
       "percent": "Porcentaje",
       "steps": "Desarrollo"
-    }
+    },
+    "howto": [
+      "Escribe la primera fracción, como 3/4, un número mixto como 1 1/2, o un número entero.",
+      "Elige sumar, restar, multiplicar o dividir.",
+      "Escribe la segunda fracción.",
+      "Consulta la respuesta simplificada, el número mixto, el decimal y el porcentaje, con el procedimiento a la vista."
+    ]
   },
   "roman-numerals": {
     "name": "Conversor de números romanos",

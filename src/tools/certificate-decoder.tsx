@@ -58,7 +58,6 @@ export default function CertificateDecoder({ t, c }: ToolProps) {
         openLabel={t.open}
         placeholder={t.placeholder}
         sample={SAMPLE_CERT}
-        sampleLabel={t.sample}
       />
       <ErrorText msg={parsed.err} />
       {parsed.certs.length > 1 && <p className="text-sm text-text-secondary">{fmt(t.chainCount, { n: parsed.certs.length })}</p>}

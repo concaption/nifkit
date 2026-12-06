@@ -102,7 +102,15 @@
       "summary": "{n} इमेज, कुल {size}",
       "pageAlt": "पेज {n}",
       "pageN": "पेज {n}",
-      "unsupported": "अहाँक ब्राउजर PNG इमेज नहि बना सकैत अछि।"
+      "unsupported": "अहाँक ब्राउजर PNG इमेज नहि बना सकैत अछि।",
+      "pScreen": "स्क्रीन",
+      "pScreenHint": "150 DPI, स्क्रीन पर साफ़ आ शेयर करबाक लेल हल्लुक।",
+      "pPrint": "प्रिंट 300 DPI",
+      "pPrintHint": "300 DPI, प्रिंट करबाक लेल सामान्य रेज़ोल्यूशन।",
+      "pThumbs": "थंबनेल",
+      "pThumbsHint": "प्रत्येक पेजक छोट 72 DPI प्रीव्यू।",
+      "pTransparent": "पारदर्शी",
+      "pTransparentHint": "300 DPI PNG बिना उज्जर पेज बैकग्राउंडक, ओवरले आ स्लाइडक लेल।"
     }
   },
   "pdf-crop": {
@@ -284,7 +292,13 @@
       "summary": "{n} इमेज, कुल {size}",
       "pageAlt": "पेज {n}",
       "pageN": "पेज {n}",
-      "unsupported": "अहाँक ब्राउज़र WebP इमेज नहि बना सकैत अछि (पुरान Safari)। PDFसँ PNG प्रयोग करू वा ई पेज Chrome, Edge वा Firefox मे खोलू।"
+      "unsupported": "अहाँक ब्राउज़र WebP इमेज नहि बना सकैत अछि (पुरान Safari)। PDFसँ PNG प्रयोग करू वा ई पेज Chrome, Edge वा Firefox मे खोलू।",
+      "pScreen": "स्क्रीन",
+      "pScreenHint": "150 DPI, स्क्रीन पर साफ़ आ शेयर करबाक लेल हल्लुक।",
+      "pPrint": "प्रिंट 300 DPI",
+      "pPrintHint": "300 DPI, प्रिंट करबाक लेल सामान्य रेज़ोल्यूशन।",
+      "pThumbs": "थंबनेल",
+      "pThumbsHint": "प्रत्येक पेजक छोट 72 DPI प्रीव्यू।"
     }
   },
   "pdf-change-password": {

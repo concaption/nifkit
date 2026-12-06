@@ -4,7 +4,8 @@
 // from the same key, so keep those names and values stable.
 import { useSyncExternalStore } from "react";
 
-export type WidgetId =
+/** The built-in widgets (each has its own component). */
+export type BaseWidgetId =
   | "clock"
   | "search"
   | "onething"
@@ -23,15 +24,41 @@ export type WidgetId =
   | "habits"
   | "flashcards"
   | "news"
-  | "radio";
+  | "radio"
+  | "dock";
+/**
+ * Any widget: a built-in one, or (2026-12-06, "Start OS") a generic tool widget built from the search index:
+ * `tool:<slug>` (an app icon at size S, a card at M and L), `cat:<category>` (a category section),
+ * `folder:<id>` (an app folder holding `tools`). The dock is a built-in (`dock`, optional `tools`).
+ */
+export type WidgetId = BaseWidgetId | `tool:${string}` | `cat:${string}` | `folder:${string}`;
 /** How wide a widget is in the grid: one column, two columns, or the whole row. */
 export type WidgetSize = "s" | "m" | "l";
 /** Where a widget shows: everywhere, only on wide screens (768 px and up) or only on narrow ones. */
 export type WidgetShow = "all" | "desktop" | "mobile";
-export type WidgetSlot = { id: WidgetId; on: boolean; size?: WidgetSize; show?: WidgetShow };
+export type WidgetSlot = { id: WidgetId; on: boolean; size?: WidgetSize; show?: WidgetShow; /** Folder name. */ name?: string; /** Tool slugs of a folder or the dock. */ tools?: string[] };
 /** Default width per widget (the hero widgets take the whole row). */
-export const DEFAULT_SIZE: Partial<Record<WidgetId, WidgetSize>> = { clock: "l", search: "l", shortcuts: "l", news: "m", favourites: "m", recent: "m" };
-export const sizeOf = (w: WidgetSlot): WidgetSize => w.size ?? DEFAULT_SIZE[w.id] ?? "s";
+export const DEFAULT_SIZE: Partial<Record<BaseWidgetId, WidgetSize>> = { clock: "l", search: "l", shortcuts: "l", news: "m", favourites: "m", recent: "m", dock: "l" };
+export const sizeOf = (w: WidgetSlot): WidgetSize => w.size ?? DEFAULT_SIZE[w.id as BaseWidgetId] ?? (w.id.startsWith("cat:") ? "m" : "s");
+/** Tool slugs and category ids look like this (same rule as the launch settings). */
+export const SLUG_RE = /^[a-z0-9-]{1,80}$/;
+export const FOLDER_RE = /^folder:[a-z0-9]{1,12}$/;
+/** Generic (tool / category / folder) widgets one mode may hold. */
+export const MAX_EXTRA = 80;
+export const MAX_FOLDER_TOOLS = 24;
+export const MAX_DOCK_TOOLS = 10;
+export const isBase = (id: string): id is BaseWidgetId => (WIDGETS as string[]).includes(id);
+export const toolOf = (id: string) => (id.startsWith("tool:") ? id.slice(5) : "");
+export const catOf = (id: string) => (id.startsWith("cat:") ? id.slice(4) : "");
+/** Is this a well-formed widget id? Unknown slugs pass here and are dropped where the index says they do not exist. */
+export function validId(id: unknown): id is WidgetId {
+  if (typeof id !== "string") return false;
+  if (isBase(id)) return true;
+  if (id.startsWith("tool:")) return SLUG_RE.test(id.slice(5));
+  if (id.startsWith("cat:")) return SLUG_RE.test(id.slice(4));
+  return FOLDER_RE.test(id);
+}
+const cleanTools = (v: unknown, max: number) => (Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === "string" && SLUG_RE.test(x)))].slice(0, max) : undefined);
 const SIZES: WidgetSize[] = ["s", "m", "l"];
 const SHOWS: WidgetShow[] = ["all", "desktop", "mobile"];
 export type Engine = "duckduckgo" | "google" | "bing" | "brave" | "startpage";
@@ -56,9 +83,9 @@ export type StartPrefs = {
 };
 
 // New widgets are appended (off) to every saved layout by cleanWidgets, so adding one never resets a user's modes.
-export const WIDGETS: WidgetId[] = ["clock", "search", "onething", "pomodoro", "sounds", "stats", "worldclocks", "countdowns", "shortcuts", "favourites", "recent", "note", "todo", "quote", "breathing", "habits", "flashcards", "news", "radio"];
+export const WIDGETS: BaseWidgetId[] = ["clock", "search", "onething", "pomodoro", "sounds", "stats", "worldclocks", "countdowns", "shortcuts", "favourites", "recent", "note", "todo", "quote", "breathing", "habits", "flashcards", "news", "radio", "dock"];
 /** Widgets the original (pre-modes) Start page showed by default. */
-export const CLASSIC_ON: WidgetId[] = ["clock", "search", "shortcuts", "favourites", "recent"];
+export const CLASSIC_ON: BaseWidgetId[] = ["clock", "search", "shortcuts", "favourites", "recent"];
 export const ENGINES: { id: Engine; name: string; url: string }[] = [
   { id: "duckduckgo", name: "DuckDuckGo", url: "https://duckduckgo.com/?q=" },
   { id: "google", name: "Google", url: "https://www.google.com/search?q=" },
@@ -103,15 +130,24 @@ export function hasSavedStart() {
   }
 }
 
-/** Keep only known widgets, each once, and append any new ones (so an old saved order keeps working). */
+/** Keep only well-formed widgets, each once, and append any new built-in ones (so an old saved order keeps working). */
 export function cleanWidgets(v: unknown): StartPrefs["widgets"] {
   const out: StartPrefs["widgets"] = [];
+  let extra = 0;
   if (Array.isArray(v))
     for (const w of v)
-      if (w && WIDGETS.includes(w.id) && !out.some((x) => x.id === w.id)) {
+      if (w && validId(w.id) && !out.some((x) => x.id === w.id)) {
+        if (!isBase(w.id) && ++extra > MAX_EXTRA) continue;
         const slot: WidgetSlot = { id: w.id, on: !!w.on };
         if (SIZES.includes(w.size)) slot.size = w.size;
         if (SHOWS.includes(w.show) && w.show !== "all") slot.show = w.show;
+        if (w.id.startsWith("folder:")) {
+          slot.name = typeof w.name === "string" ? w.name.slice(0, 40) : "";
+          slot.tools = cleanTools(w.tools, MAX_FOLDER_TOOLS) ?? [];
+        } else if (w.id === "dock") {
+          const t = cleanTools(w.tools, MAX_DOCK_TOOLS);
+          if (t) slot.tools = t;
+        }
         out.push(slot);
       }
   for (const d of DEFAULT_START.widgets) if (!out.some((x) => x.id === d.id)) out.push(d);

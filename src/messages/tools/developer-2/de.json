@@ -1228,7 +1228,13 @@
       "stop": "Stopp",
       "wav": "WAV herunterladen",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Wähle „Text in Morsecode“ oder „Morsecode in Text“.",
+      "Gib deinen Text oder Morsecode ein oder füge ihn ein, oder klicke auf „Beispiel ausprobieren“.",
+      "Lies die Übersetzung und kopiere sie.",
+      "Stelle Geschwindigkeit und Tonhöhe ein und klicke dann auf „Abspielen“, um sie anzuhören, oder lade sie als WAV-Datei herunter."
+    ]
   },
   "rot13": {
     "name": "ROT13-Encoder / -Decoder",

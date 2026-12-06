@@ -81,7 +81,7 @@ export default function CaptionFormatter({ t, c }: ToolProps) {
           containerClassName="w-full sm:w-56"
         />
         <div className="flex h-10 items-center self-end">
-          <MoreBtn open={more} set={setMore} t={t} />
+          <MoreBtn open={more} set={setMore} c={c} />
         </div>
         {more && (
           <>

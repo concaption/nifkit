@@ -77,7 +77,14 @@
       "ex_from": "Estudio Noroeste\nCalle del Puerto 12\n46001 Valencia, España\nhola@northwind.example",
       "ex_to": "Cumbre Azul S.L.\nAtt.: Sara Gómez\nAvenida del Mercado 48\n28013 Madrid, España",
       "ex_items": "Rediseño del sitio web\nRedacción de contenidos, por página\nAlojamiento, 12 meses",
-      "lineN": "Línea {n}"
+      "lineN": "Línea {n}",
+      "dir": "Dirección",
+      "dirAuto": "Automática",
+      "dirLtr": "De izquierda a derecha",
+      "dirRtl": "De derecha a izquierda",
+      "fontNote": "El PDF necesita fuentes adicionales para este idioma. Descargar PDF las obtiene una sola vez ({size}) y las guarda en este navegador.",
+      "fontLoading": "Descargando fuentes para este idioma ({size}), solo la primera vez...",
+      "pdfShaping": "No se pudo descargar el motor de formato de texto (¿estás sin conexión?), por lo que las letras de escrituras como el hindi o el árabe podrían no unirse correctamente en este PDF. Usa Imprimir y elige Guardar como PDF, o inténtalo de nuevo con conexión."
     }
   },
   "receipt-generator": {
@@ -158,7 +165,14 @@
       "ex_from": "Estudio Noroeste\nCalle del Puerto 12\n46001 Valencia, España\nhola@northwind.example",
       "ex_to": "Cumbre Azul S.L.\nAtt.: Sara Gómez\nAvenida del Mercado 48\n28013 Madrid, España",
       "ex_items": "Café en grano, 1 kg\nMolinillo de espresso\nFiltros de papel, paquete de 100",
-      "lineN": "Línea {n}"
+      "lineN": "Línea {n}",
+      "dir": "Dirección",
+      "dirAuto": "Automática",
+      "dirLtr": "De izquierda a derecha",
+      "dirRtl": "De derecha a izquierda",
+      "fontNote": "El PDF necesita fuentes adicionales para este idioma. Descargar PDF las obtiene una sola vez ({size}) y las guarda en este navegador.",
+      "fontLoading": "Descargando fuentes para este idioma ({size}), solo la primera vez...",
+      "pdfShaping": "No se pudo descargar el motor de formato de texto (¿estás sin conexión?), por lo que las letras de escrituras como el hindi o el árabe podrían no unirse correctamente en este PDF. Usa Imprimir y elige Guardar como PDF, o inténtalo de nuevo con conexión."
     }
   },
   "quote-generator": {
@@ -240,7 +254,14 @@
       "ex_from": "Estudio Noroeste\nCalle del Puerto 12\n46001 Valencia, España\nhola@northwind.example",
       "ex_to": "Cumbre Azul S.L.\nAtt.: Sara Gómez\nAvenida del Mercado 48\n28013 Madrid, España",
       "ex_items": "Diseño de app móvil\nDesarrollo, horas\nPublicación en tiendas de apps",
-      "lineN": "Línea {n}"
+      "lineN": "Línea {n}",
+      "dir": "Dirección",
+      "dirAuto": "Automática",
+      "dirLtr": "De izquierda a derecha",
+      "dirRtl": "De derecha a izquierda",
+      "fontNote": "El PDF necesita fuentes adicionales para este idioma. Descargar PDF las obtiene una sola vez ({size}) y las guarda en este navegador.",
+      "fontLoading": "Descargando fuentes para este idioma ({size}), solo la primera vez...",
+      "pdfShaping": "No se pudo descargar el motor de formato de texto (¿estás sin conexión?), por lo que las letras de escrituras como el hindi o el árabe podrían no unirse correctamente en este PDF. Usa Imprimir y elige Guardar como PDF, o inténtalo de nuevo con conexión."
     }
   },
   "bill-generator": {
@@ -319,7 +340,14 @@
       "ex_from": "Estudio Noroeste\nCalle del Puerto 12\n46001 Valencia, España\nhola@northwind.example",
       "ex_to": "Cumbre Azul S.L.\nAtt.: Sara Gómez\nAvenida del Mercado 48\n28013 Madrid, España",
       "ex_items": "Pizza margarita\nBandeja de catering\nRefresco",
-      "lineN": "Línea {n}"
+      "lineN": "Línea {n}",
+      "dir": "Dirección",
+      "dirAuto": "Automática",
+      "dirLtr": "De izquierda a derecha",
+      "dirRtl": "De derecha a izquierda",
+      "fontNote": "El PDF necesita fuentes adicionales para este idioma. Descargar PDF las obtiene una sola vez ({size}) y las guarda en este navegador.",
+      "fontLoading": "Descargando fuentes para este idioma ({size}), solo la primera vez...",
+      "pdfShaping": "No se pudo descargar el motor de formato de texto (¿estás sin conexión?), por lo que las letras de escrituras como el hindi o el árabe podrían no unirse correctamente en este PDF. Usa Imprimir y elige Guardar como PDF, o inténtalo de nuevo con conexión."
     }
   },
   "expense-report": {
@@ -406,7 +434,14 @@
       "ex_from": "Sara Gómez\nResponsable de marketing\nsara@bluepeak.example",
       "ex_to": "Cumbre Azul S.L.\nDepartamento financiero",
       "ex_items": "Billete de tren de ida y vuelta\nHotel, 1 noche\nComida con cliente",
-      "lineN": "Línea {n}"
+      "lineN": "Línea {n}",
+      "dir": "Dirección",
+      "dirAuto": "Automática",
+      "dirLtr": "De izquierda a derecha",
+      "dirRtl": "De derecha a izquierda",
+      "fontNote": "El PDF necesita fuentes adicionales para este idioma. Descargar PDF las obtiene una sola vez ({size}) y las guarda en este navegador.",
+      "fontLoading": "Descargando fuentes para este idioma ({size}), solo la primera vez...",
+      "pdfShaping": "No se pudo descargar el motor de formato de texto (¿estás sin conexión?), por lo que las letras de escrituras como el hindi o el árabe podrían no unirse correctamente en este PDF. Usa Imprimir y elige Guardar como PDF, o inténtalo de nuevo con conexión."
     }
   },
   "packing-slip": {
@@ -491,7 +526,14 @@
       "ex_to": "Cumbre Azul S.L.\nAtt.: Sara Gómez\nAvenida del Mercado 48\n28013 Madrid, España",
       "ex_items": "Taza de cerámica blanca\nJuego de posavasos\nCaja de regalo",
       "ex_ship": "Cumbre Azul S.L. - Almacén\nCalle del Muelle 7\n08039 Barcelona, España",
-      "lineN": "Línea {n}"
+      "lineN": "Línea {n}",
+      "dir": "Dirección",
+      "dirAuto": "Automática",
+      "dirLtr": "De izquierda a derecha",
+      "dirRtl": "De derecha a izquierda",
+      "fontNote": "El PDF necesita fuentes adicionales para este idioma. Descargar PDF las obtiene una sola vez ({size}) y las guarda en este navegador.",
+      "fontLoading": "Descargando fuentes para este idioma ({size}), solo la primera vez...",
+      "pdfShaping": "No se pudo descargar el motor de formato de texto (¿estás sin conexión?), por lo que las letras de escrituras como el hindi o el árabe podrían no unirse correctamente en este PDF. Usa Imprimir y elige Guardar como PDF, o inténtalo de nuevo con conexión."
     }
   },
   "purchase-order": {
@@ -576,7 +618,14 @@
       "ex_to": "Cumbre Azul S.L.\nAtt.: Sara Gómez\nAvenida del Mercado 48\n28013 Madrid, España",
       "ex_items": "Silla de oficina\nPapel de impresora, caja\nLámpara de escritorio",
       "ex_ship": "Cumbre Azul S.L. - Almacén\nCalle del Muelle 7\n08039 Barcelona, España",
-      "lineN": "Línea {n}"
+      "lineN": "Línea {n}",
+      "dir": "Dirección",
+      "dirAuto": "Automática",
+      "dirLtr": "De izquierda a derecha",
+      "dirRtl": "De derecha a izquierda",
+      "fontNote": "El PDF necesita fuentes adicionales para este idioma. Descargar PDF las obtiene una sola vez ({size}) y las guarda en este navegador.",
+      "fontLoading": "Descargando fuentes para este idioma ({size}), solo la primera vez...",
+      "pdfShaping": "No se pudo descargar el motor de formato de texto (¿estás sin conexión?), por lo que las letras de escrituras como el hindi o el árabe podrían no unirse correctamente en este PDF. Usa Imprimir y elige Guardar como PDF, o inténtalo de nuevo con conexión."
     }
   },
   "proforma-invoice": {
@@ -663,7 +712,14 @@
       "ex_to": "Cumbre Azul S.L.\nAtt.: Sara Gómez\nAvenida del Mercado 48\n28013 Madrid, España",
       "ex_items": "Camiseta de algodón, talla M\nBolsa de lona\nBufanda de lana",
       "ex_ship": "Cumbre Azul S.L. - Almacén\nCalle del Muelle 7\n08039 Barcelona, España",
-      "lineN": "Línea {n}"
+      "lineN": "Línea {n}",
+      "dir": "Dirección",
+      "dirAuto": "Automática",
+      "dirLtr": "De izquierda a derecha",
+      "dirRtl": "De derecha a izquierda",
+      "fontNote": "El PDF necesita fuentes adicionales para este idioma. Descargar PDF las obtiene una sola vez ({size}) y las guarda en este navegador.",
+      "fontLoading": "Descargando fuentes para este idioma ({size}), solo la primera vez...",
+      "pdfShaping": "No se pudo descargar el motor de formato de texto (¿estás sin conexión?), por lo que las letras de escrituras como el hindi o el árabe podrían no unirse correctamente en este PDF. Usa Imprimir y elige Guardar como PDF, o inténtalo de nuevo con conexión."
     }
   },
   "credit-note": {
@@ -745,7 +801,14 @@
       "ex_from": "Estudio Noroeste\nCalle del Puerto 12\n46001 Valencia, España\nhola@northwind.example",
       "ex_to": "Cumbre Azul S.L.\nAtt.: Sara Gómez\nAvenida del Mercado 48\n28013 Madrid, España",
       "ex_items": "Reembolso de alojamiento, 12 meses\nPáginas de contenido no usadas\nDescuento por entrega tardía",
-      "lineN": "Línea {n}"
+      "lineN": "Línea {n}",
+      "dir": "Dirección",
+      "dirAuto": "Automática",
+      "dirLtr": "De izquierda a derecha",
+      "dirRtl": "De derecha a izquierda",
+      "fontNote": "El PDF necesita fuentes adicionales para este idioma. Descargar PDF las obtiene una sola vez ({size}) y las guarda en este navegador.",
+      "fontLoading": "Descargando fuentes para este idioma ({size}), solo la primera vez...",
+      "pdfShaping": "No se pudo descargar el motor de formato de texto (¿estás sin conexión?), por lo que las letras de escrituras como el hindi o el árabe podrían no unirse correctamente en este PDF. Usa Imprimir y elige Guardar como PDF, o inténtalo de nuevo con conexión."
     }
   },
   "invoice-hours": {
@@ -828,7 +891,14 @@
       "ex_from": "Estudio Noroeste\nCalle del Puerto 12\n46001 Valencia, España\nhola@northwind.example",
       "ex_to": "Cumbre Azul S.L.\nAtt.: Sara Gómez\nAvenida del Mercado 48\n28013 Madrid, España",
       "ex_items": "Taller de descubrimiento\nDesarrollo backend\nRevisión de código y despliegue",
-      "lineN": "Línea {n}"
+      "lineN": "Línea {n}",
+      "dir": "Dirección",
+      "dirAuto": "Automática",
+      "dirLtr": "De izquierda a derecha",
+      "dirRtl": "De derecha a izquierda",
+      "fontNote": "El PDF necesita fuentes adicionales para este idioma. Descargar PDF las obtiene una sola vez ({size}) y las guarda en este navegador.",
+      "fontLoading": "Descargando fuentes para este idioma ({size}), solo la primera vez...",
+      "pdfShaping": "No se pudo descargar el motor de formato de texto (¿estás sin conexión?), por lo que las letras de escrituras como el hindi o el árabe podrían no unirse correctamente en este PDF. Usa Imprimir y elige Guardar como PDF, o inténtalo de nuevo con conexión."
     }
   },
   "amount-in-words": {
@@ -901,8 +971,24 @@
       "errCheck": "El último dígito debería ser {d}. Revisa el número o quita el dígito de control.",
       "bulk": "Códigos de barras en lote",
       "bulkHint": "Un valor por línea. Descarga un zip con archivos SVG.",
-      "bulkCount": "{ok} listos, {bad} con errores"
-    }
+      "bulkCount": "{ok} listos, {bad} con errores",
+      "pRetail": "Producto minorista",
+      "pRetailHint": "EAN-13, el código de barras de los productos que se venden en tiendas de todo el mundo.",
+      "pUs": "Comercio en EE. UU. y Canadá",
+      "pUsHint": "UPC-A, el código de producto de 12 dígitos que se usa en Norteamérica.",
+      "pShipping": "Etiqueta de envío",
+      "pShippingHint": "Code 128 para números de seguimiento, SKU y cualquier letra o dígito.",
+      "pInventory": "Etiqueta de inventario",
+      "pInventoryHint": "Code 39 para etiquetas de activos, credenciales y lectores antiguos.",
+      "pSmall": "Paquete pequeño",
+      "pSmallHint": "EAN-8, el código corto para artículos demasiado pequeños para EAN-13."
+    },
+    "howto": [
+      "Elige el tipo de código de barras: Code 128, EAN-13, UPC-A, EAN-8 o Code 39.",
+      "Escribe el valor. En EAN y UPC, el dígito de control se añade automáticamente.",
+      "Ajusta el ancho de las barras, la altura, los colores y si se muestra el texto bajo las barras.",
+      "Descarga el código de barras como SVG o PNG. Para muchos códigos, abre Códigos de barras en lote y descarga un zip."
+    ]
   },
   "break-even-calculator": {
     "name": "Calculadora de punto de equilibrio",
@@ -932,7 +1018,28 @@
       "revenue": "Ingresos",
       "totalCost": "Coste total",
       "bePoint": "Equilibrio",
-      "chartNote": "Las unidades vendidas están en el eje inferior. El beneficio empieza donde la línea de ingresos cruza la de costes."
+      "chartNote": "Las unidades vendidas están en el eje inferior. El beneficio empieza donde la línea de ingresos cruza la de costes.",
+      "kind": "Tipo de negocio",
+      "kindUnits": "Productos (unidades)",
+      "kindSubs": "Suscripciones (clientes)",
+      "subFixed": "Costes fijos mensuales",
+      "subFixedHint": "Salarios, alquiler, herramientas: costes que no crecen con el número de clientes.",
+      "subPrice": "Precio por cliente al mes",
+      "subPriceHint": "Tu ARPU.",
+      "subVariable": "Coste por cliente al mes",
+      "subVariableHint": "Alojamiento, soporte y comisiones de pago por cliente.",
+      "subNow": "Clientes actuales",
+      "subAdds": "Nuevos clientes netos por mes",
+      "subAddsHint": "Clientes nuevos menos cancelaciones.",
+      "subNeed": "Clientes para alcanzar el punto de equilibrio",
+      "subNeedSub": "{mrr} de MRR con {m} de beneficio por cliente cada mes",
+      "subGap": "Clientes que aún faltan",
+      "subThere": "Ya lo has alcanzado",
+      "subMonths": "Meses para alcanzar el punto de equilibrio",
+      "subMonthsHint": "Con tu crecimiento neto actual.",
+      "subProfit": "Beneficio mensual actual",
+      "subProfitHint": "Clientes actuales x margen - costes fijos.",
+      "subNote": "Los costes fijos que aumentan a medida que creces (nuevas contrataciones) modifican el punto de equilibrio; revísalo cada trimestre."
     }
   },
   "commission-calculator": {
@@ -1134,8 +1241,23 @@
       "schedule": "Tabla de amortización",
       "yearly": "Por año",
       "monthlyView": "Por mes",
-      "enterValues": "Introduce un precio mayor que la entrada, un tipo de interés y un plazo de hasta 50 años."
-    }
+      "enterValues": "Introduce un precio mayor que la entrada, un tipo de interés y un plazo de hasta 50 años.",
+      "costsTitle": "Impuestos, seguros y extras",
+      "pConv30": "30 años, 20 % de entrada",
+      "pConv30Hint": "El préstamo convencional más habitual: sin PMI con un 20 % de entrada.",
+      "pConv15": "15 años",
+      "pConv15Hint": "Cuota más alta, muchos menos intereses durante la vida del préstamo.",
+      "pFha": "FHA, 3,5 % de entrada",
+      "pFhaHint": "Préstamo con entrada baja y seguro hipotecario anual (alrededor del 0,55 %).",
+      "pVa": "VA, 0 % de entrada",
+      "pVaHint": "Sin entrada y sin seguro hipotecario mensual para veteranos que cumplan los requisitos."
+    },
+    "howto": [
+      "Introduce el precio de la vivienda, tu entrada (como importe o porcentaje), el tipo de interés y el plazo del préstamo.",
+      "Añade el impuesto sobre la propiedad, el seguro del hogar, las cuotas de la comunidad (HOA) y el PMI para ver la cuota mensual completa.",
+      "Consulta la cuota mensual, el interés total, la fecha de liquidación y el coste total de la vivienda.",
+      "Prueba con un pago mensual adicional para ver los intereses ahorrados y abre el calendario de amortización por año o por mes."
+    ]
   },
   "profit-margin": {
     "name": "Calculadora de margen de beneficio",
@@ -1159,7 +1281,18 @@
       "totalProfit": "Beneficio total",
       "loss": "El coste es mayor que el precio, así que esta venta pierde dinero.",
       "enterValues": "Introduce números para ver el resultado.",
-      "priceTable": "Precio necesario para cada margen"
+      "priceTable": "Precio necesario para cada margen",
+      "modeGross": "Beneficio bruto",
+      "revenue": "Ingresos",
+      "revenueHint": "Ventas totales del periodo.",
+      "cogs": "Coste de los bienes vendidos",
+      "cogsHint": "Costes directos de lo que vendiste: materiales, producción, alojamiento en el caso de SaaS.",
+      "opex": "Gastos operativos",
+      "opexHint": "Opcional: salarios, alquiler, marketing.",
+      "grossProfit": "Beneficio bruto",
+      "cogsShare": "Peso del COGS sobre los ingresos",
+      "operatingProfit": "Beneficio operativo",
+      "operatingMargin": "Margen operativo"
     }
   },
   "revenue-calculator": {
@@ -1275,7 +1408,13 @@
       "note": "Los importes mensuales y de medio mes reparten el total anual a partes iguales. Los semanales corresponden a una semana laboral.",
       "enterValues": "Introduce la paga, las horas por día (hasta 24) y los días por semana (hasta 7).",
       "table": "Sueldo por periodo"
-    }
+    },
+    "howto": [
+      "Introduce tu sueldo y elige a qué periodo corresponde: hora, día, semana, mes o año.",
+      "Indica tus horas por día, los días por semana y las semanas libres sin sueldo.",
+      "Consulta tu sueldo anual y por hora, y el sueldo de cada otro periodo en la tabla.",
+      "Añade un porcentaje de impuestos y deducciones para ver una estimación del sueldo neto."
+    ]
   },
   "signature-extractor": {
     "name": "Extractor de firmas",

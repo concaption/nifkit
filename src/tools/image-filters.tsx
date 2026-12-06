@@ -1,13 +1,14 @@
 "use client";
+// Photo filters (film looks) on the design-kit inspector (2026-12-06, design-adopt): EditorLayout with the FileDrop
+// surface, a captioned looks gallery rendered from the user's photo (or the sample before one is open), intensity
+// ValueSlider, undo/redo, URL state (`p` look, `k` intensity), Export section with Copy image.
 import { useMemo, useState } from "react";
-import { Download } from "@/components/icons";
-import { Button } from "@/components/ui/Button";
-import { Slider } from "@/components/ui/Slider";
-import { Controls, ErrorText, MoreOptions, type ToolProps } from "./kit";
+import { EditorLayout, InspectorSection, PresetGallery, useUndo, useUrlState, ValueSlider, type ToolProps } from "./kit";
 import { FILM_PRESETS, runSteps, type Step } from "./_image/effects";
-import { exportSteps, useLivePreview, usePreviewSource } from "./_image/EffectTool";
-import { BeforeAfter, CanvasView, FormatPicker, ImageSlot, Stage, useSingleImage } from "./_image/ui";
-import { cn } from "@/lib/utils";
+import { exportSteps, FittedPreview, renderSteps, useLivePreview, usePreviewSource } from "./_image/EffectTool";
+import { ScaledNote, useSingleImage } from "./_image/ui";
+import { dataUrlOf, EditToolbar, ImageExport, ImageInfo, ImageSurface, useThumbSource } from "./_image/editor";
+import { fitSize } from "./_image/img";
 
 const IDS = Object.keys(FILM_PRESETS);
 
@@ -19,93 +20,68 @@ function scaled(id: string, k: number): Step[] {
   });
 }
 
+type S = { preset: string; k: number };
+const INIT: S = { preset: IDS[0], k: 100 };
+
 export default function ImageFilters({ t, c }: ToolProps) {
   const img = useSingleImage();
-  const [preset, setPreset] = useState(IDS[0]);
-  const [k, setK] = useState(100);
+  const u = useUndo<S>(INIT);
+  const { preset, k } = u.state;
   const [type, setType] = useState("keep");
   const [quality, setQuality] = useState(92);
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState("");
+  const quiet = (p: Partial<S>) => u.set((x) => ({ ...x, ...p }), { history: false });
+  useUrlState({
+    p: { value: preset, default: INIT.preset, set: (v) => IDS.includes(v) && quiet({ preset: v }) },
+    k: { value: k, default: INIT.k, set: (v) => quiet({ k: Math.min(150, Math.max(0, Math.round(v))) }) },
+  });
 
   const steps = useMemo(() => scaled(preset, k / 100), [preset, k]);
   const src = usePreviewSource(img.loaded);
-  const thumbSrc = usePreviewSource(img.loaded, 120);
   const preview = useLivePreview(src, steps);
+  const full = img.loaded ? fitSize(img.loaded.w, img.loaded.h) : null;
+  const thumbSrc = useThumbSource(img.loaded, 120);
   const thumbs = useMemo(() => {
-    if (!thumbSrc) return {} as Record<string, ImageData>;
-    return Object.fromEntries(IDS.map((id) => [id, runSteps(new ImageData(new Uint8ClampedArray(thumbSrc.data.data), thumbSrc.data.width, thumbSrc.data.height), scaled(id, 1), thumbSrc.s)]));
+    if (!thumbSrc) return {} as Record<string, string>;
+    return Object.fromEntries(IDS.map((id) => [id, dataUrlOf(runSteps(new ImageData(new Uint8ClampedArray(thumbSrc.data.data), 120, 120), scaled(id, 1), thumbSrc.s))]));
   }, [thumbSrc]);
 
-  const save = async () => {
-    if (!img.loaded) return;
-    setBusy(true);
-    setErr("");
-    try {
-      await exportSteps(img.loaded, steps, type, quality, `-${preset}`);
-    } catch (e) {
-      setErr(e instanceof Error && e.message === "unsupported" ? t.unsupported : c.error);
-    }
-    setBusy(false);
-  };
-
-  return (
-    <div className="space-y-4">
-      <ImageSlot
+  const canvas = !img.loaded ? <ImageSurface c={c} t={t} take={img.take} err={img.err} /> : <FittedPreview src={src} out={preview} t={t} ratio={img.loaded.w / img.loaded.h} />;
+  const inspector = (
+    <>
+      {img.loaded && (
+        <InspectorSection label={t.original} collapsible={false}>
+          <ImageInfo c={c} loaded={img.loaded} take={img.take} />
+          {full && <ScaledNote t={t} w={full.w} h={full.h} ow={img.loaded.w} oh={img.loaded.h} />}
+        </InspectorSection>
+      )}
+      <InspectorSection label={c.presets ?? "Presets"}>
+        <PresetGallery captions label={c.presets ?? "Presets"} value={preset} onPick={(id) => u.set((x) => ({ ...x, preset: id }))} items={IDS.map((id) => ({ value: id, label: t[`p_${id}`] ?? id, src: thumbs[id] }))} />
+      </InspectorSection>
+      <InspectorSection label={c.settings ?? "Settings"} action={{ label: t.reset ?? c.reset, onClick: () => u.set((x) => ({ ...x, k: 100 })), disabled: k === 100 }}>
+        <ValueSlider label={t.intensity} value={k} onChange={(v) => u.set((x) => ({ ...x, k: v }), { merge: "k" })} onChangeEnd={u.commit} min={0} max={150} unit="%" defaultValue={100} />
+      </InspectorSection>
+      <ImageExport
         c={c}
         t={t}
-        {...img}
-        extra={
-          <Button size="sm" variant="primary" className="gap-1.5 lg:hidden" isLoading={busy} onClick={save}>
-            <Download size={15} aria-hidden="true" />
-            {c.download}
-          </Button>
-        }
+        type={type}
+        setType={setType}
+        quality={quality}
+        setQuality={setQuality}
+        disabled={!img.loaded}
+        onDownload={async () => {
+          if (img.loaded) await exportSteps(img.loaded, steps, type, quality, `-${preset}`);
+        }}
+        png={img.loaded ? () => renderSteps(img.loaded!, steps, "image/png") : undefined}
       />
-      {img.loaded && (
-        <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
-          <div className="space-y-2 lg:sticky lg:top-20">
-            <Stage>
-              {src && preview ? (
-                <BeforeAfter labels={[t.original, t.result]} before={<CanvasView source={src.data} label={t.original} />} after={<CanvasView source={preview} label={t.result} />} />
-              ) : (
-                <CanvasView source={src?.data ?? null} label={t.original} />
-              )}
-            </Stage>
-          </div>
-          <div className="space-y-4">
-            <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-3">
-              {IDS.map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  aria-pressed={preset === id}
-                  onClick={() => setPreset(id)}
-                  className={cn("overflow-hidden rounded-xl border bg-surface-card text-start shadow-xs transition-colors", preset === id ? "border-brand-primary ring-2 ring-brand-primary/30" : "border-border hover:border-border-hover")}
-                >
-                  <div className="flex aspect-square items-center justify-center bg-surface-section">{thumbs[id] && <CanvasView source={thumbs[id]} label="" className="max-h-full" />}</div>
-                  <span className="block truncate px-2 py-1 text-xs text-text-secondary">{t[`p_${id}`] ?? id}</span>
-                </button>
-              ))}
-            </div>
-            <Controls>
-              <div className="min-w-56 flex-1">
-                <Slider label={t.intensity} thumbLabel={t.intensity} value={k} onChange={setK} min={0} max={150} showValue formatValue={(v) => `${v}%`} />
-              </div>
-            </Controls>
-            <Controls>
-              <Button variant="primary" className="w-full gap-1.5" isLoading={busy} onClick={save}>
-                <Download size={16} aria-hidden="true" />
-                {c.download}
-              </Button>
-              <MoreOptions c={c} className="basis-full">
-                <FormatPicker t={t} type={type} setType={setType} quality={quality} setQuality={setQuality} keep wide />
-              </MoreOptions>
-            </Controls>
-            <ErrorText msg={err} />
-          </div>
-        </div>
-      )}
-    </div>
+    </>
+  );
+  return (
+    <EditorLayout
+      canvas={canvas}
+      inspector={inspector}
+      dots={!img.loaded}
+      toolbar={img.loaded ? <EditToolbar c={c} u={u} onReset={() => u.set(INIT)} label={c.presets ?? "Presets"} /> : undefined}
+      inspectorLabel={c.settings}
+    />
   );
 }

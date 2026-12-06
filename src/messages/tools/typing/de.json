@@ -70,7 +70,13 @@
       "wordsTyped": "{right} Wörter richtig, {wrong} falsch",
       "wpm": "WPM",
       "wpmWords": "Wörter/Min."
-    }
+    },
+    "howto": [
+      "Wähle einen Test: ein Zeitlimit, eine Wortanzahl oder einen Textabschnitt sowie die Sprache.",
+      "Klicke auf den Text oder fang einfach an zu tippen. Der Timer startet mit deiner ersten Taste.",
+      "Tippe jedes Wort und drücke die Leertaste, um weiterzugehen. Mit Esc startest du jederzeit neu.",
+      "Sieh dir deine Wörter pro Minute, die Genauigkeit und das Geschwindigkeitsdiagramm an und drücke dann die Eingabetaste für den nächsten Test."
+    ]
   },
   "hindi-typing-test": {
     "name": "Hindi-Tipptest",

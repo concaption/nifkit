@@ -102,7 +102,15 @@
       "summary": "Obrazy: {n}, łącznie {size}",
       "pageAlt": "Strona {n}",
       "pageN": "Strona {n}",
-      "unsupported": "Twoja przeglądarka nie potrafi tworzyć obrazów PNG."
+      "unsupported": "Twoja przeglądarka nie potrafi tworzyć obrazów PNG.",
+      "pScreen": "Ekran",
+      "pScreenHint": "150 DPI, wyraźne na ekranach i lekkie do udostępniania.",
+      "pPrint": "Wydruk 300 DPI",
+      "pPrintHint": "300 DPI, standardowa rozdzielczość do druku.",
+      "pThumbs": "Miniatury",
+      "pThumbsHint": "Małe podglądy każdej strony w 72 DPI.",
+      "pTransparent": "Przezroczyste",
+      "pTransparentHint": "PNG 300 DPI bez białego tła strony, do nakładek i slajdów."
     }
   },
   "pdf-crop": {
@@ -284,7 +292,13 @@
       "summary": "Obrazy: {n}, łącznie {size}",
       "pageAlt": "Strona {n}",
       "pageN": "Strona {n}",
-      "unsupported": "Twoja przeglądarka nie potrafi tworzyć obrazów WebP (starsze Safari). Użyj narzędzia PDF na PNG lub otwórz tę stronę w Chrome, Edge albo Firefox."
+      "unsupported": "Twoja przeglądarka nie potrafi tworzyć obrazów WebP (starsze Safari). Użyj narzędzia PDF na PNG lub otwórz tę stronę w Chrome, Edge albo Firefox.",
+      "pScreen": "Ekran",
+      "pScreenHint": "150 DPI, wyraźne na ekranach i lekkie do udostępniania.",
+      "pPrint": "Wydruk 300 DPI",
+      "pPrintHint": "300 DPI, standardowa rozdzielczość do druku.",
+      "pThumbs": "Miniatury",
+      "pThumbsHint": "Małe podglądy każdej strony w 72 DPI."
     }
   },
   "pdf-change-password": {

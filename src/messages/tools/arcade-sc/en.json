@@ -45,6 +45,12 @@
   "snake-game": {
     "name": "Snake",
     "desc": "Guide a growing snake to the food without hitting the walls or yourself, with keyboard, swipe and wrap-around mode.",
+    "howto": [
+      "Pick a difficulty and speed, and switch on wrap-around walls if you want the snake to pass through the edges.",
+      "Press an arrow key or tap the board to start. Steer with the arrow keys, WASD or a swipe on a phone.",
+      "Eat the food to grow and score. Do not run into a wall or your own tail.",
+      "Press Space or P to pause. Your best score is kept in this browser."
+    ],
     "t": {
       "start": "Start",
       "playAgain": "Play again",
@@ -52,9 +58,9 @@
       "resume": "Resume",
       "restart": "Restart",
       "paused": "Paused",
-      "pressStart": "Press Space or tap to start",
+      "pressStart": "Press an arrow key or tap to start",
       "pressResume": "Press Space or P to resume",
-      "pressRestart": "Press Space or tap to play again",
+      "pressRestart": "Press an arrow key or tap to play again",
       "gameOver": "Game over",
       "finalScore": "Score: {score}",
       "score": "Score",
@@ -77,7 +83,9 @@
       "canvasLabel": "Snake board",
       "length": "Length",
       "wrapWalls": "Walls wrap around",
-      "help": "Arrow keys or WASD to turn, Space or P to pause. On a phone, swipe on the board or use the arrow pad. The snake speeds up every 5 points."
+      "help": "Press an arrow key to start, then arrow keys or WASD to turn. Space or P pauses. On a phone, swipe on the board or use the arrow pad. The snake speeds up every 5 points. Speed and wrap mode are remembered.",
+      "newBest": "New best!",
+      "overSub": "Score {score}. Press an arrow key or tap to play again"
     }
   },
   "tap-flyer": {

@@ -20,8 +20,24 @@
       "fair": "Średnie",
       "strong": "Silne",
       "veryStrong": "Bardzo silne",
-      "bits": "bitów entropii"
-    }
+      "bits": "bitów entropii",
+      "pStrong": "Silne",
+      "pStrongHint": "20 znaków z każdego typu, dobre do większości kont.",
+      "pEasy": "Łatwe do wpisania",
+      "pEasyHint": "16 liter i cyfr bez podobnych znaków, do wpisywania na telefonie.",
+      "pWifi": "Klucz Wi-Fi",
+      "pWifiHint": "20 liter i cyfr bez podobnych znaków, łatwe do wpisania na telewizorze lub drukarce.",
+      "pPin": "PIN",
+      "pPinHint": "6 losowych cyfr do ekranu blokady lub karty.",
+      "pMax": "Maksymalne",
+      "pMaxHint": "64 znaki do sejfu menedżera haseł lub klucza API."
+    },
+    "howto": [
+      "Ustaw długość i wybierz zestawy znaków: wielkie litery, małe litery, cyfry i symbole.",
+      "Włącz opcję Unikaj podobnych znaków lub wpisz znaki do pominięcia, jeśli jakaś strona ich nie akceptuje.",
+      "Sprawdź hasło i jego siłę. Kliknij Generuj kolejne, aby uzyskać nowe.",
+      "Ustaw Ile haseł, aby od razu utworzyć listę, a potem skopiuj ją lub pobierz."
+    ]
   },
   "passphrase-generator": {
     "name": "Generator fraz hasłowych",
@@ -320,7 +336,8 @@
       "unsupported": "Nieobsługiwane w tej przeglądarce",
       "summary": "Pliki: {n} · usunięto {size} metadanych",
       "note": "JPEG, PNG i WebP są czyszczone przez usunięcie bloków metadanych, więc piksele pozostają nienaruszone. HEIC, AVIF i TIFF nie da się edytować bezpośrednio w przeglądarce; są ponownie kodowane jako JPEG, co działa tylko, gdy przeglądarka potrafi otworzyć dany format (HEIC: Safari).",
-      "trySample": "Wypróbuj przykładowy plik"
+      "trySample": "Wypróbuj przykładowy plik",
+      "summaryOne": "1 plik · usunięto {size} metadanych"
     }
   }
 }

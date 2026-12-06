@@ -1,14 +1,16 @@
 "use client";
+// Polaroid frame, on the design-kit inspector (2026-12-06, design-adopt): EditorLayout with the FileDrop surface and a
+// scrolling grid of framed photos (per-photo caption, download, remove), frame styles as a gallery rendered from the
+// user's first photo (or a sample), ValueSlider / ChipGrid / HexField settings, undo/redo, URL state, Export section.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Download, Shuffle, X } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
-import { Select } from "@/components/ui/Select";
-import { Slider } from "@/components/ui/Slider";
-import { Check, Controls, MoreOptions, Segmented, download, type ToolProps } from "./kit";
+import { Check, ChipGrid, EditorLayout, FileDrop, HexField, InspectorSection, PresetGallery, ToolbarButton, download, useUndo, useUrlState, ValueSlider, type ToolProps } from "./kit";
 import { closeBitmap, dims, encode, isImageFile, makeCanvas, openBitmap, outName, sampleLandscape, zipBlobs } from "./_image-3/img";
-import { ColorField, ImageDrop, useObjectUrl } from "./_image-3/ui";
+import { useObjectUrl } from "./_image-3/ui";
+import { EditToolbar } from "./_image/editor";
 
 type Style = "classic" | "wide" | "mini" | "original";
 type Font = "hand" | "marker" | "sans" | "serif" | "mono";
@@ -131,18 +133,40 @@ function Preview({ item, o, angle, label }: { item: Item; o: Opts; angle: number
     };
   }, [item.bmp, item.caption, o, angle]);
   const url = useObjectUrl(blob);
-  return url ? <img src={url} alt={label} className="mx-auto block h-auto max-h-80 max-w-full" /> : <div className="h-60" />;
+  return url ? <img src={url} alt={label} className="mx-auto block h-auto max-h-72 max-w-full" /> : <div className="h-60" />;
 }
+
+type St = Opts & { randomTilt: boolean; caption: string; fmtOut: "png" | "jpg" };
+const INIT: St = { style: "classic", frame: "#fbfaf6", font: "hand", textColor: "#2b2b2b", textSize: 7, tilt: 4, shadow: true, vintage: false, transparent: true, bg: "#ffffff", randomTilt: true, caption: "", fmtOut: "png" };
+const STYLES: Style[] = ["classic", "wide", "mini", "original"];
+const FONT_IDS: Font[] = ["hand", "marker", "sans", "serif", "mono"];
+const hexField = (v: string) => (/^[0-9a-f]{6}$/i.test(v) ? `#${v.toLowerCase()}` : null);
+
+let samplePhoto: Promise<ImageBitmap | HTMLImageElement> | null = null;
 
 export default function PolaroidFrame({ t, c }: ToolProps) {
   const [items, setItems] = useState<Item[]>([]);
-  const [o, setO] = useState<Opts>({ style: "classic", frame: "#fbfaf6", font: "hand", textColor: "#2b2b2b", textSize: 7, tilt: 4, shadow: true, vintage: false, transparent: true, bg: "#ffffff" });
-  const [randomTilt, setRandomTilt] = useState(true);
-  const [defaultCaption, setDefaultCaption] = useState("");
-  const [fmtOut, setFmtOut] = useState<"png" | "jpg">("png");
+  const u = useUndo<St>(INIT);
+  const st = u.state;
+  const { randomTilt, caption: defaultCaption, fmtOut } = st;
+  const o: Opts = st;
   const [busy, setBusy] = useState(false);
-  const set = <K extends keyof Opts>(k: K, v: Opts[K]) => setO((cur) => ({ ...cur, [k]: v }));
+  const set = <K extends keyof St>(k: K, v: St[K], merge?: boolean) => u.set((cur) => ({ ...cur, [k]: v }), merge ? { merge: String(k) } : undefined);
+  const quiet = (p: Partial<St>) => u.set((cur) => ({ ...cur, ...p }), { history: false });
   useEffect(() => () => items.forEach((i) => closeBitmap(i.bmp)), []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useUrlState({
+    style: { value: st.style as string, default: INIT.style as string, set: (v: string) => STYLES.includes(v as Style) && quiet({ style: v as Style }) },
+    font: { value: st.font as string, default: INIT.font as string, set: (v: string) => FONT_IDS.includes(v as Font) && quiet({ font: v as Font }) },
+    tilt: { value: st.tilt, default: INIT.tilt, set: (v: number) => quiet({ tilt: Math.min(15, Math.max(0, v)) }) },
+    rt: { value: st.randomTilt, default: INIT.randomTilt, set: (v: boolean) => quiet({ randomTilt: v }) },
+    frame: { value: st.frame.slice(1), default: INIT.frame.slice(1), set: (v: string) => hexField(v) && quiet({ frame: hexField(v)! }) },
+    ink: { value: st.textColor.slice(1), default: INIT.textColor.slice(1), set: (v: string) => hexField(v) && quiet({ textColor: hexField(v)! }) },
+    ts: { value: st.textSize, default: INIT.textSize, set: (v: number) => quiet({ textSize: Math.min(14, Math.max(3, v)) }) },
+    sh: { value: st.shadow, default: INIT.shadow, set: (v: boolean) => quiet({ shadow: v }) },
+    vin: { value: st.vintage, default: INIT.vintage, set: (v: boolean) => quiet({ vintage: v }) },
+    cap: { value: st.caption, default: "", maxLen: 80, set: (v: string) => quiet({ caption: v }) },
+  });
 
   const add = useCallback(
     async (files: File[]) => {
@@ -160,7 +184,26 @@ export default function PolaroidFrame({ t, c }: ToolProps) {
   );
 
   const angleOf = (i: Item) => (randomTilt ? o.tilt * i.jitter : o.tilt);
-  const effective: Opts = useMemo(() => (fmtOut === "jpg" ? { ...o, transparent: false } : o), [o, fmtOut]);
+  const effective: Opts = useMemo(
+    () => ({ style: st.style, frame: st.frame, font: st.font, textColor: st.textColor, textSize: st.textSize, tilt: st.tilt, shadow: st.shadow, vintage: st.vintage, transparent: fmtOut === "jpg" ? false : st.transparent, bg: st.bg }),
+    [st.style, st.frame, st.font, st.textColor, st.textSize, st.tilt, st.shadow, st.vintage, st.transparent, st.bg, fmtOut],
+  );
+
+  // Frame styles gallery: the first photo (or a sample) in each frame, rendered small.
+  const [thumbSrc, setThumbSrc] = useState<ImageBitmap | HTMLImageElement | null>(null);
+  useEffect(() => {
+    if (items[0]) return setThumbSrc(items[0].bmp);
+    let live = true;
+    samplePhoto ??= sampleLandscape(0, 480, 320).then(openBitmap);
+    samplePhoto.then((b) => live && setThumbSrc(b)).catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [items]);
+  const styleThumbs = useMemo(() => {
+    if (!thumbSrc) return {} as Record<string, string>;
+    return Object.fromEntries(STYLES.map((sy) => [sy, renderPolaroid(thumbSrc, "", { ...effective, style: sy, transparent: true, shadow: false }, 0, 140).toDataURL("image/png")]));
+  }, [thumbSrc, effective]);
 
   async function render(i: Item) {
     const cv = renderPolaroid(i.bmp, i.caption, effective, angleOf(i), 1400);
@@ -178,132 +221,137 @@ export default function PolaroidFrame({ t, c }: ToolProps) {
       setBusy(false);
     }
   }
+  const reshuffle = () => setItems((cur) => cur.map((i) => ({ ...i, jitter: Math.random() * 2 - 1 })));
+  const sample = async () => [await sampleLandscape(0), await sampleLandscape(2)];
 
-  return (
-    <div className="space-y-4">
-      <Controls>
-        <Segmented
-          label={t.style}
-          showLabel
-          value={o.style}
-          onChange={(v) => set("style", v)}
+  const canvas = !items.length ? (
+    <div className="h-full w-full">
+      <FileDrop variant="surface" c={c} accept="image/*" multiple onFiles={add} hint={t.dropHint} sample={sample} />
+    </div>
+  ) : (
+    <div className="h-full w-full overflow-y-auto overscroll-contain">
+      <div className="grid gap-4 sm:grid-cols-2">
+        {items.map((i) => (
+          <div key={i.id} className="space-y-2 rounded-xl border border-border bg-surface-card p-3 shadow-xs">
+            <div className="rounded-lg bg-surface-section p-2" style={fmtOut === "jpg" ? { background: o.bg } : undefined}>
+              <Preview item={i} o={effective} angle={angleOf(i)} label={i.file.name} />
+            </div>
+            <div className="flex items-end gap-2">
+              <div className="min-w-0 flex-1">
+                <Input
+                  label={t.thisCaption}
+                  value={i.caption}
+                  dir="auto"
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    setItems((cur) => cur.map((x) => (x.id === i.id ? { ...x, caption: v } : x)));
+                  }}
+                />
+              </div>
+              <IconButton
+                label={c.download}
+                variant="secondary"
+                onClick={async () => {
+                  const r = await render(i);
+                  download(r.blob, r.name);
+                }}
+              >
+                <Download aria-hidden="true" />
+              </IconButton>
+              <IconButton
+                label={c.remove}
+                variant="ghost"
+                onClick={() => {
+                  closeBitmap(i.bmp);
+                  setItems((cur) => cur.filter((x) => x.id !== i.id));
+                }}
+              >
+                <X aria-hidden="true" />
+              </IconButton>
+            </div>
+          </div>
+        ))}
+        <div className="flex min-h-40 sm:col-span-2">
+          <div className="w-full">
+            <FileDrop c={c} accept="image/*" multiple compact onFiles={add} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const inspector = (
+    <>
+      <InspectorSection label={t.style}>
+        <PresetGallery captions label={t.style} value={st.style} onPick={(v) => set("style", v)} items={STYLES.map((sy) => ({ value: sy, label: t[sy], src: styleThumbs[sy] }))} />
+      </InspectorSection>
+      <InspectorSection label={t.thisCaption}>
+        <Input
+          label={t.caption}
+          value={defaultCaption}
+          dir="auto"
+          placeholder={t.captionPlaceholder}
+          onChange={(e) => {
+            const v = e.target.value;
+            setItems((cur) => cur.map((i) => (i.caption === defaultCaption ? { ...i, caption: v } : i)));
+            set("caption", v, true);
+          }}
+        />
+        <ChipGrid label={t.font} showLabel value={st.font} onChange={(v) => set("font", v)} columns={3} options={FONT_IDS.map((f) => ({ value: f, label: t["font_" + f] }))} />
+        <HexField label={t.textColor} showLabel value={st.textColor} onChange={(v) => set("textColor", v, true)} />
+        <ValueSlider label={t.textSize} value={st.textSize} onChange={(v) => set("textSize", v, true)} onChangeEnd={u.commit} min={3} max={14} defaultValue={INIT.textSize} />
+      </InspectorSection>
+      <InspectorSection label={t.frameColor}>
+        <HexField label={t.frameColor} value={st.frame} onChange={(v) => set("frame", v, true)} />
+        <ValueSlider label={t.tilt} value={st.tilt} onChange={(v) => set("tilt", v, true)} onChangeEnd={u.commit} min={0} max={15} unit="°" defaultValue={INIT.tilt} />
+        <Check label={t.randomTilt} v={randomTilt} set={(v) => set("randomTilt", v)} />
+        <Check label={t.shadow} v={st.shadow} set={(v) => set("shadow", v)} />
+        <Check label={t.vintage} v={st.vintage} set={(v) => set("vintage", v)} />
+      </InspectorSection>
+      <InspectorSection label={c.export ?? c.download}>
+        <ChipGrid
+          label={t.format}
+          value={fmtOut}
+          onChange={(v) => set("fmtOut", v)}
+          size="compact"
+          columns={2}
           options={[
-            { value: "classic", label: t.classic },
-            { value: "wide", label: t.wide },
-            { value: "mini", label: t.mini },
-            { value: "original", label: t.original },
+            { value: "png" as const, label: t.pngTransparent },
+            { value: "jpg" as const, label: "JPG", dir: "ltr" as const },
           ]}
         />
-        <div className="w-full sm:w-64">
-          <Input
-            label={t.caption}
-            value={defaultCaption}
-            dir="auto"
-            placeholder={t.captionPlaceholder}
-            onChange={(e) => {
-              const v = e.target.value;
-              setItems((cur) => cur.map((i) => (i.caption === defaultCaption ? { ...i, caption: v } : i)));
-              setDefaultCaption(v);
-            }}
-          />
-        </div>
-        <div className="min-w-48 flex-1">
-          <Slider label={t.tilt} value={o.tilt} onChange={(v) => set("tilt", v)} min={0} max={15} showValue formatValue={(v) => `${v}°`} thumbLabel={t.tilt} />
-        </div>
-        <MoreOptions c={c} className="basis-full">
-          <ColorField label={t.frameColor} value={o.frame} onChange={(v) => set("frame", v)} />
-          <Select
-            label={t.font}
-            value={o.font}
-            onChange={(v) => set("font", v as Font)}
-            containerClassName="w-44"
-            options={(["hand", "marker", "sans", "serif", "mono"] as Font[]).map((f) => ({ value: f, label: t["font_" + f] }))}
-          />
-          <ColorField label={t.textColor} value={o.textColor} onChange={(v) => set("textColor", v)} />
-          <div className="w-48">
-            <Slider label={t.textSize} value={o.textSize} onChange={(v) => set("textSize", v)} min={3} max={14} showValue thumbLabel={t.textSize} />
-          </div>
-          <Check label={t.randomTilt} v={randomTilt} set={setRandomTilt} />
-          <Check label={t.shadow} v={o.shadow} set={(v) => set("shadow", v)} />
-          <Check label={t.vintage} v={o.vintage} set={(v) => set("vintage", v)} />
-          <Segmented
-            label={t.format}
-            showLabel
-            value={fmtOut}
-            onChange={setFmtOut}
-            options={[
-              { value: "png", label: t.pngTransparent },
-              { value: "jpg", label: "JPG" },
-            ]}
-          />
-          {fmtOut === "jpg" && <ColorField label={t.background} value={o.bg} onChange={(v) => set("bg", v)} />}
-        </MoreOptions>
-      </Controls>
+        {fmtOut === "jpg" && <HexField label={t.background} showLabel value={st.bg} onChange={(v) => set("bg", v, true)} />}
+        <Button variant="primary" className="w-full gap-1.5" disabled={!items.length} isLoading={busy} onClick={downloadAll}>
+          <Download size={16} aria-hidden="true" />
+          {items.length > 1 ? c.downloadAll : c.download}
+        </Button>
+        {items.length > 0 && (
+          <Button size="sm" variant="ghost" className="w-full" onClick={() => (items.forEach((i) => closeBitmap(i.bmp)), setItems([]))}>
+            {c.clear}
+          </Button>
+        )}
+      </InspectorSection>
+    </>
+  );
 
-      {!items.length && <ImageDrop c={c} t={t} multiple onFiles={add} sample={async () => [await sampleLandscape(0), await sampleLandscape(2)]} />}
-
-      {items.length > 0 && (
-        <>
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            {randomTilt && o.tilt > 0 && (
-              <Button size="sm" variant="ghost" className="gap-1.5" onClick={() => setItems((cur) => cur.map((i) => ({ ...i, jitter: Math.random() * 2 - 1 })))}>
-                <Shuffle size={14} aria-hidden="true" />
-                {t.reshuffle}
-              </Button>
-            )}
-            <Button size="sm" variant="secondary" onClick={() => setItems([])}>
-              {c.clear}
-            </Button>
-            <Button size="sm" variant="primary" className="gap-1.5" isLoading={busy} onClick={downloadAll}>
-              <Download size={15} aria-hidden="true" />
-              {items.length > 1 ? c.downloadAll : c.download}
-            </Button>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((i) => (
-              <div key={i.id} className="panel space-y-3">
-                <div className="rounded-xl bg-surface-section p-3" style={fmtOut === "jpg" ? { background: o.bg } : undefined}>
-                  <Preview item={i} o={effective} angle={angleOf(i)} label={i.file.name} />
-                </div>
-                <div className="flex items-end gap-2">
-                  <div className="min-w-0 flex-1">
-                    <Input
-                      label={t.thisCaption}
-                      value={i.caption}
-                      dir="auto"
-                      onChange={(e) => {
-                        const v = e.target.value;
-                        setItems((cur) => cur.map((x) => (x.id === i.id ? { ...x, caption: v } : x)));
-                      }}
-                    />
-                  </div>
-                  <IconButton
-                    label={c.download}
-                    variant="secondary"
-                    onClick={async () => {
-                      const r = await render(i);
-                      download(r.blob, r.name);
-                    }}
-                  >
-                    <Download aria-hidden="true" />
-                  </IconButton>
-                  <IconButton
-                    label={c.remove}
-                    variant="ghost"
-                    onClick={() => {
-                      closeBitmap(i.bmp);
-                      setItems((cur) => cur.filter((x) => x.id !== i.id));
-                    }}
-                  >
-                    <X aria-hidden="true" />
-                  </IconButton>
-                </div>
-              </div>
-            ))}
-          </div>
-          <ImageDrop c={c} t={t} multiple compact onFiles={add} />
-        </>
-      )}
-    </div>
+  return (
+    <EditorLayout
+      canvas={canvas}
+      inspector={inspector}
+      dots={!items.length}
+      inspectorLabel={c.settings}
+      toolbar={
+        items.length ? (
+          <EditToolbar c={c} u={u} onReset={() => u.set({ ...INIT, caption: st.caption })} label={t.style}>
+            <ToolbarButton label={t.reshuffle} disabled={!randomTilt || !o.tilt} onClick={reshuffle}>
+              <Shuffle />
+            </ToolbarButton>
+            <ToolbarButton label={c.clear} onClick={() => (items.forEach((i) => closeBitmap(i.bmp)), setItems([]))}>
+              <X />
+            </ToolbarButton>
+          </EditToolbar>
+        ) : undefined
+      }
+    />
   );
 }

@@ -19,8 +19,35 @@
       "margin": "Margines (moduły)",
       "previewAlt": "Podgląd kodu QR",
       "copyImage": "Kopiuj obraz",
-      "lowContrast": "Niski kontrast: niektóre skanery mogą nie odczytać tego kodu. Użyj ciemnego koloru na jasnym tle."
-    }
+      "lowContrast": "Niski kontrast: niektóre skanery mogą nie odczytać tego kodu. Użyj ciemnego koloru na jasnym tle.",
+      "fix_https": "Telefony otwierają linki tylko z https:// na początku.",
+      "fix_mailto": "Zamień na link do e-maila:",
+      "fix_tel": "Zamień na link do połączenia:",
+      "otherKinds": "Potrzebujesz innego rodzaju kodu?",
+      "kindWifi": "Sieć Wi-Fi",
+      "kindContact": "Wizytówka",
+      "kindEvent": "Wydarzenie w kalendarzu",
+      "transparent": "Przezroczyste",
+      "logo": "Logo",
+      "addLogo": "Dodaj logo",
+      "changeLogo": "Zmień logo",
+      "removeLogo": "Usuń",
+      "logoHint": "Umieszczone na środku na małym podkładzie. Korekcja błędów zmienia się na H, aby kod nadal się skanował; sprawdź go telefonem.",
+      "pScreen": "Ekran lub czat",
+      "pScreenHint": "512 px ze standardową korekcją błędów, do udostępniania na ekranach.",
+      "pCard": "Wizytówka",
+      "pCardHint": "1024 px z dodatkową korekcją błędów dla małych drukowanych kodów.",
+      "pPrint": "Ulotka lub plakat",
+      "pPrintHint": "2048 px z szerszym marginesem, aby kod skanował się z daleka.",
+      "pOutdoor": "Szyldy i naklejki",
+      "pOutdoorHint": "2048 px z najmocniejszą korekcją błędów, skanuje się nawet po otarciach."
+    },
+    "howto": [
+      "Wpisz lub wklej link albo dowolny tekst. Dla Wi-Fi, wizytówki lub wydarzenia wybierz odpowiedni rodzaj kodu.",
+      "Ustaw rozmiar, kolory, margines i korekcję błędów. Jeśli chcesz, dodaj logo na środku.",
+      "Sprawdź podgląd na żywo. Jeśli kontrast kolorów jest zbyt niski do skanowania, pojawi się ostrzeżenie.",
+      "Pobierz kod jako PNG lub SVG albo skopiuj obraz."
+    ]
   },
   "unit-converter": {
     "name": "Konwerter jednostek",
@@ -134,8 +161,24 @@
       "u_yr": "Rok (365,25 dnia)",
       "u_dec": "Dekada",
       "u_cent": "Wiek",
-      "u_mps": "Metry na sekundę"
-    }
+      "u_mps": "Metry na sekundę",
+      "u_nibble": "Nibble",
+      "u_Tbit": "Terabit",
+      "u_Pbit": "Petabit",
+      "u_Kibit": "Kibibit",
+      "u_Mibit": "Mebibit",
+      "u_Gibit": "Gibibit",
+      "u_Tibit": "Tebibit",
+      "u_Pibit": "Pebibit",
+      "u_fortnight": "Dwa tygodnie",
+      "commonValues": "{from} na {to}: typowe wartości"
+    },
+    "howto": [
+      "Wybierz rodzaj jednostki: długość, waga, temperatura, powierzchnia, objętość, prędkość, dane lub czas.",
+      "Wpisz wartość i wybierz jednostkę, którą masz, oraz tę, którą chcesz uzyskać. Zamień ją odwraca.",
+      "Odczytaj wynik oraz tę samą wartość w każdej innej jednostce tego rodzaju.",
+      "Skopiuj dowolną wartość jednym kliknięciem."
+    ]
   },
   "percentage-calculator": {
     "name": "Kalkulator procentowy",
@@ -143,8 +186,17 @@
     "t": {
       "q1": "Ile to|% z|?",
       "q2": "|to jaki % z|?",
-      "q3": "Z|na|to zmiana o"
-    }
+      "q3": "Z|na|to zmiana o",
+      "q4": "|to|% czego?",
+      "q5": "Zwiększ|o|% (np. podatek lub podwyżka)",
+      "q6": "Zmniejsz|o|% (np. rabat)"
+    },
+    "howto": [
+      "Znajdź pytanie, na które chcesz uzyskać odpowiedź, np. Ile to jest 15% z 200.",
+      "Wpisz liczby w puste miejsca w tym zdaniu.",
+      "Odpowiedź widzisz już podczas pisania. Każdy wiersz działa osobno.",
+      "Wiersze zwiększania i zmniejszania przydadzą się przy podatku, podwyżkach i rabatach."
+    ]
   },
   "scientific-calculator": {
     "name": "Kalkulator naukowy",
@@ -183,7 +235,13 @@
       "cube": "Sześcian",
       "nthRoot": "Pierwiastek: root(x, n)",
       "absolute": "Wartość bezwzględna"
-    }
+    },
+    "howto": [
+      "Wpisz wyrażenie na klawiaturze z dowolnego miejsca na stronie lub użyj klawiszy na ekranie.",
+      "Wybierz stopnie lub radiany dla trygonometrii i użyj klawisza drugiej funkcji dla funkcji odwrotnych i hiperbolicznych.",
+      "Naciśnij Równa się lub Enter, aby zobaczyć wynik.",
+      "Kliknij wiersz w historii, aby użyć go ponownie. Klawisze pamięci przechowują wartość między obliczeniami."
+    ]
   },
   "loan-calculator": {
     "name": "Kalkulator kredytowy",
@@ -216,8 +274,33 @@
       "year": "Rok",
       "date": "Data",
       "paymentCol": "Rata",
-      "enterValues": "Wpisz kwotę, oprocentowanie i okres (do 100 lat)."
-    }
+      "enterValues": "Wpisz kwotę, oprocentowanie i okres (do 100 lat).",
+      "solveFor": "Oblicz",
+      "solvePay": "Moją ratę",
+      "solveAmount": "Ile mogę pożyczyć",
+      "budget": "Rata, na którą mnie stać",
+      "budgetHint": "Za okres, przed ewentualną nadpłatą.",
+      "termMonths": "Okres (miesiące)",
+      "termUnit": "Jednostka okresu",
+      "unitYears": "Lata",
+      "unitMonths": "Miesiące",
+      "canBorrow": "Możesz pożyczyć",
+      "canBorrowSub": "Przy racie {pay} za okres, przy tym oprocentowaniu i okresie.",
+      "pCar": "Kredyt samochodowy",
+      "pCarHint": "$30,000 na 5 lat przy ok. 7%.",
+      "pPersonal": "Pożyczka osobista",
+      "pPersonalHint": "$10,000 na 3 lata przy ok. 12%.",
+      "pStudent": "Kredyt studencki",
+      "pStudentHint": "$30,000 na 10 lat przy ok. 6%.",
+      "pHome": "Kredyt hipoteczny",
+      "pHomeHint": "$250,000 na 30 lat przy ok. 6.5%."
+    },
+    "howto": [
+      "Wpisz kwotę kredytu, roczne oprocentowanie i okres w latach lub miesiącach.",
+      "Wybierz częstotliwość spłat i datę pierwszej raty.",
+      "Odczytaj ratę, łączne odsetki, całkowitą spłatę i datę zakończenia spłaty. Przełącz na Ile mogę pożyczyć, aby liczyć na podstawie raty.",
+      "Dodaj nadpłatę, aby zobaczyć zaoszczędzone odsetki, i otwórz harmonogram spłat według roku lub raty."
+    ]
   },
   "compound-interest": {
     "name": "Kalkulator procentu składanego",
@@ -247,8 +330,30 @@
       "year": "Rok",
       "byYear": "Wzrost wg lat",
       "balance": "Saldo",
-      "enterValues": "Wpisz kwotę, oprocentowanie i liczbę lat (do 200)."
-    }
+      "enterValues": "Wpisz kwotę, oprocentowanie i liczbę lat (do 200).",
+      "realLine": "{v} w dzisiejszych pieniądzach po uwzględnieniu inflacji",
+      "stepUp": "Zwiększaj wpłatę co roku",
+      "stepUpHint": "Na przykład o 3%, jeśli wpłacasz więcej wraz ze wzrostem pensji.",
+      "inflation": "Inflacja",
+      "inflationHint": "Pokazuje, ile wynik jest wart w dzisiejszych pieniądzach.",
+      "doubling": "Czas podwojenia",
+      "doublingHint": "Tylko kwota początkowa, przy tym oprocentowaniu",
+      "yearsN": "{n} lat",
+      "pSavings": "Konto oszczędnościowe",
+      "pSavingsHint": "Wysoko oprocentowane oszczędności ok. 4.5%, kapitalizacja dzienna, $200 miesięcznie przez 5 lat.",
+      "pCd": "Lokata roczna",
+      "pCdHint": "Lokata terminowa ok. 4%, kapitalizacja miesięczna, bez dodatkowych wpłat.",
+      "pIndex": "Fundusz indeksowy",
+      "pIndexHint": "Ok. 7% rocznie, typowe długoterminowe założenie dla rynku akcji, $500 miesięcznie przez 20 lat.",
+      "pRetire": "Emerytura",
+      "pRetireHint": "30 lat wpłat po $500 miesięcznie, zwiększanych o 3% rocznie, pokazane w dzisiejszych pieniądzach przy inflacji 2.5%."
+    },
+    "howto": [
+      "Wpisz kwotę początkową, roczne oprocentowanie i liczbę lat.",
+      "Wybierz, jak często odsetki się kapitalizują, i dodaj regularną wpłatę wraz z jej częstotliwością i terminem.",
+      "Odczytaj wartość przyszłą, łączne wpłaty, łączne odsetki i efektywną stopę roczną.",
+      "Dodaj coroczny wzrost wpłaty lub inflację, a następnie zobacz tabelę wzrostu według lat."
+    ]
   },
   "age-calculator": {
     "name": "Kalkulator wieku",
@@ -267,7 +372,13 @@
       "totalHours": "Godziny",
       "today": "Dzisiaj",
       "turning": "Kończony wiek: {n}, dzień: {day}"
-    }
+    },
+    "howto": [
+      "Wybierz datę urodzenia.",
+      "Zostaw dzisiaj jako datę, do której liczysz, lub wybierz inną.",
+      "Odczytaj dokładny wiek w latach, miesiącach i dniach oraz sumy w miesiącach, tygodniach, dniach i godzinach.",
+      "Zobacz, w jaki dzień tygodnia się urodziłeś, i ile dni zostało do następnych urodzin."
+    ]
   },
   "date-difference": {
     "name": "Różnica między datami",
@@ -286,7 +397,13 @@
       "workdaysHint": "Od poniedziałku do piątku, święta nieodliczone",
       "weekendDays": "Dni weekendowe",
       "minutes": "Minuty"
-    }
+    },
+    "howto": [
+      "Wybierz datę początkową i końcową.",
+      "Zdecyduj, czy wliczać także dzień końcowy.",
+      "Odczytaj różnicę w latach, miesiącach i dniach oraz łącznie w dniach, tygodniach, godzinach i minutach.",
+      "Zobacz dni robocze i dni weekendowe między datami. Święta nie są odliczane."
+    ]
   },
   "timezone-converter": {
     "name": "Konwerter stref czasowych",
@@ -306,7 +423,13 @@
       "addZone": "Dodaj strefę czasową",
       "addZonePlaceholder": "Szukaj miast i stref",
       "dstGap": "Ta godzina nie istnieje w tej strefie (zegary przeskakują na czas letni), więc użyto najbliższej poprawnej."
-    }
+    },
+    "howto": [
+      "Wybierz strefę czasową, z której przeliczasz.",
+      "Wybierz datę i godzinę lub naciśnij Teraz.",
+      "Dodaj strefy czasowe, które chcesz porównać.",
+      "Odczytaj ten sam moment w każdej strefie, oznaczony jako godziny pracy, poza godzinami pracy lub noc. Czas letni jest uwzględniany automatycznie."
+    ]
   },
   "length-converter": {
     "name": "Konwerter długości",
@@ -330,8 +453,16 @@
       "u_mi": "Mila",
       "u_nmi": "Mila morska",
       "u_au": "Jednostka astronomiczna",
-      "u_ly": "Rok świetlny"
-    }
+      "u_ly": "Rok świetlny",
+      "commonValues": "{from} na {to}: typowe wartości",
+      "ftInHint": "Wskazówka: wpisz wzrost, np. 5'9\" lub 5 ft 9 in, aby przeliczyć stopy i cale za jednym razem."
+    },
+    "howto": [
+      "Wpisz długość, którą chcesz przeliczyć. Dla wzrostu możesz wpisać 5'9\" lub 5 ft 9 in.",
+      "Wybierz jednostkę, którą masz, i tę, którą chcesz, np. centymetry na cale. Zamień ją odwraca.",
+      "Odczytaj wynik oraz tę samą długość we wszystkich innych jednostkach poniżej.",
+      "Skopiuj dowolną wartość jednym kliknięciem. Link do strony zachowuje Twoje liczby."
+    ]
   },
   "weight-converter": {
     "name": "Konwerter wagi",
@@ -354,8 +485,15 @@
       "u_lb": "Funt",
       "u_st": "Kamień (stone)",
       "u_tonUS": "Tona krótka (US)",
-      "u_tonUK": "Tona długa (UK)"
-    }
+      "u_tonUK": "Tona długa (UK)",
+      "commonValues": "{from} na {to}: typowe wartości"
+    },
+    "howto": [
+      "Wpisz wagę, którą chcesz przeliczyć.",
+      "Wybierz jednostkę, którą masz, i tę, którą chcesz, np. kilogramy na funty. Zamień ją odwraca.",
+      "Odczytaj wynik oraz tę samą wagę we wszystkich innych jednostkach poniżej.",
+      "Skopiuj dowolną wartość jednym kliknięciem. Link do strony zachowuje Twoje liczby."
+    ]
   },
   "temperature-converter": {
     "name": "Konwerter temperatury",
@@ -371,8 +509,15 @@
       "u_C": "Celsjusz",
       "u_F": "Fahrenheit",
       "u_K": "Kelwin",
-      "u_R": "Rankine"
-    }
+      "u_R": "Rankine",
+      "commonValues": "{from} na {to}: typowe wartości"
+    },
+    "howto": [
+      "Wpisz temperaturę, którą chcesz przeliczyć.",
+      "Wybierz skalę, którą masz, i tę, którą chcesz, np. Celsjusz na Fahrenheit. Zamień ją odwraca.",
+      "Odczytaj wynik oraz tę samą temperaturę także w kelwinach i w skali Rankine'a.",
+      "Zobacz wzór pod wynikiem i skopiuj dowolną wartość jednym kliknięciem."
+    ]
   },
   "emi-calculator": {
     "name": "Kalkulator rat EMI",
@@ -399,7 +544,15 @@
       "balance": "Saldo",
       "schedule": "Harmonogram spłat",
       "month": "Miesiąc",
-      "enterValues": "Wpisz kwotę, oprocentowanie i okres (do 1200 miesięcy)."
+      "enterValues": "Wpisz kwotę, oprocentowanie i okres (do 1200 miesięcy).",
+      "pHome": "Kredyt hipoteczny",
+      "pHomeHint": "50 lakh na 20 lat przy ok. 8.5%.",
+      "pCar": "Kredyt samochodowy",
+      "pCarHint": "8 lakh na 5 lat przy ok. 9%.",
+      "pPersonal": "Pożyczka osobista",
+      "pPersonalHint": "5 lakh na 3 lata przy ok. 11%.",
+      "pEducation": "Kredyt edukacyjny",
+      "pEducationHint": "10 lakh na 7 lat przy ok. 10%."
     }
   },
   "discount-calculator": {
@@ -448,7 +601,13 @@
       "actualTip": "Faktyczny napiwek po zaokrągleniu",
       "compare": "Porównaj stawki napiwku",
       "enterValues": "Wpisz kwotę rachunku."
-    }
+    },
+    "howto": [
+      "Wpisz kwotę rachunku i liczbę osób.",
+      "Wybierz procent napiwku lub wpisz własny. Dodaj podatek, jeśli chcesz liczyć napiwek od kwoty przed podatkiem.",
+      "Odczytaj napiwek, sumę i kwotę przypadającą na osobę.",
+      "Włącz Zaokrąglaj udział w górę dla wygody płacenia gotówką i porównaj typowe stawki napiwków w tabeli."
+    ]
   },
   "percentage-change": {
     "name": "Kalkulator zmiany procentowej",
@@ -511,7 +670,15 @@
       "q1": "Pierwszy kwartyl",
       "q3": "Trzeci kwartyl",
       "sorted": "Posortowane",
-      "enterValues": "Wpisz kilka liczb."
+      "enterValues": "Wpisz kilka liczb.",
+      "steps": "Kroki",
+      "stepMean": "Średnia: dodaj wartości i podziel przez ich liczbę.",
+      "stepSort": "Posortuj wartości od najmniejszej do największej.",
+      "stepMedianOdd": "Mediana: przy nieparzystej liczbie wartości jest to wartość środkowa (pozycja {pos}).",
+      "stepMedianEven": "Mediana: przy parzystej liczbie wartości uśrednij dwie środkowe wartości (pozycje {a} i {b}).",
+      "stepMode": "Dominanta: wartość lub wartości występujące najczęściej ({n} razy).",
+      "stepNoMode": "Dominanta: każda wartość występuje tak samo często, więc dominanty nie ma.",
+      "stepRange": "Rozstęp: największa wartość minus najmniejsza wartość."
     }
   },
   "time-calculator": {
@@ -553,8 +720,23 @@
       "separator": "Separator",
       "sepComma": "Przecinek",
       "sepSpace": "Spacja",
-      "sepLine": "Nowy wiersz"
-    }
+      "sepLine": "Nowy wiersz",
+      "presets": "Szybkie zakresy",
+      "previous": "Poprzednio",
+      "spaceHint": "Naciśnij spację, aby losować ponownie. Link do strony zachowuje Twój zakres.",
+      "pDice": "Kostka",
+      "pDiceHint": "Jeden rzut sześcienną kostką.",
+      "pLottery": "Lotto 6/49",
+      "pLotteryHint": "Sześć różnych liczb od 1 do 49, posortowane.",
+      "pPin": "4-cyfrowy PIN",
+      "pPinHint": "Cztery losowe cyfry na kod lub PIN."
+    },
+    "howto": [
+      "Ustaw najmniejszą i największą liczbę lub wybierz szybki zakres, np. od 1 do 100.",
+      "Wybierz, ile liczb potrzebujesz, i w razie potrzeby włącz Bez powtórzeń, Posortowane lub liczby dziesiętne.",
+      "Naciśnij Losuj lub spację, aby losować ponownie.",
+      "Skopiuj liczby z wybranym separatorem. Link do strony zachowuje Twój zakres."
+    ]
   },
   "speed-converter": {
     "name": "Konwerter prędkości",
@@ -571,7 +753,8 @@
       "u_fts": "Stopy na sekundę",
       "u_mach": "Prędkość dźwięku (20 °C)",
       "u_c": "Prędkość światła",
-      "u_mps": "Metry na sekundę"
+      "u_mps": "Metry na sekundę",
+      "commonValues": "{from} na {to}: typowe wartości"
     }
   },
   "area-converter": {
@@ -593,7 +776,8 @@
       "u_ft2": "Stopa kwadratowa",
       "u_yd2": "Jard kwadratowy",
       "u_ac": "Akr",
-      "u_mi2": "Mila kwadratowa"
+      "u_mi2": "Mila kwadratowa",
+      "commonValues": "{from} na {to}: typowe wartości"
     }
   },
   "volume-converter": {
@@ -621,7 +805,8 @@
       "u_galUS": "Galon (US)",
       "u_flozUK": "Uncja płynu (UK)",
       "u_ptUK": "Pinta (UK)",
-      "u_galUK": "Galon (UK)"
+      "u_galUK": "Galon (UK)",
+      "commonValues": "{from} na {to}: typowe wartości"
     }
   },
   "bytes-converter": {
@@ -647,7 +832,16 @@
       "u_MiB": "Mebibajt",
       "u_GiB": "Gibibajt",
       "u_TiB": "Tebibajt",
-      "u_PiB": "Pebibajt"
+      "u_PiB": "Pebibajt",
+      "u_nibble": "Nibble",
+      "u_Tbit": "Terabit",
+      "u_Pbit": "Petabit",
+      "u_Kibit": "Kibibit",
+      "u_Mibit": "Mebibit",
+      "u_Gibit": "Gibibit",
+      "u_Tibit": "Tebibit",
+      "u_Pibit": "Pebibit",
+      "commonValues": "{from} na {to}: typowe wartości"
     }
   },
   "sip-calculator": {
@@ -918,7 +1112,15 @@
       "reduced": "Po podzieleniu przez NWD",
       "reducedHint": "Najprostszy stosunek",
       "steps": "Algorytm Euklidesa",
-      "enterValues": "Podaj co najmniej dwie liczby całkowite."
+      "enterValues": "Podaj co najmniej dwie liczby całkowite.",
+      "primeMethod": "Metoda rozkładu na czynniki pierwsze",
+      "number": "Liczba",
+      "factorization": "Czynniki pierwsze",
+      "gcfShort": "NWD",
+      "lcmShort": "NWW",
+      "primeRule": "NWD: pomnóż liczby pierwsze wspólne dla wszystkich liczb, każdą w najmniejszej potędze. NWW: pomnóż każdą występującą liczbę pierwszą w jej największej potędze.",
+      "listMethod": "Wypisywanie dzielników",
+      "listRule": "Dzielniki w nawiasach dzielą każdą z liczb; największy z nich, {g}, to NWD."
     }
   },
   "factorial-calculator": {

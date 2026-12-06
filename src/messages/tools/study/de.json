@@ -87,8 +87,18 @@
       "scaleHint_bd": "A+ = ab 80%, D = 40%",
       "scaleHint_bdssc": "A+ = 80%, mit Regel für das 4. Fach",
       "scaleHint_ng": "A = 70%, B = 60%, C = 50%",
-      "scaleHint_ph": "1.00 = ab 97%, 3.00 = bestanden"
-    }
+      "scaleHint_ph": "1.00 = ab 97%, 3.00 = bestanden",
+      "scaleNow": "Notensystem: {scale}.",
+      "changeScale": "Ändern",
+      "tryExample": "Beispiel ausprobieren",
+      "exampleCourses": "Mathe,Englisch,Biologie,Geschichte,Kunst"
+    },
+    "howto": [
+      "Wähle dein Notensystem, z. B. US 4.0, Indien 10-Punkte-Skala oder Pakistan HEC.",
+      "Füge deine Kurse mit Credits und Noten hinzu oder gib die Punkte als Prozentwerte ein. Füge für jedes Semester ein neues Semester hinzu.",
+      "Sieh dir deinen GPA für jedes Semester und deinen gesamten CGPA an. Gib einen bisherigen CGPA an, um frühere Semester einzubeziehen.",
+      "Mit dem Planer siehst du, welchen GPA du im nächsten Semester brauchst, um ein Ziel zu erreichen."
+    ]
   },
   "graphing-calculator": {
     "name": "Grafikrechner",
@@ -179,6 +189,12 @@
       "inputGroup": "Eingabe",
       "keypadToggle": "Mathetasten anzeigen",
       "privacy": "Alles wird in deinem Browser gezeichnet. Nichts wird hochgeladen."
-    }
+    },
+    "howto": [
+      "Gib in der ersten Zeile eine Gleichung wie y = x^2 ein oder öffne die Beispiele für fertige Graphen.",
+      "Füge weitere Zeilen für weitere Kurven hinzu. Jeder zusätzliche Buchstabe, z. B. a in y = a x, wird zu einem Schieberegler, den du ziehen oder abspielen kannst.",
+      "Ziehe, um den Graphen zu verschieben, und scrolle oder zoome mit zwei Fingern, um zu zoomen. Tippe auf eine Kurve, um Nullstellen, Maxima und Schnittpunkte zu sehen.",
+      "Öffne die Wertetabelle, exportiere den Graphen als PNG oder kopiere einen Link zum Teilen."
+    ]
   }
 }

@@ -101,7 +101,13 @@
       "date": "Datum",
       "hijri": "Hidschri",
       "print": "Drucken"
-    }
+    },
+    "howto": [
+      "Suche nach deiner Stadt oder tippe auf „Meinen Standort verwenden“. Du kannst auch Koordinaten eingeben.",
+      "Prüfe die Berechnungsmethode und die Asr-Methode (Standard oder Hanafi), die in deiner Region verwendet wird.",
+      "Lies die heutigen Zeiten für Fajr, Sonnenaufgang, Dhuhr, Asr, Maghrib und Isha ab, mit Countdown bis zum nächsten Gebet.",
+      "Öffne den Monatsplan, um ihn zu drucken. Deine Stadt wird gespeichert, und die Zeiten funktionieren offline."
+    ]
   },
   "qibla-finder": {
     "name": "Qibla-Finder",

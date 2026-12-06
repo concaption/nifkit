@@ -210,7 +210,7 @@ export function cssColorToHex(text: string): string | null {
 
 type EyeDropperCtor = new () => { open: () => Promise<{ sRGBHex: string }> };
 
-function EyedropperIcon() {
+export function EyedropperIcon() {
   return (
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M14.5 6.5 17.5 9.5M15.5 4.5c1.1-1.1 2.9-1.1 4 0s1.1 2.9 0 4l-2 2-4-4ZM13.5 7.5 5.6 15.4c-.4.4-.6.9-.6 1.4v1.7L3.5 20.5M16.5 10.5 8.6 18.4c-.4.4-.9.6-1.4.6H5" />

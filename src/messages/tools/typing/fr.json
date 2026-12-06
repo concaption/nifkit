@@ -70,7 +70,13 @@
       "wordsTyped": "{right} mots justes, {wrong} faux",
       "wpm": "MPM",
       "wpmWords": "mots/min"
-    }
+    },
+    "howto": [
+      "Choisissez un test : une limite de temps, un nombre de mots ou un passage, et la langue.",
+      "Cliquez sur le texte ou commencez simplement à taper. Le chronomètre démarre dès la première touche.",
+      "Tapez chaque mot et appuyez sur Espace pour passer au suivant. Appuyez sur Échap pour recommencer à tout moment.",
+      "Consultez votre nombre de mots par minute, votre précision et le graphique de vitesse, puis appuyez sur Entrée pour passer au test suivant."
+    ]
   },
   "hindi-typing-test": {
     "name": "Test de frappe en hindi",

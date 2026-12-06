@@ -1,0 +1,40 @@
+{
+  "stock-quotes": {
+    "name": "Notowania giełdowe",
+    "desc": "Notowania akcji na żywo i lista obserwowanych z własnym darmowym kluczem Finnhub lub Twelve Data. Wyszukuj według nazwy firmy, sprawdzaj zmianę i zakres dnia, 90-dniowy wykres i eksportuj do CSV. Twój klucz pozostaje zaszyfrowany w przeglądarce.",
+    "howto": [
+      "Wybierz Finnhub lub Twelve Data i jednorazowo wklej swój darmowy klucz API. Jest szyfrowany na tym urządzeniu i wysyłany tylko do tej usługi.",
+      "Wyszukaj według nazwy firmy lub wpisz symbol i naciśnij Enter, aby dodać go do listy obserwowanych.",
+      "Kliknij symbol, aby zobaczyć szczegóły: kurs otwarcia, poprzednie zamknięcie, zakres dnia i 52 tygodni oraz 90-dniowy wykres (Twelve Data).",
+      "Odśwież, włącz automatyczne odświeżanie albo skopiuj i pobierz notowania. Lista obserwowanych jest zapisana w linku do strony."
+    ],
+    "t": {
+      "provider": "Źródło danych",
+      "add": "Dodaj symbol",
+      "addPh": "Szukaj firmy lub wpisz symbol (AAPL, VOD.L, BTC/USD)",
+      "refresh": "Odśwież",
+      "auto": "Odświeżaj co minutę",
+      "updated": "Zaktualizowano {time}",
+      "slowTd": "Darmowy plan Twelve Data pozwala na 8 zapytań na minutę, więc długa lista obserwowanych odświeża się wolno.",
+      "close": "Zamknij",
+      "loading": "Wczytywanie...",
+      "loadingChart": "Wczytywanie wykresu...",
+      "noChart": "Brak historii cen dla tego symbolu.",
+      "chartTdOnly": "Wykresy wymagają Twelve Data: darmowy plan Finnhub nie zawiera historii cen.",
+      "chartLabel": "{sym} dzienna cena zamknięcia od {from} do {to}",
+      "open": "Otwarcie",
+      "prevClose": "Poprzednie zamknięcie",
+      "dayRange": "Zakres dnia",
+      "range52": "Zakres 52 tygodni",
+      "volume": "Wolumen",
+      "empty": "Twoja lista obserwowanych jest pusta. Dodaj symbol powyżej.",
+      "remove": "Usuń {sym}",
+      "copy": "Kopiuj tabelę",
+      "csv": "Pobierz CSV",
+      "errLimit": "Osiągnięto limit zapytań {name}. Poczekaj minutę i odśwież.",
+      "errSymbol": "Nieznany symbol",
+      "errPaid": "Wymaga płatnego planu dla tego rynku",
+      "privacy": "Zapytania trafiają z tej przeglądarki bezpośrednio do {name} z użyciem Twojego klucza, nigdy przez Nifkit. Ceny mogą być opóźnione w zależności od giełdy i Twojego planu. Tylko w celach informacyjnych, nie stanowi porady inwestycyjnej."
+    }
+  }
+}

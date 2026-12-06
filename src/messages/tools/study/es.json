@@ -87,8 +87,18 @@
       "scaleHint_bd": "A+ = 80 % o más, D = 40 %",
       "scaleHint_bdssc": "A+ = 80 %, con la regla de la 4.ª asignatura",
       "scaleHint_ng": "A = 70 %, B = 60 %, C = 50 %",
-      "scaleHint_ph": "1.00 = 97 % o más, 3.00 = aprobado"
-    }
+      "scaleHint_ph": "1.00 = 97 % o más, 3.00 = aprobado",
+      "scaleNow": "Escala: {scale}.",
+      "changeScale": "Cambiar",
+      "tryExample": "Probar un ejemplo",
+      "exampleCourses": "Matemáticas,Inglés,Biología,Historia,Arte"
+    },
+    "howto": [
+      "Elige tu escala de calificaciones, como EE. UU. 4.0, India de 10 puntos o Pakistán HEC.",
+      "Añade tus materias con sus créditos y calificaciones, o ingresa las notas como porcentajes. Añade un semestre por cada periodo.",
+      "Consulta tu GPA de cada semestre y tu CGPA general. Añade un CGPA anterior para incluir semestres previos.",
+      "Usa el planificador para ver el GPA que necesitas el próximo semestre para alcanzar una meta."
+    ]
   },
   "graphing-calculator": {
     "name": "Calculadora gráfica",
@@ -179,6 +189,12 @@
       "inputGroup": "Entrada",
       "keypadToggle": "Mostrar teclas matemáticas",
       "privacy": "Todo se dibuja en tu navegador. No se sube nada."
-    }
+    },
+    "howto": [
+      "Escribe una ecuación como y = x^2 en la primera fila, o abre Ejemplos para ver gráficas ya preparadas.",
+      "Añade más filas para más curvas. Cualquier letra adicional, como a en y = a x, se convierte en un control deslizante que puedes arrastrar o reproducir.",
+      "Arrastra para mover la gráfica y desplaza o pellizca para hacer zoom. Toca una curva para ver raíces, máximos y los puntos donde se cruzan las curvas.",
+      "Abre la tabla de valores, exporta la gráfica como PNG o copia un enlace para compartir."
+    ]
   }
 }

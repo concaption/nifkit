@@ -81,7 +81,7 @@ export default function ConsoleLogCleaner({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
-      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".log,.txt,text/plain" placeholder={t.placeholder} sample={CONSOLE_LOG} sampleLabel={t.sample} hint={t.hint} />
+      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".log,.txt,text/plain" placeholder={t.placeholder} sample={CONSOLE_LOG} hint={t.hint} />
       <Controls>
         <Check label={t.ts} v={ts} set={setTs} />
         <Check label={t.src} v={src} set={setSrc} />

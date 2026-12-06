@@ -538,6 +538,12 @@
   "gif-maker": {
     "name": "GIF Maker",
     "desc": "Turn a sequence of images into an animated GIF with your own timing and size.",
+    "howto": [
+      "Drop two or more images into the box, or press Try sample images. Use the arrows to put them in order.",
+      "Set the width, fit, background and the delay between frames.",
+      "Choose how many times it loops, the number of colours and whether to play it back and forth.",
+      "Press Make GIF, check the preview, then download it."
+    ],
     "t": {
       "width": "Width",
       "firstImage": "Same as first image",
@@ -556,7 +562,13 @@
       "make": "Make GIF",
       "frames": "{n} frames",
       "result": "Animated GIF result",
-      "sample": "Try sample images"
+      "sample": "Try sample images",
+      "pChat": "Chat reaction",
+      "pChatHint": "320 px with fewer colours, small enough to post in any chat.",
+      "pSlideshow": "Slideshow",
+      "pSlideshowHint": "640 px, 1.5 seconds per image, full colour.",
+      "pBoomerang": "Boomerang",
+      "pBoomerangHint": "Quick frames that play forward then back."
     }
   },
   "image-to-ico": {
@@ -576,8 +588,14 @@
     }
   },
   "remove-background": {
-    "name": "Remove Solid Background",
-    "desc": "Make a plain or white background transparent, for logos, product shots and signatures.",
+    "name": "Remove Background",
+    "desc": "Make a background transparent: instantly for plain backgrounds, or with an on-device AI model for any photo.",
+    "howto": [
+      "Drop an image into the box, or press Try a sample image.",
+      "For a plain or white background, keep Plain colour and click the background to pick the colour to remove, then adjust the tolerance.",
+      "For a photo with a busy background, choose AI (any photo). The model downloads once, shows its size first, and runs on your device.",
+      "Optionally fill the background with a new colour, then download a transparent PNG or copy the result."
+    ],
     "t": {
       "format": "Format",
       "quality": "Quality",
@@ -595,9 +613,25 @@
       "cleanEdges": "Clean colour fringes",
       "newBackground": "Replace with a colour",
       "backgroundColor": "New background",
-      "pickHint": "Click the image to pick the background colour. Touching the edges keeps matching colours inside your subject.",
+      "pickHint": "Click the background to pick its colour. Click a leftover patch (like the hole in a handle) to remove that area too.",
       "sample": "Try a sample image",
-      "compare": "Hold to compare"
+      "compare": "Hold to compare",
+      "resetAreas": "Undo area clicks",
+      "photoHint": "Photo with a busy background?",
+      "photoLink": "Or blur it with Portrait Background Blur",
+      "method": "Method",
+      "modeColor": "Plain colour (instant)",
+      "modeAi": "AI (any photo)",
+      "useAi": "Use AI mode",
+      "aiDownloadRun": "Download model ({mb} MB) and remove background",
+      "aiRun": "Remove background with AI",
+      "aiNoteGpu": "Uses BiRefNet-lite (MIT licence) on your graphics card. The model downloads once, about {mb} MB, then stays in your browser's cache. Your photo is never uploaded.",
+      "aiNoteCpu": "Uses BiRefNet-lite (MIT licence) on your processor, as this browser has no suitable WebGPU. The model downloads once, about {mb} MB, then stays in your browser's cache. A photo can take 20 to 60 seconds. Your photo is never uploaded.",
+      "aiDownloading": "Downloading the model (about {mb} MB)… {p}%",
+      "aiWorking": "Finding the subject…",
+      "aiDone": "Done. Download a transparent PNG, or switch on a new background colour.",
+      "aiFailed": "The AI model could not run in this browser (it may be out of memory). Try a smaller image, or use Plain colour.",
+      "aiTryCpu": "Try on the processor instead ({mb} MB)"
     }
   },
   "remove-white-background": {
@@ -653,6 +687,12 @@
   "meme-generator": {
     "name": "Meme Generator",
     "desc": "Add classic top and bottom meme text to any image.",
+    "howto": [
+      "Drop an image into the box, or press Try a sample image.",
+      "Type the top text and the bottom text.",
+      "Adjust the font, text size, colours, outline and margin until it looks right.",
+      "Download the meme or copy the image to paste it into a chat."
+    ],
     "t": {
       "format": "Format",
       "quality": "Quality",

@@ -4,7 +4,7 @@ import { Download } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Slider } from "@/components/ui/Slider";
-import { Controls, ErrorText, MoreOptions, Segmented, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
+import { Controls, ErrorText, MoreOptions, Presets, Segmented, baseName, download, fmt, formatBytes, usePresets, type ToolProps } from "./kit";
 import { canvasBlob, nextFrame, openPdfjs, renderPage, tryRanges } from "./_pdf/core";
 import { zipFiles } from "./_pdf/ops";
 import { PdfInput, usePdfFile } from "./_pdf/PdfFile";
@@ -27,6 +27,15 @@ export default function PdfToJpg({ t, c }: ToolProps) {
     setPages([]);
   };
   useEffect(() => clear, []);
+  const presets = usePresets(
+    [
+      { id: "screen", label: t.pScreen, hint: t.pScreenHint, values: { type: "image/jpeg", scale: "2", q: 85 } },
+      { id: "print", label: t.pPrint, hint: t.pPrintHint, values: { type: "image/jpeg", scale: "4", q: 95 } },
+      { id: "thumbnails", label: t.pThumbs, hint: t.pThumbsHint, values: { type: "image/jpeg", scale: "1", q: 75 } },
+    ],
+    { type: [type, setType], scale: [scale, setScale], q: [q, setQ] },
+    { onPick: () => clear() },
+  );
   useEffect(clear, [pdf.version]);
 
   const idx = tryRanges(range, pdf.pages);
@@ -67,6 +76,7 @@ export default function PdfToJpg({ t, c }: ToolProps) {
   };
   return (
     <div className="space-y-4">
+      <Presets ctl={presets} c={c} />
       <PdfInput pdf={pdf} t={t} c={c} />
       {pdf.ready && (
         <Controls>

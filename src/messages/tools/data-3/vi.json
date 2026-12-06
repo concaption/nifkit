@@ -1,0 +1,265 @@
+{
+  "env-to-json": {
+    "name": ".env sang JSON",
+    "desc": "Chuyển tệp .env sang JSON, xử lý cả chú thích, dấu ngoặc kép, dòng export và giá trị nhiều dòng.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "indent": "Thụt lề",
+      "spaces": "dấu cách",
+      "tab": "Tab",
+      "minify": "Rút gọn",
+      "nest": "Khóa lồng nhau",
+      "nestNone": "Giữ khóa phẳng",
+      "nestDouble": "Tách theo __ (DB__HOST)",
+      "nestSingle": "Tách theo _ (DB_HOST)",
+      "nestDot": "Tách theo . (db.host)",
+      "types": "Nhận diện số và boolean",
+      "expand": "Mở rộng tham chiếu ${VAR}",
+      "sortKeys": "Sắp xếp khóa",
+      "badLine": "Đã bỏ qua dòng {line}: {text}",
+      "dupe": "{key} được đặt nhiều lần; giá trị cuối cùng sẽ được dùng.",
+      "conflict": "{key} xung đột với khóa khác nên đã bị bỏ qua.",
+      "vars": "Biến",
+      "dupes": "Trùng lặp",
+      "skipped": "Dòng đã bỏ qua"
+    }
+  },
+  "json-to-env": {
+    "name": "JSON sang .env",
+    "desc": "Chuyển đối tượng JSON thành các dòng .env, làm phẳng khóa lồng nhau thành tên như DB__HOST.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "invalidJson": "JSON không hợp lệ ở dòng {line}, cột {col}",
+      "needObject": "Hãy dán một đối tượng JSON.",
+      "sep": "Ký tự phân tách khóa lồng nhau",
+      "quote": "Dấu ngoặc kép",
+      "quoteAuto": "Chỉ khi cần",
+      "quoteDouble": "Luôn dùng \"kép\"",
+      "quoteSingle": "Luôn dùng 'đơn'",
+      "quoteNone": "Không bao giờ",
+      "upper": "Tên dạng UPPER_SNAKE_CASE",
+      "arrays": "Mảng",
+      "arraysIndex": "Mỗi phần tử một biến (_0, _1)",
+      "arraysComma": "Phân tách bằng dấu phẩy",
+      "arraysJson": "Văn bản JSON",
+      "prefix": "Tiền tố tên",
+      "exportPrefix": "Thêm \"export\"",
+      "collision": "Hai khóa tạo ra cùng một tên:"
+    }
+  },
+  "properties-to-yaml": {
+    "name": "Properties sang YAML",
+    "desc": "Chuyển tệp .properties của Java hoặc Spring Boot thành YAML application.yml lồng nhau.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "indent": "Thụt lề",
+      "spaces": "dấu cách",
+      "types": "Nhận diện số và boolean",
+      "sortKeys": "Sắp xếp khóa",
+      "badLine": "Đã bỏ qua dòng {line}: {text}",
+      "conflict": "{key} xung đột với khóa cha nên đã bị bỏ qua (YAML không thể chứa cả hai)."
+    }
+  },
+  "yaml-to-properties": {
+    "name": "YAML sang Properties",
+    "desc": "Làm phẳng YAML (như application.yml của Spring Boot) thành tệp .properties với khóa phân tách bằng dấu chấm.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "invalidYaml": "Không thể phân tích YAML",
+      "needMap": "Mỗi tài liệu YAML phải là một map các khóa.",
+      "arrays": "Danh sách",
+      "arraysBracket": "Theo chỉ mục: key[0]=a (Spring)",
+      "arraysDot": "Dạng dấu chấm: key.0=a",
+      "arraysComma": "Phân tách bằng dấu phẩy: key=a,b",
+      "sep": "Ký tự phân tách",
+      "ascii": "Escape ký tự không phải ASCII (\\uXXXX)",
+      "spaces": "Dấu cách quanh ký tự phân tách",
+      "sortKeys": "Sắp xếp khóa"
+    }
+  },
+  "ini-to-json": {
+    "name": "INI sang JSON",
+    "desc": "Phân tích tệp cấu hình INI và .cfg thành JSON, hỗ trợ section, section lồng nhau, mảng và chú thích.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "indent": "Thụt lề",
+      "spaces": "dấu cách",
+      "tab": "Tab",
+      "minify": "Rút gọn",
+      "types": "Nhận diện số và boolean",
+      "nested": "Section có dấu chấm thành đối tượng lồng nhau",
+      "dupes": "Khóa lặp lại",
+      "dupesLast": "Giá trị cuối cùng được dùng",
+      "dupesArray": "Gom vào một mảng",
+      "badLine": "Đã bỏ qua dòng {line}: {text}"
+    }
+  },
+  "json-to-ini": {
+    "name": "JSON sang INI",
+    "desc": "Chuyển đối tượng JSON thành tệp INI, với đối tượng thành [section] và mảng thành các khóa lặp lại.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "invalidJson": "JSON không hợp lệ ở dòng {line}, cột {col}",
+      "needObject": "Hãy dán một đối tượng JSON.",
+      "nested": "Đối tượng lồng nhau",
+      "nestedDotted": "Section có dấu chấm [a.b]",
+      "nestedFlatten": "Khóa có dấu chấm bên trong section",
+      "arrays": "Mảng",
+      "arraysRepeat": "Lặp lại khóa",
+      "arraysComma": "Phân tách bằng dấu phẩy",
+      "spaces": "Dấu cách quanh =",
+      "quote": "Đặt chuỗi cần thiết trong dấu ngoặc kép"
+    }
+  },
+  "plist-to-json": {
+    "name": "Plist sang JSON",
+    "desc": "Chuyển property list của Apple sang JSON: plist XML và tệp bplist nhị phân như Info.plist.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "indent": "Thụt lề",
+      "spaces": "dấu cách",
+      "tab": "Tab",
+      "minify": "Rút gọn",
+      "plist": "Property list",
+      "dataAs": "Giá trị Data dưới dạng",
+      "sortKeys": "Sắp xếp khóa",
+      "invalid": "Không thể đọc plist này",
+      "binary": "Plist nhị phân",
+      "placeholder": "Dán plist XML, hoặc mở hoặc thả tệp .plist (XML hoặc nhị phân)",
+      "tryBinary": "Thử mẫu plist nhị phân"
+    }
+  },
+  "sql-to-json": {
+    "name": "SQL sang JSON",
+    "desc": "Trích xuất các hàng từ câu lệnh INSERT và bản dump SQL thành JSON, mỗi bảng một mảng.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "indent": "Thụt lề",
+      "spaces": "dấu cách",
+      "tab": "Tab",
+      "minify": "Rút gọn",
+      "shape": "Đầu ra",
+      "shapeAuto": "Các hàng (nhóm lại khi có nhiều bảng)",
+      "shapeGrouped": "Luôn nhóm theo bảng",
+      "shapeArrays": "Mảng (hàng tiêu đề đứng đầu)",
+      "backslash": "Escape bằng dấu gạch chéo ngược trong chuỗi (MySQL)",
+      "noInserts": "Không tìm thấy câu lệnh INSERT ... VALUES nào.",
+      "skippedStmt": "Đã bỏ qua (chỉ đọc INSERT ... VALUES): {sql}",
+      "mismatch": "{table}: một hàng có {got} giá trị nhưng có {want} cột.",
+      "tables": "Bảng",
+      "rows": "Hàng",
+      "skipped": "Câu lệnh đã bỏ qua"
+    }
+  },
+  "sql-to-mongodb": {
+    "name": "SQL sang MongoDB",
+    "desc": "Chuyển truy vấn SQL SELECT, INSERT, UPDATE và DELETE thành các lệnh find, aggregate và update của MongoDB.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "style": "Cú pháp",
+      "styleShell": "mongosh",
+      "styleNode": "Node.js driver",
+      "pretty": "Định dạng đẹp",
+      "cannot": "Không thể chuyển đổi truy vấn này",
+      "supported": "Hỗ trợ WHERE (=, <>, <, >, IN, BETWEEN, LIKE, IS NULL, AND, OR, NOT), GROUP BY với COUNT, SUM, AVG, MIN và MAX, HAVING, ORDER BY, LIMIT và OFFSET. JOIN và truy vấn con không được chuyển đổi."
+    }
+  },
+  "docker-run-to-compose": {
+    "name": "Docker Run sang Compose",
+    "desc": "Chuyển lệnh docker run thành tệp docker compose với cổng, volume, biến môi trường và kiểm tra tình trạng.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "noRun": "Không tìm thấy lệnh docker run.",
+      "env": "Môi trường",
+      "keepName": "Giữ container_name",
+      "external": "Đánh dấu volume và network là external",
+      "version": "Thêm trường version: cũ"
+    }
+  },
+  "compose-to-kubernetes": {
+    "name": "Compose sang Kubernetes",
+    "desc": "Chuyển tệp docker compose thành Deployment, Service và PersistentVolumeClaim của Kubernetes.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "invalidYaml": "Không thể phân tích YAML",
+      "noServices": "Không tìm thấy mục services: trong tệp compose này.",
+      "serviceType": "Loại Service",
+      "namespace": "Namespace",
+      "configMap": "Môi trường dưới dạng ConfigMap",
+      "storage": "Dung lượng volume",
+      "probes": "Kiểm tra tình trạng dưới dạng probe"
+    }
+  },
+  "postman-to-openapi": {
+    "name": "Postman sang OpenAPI",
+    "desc": "Chuyển bộ sưu tập Postman (v2.0 hoặc v2.1) thành đặc tả OpenAPI 3.0 ở dạng YAML hoặc JSON.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "invalidJson": "JSON không hợp lệ ở dòng {line}, cột {col}",
+      "collection": "Bộ sưu tập Postman",
+      "notCollection": "Đây không phải bộ sưu tập Postman (không tìm thấy danh sách \"item\").",
+      "converted": "Đã chuyển đổi {n} yêu cầu.",
+      "format": "Định dạng",
+      "examples": "Bao gồm ví dụ",
+      "tags": "Thư mục thành tag"
+    }
+  },
+  "json-to-graphql": {
+    "name": "JSON sang GraphQL Schema",
+    "desc": "Tạo định nghĩa kiểu GraphQL từ dữ liệu JSON mẫu, với kiểu lồng nhau và trường non-null.",
+    "t": {
+      "openFile": "Mở tệp",
+      "example": "Thử ví dụ",
+      "invalidJson": "JSON không hợp lệ ở dòng {line}, cột {col}",
+      "needObject": "Hãy dán một đối tượng JSON hoặc một mảng các đối tượng.",
+      "root": "Tên kiểu gốc",
+      "required": "Đánh dấu các trường luôn có là non-null (!)",
+      "ids": "Dùng ID cho các trường id",
+      "dateTime": "Scalar DateTime cho ngày ISO",
+      "inputs": "Tạo thêm kiểu input",
+      "query": "Thêm kiểu Query"
+    }
+  },
+  "protobuf-to-json": {
+    "name": "Protobuf sang JSON",
+    "desc": "Giải mã thông điệp Protocol Buffers nhị phân thành JSON bằng schema .proto của bạn, hoặc xem nội dung mà không cần schema.",
+    "t": {
+      "mode": "Giải mã",
+      "withSchema": "Có schema .proto",
+      "withoutSchema": "Không có schema",
+      "messageType": "Kiểu thông điệp",
+      "stream": "Luồng có độ dài đi kèm",
+      "enumNames": "Tên enum",
+      "longs": "Số nguyên 64-bit",
+      "longsString": "Dạng chuỗi",
+      "longsNumber": "Dạng số",
+      "bytesAs": "Bytes dưới dạng",
+      "bytesArray": "Mảng số",
+      "defaults": "Bao gồm giá trị mặc định",
+      "schema": "Schema .proto",
+      "openProto": "Mở .proto",
+      "message": "Thông điệp (hex hoặc base64)",
+      "messagePlaceholder": "0a 03 41 64 61 ... hoặc CgNBZGE=",
+      "dropHint": "Hoặc thả tệp thông điệp nhị phân (.bin, .pb)",
+      "binaryFile": "Tệp nhị phân",
+      "byteCount": "{n} byte",
+      "badSchema": "Lỗi schema",
+      "badBytes": "Nhập thông điệp dạng hex hoặc base64, hoặc thả một tệp nhị phân.",
+      "decodeFailed": "Không thể giải mã",
+      "messagesDecoded": "Đã giải mã {n} thông điệp.",
+      "rawNote": "Khi không có schema, các khóa là số trường. Giá trị giống văn bản được hiển thị dạng chuỗi và thông điệp lồng nhau chỉ là suy đoán, vì vậy hãy đối chiếu kết quả với schema của bạn."
+    }
+  }
+}

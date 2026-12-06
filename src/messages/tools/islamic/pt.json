@@ -101,7 +101,13 @@
       "date": "Data",
       "hijri": "Hijri",
       "print": "Imprimir"
-    }
+    },
+    "howto": [
+      "Pesquise sua cidade ou toque em Usar minha localização. Você também pode inserir as coordenadas.",
+      "Confira o método de cálculo e o método do Asr, Padrão ou Hanafi, usado na sua região.",
+      "Veja os horários de hoje do Fajr, Nascer do sol, Dhuhr, Asr, Maghrib e Isha, com contagem regressiva para a próxima oração.",
+      "Abra a tabela mensal para imprimir. Sua cidade fica salva, e os horários funcionam offline."
+    ]
   },
   "qibla-finder": {
     "name": "Localizador de Qibla",

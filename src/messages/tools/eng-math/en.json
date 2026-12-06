@@ -73,7 +73,9 @@
       "trace": "Trace",
       "algMult": "Algebraic mult.",
       "geoMult": "Geometric mult.",
-      "eigenvectors": "Eigenvectors (basis)"
+      "eigenvectors": "Eigenvectors (basis)",
+      "s_cofactorRow": "Cofactor expansion along row {r} (the row with the most zeros)",
+      "n_zeroTerms": "Zero entries are skipped: their terms are 0."
     }
   },
   "root-finder": {

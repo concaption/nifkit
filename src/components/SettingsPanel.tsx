@@ -21,6 +21,7 @@ import StartSettings from "@/components/StartSettings";
 import { ANALYTICS_KEY, setAnalytics } from "@/lib/analytics";
 import { disableOffline, enableOffline, useOfflineManifest, useOfflineMode } from "@/lib/offline";
 import { applyNamePattern, storeDialogStrings, type FileNamePattern, type SaveDialogStrings } from "@/lib/save-file";
+import { VaultManager } from "@/tools/kit-vault";
 
 type Ui = Record<string, string>;
 type Theme = "system" | "light" | "dark";
@@ -150,6 +151,21 @@ function OfflineMode({ ui, locale, onChange }: { ui: Ui; locale: Locale; onChang
         />
       </Row>
     </>
+  );
+}
+
+/** Every bring-your-own-key secret in the key vault (src/lib/key-vault.ts): list, remove one or all, lock, import. */
+function ApiKeysRow({ ui }: { ui: Ui }) {
+  return (
+    <div className="space-y-3 py-5">
+      <div className="max-w-xl">
+        <h3 id="s-keys" className="text-[15px] font-semibold text-text-primary">
+          {ui.setApiKeys}
+        </h3>
+        <p className="mt-1 text-[13px] leading-6 text-text-secondary">{ui.setApiKeysDesc}</p>
+      </div>
+      <VaultManager />
+    </div>
   );
 }
 
@@ -420,6 +436,7 @@ export default function SettingsPanel({ ui, clearLabel, locale, paletteNames }: 
 
       <Group title={ui.setData}>
         <AnalyticsRow ui={ui} onOff={onOff} />
+        <ApiKeysRow ui={ui} />
         <Row id="s-stored" title={ui.setStorage} desc={ui.setStorageDesc.replace("{size}", stored === null ? "..." : fmtBytes(stored, locale))}>
           <span />
         </Row>

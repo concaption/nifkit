@@ -14,7 +14,17 @@
       "badImage": "このファイルは画像として開けませんでした。JPG、PNG、WebP ファイルをお試しください。",
       "unsupported": "このブラウザはその形式で保存できません。別の形式を選んでください。",
       "before": "変換前",
-      "after": "変換後"
+      "after": "変換後",
+      "pEmail": "メール",
+      "pEmailHint": "幅1280 pxまでのJPG。複数枚でも添付しやすい軽さです。",
+      "pWebsite": "ウェブサイト",
+      "pWebsiteHint": "1920 pxまでのWebP。画面で鮮明に表示され、読み込みも高速です。",
+      "pSocial": "SNS投稿",
+      "pSocialHint": "1920 pxまでの高品質JPG。プラットフォーム側での再圧縮を最小限に抑えます。",
+      "pUpload": "アップロード制限",
+      "pUploadHint": "1024 pxまでの軽量JPG。ファイルサイズに上限があるフォーム向けです。",
+      "compressBy": "圧縮方法",
+      "targetSize": "目標サイズ"
     }
   },
   "image-converter": {
@@ -29,7 +39,15 @@
       "badImage": "このファイルは画像として開けませんでした。JPG、PNG、WebP ファイルをお試しください。",
       "unsupported": "このブラウザはその形式で保存できません。別の形式を選んでください。",
       "before": "変換前",
-      "after": "変換後"
+      "after": "変換後",
+      "pWeb": "ウェブサイト",
+      "pWebHint": "80%のWebP：軽量で、最新のブラウザならどれでも表示できます。",
+      "pShare": "どこでも共有",
+      "pShareHint": "90%のJPG：どのアプリ、メール、スマホでも開けます。",
+      "pTransparent": "透明を保持",
+      "pTransparentHint": "PNG：劣化なしで、透明な背景も保持します。",
+      "pSmallest": "最小ファイル",
+      "pSmallestHint": "60%のAVIF：最も小さいファイルになります。新しめのブラウザ向けです。"
     }
   },
   "image-resizer": {
@@ -47,7 +65,17 @@
       "downloadZip": "ZIPをダウンロード",
       "badImage": "このファイルは画像として開けませんでした。JPG、PNG、WebP ファイルをお試しください。",
       "unsupported": "このブラウザはその形式で保存できません。別の形式を選んでください。",
-      "resizeBy": "リサイズ方法"
+      "resizeBy": "リサイズ方法",
+      "pEmail": "メール",
+      "pEmailHint": "幅1600 pxまで。添付しやすい軽さです。",
+      "pInstagram": "Instagram投稿",
+      "pInstagramHint": "幅1080 px。Instagramのフィードで表示される幅です。",
+      "pStory": "ストーリーズ／リール",
+      "pStoryHint": "1080 x 1920に収まります。画面いっぱいにするには、先に9:16にトリミングしてください。",
+      "pYoutube": "YouTubeサムネイル",
+      "pYoutubeHint": "1280 x 720に収まります。ぴったり合わせるには16:9の画像を使ってください。",
+      "pHalf": "半分のサイズ",
+      "pHalfHint": "元の幅と高さの50%にします。"
     }
   },
   "image-rotate-flip": {
@@ -259,7 +287,17 @@
       "hint": "枠やハンドルをドラッグします。枠の外をドラッグすると新しい枠を描けます。矢印キーで微調整できます。",
       "outWidth": "出力幅",
       "cropDownload": "切り抜いてダウンロード",
-      "badImage": "このファイルは画像として開けませんでした。JPG、PNG、WebP ファイルをお試しください。"
+      "badImage": "このファイルは画像として開けませんでした。JPG、PNG、WebP ファイルをお試しください。",
+      "pInstagram": "Instagram投稿",
+      "pInstagramHint": "正方形、1080 x 1080で保存します。",
+      "pPortrait": "Instagram縦長",
+      "pPortraitHint": "4:5、1080 x 1350で保存します。フィードで最も縦長の投稿です。",
+      "pStory": "ストーリーズ／リール",
+      "pStoryHint": "9:16、1080 x 1920で保存します。スマホの画面いっぱいに表示されます。",
+      "pYoutube": "YouTubeサムネイル",
+      "pYoutubeHint": "16:9、1280 x 720で保存します。",
+      "pProfile": "プロフィール写真",
+      "pProfileHint": "正方形、アバター用に400 x 400で保存します。"
     }
   },
   "image-metadata": {
@@ -588,7 +626,13 @@
       "format": "形式",
       "keepFormat": "元と同じ",
       "preview": "プレビュー",
-      "badImage": "このファイルは画像として開けませんでした。JPG、PNG、WebP ファイルをお試しください。"
+      "badImage": "このファイルは画像として開けませんでした。JPG、PNG、WebP ファイルをお試しください。",
+      "pSignature": "隅のサイン",
+      "pSignatureHint": "右下の隅に入れる小さなマーク。写真家のクレジットのようなものです。",
+      "pProof": "写真の見本用",
+      "pProofHint": "薄い文字を画像全体に敷き詰めるので、トリミングで消せません。",
+      "pStamp": "斜めのスタンプ",
+      "pStampHint": "中央に大きく斜めに入れるマーク。「DRAFT」や「SAMPLE」のような表示です。"
     }
   },
   "image-filters": {

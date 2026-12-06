@@ -65,8 +65,15 @@
       "startStop": "starten oder pausieren",
       "lapN": "Runde {n}",
       "split": "Rundenzeit",
-      "total": "Gesamt"
-    }
+      "total": "Gesamt",
+      "persistNote": "Läuft weiter, wenn du diesen Tab neu lädst oder schließt."
+    },
+    "howto": [
+      "Drücke auf Start oder die Leertaste, um die Zeitmessung zu beginnen.",
+      "Drücke auf Runde, um eine Runde zu speichern. Jede Zeile zeigt die Rundenzeit und die Gesamtzeit.",
+      "Mit Pause hältst du die Uhr an, mit Fortsetzen läuft sie weiter. Zurücksetzen löscht alles.",
+      "Kopiere die Runden oder lade sie als CSV herunter. Die Stoppuhr läuft auch dann weiter, wenn du den Tab neu lädst."
+    ]
   },
   "timer": {
     "name": "Countdown-Timer",
@@ -83,8 +90,19 @@
       "done": "Die Zeit ist um",
       "sound": "Alarmton",
       "repeat": "Nach Ablauf wiederholen",
-      "note": "Lass diesen Tab geöffnet. Der Timer läuft im Hintergrund weiter, aber manche Handys pausieren Webseiten bei gesperrtem Bildschirm. Erlaube Benachrichtigungen, um auch in einem anderen Tab informiert zu werden."
-    }
+      "note": "Lass diesen Tab geöffnet. Der Timer läuft im Hintergrund weiter, aber manche Handys pausieren Webseiten bei gesperrtem Bildschirm. Erlaube Benachrichtigungen, um auch in einem anderen Tab informiert zu werden.",
+      "presetMin": "{n} Min.",
+      "presetH": "{n} Std.",
+      "addMin": "+1 Min.",
+      "label": "Timer-Bezeichnung",
+      "labelPh": "Bezeichnung (optional)"
+    },
+    "howto": [
+      "Gib Stunden, Minuten und Sekunden ein oder tippe auf eine Vorgabe wie 5 Min. oder 25 Min.",
+      "Füge bei Bedarf eine Bezeichnung hinzu, wähle einen Alarmton und lege fest, ob sich der Timer wiederholen soll.",
+      "Drücke auf Start oder die Leertaste. Mit +1 Min. fügst du während des Laufs Zeit hinzu, mit R setzt du zurück.",
+      "Wenn die Zeit abgelaufen ist, ertönt der Alarm. Setze ein Lesezeichen für den Seitenlink, um denselben Timer später wieder zu öffnen."
+    ]
   },
   "pomodoro-timer": {
     "name": "Pomodoro-Timer",
@@ -109,7 +127,14 @@
       "sound": "Ton",
       "resetStats": "Statistik zurücksetzen",
       "notifyFocus": "Die Pause ist vorbei. Zeit, dich zu konzentrieren.",
-      "notifyBreak": "Fokusrunde geschafft. Mach eine Pause."
+      "notifyBreak": "Fokusrunde geschafft. Mach eine Pause.",
+      "pClassic": "Klassisch 25/5",
+      "pClassicHint": "25 Minuten Fokus, 5 Minuten Pause und alle 4 Runden eine lange Pause.",
+      "p5217Hint": "52 Minuten arbeiten, 17 Minuten Pause – ein Rhythmus, von dem viele produktive Menschen berichten.",
+      "pDeep": "Deep Work 90",
+      "pDeepHint": "Fokusblöcke von 90 Minuten mit 20 Minuten Pause.",
+      "pShort": "Kurz 15/3",
+      "pShortHint": "Kurze Sprints, wenn der Einstieg schwerfällt."
     }
   },
   "bmi-calculator": {
@@ -139,8 +164,17 @@
       "primeHint": "BMI geteilt durch 25",
       "ponderal": "Ponderal-Index",
       "category": "Kategorie",
-      "disclaimer": "Der BMI ist ein Screening-Wert für Erwachsene. Er unterscheidet nicht zwischen Muskeln und Fett und gilt nicht für Kinder, Schwangere oder sehr muskulöse Menschen. Sprich mit einem Arzt über deine Gesundheit."
-    }
+      "disclaimer": "Der BMI ist ein Screening-Wert für Erwachsene. Er unterscheidet nicht zwischen Muskeln und Fett und gilt nicht für Kinder, Schwangere oder sehr muskulöse Menschen. Sprich mit einem Arzt über deine Gesundheit.",
+      "asian": "Asiatische Grenzwerte (WHO)",
+      "forHeightAsian": "BMI 18,5 bis 22,9 bei deiner Größe",
+      "asianNote": "Asiatische Grenzwerte: Die WHO empfiehlt für asiatische Bevölkerungsgruppen niedrigere Interventionsschwellen (Übergewicht ab 23, Adipositas ab 27,5), weil Gesundheitsrisiken bereits bei einem niedrigeren BMI beginnen. Die britischen NICE-Leitlinien wenden dieselben Schwellenwerte auf Menschen mit südasiatischem, chinesischem, sonstigem asiatischem, nahöstlichem, schwarzafrikanischem und afrokaribischem Hintergrund an."
+    },
+    "howto": [
+      "Wähle metrische oder imperiale Einheiten.",
+      "Gib deine Größe und dein Gewicht ein.",
+      "Lies deinen BMI, die Kategorie und den gesunden Gewichtsbereich für deine Größe ab.",
+      "Aktiviere die asiatischen Grenzwerte, wenn sie auf dich zutreffen. Der BMI ist ein Orientierungswert für Erwachsene und keine Diagnose."
+    ]
   },
   "calorie-calculator": {
     "name": "Kalorienrechner (TDEE)",
@@ -189,7 +223,13 @@
       "carbs": "Kohlenhydrate",
       "fat": "Fett",
       "disclaimer": "Dies sind Schätzungen nach Standardformeln. Der tatsächliche Bedarf ist von Person zu Person verschieden. Frage vor einer größeren Ernährungsumstellung einen Arzt oder Ernährungsberater."
-    }
+    },
+    "howto": [
+      "Wähle dein Geschlecht und die Einheiten und gib dann dein Alter, deine Größe und dein Gewicht ein.",
+      "Wähle das Aktivitätsniveau, das einer normalen Woche entspricht.",
+      "Lies deinen Erhaltungsbedarf und deinen Grundumsatz ab.",
+      "Wähle ein Ziel, um die täglichen Kalorien zum Abnehmen, Halten oder Zunehmen mit ausgewogenen Makros zu sehen."
+    ]
   },
   "random-picker": {
     "name": "Zufallsauswahl",
@@ -231,8 +271,24 @@
       "heads": "Kopf",
       "tails": "Zahl",
       "total": "Gesamt",
-      "flips": "{n} Würfe"
-    }
+      "flips": "{n} Würfe",
+      "pBoard": "Brettspiel",
+      "pBoardHint": "Zwei sechsseitige Würfel, wie bei Monopoly oder Catan.",
+      "pD20": "D&D d20",
+      "pD20Hint": "Ein zwanzigseitiger Würfel für Angriffe und Proben.",
+      "pAbility": "Attributswert",
+      "pAbilityHint": "Wirf vier d6 und behalte die drei besten.",
+      "pYahtzee": "Fünf Würfel",
+      "pYahtzeeHint": "Fünf sechsseitige Würfel, wie bei Kniffel.",
+      "pPercentile": "Prozentwürfel",
+      "pPercentileHint": "Eine Zahl von 1 bis 100."
+    },
+    "howto": [
+      "Gib die gewünschten Würfel in Standardnotation ein, zum Beispiel d20, 3d6 oder 2d8+1d4-2.",
+      "Drücke auf Würfeln, um jeden Würfel und die Summe zu sehen.",
+      "Nutze „höchste behalten“ oder „niedrigste behalten“, zum Beispiel 4d6kh3, für Spielregeln, die das verlangen.",
+      "Wechsle zu Münzwurf, um stattdessen Münzen zu werfen. Frühere Würfe bleiben in der Liste unten stehen."
+    ]
   },
   "world-clock": {
     "name": "Weltzeituhr",
@@ -254,7 +310,13 @@
       "workHours": "Arbeitszeit",
       "night": "Nacht",
       "offHours": "Außerhalb der Arbeitszeit"
-    }
+    },
+    "howto": [
+      "Suche nach einer Stadt oder Zeitzone und füge sie deiner Liste hinzu.",
+      "Lies die aktuelle Uhrzeit an jedem Ort ab und sieh, wie viele Stunden sie dir voraus oder hinterher ist.",
+      "Wähle ein Datum und eine Uhrzeit zum Vergleichen, um diesen Zeitpunkt überall zu sehen. Arbeitszeiten und Nacht sind farblich abgesetzt.",
+      "Wechsle zwischen 12- und 24-Stunden-Anzeige. Mit Liste zurücksetzen kommen die Standardstädte zurück."
+    ]
   },
   "countdown-timer": {
     "name": "Countdown bis zu einem Datum",
@@ -293,7 +355,13 @@
       "decimal": "Dezimal",
       "percent": "Prozent",
       "steps": "Rechenweg"
-    }
+    },
+    "howto": [
+      "Gib den ersten Bruch ein, zum Beispiel 3/4, eine gemischte Zahl wie 1 1/2 oder eine ganze Zahl.",
+      "Wähle Addieren, Subtrahieren, Multiplizieren oder Dividieren.",
+      "Gib den zweiten Bruch ein.",
+      "Lies das gekürzte Ergebnis, die gemischte Zahl, die Dezimalzahl und den Prozentwert ab, mit angezeigtem Rechenweg."
+    ]
   },
   "roman-numerals": {
     "name": "Römische-Zahlen-Umrechner",

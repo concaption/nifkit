@@ -122,7 +122,7 @@ export default function JwtVerifier({ t, c }: ToolProps) {
                   setAud("api.example.com");
                 }}
               >
-                {t.sample}
+                {c.trySample}
               </Button>
             )}
             {kind !== "none" && <Badge>{t[`kind_${kind}`]}</Badge>}

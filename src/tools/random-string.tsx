@@ -138,7 +138,7 @@ export default function RandomString({ t, c }: ToolProps) {
             }}
           />
         ))}
-        <MoreToggle className="ms-auto" open={more} set={setMore} more={t.moreOptions} fewer={t.fewerOptions} />
+        <MoreToggle className="ms-auto" open={more} set={setMore} more={c.moreOptions} fewer={c.fewerOptions} />
       </Controls>
       {more && (
       <Controls>

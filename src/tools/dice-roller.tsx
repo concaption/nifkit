@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
-import { Controls, ErrorText, Panel, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, ErrorText, Panel, PresetCards, Presets, Segmented, Stat, Stats, fmt, usePresets, type ToolProps } from "./kit";
 import { randInt } from "./_utilities-2/num";
 
 type Term = { sign: number; count: number; sides: number; keep?: { hi: boolean; n: number } } | { sign: number; flat: number };
@@ -67,7 +67,7 @@ function Die({ v, sides, kept }: { v: number; sides: number; kept: boolean }) {
   return <div className={`${base} font-mono text-lg font-semibold text-text-primary`}>{v}</div>;
 }
 
-export default function DiceRoller({ t }: ToolProps) {
+export default function DiceRoller({ t, c }: ToolProps) {
   const [mode, setMode] = useState<"dice" | "coin">("dice");
   const [expr, setExpr] = useState("2d6");
   const [history, setHistory] = useState<Roll[]>([]);
@@ -95,8 +95,23 @@ export default function DiceRoller({ t }: ToolProps) {
     first.current = false;
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Game presets: a pick sets the notation and rolls it.
+  const GAMES = [
+    { id: "board-game", label: t.pBoard ?? "Board game", hint: t.pBoardHint, expr: "2d6" },
+    { id: "d20", label: t.pD20 ?? "D&D d20", hint: t.pD20Hint, expr: "1d20" },
+    { id: "ability-scores", label: t.pAbility ?? "Ability score", hint: t.pAbilityHint, expr: "4d6k3" },
+    { id: "yahtzee", label: t.pYahtzee ?? "Five dice", hint: t.pYahtzeeHint, expr: "5d6" },
+    { id: "percentile", label: t.pPercentile ?? "Percentile", hint: t.pPercentileHint, expr: "1d100" },
+  ];
+  const presets = usePresets(
+    GAMES.map((g) => ({ id: g.id, label: g.label, hint: g.hint, values: { mode: "dice" as const, expr: g.expr } })),
+    { mode: [mode, setMode], expr: [expr, setExpr] },
+    { onPick: (id) => doRoll(GAMES.find((g) => g.id === id)?.expr) },
+  );
+
   return (
     <div className="space-y-4">
+      <Presets ctl={presets} c={c} />
       <Segmented
         value={mode}
         onChange={setMode}
@@ -185,6 +200,7 @@ export default function DiceRoller({ t }: ToolProps) {
           </Stats>
         </>
       )}
+      <PresetCards ctl={presets} c={c} className="pt-4" />
     </div>
   );
 }

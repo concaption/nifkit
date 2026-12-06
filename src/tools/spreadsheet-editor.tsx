@@ -114,7 +114,7 @@ export default function SpreadsheetEditor({ t, c }: ToolProps) {
           </div>
         </div>
       )}
-      <FileDrop c={c} accept=".xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt,.json" onFiles={(f) => f[0] && open(f[0])} hint={t.dropHint} sample={sample} sampleLabel={t.trySample} />
+      <FileDrop c={c} accept=".xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt,.json" onFiles={(f) => f[0] && open(f[0])} hint={t.dropHint} sample={sample} />
       {busyBar}
       <ErrorText msg={err} />
       <div className="flex flex-wrap items-center gap-3">

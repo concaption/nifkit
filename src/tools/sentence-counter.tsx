@@ -7,14 +7,14 @@ import { Check, Panel, fmt, type ToolProps } from "./kit";
 import { TextInput } from "./_text/TextInput";
 import { MiniStats } from "./_text/MiniStats";
 import { PROSE_SAMPLE } from "./_text/samples";
-import { easeLabelKey, readability, round, sentences, words } from "./_text/text";
+import { easeLabelKey, readability, round, sentences, countWords } from "./_text/text";
 
 export default function SentenceCounter({ t, c }: ToolProps) {
   const [s, setS] = useState(PROSE_SAMPLE);
   const [long, setLong] = useState<number | null>(25);
   const [onlyLong, setOnlyLong] = useState(false);
   const text = useDeferredValue(s);
-  const list = useMemo(() => sentences(text).map((x, i) => ({ i: i + 1, s: x, n: words(x).length })), [text]);
+  const list = useMemo(() => sentences(text).map((x, i) => ({ i: i + 1, s: x, n: countWords(x) })), [text]);
   const read = useMemo(() => readability(text), [text]);
   const total = list.reduce((a, x) => a + x.n, 0);
   const lim = long ?? 25;

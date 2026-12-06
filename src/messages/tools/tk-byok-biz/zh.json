@@ -1,0 +1,40 @@
+{
+  "stock-quotes": {
+    "name": "股票行情",
+    "desc": "使用你自己的免费 Finnhub 或 Twelve Data 密钥,查看实时股价并管理自选股。可按公司名称搜索,查看当日涨跌和价格区间、90 天走势图,并导出为 CSV。你的密钥会加密保存在浏览器中。",
+    "howto": [
+      "选择 Finnhub 或 Twelve Data,并粘贴一次你的免费 API 密钥。密钥会在此设备上加密,且只会发送给该服务。",
+      "按公司名称搜索,或输入股票代码后按 Enter 键,即可添加到自选股。",
+      "点击股票代码查看详情:开盘价、昨收价、当日和 52 周价格区间,以及 90 天走势图(Twelve Data)。",
+      "手动刷新、开启自动刷新,或复制、下载行情数据。自选股会保存在页面链接中。"
+    ],
+    "t": {
+      "provider": "数据来源",
+      "add": "添加股票代码",
+      "addPh": "搜索公司或输入股票代码(AAPL、VOD.L、BTC/USD)",
+      "refresh": "刷新",
+      "auto": "每分钟刷新",
+      "updated": "更新于 {time}",
+      "slowTd": "Twelve Data 免费套餐每分钟最多允许 8 次请求,因此自选股较多时刷新会比较慢。",
+      "close": "关闭",
+      "loading": "加载中...",
+      "loadingChart": "正在加载图表...",
+      "noChart": "此股票代码暂无价格历史。",
+      "chartTdOnly": "图表需要使用 Twelve Data:Finnhub 免费套餐不提供价格历史。",
+      "chartLabel": "{sym} 从 {from} 到 {to} 的每日收盘价",
+      "open": "开盘价",
+      "prevClose": "昨收价",
+      "dayRange": "当日区间",
+      "range52": "52 周区间",
+      "volume": "成交量",
+      "empty": "你的自选股为空。请在上方添加股票代码。",
+      "remove": "移除 {sym}",
+      "copy": "复制表格",
+      "csv": "下载 CSV",
+      "errLimit": "已达到 {name} 的请求频率上限。请等待一分钟后再刷新。",
+      "errSymbol": "未知的股票代码",
+      "errPaid": "该市场需要付费套餐",
+      "privacy": "请求会使用你自己的密钥,直接从此浏览器发送到 {name},不会经过 Nifkit。价格可能因交易所和你的套餐而有延迟。仅供参考,不构成投资建议。"
+    }
+  }
+}

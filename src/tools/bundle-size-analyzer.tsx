@@ -80,7 +80,7 @@ export default function BundleSizeAnalyzer({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
-      <FileDrop c={c} accept=".json,application/json" compact={!!data} onFiles={async (f) => load(await f[0].text(), f[0].name)} hint={t.dropHint} sample={data ? undefined : () => [sampleStats()]} sampleLabel={t.trySample} />
+      <FileDrop c={c} accept=".json,application/json" compact={!!data} onFiles={async (f) => load(await f[0].text(), f[0].name)} hint={t.dropHint} sample={data ? undefined : () => [sampleStats()]} />
       {!data && (
         <div>
           <PaneHeader label={t.paste} htmlFor="bsa-json">

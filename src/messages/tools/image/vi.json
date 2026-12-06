@@ -14,7 +14,17 @@
       "badImage": "Không thể mở tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP.",
       "unsupported": "Trình duyệt này không lưu được định dạng đó. Hãy chọn định dạng khác.",
       "before": "Trước",
-      "after": "Sau"
+      "after": "Sau",
+      "pEmail": "Email",
+      "pEmailHint": "JPG rộng tối đa 1280 px, đủ nhẹ để đính kèm nhiều ảnh.",
+      "pWebsite": "Website",
+      "pWebsiteHint": "WebP tối đa 1920 px, hiển thị sắc nét trên màn hình và tải nhanh.",
+      "pSocial": "Bài đăng mạng xã hội",
+      "pSocialHint": "JPG chất lượng cao tối đa 1920 px, để nền tảng ít phải nén lại hơn.",
+      "pUpload": "Giới hạn tải lên",
+      "pUploadHint": "JPG nhỏ tối đa 1024 px cho các biểu mẫu giới hạn dung lượng tệp.",
+      "compressBy": "Nén theo",
+      "targetSize": "Dung lượng mục tiêu"
     }
   },
   "image-converter": {
@@ -29,7 +39,15 @@
       "badImage": "Không thể mở tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP.",
       "unsupported": "Trình duyệt này không lưu được định dạng đó. Hãy chọn định dạng khác.",
       "before": "Trước",
-      "after": "Sau"
+      "after": "Sau",
+      "pWeb": "Website",
+      "pWebHint": "WebP 80%: tệp nhỏ mà trình duyệt hiện đại nào cũng hiển thị được.",
+      "pShare": "Chia sẻ ở mọi nơi",
+      "pShareHint": "JPG 90%: mở được trên mọi ứng dụng, email và điện thoại.",
+      "pTransparent": "Giữ nền trong suốt",
+      "pTransparentHint": "PNG: không mất dữ liệu, giữ nguyên nền trong suốt.",
+      "pSmallest": "Tệp nhỏ nhất",
+      "pSmallestHint": "AVIF 60%: tệp nhỏ nhất, dành cho các trình duyệt mới."
     }
   },
   "image-resizer": {
@@ -47,7 +65,17 @@
       "downloadZip": "Tải ZIP",
       "badImage": "Không thể mở tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP.",
       "unsupported": "Trình duyệt này không lưu được định dạng đó. Hãy chọn định dạng khác.",
-      "resizeBy": "Đổi kích thước theo"
+      "resizeBy": "Đổi kích thước theo",
+      "pEmail": "Email",
+      "pEmailHint": "Rộng tối đa 1600 px, đủ nhẹ để đính kèm.",
+      "pInstagram": "Bài đăng Instagram",
+      "pInstagramHint": "Rộng 1080 px, chiều rộng Instagram hiển thị trên bảng tin.",
+      "pStory": "Story hoặc reel",
+      "pStoryHint": "Vừa trong khung 1080 x 1920. Hãy cắt theo tỉ lệ 9:16 trước để lấp đầy màn hình.",
+      "pYoutube": "Ảnh thu nhỏ YouTube",
+      "pYoutubeHint": "Vừa trong khung 1280 x 720. Dùng ảnh 16:9 để khớp chính xác.",
+      "pHalf": "Một nửa kích thước",
+      "pHalfHint": "50% chiều rộng và chiều cao gốc."
     }
   },
   "image-rotate-flip": {
@@ -259,7 +287,17 @@
       "hint": "Kéo khung hoặc các nút điều khiển. Kéo bên ngoài khung để vẽ khung mới. Dùng phím mũi tên để dịch chuyển nhẹ.",
       "outWidth": "Chiều rộng đầu ra",
       "cropDownload": "Cắt và tải xuống",
-      "badImage": "Không thể mở tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
+      "badImage": "Không thể mở tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP.",
+      "pInstagram": "Bài đăng Instagram",
+      "pInstagramHint": "Hình vuông, lưu ở kích thước 1080 x 1080.",
+      "pPortrait": "Ảnh dọc Instagram",
+      "pPortraitHint": "4:5, lưu ở kích thước 1080 x 1350, bài đăng cao nhất trên bảng tin.",
+      "pStory": "Story hoặc reel",
+      "pStoryHint": "9:16, lưu ở kích thước 1080 x 1920, lấp đầy màn hình điện thoại.",
+      "pYoutube": "Ảnh thu nhỏ YouTube",
+      "pYoutubeHint": "16:9, lưu ở kích thước 1280 x 720.",
+      "pProfile": "Ảnh đại diện",
+      "pProfileHint": "Hình vuông, lưu ở kích thước 400 x 400 cho avatar."
     }
   },
   "image-metadata": {
@@ -588,7 +626,13 @@
       "format": "Định dạng",
       "keepFormat": "Giữ nguyên như ảnh gốc",
       "preview": "Xem trước",
-      "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
+      "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP.",
+      "pSignature": "Chữ ký ở góc",
+      "pSignatureHint": "Dấu nhỏ ở góc dưới, giống như ghi tên nhiếp ảnh gia.",
+      "pProof": "Ảnh duyệt mẫu",
+      "pProofHint": "Chữ mờ lặp kín toàn bộ ảnh để không thể cắt bỏ.",
+      "pStamp": "Dấu chéo",
+      "pStampHint": "Một dấu lớn nghiêng ngang giữa ảnh, như DRAFT hoặc SAMPLE."
     }
   },
   "image-filters": {

@@ -759,7 +759,8 @@
       "supported": "Recursos suportados",
       "yes": "Sim",
       "no": "Não",
-      "note": "Essas informações são lidas localmente e nunca são enviadas a lugar nenhum. Alguns valores são arredondados ou ocultados pelo navegador por privacidade."
+      "note": "Essas informações são lidas localmente e nunca são enviadas a lugar nenhum. Alguns valores são arredondados ou ocultados pelo navegador por privacidade.",
+      "roundedNote": "Alguns valores são arredondados ou ocultados pelo navegador por motivos de privacidade."
     }
   },
   "keyboard-tester": {

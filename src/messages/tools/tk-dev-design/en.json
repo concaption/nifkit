@@ -1,0 +1,57 @@
+{
+  "tailwind-shade-generator": {
+    "name": "Tailwind Shade Generator",
+    "desc": "Turn one colour into a full Tailwind 50 to 950 shade scale built in OKLCH, with contrast checks and code for Tailwind v3 and v4.",
+    "t": {
+      "color": "Your colour",
+      "eyedropper": "Pick a colour from the screen",
+      "random": "Random colour",
+      "name": "Colour name",
+      "pin": "Keep my colour at",
+      "pinAuto": "Auto ({n})",
+      "hueShift": "Hue shift toward the ends",
+      "chroma": "Saturation",
+      "moreHint": "Hue shift turns light shades one way and dark shades the other, like Tailwind's own palettes. Saturation scales every step except yours.",
+      "invalid": "Enter a colour like #2563eb, rgb(37 99 235) or oklch(55% 0.2 260).",
+      "summary": "Your colour sits at {step}. Closest Tailwind colour: {family}. Click a shade to copy its hex.",
+      "scale": "Shade scale",
+      "copyStep": "Copy shade {step}, {hex}",
+      "onWhite": "Contrast with white text",
+      "onBlack": "Contrast with black text",
+      "contrastHint": "W and B are the contrast ratios with white and black text. 4.5 or more passes WCAG AA for normal text.",
+      "clipped": "Some shades were too vivid for screens (sRGB), so their saturation was lowered to fit.",
+      "preview": "Preview",
+      "sampleButton": "Get started",
+      "sampleSecondary": "Learn more",
+      "sampleBadge": "New",
+      "sampleAlertTitle": "Heads up.",
+      "sampleAlert": "Your changes were saved.",
+      "sampleDark": "Dark section with a",
+      "sampleLink": "link"
+    }
+  },
+  "color-mixer": {
+    "name": "Color Mixer",
+    "desc": "Blend two or more colours by any ratio in OKLab, OKLCH or sRGB, see the steps in between and copy HEX, RGB, OKLCH or CSS color-mix().",
+    "t": {
+      "space": "Mix in",
+      "spaceHint": "OKLab gives the most natural blends. sRGB matches old design tools and can look muddy in the middle.",
+      "colorN": "Colour {n}",
+      "eyedropper": "Pick a colour from the screen",
+      "amount": "Amount",
+      "amountOf": "Amount of colour {n}",
+      "removeN": "Remove colour {n}",
+      "add": "Add colour",
+      "equal": "Equal parts",
+      "result": "Mixed colour",
+      "cssHint": "The CSS line gives the same colour in modern browsers with color-mix().",
+      "allZero": "Give at least one colour an amount above zero.",
+      "stepsTitle": "Steps in between",
+      "stepsHint": "An even ramp through your colours in order. Click a step to copy it.",
+      "steps": "Steps",
+      "copyAll": "Copy all",
+      "copyGradient": "Copy CSS gradient",
+      "copyHex": "Copy {hex}"
+    }
+  }
+}

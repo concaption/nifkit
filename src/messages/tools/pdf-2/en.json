@@ -102,7 +102,15 @@
       "summary": "{n} images, {size} in total",
       "pageAlt": "Page {n}",
       "pageN": "Page {n}",
-      "unsupported": "Your browser cannot create PNG images."
+      "unsupported": "Your browser cannot create PNG images.",
+      "pScreen": "Screen",
+      "pScreenHint": "150 DPI, clear on screens and light to share.",
+      "pPrint": "Print 300 DPI",
+      "pPrintHint": "300 DPI, the usual resolution for printing.",
+      "pThumbs": "Thumbnails",
+      "pThumbsHint": "Small 72 DPI previews of each page.",
+      "pTransparent": "Transparent",
+      "pTransparentHint": "300 DPI PNG with no white page background, for overlays and slides."
     }
   },
   "pdf-crop": {
@@ -284,7 +292,13 @@
       "summary": "{n} images, {size} in total",
       "pageAlt": "Page {n}",
       "pageN": "Page {n}",
-      "unsupported": "Your browser cannot create WebP images (older Safari). Use PDF to PNG or open this page in Chrome, Edge or Firefox."
+      "unsupported": "Your browser cannot create WebP images (older Safari). Use PDF to PNG or open this page in Chrome, Edge or Firefox.",
+      "pScreen": "Screen",
+      "pScreenHint": "150 DPI, clear on screens and light to share.",
+      "pPrint": "Print 300 DPI",
+      "pPrintHint": "300 DPI, the usual resolution for printing.",
+      "pThumbs": "Thumbnails",
+      "pThumbsHint": "Small 72 DPI previews of each page."
     }
   },
   "pdf-change-password": {

@@ -1,0 +1,327 @@
+{
+  "json-to-yaml": {
+    "name": "JSON నుండి YAML",
+    "desc": "మీరు ఎంచుకున్న ఇండెంటేషన్ మరియు కోట్‌లతో JSON‌ను శుభ్రమైన, చదవడానికి సులభమైన YAML‌గా మార్చండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ చూడండి",
+      "invalidJson": "{line}వ లైన్, {col}వ కాలమ్ వద్ద JSON చెల్లదు",
+      "indent": "ఇండెంటేషన్",
+      "spaces": "స్పేస్‌లు",
+      "quotes": "స్ట్రింగ్ కోట్‌లు",
+      "quotesAuto": "అవసరమైనప్పుడు మాత్రమే",
+      "quotesSingle": "ఎల్లప్పుడూ 'single'",
+      "quotesDouble": "ఎల్లప్పుడూ \"double\"",
+      "sortKeys": "కీలను క్రమబద్ధీకరించు",
+      "flow": "కలెక్షన్‌లు",
+      "flowBlock": "అన్నిచోట్లా బ్లాక్ శైలి",
+      "flowDeep": "2 స్థాయిల తర్వాత ఇన్‌లైన్",
+      "flowNested": "1 స్థాయి తర్వాత ఇన్‌లైన్",
+      "wrap": "పొడవైన స్ట్రింగ్‌లను 80 కాలమ్‌ల వద్ద చుట్టు",
+      "docs": "టాప్-లెవల్ అరేను వేర్వేరు డాక్యుమెంట్‌లుగా (---)"
+    }
+  },
+  "json-to-xml": {
+    "name": "JSON నుండి XML",
+    "desc": "JSON‌ను సరైన నిర్మాణం గల XML‌గా మార్చండి. అట్రిబ్యూట్‌లు, కస్టమ్ రూట్ ఎలిమెంట్, అరేల నిర్వహణపై మీకే నియంత్రణ.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ చూడండి",
+      "invalidJson": "{line}వ లైన్, {col}వ కాలమ్ వద్ద JSON చెల్లదు",
+      "root": "రూట్ ఎలిమెంట్",
+      "rootAuto": "ఆటోమేటిక్",
+      "arrays": "అరేలు",
+      "arraysRepeat": "ఎలిమెంట్‌ను పునరావృతం చేయి",
+      "arraysWrap": "ఐటెమ్‌లను ఎలిమెంట్‌లో చుట్టు",
+      "indent": "ఇండెంటేషన్",
+      "spaces": "స్పేస్‌లు",
+      "tab": "Tab",
+      "minify": "మినిఫై",
+      "declaration": "XML డిక్లరేషన్",
+      "itemName": "అరే ఐటెమ్ పేరు",
+      "attrPrefix": "అట్రిబ్యూట్ ప్రిఫిక్స్",
+      "attrPrefixNone": "ఏదీ లేదు (అట్రిబ్యూట్‌లు లేవు)",
+      "textKey": "టెక్స్ట్ కీ",
+      "cdata": "< > & ఉన్న టెక్స్ట్‌కు CDATA ఉపయోగించు"
+    }
+  },
+  "xml-to-json": {
+    "name": "XML నుండి JSON",
+    "desc": "XML‌ను JSON‌గా మార్చండి. అట్రిబ్యూట్‌లు, పునరావృత ఎలిమెంట్‌లు, టెక్స్ట్‌ను మీకు నచ్చినట్లుగా ఉంచుకోండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ చూడండి",
+      "indent": "ఇండెంటేషన్",
+      "spaces": "స్పేస్‌లు",
+      "tab": "Tab",
+      "minify": "మినిఫై",
+      "attrPrefix": "అట్రిబ్యూట్ ప్రిఫిక్స్",
+      "attrPrefixNone": "ఏదీ లేదు (విలీనం)",
+      "textKey": "టెక్స్ట్ కీ",
+      "keepAttrs": "అట్రిబ్యూట్‌లను ఉంచు",
+      "detectTypes": "సంఖ్యలు, బూలియన్‌లను గుర్తించు",
+      "alwaysArray": "ఎల్లప్పుడూ అరేలను ఉపయోగించు",
+      "stripNs": "నేమ్‌స్పేస్‌లను తొలగించు",
+      "trimText": "టెక్స్ట్‌ను ట్రిమ్ చేయి",
+      "keepComments": "కామెంట్‌లను ఉంచు",
+      "invalidXml": "XML చెల్లదు",
+      "invalidXmlAt": "{line}వ లైన్, {col}వ కాలమ్ వద్ద XML చెల్లదు"
+    }
+  },
+  "json-to-toml": {
+    "name": "JSON నుండి TOML",
+    "desc": "JSON‌ను సరైన టేబుల్‌లు, టేబుల్ అరేలతో TOML కాన్ఫిగ్ ఫైల్‌గా మార్చండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ చూడండి",
+      "invalidJson": "{line}వ లైన్, {col}వ కాలమ్ వద్ద JSON చెల్లదు",
+      "sortKeys": "కీలను క్రమబద్ధీకరించు",
+      "nulls": "Null విలువలు",
+      "nullsDrop": "వదిలివేయి (TOMLలో null లేదు)",
+      "nullsEmpty": "ఖాళీ స్ట్రింగ్‌గా రాయి",
+      "rootKey": "టాప్-లెవల్ అరే కోసం కీ",
+      "invalidYaml": "YAML‌ను పార్స్ చేయడం సాధ్యం కాలేదు",
+      "invalidToml": "TOML‌ను పార్స్ చేయడం సాధ్యం కాలేదు",
+      "wrappedRoot": "TOMLకు పైన ఒక టేబుల్ అవసరం, అందుకే విలువను \"{key}\" కింద ఉంచాం.",
+      "nullsDropped": "{n} null విలువలను వదిలివేశాం.",
+      "nullsEmptied": "{n} null విలువలను ఖాళీ స్ట్రింగ్‌లుగా రాశాం."
+    }
+  },
+  "toml-to-json": {
+    "name": "TOML నుండి JSON",
+    "desc": "TOML ఫైల్‌ను (Cargo.toml, pyproject.toml, కాన్ఫిగ్ ఫైళ్లు) పార్స్ చేసి, అదే డేటాను JSON‌గా పొందండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ చూడండి",
+      "indent": "ఇండెంటేషన్",
+      "spaces": "స్పేస్‌లు",
+      "tab": "Tab",
+      "minify": "మినిఫై",
+      "sortKeys": "కీలను క్రమబద్ధీకరించు",
+      "invalidToml": "TOML‌ను పార్స్ చేయడం సాధ్యం కాలేదు"
+    }
+  },
+  "yaml-to-toml": {
+    "name": "YAML నుండి TOML",
+    "desc": "YAML కాన్ఫిగరేషన్‌ను TOML‌గా మార్చండి. TOMLకు అవసరమైన విధంగా null విలువలను నిర్వహిస్తుంది.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ చూడండి",
+      "sortKeys": "కీలను క్రమబద్ధీకరించు",
+      "nulls": "Null విలువలు",
+      "nullsDrop": "వదిలివేయి (TOMLలో null లేదు)",
+      "nullsEmpty": "ఖాళీ స్ట్రింగ్‌గా రాయి",
+      "rootKey": "టాప్-లెవల్ అరే కోసం కీ",
+      "invalidYaml": "YAML‌ను పార్స్ చేయడం సాధ్యం కాలేదు",
+      "invalidToml": "TOML‌ను పార్స్ చేయడం సాధ్యం కాలేదు",
+      "wrappedRoot": "TOMLకు పైన ఒక టేబుల్ అవసరం, అందుకే విలువను \"{key}\" కింద ఉంచాం.",
+      "nullsDropped": "{n} null విలువలను వదిలివేశాం.",
+      "nullsEmptied": "{n} null విలువలను ఖాళీ స్ట్రింగ్‌లుగా రాశాం."
+    }
+  },
+  "toml-to-yaml": {
+    "name": "TOML నుండి YAML",
+    "desc": "TOML ఫైల్‌ను YAML‌గా మార్చండి. టేబుల్‌లు, అరేలు, తేదీలను అలాగే ఉంచుతుంది.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ చూడండి",
+      "indent": "ఇండెంటేషన్",
+      "spaces": "స్పేస్‌లు",
+      "sortKeys": "కీలను క్రమబద్ధీకరించు",
+      "invalidToml": "TOML‌ను పార్స్ చేయడం సాధ్యం కాలేదు"
+    }
+  },
+  "xml-to-yaml": {
+    "name": "XML నుండి YAML",
+    "desc": "XML డాక్యుమెంట్‌లను చదవడానికి సులభమైన YAML‌గా మార్చండి. అట్రిబ్యూట్‌లు, పునరావృత ఎలిమెంట్‌లపై నియంత్రణ ఉంటుంది.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ చూడండి",
+      "indent": "ఇండెంటేషన్",
+      "spaces": "స్పేస్‌లు",
+      "attrPrefix": "అట్రిబ్యూట్ ప్రిఫిక్స్",
+      "attrPrefixNone": "ఏదీ లేదు (విలీనం)",
+      "textKey": "టెక్స్ట్ కీ",
+      "keepAttrs": "అట్రిబ్యూట్‌లను ఉంచు",
+      "detectTypes": "సంఖ్యలు, బూలియన్‌లను గుర్తించు",
+      "alwaysArray": "ఎల్లప్పుడూ అరేలను ఉపయోగించు",
+      "stripNs": "నేమ్‌స్పేస్‌లను తొలగించు",
+      "trimText": "టెక్స్ట్‌ను ట్రిమ్ చేయి",
+      "keepComments": "కామెంట్‌లను ఉంచు",
+      "invalidXml": "XML చెల్లదు",
+      "invalidXmlAt": "{line}వ లైన్, {col}వ కాలమ్ వద్ద XML చెల్లదు"
+    }
+  },
+  "json-to-excel": {
+    "name": "JSON నుండి Excel",
+    "desc": "JSON అరేను Excel స్ప్రెడ్‌షీట్‌గా మార్చండి. నెస్టెడ్ ఫీల్డ్‌లు కాలమ్‌లుగా, ప్రతి అరేకు ఒక షీట్ వస్తుంది.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ చూడండి",
+      "invalidJson": "{line}వ లైన్, {col}వ కాలమ్ వద్ద JSON చెల్లదు",
+      "format": "ఫైల్ ఫార్మాట్",
+      "autoWidth": "కాలమ్ వెడల్పులను సరిచేయి",
+      "preview": "ప్రివ్యూ",
+      "sheetsCount": "{n} షీట్‌లు",
+      "rowsCols": "{rows} వరుసలు, {cols} కాలమ్‌లు",
+      "downloadFile": "{ext} డౌన్‌లోడ్ చేయి",
+      "rowsShown": "{total} వరుసలలో {shown} చూపిస్తోంది",
+      "sheetName": "షీట్ పేరు",
+      "nested": "నెస్టెడ్ విలువలు",
+      "nestedFlatten": "చుక్కలతో కాలమ్‌లుగా మార్చు",
+      "nestedJson": "JSON టెక్స్ట్‌గా ఉంచు",
+      "sheetPerKey": "ఆబ్జెక్ట్‌లోని {n} అరేలలో ప్రతిదానికి ఒక షీట్ తయారు చేశాం.",
+      "needArray": "ఆబ్జెక్ట్‌ల JSON అరేను లేదా విలువలు అరేలుగా ఉన్న ఆబ్జెక్ట్‌ను పేస్ట్ చేయండి."
+    }
+  },
+  "excel-to-json": {
+    "name": "Excel నుండి JSON",
+    "desc": "Excel, ODS లేదా Numbers షీట్‌లను JSON‌గా మార్చండి, ప్రతి షీట్‌కు వరుసల అరే వస్తుంది.",
+    "t": {
+      "dropHint": "Excel .xlsx, .xls, OpenDocument .ods లేదా Numbers ఫైళ్లు",
+      "readError": "ఈ వర్క్‌బుక్‌ను చదవడం సాధ్యం కాలేదు",
+      "formatted": "చూపిన విలువలను ఉపయోగించు (ఫార్మాటింగ్)",
+      "hiddenSheets": "దాచిన షీట్‌లను చేర్చు",
+      "indent": "ఇండెంటేషన్",
+      "spaces": "స్పేస్‌లు",
+      "tab": "Tab",
+      "minify": "మినిఫై",
+      "sheet": "షీట్",
+      "allSheets": "అన్ని షీట్‌లు (పేరు ఆధారంగా)",
+      "shape": "వరుసలు ఇలా",
+      "shapeObjects": "ఆబ్జెక్ట్‌లు (మొదటి వరుస = కీలు)",
+      "shapeArrays": "సెల్‌ల అరేలు",
+      "emptyCells": "ఖాళీ సెల్‌లు",
+      "emptyNull": "null",
+      "emptyOmit": "కీని వదిలివేయి",
+      "sheets": "షీట్‌లు",
+      "rows": "వరుసలు",
+      "jsonSize": "JSON పరిమాణం"
+    }
+  },
+  "csv-to-excel": {
+    "name": "CSV నుండి Excel",
+    "desc": "CSV ఫైల్‌ను నిజమైన సంఖ్యలు, తేదీలు, హెడర్ వరుసపై ఫిల్టర్‌తో Excel స్ప్రెడ్‌షీట్‌గా మార్చండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ చూడండి",
+      "format": "ఫైల్ ఫార్మాట్",
+      "autoWidth": "కాలమ్ వెడల్పులను సరిచేయి",
+      "preview": "ప్రివ్యూ",
+      "sheetsCount": "{n} షీట్‌లు",
+      "rowsCols": "{rows} వరుసలు, {cols} కాలమ్‌లు",
+      "downloadFile": "{ext} డౌన్‌లోడ్ చేయి",
+      "rowsShown": "{total} వరుసలలో {shown} చూపిస్తోంది",
+      "sheetName": "షీట్ పేరు",
+      "delimiter": "డీలిమిటర్",
+      "auto": "ఆటో-గుర్తింపు",
+      "tab": "Tab",
+      "hasHeader": "మొదటి వరుస హెడర్",
+      "detectTypes": "సంఖ్యలు, బూలియన్‌లను గుర్తించు",
+      "detectDates": "ISO తేదీలను గుర్తించు"
+    }
+  },
+  "excel-to-csv": {
+    "name": "Excel నుండి CSV",
+    "desc": "Excel వర్క్‌బుక్‌లోని ప్రతి షీట్‌ను విడి CSV ఫైల్‌గా, లేదా అన్నింటినీ ఒకే zipలో ఎగుమతి చేయండి.",
+    "t": {
+      "dropHint": "Excel .xlsx, .xls, OpenDocument .ods లేదా Numbers ఫైళ్లు",
+      "readError": "ఈ వర్క్‌బుక్‌ను చదవడం సాధ్యం కాలేదు",
+      "formatted": "చూపిన విలువలను ఉపయోగించు (ఫార్మాటింగ్)",
+      "hiddenSheets": "దాచిన షీట్‌లను చేర్చు",
+      "delimiter": "డీలిమిటర్",
+      "tab": "Tab",
+      "lineEndings": "లైన్ ముగింపులు",
+      "bom": "BOM జోడించు (Windowsలో Excel కోసం)",
+      "sheetsCount": "{n} షీట్‌లు",
+      "rowsCount": "{n} వరుసలు",
+      "emptySheet": "ఈ షీట్ ఖాళీగా ఉంది.",
+      "rowsShown": "{total} వరుసలలో {shown} చూపిస్తోంది"
+    }
+  },
+  "csv-to-markdown": {
+    "name": "CSV నుండి Markdown టేబుల్",
+    "desc": "READMEలు, డాక్స్, GitHub కామెంట్‌ల కోసం CSV‌ను చక్కగా సరిచేసిన Markdown టేబుల్‌గా మార్చండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ చూడండి",
+      "align": "అలైన్‌మెంట్",
+      "alignAuto": "ఆటో (సంఖ్యలు కుడివైపు)",
+      "alignNone": "డిఫాల్ట్",
+      "alignLeft": "ఎడమ",
+      "alignCenter": "మధ్య",
+      "alignRight": "కుడి",
+      "pretty": "కాలమ్‌లను ప్యాడ్ చేయి",
+      "boldHeader": "బోల్డ్ హెడర్",
+      "preview": "ప్రివ్యూ",
+      "rowsShown": "{total} వరుసలలో {shown} చూపిస్తోంది",
+      "rowsCols": "{rows} వరుసలు, {cols} కాలమ్‌లు",
+      "delimiter": "డీలిమిటర్",
+      "auto": "ఆటో-గుర్తింపు",
+      "tab": "Tab",
+      "hasHeader": "మొదటి వరుస హెడర్",
+      "column": "కాలమ్"
+    }
+  },
+  "json-to-markdown-table": {
+    "name": "JSON నుండి Markdown టేబుల్",
+    "desc": "ఆబ్జెక్ట్‌ల JSON అరేను Markdown టేబుల్‌గా మార్చండి, నెస్టెడ్ ఫీల్డ్‌లు కాలమ్‌లుగా వస్తాయి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ చూడండి",
+      "invalidJson": "{line}వ లైన్, {col}వ కాలమ్ వద్ద JSON చెల్లదు",
+      "align": "అలైన్‌మెంట్",
+      "alignAuto": "ఆటో (సంఖ్యలు కుడివైపు)",
+      "alignNone": "డిఫాల్ట్",
+      "alignLeft": "ఎడమ",
+      "alignCenter": "మధ్య",
+      "alignRight": "కుడి",
+      "pretty": "కాలమ్‌లను ప్యాడ్ చేయి",
+      "boldHeader": "బోల్డ్ హెడర్",
+      "preview": "ప్రివ్యూ",
+      "rowsShown": "{total} వరుసలలో {shown} చూపిస్తోంది",
+      "rowsCols": "{rows} వరుసలు, {cols} కాలమ్‌లు",
+      "nested": "నెస్టెడ్ విలువలు",
+      "nestedFlatten": "చుక్కలతో కాలమ్‌లుగా మార్చు",
+      "nestedJson": "JSON టెక్స్ట్‌గా ఉంచు",
+      "key": "కీ",
+      "value": "విలువ",
+      "needArray": "ఆబ్జెక్ట్‌ల JSON అరేను, అరేల అరేను లేదా ఒక ఆబ్జెక్ట్‌ను పేస్ట్ చేయండి."
+    }
+  },
+  "jsonl-to-json": {
+    "name": "JSON Lines నుండి JSON",
+    "desc": "NDJSON లేదా JSON Linesను ఒకే JSON అరేగా మార్చండి, ఏ లైన్‌లు తప్పుగా ఉన్నాయో ఖచ్చితంగా చూడండి.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ చూడండి",
+      "indent": "ఇండెంటేషన్",
+      "spaces": "స్పేస్‌లు",
+      "tab": "Tab",
+      "minify": "మినిఫై",
+      "wrap": "అవుట్‌పుట్",
+      "wrapNone": "సాధారణ అరే [...]",
+      "skipBad": "తప్పు లైన్‌లను దాటవేయి",
+      "badLine": "లైన్ {line}: {msg}",
+      "records": "రికార్డ్‌లు",
+      "invalid": "తప్పు లైన్‌లు",
+      "blank": "ఖాళీ లైన్‌లు"
+    }
+  },
+  "json-to-jsonl": {
+    "name": "JSON నుండి JSON Lines",
+    "desc": "JSON అర్రేను NDJSON / JSON Lines గా విభజించండి, ప్రతి లైన్‌కు ఒక కాంపాక్ట్ రికార్డ్.",
+    "t": {
+      "openFile": "ఫైల్ తెరవండి",
+      "example": "ఉదాహరణ ప్రయత్నించండి",
+      "invalidJson": "{line}వ లైన్, {col}వ నిలువు వరుసలో JSON చెల్లదు",
+      "arrayKey": "విభజించాల్సిన అర్రే",
+      "sortKeys": "కీలను క్రమబద్ధీకరించు",
+      "ascii": "non-ASCII అక్షరాలను ఎస్కేప్ చేయి",
+      "crlf": "Windows లైన్ ఎండింగ్‌లు (CRLF)",
+      "usedKey": "\"{key}\" అర్రేను విభజించాం ({n} రికార్డ్‌లు).",
+      "lines": "లైన్లు",
+      "longest": "అతి పొడవైన లైన్ (అక్షరాలు)"
+    }
+  }
+}

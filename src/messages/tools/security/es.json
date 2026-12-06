@@ -20,8 +20,24 @@
       "fair": "Aceptable",
       "strong": "Fuerte",
       "veryStrong": "Muy fuerte",
-      "bits": "bits de entropía"
-    }
+      "bits": "bits de entropía",
+      "pStrong": "Segura",
+      "pStrongHint": "20 caracteres con todos los tipos de caracteres, para la mayoría de las cuentas.",
+      "pEasy": "Fácil de escribir",
+      "pEasyHint": "16 letras y números, sin caracteres parecidos, para escribir en el móvil.",
+      "pWifi": "Clave Wi-Fi",
+      "pWifiHint": "20 letras y números sin caracteres parecidos, fácil de introducir en una tele o impresora.",
+      "pPin": "PIN",
+      "pPinHint": "6 dígitos aleatorios para la pantalla de bloqueo o una tarjeta.",
+      "pMax": "Máxima",
+      "pMaxHint": "64 caracteres para la bóveda de un gestor de contraseñas o un secreto de API."
+    },
+    "howto": [
+      "Define la longitud y elige los tipos de caracteres: mayúsculas, minúsculas, números y símbolos.",
+      "Activa Evitar caracteres parecidos o indica los caracteres que quieres excluir si un sitio rechaza algunos.",
+      "Lee la contraseña y su nivel de seguridad. Pulsa Generar otra para obtener una nueva.",
+      "Indica Cuántas quieres para crear una lista de una vez y luego cópiala o descárgala."
+    ]
   },
   "passphrase-generator": {
     "name": "Generador de frases de contraseña",
@@ -320,7 +336,8 @@
       "unsupported": "No compatible con este navegador",
       "summary": "{n} archivos · {size} de metadatos eliminados",
       "note": "JPEG, PNG y WebP se limpian borrando los bloques de metadatos, así que los píxeles no se tocan. HEIC, AVIF y TIFF no se pueden editar directamente en un navegador; se vuelven a codificar como JPEG, lo que solo funciona si tu navegador puede abrir el formato (HEIC: Safari).",
-      "trySample": "Probar con un archivo de ejemplo"
+      "trySample": "Probar con un archivo de ejemplo",
+      "summaryOne": "1 archivo · {size} de metadatos eliminados"
     }
   }
 }

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { Circle, Mic } from "@/components/icons";
-import { Check, ErrorText, MoreOptions, baseName, type ToolProps } from "./kit";
+import { Check, ErrorText, MoreOptions, Presets, baseName, usePresets, type ToolProps } from "./kit";
 import { audioCtx, decodeAudio, type Pcm } from "./_media/audio";
 import { AudioResult } from "./_media/ui";
 import { LevelMeter, RecBar, Stage, TakeList, mediaSupported, supportedTypes, typeLabel, useDevices, useLevel, useRecorder, useTakes, type Take } from "./_media/rec";
@@ -16,6 +16,14 @@ export default function VoiceRecorder({ t, c }: ToolProps) {
   const [ns, setNs] = useState(true);
   const [ec, setEc] = useState(true);
   const [agc, setAgc] = useState(false);
+  const presets = usePresets(
+    [
+      { id: "voice-note", label: t.pVoice, hint: t.pVoiceHint, values: { ns: true, ec: true, agc: true } },
+      { id: "podcast", label: t.pPodcast, hint: t.pPodcastHint, values: { ns: true, ec: false, agc: false } },
+      { id: "music", label: t.pMusic, hint: t.pMusicHint, values: { ns: false, ec: false, agc: false } },
+    ],
+    { ns: [ns, setNs], ec: [ec, setEc], agc: [agc, setAgc] },
+  );
   const [stream, setStream] = useState<MediaStream | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [last, setLast] = useState<{ take: Take; pcm: Pcm } | null>(null);
@@ -58,6 +66,7 @@ export default function VoiceRecorder({ t, c }: ToolProps) {
   const busy = rec.state !== "idle";
   return (
     <div className="space-y-4">
+      {!busy && <Presets ctl={presets} c={c} />}
       <div className="panel space-y-4">
         {rec.state === "idle" ? (
           <Stage icon={<Mic size={26} />}>

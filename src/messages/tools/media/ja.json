@@ -334,7 +334,8 @@
       "xfadeLength": "クロスフェードの長さ",
       "matchLevels": "ラウドネスを揃える",
       "join": "ファイルを結合",
-      "summary": "{n} ファイル・合計 {d}"
+      "summary": "{n} ファイル・合計 {d}",
+      "summary_one": "{n} 個のファイル · 合計 {d}"
     }
   },
   "audio-speed": {
@@ -890,7 +891,16 @@
       "pBalancedHint": "720p、共有に最適",
       "pHigh": "高画質",
       "pHighHint": "1080p、軽めの圧縮",
-      "pSizeHint": "MB でサイズを指定"
+      "pSizeHint": "MB でサイズを指定",
+      "uEmail": "メール(25 MB)",
+      "uEmailHint": "ほとんどのメールサービスの添付ファイル上限 25 MB に収まります。",
+      "uDiscordHint": "無料の Discord アカウントのアップロード上限 10 MB に収まります。",
+      "uChat": "チャットアプリ(16 MB)",
+      "uChatHint": "一般的なメッセージアプリの動画上限 16 MB に収まります。",
+      "uWeb": "Web 1080p",
+      "uWebHint": "Webサイトや動画ページ向けの、最大 1080p の高画質設定です。",
+      "compressBy": "圧縮の基準",
+      "byQuality": "画質"
     }
   },
   "video-converter": {
@@ -1065,7 +1075,15 @@
       "capped": "{n} フレームまでです。クリップを短くするか、フレームレートを下げてください。",
       "trySampleClip": "サンプル動画で試す",
       "makingSample": "4 秒のサンプル動画を録画中...",
-      "sampleFailed": "このブラウザではサンプルを録画できません。ご自身の動画をドロップしてください。"
+      "sampleFailed": "このブラウザではサンプルを録画できません。ご自身の動画をドロップしてください。",
+      "pSticker": "スタンプ",
+      "pStickerHint": "240 px、10 fps、64色:リアクション用の超軽量ファイルです。",
+      "pChat": "Slack・Discord",
+      "pChatHint": "360 px、12 fps:チャットへのアップロードに適した小さなサイズです。",
+      "pSmooth": "なめらか",
+      "pSmoothHint": "480 px、20 fps で動きがなめらかになります。",
+      "pHq": "高画質",
+      "pHqHint": "640 px、24 fps、フルカラー。ファイルサイズは大きくなります。"
     }
   },
   "gif-maker-media": {
@@ -1365,8 +1383,22 @@
       "qHigh": "高",
       "systemAudio": "システムまたはタブの音声を録音",
       "audioNote": "システム音声の録音はブラウザと共有対象によって異なります。Chrome と Edge はどの環境でもタブの音声を、Windows と ChromeOS では画面全体の音声を取り込めます。Firefox と Safari は映像のみ録画します。スマートフォンではブラウザから画面を共有できません。",
-      "shareDenied": "画面共有がキャンセルされたか、ブロックされました。"
-    }
+      "shareDenied": "画面共有がキャンセルされたか、ブロックされました。",
+      "pTutorial": "チュートリアル",
+      "pTutorialHint": "画面、パソコンの音声、あなたの声を 30 fps で録画します。",
+      "pBug": "バグ報告",
+      "pBugHint": "無音、15 fps の小さなサイズで、チケットに添付しやすい設定です。",
+      "pMeeting": "会議",
+      "pMeetingHint": "パソコンの音声とマイクを 15 fps で録音。長い通話でも小さなサイズに収まります。",
+      "pSmooth": "なめらかな動き",
+      "pSmoothHint": "デモやゲーム向けの高画質 60 fps。ファイルサイズは大きくなります。"
+    },
+    "howto": [
+      "形式、画質、フレームレートを選びます。音声が必要な場合は、マイクまたはシステム音声をオンにします。",
+      "「録画を開始」を押して、共有する画面、ウィンドウ、またはタブを選びます。",
+      "必要に応じて一時停止と再開を行い、終わったら「停止」を押します。",
+      "録画を再生してダウンロードします。ファイルがアップロードされることはありません。"
+    ]
   },
   "webcam-recorder": {
     "name": "Webカメラ録画",
@@ -1440,7 +1472,13 @@
       "noiseSuppression": "ノイズ抑制",
       "echoCancellation": "エコーキャンセル",
       "autoGain": "自動ゲイン調整",
-      "convertLatest": "最新の録音を WAV、MP3 などの形式で保存できます："
+      "convertLatest": "最新の録音を WAV、MP3 などの形式で保存できます：",
+      "pVoice": "ボイスメモ",
+      "pVoiceHint": "ノイズとエコーを除去しレベルも調整。通常の部屋での会話向けです。",
+      "pPodcast": "ポッドキャスト",
+      "pPodcastHint": "ノイズ除去のみ。声の自然な抑揚を保ちます。",
+      "pMusic": "音楽",
+      "pMusicHint": "加工は一切なし。楽器や歌の録音向けです。"
     }
   }
 }

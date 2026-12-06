@@ -345,7 +345,15 @@
       "strongHint": "Imagens menores com qualidade mais baixa.",
       "unlock": "Desbloquear",
       "wrongPassword": "Essa senha está incorreta.",
-      "imagesOptimizedN": "{n} de {total} imagens recomprimidas"
+      "imagesOptimizedN": "{n} de {total} imagens recomprimidas",
+      "pEmail": "E-mail",
+      "pEmailHint": "Compressão forte, pequeno o bastante para anexar.",
+      "pScreen": "Tela",
+      "pScreenHint": "Tamanho equilibrado, ainda nítido para leitura em telas.",
+      "pPrint": "Impressão",
+      "pPrintHint": "Compressão leve que mantém boa qualidade das imagens para imprimir.",
+      "pSmallest": "Menor tamanho",
+      "pSmallestHint": "Achata as páginas em imagens cinza para gerar o menor arquivo. O texto deixa de ser selecionável."
     }
   },
   "pdf-organizer": {
@@ -723,7 +731,13 @@
       "password": "Senha",
       "quality": "Resolução",
       "unlock": "Desbloquear",
-      "wrongPassword": "Senha incorreta."
+      "wrongPassword": "Senha incorreta.",
+      "pScreen": "Tela",
+      "pScreenHint": "JPG de 144 DPI, nítido em telas e leve para compartilhar.",
+      "pPrint": "Impressão",
+      "pPrintHint": "JPG de 288 DPI em alta qualidade, próximo da resolução de impressão.",
+      "pThumbs": "Miniaturas",
+      "pThumbsHint": "Pequenas prévias de 72 DPI de cada página."
     }
   },
   "pdf-watermark": {
@@ -762,7 +776,19 @@
       "tl": "Superior esquerdo",
       "tr": "Superior direito",
       "unlock": "Desbloquear",
-      "wrongPassword": "Senha incorreta."
+      "wrongPassword": "Senha incorreta.",
+      "pConfidential": "Confidencial",
+      "pConfidentialHint": "Um CONFIDENCIAL vermelho no meio de cada página.",
+      "pDraft": "Rascunho",
+      "pDraftHint": "Um RASCUNHO cinza em cada página enquanto o documento não está finalizado.",
+      "pCopy": "Cópia",
+      "pCopyHint": "CÓPIA em cinza claro repetida em todas as páginas.",
+      "pSample": "Amostra",
+      "pSampleHint": "AMOSTRA repetida em todas as páginas, para prévias que você compartilha antes do pagamento.",
+      "wConfidential": "CONFIDENCIAL",
+      "wDraft": "RASCUNHO",
+      "wCopy": "CÓPIA",
+      "wSample": "AMOSTRA"
     }
   },
   "pdf-page-numbers": {
@@ -804,7 +830,17 @@
       "tokensHint": "Use {n} para o número, {total} para o total de páginas e {roman} ou {letter} para outros estilos.",
       "tr": "Superior direito",
       "unlock": "Desbloquear",
-      "wrongPassword": "Senha incorreta."
+      "wrongPassword": "Senha incorreta.",
+      "fmtPage": "Página {n}",
+      "fmtPageOf": "Página {n} de {total}",
+      "pReport": "Relatório",
+      "pReportHint": "\"Página 1 de 10\" centralizado na parte inferior.",
+      "pSimple": "Simples",
+      "pSimpleHint": "Apenas o número, centralizado na parte inferior.",
+      "pBook": "Livro",
+      "pBookHint": "Números no canto externo, espelhados nas páginas esquerda e direita para impressão frente e verso.",
+      "pRoman": "Pré-textuais",
+      "pRomanHint": "Algarismos romanos (i, ii, iii) para prefácio ou páginas de sumário."
     }
   },
   "pdf-header-footer": {
@@ -1051,7 +1087,30 @@
       "thisPage": "Esta página mudou",
       "unlock": "Desbloquear",
       "view": "Visualização",
-      "wrongPassword": "Senha incorreta."
+      "wrongPassword": "Senha incorreta.",
+      "textMode": "Texto",
+      "readingText": "Lendo o texto dos dois PDFs... {p}",
+      "noText": "Nenhum dos PDFs tem camada de texto (podem ser imagens digitalizadas), então não há texto para comparar. Passe-os primeiro por OCR ou use as visualizações de imagem.",
+      "oneEmpty": "Um dos PDFs não tem camada de texto, então todas as palavras aparecem como adicionadas ou removidas.",
+      "wordsAdded": "Palavras adicionadas",
+      "wordsRemoved": "Palavras removidas",
+      "pagesWithTextChanges": "Páginas com alterações no texto",
+      "similarity": "Mesmas palavras",
+      "scope": "Comparar",
+      "wholeDoc": "Documento inteiro",
+      "perPage": "Página por página",
+      "ignoreCase": "Ignorar maiúsculas e minúsculas",
+      "summaryLine": "{added} palavras adicionadas, {removed} palavras removidas",
+      "removedWord": "removida",
+      "addedWord": "adicionada",
+      "approximate": "Muitas alterações: primeiro foi feita a correspondência parágrafo por parágrafo, então algumas mudanças de posição podem aparecer como remoção e adição.",
+      "foldUnchanged": "Recolher texto inalterado",
+      "showAll": "Mostrar todo o texto",
+      "folded": "{n} palavras inalteradas",
+      "noTextPage": "Nenhum texto nesta página em nenhum dos PDFs.",
+      "noChangesPage": "Nenhuma alteração de texto nesta página.",
+      "textReport": "Comparação de texto do PDF ([-removido-] {+adicionado+})",
+      "textNote": "O texto é lido na ordem de leitura (de cima para baixo, da esquerda para a direita) e comparado palavra por palavra. Páginas com várias colunas são lidas atravessando as colunas, e layout, fontes e imagens não são comparados aqui: use as visualizações de imagem para isso."
     }
   },
   "pdf-inspector": {

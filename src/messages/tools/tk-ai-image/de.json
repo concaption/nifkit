@@ -1,0 +1,52 @@
+{
+  "image-describer": {
+    "name": "KI-Bildbeschreiber",
+    "desc": "Erstelle Alt-Text, eine Bildunterschrift, eine ausführliche Beschreibung oder den gesamten Text in einem Bild – geschrieben von Gemini mit deinem eigenen kostenlosen API-Schlüssel. Das Bild geht mit deinem Schlüssel an Google, nie an Nifkit.",
+    "howto": [
+      "Verbinde einmalig deinen kostenlosen Gemini-Schlüssel (er bleibt in diesem Browser).",
+      "Ziehe ein Bild hinein oder füge einen Screenshot ein.",
+      "Wähle, was du brauchst: Alt-Text, Bildunterschrift, ausführliche Beschreibung, extrahierten Text, Social-Media-Text oder Produktbeschreibung.",
+      "Bei Bedarf bearbeiten, dann kopieren oder herunterladen."
+    ],
+    "t": {
+      "gTitle": "Eigenen Gemini-Schlüssel verbinden",
+      "gIntro": "Dieses Tool nutzt Google Gemini mit einem kostenlosen API-Schlüssel, den du selbst erstellst. Das ist optional und du kannst ihn jederzeit entfernen. Deine Eingaben gehen direkt von deinem Browser mit deinem Schlüssel an Google, nie an Nifkit.",
+      "gStep1": "Kostenlosen Schlüssel in Google AI Studio erstellen",
+      "gKeyLabel": "API-Schlüssel einfügen",
+      "gVerify": "Prüfen und speichern",
+      "gUsing": "Gemini mit deinem eigenen Schlüssel",
+      "gSent": "Wird mit deinem eigenen Schlüssel an Google gesendet, nie an Nifkit.",
+      "gModel": "Modell",
+      "gRemove": "Schlüssel entfernen",
+      "gStoreNote": "Der Schlüssel wird mit einem kostenlosen Aufruf bei Google geprüft und dann verschlüsselt nur in diesem Browser gespeichert. Es gelten die Nutzungsbedingungen und die Limits der kostenlosen Stufe von Google. Entferne ihn hier oder in den Einstellungen.",
+      "gErrBadKey": "Google hat diesen Schlüssel abgelehnt. Prüfe, ob du ihn vollständig kopiert hast, oder erstelle in Google AI Studio einen neuen.",
+      "gErrQuota": "Dein Schlüssel hat sein Anfrage- oder Nutzungslimit bei Google erreicht. Warte eine Minute und versuche es erneut oder prüfe dein Kontingent in Google AI Studio.",
+      "gErrDenied": "Google hat die Anfrage für diesen Schlüssel abgelehnt. Stelle sicher, dass die Gemini API für das Projekt des Schlüssels aktiviert ist.",
+      "gErrModel": "Dieses Modell ist für deinen Schlüssel nicht verfügbar. Wähle ein anderes Modell.",
+      "gErrTooBig": "Diese Datei ist zu groß zum Senden (das Limit liegt bei 14 MB). Versuche es mit einer kleineren Datei.",
+      "gErrBlocked": "Gemini hat die Antwort verweigert ({reason}). Formuliere deine Anfrage um.",
+      "gErrNetwork": "Google ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+      "gErrOther": "Gemini hat einen Fehler zurückgegeben: {msg}",
+      "gErrJson": "Die KI-Antwort hatte nicht das erwartete Format. Klicke erneut auf die Schaltfläche.",
+      "engLabel": "KI-Engine",
+      "engDevice": "Dieses Gerät",
+      "engGemini": "Gemini (dein Schlüssel)",
+      "engDeviceHint": "Die integrierte KI von Chrome: kostenlos und privat, funktioniert nach dem Download offline.",
+      "engGeminiHint": "Leistungsfähiger und verarbeitet längere Eingaben. Wird mit deinem eigenen Schlüssel an Google gesendet.",
+      "stop": "Stopp",
+      "mode": "Schreiben",
+      "m_alt": "Alt-Text",
+      "m_caption": "Bildunterschrift",
+      "m_detailed": "Ausführliche Beschreibung",
+      "m_ocr": "Text extrahieren",
+      "m_social": "Social-Media-Text",
+      "m_product": "Produktbeschreibung",
+      "context": "Kontext (optional)",
+      "contextPh": "Wo das Bild verwendet wird, z. B. in einem Wanderblog-Beitrag",
+      "describe": "Bild beschreiben",
+      "altNote": "Screenreader lesen Alt-Text vollständig vor, aber mit {n} Zeichen oder weniger lässt er sich leichter anhören.",
+      "lenChars": "{n} / {max} Zeichen",
+      "lenPx": "{n} / {max} px"
+    }
+  }
+}

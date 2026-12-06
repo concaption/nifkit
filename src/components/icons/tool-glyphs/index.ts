@@ -25,3 +25,5 @@ export * from "./social";
 export * from "./text";
 export * from "./utilities";
 export * from "./utilities-2";
+export * from "./tk-media";
+export * from "./tk-calc";

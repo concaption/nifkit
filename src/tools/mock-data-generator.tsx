@@ -5,11 +5,12 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { CopyButton, DownloadButton, PaneHeader, Panel, fmt, formatBytes, type ToolProps } from "./kit";
+import { CopyButton, DownloadButton, PaneHeader, Panel, fmt, formatBytes, useUrlState, type ToolProps } from "./kit";
 import { Seg } from "./_data/ui";
 import { toCsv } from "./_data/csv";
 import { PRESETS, PRESET_NAMES, generate, tsType, type Field } from "./_data/mock";
 import { FieldEditor } from "./_data/mockui";
+import { MOCK_LOCALE_CODES } from "./_data/mock-locales";
 import { DIALECTS, buildSql, columnFromValues, type Dialect } from "./_data/sql";
 
 type Format = "json" | "ndjson" | "csv" | "sql" | "ts";
@@ -44,18 +45,37 @@ export default function MockDataGenerator({ t, c }: ToolProps) {
   const [format, setFormat] = useState<Format>("json");
   const [table, setTable] = useState("users");
   const [dialect, setDialect] = useState<Dialect>("postgres");
-  const [snap, setSnap] = useState<{ fields: Field[]; count: number; seed: number } | null>(null);
+  const [locale, setLocale] = useState("");
+  const [snap, setSnap] = useState<{ fields: Field[]; count: number; seed: number; locale: string } | null>(null);
+  useUrlState({
+    rows: { value: count ?? 25, set: (v) => setCount(Math.max(1, Math.min(100000, Math.round(v)))), default: 25 },
+    seed: { value: seed ?? 42, set: (v) => setSeed(Math.max(0, Math.round(v))), default: 42 },
+    locale: {
+      value: locale,
+      set: (v) => {
+        if (MOCK_LOCALE_CODES.includes(v)) setLocale(v);
+      },
+      default: "",
+    },
+    format: {
+      value: format,
+      set: (v) => {
+        if (v in EXT) setFormat(v as Format);
+      },
+      default: "json",
+    },
+  });
   const [busy, setBusy] = useState(false);
   const n = count ?? 1;
   const live = n <= LIVE;
-  const src = useMemo(() => (live ? { fields, count: n, seed: seed ?? 1 } : snap), [live, fields, n, seed, snap]);
-  const rows = useMemo(() => (src ? generate(src.fields, src.count, src.seed) : null), [src]);
+  const src = useMemo(() => (live ? { fields, count: n, seed: seed ?? 1, locale } : snap), [live, fields, n, seed, locale, snap]);
+  const rows = useMemo(() => (src ? generate(src.fields, src.count, src.seed, src.locale || undefined) : null), [src]);
   const out = useMemo(() => (rows && src ? render(rows, src.fields, format, table, dialect) : ""), [rows, src, format, table, dialect]);
-  const stale = !live && (!snap || snap.count !== n || snap.seed !== seed || snap.fields !== fields);
+  const stale = !live && (!snap || snap.count !== n || snap.seed !== seed || snap.fields !== fields || snap.locale !== locale);
   const run = () => {
     setBusy(true);
     setTimeout(() => {
-      setSnap({ fields, count: n, seed: seed ?? 1 });
+      setSnap({ fields, count: n, seed: seed ?? 1, locale });
       setBusy(false);
     }, 20);
   };
@@ -77,6 +97,14 @@ export default function MockDataGenerator({ t, c }: ToolProps) {
               }
             }}
             options={[...PRESET_NAMES.map((p) => ({ value: p, label: t[`p_${p}`] })), { value: "custom", label: t.p_custom }]}
+          />
+          <Select
+            label={t.locale}
+            size="sm"
+            containerClassName="w-48"
+            value={locale}
+            onChange={setLocale}
+            options={[{ value: "", label: t.loc_mixed }, ...MOCK_LOCALE_CODES.map((l) => ({ value: l, label: t[`loc_${l}`] ?? l }))]}
           />
           <div className="w-40">
             <NumberField label={t.rows} value={count} onChange={setCount} min={1} max={100000} step={1} />

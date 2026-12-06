@@ -101,7 +101,13 @@
       "date": "Data",
       "hijri": "Hidżra",
       "print": "Drukuj"
-    }
+    },
+    "howto": [
+      "Wyszukaj swoje miasto lub naciśnij Użyj mojej lokalizacji. Możesz też wpisać współrzędne.",
+      "Sprawdź metodę obliczeń oraz metodę Asr, Standardową lub Hanafitzką, stosowaną w Twojej okolicy.",
+      "Zobacz dzisiejsze godziny Fajr, Wschodu słońca, Dhuhr, Asr, Maghrib i Isha wraz z odliczaniem do następnej modlitwy.",
+      "Otwórz miesięczny harmonogram, aby go wydrukować. Twoje miasto jest zapamiętywane, a godziny działają offline."
+    ]
   },
   "qibla-finder": {
     "name": "Wyznaczanie kibli",

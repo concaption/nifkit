@@ -114,7 +114,8 @@
       "cat_text": "Texto",
       "cat_data": "Dados",
       "cat_other": "Outro",
-      "trySample": "Testar com um arquivo de exemplo"
+      "trySample": "Testar com um arquivo de exemplo",
+      "archiveSummary_one": "{n} arquivo, {size} descompactado"
     }
   },
   "file-type-detector": {
@@ -217,7 +218,9 @@
       "readFailed": "Não foi possível ler {name}.",
       "selectAll": "Selecionar tudo",
       "listTruncated": "Mostrando os primeiros {n} arquivos. Use a pesquisa para achar outros; extrair tudo ainda inclui todos.",
-      "trySample": "Testar com um arquivo de exemplo"
+      "trySample": "Testar com um arquivo de exemplo",
+      "downloadFiles_one": "Baixar {n} arquivo ({size})",
+      "extracted_one": "{n} arquivo extraído."
     }
   },
   "zip-create": {
@@ -347,7 +350,8 @@
       "scriptHint": "Prefere renomear os originais? Execute este script na pasta de onde você adicionou os arquivos (no caso de uma pasta arrastada, a pasta que a contém). Arquivos existentes nunca são sobrescritos.",
       "script": "Script",
       "mapping": "Nomes antigos e novos",
-      "trySample": "Testar com um arquivo de exemplo"
+      "trySample": "Testar com um arquivo de exemplo",
+      "summary_one": "{n} arquivo, {changed} renomeado"
     }
   },
   "duplicate-files": {
@@ -449,7 +453,8 @@
       "colPath": "Caminho",
       "colBytes": "Tamanho (bytes)",
       "colModified": "Modificado",
-      "trySample": "Testar com um arquivo de exemplo"
+      "trySample": "Testar com um arquivo de exemplo",
+      "nFiles_one": "{n} arquivo"
     }
   },
   "folder-inspector": {

@@ -188,7 +188,7 @@ export default function JainCalendar({ t }: ToolProps) {
         </div>
         <Note icon={<Info size={15} />}>{t.note}</Note>
       </div>
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.place}>
           <PlacePicker place={place} setCity={setCity} setPoint={setPoint} tx={placeTx(t)} locale={lang} />
           <p className="text-xs text-text-tertiary">{t.placeHint}</p>

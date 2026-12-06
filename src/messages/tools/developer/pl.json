@@ -759,7 +759,8 @@
       "supported": "Obsługiwane funkcje",
       "yes": "Tak",
       "no": "Nie",
-      "note": "Te informacje są odczytywane lokalnie i nigdzie nie są wysyłane. Przeglądarka zaokrągla lub ukrywa niektóre wartości dla ochrony prywatności."
+      "note": "Te informacje są odczytywane lokalnie i nigdzie nie są wysyłane. Przeglądarka zaokrągla lub ukrywa niektóre wartości dla ochrony prywatności.",
+      "roundedNote": "Niektóre wartości są zaokrąglane lub ukrywane przez przeglądarkę ze względu na prywatność."
     }
   },
   "keyboard-tester": {

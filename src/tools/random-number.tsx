@@ -1,9 +1,9 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Shuffle } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
-import { Check, CopyButton, DownloadButton, ErrorText, Panel, type ToolProps } from "./kit";
+import { Check, CopyButton, DownloadButton, ErrorText, Panel, Presets, usePresets, useUrlState, type ToolProps } from "./kit";
 import { parseNum } from "./_utilities/num";
 import { Num } from "./_utilities/ui";
 
@@ -38,6 +38,9 @@ export default function RandomNumber({ t, c }: ToolProps) {
   const [sep, setSep] = useState(", ");
   const [out, setOut] = useState<string[]>([]);
   const [err, setErr] = useState("");
+  // Earlier single draws this visit, newest first (for raffles and "best of" picks).
+  const [past, setPast] = useState<string[]>([]);
+  const ready = useRef(false);
 
   const gen = () => {
     setErr("");
@@ -77,12 +80,56 @@ export default function RandomNumber({ t, c }: ToolProps) {
       while (res.length < k) res.push(rest.pop()!);
     }
     if (sorted) res.sort((x, y) => x - y);
-    setOut(res.map((v) => (v / scale).toFixed(d)));
+    const next = res.map((v) => (v / scale).toFixed(d));
+    if (out.length === 1 && ready.current) setPast((p) => [out[0], ...p].slice(0, 12));
+    setOut(next);
   };
 
-  // A first number on arrival, so the result area is never empty.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(gen, []);
+  // ?min=&max=&n= open a preset range (shareable); then a first number on arrival, so the result is never empty.
+  const num = (value: string, set: (v: string) => void, def: string) => ({
+    value: value.trim(),
+    set,
+    default: def,
+    parse: (v: string) => (v.length < 24 && Number.isFinite(parseNum(v)) ? v : null),
+  });
+  const boot = useUrlState({ min: num(min, setMin, "1"), max: num(max, setMax, "100"), n: num(count, setCount, "1") });
+  useEffect(() => {
+    if (!boot || ready.current) return;
+    gen();
+    ready.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [boot]);
+
+  // Space draws again when focus is not in a field or on a control.
+  const genRef = useRef(gen);
+  genRef.current = gen;
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.code !== "Space" || e.ctrlKey || e.metaKey || e.altKey) return;
+      if ((e.target as HTMLElement | null)?.closest("input, textarea, select, button, [role=radio], [role=combobox], [role=listbox], [contenteditable=true]")) return;
+      e.preventDefault();
+      genRef.current();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+  // Use-case presets; a pick draws at once (after the first draw, so a ?preset= link draws only once).
+  const [drawTick, setDrawTick] = useState(0);
+  useEffect(() => {
+    if (drawTick && ready.current) genRef.current();
+  }, [drawTick]);
+  const presets = usePresets(
+    [
+      { id: "1-10", label: "1-10", values: { min: "1", max: "10", count: "1", dec: "0", unique: false } },
+      { id: "1-100", label: "1-100", values: { min: "1", max: "100", count: "1", dec: "0", unique: false } },
+      { id: "1-1000", label: "1-1000", values: { min: "1", max: "1000", count: "1", dec: "0", unique: false } },
+      { id: "dice", label: t.pDice ?? "Dice", hint: t.pDiceHint, values: { min: "1", max: "6", count: "1", dec: "0", unique: false } },
+      { id: "lottery", label: t.pLottery ?? "Lottery", hint: t.pLotteryHint, values: { min: "1", max: "49", count: "6", dec: "0", unique: true, sorted: true } },
+      { id: "pin", label: t.pPin ?? "PIN", hint: t.pPinHint, values: { min: "0", max: "9", count: "4", dec: "0", unique: false, sorted: false } },
+    ],
+    { min: [min, setMin], max: [max, setMax], count: [count, setCount], dec: [dec, setDec], unique: [unique, setUnique], sorted: [sorted, setSorted] },
+    { onPick: () => setDrawTick((n) => n + 1) },
+  );
 
   const text = out.join(sep === "\\n" ? "\n" : sep);
   return (
@@ -103,6 +150,7 @@ export default function RandomNumber({ t, c }: ToolProps) {
             {c.generate}
           </Button>
         </div>
+        <Presets ctl={presets} c={c} />
         <div className="flex flex-wrap items-end gap-4 border-t border-border pt-4">
           <Select
             className="py-2.5 text-sm"
@@ -142,12 +190,21 @@ export default function RandomNumber({ t, c }: ToolProps) {
           >
             {text}
           </div>
-          <div className="mt-3 flex justify-end gap-2">
+          <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
+            {out.length === 1 && past.length > 0 && (
+              <p className="me-auto min-w-0 truncate text-sm text-text-tertiary">
+                {t.previous ?? "Before"}:{" "}
+                <span className="font-mono tabular-nums text-text-secondary" dir="ltr">
+                  {past.join(", ")}
+                </span>
+              </p>
+            )}
             <DownloadButton data={text} filename="random-numbers.txt" c={c} />
             <CopyButton text={text} c={c} />
           </div>
         </Panel>
       )}
+      <p className="text-xs text-text-tertiary">{t.spaceHint}</p>
     </div>
   );
 }

@@ -70,7 +70,13 @@
       "wordsTyped": "{right} palabras bien, {wrong} mal",
       "wpm": "PPM",
       "wpmWords": "palabras/min"
-    }
+    },
+    "howto": [
+      "Elige una prueba: un límite de tiempo, un número de palabras o un pasaje, y el idioma.",
+      "Haz clic en el texto o empieza a escribir. El temporizador arranca con la primera tecla.",
+      "Escribe cada palabra y pulsa Espacio para pasar a la siguiente. Pulsa Esc para reiniciar en cualquier momento.",
+      "Consulta tus palabras por minuto, la precisión y el gráfico de velocidad, y pulsa Intro para la siguiente prueba."
+    ]
   },
   "hindi-typing-test": {
     "name": "Test de escritura en hindi",

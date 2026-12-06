@@ -4,6 +4,10 @@
 // Global Privacy Control or Do Not Track. Loaded after the page is idle so it never competes with the tools.
 // Analytics IDs come from the build environment (NEXT_PUBLIC_GTM_ID, NEXT_PUBLIC_MIXPANEL_TOKEN; see .env.example).
 // Unset = no analytics at all, so a fork or a local build never reports into the official nifkit.com projects.
+// Never on key pages (lib/key-pages.ts: the bring-your-own-key tools and Settings): their security policy only allows
+// the key providers, so GTM and Mixpanel are not loaded there and no events are sent from them.
+import { isKeyPage } from "./key-pages";
+
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "";
 export const MIXPANEL_TOKEN = process.env.NEXT_PUBLIC_MIXPANEL_TOKEN || "";
 export const ANALYTICS_KEY = "nifkit:analytics"; // "off" = opted out
@@ -28,6 +32,7 @@ export function analyticsAllowed(): boolean {
   } catch {}
   const n = navigator as Navigator & { globalPrivacyControl?: boolean };
   if (n.globalPrivacyControl || n.doNotTrack === "1") return false;
+  if (isKeyPage(location.pathname)) return false;
   return location.hostname === "nifkit.com" || location.hostname.endsWith(".nifkit.com");
 }
 

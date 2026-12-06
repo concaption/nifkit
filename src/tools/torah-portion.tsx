@@ -200,7 +200,7 @@ export default function TorahPortion({ t }: ToolProps) {
         <RabbiNote>{t.rabbiNote}</RabbiNote>
       </div>
 
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.display}>
           <ScheduleSwitch israel={s.israel} set={(v) => set({ israel: v })} t={t} />
           <Toggle label={t.showOther} hint={t.showOtherHint} v={s.showOther} set={(v) => set({ showOther: v })} />

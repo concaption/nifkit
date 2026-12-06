@@ -14,6 +14,7 @@ import { SPONSORS } from "@/lib/sponsors";
 import HeroSearch from "@/components/home/HeroSearch";
 import PasteAnything from "@/components/home/PasteAnything";
 import HomeShelf from "@/components/home/HomeShelf";
+import StartFromTask from "@/components/home/StartFromTask";
 import { Gift, Github, Lock, UserX } from "@/components/icons";
 import { POPULAR_TAGS, tagCount, tagName } from "@/lib/tags";
 import { buildDirectory } from "@/lib/directory";
@@ -126,6 +127,8 @@ export default async function Home({ params }: P) {
           })}
         </div>
       </section>
+
+      <StartFromTask locale={locale} title={m.ui.startTaskTitle} sub={m.ui.startTaskSub} tasks={m.ui.tasks as Record<string, string>} toolName={(slug) => toolMsg(m, slug).name} />
 
       <section className="pt-14" aria-labelledby="sponsors">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">

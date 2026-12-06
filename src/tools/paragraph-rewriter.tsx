@@ -10,6 +10,7 @@ import { MiniStats } from "./_ai-writing/MiniStats";
 import { ROUGH_DRAFT } from "./_ai-writing/samples";
 import { words } from "./_ai-writing/text";
 import { TextInput } from "./_ai-writing/TextInput";
+import { aiErrorText, GeminiSwitch, useGeminiChoice } from "./_tk-ai/engine";
 
 type Tone = "more-formal" | "as-is" | "more-casual";
 type Len = "shorter" | "as-is" | "longer";
@@ -29,18 +30,25 @@ export default function ParagraphRewriter({ t, c }: ToolProps) {
 
   const opts = useMemo(() => ({ tone, length: len, format: "plain-text", outputLanguage: pageLang() }), [tone, len]);
   const ai = useAiWithFallback("Rewriter", opts, SYSTEM);
+  // Optional second engine: Gemini with the user's own key (more capable, any browser; text goes to Google).
+  const g = useGeminiChoice(!!ai.active, ai.checking);
 
   const presets = [t.presetClear, t.presetSimple, t.presetPersuasive, t.presetFriendly, t.presetFlow];
 
   async function run() {
     setErr(null);
-    if (!text.trim() || !ai.active) return;
+    if (!text.trim() || !g.ready) return;
     const ac = new AbortController();
     abort.current = ac;
     setBusy(true);
     setOut("");
     try {
-      if (ai.active === "primary") {
+      if (g.on) {
+        const toneWord = tone === "more-formal" ? "more formal" : tone === "more-casual" ? "more casual" : "the same tone";
+        const lenWord = len === "shorter" ? "noticeably shorter" : len === "longer" ? "noticeably longer, with more detail" : "about the same length";
+        const prompt = `Rewrite the text below in its own language. Make it ${toneWord} and ${lenWord}.${context.trim() ? ` Also: ${context.trim()}.` : ""}\n\nText:\n${text}`;
+        await g.run({ system: SYSTEM, prompt, temperature: 0.7, signal: ac.signal, onText: setOut });
+      } else if (ai.active === "primary") {
         const r = await ai.p.get();
         await readStream(r.rewriteStreaming(text, { context: context.trim() || undefined, signal: ac.signal }), setOut);
       } else {
@@ -55,7 +63,7 @@ export default function ParagraphRewriter({ t, c }: ToolProps) {
       }
     } catch (e) {
       const k = classifyError(e);
-      if (k.kind !== "aborted") setErr(k.kind === "activation" ? t.aiNeedsClick : k.kind === "quota" ? t.aiTooLong : fmt(t.aiFailed, { msg: k.message }));
+      if (k.kind !== "aborted" && !ac.signal.aborted) setErr(g.on ? aiErrorText(e, t) : k.kind === "activation" ? t.aiNeedsClick : k.kind === "quota" ? t.aiTooLong : fmt(t.aiFailed, { msg: k.message }));
     } finally {
       setBusy(false);
       abort.current = null;
@@ -102,7 +110,9 @@ export default function ParagraphRewriter({ t, c }: ToolProps) {
         </div>
       </Controls>
 
-      <FallbackStatus t={t} primary="Rewriter" ai={ai} onDownload={() => (ai.active === "lm" ? ai.lm : ai.p).get().catch(() => {})} />
+      <GeminiSwitch g={g} t={t}>
+        <FallbackStatus t={t} primary="Rewriter" ai={ai} onDownload={() => (ai.active === "lm" ? ai.lm : ai.p).get().catch(() => {})} />
+      </GeminiSwitch>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <TextInput value={text} set={setText} c={c} label={t.original} openLabel={t.openFile} placeholder={t.placeholder} example={SAMPLE} exampleLabel={t.example} />
@@ -120,7 +130,7 @@ export default function ParagraphRewriter({ t, c }: ToolProps) {
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" variant="primary" className="gap-1.5" isLoading={busy} disabled={!text.trim() || busy || !ai.active} onClick={run}>
+        <Button type="button" variant="primary" className="gap-1.5" isLoading={busy} disabled={!text.trim() || busy || !g.ready} onClick={run}>
           {out ? <RefreshCw size={15} aria-hidden="true" /> : <Wand2 size={15} aria-hidden="true" />}
           {out ? t.again : t.rewrite}
         </Button>

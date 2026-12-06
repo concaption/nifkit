@@ -4,17 +4,18 @@
 // "Edit layout" turns every widget into a draggable card with a small toolbar: drag handle (pointer or arrow
 // keys), width, where it shows, hide. Widget contents are inert while editing so nothing fires by accident.
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { EyeOff, GripVertical, Monitor, Plus, Smartphone } from "@/components/icons";
-import { sizeOf, type WidgetId, type WidgetShow, type WidgetSize, type WidgetSlot } from "@/lib/start";
+import { EyeOff, GripVertical, Monitor, Plus, Smartphone, Trash2 } from "@/components/icons";
+import { isBase, sizeOf, type WidgetId, type WidgetShow, type WidgetSize, type WidgetSlot } from "@/lib/start";
 import type { Cols, Mode } from "@/lib/focus/modes";
 import { cn } from "@/lib/utils";
 import type { Ui } from "./widgets/common";
+import { IconCluster, isIconSlot } from "./os/ToolWidgets";
 
 export const GRID_COLS: Record<Cols, string> = {
   1: "grid-cols-1",
-  2: "grid-cols-1 md:grid-cols-2",
-  3: "grid-cols-1 md:grid-cols-2 xl:grid-cols-3",
-  4: "grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4",
+  2: "grid-cols-1 @2xl:grid-cols-2",
+  3: "grid-cols-1 @2xl:grid-cols-2 @4xl:grid-cols-3",
+  4: "grid-cols-1 @2xl:grid-cols-2 @4xl:grid-cols-3 @6xl:grid-cols-4",
 };
 const AUTO_WIDTH: Record<Cols, string> = { 1: "max-w-3xl", 2: "max-w-5xl", 3: "max-w-7xl", 4: "max-w-[1680px]" };
 /** Page width for a mode: "auto" follows the column count. */
@@ -26,7 +27,7 @@ export function widthClass(m: Pick<Mode, "width" | "cols">) {
 }
 function spanClass(size: WidgetSize, cols: Cols) {
   if (size === "l" || cols === 1) return "col-span-full";
-  return size === "m" ? "md:col-span-2" : "";
+  return size === "m" ? "@2xl:col-span-2" : "";
 }
 const SHOW_CLASS: Record<WidgetShow, string> = { all: "", desktop: "max-md:hidden", mobile: "md:hidden" };
 /** The hero widgets stay a readable width even in a full-width row. */
@@ -41,13 +42,16 @@ export default function StartGrid({
   gap,
   ui,
   render,
+  label,
   onChange,
 }: {
   mode: Mode;
   editing: boolean;
   gap: string;
   ui: Ui;
-  render: (id: WidgetId) => ReactNode;
+  render: (w: WidgetSlot) => ReactNode;
+  /** Display name of a widget (tool widgets use the tool's name). */
+  label: (id: WidgetId) => string;
   onChange: (widgets: WidgetSlot[]) => void;
 }) {
   // While dragging, the order lives here and is saved on drop (one write instead of one per hop).
@@ -60,7 +64,7 @@ export default function StartGrid({
   const settle = useRef(0);
   const widgets = order ?? mode.widgets;
   const shown = widgets.filter((w) => w.on);
-  const name = (id: WidgetId) => ui[`startW_${id}`] ?? id;
+  const name = label;
 
   // FLIP: neighbours glide to their new place after a reorder; the dragged card follows the pointer.
   useLayoutEffect(() => {
@@ -207,8 +211,20 @@ export default function StartGrid({
 
   return (
     <>
+      <div className="@container">
       <div className={cn("grid grid-flow-row-dense items-start", GRID_COLS[mode.cols], gap, editing && "select-none pt-2")} onPointerMove={editing ? onMove : undefined} onPointerUp={editing ? onUp : undefined} onPointerCancel={editing ? onUp : undefined}>
-        {shown.map((w) => {
+        {shown.map((w, i) => {
+          // Outside the editor a run of app icons (tools at size S, folders) shares one full-width icon grid.
+          if (!editing && isIconSlot(w)) {
+            if (i > 0 && isIconSlot(shown[i - 1])) return null;
+            const run: WidgetSlot[] = [];
+            for (let j = i; j < shown.length && isIconSlot(shown[j]); j++) run.push(shown[j]);
+            return (
+              <div key={`icons:${w.id}`} className="start-cell col-span-full min-w-0">
+                <IconCluster slots={run} />
+              </div>
+            );
+          }
           const size = sizeOf(w);
           const show = w.show ?? "all";
           const dragging = drag?.id === w.id;
@@ -275,23 +291,26 @@ export default function StartGrid({
                   <button
                     type="button"
                     className={tool}
-                    aria-label={(ui.startHideWidget ?? "{name}").replace("{name}", name(w.id))}
-                    title={(ui.startHideWidget ?? "{name}").replace("{name}", name(w.id))}
+                    aria-label={((isBase(w.id) ? ui.startHideWidget : ui.startRemoveWidget) ?? "{name}").replace("{name}", name(w.id))}
+                    title={((isBase(w.id) ? ui.startHideWidget : ui.startRemoveWidget) ?? "{name}").replace("{name}", name(w.id))}
                     onClick={() => {
                       snapshot();
-                      patch(w.id, { on: false });
+                      // Built-in widgets are hidden (they stay in the list); tool, category and folder widgets are removed.
+                      if (isBase(w.id)) patch(w.id, { on: false });
+                      else onChange(mode.widgets.filter((x) => x.id !== w.id));
                     }}
                   >
-                    <EyeOff size={15} aria-hidden="true" />
+                    {isBase(w.id) ? <EyeOff size={15} aria-hidden="true" /> : <Trash2 size={15} aria-hidden="true" />}
                   </button>
                 </div>
               )}
               <div className={cn(INNER[w.id], editing && "pointer-events-none select-none")} inert={editing || undefined}>
-                {render(w.id)}
+                {render(w)}
               </div>
             </div>
           );
         })}
+      </div>
       </div>
       {editing && off.length > 0 && (
         <section className="mt-10" aria-label={ui.startAddWidgets}>

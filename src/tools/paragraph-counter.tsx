@@ -5,7 +5,7 @@ import { Check, DataTable, Field, Segmented, type ToolProps } from "./kit";
 import { TextInput } from "./_text/TextInput";
 import { MiniStats } from "./_text/MiniStats";
 import { PROSE_SAMPLE } from "./_text/samples";
-import { round, sentences, words } from "./_text/text";
+import { round, sentences, countWords } from "./_text/text";
 
 export default function ParagraphCounter({ t, c }: ToolProps) {
   const [s, setS] = useState(PROSE_SAMPLE);
@@ -14,8 +14,8 @@ export default function ParagraphCounter({ t, c }: ToolProps) {
   const text = useDeferredValue(s);
   const list = useMemo(() => {
     let ps = (split === "blank" ? text.split(/\n\s*\n/) : text.split(/\n/)).map((x) => x.trim()).filter(Boolean);
-    if (skipShort) ps = ps.filter((p) => words(p).length > 3 && !/^#{1,6}\s/.test(p));
-    return ps.map((p, i) => ({ i: i + 1, p, w: words(p).length, s: sentences(p).length, ch: [...p].length }));
+    if (skipShort) ps = ps.filter((p) => countWords(p) > 3 && !/^#{1,6}\s/.test(p));
+    return ps.map((p, i) => ({ i: i + 1, p, w: countWords(p), s: sentences(p).length, ch: [...p].length }));
   }, [text, split, skipShort]);
   const total = list.reduce((a, x) => a + x.w, 0);
   const longest = list.reduce((m, x) => Math.max(m, x.w), 0);

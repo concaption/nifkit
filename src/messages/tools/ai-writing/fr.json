@@ -47,7 +47,31 @@
       "originalWords": "Mots à l'origine",
       "summaryWords": "Mots du résumé",
       "reduction": "Raccourci de",
-      "summary": "Résumé"
+      "summary": "Résumé",
+      "gTitle": "Connectez votre propre clé Gemini",
+      "gIntro": "Cet outil utilise Gemini de Google avec une clé API gratuite que vous créez vous-même. Il est facultatif et vous pouvez la supprimer à tout moment. Ce que vous envoyez part directement de votre navigateur vers Google avec votre clé, jamais vers Nifkit.",
+      "gStep1": "Créez une clé gratuite dans Google AI Studio",
+      "gKeyLabel": "Collez votre clé API",
+      "gVerify": "Vérifier et enregistrer",
+      "gUsing": "Gemini est utilisé avec votre propre clé",
+      "gSent": "Envoyé à Google avec votre propre clé, jamais à Nifkit.",
+      "gModel": "Modèle",
+      "gRemove": "Supprimer la clé",
+      "gStoreNote": "La clé est vérifiée par un appel gratuit à Google, puis conservée uniquement dans ce navigateur, chiffrée. Les conditions de Google et les limites de l'offre gratuite s'appliquent. Supprimez-la ici ou dans les Paramètres.",
+      "gErrBadKey": "Google a rejeté cette clé. Vérifiez que vous l'avez copiée en entier, ou créez-en une nouvelle dans Google AI Studio.",
+      "gErrQuota": "Votre clé a atteint sa limite de débit ou d'utilisation chez Google. Patientez une minute et réessayez, ou vérifiez votre quota dans Google AI Studio.",
+      "gErrDenied": "Google a refusé la requête pour cette clé. Vérifiez que l'API Gemini est activée pour le projet de la clé.",
+      "gErrModel": "Ce modèle n'est pas disponible avec votre clé. Choisissez un autre modèle.",
+      "gErrTooBig": "Ce fichier est trop volumineux pour être envoyé (la limite est de 14 Mo). Essayez un fichier plus petit.",
+      "gErrBlocked": "Gemini a refusé de répondre ({reason}). Essayez de reformuler votre demande.",
+      "gErrNetwork": "Impossible de joindre Google. Vérifiez votre connexion et réessayez.",
+      "gErrOther": "Gemini a renvoyé une erreur : {msg}",
+      "gErrJson": "La réponse de l'IA n'était pas au format attendu. Appuyez de nouveau sur le bouton.",
+      "engLabel": "Moteur d'IA",
+      "engDevice": "Cet appareil",
+      "engGemini": "Gemini (votre clé)",
+      "engDeviceHint": "L'IA intégrée de Chrome : gratuite et privée, fonctionne hors ligne une fois téléchargée.",
+      "engGeminiHint": "Plus performant, gère les textes plus longs. Envoyé à Google avec votre propre clé."
     }
   },
   "paragraph-rewriter": {
@@ -102,7 +126,31 @@
       "again": "Réécrire à nouveau",
       "wordsBefore": "Mots avant",
       "wordsAfter": "Mots après",
-      "change": "Variation"
+      "change": "Variation",
+      "gTitle": "Connectez votre propre clé Gemini",
+      "gIntro": "Cet outil utilise Gemini de Google avec une clé API gratuite que vous créez vous-même. Il est facultatif et vous pouvez la supprimer à tout moment. Ce que vous envoyez part directement de votre navigateur vers Google avec votre clé, jamais vers Nifkit.",
+      "gStep1": "Créez une clé gratuite dans Google AI Studio",
+      "gKeyLabel": "Collez votre clé API",
+      "gVerify": "Vérifier et enregistrer",
+      "gUsing": "Gemini est utilisé avec votre propre clé",
+      "gSent": "Envoyé à Google avec votre propre clé, jamais à Nifkit.",
+      "gModel": "Modèle",
+      "gRemove": "Supprimer la clé",
+      "gStoreNote": "La clé est vérifiée par un appel gratuit à Google, puis conservée uniquement dans ce navigateur, chiffrée. Les conditions de Google et les limites de l'offre gratuite s'appliquent. Supprimez-la ici ou dans les Paramètres.",
+      "gErrBadKey": "Google a rejeté cette clé. Vérifiez que vous l'avez copiée en entier, ou créez-en une nouvelle dans Google AI Studio.",
+      "gErrQuota": "Votre clé a atteint sa limite de débit ou d'utilisation chez Google. Patientez une minute et réessayez, ou vérifiez votre quota dans Google AI Studio.",
+      "gErrDenied": "Google a refusé la requête pour cette clé. Vérifiez que l'API Gemini est activée pour le projet de la clé.",
+      "gErrModel": "Ce modèle n'est pas disponible avec votre clé. Choisissez un autre modèle.",
+      "gErrTooBig": "Ce fichier est trop volumineux pour être envoyé (la limite est de 14 Mo). Essayez un fichier plus petit.",
+      "gErrBlocked": "Gemini a refusé de répondre ({reason}). Essayez de reformuler votre demande.",
+      "gErrNetwork": "Impossible de joindre Google. Vérifiez votre connexion et réessayez.",
+      "gErrOther": "Gemini a renvoyé une erreur : {msg}",
+      "gErrJson": "La réponse de l'IA n'était pas au format attendu. Appuyez de nouveau sur le bouton.",
+      "engLabel": "Moteur d'IA",
+      "engDevice": "Cet appareil",
+      "engGemini": "Gemini (votre clé)",
+      "engDeviceHint": "L'IA intégrée de Chrome : gratuite et privée, fonctionne hors ligne une fois téléchargée.",
+      "engGeminiHint": "Plus performant, gère les textes plus longs. Envoyé à Google avec votre propre clé."
     }
   },
   "grammar-checker": {
@@ -181,8 +229,15 @@
       "rule_pronounI": "\"I\" s'écrit toujours en majuscule.",
       "rule_sentenceStart": "Commencez une phrase par une majuscule.",
       "rule_passive": "Voix passive. Un verbe actif (qui fait quoi) est souvent plus clair.",
-      "rule_longSentence": "Phrase longue ({n} mots). Pensez à la scinder."
-    }
+      "rule_longSentence": "Phrase longue ({n} mots). Pensez à la scinder.",
+      "aiOffHint": "L'IA sur l'appareil n'est pas disponible dans ce navigateur, c'est donc les règles hors ligne qui vérifient votre texte. Choisissez IA sur l'appareil ci-dessus pour voir comment l'activer."
+    },
+    "howto": [
+      "Collez ou saisissez votre texte en anglais, ou appuyez sur Essayer un exemple.",
+      "Choisissez la méthode : les règles hors ligne fonctionnent dans tous les navigateurs, et l'IA sur l'appareil est proposée dans Chrome lorsqu'elle est disponible.",
+      "Appuyez sur Vérifier le texte. Les erreurs sont signalées dans le texte et classées par orthographe, grammaire, ponctuation, majuscules et style.",
+      "Acceptez ou ignorez chaque suggestion, ou acceptez tout, puis copiez le texte corrigé."
+    ]
   },
   "ai-writer": {
     "name": "Rédacteur IA",
@@ -244,7 +299,31 @@
       "draftWords": "Brouillon ({n} mots)",
       "drafts": "Brouillons",
       "draftN": "Brouillon {n}",
-      "editHint": "Vous pouvez modifier le brouillon ici avant de le copier. Vérifiez toujours les faits, les noms et les chiffres."
+      "editHint": "Vous pouvez modifier le brouillon ici avant de le copier. Vérifiez toujours les faits, les noms et les chiffres.",
+      "gTitle": "Connectez votre propre clé Gemini",
+      "gIntro": "Cet outil utilise Gemini de Google avec une clé API gratuite que vous créez vous-même. Il est facultatif et vous pouvez la supprimer à tout moment. Ce que vous envoyez part directement de votre navigateur vers Google avec votre clé, jamais vers Nifkit.",
+      "gStep1": "Créez une clé gratuite dans Google AI Studio",
+      "gKeyLabel": "Collez votre clé API",
+      "gVerify": "Vérifier et enregistrer",
+      "gUsing": "Gemini est utilisé avec votre propre clé",
+      "gSent": "Envoyé à Google avec votre propre clé, jamais à Nifkit.",
+      "gModel": "Modèle",
+      "gRemove": "Supprimer la clé",
+      "gStoreNote": "La clé est vérifiée par un appel gratuit à Google, puis conservée uniquement dans ce navigateur, chiffrée. Les conditions de Google et les limites de l'offre gratuite s'appliquent. Supprimez-la ici ou dans les Paramètres.",
+      "gErrBadKey": "Google a rejeté cette clé. Vérifiez que vous l'avez copiée en entier, ou créez-en une nouvelle dans Google AI Studio.",
+      "gErrQuota": "Votre clé a atteint sa limite de débit ou d'utilisation chez Google. Patientez une minute et réessayez, ou vérifiez votre quota dans Google AI Studio.",
+      "gErrDenied": "Google a refusé la requête pour cette clé. Vérifiez que l'API Gemini est activée pour le projet de la clé.",
+      "gErrModel": "Ce modèle n'est pas disponible avec votre clé. Choisissez un autre modèle.",
+      "gErrTooBig": "Ce fichier est trop volumineux pour être envoyé (la limite est de 14 Mo). Essayez un fichier plus petit.",
+      "gErrBlocked": "Gemini a refusé de répondre ({reason}). Essayez de reformuler votre demande.",
+      "gErrNetwork": "Impossible de joindre Google. Vérifiez votre connexion et réessayez.",
+      "gErrOther": "Gemini a renvoyé une erreur : {msg}",
+      "gErrJson": "La réponse de l'IA n'était pas au format attendu. Appuyez de nouveau sur le bouton.",
+      "engLabel": "Moteur d'IA",
+      "engDevice": "Cet appareil",
+      "engGemini": "Gemini (votre clé)",
+      "engDeviceHint": "L'IA intégrée de Chrome : gratuite et privée, fonctionne hors ligne une fois téléchargée.",
+      "engGeminiHint": "Plus performant, gère les textes plus longs. Envoyé à Google avec votre propre clé."
     }
   },
   "ai-translator": {

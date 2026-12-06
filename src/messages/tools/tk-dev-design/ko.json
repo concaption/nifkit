@@ -1,0 +1,57 @@
+{
+  "tailwind-shade-generator": {
+    "name": "Tailwind 셰이드 생성기",
+    "desc": "색상 하나로 OKLCH 기반의 Tailwind 50~950 전체 셰이드 스케일을 만들고, 대비 검사와 Tailwind v3·v4용 코드까지 받아 보세요.",
+    "t": {
+      "color": "내 색상",
+      "eyedropper": "화면에서 색상 고르기",
+      "random": "무작위 색상",
+      "name": "색상 이름",
+      "pin": "내 색상 위치 고정",
+      "pinAuto": "자동 ({n})",
+      "hueShift": "양 끝으로 갈수록 색조 이동",
+      "chroma": "채도",
+      "moreHint": "색조 이동은 Tailwind 기본 팔레트처럼 밝은 셰이드와 어두운 셰이드의 색조를 서로 반대 방향으로 돌립니다. 채도는 내 색상을 제외한 모든 단계에 적용됩니다.",
+      "invalid": "#2563eb, rgb(37 99 235), oklch(55% 0.2 260)과 같은 형식으로 색상을 입력하세요.",
+      "summary": "내 색상은 {step} 단계에 있습니다. 가장 가까운 Tailwind 색상: {family}. 셰이드를 클릭하면 hex 값이 복사됩니다.",
+      "scale": "셰이드 스케일",
+      "copyStep": "셰이드 {step} 복사, {hex}",
+      "onWhite": "흰색 텍스트와의 대비",
+      "onBlack": "검은색 텍스트와의 대비",
+      "contrastHint": "W와 B는 각각 흰색 텍스트, 검은색 텍스트와의 대비율입니다. 4.5 이상이면 일반 텍스트 기준 WCAG AA를 통과합니다.",
+      "clipped": "일부 셰이드는 화면(sRGB)에서 표현하기에 너무 선명해서 채도를 낮춰 맞췄습니다.",
+      "preview": "미리보기",
+      "sampleButton": "시작하기",
+      "sampleSecondary": "더 알아보기",
+      "sampleBadge": "신규",
+      "sampleAlertTitle": "알림.",
+      "sampleAlert": "변경 사항이 저장되었습니다.",
+      "sampleDark": "어두운 섹션과",
+      "sampleLink": "링크"
+    }
+  },
+  "color-mixer": {
+    "name": "색상 혼합기",
+    "desc": "둘 이상의 색상을 원하는 비율로 OKLab, OKLCH, sRGB에서 섞고, 중간 단계를 확인한 뒤 HEX, RGB, OKLCH 또는 CSS color-mix()를 복사하세요.",
+    "t": {
+      "space": "혼합 색 공간",
+      "spaceHint": "OKLab이 가장 자연스럽게 섞입니다. sRGB는 예전 디자인 도구와 같은 결과지만 중간 색이 탁해 보일 수 있습니다.",
+      "colorN": "색상 {n}",
+      "eyedropper": "화면에서 색상 고르기",
+      "amount": "비율",
+      "amountOf": "색상 {n}의 비율",
+      "removeN": "색상 {n} 삭제",
+      "add": "색상 추가",
+      "equal": "균등 배분",
+      "result": "혼합 색상",
+      "cssHint": "CSS 코드는 color-mix()를 지원하는 최신 브라우저에서 같은 색상을 만들어 줍니다.",
+      "allZero": "하나 이상의 색상에 0보다 큰 비율을 지정하세요.",
+      "stepsTitle": "중간 단계",
+      "stepsHint": "선택한 색상을 순서대로 거치는 균일한 그라데이션입니다. 단계를 클릭하면 복사됩니다.",
+      "steps": "단계 수",
+      "copyAll": "모두 복사",
+      "copyGradient": "CSS 그라데이션 복사",
+      "copyHex": "{hex} 복사"
+    }
+  }
+}

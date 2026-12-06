@@ -480,7 +480,21 @@
       "tableName": "Tên bảng",
       "typeName": "Tên kiểu",
       "dialect": "Cơ sở dữ liệu",
-      "previewCut": "Bản xem trước đã được rút gọn; sao chép và tải xuống sẽ có đầy đủ."
+      "previewCut": "Bản xem trước đã được rút gọn; sao chép và tải xuống sẽ có đầy đủ.",
+      "locale": "Tên và địa điểm",
+      "loc_mixed": "Hỗn hợp (toàn cầu)",
+      "loc_en-US": "Tiếng Anh (Mỹ)",
+      "loc_en-GB": "Tiếng Anh (Anh)",
+      "loc_de-DE": "Tiếng Đức",
+      "loc_fr-FR": "Tiếng Pháp",
+      "loc_es-ES": "Tiếng Tây Ban Nha",
+      "loc_it-IT": "Tiếng Ý",
+      "loc_pt-BR": "Tiếng Bồ Đào Nha (Brazil)",
+      "loc_nl-NL": "Tiếng Hà Lan",
+      "loc_ja-JP": "Tiếng Nhật",
+      "loc_zh-CN": "Tiếng Trung",
+      "loc_hi-IN": "Tiếng Ấn Độ",
+      "loc_ar-SA": "Tiếng Ả Rập (Ả Rập Xê Út)"
     }
   },
   "json-minifier": {

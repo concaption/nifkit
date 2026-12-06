@@ -1,21 +1,27 @@
 {
   "currency-converter": {
     "name": "Currency Converter",
-    "desc": "Convert between 30+ currencies with the European Central Bank's daily reference rates, or your own rate when offline.",
+    "desc": "Convert between 150+ currencies, including PKR, AED, SAR and NGN, with free daily rates from the European Central Bank and a second open source, or your own rate when offline.",
+    "howto": [
+      "Type the amount and choose the currency you have and the one you want.",
+      "Today's rates load by themselves: ECB reference rates where the ECB has the pair, and the open currency-api for the rest (PKR, AED, NGN and more). Or enter your own rate from your bank.",
+      "Read the converted amount, the rate both ways, which source and date the rate came from, and quick conversions for common amounts.",
+      "See the same amount in every currency below. With no connection, type your own rate and it still converts."
+    ],
     "t": {
       "amount": "Amount",
       "to": "To",
       "search": "Search currencies",
       "swap": "Swap currencies",
       "ratesFrom": "Reference rates from {d}",
-      "noRates": "No rates loaded yet. They download when you start converting, or press the button.",
-      "sourceNote": "Rates come from the European Central Bank via Frankfurter (frankfurter.app), updated once per working day around 16:00 CET. Only the currency code is sent; your amount stays in your browser.",
+      "noRates": "No rates loaded yet. Press the button to download today's rates.",
+      "sourceNote": "Rates load when the page opens from two free public sources: the European Central Bank via Frankfurter (about 30 currencies, each working day) and the open fawazahmed0 currency-api (about 150 currencies, daily). ECB is used whenever it has both currencies. Only the base code EUR is sent; your amount and currencies stay in your browser.",
       "getRates": "Get today's rates",
       "refresh": "Refresh rates",
       "useManual": "Use my own rate",
       "manualRate": "1 {a} = ? {b}",
       "manualHint": "Type the rate from your bank or card",
-      "marketHint": "ECB rate: {v}",
+      "marketHint": "Published rate: {v} ({s})",
       "fetchError": "Could not reach the rates service. Check your connection, or enter a rate yourself below.",
       "rateLine": "1 {a} = {r} {b} · 1 {b} = {ir} {a}",
       "oneOf": "1 {a}",
@@ -29,7 +35,15 @@
       "enterManual": "Enter an amount and your rate.",
       "enterAmount": "Enter an amount to convert.",
       "needRates": "Get today's rates or use your own rate to convert.",
-      "from": "From"
+      "from": "From",
+      "popular": "Popular pairs",
+      "missingNote": "Still missing a currency? Tick Use my own rate to pick any currency and type your bank's rate.",
+      "loading": "Loading today's rates...",
+      "srcLine": "{s}: rates from {d}",
+      "srcFx": "currency-api",
+      "source": "Source",
+      "fetchPartial": "One of the two rate sources did not answer, so some currencies may be missing. Press Refresh rates to try again.",
+      "noPair": "No published rate for {a} to {b}. Tick Use my own rate to enter your bank's rate."
     }
   },
   "retirement-calculator": {

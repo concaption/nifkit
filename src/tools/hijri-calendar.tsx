@@ -82,7 +82,7 @@ export default function HijriCalendar({ t, c }: ToolProps) {
         {tab === "age" && <Age t={t} lang={lang} today={today} cal={s.cal} adj={adj} />}
       </div>
 
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.calendarGroup}>
           <Select
             label={t.calendarType}

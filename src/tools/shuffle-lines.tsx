@@ -3,8 +3,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Shuffle } from "@/components/icons";
-import { Check, Field, Segmented, type ToolProps } from "./kit";
-import { Transform } from "./_text/Transform";
+import { TextTransform, Check, Field, Segmented, type ToolProps } from "./kit";
 import { randomSeed, rng, shuffle, splitLines } from "./_text/text";
 
 export default function ShuffleLines({ t, c }: ToolProps) {
@@ -14,9 +13,9 @@ export default function ShuffleLines({ t, c }: ToolProps) {
   const [header, setHeader] = useState(false);
   const [pick, setPick] = useState<number | null>(null);
   return (
-    <Transform
+    <TextTransform
       c={c}
-      t={t}
+      openLabel={c.openFile}
       example={"Alice\nBob\nCarol\nDave\nEve\nFrank\nGrace"}
       outName="shuffled.txt"
       controls={

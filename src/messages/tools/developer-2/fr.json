@@ -1228,7 +1228,13 @@
       "stop": "Arrêter",
       "wav": "Télécharger le WAV",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Choisissez Texte vers Morse ou Morse vers texte.",
+      "Saisissez ou collez votre texte ou votre code Morse, ou cliquez sur Essayer un exemple.",
+      "Lisez la traduction et copiez-la.",
+      "Réglez la vitesse et la tonalité, puis cliquez sur Lecture pour l'écouter, ou téléchargez-la au format WAV."
+    ]
   },
   "rot13": {
     "name": "Encodeur / décodeur ROT13",

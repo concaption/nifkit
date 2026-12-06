@@ -1,0 +1,40 @@
+{
+  "stock-quotes": {
+    "name": "Stock Quotes",
+    "desc": "Live stock prices and a watchlist with your own free Finnhub or Twelve Data key. Search by company name, see the day's change and range, a 90-day chart, and export to CSV. Your key stays encrypted in your browser.",
+    "howto": [
+      "Pick Finnhub or Twelve Data and paste your free API key once. It is encrypted on this device and sent only to that service.",
+      "Search by company name or type a symbol and press Enter to add it to the watchlist.",
+      "Click a symbol for details: open, previous close, day and 52-week range, and a 90-day chart (Twelve Data).",
+      "Refresh, turn on auto refresh, or copy and download the quotes. The watchlist is kept in the page link."
+    ],
+    "t": {
+      "provider": "Data source",
+      "add": "Add a symbol",
+      "addPh": "Search a company or type a symbol (AAPL, VOD.L, BTC/USD)",
+      "refresh": "Refresh",
+      "auto": "Refresh every minute",
+      "updated": "Updated {time}",
+      "slowTd": "Twelve Data's free plan allows 8 requests a minute, so a long watchlist refreshes slowly.",
+      "close": "Close",
+      "loading": "Loading...",
+      "loadingChart": "Loading chart...",
+      "noChart": "No price history for this symbol.",
+      "chartTdOnly": "Charts need Twelve Data: Finnhub's free plan has no price history.",
+      "chartLabel": "{sym} daily closing price from {from} to {to}",
+      "open": "Open",
+      "prevClose": "Previous close",
+      "dayRange": "Day range",
+      "range52": "52-week range",
+      "volume": "Volume",
+      "empty": "Your watchlist is empty. Add a symbol above.",
+      "remove": "Remove {sym}",
+      "copy": "Copy table",
+      "csv": "Download CSV",
+      "errLimit": "{name} rate limit reached. Wait a minute and refresh.",
+      "errSymbol": "Unknown symbol",
+      "errPaid": "Needs a paid plan for this market",
+      "privacy": "Requests go from this browser straight to {name} with your own key, never through Nifkit. Prices can be delayed depending on the exchange and your plan. For information only, not investment advice."
+    }
+  }
+}

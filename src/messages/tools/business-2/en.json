@@ -2,6 +2,12 @@
   "resume-builder": {
     "name": "Resume Builder",
     "desc": "Build a polished resume with five templates, reorderable sections and a live preview, then export a print-quality PDF or save it as JSON.",
+    "howto": [
+      "Fill in your contact details, summary, experience, education and skills. Your draft saves in this browser as you type.",
+      "Pick one of five templates, an accent colour, a font and the paper size.",
+      "Show, hide or reorder sections and check the live preview.",
+      "Download a PDF, print it, or save a JSON copy to edit later."
+    ],
     "t": {
       "downloadPdf": "Download PDF",
       "print": "Print or save as PDF",

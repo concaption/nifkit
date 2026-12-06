@@ -98,8 +98,37 @@
       "readingTime": "Tiempo de lectura",
       "min": "min",
       "example": "Probar un ejemplo",
-      "openFile": "Abrir archivo"
-    }
+      "openFile": "Abrir archivo",
+      "speakingTime": "Tiempo de locución",
+      "selection": "Selección: {words} palabras, {chars} caracteres",
+      "perSentence": "Frase media: {n} palabras. Selecciona una parte del texto para contar solo esa.",
+      "savedNote": "Tu texto se guarda en este navegador, así que no se pierde al recargar la página.",
+      "goal": "Objetivo",
+      "goalHint": "Meta opcional, como el límite de un ensayo o una publicación.",
+      "goalLeft": "Faltan {n} palabras",
+      "keywords": "Palabras más usadas",
+      "skipCommon": "Omitir palabras comunes",
+      "word": "Palabra",
+      "count": "Cantidad",
+      "density": "Porcentaje",
+      "noKeywords": "Aún no hay ninguna palabra usada más de una vez.",
+      "goalUnit": "Contar",
+      "charsLeft": "Quedan {n} caracteres",
+      "pX": "Publicación en X",
+      "pXHint": "280 caracteres, el límite de una publicación estándar en X.",
+      "pMeta": "Meta descripción",
+      "pMetaHint": "Unos 160 caracteres antes de que los resultados de búsqueda la corten.",
+      "pEssay": "Ensayo, 500 palabras",
+      "pEssayHint": "Una extensión habitual para un ensayo o trabajo.",
+      "pTalk": "Charla de 5 minutos",
+      "pTalkHint": "Unas 650 palabras a un ritmo de habla relajado."
+    },
+    "howto": [
+      "Escribe o pega tu texto en el cuadro, o abre un archivo de texto.",
+      "Consulta las palabras, caracteres, frases, párrafos y el tiempo de lectura y de locución mientras escribes.",
+      "Selecciona una parte del texto para contar solo esa parte, o fija un objetivo de palabras para ver cuántas te faltan.",
+      "Revisa la lista de palabras más frecuentes para detectar repeticiones. Tu texto se queda en este navegador, así que no se pierde al recargar la página."
+    ]
   },
   "character-counter": {
     "name": "Contador de caracteres",
@@ -399,7 +428,16 @@
       "list": "Elementos de lista",
       "classic": "Empezar con \"Lorem ipsum\"",
       "html": "Etiquetas HTML",
-      "chars": "caracteres"
+      "chars": "caracteres",
+      "pHeadline": "Titular",
+      "pHeadlineHint": "Ocho palabras para maquetar un título o un botón.",
+      "pParagraph": "Un párrafo",
+      "pParagraphHint": "Un solo bloque de texto de relleno.",
+      "pArticle": "Artículo",
+      "pArticleHint": "Cinco párrafos para rellenar el diseño de un blog o una página.",
+      "pList": "Lista",
+      "pListHint": "Seis elementos con viñetas para una lista de características.",
+      "pHtmlHint": "Cinco párrafos envueltos en etiquetas <p>, listos para pegar en el código."
     }
   },
   "slug-generator": {

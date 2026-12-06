@@ -131,7 +131,7 @@ export default function AccessLogAnalyzer({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
-      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".log,.txt,.gz,.json,.jsonl,text/plain" placeholder={t.placeholder} sample={ACCESS_LOG} sampleLabel={t.sample} hint={t.dropHint} />
+      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".log,.txt,.gz,.json,.jsonl,text/plain" placeholder={t.placeholder} sample={ACCESS_LOG} hint={t.dropHint} />
       <Controls>
         <Select label={t.topN} value={n} onChange={setN} containerClassName="w-32" options={["5", "10", "20", "50"].map((x) => ({ value: x, label: x }))} />
         <Check label={t.stripQuery} v={stripQuery} set={setStripQuery} />

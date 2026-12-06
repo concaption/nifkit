@@ -47,7 +47,31 @@
       "originalWords": "Wörter im Original",
       "summaryWords": "Wörter in der Zusammenfassung",
       "reduction": "Gekürzt um",
-      "summary": "Zusammenfassung"
+      "summary": "Zusammenfassung",
+      "gTitle": "Eigenen Gemini-Schlüssel verbinden",
+      "gIntro": "Dieses Tool nutzt Google Gemini mit einem kostenlosen API-Schlüssel, den du selbst erstellst. Das ist optional und du kannst den Schlüssel jederzeit entfernen. Deine Eingaben gehen direkt von deinem Browser mit deinem Schlüssel an Google, nie an Nifkit.",
+      "gStep1": "Kostenlosen Schlüssel in Google AI Studio erstellen",
+      "gKeyLabel": "API-Schlüssel einfügen",
+      "gVerify": "Prüfen und speichern",
+      "gUsing": "Gemini mit deinem eigenen Schlüssel",
+      "gSent": "Mit deinem eigenen Schlüssel an Google gesendet, nie an Nifkit.",
+      "gModel": "Modell",
+      "gRemove": "Schlüssel entfernen",
+      "gStoreNote": "Der Schlüssel wird mit einem kostenlosen Aufruf bei Google geprüft und dann nur verschlüsselt in diesem Browser gespeichert. Es gelten die Nutzungsbedingungen und Limits der kostenlosen Stufe von Google. Du kannst ihn hier oder in den Einstellungen entfernen.",
+      "gErrBadKey": "Google hat diesen Schlüssel abgelehnt. Prüfe, ob du ihn vollständig kopiert hast, oder erstelle in Google AI Studio einen neuen.",
+      "gErrQuota": "Dein Schlüssel hat bei Google sein Anfrage- oder Nutzungslimit erreicht. Warte eine Minute und versuche es erneut oder prüfe dein Kontingent in Google AI Studio.",
+      "gErrDenied": "Google hat die Anfrage für diesen Schlüssel abgelehnt. Stelle sicher, dass die Gemini API für das Projekt des Schlüssels aktiviert ist.",
+      "gErrModel": "Dieses Modell ist mit deinem Schlüssel nicht verfügbar. Wähle ein anderes Modell.",
+      "gErrTooBig": "Diese Datei ist zu groß zum Senden (das Limit liegt bei 14 MB). Versuche es mit einer kleineren Datei.",
+      "gErrBlocked": "Gemini hat die Antwort verweigert ({reason}). Formuliere deine Anfrage um.",
+      "gErrNetwork": "Google ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+      "gErrOther": "Gemini hat einen Fehler zurückgegeben: {msg}",
+      "gErrJson": "Die KI-Antwort hatte nicht das erwartete Format. Klicke erneut auf die Schaltfläche.",
+      "engLabel": "KI-Engine",
+      "engDevice": "Dieses Gerät",
+      "engGemini": "Gemini (dein Schlüssel)",
+      "engDeviceHint": "Die integrierte KI von Chrome: kostenlos und privat, funktioniert nach dem Download offline.",
+      "engGeminiHint": "Leistungsfähiger und verarbeitet längere Eingaben. Wird mit deinem eigenen Schlüssel an Google gesendet."
     }
   },
   "paragraph-rewriter": {
@@ -102,7 +126,31 @@
       "again": "Erneut umschreiben",
       "wordsBefore": "Wörter vorher",
       "wordsAfter": "Wörter nachher",
-      "change": "Änderung"
+      "change": "Änderung",
+      "gTitle": "Eigenen Gemini-Schlüssel verbinden",
+      "gIntro": "Dieses Tool nutzt Google Gemini mit einem kostenlosen API-Schlüssel, den du selbst erstellst. Das ist optional und du kannst den Schlüssel jederzeit entfernen. Deine Eingaben gehen direkt von deinem Browser mit deinem Schlüssel an Google, nie an Nifkit.",
+      "gStep1": "Kostenlosen Schlüssel in Google AI Studio erstellen",
+      "gKeyLabel": "API-Schlüssel einfügen",
+      "gVerify": "Prüfen und speichern",
+      "gUsing": "Gemini mit deinem eigenen Schlüssel",
+      "gSent": "Mit deinem eigenen Schlüssel an Google gesendet, nie an Nifkit.",
+      "gModel": "Modell",
+      "gRemove": "Schlüssel entfernen",
+      "gStoreNote": "Der Schlüssel wird mit einem kostenlosen Aufruf bei Google geprüft und dann nur verschlüsselt in diesem Browser gespeichert. Es gelten die Nutzungsbedingungen und Limits der kostenlosen Stufe von Google. Du kannst ihn hier oder in den Einstellungen entfernen.",
+      "gErrBadKey": "Google hat diesen Schlüssel abgelehnt. Prüfe, ob du ihn vollständig kopiert hast, oder erstelle in Google AI Studio einen neuen.",
+      "gErrQuota": "Dein Schlüssel hat bei Google sein Anfrage- oder Nutzungslimit erreicht. Warte eine Minute und versuche es erneut oder prüfe dein Kontingent in Google AI Studio.",
+      "gErrDenied": "Google hat die Anfrage für diesen Schlüssel abgelehnt. Stelle sicher, dass die Gemini API für das Projekt des Schlüssels aktiviert ist.",
+      "gErrModel": "Dieses Modell ist mit deinem Schlüssel nicht verfügbar. Wähle ein anderes Modell.",
+      "gErrTooBig": "Diese Datei ist zu groß zum Senden (das Limit liegt bei 14 MB). Versuche es mit einer kleineren Datei.",
+      "gErrBlocked": "Gemini hat die Antwort verweigert ({reason}). Formuliere deine Anfrage um.",
+      "gErrNetwork": "Google ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+      "gErrOther": "Gemini hat einen Fehler zurückgegeben: {msg}",
+      "gErrJson": "Die KI-Antwort hatte nicht das erwartete Format. Klicke erneut auf die Schaltfläche.",
+      "engLabel": "KI-Engine",
+      "engDevice": "Dieses Gerät",
+      "engGemini": "Gemini (dein Schlüssel)",
+      "engDeviceHint": "Die integrierte KI von Chrome: kostenlos und privat, funktioniert nach dem Download offline.",
+      "engGeminiHint": "Leistungsfähiger und verarbeitet längere Eingaben. Wird mit deinem eigenen Schlüssel an Google gesendet."
     }
   },
   "grammar-checker": {
@@ -181,8 +229,15 @@
       "rule_pronounI": "\"I\" wird immer großgeschrieben.",
       "rule_sentenceStart": "Ein Satz beginnt mit einem Großbuchstaben.",
       "rule_passive": "Passiv. Ein Verb im Aktiv (wer tut was) ist oft klarer.",
-      "rule_longSentence": "Langer Satz ({n} Wörter). Überleg, ihn zu teilen."
-    }
+      "rule_longSentence": "Langer Satz ({n} Wörter). Überleg, ihn zu teilen.",
+      "aiOffHint": "KI auf dem Gerät ist in diesem Browser nicht verfügbar, daher prüfen die Offline-Regeln deinen Text. Wähle oben KI auf dem Gerät, um zu sehen, wie du sie aktivierst."
+    },
+    "howto": [
+      "Füge deinen englischen Text ein oder tippe ihn ein, oder klicke auf Beispiel ausprobieren.",
+      "Wähle die Methode: Offline-Regeln funktionieren in jedem Browser, und KI auf dem Gerät wird in Chrome angeboten, sofern verfügbar.",
+      "Klicke auf Text prüfen. Fehler werden im Text markiert und nach Rechtschreibung, Grammatik, Zeichensetzung, Großschreibung und Stil gruppiert.",
+      "Übernimm oder ignoriere jeden Vorschlag oder übernimm alle und kopiere dann den korrigierten Text."
+    ]
   },
   "ai-writer": {
     "name": "KI-Textgenerator",
@@ -244,7 +299,31 @@
       "draftWords": "Entwurf ({n} Wörter)",
       "drafts": "Entwürfe",
       "draftN": "Entwurf {n}",
-      "editHint": "Du kannst den Entwurf hier bearbeiten, bevor du ihn kopierst. Prüf immer Fakten, Namen und Zahlen."
+      "editHint": "Du kannst den Entwurf hier bearbeiten, bevor du ihn kopierst. Prüf immer Fakten, Namen und Zahlen.",
+      "gTitle": "Eigenen Gemini-Schlüssel verbinden",
+      "gIntro": "Dieses Tool nutzt Google Gemini mit einem kostenlosen API-Schlüssel, den du selbst erstellst. Das ist optional und du kannst den Schlüssel jederzeit entfernen. Deine Eingaben gehen direkt von deinem Browser mit deinem Schlüssel an Google, nie an Nifkit.",
+      "gStep1": "Kostenlosen Schlüssel in Google AI Studio erstellen",
+      "gKeyLabel": "API-Schlüssel einfügen",
+      "gVerify": "Prüfen und speichern",
+      "gUsing": "Gemini mit deinem eigenen Schlüssel",
+      "gSent": "Mit deinem eigenen Schlüssel an Google gesendet, nie an Nifkit.",
+      "gModel": "Modell",
+      "gRemove": "Schlüssel entfernen",
+      "gStoreNote": "Der Schlüssel wird mit einem kostenlosen Aufruf bei Google geprüft und dann nur verschlüsselt in diesem Browser gespeichert. Es gelten die Nutzungsbedingungen und Limits der kostenlosen Stufe von Google. Du kannst ihn hier oder in den Einstellungen entfernen.",
+      "gErrBadKey": "Google hat diesen Schlüssel abgelehnt. Prüfe, ob du ihn vollständig kopiert hast, oder erstelle in Google AI Studio einen neuen.",
+      "gErrQuota": "Dein Schlüssel hat bei Google sein Anfrage- oder Nutzungslimit erreicht. Warte eine Minute und versuche es erneut oder prüfe dein Kontingent in Google AI Studio.",
+      "gErrDenied": "Google hat die Anfrage für diesen Schlüssel abgelehnt. Stelle sicher, dass die Gemini API für das Projekt des Schlüssels aktiviert ist.",
+      "gErrModel": "Dieses Modell ist mit deinem Schlüssel nicht verfügbar. Wähle ein anderes Modell.",
+      "gErrTooBig": "Diese Datei ist zu groß zum Senden (das Limit liegt bei 14 MB). Versuche es mit einer kleineren Datei.",
+      "gErrBlocked": "Gemini hat die Antwort verweigert ({reason}). Formuliere deine Anfrage um.",
+      "gErrNetwork": "Google ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+      "gErrOther": "Gemini hat einen Fehler zurückgegeben: {msg}",
+      "gErrJson": "Die KI-Antwort hatte nicht das erwartete Format. Klicke erneut auf die Schaltfläche.",
+      "engLabel": "KI-Engine",
+      "engDevice": "Dieses Gerät",
+      "engGemini": "Gemini (dein Schlüssel)",
+      "engDeviceHint": "Die integrierte KI von Chrome: kostenlos und privat, funktioniert nach dem Download offline.",
+      "engGeminiHint": "Leistungsfähiger und verarbeitet längere Eingaben. Wird mit deinem eigenen Schlüssel an Google gesendet."
     }
   },
   "ai-translator": {

@@ -11,7 +11,7 @@ import { Segmented } from "@/components/ui/Segmented";
 import { Switch } from "@/components/ui/Switch";
 import { SOURCES, TTL, cached, loadSource, wikiLang, type NewsItem, type SourceId } from "@/lib/focus/news";
 import { cn } from "@/lib/utils";
-import { CARD, Label, MUTED, pick, useStored, type Ui } from "./common";
+import { CARD, Label, MUTED, pick, usePhone, useStored, type Ui } from "./common";
 
 type Prefs = { on: Record<SourceId, boolean>; tab: SourceId };
 const DEF: Prefs = { on: { hn: true, devto: true, github: true, wiki: true }, tab: "hn" };
@@ -40,6 +40,7 @@ export default function NewsWidget({ ui, locale, compact }: { ui: Ui; locale: st
   const [slots, setSlots] = useState<Partial<Record<SourceId, Slot>>>({});
   const [open, setOpen] = useState(false);
   const [more, setMore] = useState(false);
+  const phone = usePhone();
   const ctl = useRef<Partial<Record<SourceId, AbortController>>>({});
   const nf = new Intl.NumberFormat(intlLocale(locale), { notation: "compact" });
   const enabled = SOURCES.filter((x) => prefs.on[x]);
@@ -68,7 +69,7 @@ export default function NewsWidget({ ui, locale, compact }: { ui: Ui; locale: st
   if (!ready) return null;
   const slot = tab ? slots[tab] : undefined;
   const items = slot?.items ?? [];
-  const shown = items.slice(0, more ? 15 : compact ? 6 : 8);
+  const shown = items.slice(0, more ? 15 : phone ? 3 : compact ? 6 : 8);
 
   const meta = (it: NewsItem) => {
     const bits: ReactNode[] = [];

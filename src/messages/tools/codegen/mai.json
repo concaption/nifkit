@@ -1,0 +1,519 @@
+{
+  "json-to-zod": {
+    "name": "JSON सँ Zod Schema",
+    "desc": "सैंपल JSON सँ Zod वैलिडेशन स्कीमा बनाउ, जाहिमे nested objects, वैकल्पिक फ़ील्ड आ string फ़ॉर्मैट शामिल रहत।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "rootName": "रूटक नाम",
+      "invalidJson": "ई मान्य JSON नहि अछि: {detail}",
+      "allRequired": "सभ फ़ील्डकेँ आवश्यक मानू",
+      "suffix": "स्कीमा नामक प्रत्यय",
+      "version": "Zod वर्जन",
+      "types": "Inferred types एक्सपोर्ट करू",
+      "formats": "फ़ॉर्मैट पहचानू (ईमेल, URL, तिथि, UUID)",
+      "strict": "Strict objects (अज्ञात keys अस्वीकार करू)",
+      "nullish": "नहि रहला पर वा null लेल .nullish() प्रयोग करू"
+    }
+  },
+  "json-to-java": {
+    "name": "JSON सँ Java Classes",
+    "desc": "सैंपल JSON केँ Jackson वा Gson annotations बला Java POJOs, Lombok classes वा records मे बदलू।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "rootName": "रूटक नाम",
+      "invalidJson": "ई मान्य JSON नहि अछि: {detail}",
+      "allRequired": "सभ फ़ील्डकेँ आवश्यक मानू",
+      "pkg": "Package",
+      "style": "Class स्टाइल",
+      "stylePlain": "Getters आ setters",
+      "annotations": "Annotations",
+      "none": "कोनो नहि",
+      "nested": "Nested static classes (एक फ़ाइल)",
+      "primitives": "Primitives प्रयोग करू (int, boolean)",
+      "dates": "तिथि बला strings लेल java.time प्रयोग करू"
+    }
+  },
+  "json-to-python": {
+    "name": "JSON सँ Python Classes",
+    "desc": "सैंपल JSON सँ अपन Python वर्जनक type hints बला Python dataclasses वा TypedDicts बनाउ।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "rootName": "रूटक नाम",
+      "invalidJson": "ई मान्य JSON नहि अछि: {detail}",
+      "allRequired": "सभ फ़ील्डकेँ आवश्यक मानू",
+      "style": "स्टाइल",
+      "version": "Python वर्जन",
+      "fromDict": "from_dict आ to_dict जोड़ू",
+      "dates": "तिथि बला strings लेल datetime प्रयोग करू",
+      "frozen": "Frozen (बदलल नहि जा सकय)",
+      "slots": "slots प्रयोग करू"
+    }
+  },
+  "json-to-pydantic": {
+    "name": "JSON सँ Pydantic Models",
+    "desc": "सैंपल JSON सँ field aliases, वैकल्पिक फ़ील्ड आ nested models बला Pydantic v2 models बनाउ।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "rootName": "रूटक नाम",
+      "invalidJson": "ई मान्य JSON नहि अछि: {detail}",
+      "allRequired": "सभ फ़ील्डकेँ आवश्यक मानू",
+      "version": "Python वर्जन",
+      "dates": "तिथि बला strings लेल datetime प्रयोग करू",
+      "emailStr": "ईमेल लेल EmailStr प्रयोग करू",
+      "optionalDefault": "वैकल्पिक फ़ील्डक डिफ़ॉल्ट None राखू",
+      "frozen": "Frozen models",
+      "forbidExtra": "अतिरिक्त फ़ील्डक अनुमति नहि दिअ"
+    }
+  },
+  "json-to-go": {
+    "name": "JSON सँ Go Struct",
+    "desc": "सैंपल JSON केँ json tags, omitempty आ सही Go नामकरण बला Go structs मे बदलू।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "rootName": "रूटक नाम",
+      "invalidJson": "ई मान्य JSON नहि अछि: {detail}",
+      "allRequired": "सभ फ़ील्डकेँ आवश्यक मानू",
+      "pkg": "Package",
+      "omitempty": "वैकल्पिक फ़ील्ड मे omitempty जोड़ू",
+      "pointers": "वैकल्पिक फ़ील्ड लेल pointers",
+      "inline": "Nested structs केँ inline राखू",
+      "time": "तिथि बला strings लेल time.Time प्रयोग करू",
+      "anyKeyword": "interface{} क बदला any प्रयोग करू",
+      "int64": "Integers लेल int64 प्रयोग करू"
+    }
+  },
+  "json-to-csharp": {
+    "name": "JSON सँ C# Classes",
+    "desc": "सैंपल JSON सँ System.Text.Json वा Newtonsoft attributes बला C# classes वा records बनाउ।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "rootName": "रूटक नाम",
+      "invalidJson": "ई मान्य JSON नहि अछि: {detail}",
+      "allRequired": "सभ फ़ील्डकेँ आवश्यक मानू",
+      "namespace": "Namespace",
+      "kind": "प्रकार",
+      "serializer": "Serializer",
+      "none": "कोनो नहि",
+      "attrAlways": "नाम बला attributes सदिखन जोड़ू",
+      "nullable": "Nullable reference types",
+      "required": "आवश्यक members केँ चिह्नित करू",
+      "init": "Init-only setters",
+      "dates": "तिथि बला strings लेल DateTime प्रयोग करू"
+    }
+  },
+  "json-to-kotlin": {
+    "name": "JSON सँ Kotlin Data Classes",
+    "desc": "सैंपल JSON सँ kotlinx.serialization, Moshi, Gson वा Jackson लेल Kotlin data classes बनाउ।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "rootName": "रूटक नाम",
+      "invalidJson": "ई मान्य JSON नहि अछि: {detail}",
+      "allRequired": "सभ फ़ील्डकेँ आवश्यक मानू",
+      "pkg": "Package",
+      "lib": "लाइब्रेरी",
+      "none": "कोनो नहि",
+      "mutable": "Mutable properties (var)",
+      "defaults": "वैकल्पिक फ़ील्ड लेल डिफ़ॉल्ट वैल्यू",
+      "annotateAll": "सभ property पर annotation लगाउ"
+    }
+  },
+  "json-to-swift": {
+    "name": "JSON सँ Swift Codable",
+    "desc": "सैंपल JSON सँ Swift Codable structs बनाउ, CodingKeys मात्र ओतहि जतय नाम अलग हो।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "rootName": "रूटक नाम",
+      "invalidJson": "ई मान्य JSON नहि अछि: {detail}",
+      "allRequired": "सभ फ़ील्डकेँ आवश्यक मानू",
+      "protocol": "Protocol",
+      "mutable": "Mutable properties (var)",
+      "alwaysKeys": "CodingKeys सदिखन लिखू",
+      "types": "Date आ URL types प्रयोग करू",
+      "hashable": "Hashable",
+      "pub": "Public types"
+    }
+  },
+  "json-to-rust": {
+    "name": "JSON सँ Rust Structs",
+    "desc": "सैंपल JSON सँ serde derives बला Rust structs बनाउ, Option फ़ील्ड आ renames सहित।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "rootName": "रूटक नाम",
+      "invalidJson": "ई मान्य JSON नहि अछि: {detail}",
+      "allRequired": "सभ फ़ील्डकेँ आवश्यक मानू",
+      "pub": "Public फ़ील्ड",
+      "skipNone": "Serialize करैत काल None छोड़ू",
+      "renameAll": "जतय संभव हो rename_all प्रयोग करू",
+      "chrono": "तिथि बला strings लेल chrono प्रयोग करू",
+      "i32": "छोट integers लेल i32 प्रयोग करू"
+    }
+  },
+  "json-to-dart": {
+    "name": "JSON सँ Dart Classes",
+    "desc": "सैंपल JSON सँ fromJson आ toJson वा json_serializable बला Dart model classes बनाउ।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "rootName": "रूटक नाम",
+      "invalidJson": "ई मान्य JSON नहि अछि: {detail}",
+      "allRequired": "सभ फ़ील्डकेँ आवश्यक मानू",
+      "style": "स्टाइल",
+      "styleManual": "हाथसँ लिखल fromJson",
+      "copyWith": "copyWith जोड़ू",
+      "dates": "तिथि बला strings लेल DateTime प्रयोग करू",
+      "requiredNamed": "आवश्यक named parameters",
+      "toStringEq": "toString, == आ hashCode जोड़ू"
+    }
+  },
+  "json-to-php": {
+    "name": "JSON सँ PHP Classes",
+    "desc": "सैंपल JSON सँ constructor promotion आ fromArray helpers बला typed PHP 8 classes बनाउ।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "rootName": "रूटक नाम",
+      "invalidJson": "ई मान्य JSON नहि अछि: {detail}",
+      "allRequired": "सभ फ़ील्डकेँ आवश्यक मानू",
+      "namespace": "Namespace",
+      "propCase": "Property क नाम",
+      "keepKeys": "JSON keys ओहिना राखू",
+      "readonly": "Readonly properties",
+      "final": "Final classes",
+      "fromArray": "fromArray जोड़ू",
+      "jsonSerializable": "JsonSerializable लागू करू",
+      "strictTypes": "declare(strict_types=1)",
+      "dates": "तिथि बला strings लेल DateTimeImmutable प्रयोग करू"
+    }
+  },
+  "fetch-to-curl": {
+    "name": "Fetch सँ cURL",
+    "desc": "JavaScript fetch() calls केँ Bash, cmd.exe वा PowerShell लेल curl commands मे बदलू।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "inputLabel": "JavaScript",
+      "shell": "Shell",
+      "multiline": "प्रति पाँती एक विकल्प",
+      "longFlags": "विकल्पक नमहर नाम",
+      "location": "Redirects फ़ॉलो करू (-L)",
+      "compressed": "Compressed response माँगू",
+      "silent": "साइलेंट (-sS)",
+      "noFetch": "कोनो fetch( call नहि भेटल। एहन कोड पेस्ट करू जे fetch(url, options) केँ call करैत हो।",
+      "call": "Call {n}",
+      "psNote": "एहिमे curl.exe प्रयोग होइत अछि, जाहिसँ PowerShell अपन curl alias नहि चलाबय। Windows PowerShell 5.1 मे arguments भीतरक double quotes हटि सकैत अछि; PowerShell 7.3 आ ओकर बादक वर्जन ओकरा जहिना लिखल अछि तहिना पठबैत अछि।",
+      "note_unresolved": "{detail} क वैल्यू रन टाइम पर तय होइत अछि, तेँ ओकरा placeholder क रूपमे छोड़ल गेल अछि। चलेबासँ पहिने ओकरा बदलू।",
+      "note_template": "Template expression {detail} resolve नहि भ' सकल, तेँ ओकरा जहिना छल तहिना छोड़ल गेल अछि।",
+      "note_credentials": "credentials: \"{detail}\" ब्राउज़रक cookies पठबैत अछि। -b placeholder केँ अपन असली cookies सँ बदलू।",
+      "note_formFile": "Form फ़ील्ड {detail} मे एकटा फ़ाइल अछि: @ path केँ डिस्क पर कोनो फ़ाइल पर सेट करू।",
+      "note_bodyUnknown": "कोडसँ body ({detail}) पढ़ल नहि जा सकल। command मे डेटा जाँचि लिअ।",
+      "note_parse": "ई call पढ़ल नहि जा सकल: {detail}",
+      "note_spread": "{detail} केँ एहन वैल्यूसँ spread कयल गेल अछि जे कोडमे नहि अछि। ओ headers स्वयं जोड़ू।",
+      "note_mode": "mode: \"no-cors\" मात्र ब्राउज़रमे लागू होइत अछि; curl रिक्वेस्ट सामान्य रूपसँ पठबैत अछि।"
+    }
+  },
+  "sql-to-jpa": {
+    "name": "SQL सँ JPA Entities",
+    "desc": "CREATE TABLE statements केँ ids, columns आ relationships बला JPA entity classes मे बदलू।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "invalidSql": "SQL पढ़ल नहि जा सकल: {detail}",
+      "noTables": "कोनो CREATE TABLE statement नहि भेटल। एक वा बेसी CREATE TABLE statements पेस्ट करू।",
+      "singular": "एकवचन नाम (users सँ User)",
+      "pkg": "Package",
+      "ns": "Persistence API",
+      "dates": "Date types",
+      "relations": "Foreign keys केँ relationships क रूपमे map करू"
+    }
+  },
+  "sql-to-prisma": {
+    "name": "SQL सँ Prisma Schema",
+    "desc": "CREATE TABLE statements केँ models, relations आ enums बला Prisma schema मे बदलू।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "invalidSql": "SQL पढ़ल नहि जा सकल: {detail}",
+      "noTables": "कोनो CREATE TABLE statement नहि भेटल। एक वा बेसी CREATE TABLE statements पेस्ट करू।",
+      "singular": "एकवचन नाम (users सँ User)",
+      "provider": "डेटाबेस",
+      "camelFields": "camelCase फ़ील्ड (@map क संग)",
+      "nativeTypes": "Native डेटाबेस types (@db)",
+      "relations": "Relations बनाउ"
+    }
+  },
+  "sql-to-sqlalchemy": {
+    "name": "SQL सँ SQLAlchemy Models",
+    "desc": "CREATE TABLE statements सँ 2.0 typed स्टाइल वा क्लासिक स्टाइलमे SQLAlchemy ORM models बनाउ।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "invalidSql": "SQL पढ़ल नहि जा सकल: {detail}",
+      "noTables": "कोनो CREATE TABLE statement नहि भेटल। एक वा बेसी CREATE TABLE statements पेस्ट करू।",
+      "singular": "एकवचन नाम (users सँ User)",
+      "style": "स्टाइल",
+      "style20": "2.0 (Mapped)",
+      "style14": "क्लासिक (Column)",
+      "relationships": "relationship() जोड़ू"
+    }
+  },
+  "sql-to-typescript": {
+    "name": "SQL सँ TypeScript Types",
+    "desc": "CREATE TABLE स्टेटमेंट सँ TypeScript interfaces बनाउ, insert types आ enum unions सहित।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "invalidSql": "SQL नहि पढ़ल जा सकल: {detail}",
+      "noTables": "कोनो CREATE TABLE स्टेटमेंट नहि भेटल। एक वा बेसी CREATE TABLE स्टेटमेंट पेस्ट करू।",
+      "singular": "एकवचन नाम (users सँ User)",
+      "style": "डिक्लेरेशन",
+      "naming": "फ़ील्डक नाम",
+      "dates": "तारीखवला कॉलम",
+      "nullStyle": "Nullable कॉलम",
+      "insertTypes": "Insert types जोड़ू",
+      "exported": "Types export करू"
+    }
+  },
+  "sql-to-go-struct": {
+    "name": "SQL सँ Go Struct",
+    "desc": "CREATE TABLE स्टेटमेंटकेँ db, json आ GORM tags वला Go structs मे बदलू।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "invalidSql": "SQL नहि पढ़ल जा सकल: {detail}",
+      "noTables": "कोनो CREATE TABLE स्टेटमेंट नहि भेटल। एक वा बेसी CREATE TABLE स्टेटमेंट पेस्ट करू।",
+      "singular": "एकवचन नाम (users सँ User)",
+      "pkg": "पैकेज",
+      "nulls": "Nullable कॉलम",
+      "json": "json tags जोड़ू",
+      "jsonCase": "JSON key क केस",
+      "gorm": "GORM tags जोड़ू"
+    }
+  },
+  "graphql-to-typescript": {
+    "name": "GraphQL सँ TypeScript",
+    "desc": "GraphQL schema सँ TypeScript types बनाउ: types, inputs, enums, unions आ फ़ील्ड arguments।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "loading": "GraphQL parser लोड भ रहल अछि...",
+      "invalidSchema": "Schema parse नहि भ सकल: {detail}",
+      "enums": "Enums",
+      "enumUnion": "String union",
+      "nullable": "Nullable फ़ील्ड",
+      "scalars": "कस्टम scalars (Name=type)",
+      "optionalNullable": "Nullable फ़ील्ड वैकल्पिक होअय (?)",
+      "args": "Argument types",
+      "typename": "__typename जोड़ू",
+      "readonly": "Readonly",
+      "exported": "Types export करू"
+    }
+  },
+  "typescript-to-javascript": {
+    "name": "TypeScript सँ JavaScript",
+    "desc": "अपन ब्राउज़र मे TypeScript types हटाउ आ TS वा TSX केँ सादा JavaScript मे कंपाइल करू।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "loading": "कंपाइलर लोड भ रहल अछि...",
+      "jsxPreserve": "JSX राखू",
+      "jsxAutomatic": "React automatic runtime",
+      "jsxClassic": "React.createElement",
+      "modules": "मॉड्यूल",
+      "format": "आउटपुट फ़ॉर्मैट करू (Prettier)",
+      "keepImports": "बिना उपयोगवला imports राखू"
+    }
+  },
+  "css-to-tailwind": {
+    "name": "CSS सँ Tailwind",
+    "desc": "CSS rules केँ Tailwind CSS utility classes मे बदलू, hover, media queries आ आन variants सहित।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "output": "आउटपुट",
+      "classList": "Class सूची",
+      "rootSize": "Root फ़ॉन्ट साइज़",
+      "arbitrary": "सटीक मेल नहि भेटला पर arbitrary values",
+      "nearest": "सबसँ लगक रंग चुनू",
+      "unmatched": "{n} declarations क कोनो Tailwind मेल नहि भेटल:"
+    }
+  },
+  "tailwind-to-css": {
+    "name": "Tailwind सँ CSS",
+    "desc": "Tailwind utility classes केँ ओहि सँ बनयवला सादा CSS मे बदलू, variants आ breakpoints सहित।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "inputLabel": "Tailwind classes वा HTML",
+      "mode": "आउटपुट",
+      "combined": "एक rule",
+      "perClass": "प्रत्येक class लेल एक rule",
+      "selector": "सेलेक्टर",
+      "colors": "रंग",
+      "unknown": "{n} classes नहि चिन्हल गेल:"
+    }
+  },
+  "css-to-js-object": {
+    "name": "CSS सँ JS Object",
+    "desc": "CSS केँ React वा CSS-in-JS लेल JavaScript style objects मे बदलू, आ उनटा सेहो।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "direction": "दिशा",
+      "cssToJs": "CSS सँ JS",
+      "jsToCss": "JS सँ CSS",
+      "jsObject": "JS object",
+      "format": "फ़ॉर्मैट",
+      "jsLiteral": "JS object",
+      "quotes": "कोट्स",
+      "pxToNumber": "px values केँ संख्याक रूप मे लिखू",
+      "nest": "Pseudo-classes केँ nest करू (&:hover)",
+      "selector": "एकसरि object लेल सेलेक्टर",
+      "addPx": "सादा संख्या मे px जोड़ू",
+      "notObject": "कोनो JavaScript object literal पेस्ट करू, जेना { color: \"red\", padding: 8 }।"
+    }
+  },
+  "scss-to-css": {
+    "name": "SCSS सँ CSS",
+    "desc": "आधिकारिक Dart Sass कंपाइलर सँ अपन ब्राउज़र मे SCSS वा indented Sass केँ CSS मे कंपाइल करू।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "loading": "Sass कंपाइलर लोड भ रहल अछि (किछु MB क एक बेरक डाउनलोड)...",
+      "noImports": "एतय दोसर फ़ाइलक imports नहि खोजल जा सकैत अछि। ओकर बदला import कयल कोड एडिटर मे पेस्ट करू।",
+      "syntax": "सिंटैक्स",
+      "indented": "Indented (.sass)",
+      "style": "आउटपुट",
+      "expanded": "विस्तृत",
+      "compressed": "Minified",
+      "sourceMap": "Inline source map"
+    }
+  },
+  "less-to-css": {
+    "name": "LESS सँ CSS",
+    "desc": "अपन ब्राउज़र मे LESS stylesheets केँ CSS मे कंपाइल करू, variables, mixins, guards आ functions सहित।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "loading": "LESS कंपाइलर लोड भ रहल अछि...",
+      "noImports": "एतय दोसर फ़ाइलक imports नहि खोजल जा सकैत अछि। ओकर बदला import कयल कोड एडिटर मे पेस्ट करू।",
+      "output": "आउटपुट",
+      "expanded": "विस्तृत",
+      "compressed": "Minified",
+      "math": "Math",
+      "mathParens": "भाग केवल कोष्ठकक भीतर",
+      "mathAlways": "सदिखन गणना करू",
+      "strictUnits": "Strict units"
+    }
+  },
+  "html-to-jsx": {
+    "name": "HTML सँ JSX",
+    "desc": "HTML केँ React लेल सही JSX मे बदलू: className, style objects, self-closing tags आ बहुत किछु।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "empty": "बदलबाक लेल किछु नहि अछि। किछु HTML पेस्ट करू।",
+      "wrap": "आउटपुट",
+      "wrapComponent": "React component",
+      "wrapNone": "केवल JSX",
+      "componentName": "Component क नाम",
+      "indent": "इंडेंट",
+      "spaces2": "2 स्पेस",
+      "spaces4": "4 स्पेस",
+      "tab": "Tab",
+      "quotes": "कोट्स",
+      "doubleQuotes": "डबल",
+      "singleQuotes": "सिंगल",
+      "selfClose": "खाली elements केँ self-close करू",
+      "comments": "कमेंट राखू",
+      "pxNum": "px values केँ संख्याक रूप मे लिखू"
+    }
+  },
+  "svg-to-jsx": {
+    "name": "SVG सँ JSX",
+    "desc": "SVG markup केँ camelCase attributes, props spread आ currentColor वला React component मे बदलू।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "componentName": "Component क नाम",
+      "exportStyle": "Export",
+      "spread": "Props केँ <svg> पर spread करू",
+      "em": "साइज़ 1em (टेक्स्टक संग घटैत-बढ़ैत अछि)",
+      "currentColor": "currentColor उपयोग करू",
+      "clean": "एडिटरक metadata हटाउ",
+      "preview": "प्रीव्यू",
+      "noSvg": "कोनो <svg> element नहि भेटल। SVG markup पेस्ट करू।"
+    }
+  },
+  "svg-to-react-native": {
+    "name": "SVG सँ React Native",
+    "desc": "SVG markup केँ iOS आ Android लेल तैयार react-native-svg component मे बदलू।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "componentName": "Component क नाम",
+      "exportStyle": "Export",
+      "spread": "Props केँ <Svg> पर spread करू",
+      "currentColor": "currentColor उपयोग करू",
+      "clean": "एडिटरक metadata हटाउ",
+      "preview": "प्रीव्यू",
+      "noSvg": "कोनो <svg> element नहि भेटल। SVG markup पेस्ट करू।",
+      "droppedTags": "react-native-svg मे समर्थित नहि, तेँ हटाओल गेल: {tags}",
+      "droppedClass": "class attributes हटाओल गेल: React Native मे CSS classes नहि होइत अछि।"
+    }
+  },
+  "openapi-to-typescript": {
+    "name": "OpenAPI सँ TypeScript",
+    "desc": "OpenAPI 3 वा Swagger 2 spec सँ TypeScript types आ वैकल्पिक typed fetch client बनाउ।",
+    "t": {
+      "openFile": "फ़ाइल खोलू",
+      "example": "उदाहरण",
+      "notes": "नोट्स",
+      "inputLabel": "OpenAPI (JSON वा YAML)",
+      "invalidSpec": "Spec नहि पढ़ल जा सकल: {detail}",
+      "notOpenApi": "ई OpenAPI वा Swagger डॉक्यूमेंट नहि बुझाइत अछि (कोनो openapi वा swagger फ़ील्ड नहि अछि)।",
+      "style": "Object types",
+      "enums": "Enums",
+      "enumUnion": "String union",
+      "dates": "Date-time फ़ील्ड",
+      "operations": "Operation types (params, body, response)",
+      "client": "Typed fetch client",
+      "readonly": "Readonly"
+    }
+  }
+}

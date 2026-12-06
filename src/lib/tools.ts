@@ -99,8 +99,41 @@ import islamic_2 from "./registry/islamic-2";
 import faith_misc from "./registry/faith-misc";
 import hyp_gap from "./registry/hyp-gap";
 import hyp_gap_media from "./registry/hyp-gap-media";
+import tk_productivity from "./registry/tk-productivity";
+import tk_image from "./registry/tk-image";
+import tk_video from "./registry/tk-video";
 import quran from "./registry/quran";
+import tk_seo from "./registry/tk-seo";
+import tk_ai from "./registry/tk-ai";
+import tk_ai_dev from "./registry/tk-ai-dev";
+import tk_ai_data from "./registry/tk-ai-data";
+import tk_ai_pdf from "./registry/tk-ai-pdf";
+import tk_ai_image from "./registry/tk-ai-image";
+import tk_dev from "./registry/tk-dev";
+import tk_dev_text from "./registry/tk-dev-text";
+import tk_dev_design from "./registry/tk-dev-design";
+import tk_dev_security from "./registry/tk-dev-security";
 
+import tk_math from "./registry/tk-math";
+import tk_study from "./registry/tk-study";
+import tk_dates from "./registry/tk-dates";
+import tk_kitchen from "./registry/tk-kitchen";
+import tk_finance from "./registry/tk-finance";
+import tk_saas from "./registry/tk-saas";
+import tk_social from "./registry/tk-social";
+import tk_byok_biz from "./registry/tk-byok-biz";
+import tk_byok_dev from "./registry/tk-byok-dev";
+import tk_byok_image from "./registry/tk-byok-image";
+import tk_byok from "./registry/tk-byok";
+import tk_rc_life from "./registry/tk-rc-life";
+import tk_rc_life_text from "./registry/tk-rc-life-text";
+import tk_rc_life_design from "./registry/tk-rc-life-design";
+import tk_rc_life_media from "./registry/tk-rc-life-media";
+import tk_rc_life_dev from "./registry/tk-rc-life-dev";
+import tk_rc_life_business from "./registry/tk-rc-life-business";
+import tk_rc_dev from "./registry/tk-rc-dev";
+import tk_rc_util from "./registry/tk-rc-util";
+import tk_rc_text from "./registry/tk-rc-text";
 export const CATEGORIES = ["pdf", "image", "data", "developer", "text", "security", "utilities", "design", "business", "editors", "files", "media", "social", "engineering", "faith"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
@@ -207,8 +240,41 @@ export const PACKS: { pack: string; category: Category; tools: string[] }[] = [
   { pack: "islamic-2", category: "faith", tools: islamic_2 },
   { pack: "faith-misc", category: "faith", tools: faith_misc },
   { pack: "quran", category: "faith", tools: quran },
+  { pack: "tk-seo", category: "developer", tools: tk_seo },
+  { pack: "tk-ai", category: "text", tools: tk_ai },
+  { pack: "tk-ai-dev", category: "developer", tools: tk_ai_dev },
+  { pack: "tk-ai-data", category: "data", tools: tk_ai_data },
+  { pack: "tk-ai-pdf", category: "pdf", tools: tk_ai_pdf },
+  { pack: "tk-ai-image", category: "image", tools: tk_ai_image },
+  { pack: "tk-dev", category: "data", tools: tk_dev },
+  { pack: "tk-dev-text", category: "text", tools: tk_dev_text },
+  { pack: "tk-dev-design", category: "design", tools: tk_dev_design },
+  { pack: "tk-dev-security", category: "security", tools: tk_dev_security },
   { pack: "hyp-gap", category: "pdf", tools: hyp_gap },
   { pack: "hyp-gap-media", category: "media", tools: hyp_gap_media },
+  { pack: "tk-productivity", category: "utilities", tools: tk_productivity },
+  { pack: "tk-image", category: "image", tools: tk_image },
+  { pack: "tk-video", category: "media", tools: tk_video },
+  { pack: "tk-math", category: "utilities", tools: tk_math },
+  { pack: "tk-study", category: "utilities", tools: tk_study },
+  { pack: "tk-dates", category: "utilities", tools: tk_dates },
+  { pack: "tk-kitchen", category: "utilities", tools: tk_kitchen },
+  { pack: "tk-finance", category: "business", tools: tk_finance },
+  { pack: "tk-saas", category: "business", tools: tk_saas },
+  { pack: "tk-social", category: "social", tools: tk_social },
+  { pack: "tk-byok-biz", category: "business", tools: tk_byok_biz },
+  { pack: "tk-byok-dev", category: "developer", tools: tk_byok_dev },
+  { pack: "tk-byok-image", category: "image", tools: tk_byok_image },
+  { pack: "tk-byok", category: "text", tools: tk_byok },
+  { pack: "tk-rc-life", category: "utilities", tools: tk_rc_life },
+  { pack: "tk-rc-life-text", category: "text", tools: tk_rc_life_text },
+  { pack: "tk-rc-life-design", category: "design", tools: tk_rc_life_design },
+  { pack: "tk-rc-life-media", category: "media", tools: tk_rc_life_media },
+  { pack: "tk-rc-life-dev", category: "developer", tools: tk_rc_life_dev },
+  { pack: "tk-rc-life-business", category: "business", tools: tk_rc_life_business },
+  { pack: "tk-rc-dev", category: "developer", tools: tk_rc_dev },
+  { pack: "tk-rc-util", category: "utilities", tools: tk_rc_util },
+  { pack: "tk-rc-text", category: "text", tools: tk_rc_text },
 ];
 
 export const TOOLS: { slug: string; category: Category; pack: string }[] = PACKS.flatMap((p) => p.tools.map((slug) => ({ slug, category: p.category, pack: p.pack })));

@@ -1228,7 +1228,13 @@
       "stop": "Dừng",
       "wav": "Tải WAV",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Chọn Văn bản sang Morse hoặc Morse sang văn bản.",
+      "Nhập hoặc dán văn bản hay mã Morse của bạn, hoặc nhấn Thử ví dụ.",
+      "Xem bản dịch và sao chép.",
+      "Chỉnh tốc độ và âm sắc, rồi nhấn Phát để nghe, hoặc tải xuống dưới dạng tệp WAV."
+    ]
   },
   "rot13": {
     "name": "Mã hóa / Giải mã ROT13",

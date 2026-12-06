@@ -4,7 +4,7 @@ import { Minimize2 } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
-import { Check, ErrorText, FileResult, MoreOptions, baseName, fmt, type ToolProps } from "./kit";
+import { Check, ErrorText, FileResult, MoreOptions, PresetCards, Presets, baseName, fmt, usePresets, type ToolProps } from "./kit";
 import { pdfBlob } from "./_pdf/core";
 import { compressPdf, rasterizePdf } from "./_pdf/compress";
 import { OptionCards } from "./_pdf/OptionCards";
@@ -28,6 +28,16 @@ export default function PdfCompress({ t, c }: ToolProps) {
   const [progress, setProgress] = useState("");
   const [res, setRes] = useState<{ bytes: Uint8Array; images?: number; replaced?: number } | null>(null);
   const [err, setErr] = useState("");
+  const presets = usePresets<{ level: Level; q: number; dim: string; dpi: string; gray: boolean }>(
+    [
+      { id: "email", label: t.pEmail, hint: t.pEmailHint, values: { level: "strong" as Level, q: 55, dim: "1300", gray: false } },
+      { id: "screen", label: t.pScreen, hint: t.pScreenHint, values: { level: "balanced" as Level, q: 70, dim: "1600", gray: false } },
+      { id: "print", label: t.pPrint, hint: t.pPrintHint, values: { level: "balanced" as Level, q: 85, dim: "3000", gray: false } },
+      { id: "smallest", label: t.pSmallest, hint: t.pSmallestHint, values: { level: "flatten" as Level, q: 50, dpi: "96", gray: true } },
+    ],
+    { level: [level, setLevel], q: [q, setQ], dim: [dim, setDim], dpi: [dpi, setDpi], gray: [gray, setGray] },
+    { onPick: () => setRes(null) },
+  );
 
   const pickLevel = (l: Level) => {
     setLevel(l);
@@ -69,6 +79,7 @@ export default function PdfCompress({ t, c }: ToolProps) {
   const blob = res ? pdfBlob(res.bytes) : null;
   return (
     <div className="space-y-4">
+      <Presets ctl={presets} c={c} />
       <PdfInput pdf={pdf} t={t} c={c} sample={pdfSample({ photo: true, pages: 3 })} />
       {pdf.ready && (
         <>
@@ -117,6 +128,7 @@ export default function PdfCompress({ t, c }: ToolProps) {
           )}
         </>
       )}
+      <PresetCards ctl={presets} c={c} className="pt-4" />
     </div>
   );
 }

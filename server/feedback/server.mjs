@@ -1,15 +1,19 @@
 // Nifkit feedback endpoint: POST /api/feedback (JSON) -> a message in a Slack channel.
-// Runs on the buildberg server behind Caddy (nifkit.com), bound to 127.0.0.1. No dependencies.
-// Env: SLACK_BOT_TOKEN, SLACK_CHANNEL, PORT (default 4096).
+// Runs behind the site's web server, bound to 127.0.0.1. No dependencies.
+// Env: SLACK_BOT_TOKEN, SLACK_CHANNEL, PORT (default 8787), TURNSTILE_SECRET (optional).
+// With TURNSTILE_SECRET set, every request must carry a Cloudflare Turnstile token (`turnstile` in the body) that
+// passes siteverify, otherwise 403 {error:"turnstile"}. Unset: no check (forks, local dev).
+// DRY_RUN=1 skips only the Slack post; the Turnstile check still runs, so Cloudflare's test secrets can be used.
 import { createServer } from "node:http";
 
-const PORT = Number(process.env.PORT || 4096);
+const PORT = Number(process.env.PORT || 8787);
 const TOKEN = process.env.SLACK_BOT_TOKEN || "";
 const CHANNEL = process.env.SLACK_CHANNEL || "";
 const DRY = process.env.DRY_RUN === "1";
+const TS_SECRET = process.env.TURNSTILE_SECRET || "";
 const ORIGINS = new Set(["https://nifkit.com", "https://www.nifkit.com", "http://localhost:4400", "http://localhost:3000"]);
 const KINDS = new Set(["idea", "bug", "praise", "other"]);
-const LOCALES = new Set(["en", "zh", "ja", "es", "fr", "ar", "ur", "hi"]);
+const LOCALE = /^[a-z]{2,3}$/;
 
 // Rate limits: 5 per IP per 10 minutes, 300 a day overall.
 const hits = new Map();
@@ -70,6 +74,26 @@ async function post(fb) {
   return !!j.ok;
 }
 
+// Cloudflare Turnstile server-side check. Fails closed: network errors and timeouts count as a failed check.
+async function turnstileOk(token, ip) {
+  if (typeof token !== "string" || !token || token.length > 2048) return false;
+  const form = new URLSearchParams({ secret: TS_SECRET, response: token });
+  if (ip) form.set("remoteip", ip);
+  try {
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body: form,
+      signal: AbortSignal.timeout(8000),
+    });
+    const j = await r.json();
+    if (!j.success) console.error("turnstile failed:", (j["error-codes"] || []).join(",") || "unknown");
+    return j.success === true;
+  } catch (e) {
+    console.error("turnstile error:", e.message);
+    return false;
+  }
+}
+
 createServer((req, res) => {
   const origin = req.headers.origin;
   if (req.method === "OPTIONS") {
@@ -79,6 +103,8 @@ createServer((req, res) => {
   if (req.method === "GET" && req.url === "/api/feedback/health") return send(res, 200, { ok: true });
   if (req.method !== "POST" || !req.url?.startsWith("/api/feedback")) return send(res, 404, { ok: false });
   if (origin && !ORIGINS.has(origin)) return send(res, 403, { ok: false, error: "origin" });
+  // A request with no Origin header (curl, scripts) is let through to the checks below. When Turnstile is on it
+  // must still pass the Turnstile check like every other request, so it cannot skip the spam check.
 
   let raw = "";
   let tooBig = false;
@@ -103,8 +129,13 @@ createServer((req, res) => {
     if (message.length < 3) return send(res, 400, { ok: false, error: "message" }, origin);
     const email = clean(b.email, 200);
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return send(res, 400, { ok: false, error: "email" }, origin);
+    // Client IP: the first X-Forwarded-For entry, as set by the web server in front of this service. Behind a CDN
+    // (Cloudflare) the web server must be configured to trust only the CDN's published IP ranges and rewrite this
+    // header from them, so the first entry is the real visitor. CF-Connecting-IP is deliberately not read here:
+    // anyone can send that header if a request reaches the origin without going through the CDN.
     const ip = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim();
     if (limited(ip)) return send(res, 429, { ok: false, error: "rate" }, origin);
+    if (TS_SECRET && !(await turnstileOk(b.turnstile, ip))) return send(res, 403, { ok: false, error: "turnstile" }, origin);
     let path = clean(b.path, 300);
     if (!path.startsWith("/")) path = "/";
     const fb = {
@@ -112,7 +143,7 @@ createServer((req, res) => {
       email,
       path,
       kind: KINDS.has(b.kind) ? b.kind : "other",
-      locale: LOCALES.has(b.locale) ? b.locale : "en",
+      locale: LOCALE.test(String(b.locale ?? "")) ? b.locale : "en",
       tool: clean(b.tool, 120),
       slug: /^[a-z0-9-]{1,80}$/.test(String(b.slug ?? "")) ? b.slug : "",
       ua: clean(req.headers["user-agent"], 160),
@@ -125,4 +156,6 @@ createServer((req, res) => {
       send(res, 502, { ok: false }, origin);
     }
   });
-}).listen(PORT, "127.0.0.1", () => console.log(`nifkit-feedback on 127.0.0.1:${PORT}${DRY ? " (dry run)" : ""}`));
+}).listen(PORT, "127.0.0.1", () =>
+  console.log(`nifkit-feedback on 127.0.0.1:${PORT}${DRY ? " (dry run)" : ""}${TS_SECRET ? " (turnstile on)" : ""}`),
+);

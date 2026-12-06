@@ -179,6 +179,12 @@
   "pregnancy-due-date": {
     "name": "Pregnancy Due Date Calculator",
     "desc": "Find your estimated due date from your last period, conception date, IVF transfer or an ultrasound, with your current week, trimester and a milestone timeline.",
+    "howto": [
+      "Choose what to calculate from: last period, conception, IVF transfer or an ultrasound.",
+      "Pick the date, and add your cycle length, embryo age or the age at the scan if asked.",
+      "Read the estimated due date, how far along you are and your trimester.",
+      "Check the timeline for scans and milestones. This is an estimate, not medical advice."
+    ],
     "t": {
       "disclaimer": "This is an estimate, not medical advice. Only about 1 in 20 babies arrive on the due date. Your midwife or doctor will confirm dates with an ultrasound.",
       "method": "Calculate from",
@@ -242,6 +248,12 @@
   "ovulation-calculator": {
     "name": "Ovulation Calculator",
     "desc": "Predict your fertile window, ovulation day and next periods from your last period and cycle length, shown on a monthly calendar.",
+    "howto": [
+      "Pick the first day of your last period.",
+      "Enter your usual cycle length and period length. Change the luteal phase only if you know yours.",
+      "Read your fertile window, ovulation day and next period, marked on the calendar.",
+      "Look ahead at the next 12 cycles. This is an estimate, not medical advice or birth control."
+    ],
     "t": {
       "disclaimer": "This is an estimate based on an average cycle, not medical advice, and not a method of contraception. Cycles vary; ovulation tests or tracking temperature are more precise.",
       "lmp": "First day of last period",

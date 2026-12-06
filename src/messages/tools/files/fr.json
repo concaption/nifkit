@@ -114,7 +114,8 @@
       "cat_text": "Texte",
       "cat_data": "Données",
       "cat_other": "Autre",
-      "trySample": "Essayer avec un fichier d'exemple"
+      "trySample": "Essayer avec un fichier d'exemple",
+      "archiveSummary_one": "{n} fichier, {size} décompressé"
     }
   },
   "file-type-detector": {
@@ -217,7 +218,9 @@
       "readFailed": "Impossible de lire {name}.",
       "selectAll": "Tout sélectionner",
       "listTruncated": "Affichage des {n} premiers fichiers. Utilisez la recherche pour trouver les autres ; Tout extraire inclut quand même chaque fichier.",
-      "trySample": "Essayer avec un fichier d'exemple"
+      "trySample": "Essayer avec un fichier d'exemple",
+      "downloadFiles_one": "Télécharger {n} fichier ({size})",
+      "extracted_one": "{n} fichier extrait."
     }
   },
   "zip-create": {
@@ -347,7 +350,8 @@
       "scriptHint": "Vous préférez renommer les originaux ? Exécutez ce script dans le dossier d'où vous avez ajouté les fichiers (pour un dossier déposé, le dossier qui le contient). Les fichiers existants ne sont jamais écrasés.",
       "script": "Script",
       "mapping": "Anciens et nouveaux noms",
-      "trySample": "Essayer avec un fichier d'exemple"
+      "trySample": "Essayer avec un fichier d'exemple",
+      "summary_one": "{n} fichier, {changed} renommé"
     }
   },
   "duplicate-files": {
@@ -449,7 +453,8 @@
       "colPath": "Chemin",
       "colBytes": "Taille (octets)",
       "colModified": "Modifié",
-      "trySample": "Essayer avec un fichier d'exemple"
+      "trySample": "Essayer avec un fichier d'exemple",
+      "nFiles_one": "{n} fichier"
     }
   },
   "folder-inspector": {

@@ -1,0 +1,57 @@
+{
+  "tailwind-shade-generator": {
+    "name": "Trình tạo dải sắc độ Tailwind",
+    "desc": "Biến một màu thành dải sắc độ Tailwind đầy đủ từ 50 đến 950 được xây dựng trong OKLCH, kèm kiểm tra độ tương phản và mã cho Tailwind v3 và v4.",
+    "t": {
+      "color": "Màu của bạn",
+      "eyedropper": "Chọn màu từ màn hình",
+      "random": "Màu ngẫu nhiên",
+      "name": "Tên màu",
+      "pin": "Giữ màu của tôi ở mức",
+      "pinAuto": "Tự động ({n})",
+      "hueShift": "Dịch sắc độ về hai đầu",
+      "chroma": "Độ bão hòa",
+      "moreHint": "Dịch sắc độ khiến các tông sáng lệch về một hướng và các tông tối lệch về hướng ngược lại, giống như các bảng màu của chính Tailwind. Độ bão hòa điều chỉnh mọi bước trừ màu của bạn.",
+      "invalid": "Nhập một màu như #2563eb, rgb(37 99 235) hoặc oklch(55% 0.2 260).",
+      "summary": "Màu của bạn nằm ở mức {step}. Màu Tailwind gần nhất: {family}. Nhấp vào một sắc độ để sao chép mã hex.",
+      "scale": "Dải sắc độ",
+      "copyStep": "Sao chép sắc độ {step}, {hex}",
+      "onWhite": "Độ tương phản với chữ trắng",
+      "onBlack": "Độ tương phản với chữ đen",
+      "contrastHint": "W và B là tỷ lệ tương phản với chữ trắng và chữ đen. Từ 4.5 trở lên đạt WCAG AA cho văn bản thông thường.",
+      "clipped": "Một số sắc độ quá rực so với màn hình (sRGB), nên độ bão hòa của chúng đã được giảm xuống cho phù hợp.",
+      "preview": "Xem trước",
+      "sampleButton": "Bắt đầu",
+      "sampleSecondary": "Tìm hiểu thêm",
+      "sampleBadge": "Mới",
+      "sampleAlertTitle": "Lưu ý.",
+      "sampleAlert": "Các thay đổi của bạn đã được lưu.",
+      "sampleDark": "Khu vực nền tối có một",
+      "sampleLink": "liên kết"
+    }
+  },
+  "color-mixer": {
+    "name": "Trộn màu",
+    "desc": "Pha trộn hai hoặc nhiều màu theo bất kỳ tỷ lệ nào trong OKLab, OKLCH hoặc sRGB, xem các bước trung gian và sao chép HEX, RGB, OKLCH hoặc CSS color-mix().",
+    "t": {
+      "space": "Trộn trong",
+      "spaceHint": "OKLab cho màu pha trộn tự nhiên nhất. sRGB giống các công cụ thiết kế cũ và có thể trông xỉn ở giữa.",
+      "colorN": "Màu {n}",
+      "eyedropper": "Chọn màu từ màn hình",
+      "amount": "Lượng",
+      "amountOf": "Lượng của màu {n}",
+      "removeN": "Xóa màu {n}",
+      "add": "Thêm màu",
+      "equal": "Chia đều",
+      "result": "Màu sau khi trộn",
+      "cssHint": "Dòng CSS cho ra cùng một màu trên các trình duyệt hiện đại với color-mix().",
+      "allZero": "Hãy đặt lượng lớn hơn không cho ít nhất một màu.",
+      "stepsTitle": "Các bước trung gian",
+      "stepsHint": "Một dải chuyển đều qua các màu của bạn theo thứ tự. Nhấp vào một bước để sao chép.",
+      "steps": "Số bước",
+      "copyAll": "Sao chép tất cả",
+      "copyGradient": "Sao chép CSS gradient",
+      "copyHex": "Sao chép {hex}"
+    }
+  }
+}

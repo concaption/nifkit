@@ -29,8 +29,22 @@
       "enterManual": "Gib einen Betrag und deinen Kurs ein.",
       "enterAmount": "Gib einen Betrag zum Umrechnen ein.",
       "needRates": "Lade die heutigen Kurse oder verwende einen eigenen Kurs zum Umrechnen.",
-      "from": "Von"
-    }
+      "from": "Von",
+      "popular": "Beliebte Paare",
+      "missingNote": "Fehlt dir noch eine Währung? Aktiviere „Eigenen Kurs verwenden“, um eine beliebige Währung zu wählen und den Kurs deiner Bank einzugeben.",
+      "loading": "Aktuelle Kurse werden geladen...",
+      "srcLine": "{s}: Kurse vom {d}",
+      "srcFx": "currency-api",
+      "source": "Quelle",
+      "fetchPartial": "Eine der beiden Kursquellen hat nicht geantwortet, daher fehlen möglicherweise einige Währungen. Klicke auf „Kurse aktualisieren“, um es erneut zu versuchen.",
+      "noPair": "Kein veröffentlichter Kurs für {a} zu {b}. Aktiviere „Eigenen Kurs verwenden“, um den Kurs deiner Bank einzugeben."
+    },
+    "howto": [
+      "Gib den Betrag ein und wähle die Währung, die du hast, und die, die du haben möchtest.",
+      "Die aktuellen Kurse werden automatisch geladen: EZB-Referenzkurse, wo die EZB das Währungspaar anbietet, und die offene currency-api für den Rest (PKR, AED, NGN und mehr). Oder gib deinen eigenen Kurs von deiner Bank ein.",
+      "Sieh dir den umgerechneten Betrag, den Kurs in beide Richtungen, die Quelle und das Datum des Kurses sowie Schnellumrechnungen für gängige Beträge an.",
+      "Sieh unten denselben Betrag in jeder Währung. Ohne Verbindung gibst du einfach deinen eigenen Kurs ein, und es wird trotzdem umgerechnet."
+    ]
   },
   "retirement-calculator": {
     "name": "Rentenrechner",

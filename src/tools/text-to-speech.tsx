@@ -1,11 +1,14 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FileText, Pause, Play, Square } from "@/components/icons";
+import { Download, FileText, Pause, Play, Square } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { Textarea } from "@/components/ui/Textarea";
-import { ErrorText, Panel, Segmented, fmt, type ToolProps, useRecordFiles } from "./kit";
+import { ChipGroup, ErrorText, MoreOptions, Panel, Segmented, download, fmt, type ToolProps, useRecordFiles, useUrlState } from "./kit";
+import { Input } from "@/components/ui/Input";
+import { ELEVEN_DEFAULT_VOICES, OPENAI_VOICES, TTS_MODELS, costOf, listElevenVoices, synthesize, type TtsProvider, type Voice } from "./_tk-byok/tts";
+import { byokErrorText, KeyGate, useKeyReady } from "./_tk-byok/ui";
 import { concat, type Pcm } from "./_media/audio";
 import { AudioResult, ProgressBar } from "./_media/ui";
 import { chunks, wordEnd } from "./_media-2/text";
@@ -48,7 +51,7 @@ function langName(code: string, ui: string) {
 
 export default function TextToSpeech({ t, c }: ToolProps) {
   const ui = (typeof document !== "undefined" && intlLocale(document.documentElement.lang)) || "en";
-  const [mode, setMode] = useState<"browser" | "neural">("browser");
+  const [mode, setMode] = useState<"browser" | "neural" | "cloud">("browser");
   const [text, setText] = useState("");
   const fileIn = useRef<HTMLInputElement>(null);
   const record = useRecordFiles({ accept: ".txt,.md,text/plain", restore: (fs) => void fs[0].text().then(setText) });
@@ -202,6 +205,58 @@ export default function TextToSpeech({ t, c }: ToolProps) {
     setPhase(null);
   }
 
+  /* ---------- cloud voices with the user's own key (OpenAI, ElevenLabs; key vault) ---------- */
+  const [cp, setCp] = useState<TtsProvider>("openai");
+  const [cModel, setCModel] = useState("gpt-4o-mini-tts");
+  const [cVoice, setCVoice] = useState("coral");
+  const [cSpeed, setCSpeed] = useState(1);
+  const [cInstr, setCInstr] = useState("");
+  const [stab, setStab] = useState(0.5);
+  const [sim, setSim] = useState(0.75);
+  const [elVoices, setElVoices] = useState<Voice[]>(ELEVEN_DEFAULT_VOICES);
+  const [cBusy, setCBusy] = useState<[number, number] | null>(null);
+  const [cOut, setCOut] = useState<{ url: string; blob: Blob } | null>(null);
+  const [cErr, setCErr] = useState<string | null>(null);
+  const cAbort = useRef<AbortController | null>(null);
+  const cKey = useKeyReady(cp);
+  useUrlState({
+    engine: { value: mode, set: (v) => (v === "browser" || v === "neural" || v === "cloud") && setMode(v), default: "browser" },
+    cloud: { value: cp, set: (v) => (v === "openai" || v === "elevenlabs") && setCp(v), default: "openai" },
+  });
+  useEffect(() => {
+    if (TTS_MODELS.find((m) => m.id === cModel)?.provider === cp) return;
+    setCModel(cp === "openai" ? "gpt-4o-mini-tts" : "eleven_multilingual_v2");
+    setCVoice(cp === "openai" ? "coral" : ELEVEN_DEFAULT_VOICES[0].id);
+  }, [cp, cModel]);
+  useEffect(() => {
+    if (cp !== "elevenlabs" || !cKey.ready || mode !== "cloud") return;
+    const ac = new AbortController();
+    listElevenVoices(ac.signal)
+      .then((v) => v.length && setElVoices(v))
+      .catch(() => {});
+    return () => ac.abort();
+  }, [cp, cKey.ready, mode]);
+  useEffect(() => () => void (cOut && URL.revokeObjectURL(cOut.url)), [cOut]);
+  const cm = TTS_MODELS.find((m) => m.id === cModel) ?? TTS_MODELS[0];
+  const cost = costOf(cModel, text.length);
+  async function cloudGenerate() {
+    if (!text.trim() || cBusy || !cKey.ready) return;
+    setCErr(null);
+    setCOut(null);
+    setCBusy([0, 0]);
+    const ac = new AbortController();
+    cAbort.current = ac;
+    try {
+      const blob = await synthesize({ provider: cp, model: cModel, voice: cVoice, text, speed: cSpeed, instructions: cInstr, stability: cp === "elevenlabs" ? stab : undefined, similarity: cp === "elevenlabs" ? sim : undefined, signal: ac.signal, onPart: (d, n) => setCBusy([d, n]) });
+      setCOut({ url: URL.createObjectURL(blob), blob });
+    } catch (e) {
+      setCErr(byokErrorText(e, c, cp, { quota: fmt(t.cloudQuota, { name: cp === "openai" ? "OpenAI" : "ElevenLabs" }) }));
+    } finally {
+      setCBusy(null);
+      cAbort.current = null;
+    }
+  }
+
   const busy = phase != null;
   const chars = text.length;
 
@@ -217,6 +272,7 @@ export default function TextToSpeech({ t, c }: ToolProps) {
         options={[
           { value: "browser", label: t.engineBrowser },
           { value: "neural", label: t.engineNeural },
+          { value: "cloud", label: t.engineCloud },
         ]}
       />
 
@@ -334,6 +390,56 @@ export default function TextToSpeech({ t, c }: ToolProps) {
             )}
           </div>
           <p className="text-xs text-text-tertiary">{t.browserNote}</p>
+        </Panel>
+      ) : mode === "cloud" ? (
+        <Panel className="space-y-4">
+          <ChipGroup label={t.cloudProvider} showLabel="inline" value={cp} onChange={setCp} options={[{ value: "openai" as const, label: "OpenAI" }, { value: "elevenlabs" as const, label: "ElevenLabs" }]} />
+          <KeyGate c={c} providers={[cp]} value={cp} />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Select label={t.cloudModel} value={cModel} onChange={setCModel} searchable={false} options={TTS_MODELS.filter((m) => m.provider === cp).map((m) => ({ value: m.id, label: m.label, description: m.unit === "usd" ? fmt(t.cloudPriceUsd, { p: `$${(m.per1k * 1000).toFixed(0)}` }) : fmt(t.cloudPriceCredits, { p: m.per1k / 1000 }) }))} />
+            <Select
+              label={t.voice}
+              value={cVoice}
+              onChange={setCVoice}
+              searchable={cp === "elevenlabs"}
+              options={cp === "openai" ? OPENAI_VOICES.map((v) => ({ value: v, label: v[0].toUpperCase() + v.slice(1) })) : elVoices.map((v) => ({ value: v.id, label: v.name, description: v.desc }))}
+            />
+          </div>
+          <Slider label={t.rate} value={cSpeed} onChange={setCSpeed} min={cp === "openai" ? 0.25 : 0.7} max={cp === "openai" ? 4 : 1.2} step={0.05} showValue formatValue={(v) => `${v.toFixed(2)}x`} thumbLabel={t.rate} />
+          {cm.instructions && <Input label={t.cloudInstr} dir="auto" value={cInstr} onChange={(e) => setCInstr(e.target.value)} placeholder={t.cloudInstrPh} />}
+          {cp === "elevenlabs" && (
+            <MoreOptions c={c}>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Slider label={t.cloudStability} value={stab} onChange={setStab} min={0} max={1} step={0.05} showValue formatValue={(v) => v.toFixed(2)} thumbLabel={t.cloudStability} />
+                <Slider label={t.cloudSimilarity} value={sim} onChange={setSim} min={0} max={1} step={0.05} showValue formatValue={(v) => v.toFixed(2)} thumbLabel={t.cloudSimilarity} />
+              </div>
+            </MoreOptions>
+          )}
+          <div className="flex flex-wrap items-center gap-3">
+            {cBusy ? (
+              <Button variant="secondary" className="gap-1.5" onClick={() => cAbort.current?.abort()}>
+                <Square size={15} aria-hidden="true" />
+                {c.cancel ?? t.cancel}
+              </Button>
+            ) : (
+              <Button variant="primary" disabled={!text.trim() || !cKey.ready} onClick={cloudGenerate}>
+                {t.generate}
+              </Button>
+            )}
+            <span className="text-xs text-text-tertiary">{cost.unit === "usd" ? fmt(t.cloudCostUsd, { cost: `$${cost.value < 0.01 ? cost.value.toFixed(4) : cost.value.toFixed(2)}` }) : fmt(t.cloudCostCredits, { n: Math.ceil(cost.value).toLocaleString(ui) })}</span>
+          </div>
+          {cBusy && cBusy[1] > 0 && <ProgressBar value={cBusy[0] / cBusy[1]} label={fmt(t.generating, { i: cBusy[0], n: cBusy[1] })} />}
+          <ErrorText msg={cErr} />
+          {cOut && (
+            <div className="space-y-2 subpanel">
+              <audio controls src={cOut.url} className="w-full" />
+              <Button size="sm" variant="secondary" className="gap-1.5" onClick={() => download(cOut.blob, "speech.mp3", "audio/mpeg")}>
+                <Download size={14} aria-hidden="true" />
+                {fmt(t.cloudDownload, { size: `${(cOut.blob.size / 1048576).toFixed(1)} MB` })}
+              </Button>
+            </div>
+          )}
+          <p className="text-xs text-text-tertiary">{t.cloudNote}</p>
         </Panel>
       ) : (
         <Panel className="space-y-4">

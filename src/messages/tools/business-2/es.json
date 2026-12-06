@@ -99,7 +99,13 @@
       "exProjectDesc": "Aplicación de presupuestos de código abierto con 2000 estrellas en GitHub.\nSincronización offline-first basada en CRDTs.",
       "exCert": "AWS Certified Solutions Architect",
       "exLanguages": "Inglés (nativo), español (profesional)"
-    }
+    },
+    "howto": [
+      "Completa tus datos de contacto, el resumen, la experiencia, la formación y las habilidades. El borrador se guarda en este navegador mientras escribes.",
+      "Elige una de las cinco plantillas, un color de acento, una fuente y el tamaño del papel.",
+      "Muestra, oculta o reordena las secciones y revisa la vista previa en vivo.",
+      "Descarga un PDF, imprímelo o guarda una copia en JSON para editarla más tarde."
+    ]
   },
   "cover-letter-generator": {
     "name": "Generador de cartas de presentación",

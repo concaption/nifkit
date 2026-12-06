@@ -504,6 +504,12 @@
   "internet-speed-test": {
     "name": "Internet Speed Test",
     "desc": "Measure your download and upload speed, ping and jitter in the browser, and see your public IP and the test server.",
+    "howto": [
+      "Close downloads and video streams on this device so they do not slow the result.",
+      "Press Start test. Ping, download and upload are measured one after another.",
+      "Read your download and upload speed, ping, jitter and ping under load, with a note on what the speed is good for.",
+      "Press Test again to compare. Your last 10 results are listed below and kept only in this browser."
+    ],
     "t": {
       "ready": "Ready",
       "ping": "Ping",
@@ -529,7 +535,13 @@
       "network": "Network",
       "data": "Data used",
       "netErr": "The test could not reach the server ({e}). An ad blocker or a strict network can block it.",
-      "service": "Runs against Cloudflare's public speed test servers (speed.cloudflare.com), which see your IP address like any website. A full test moves about 100 to 300 MB on a fast line, so avoid it on a metered connection. Results vary with Wi-Fi, other devices and browser load."
+      "service": "Runs against Cloudflare's public speed test servers (speed.cloudflare.com), which see your IP address like any website. A full test moves about 100 to 300 MB on a fast line, so avoid it on a metered connection. Results vary with Wi-Fi, other devices and browser load.",
+      "loaded": "Ping under load",
+      "loadedHint": "Ping while the line is busy. Much higher than the idle ping means lag in calls and games.",
+      "history": "Your recent tests",
+      "clearHistory": "Clear",
+      "when": "When",
+      "historyNote": "The last 10 results are saved in this browser only."
     }
   },
   "webrtc-leak-test": {

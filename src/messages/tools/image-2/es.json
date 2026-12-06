@@ -556,8 +556,20 @@
       "make": "Crear GIF",
       "frames": "{n} fotogramas",
       "result": "GIF animado resultante",
-      "sample": "Probar con imágenes de ejemplo"
-    }
+      "sample": "Probar con imágenes de ejemplo",
+      "pChat": "Reacción para chat",
+      "pChatHint": "320 px con menos colores, lo bastante pequeño para publicarlo en cualquier chat.",
+      "pSlideshow": "Presentación",
+      "pSlideshowHint": "640 px, 1,5 segundos por imagen, a todo color.",
+      "pBoomerang": "Bumerán",
+      "pBoomerangHint": "Fotogramas rápidos que se reproducen hacia delante y luego hacia atrás."
+    },
+    "howto": [
+      "Suelta dos o más imágenes en el recuadro, o pulsa Probar imágenes de ejemplo. Usa las flechas para ordenarlas.",
+      "Define el ancho, el ajuste, el fondo y el retraso entre fotogramas.",
+      "Elige cuántas veces se repite, el número de colores y si se reproduce de ida y vuelta.",
+      "Pulsa Crear GIF, revisa la vista previa y descárgalo."
+    ]
   },
   "image-to-ico": {
     "name": "Imagen a ICO",
@@ -597,8 +609,30 @@
       "backgroundColor": "Fondo nuevo",
       "pickHint": "Haz clic en la imagen para elegir el color de fondo. Con Que toque los bordes se conservan los colores coincidentes dentro de tu sujeto.",
       "sample": "Probar con una imagen de ejemplo",
-      "compare": "Mantén para comparar"
-    }
+      "compare": "Mantén para comparar",
+      "resetAreas": "Deshacer clics de áreas",
+      "photoHint": "¿Una foto con un fondo complejo?",
+      "photoLink": "O desenfócalo con Desenfoque de fondo en retratos",
+      "method": "Método",
+      "modeColor": "Color liso (al instante)",
+      "modeAi": "IA (cualquier foto)",
+      "useAi": "Usar modo IA",
+      "aiDownloadRun": "Descargar modelo ({mb} MB) y quitar el fondo",
+      "aiRun": "Quitar el fondo con IA",
+      "aiNoteGpu": "Usa BiRefNet-lite (licencia MIT) en tu tarjeta gráfica. El modelo se descarga una sola vez, unos {mb} MB, y luego se queda en la caché de tu navegador. Tu foto nunca se sube a ningún servidor.",
+      "aiNoteCpu": "Usa BiRefNet-lite (licencia MIT) en tu procesador, ya que este navegador no tiene WebGPU compatible. El modelo se descarga una sola vez, unos {mb} MB, y luego se queda en la caché de tu navegador. Una foto puede tardar de 20 a 60 segundos. Tu foto nunca se sube a ningún servidor.",
+      "aiDownloading": "Descargando el modelo (unos {mb} MB)… {p}%",
+      "aiWorking": "Buscando el sujeto…",
+      "aiDone": "Listo. Descarga un PNG transparente o activa un nuevo color de fondo.",
+      "aiFailed": "El modelo de IA no pudo ejecutarse en este navegador (puede que se haya quedado sin memoria). Prueba con una imagen más pequeña o usa Color liso.",
+      "aiTryCpu": "Probar en el procesador ({mb} MB)"
+    },
+    "howto": [
+      "Suelta una imagen en el recuadro, o pulsa Probar una imagen de ejemplo.",
+      "Para un fondo liso o blanco, deja Color liso y haz clic en el fondo para elegir el color que quieres quitar; después ajusta la tolerancia.",
+      "Para una foto con un fondo complejo, elige IA (cualquier foto). El modelo se descarga una sola vez, te muestra antes su tamaño y se ejecuta en tu dispositivo.",
+      "Si quieres, rellena el fondo con un color nuevo y luego descarga un PNG transparente o copia el resultado."
+    ]
   },
   "remove-white-background": {
     "name": "Quitar fondo blanco",
@@ -673,7 +707,13 @@
       "outlineColor": "Color del contorno",
       "uppercase": "Mayúsculas",
       "sample": "Probar con una imagen de ejemplo"
-    }
+    },
+    "howto": [
+      "Suelta una imagen en el recuadro, o pulsa Probar una imagen de ejemplo.",
+      "Escribe el texto superior y el texto inferior.",
+      "Ajusta la fuente, el tamaño del texto, los colores, el contorno y el margen hasta que quede bien.",
+      "Descarga el meme o copia la imagen para pegarla en un chat."
+    ]
   },
   "add-caption": {
     "name": "Añadir pie de foto a una imagen",

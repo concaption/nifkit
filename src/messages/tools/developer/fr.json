@@ -759,7 +759,8 @@
       "supported": "Fonctionnalités prises en charge",
       "yes": "Oui",
       "no": "Non",
-      "note": "Ces informations sont lues localement et ne sont jamais envoyées. Certaines valeurs sont arrondies ou masquées par le navigateur pour protéger la vie privée."
+      "note": "Ces informations sont lues localement et ne sont jamais envoyées. Certaines valeurs sont arrondies ou masquées par le navigateur pour protéger la vie privée.",
+      "roundedNote": "Certaines valeurs sont arrondies ou masquées par le navigateur pour protéger la confidentialité."
     }
   },
   "keyboard-tester": {

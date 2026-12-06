@@ -140,7 +140,7 @@ export default function QadaPrayerCalculator({ t }: ToolProps) {
         <Note icon={<Info size={15} />}>{t.note}</Note>
         <Note icon={<Scale size={15} />}>{t.scholarNote}</Note>
       </div>
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.prayersGroup}>
           <Toggle label={t.witrToggle} hint={t.witrHint} v={s.witr} set={(v) => set({ witr: v })} />
         </Group>

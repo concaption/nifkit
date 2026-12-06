@@ -2,9 +2,12 @@
 // Wallpaper state for the Start page: loads the library (code-split) only while the mode shows a wallpaper,
 // runs the rotation (every new tab / hour / day), Alt+Shift+W for the next one, and works out whether text over
 // it should be light. Rotation "every new tab" pre-picks the next tab's wallpaper so its first paint is cached.
+// Also: dynamic wallpapers (time of day, theme pairs, moon, season) re-resolve every minute; the opt-in festive
+// switch shows today's festival art on festival dates; photo sources fetch only once picked; live renderers and
+// the colour controls go on a small extras layer above the background (src/lib/start-wallpapers/live/layer.ts).
 import { useCallback, useEffect, useRef, useState } from "react";
 import { updateMode, type Mode } from "@/lib/focus/modes";
-import { getWp, setLastWp, setNextWp, slotKey, useWpFavs, WP_DEFAULT } from "@/lib/start-wp";
+import { adjOf, getWp, isNeutral, setLastWp, setNextWp, setPhotoPick, slotKey, useWpFavs, useWpStore, WP_DEFAULT, type PhotoPick } from "@/lib/start-wp";
 
 type Lib = typeof import("@/lib/start-wallpapers");
 let libPromise: Promise<Lib> | null = null;
@@ -13,6 +16,8 @@ export const loadWallpapers = () => (libPromise ??= import("@/lib/start-wallpape
 
 /** Over a light wallpaper with the dim at or above this, text switches to the light treatment. */
 const DIM_DARK = 45;
+/** Below this brightness (colour controls), a light wallpaper counts as dark. */
+const BRIGHT_DARK = 62;
 
 export type WallState = {
   /** What the fixed layer paints, or null while the library loads. */
@@ -20,19 +25,107 @@ export type WallState = {
   /** Text over the page should be light (dark wallpaper, or a light one dimmed enough). */
   textLight: boolean;
   next: () => void;
+  /** Credit for a photo wallpaper (title, author, licence with links), shown on the page and in the picker. */
+  credit?: PhotoPick;
 };
 
 function inPool(lib: Lib, id: string, pool: string, favs: string[]) {
   const ids = lib.poolIds(pool, favs);
   return ids === "gen" ? id.startsWith("gen:") : ids.includes(id);
 }
+/** The site theme (stored choice or the system's); night mode always counts as dark. */
+function siteTheme(night: boolean): "light" | "dark" {
+  if (night) return "dark";
+  try {
+    const t = localStorage.getItem("theme");
+    if (t === "dark" || t === "light") return t;
+  } catch {}
+  return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+const PHOTO_IDS = ["photo-wikimedia", "photo-unsplash", "photo-pexels", "my-photos"] as const;
+type PhotoId = (typeof PHOTO_IDS)[number];
+const isPhoto = (id: string): id is PhotoId => (PHOTO_IDS as readonly string[]).includes(id);
+
+/**
+ * Get a photo source's current picture: today's pick (cached in the store and IndexedDB) or a fresh fetch. Returns
+ * the display URL (a blob URL when cached offline) and the credit. Throws when the source cannot answer.
+ */
+async function photoFor(id: PhotoId, slot: string): Promise<{ url: string; pick?: PhotoPick; revoke?: () => void }> {
+  const P = await import("@/lib/start-wallpapers/photos");
+  if (id === "my-photos") {
+    const ids = await P.myPhotoIds();
+    const pid = P.myPhotoFor(ids, slot);
+    const b = pid ? await P.loadMyPhoto(pid) : undefined;
+    if (!b) throw new Error("no photos");
+    const url = URL.createObjectURL(b);
+    return { url, revoke: () => URL.revokeObjectURL(url) };
+  }
+  const st = getWp();
+  let pick = st.photos?.[id];
+  if (!pick || pick.day !== P.today()) {
+    if (id === "photo-wikimedia") pick = await P.wikimediaToday();
+    else {
+      const p = await P.stockToday(id === "photo-unsplash" ? "unsplash" : "pexels", st.photoQuery ?? "");
+      const { track, ...rest } = p;
+      pick = rest;
+      if (id === "photo-unsplash") void P.trackUnsplash(track).then(() => setPhotoPick(id, { ...rest, tracked: true }));
+    }
+    setPhotoPick(id, pick);
+  }
+  if (id === "photo-wikimedia") {
+    const blob = await P.cachedPhoto(id, pick.url);
+    if (blob) {
+      const url = URL.createObjectURL(blob);
+      return { url, pick, revoke: () => URL.revokeObjectURL(url) };
+    }
+    void P.cachePhoto(id, pick.url);
+  }
+  return { url: pick.url, pick };
+}
+
+/** A small credit line for photo wallpapers, fixed at the bottom start corner (links to the source and licence). */
+function useCredit(credit: PhotoPick | undefined, light: boolean) {
+  useEffect(() => {
+    if (!credit) return;
+    const el = document.createElement("p");
+    el.dataset.wpCredit = "";
+    el.dir = "auto";
+    el.className = "start-chrome";
+    el.style.cssText = `position:fixed;bottom:8px;inset-inline-start:12px;z-index:5;max-width:min(560px,70vw);margin:0;font-size:11.5px;line-height:1.4;padding:3px 8px;border-radius:8px;background:${light ? "rgb(0 0 0 / 0.32)" : "rgb(255 255 255 / 0.6)"};color:${light ? "#fff" : "#222"};backdrop-filter:blur(6px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis`;
+    const link = (text: string, href?: string) => {
+      if (!href) return document.createTextNode(text);
+      const a = document.createElement("a");
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = text;
+      a.style.cssText = "color:inherit;text-decoration:underline;text-underline-offset:2px";
+      return a;
+    };
+    const parts: Node[] = [];
+    if (credit.title) parts.push(link(credit.title, credit.page));
+    if (credit.author) parts.push(link(credit.author, credit.authorUrl));
+    if (credit.licence) parts.push(link(credit.licence, credit.licenceUrl));
+    if (credit.site) parts.push(link(credit.site, credit.siteUrl));
+    parts.forEach((n, k) => {
+      if (k) el.append(document.createTextNode(" · "));
+      el.append(n);
+    });
+    document.body.appendChild(el);
+    return () => el.remove();
+  }, [credit, light]);
+}
 
 export function useWallpaper(mode: Mode): WallState {
   const on = mode.bg === "wallpaper";
   const favs = useWpFavs();
+  const store = useWpStore();
   const [lib, setLib] = useState<Lib | null>(null);
   const [upcoming, setUpcoming] = useState<string | null>(null);
+  const [tick, setTick] = useState(0);
+  const [photo, setPhoto] = useState<{ id: string; url: string; pick?: PhotoPick } | null>(null);
   const rotated = useRef("");
+  const extras = useRef<{ update: (x: import("@/lib/start-wallpapers/live/layer").Extras) => void; destroy: () => void } | null>(null);
 
   useEffect(() => {
     if (!on || lib) return;
@@ -98,11 +191,63 @@ export function useWallpaper(mode: Mode): WallState {
     return () => window.removeEventListener("keydown", onKey);
   }, [on, next]);
 
-  const wp = on && lib ? (lib.byId(mode.wallpaper) ?? lib.byId(WP_DEFAULT)!) : null;
+  // Which wallpaper shows: on festival dates with the festive switch on, today's festive art wins.
+  let shownId = mode.wallpaper;
+  if (lib && on && store.seasonal) {
+    const f = lib.festivalToday();
+    if (!["harvest", "winter", "spring", "summer", "autumn"].includes(f.festival) && !lib.byId(mode.wallpaper)?.live) shownId = f.wp;
+  }
+  const photoId = on && isPhoto(shownId) ? shownId : null;
+  const photoSlot = mode.wpRotate === "hour" || mode.wpRotate === "day" ? slotKey(mode.wpRotate) : mode.wpRotate === "tab" ? `tab${rotated.current}${mode.wallpaper}` : slotKey("day");
+
+  // Context for dynamic wallpapers: theme, sun times (opt-in location), photos; refreshed every minute.
+  const theme = typeof window === "undefined" ? "light" : siteTheme(mode.night);
+  if (lib) {
+    const loc = store.loc;
+    lib.setWpContext({ now: undefined, theme, lat: loc?.lat, sun: loc ? lib.sunTimesAt(loc.lat, loc.lon) : undefined, photos: photo ? { [photo.id]: photo.url } : {} });
+  }
+  const dynamicShown = !!lib?.byId(shownId)?.dynamic;
+  useEffect(() => {
+    if (!on || !dynamicShown) return;
+    const t = window.setInterval(() => setTick((n) => n + 1), 60_000);
+    const onTheme = () => setTick((n) => n + 1);
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    mq.addEventListener?.("change", onTheme);
+    window.addEventListener("storage", onTheme);
+    return () => {
+      clearInterval(t);
+      mq.removeEventListener?.("change", onTheme);
+      window.removeEventListener("storage", onTheme);
+    };
+  }, [on, dynamicShown]);
+
+  // Photo sources: fetched only while one is the wallpaper.
+  useEffect(() => {
+    if (!photoId) {
+      setPhoto(null);
+      return;
+    }
+    let live = true;
+    let revoke: (() => void) | undefined;
+    photoFor(photoId, photoSlot)
+      .then((r) => {
+        revoke = r.revoke;
+        if (live) setPhoto({ id: photoId, url: r.url, pick: r.pick });
+        else revoke?.();
+      })
+      .catch(() => live && setPhoto(null));
+    return () => {
+      live = false;
+      revoke?.();
+    };
+  }, [photoId, photoSlot]);
+
+  const wp = on && lib ? (lib.byId(shownId) ?? lib.byId(WP_DEFAULT)!) : null;
   const paintWp = wp && mode.wpRotate === "tab" && upcoming ? (lib!.byId(upcoming) ?? wp) : wp;
+  const adj = adjOf(store, mode.id);
   // Before the library arrives, guess from what was shown last so the text does not flip.
   let dark = false;
-  if (wp) dark = wp.dark;
+  if (wp) dark = wp.dark || (!isNeutral(adj) && adj.bright <= BRIGHT_DARK);
   else if (on) {
     const st = getWp();
     dark = st.last?.id === mode.wallpaper ? st.last.d : mode.wpRotate === "tab" && st.next?.m === mode.id ? st.next.d : false;
@@ -114,8 +259,8 @@ export function useWallpaper(mode: Mode): WallState {
   const forceLight = on && !textLight && !mode.night;
 
   useEffect(() => {
-    if (wp) setLastWp(wp.id, wp.dark);
-  }, [wp]);
+    if (wp) setLastWp(wp.id, dark);
+  }, [wp, dark]);
   useEffect(() => {
     if (!forceLight) return;
     const html = document.documentElement;
@@ -126,9 +271,54 @@ export function useWallpaper(mode: Mode): WallState {
     };
   }, [forceLight]);
 
+  // Extras layer: live renderer and colour controls (mounted only when needed).
+  const liveId = wp?.live;
+  const needExtras = on && !!wp && (!!liveId || !isNeutral(adj));
+  const adjKey = JSON.stringify(adj);
+  useEffect(() => {
+    if (!needExtras) {
+      extras.current?.destroy();
+      extras.current = null;
+      return;
+    }
+    let live = true;
+    import("@/lib/start-wallpapers/live/layer").then((m) => {
+      if (!live) return;
+      extras.current ??= m.mountExtras();
+      extras.current.update({ live: liveId, adj: isNeutral(adj) ? undefined : adj, overlay });
+    });
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [needExtras, liveId, adjKey, overlay]);
+  useEffect(
+    () => () => {
+      extras.current?.destroy();
+      extras.current = null;
+    },
+    [],
+  );
+
+  const credit = photo && photo.id === wp?.id ? photo.pick : undefined;
+  useCredit(on ? credit : undefined, textLight);
+
+  void tick;
+  // The next tab's first paint cannot use a blob URL (it dies with this page): cache the photo's https URL instead,
+  // or for own photos just the source's still colour.
+  let paint = paintWp ? paintWp.bg() : "";
+  if (paintWp && photo && paintWp.id === photo.id && photo.url.startsWith("blob:")) {
+    if (photo.pick) paint = paint.replace(photo.url, photo.pick.url);
+    else {
+      lib!.setWpContext({ photos: {} });
+      paint = paintWp.bg();
+      lib!.setWpContext({ photos: { [photo.id]: photo.url } });
+    }
+  }
   return {
-    view: wp ? { id: wp.id, css: wp.bg(), paint: paintWp!.bg(), overlay } : null,
+    view: wp ? { id: wp.id, css: wp.bg(), paint, overlay } : null,
     textLight,
     next,
+    credit,
   };
 }

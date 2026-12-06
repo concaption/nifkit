@@ -1,1 +1,30 @@
-{}
+{
+  "pdf-flip": {
+    "name": "Retourner les pages d'un PDF",
+    "desc": "Inversez les pages d'un PDF à l'horizontale ou à la verticale, sur toutes les pages ou seulement celles de votre choix, tout en gardant un texte et des vecteurs nets.",
+    "t": {
+      "direction": "Direction",
+      "horizontal": "Miroir de gauche à droite",
+      "horizontalHint": "Comme un reflet dans un miroir. Idéal pour les transferts au fer à repasser et les impressions rétroéclairées.",
+      "vertical": "Retourner à l'envers",
+      "verticalHint": "Le haut et le bas sont inversés, et la page apparaît en miroir.",
+      "both": "Les deux",
+      "bothHint": "Inverse dans les deux sens. Équivaut à une rotation de 180 degrés.",
+      "pagesLabel": "Pages",
+      "allPages": "Toutes les pages",
+      "badRange": "Vérifiez les numéros de page. Utilisez des numéros comme 1-3, 5, 8-.",
+      "preview": "Aperçu",
+      "previewOf": "Aperçu de la page {n}",
+      "willFlip": "{n} pages sur {total} seront retournées",
+      "save": "Enregistrer le PDF",
+      "note": "Le contenu de la page est inversé sous forme de vecteurs : le texte reste sélectionnable et net. Les liens suivent le contenu. Les champs de formulaire et les commentaires gardent un texte lisible.",
+      "failed": "Une erreur s'est produite lors du traitement de ce PDF.",
+      "badPdf": "Impossible d'ouvrir ce PDF. Il est peut-être endommagé ou n'est pas un PDF.",
+      "pageCount": "{n} pages",
+      "needPassword": "Ce PDF est protégé par un mot de passe. Saisissez-le pour l'ouvrir.",
+      "password": "Mot de passe",
+      "wrongPassword": "Ce mot de passe n'est pas correct.",
+      "unlock": "Déverrouiller"
+    }
+  }
+}

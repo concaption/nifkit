@@ -1,4 +1,5 @@
 import Analytics from "@/components/Analytics";
+import KeyPageBoundary from "@/components/KeyPageBoundary";
 import "../globals.css";
 import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -48,6 +49,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <div className="zen-main mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">{children}</div>
         <SiteFooter locale={locale} m={m} />
         <MailHandler />
+        <KeyPageBoundary />
         <Analytics locale={locale} />
         </PickerUiProvider>
         </UiProvider>

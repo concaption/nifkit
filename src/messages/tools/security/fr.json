@@ -20,8 +20,24 @@
       "fair": "Moyen",
       "strong": "Fort",
       "veryStrong": "Très fort",
-      "bits": "bits d'entropie"
-    }
+      "bits": "bits d'entropie",
+      "pStrong": "Fort",
+      "pStrongHint": "20 caractères avec tous les types de caractères, pour la plupart des comptes.",
+      "pEasy": "Facile à saisir",
+      "pEasyHint": "16 lettres et chiffres, sans caractères ambigus, pour saisir sur un téléphone.",
+      "pWifi": "Clé Wi-Fi",
+      "pWifiHint": "20 lettres et chiffres sans caractères ambigus, faciles à saisir sur une TV ou une imprimante.",
+      "pPin": "Code PIN",
+      "pPinHint": "6 chiffres aléatoires pour un écran de verrouillage ou une carte.",
+      "pMax": "Maximum",
+      "pMaxHint": "64 caractères pour un coffre-fort de gestionnaire de mots de passe ou un secret d'API."
+    },
+    "howto": [
+      "Réglez la longueur et choisissez les types de caractères : majuscules, minuscules, chiffres et symboles.",
+      "Activez Éviter les caractères ambigus ou indiquez les caractères à exclure si un site en refuse certains.",
+      "Consultez le mot de passe et sa robustesse. Cliquez sur Générer un autre pour en obtenir un nouveau.",
+      "Définissez Combien pour créer une liste d'un coup, puis copiez-les ou téléchargez-les."
+    ]
   },
   "passphrase-generator": {
     "name": "Générateur de phrase de passe",
@@ -320,7 +336,8 @@
       "unsupported": "Non pris en charge par ce navigateur",
       "summary": "{n} fichiers · {size} de métadonnées supprimées",
       "note": "Les JPEG, PNG et WebP sont nettoyés en supprimant les blocs de métadonnées : les pixels restent intacts. Les HEIC, AVIF et TIFF ne peuvent pas être modifiés sur place dans un navigateur ; ils sont réencodés en JPEG, ce qui ne fonctionne que si votre navigateur sait ouvrir le format (HEIC : Safari).",
-      "trySample": "Essayer avec un fichier d'exemple"
+      "trySample": "Essayer avec un fichier d'exemple",
+      "summaryOne": "1 fichier · {size} de métadonnées supprimées"
     }
   }
 }

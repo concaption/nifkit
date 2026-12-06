@@ -19,7 +19,17 @@
       "before": "Original",
       "after": "Compressed",
       "qualityUsed": "quality {q}%",
-      "fitCount": "{n} of {total} images fit the target"
+      "fitCount": "{n} of {total} images fit the target",
+      "pSignature": "Signature",
+      "pSignatureHint": "Under 20 KB JPG, the usual cap for signature scans on exam and job forms.",
+      "pPassport": "Passport or visa photo",
+      "pPassportHint": "Under 50 KB JPG for government photo portals. Check the exact limit on the form.",
+      "pForm": "Application form",
+      "pFormHint": "Under 100 KB JPG, a common cap on job, exam and school portals.",
+      "pWebsite": "Website",
+      "pWebsiteHint": "Under 200 KB WebP, quick to load on any page.",
+      "pEmail": "Email",
+      "pEmailHint": "Under 1 MB JPG, easy to attach several to one message."
     }
   },
   "heic-to-jpg": {
@@ -37,7 +47,13 @@
       "stop": "Stop",
       "downloadZip": "Download all (ZIP)",
       "convertFailed": "Could not read this HEIC file. It may be damaged or use a feature the decoder does not support.",
-      "note": "Safari reads HEIC directly. Other browsers use a HEIC decoder (about 1.3 MB) that loads when you convert; a big photo can pause the page for a second or two. Photo metadata (date, location) is not copied to the new file."
+      "note": "Safari reads HEIC directly. Other browsers use a HEIC decoder (about 1.3 MB) that loads when you convert; a big photo can pause the page for a second or two. Photo metadata (date, location) is not copied to the new file.",
+      "pFull": "Full quality",
+      "pFullHint": "JPG at 95%, full size, for editing or printing.",
+      "pShare": "Share or email",
+      "pShareHint": "JPG at 85%, up to 2048 px, opens anywhere and stays small.",
+      "pWeb": "Website",
+      "pWebHint": "WebP at 80%, up to 1600 px, for blogs and online shops."
     }
   },
   "photo-enhancer": {
@@ -96,7 +112,13 @@
       "before": "Original",
       "after": "{s}× upscaled",
       "minLeft": "about {n} min left",
-      "secLeft": "about {n} s left"
+      "secLeft": "about {n} s left",
+      "pPhoto": "Small photo",
+      "pPhotoHint": "AI 4x, tuned for real-world photos.",
+      "pJpeg": "Blurry JPG",
+      "pJpegHint": "AI 4x that also cleans up compression blocks.",
+      "pQuick": "Quick 2x",
+      "pQuickHint": "Fast 2x resize with sharpening, done in seconds."
     }
   },
   "passport-photo-maker": {

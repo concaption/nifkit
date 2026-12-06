@@ -98,8 +98,37 @@
       "readingTime": "阅读时间",
       "min": "分钟",
       "example": "试试示例",
-      "openFile": "打开文件"
-    }
+      "openFile": "打开文件",
+      "speakingTime": "朗读时间",
+      "selection": "已选中：{words} 个词，{chars} 个字符",
+      "perSentence": "平均句长：{n} 个词。选中部分文本可单独统计该部分。",
+      "savedNote": "你的文本保存在此浏览器中，刷新页面不会丢失。",
+      "goal": "目标",
+      "goalHint": "可选目标，例如作文或帖子的字数限制。",
+      "goalLeft": "还差 {n} 个词",
+      "keywords": "高频词",
+      "skipCommon": "忽略常见词",
+      "word": "词语",
+      "count": "次数",
+      "density": "占比",
+      "noKeywords": "目前还没有出现超过一次的词。",
+      "goalUnit": "计数",
+      "charsLeft": "还剩 {n} 个字符",
+      "pX": "X 帖子",
+      "pXHint": "280 个字符，X 上标准帖子的字数上限。",
+      "pMeta": "Meta 描述",
+      "pMetaHint": "约 160 个字符，超出部分会在搜索结果中被截断。",
+      "pEssay": "作文，500 词",
+      "pEssayHint": "常见的作文或作业篇幅。",
+      "pTalk": "5 分钟演讲",
+      "pTalkHint": "以轻松的语速计算，约 650 个词。"
+    },
+    "howto": [
+      "在文本框中输入或粘贴文本，也可以打开文本文件。",
+      "输入时即可查看字数、字符数、句数、段落数，以及阅读和朗读时间。",
+      "选中部分文本可单独统计该部分，也可以设置字数目标，查看还差多少字。",
+      "在高频词列表中查看重复的词。你的文本只保存在此浏览器中，刷新页面不会丢失。"
+    ]
   },
   "character-counter": {
     "name": "字符计数器",
@@ -399,7 +428,16 @@
       "list": "列表项",
       "classic": "以“Lorem ipsum”开头",
       "html": "HTML 标签",
-      "chars": "个字符"
+      "chars": "个字符",
+      "pHeadline": "标题",
+      "pHeadlineHint": "八个词，用于标题或按钮示例。",
+      "pParagraph": "一个段落",
+      "pParagraphHint": "单段占位文本。",
+      "pArticle": "文章",
+      "pArticleHint": "五个段落，用于填充博客或页面布局。",
+      "pList": "列表",
+      "pListHint": "六个列表项，用于功能列表。",
+      "pHtmlHint": "五个段落，包裹在 <p> 标签中，可直接粘贴到代码里。"
     }
   },
   "slug-generator": {

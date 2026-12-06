@@ -1,15 +1,16 @@
 "use client";
 // Single-image effect tool: live preview at reduced size, full-size export in a worker.
-// Used by every one-effect tool (grayscale, sepia, ...) and by image-effects (all of them).
+// Used by every one-effect tool (grayscale, sepia, halftone, duotone, sketch, grain, ...) and by image-effects (all).
+// 2026-12-06 (design-adopt): on the inspector kit. EditorLayout with the FileDrop surface, looks gallery rendered from
+// the user's photo (or the sample before one is open), ValueSlider / ChipGrid / HexField parameters, undo/redo,
+// URL state (`fx` + one parameter per key), Export section with format chips, quality, Download and Copy image.
 import { useEffect, useMemo, useState } from "react";
-import { Download, Refresh } from "@/components/icons";
-import { Button } from "@/components/ui/Button";
-import { Select } from "@/components/ui/Select";
-import { Controls, ErrorText, MoreOptions, download, type Common } from "../kit";
+import { download, EditorLayout, InspectorSection, PresetGallery, useUndo, useUrlState, type Common } from "../kit";
 import { EFFECTS, defaults, runSteps, type Step, type Values } from "./effects";
 import { encode, fitSize, outName, pixelsToCanvas, readPixels, runStepsAsync, sameType } from "./img";
-import { BeforeAfter, CanvasView, FormatPicker, ImageSlot, ParamControls, ScaledNote, Stage, useSingleImage, type Loaded, type T } from "./ui";
-import { cn } from "@/lib/utils";
+import { BeforeAfter, CanvasView, ScaledNote, Stage, useSingleImage, type Loaded, type T } from "./ui";
+import { dataUrlOf, EditToolbar, FitBox, ImageExport, ImageInfo, ImageSurface, lookLabel, ParamInspector, useThumbSource } from "./editor";
+import { lookIndex, looksOf } from "./looks";
 
 const PREVIEW = 960;
 const THUMB = 112;
@@ -40,126 +41,167 @@ export function useLivePreview(src: { data: ImageData; s: number } | null, steps
 
 /** Render steps at full size and download. */
 export async function exportSteps(loaded: Loaded, steps: Step[], type: string, quality: number, suffix: string) {
-  const full = fitSize(loaded.w, loaded.h);
-  const d = await runStepsAsync(readPixels(loaded.img, full.w, full.h), steps, full.s);
   const t = type === "keep" ? sameType(loaded.file) : type;
-  const blob = await encode(pixelsToCanvas(d), t, quality / 100);
+  const blob = await renderSteps(loaded, steps, t, quality);
   download(blob, outName(loaded.file, t, suffix));
 }
 
-function Thumbs({ src, ids, active, onPick, t }: { src: { data: ImageData; s: number } | null; ids: string[]; active: string; onPick: (id: string) => void; t: T }) {
-  const thumbs = useMemo(() => {
-    if (!src) return {};
-    const out: Record<string, ImageData> = {};
-    for (const id of ids) {
-      const d = new ImageData(new Uint8ClampedArray(src.data.data), src.data.width, src.data.height);
-      out[id] = runSteps(d, [{ id, v: defaults(EFFECTS[id]) }], src.s);
-    }
-    return out;
-  }, [src, ids]);
+/** Render steps at full size into a blob of the given type. */
+export async function renderSteps(loaded: Loaded, steps: Step[], type: string, quality = 92) {
+  const full = fitSize(loaded.w, loaded.h);
+  const d = await runStepsAsync(readPixels(loaded.img, full.w, full.h), steps, full.s);
+  return encode(pixelsToCanvas(d), type, quality / 100);
+}
+
+/** The before/after preview, fitted to the canvas area. */
+export function FittedPreview({ src, out, t, ratio }: { src: { data: ImageData } | null; out: ImageData | HTMLCanvasElement | null; t: T; ratio: number }) {
   return (
-    <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-11">
-      {ids.map((id) => (
-        <button
-          key={id}
-          type="button"
-          aria-pressed={active === id}
-          onClick={() => onPick(id)}
-          className={cn(
-            "overflow-hidden rounded-xl border bg-surface-card text-start shadow-xs transition-colors",
-            active === id ? "border-brand-primary ring-2 ring-brand-primary/30" : "border-border hover:border-border-hover",
+    <FitBox ratio={ratio}>
+      {(box) => (
+        <Stage padded={false} className="min-h-0 rounded-lg shadow-card" style={{ width: box.w, height: box.h }}>
+          {src && out ? (
+            <BeforeAfter
+              className="!block h-full w-full"
+              labels={[t.original, t.result]}
+              before={<CanvasView source={src.data} label={t.original} className="h-full w-full max-h-none" />}
+              after={<CanvasView source={out} label={t.result} className="h-full w-full max-h-none" />}
+            />
+          ) : (
+            <CanvasView source={src?.data ?? null} label={t.original} className="h-full w-full max-h-none" />
           )}
-        >
-          <div className="flex aspect-square items-center justify-center bg-surface-section">{thumbs[id] && <CanvasView source={thumbs[id]} label="" className="max-h-full" />}</div>
-          <span className="block truncate px-2 py-1 text-xs text-text-secondary">{t[`fx_${id}`] ?? id}</span>
-        </button>
-      ))}
-    </div>
+        </Stage>
+      )}
+    </FitBox>
   );
 }
 
+type State = { fx: string; vals: Record<string, Values> };
+const fmtV = (v: unknown) => (typeof v === "boolean" ? (v ? "1" : "0") : String(v));
+
 export default function EffectTool({ t, c, effects, suffix }: { t: T; c: Common; effects: string[]; suffix: string }) {
   const img = useSingleImage();
-  const [fx, setFx] = useState(effects[0]);
-  const [vals, setVals] = useState<Record<string, Values>>(() => Object.fromEntries(effects.map((id) => [id, defaults(EFFECTS[id])])));
+  const u = useUndo<State>(() => ({ fx: effects[0], vals: Object.fromEntries(effects.map((id) => [id, defaults(EFFECTS[id])])) }));
+  const { fx, vals } = u.state;
   const [type, setType] = useState("keep");
   const [quality, setQuality] = useState(92);
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState("");
 
   const effect = EFFECTS[fx];
   const steps = useMemo<Step[]>(() => [{ id: fx, v: vals[fx] }], [fx, vals]);
   const src = usePreviewSource(img.loaded);
-  const thumbSrc = usePreviewSource(effects.length > 1 ? img.loaded : null, THUMB);
   const preview = useLivePreview(src, steps);
   const full = img.loaded ? fitSize(img.loaded.w, img.loaded.h) : null;
+  const thumbSrc = useThumbSource(img.loaded, 112);
 
-  const set = (k: string, v: number | string | boolean) => setVals((cur) => ({ ...cur, [fx]: { ...cur[fx], [k]: v } }));
+  const set = (k: string, v: number | string | boolean, merge?: string) =>
+    u.set((s) => ({ ...s, vals: { ...s.vals, [s.fx]: { ...s.vals[s.fx], [k]: v } } }), merge ? { merge: `${fx}.${merge}` } : undefined);
+  const reset = () => u.set((s) => ({ ...s, vals: { ...s.vals, [s.fx]: defaults(EFFECTS[s.fx]) } }));
 
-  const save = async () => {
-    if (!img.loaded) return;
-    setBusy(true);
-    setErr("");
-    try {
-      await exportSteps(img.loaded, steps, type, quality, suffix);
-    } catch (e) {
-      setErr(e instanceof Error && e.message === "unsupported" ? t.unsupported : c.error);
-    }
-    setBusy(false);
+  // URL: `fx` (when the tool hosts several effects) and one parameter per key of the hosted effects' params.
+  const ek = effects.join(",");
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const keys = useMemo(() => [...new Set(effects.flatMap((id) => EFFECTS[id].params.map((p) => p.key)))], [ek]);
+  const urlFx = () => {
+    const q = new URLSearchParams(window.location.search).get("fx");
+    return q && effects.includes(q) ? q : effects[0];
   };
+  useUrlState({
+    ...(effects.length > 1 ? { fx: { value: fx, default: effects[0], set: (v: string) => effects.includes(v) && u.set((s) => ({ ...s, fx: v }), { history: false }) } } : {}),
+    ...Object.fromEntries(
+      keys.map((k) => {
+        const p = effect.params.find((x) => x.key === k);
+        return [
+          k,
+          {
+            value: p ? fmtV(vals[fx][k]) : "",
+            default: p ? fmtV(p.def) : "",
+            set: (raw: string) => {
+              const id = urlFx();
+              const q = EFFECTS[id].params.find((x) => x.key === k);
+              if (!q) return;
+              let v: number | string | boolean | null = null;
+              if (q.kind === "range") {
+                const n = Number(raw);
+                if (raw.trim() !== "" && Number.isFinite(n)) v = Math.min(q.max, Math.max(q.min, n));
+              } else if (q.kind === "select") v = q.options.includes(raw) ? raw : null;
+              else if (q.kind === "color") v = /^#?[0-9a-f]{6}$/i.test(raw) ? `#${raw.replace("#", "").toLowerCase()}` : null;
+              else v = raw === "1" || raw === "true";
+              if (v != null) u.set((s) => ({ ...s, vals: { ...s.vals, [id]: { ...s.vals[id], [k]: v } } }), { history: false });
+            },
+          },
+        ];
+      }),
+    ),
+  });
 
-  return (
-    <div className="space-y-4">
-      <ImageSlot
+  // Thumbnails rendered from the user's photo (or the sample): effects (several) and looks (current effect).
+  const fxThumbs = useMemo(() => {
+    if (!thumbSrc || effects.length < 2) return {};
+    return Object.fromEntries(effects.map((id) => [id, dataUrlOf(runSteps(new ImageData(new Uint8ClampedArray(thumbSrc.data.data), 112, 112), [{ id, v: defaults(EFFECTS[id]) }], thumbSrc.s))]));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [thumbSrc, ek]);
+  const looks = looksOf(fx);
+  const lookThumbs = useMemo(() => {
+    if (!thumbSrc) return [];
+    return looksOf(fx).map((l) => dataUrlOf(runSteps(new ImageData(new Uint8ClampedArray(thumbSrc.data.data), 112, 112), [{ id: fx, v: l.values }], thumbSrc.s)));
+  }, [thumbSrc, fx]);
+  const active = lookIndex(fx, vals[fx]);
+
+  const fxName = (id: string) => t[`fx_${id}`] ?? id;
+  const canvas = !img.loaded ? (
+    <ImageSurface c={c} t={t} take={img.take} err={img.err} />
+  ) : (
+    <FittedPreview src={src} out={preview} t={t} ratio={img.loaded.w / img.loaded.h} />
+  );
+
+  const inspector = (
+    <>
+      {img.loaded && (
+        <InspectorSection label={t.original ?? "Image"} collapsible={false}>
+          <ImageInfo c={c} loaded={img.loaded} take={img.take} />
+          {full && <ScaledNote t={t} w={full.w} h={full.h} ow={img.loaded.w} oh={img.loaded.h} />}
+        </InspectorSection>
+      )}
+      {effects.length > 1 && (
+        <InspectorSection label={t.effect ?? "Effect"}>
+          <PresetGallery captions label={t.effect ?? "Effect"} value={fx} onPick={(id) => u.set((s) => ({ ...s, fx: id }))} items={effects.map((id) => ({ value: id, label: fxName(id), src: fxThumbs[id] }))} />
+        </InspectorSection>
+      )}
+      {looks.length > 1 && (
+        <InspectorSection label={c.presets ?? "Presets"}>
+          <PresetGallery
+            label={c.presets ?? "Presets"}
+            value={active >= 0 ? String(active) : null}
+            onPick={(i) => u.set((s) => ({ ...s, vals: { ...s.vals, [s.fx]: looks[Number(i)].values } }))}
+            items={looks.map((l, i) => ({ value: String(i), label: lookLabel(effect.params, l.look, t), src: lookThumbs[i] }))}
+          />
+        </InspectorSection>
+      )}
+      {effect.params.length > 0 && (
+        <InspectorSection label={effects.length > 1 ? fxName(fx) : (t.settings ?? c.settings ?? "Settings")} action={{ label: t.reset ?? c.reset, onClick: reset, disabled: active === 0 }}>
+          <ParamInspector params={effect.params} values={vals[fx]} set={set} end={u.commit} t={t} />
+        </InspectorSection>
+      )}
+      <ImageExport
         c={c}
         t={t}
-        {...img}
-        extra={
-          <Button size="sm" variant="primary" className="gap-1.5 lg:hidden" isLoading={busy} onClick={save}>
-            <Download size={15} aria-hidden="true" />
-            {c.download}
-          </Button>
-        }
+        type={type}
+        setType={setType}
+        quality={quality}
+        setQuality={setQuality}
+        disabled={!img.loaded}
+        onDownload={async () => { if (img.loaded) await exportSteps(img.loaded, steps, type, quality, suffix); }}
+        png={img.loaded ? () => renderSteps(img.loaded!, steps, "image/png") : undefined}
       />
-      {img.loaded && (
-        <>
-          {effects.length > 1 && <Thumbs src={thumbSrc} ids={effects} active={fx} onPick={setFx} t={t} />}
-          <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
-            <div className="space-y-2 lg:sticky lg:top-20">
-              <Stage>
-                {src && preview ? (
-                  <BeforeAfter labels={[t.original, t.result]} before={<CanvasView source={src.data} label={t.original} />} after={<CanvasView source={preview} label={t.result} />} />
-                ) : (
-                  <CanvasView source={src?.data ?? null} label={t.original} />
-                )}
-              </Stage>
-              {full && img.loaded && <ScaledNote t={t} w={full.w} h={full.h} ow={img.loaded.w} oh={img.loaded.h} />}
-            </div>
-            <div className="space-y-4">
-              <Controls>
-                {effects.length > 1 && (
-                  <Select label={t.effect} value={fx} onChange={setFx} containerClassName="w-full" searchable options={effects.map((id) => ({ value: id, label: t[`fx_${id}`] ?? id }))} />
-                )}
-                <ParamControls params={effect.params} values={vals[fx]} set={set} t={t} wide />
-                <Button size="sm" variant="ghost" className="gap-1.5" onClick={() => setVals((cur) => ({ ...cur, [fx]: defaults(effect) }))}>
-                  <Refresh size={15} aria-hidden="true" />
-                  {t.reset}
-                </Button>
-              </Controls>
-              <Controls>
-                <Button variant="primary" className="w-full gap-1.5" isLoading={busy} onClick={save}>
-                  <Download size={16} aria-hidden="true" />
-                  {c.download}
-                </Button>
-                <MoreOptions c={c} className="basis-full">
-                  <FormatPicker t={t} type={type} setType={setType} quality={quality} setQuality={setQuality} keep wide />
-                </MoreOptions>
-              </Controls>
-              <ErrorText msg={err} />
-            </div>
-          </div>
-        </>
-      )}
-    </div>
+    </>
+  );
+
+  return (
+    <EditorLayout
+      canvas={canvas}
+      inspector={inspector}
+      dots={!img.loaded}
+      toolbar={img.loaded ? <EditToolbar c={c} u={u} onReset={reset} label={t.effect ?? c.presets} /> : undefined}
+      inspectorLabel={t.effect ?? c.presets}
+    />
   );
 }

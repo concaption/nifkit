@@ -556,8 +556,20 @@
       "make": "Créer le GIF",
       "frames": "{n} images",
       "result": "GIF animé obtenu",
-      "sample": "Essayer avec des images d'exemple"
-    }
+      "sample": "Essayer avec des images d'exemple",
+      "pChat": "Réaction de chat",
+      "pChatHint": "320 px avec moins de couleurs, assez léger pour être envoyé dans n'importe quelle conversation.",
+      "pSlideshow": "Diaporama",
+      "pSlideshowHint": "640 px, 1,5 seconde par image, toutes les couleurs.",
+      "pBoomerang": "Boomerang",
+      "pBoomerangHint": "Des images rapides qui se lisent en avant puis en arrière."
+    },
+    "howto": [
+      "Déposez au moins deux images dans la zone, ou cliquez sur Essayer des images d'exemple. Utilisez les flèches pour les mettre dans l'ordre.",
+      "Réglez la largeur, l'ajustement, l'arrière-plan et le délai entre les images.",
+      "Choisissez le nombre de répétitions, le nombre de couleurs et si la lecture doit se faire en aller-retour.",
+      "Cliquez sur Créer le GIF, vérifiez l'aperçu, puis téléchargez-le."
+    ]
   },
   "image-to-ico": {
     "name": "Image en ICO",
@@ -597,8 +609,30 @@
       "backgroundColor": "Nouvel arrière-plan",
       "pickHint": "Cliquez sur l'image pour choisir la couleur d'arrière-plan. « En contact avec les bords » conserve les couleurs similaires à l'intérieur de votre sujet.",
       "sample": "Essayer avec une image d'exemple",
-      "compare": "Maintenir pour comparer"
-    }
+      "compare": "Maintenir pour comparer",
+      "resetAreas": "Annuler les clics de zone",
+      "photoHint": "Une photo avec un arrière-plan chargé ?",
+      "photoLink": "Ou floutez-le avec Flou d'arrière-plan de portrait",
+      "method": "Méthode",
+      "modeColor": "Couleur unie (instantané)",
+      "modeAi": "IA (toute photo)",
+      "useAi": "Utiliser le mode IA",
+      "aiDownloadRun": "Télécharger le modèle ({mb} Mo) et supprimer l'arrière-plan",
+      "aiRun": "Supprimer l'arrière-plan avec l'IA",
+      "aiNoteGpu": "Utilise BiRefNet-lite (licence MIT) sur votre carte graphique. Le modèle se télécharge une seule fois, environ {mb} Mo, puis reste dans le cache de votre navigateur. Votre photo n'est jamais envoyée sur un serveur.",
+      "aiNoteCpu": "Utilise BiRefNet-lite (licence MIT) sur votre processeur, car ce navigateur ne dispose pas de WebGPU adapté. Le modèle se télécharge une seule fois, environ {mb} Mo, puis reste dans le cache de votre navigateur. Le traitement d'une photo peut prendre de 20 à 60 secondes. Votre photo n'est jamais envoyée sur un serveur.",
+      "aiDownloading": "Téléchargement du modèle (environ {mb} Mo)… {p} %",
+      "aiWorking": "Détection du sujet…",
+      "aiDone": "Terminé. Téléchargez un PNG transparent, ou activez une nouvelle couleur d'arrière-plan.",
+      "aiFailed": "Le modèle d'IA n'a pas pu s'exécuter dans ce navigateur (mémoire insuffisante, peut-être). Essayez une image plus petite, ou utilisez Couleur unie.",
+      "aiTryCpu": "Essayer plutôt avec le processeur ({mb} Mo)"
+    },
+    "howto": [
+      "Déposez une image dans la zone, ou cliquez sur Essayer une image d'exemple.",
+      "Pour un arrière-plan uni ou blanc, gardez Couleur unie et cliquez sur l'arrière-plan pour choisir la couleur à supprimer, puis ajustez la tolérance.",
+      "Pour une photo avec un arrière-plan chargé, choisissez IA (toute photo). Le modèle se télécharge une seule fois, indique d'abord sa taille et s'exécute sur votre appareil.",
+      "Vous pouvez remplir l'arrière-plan avec une nouvelle couleur, puis télécharger un PNG transparent ou copier le résultat."
+    ]
   },
   "remove-white-background": {
     "name": "Supprimer le fond blanc",
@@ -673,7 +707,13 @@
       "outlineColor": "Couleur du contour",
       "uppercase": "Majuscules",
       "sample": "Essayer avec une image d'exemple"
-    }
+    },
+    "howto": [
+      "Déposez une image dans la zone, ou cliquez sur Essayer une image d'exemple.",
+      "Saisissez le texte du haut et le texte du bas.",
+      "Ajustez la police, la taille du texte, les couleurs, le contour et la marge jusqu'à obtenir le rendu souhaité.",
+      "Téléchargez le mème ou copiez l'image pour la coller dans une conversation."
+    ]
   },
   "add-caption": {
     "name": "Ajouter une légende à une image",

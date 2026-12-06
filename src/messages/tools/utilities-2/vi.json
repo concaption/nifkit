@@ -65,8 +65,15 @@
       "startStop": "bắt đầu hoặc tạm dừng",
       "lapN": "Vòng {n}",
       "split": "Thời gian vòng",
-      "total": "Tổng"
-    }
+      "total": "Tổng",
+      "persistNote": "Vẫn tiếp tục chạy nếu bạn tải lại hoặc đóng tab này."
+    },
+    "howto": [
+      "Nhấn Bắt đầu hoặc phím cách để bắt đầu bấm giờ.",
+      "Nhấn Vòng để ghi lại một vòng. Mỗi hàng hiển thị thời gian vòng và tổng thời gian đã chạy.",
+      "Nhấn Tạm dừng để dừng đồng hồ và Tiếp tục để chạy tiếp. Đặt lại sẽ xóa toàn bộ.",
+      "Sao chép hoặc tải các vòng về dưới dạng CSV. Đồng hồ bấm giờ vẫn tiếp tục chạy ngay cả khi bạn tải lại tab."
+    ]
   },
   "timer": {
     "name": "Hẹn giờ đếm ngược",
@@ -83,8 +90,19 @@
       "done": "Hết giờ",
       "sound": "Âm báo",
       "repeat": "Lặp lại khi kết thúc",
-      "note": "Hãy giữ tab này mở. Hẹn giờ vẫn chạy ở chế độ nền, nhưng một số điện thoại tạm dừng trang web khi khóa màn hình. Cho phép thông báo để được nhắc khi bạn đang ở tab khác."
-    }
+      "note": "Hãy giữ tab này mở. Hẹn giờ vẫn chạy ở chế độ nền, nhưng một số điện thoại tạm dừng trang web khi khóa màn hình. Cho phép thông báo để được nhắc khi bạn đang ở tab khác.",
+      "presetMin": "{n} phút",
+      "presetH": "{n} giờ",
+      "addMin": "+1 phút",
+      "label": "Nhãn hẹn giờ",
+      "labelPh": "Nhãn (không bắt buộc)"
+    },
+    "howto": [
+      "Nhập số giờ, phút và giây, hoặc chạm vào một mức cài sẵn như 5 phút hoặc 25 phút.",
+      "Thêm nhãn nếu muốn, chọn âm báo thức và chọn có lặp lại hẹn giờ hay không.",
+      "Nhấn Bắt đầu hoặc phím cách. Dùng +1 phút để thêm thời gian khi đang chạy, và R để đặt lại.",
+      "Khi hết giờ, chuông báo sẽ reo. Hãy đánh dấu liên kết trang để mở lại đúng bộ hẹn giờ này sau."
+    ]
   },
   "pomodoro-timer": {
     "name": "Đồng hồ Pomodoro",
@@ -109,7 +127,14 @@
       "sound": "Âm thanh",
       "resetStats": "Đặt lại thống kê",
       "notifyFocus": "Hết giờ nghỉ. Đến lúc tập trung.",
-      "notifyBreak": "Đã xong phiên tập trung. Nghỉ một chút nhé."
+      "notifyBreak": "Đã xong phiên tập trung. Nghỉ một chút nhé.",
+      "pClassic": "Cổ điển 25/5",
+      "pClassicHint": "25 phút tập trung, nghỉ 5 phút, nghỉ dài sau mỗi 4 vòng.",
+      "p5217Hint": "Làm 52 phút, nghỉ 17 phút, một nhịp mà nhiều người làm việc hiệu quả cho biết họ áp dụng.",
+      "pDeep": "Làm việc sâu 90",
+      "pDeepHint": "Các khối tập trung 90 phút với 20 phút nghỉ.",
+      "pShort": "Ngắn 15/3",
+      "pShortHint": "Các đợt nước rút ngắn dành cho lúc khó bắt đầu."
     }
   },
   "bmi-calculator": {
@@ -139,8 +164,17 @@
       "primeHint": "BMI chia cho 25",
       "ponderal": "Chỉ số Ponderal",
       "category": "Phân loại",
-      "disclaimer": "BMI là chỉ số sàng lọc cho người trưởng thành. Nó không phân biệt cơ với mỡ và không áp dụng cho trẻ em, phụ nữ mang thai hoặc người rất nhiều cơ bắp. Hãy hỏi bác sĩ về sức khỏe của bạn."
-    }
+      "disclaimer": "BMI là chỉ số sàng lọc cho người trưởng thành. Nó không phân biệt cơ với mỡ và không áp dụng cho trẻ em, phụ nữ mang thai hoặc người rất nhiều cơ bắp. Hãy hỏi bác sĩ về sức khỏe của bạn.",
+      "asian": "Ngưỡng cho người châu Á (WHO)",
+      "forHeightAsian": "BMI từ 18,5 đến 22,9 với chiều cao của bạn",
+      "asianNote": "Ngưỡng cho người châu Á: WHO đề xuất các mốc can thiệp thấp hơn cho người châu Á (thừa cân từ 23, béo phì từ 27,5), vì nguy cơ sức khỏe bắt đầu ở mức BMI thấp hơn. Hướng dẫn NICE của Anh áp dụng cùng các ngưỡng này cho người gốc Nam Á, Trung Quốc, châu Á khác, Trung Đông, Da đen châu Phi và Afro-Caribbean."
+    },
+    "howto": [
+      "Chọn đơn vị hệ mét hoặc hệ Anh.",
+      "Nhập chiều cao và cân nặng của bạn.",
+      "Xem chỉ số BMI, phân loại và khoảng cân nặng khỏe mạnh theo chiều cao của bạn.",
+      "Bật ngưỡng dành cho người châu Á nếu phù hợp với bạn. BMI chỉ là chỉ số sàng lọc cho người trưởng thành, không phải chẩn đoán."
+    ]
   },
   "calorie-calculator": {
     "name": "Tính calo (TDEE)",
@@ -189,7 +223,13 @@
       "carbs": "Tinh bột",
       "fat": "Chất béo",
       "disclaimer": "Đây là số ước tính từ các công thức chuẩn. Nhu cầu thực tế mỗi người mỗi khác. Hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng trước khi thay đổi lớn về ăn uống."
-    }
+    },
+    "howto": [
+      "Chọn giới tính và đơn vị, sau đó nhập tuổi, chiều cao và cân nặng.",
+      "Chọn mức độ hoạt động phù hợp với một tuần bình thường của bạn.",
+      "Xem lượng calo duy trì và BMR của bạn.",
+      "Chọn mục tiêu để xem lượng calo mỗi ngày để giảm, giữ hoặc tăng cân, kèm các chất dinh dưỡng đa lượng cân đối."
+    ]
   },
   "random-picker": {
     "name": "Chọn ngẫu nhiên",
@@ -231,8 +271,24 @@
       "heads": "Ngửa",
       "tails": "Sấp",
       "total": "Tổng",
-      "flips": "{n} lần tung"
-    }
+      "flips": "{n} lần tung",
+      "pBoard": "Trò chơi board game",
+      "pBoardHint": "Hai viên xúc xắc sáu mặt, như trong Cờ tỷ phú hoặc Catan.",
+      "pD20": "D&D d20",
+      "pD20Hint": "Một viên xúc xắc hai mươi mặt cho các đòn tấn công và kiểm tra.",
+      "pAbility": "Điểm năng lực",
+      "pAbilityHint": "Tung bốn viên d6 và giữ ba viên cao nhất.",
+      "pYahtzee": "Năm viên xúc xắc",
+      "pYahtzeeHint": "Năm viên xúc xắc sáu mặt, như trong Yahtzee.",
+      "pPercentile": "Phần trăm",
+      "pPercentileHint": "Một số từ 1 đến 100."
+    },
+    "howto": [
+      "Nhập loại xúc xắc bạn muốn theo ký hiệu chuẩn, như d20, 3d6 hoặc 2d8+1d4-2.",
+      "Nhấn Tung để xem từng viên xúc xắc và tổng điểm.",
+      "Dùng giữ cao nhất hoặc giữ thấp nhất, như 4d6kh3, cho các luật chơi cần đến.",
+      "Chuyển sang Tung đồng xu để tung đồng xu thay thế. Các lần tung trước vẫn nằm trong danh sách bên dưới."
+    ]
   },
   "world-clock": {
     "name": "Giờ thế giới",
@@ -254,7 +310,13 @@
       "workHours": "Giờ làm việc",
       "night": "Ban đêm",
       "offHours": "Ngoài giờ làm việc"
-    }
+    },
+    "howto": [
+      "Tìm một thành phố hoặc múi giờ và thêm vào danh sách của bạn.",
+      "Xem giờ hiện tại ở mỗi nơi, và nhanh hoặc chậm hơn bạn bao nhiêu giờ.",
+      "Chọn ngày và giờ để so sánh, xem thời điểm đó ở mọi nơi. Giờ làm việc và ban đêm được tô bóng.",
+      "Chuyển đổi giữa định dạng 12 giờ và 24 giờ. Đặt lại danh sách sẽ khôi phục các thành phố mặc định."
+    ]
   },
   "countdown-timer": {
     "name": "Đếm ngược đến ngày",
@@ -293,7 +355,13 @@
       "decimal": "Số thập phân",
       "percent": "Phần trăm",
       "steps": "Cách giải"
-    }
+    },
+    "howto": [
+      "Nhập phân số thứ nhất, như 3/4, hỗn số như 1 1/2, hoặc một số nguyên.",
+      "Chọn cộng, trừ, nhân hoặc chia.",
+      "Nhập phân số thứ hai.",
+      "Xem kết quả đã rút gọn, hỗn số, số thập phân và phần trăm, kèm các bước tính."
+    ]
   },
   "roman-numerals": {
     "name": "Chuyển đổi số La Mã",

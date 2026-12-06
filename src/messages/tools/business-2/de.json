@@ -99,7 +99,13 @@
       "exProjectDesc": "Open-Source-Budget-App mit 2.000 GitHub-Sternen.\nOffline-first-Synchronisierung auf Basis von CRDTs.",
       "exCert": "AWS Certified Solutions Architect",
       "exLanguages": "Englisch (Muttersprache), Spanisch (verhandlungssicher)"
-    }
+    },
+    "howto": [
+      "Gib deine Kontaktdaten, eine Kurzprofil-Zusammenfassung, Berufserfahrung, Ausbildung und Kenntnisse ein. Dein Entwurf wird beim Tippen automatisch in diesem Browser gespeichert.",
+      "Wähle eine von fünf Vorlagen, eine Akzentfarbe, eine Schriftart und das Papierformat.",
+      "Blende Abschnitte ein oder aus, ändere ihre Reihenfolge und prüfe die Live-Vorschau.",
+      "Lade ein PDF herunter, drucke den Lebenslauf aus oder speichere eine JSON-Kopie, um ihn später weiterzubearbeiten."
+    ]
   },
   "cover-letter-generator": {
     "name": "Anschreiben-Generator",

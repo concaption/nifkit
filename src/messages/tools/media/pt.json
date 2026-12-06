@@ -334,7 +334,8 @@
       "xfadeLength": "Duração do crossfade",
       "matchLevels": "Igualar volume",
       "join": "Juntar arquivos",
-      "summary": "{n} arquivos · {d} no total"
+      "summary": "{n} arquivos · {d} no total",
+      "summary_one": "{n} arquivo · {d} no total"
     }
   },
   "audio-speed": {
@@ -890,7 +891,16 @@
       "pBalancedHint": "720p, bom para compartilhar",
       "pHigh": "Alta qualidade",
       "pHighHint": "1080p, pouca redução",
-      "pSizeHint": "Escolha um tamanho em MB"
+      "pSizeHint": "Escolha um tamanho em MB",
+      "uEmail": "E-mail (25 MB)",
+      "uEmailHint": "Cabe no limite de anexo de 25 MB da maioria dos serviços de e-mail.",
+      "uDiscordHint": "Cabe no limite de upload de 10 MB de uma conta gratuita do Discord.",
+      "uChat": "Apps de chat (16 MB)",
+      "uChatHint": "Cabe no limite de vídeo de 16 MB dos apps de mensagens mais comuns.",
+      "uWeb": "Web 1080p",
+      "uWebHint": "Boa qualidade em até 1080p para um site ou uma página de vídeo.",
+      "compressBy": "Comprimir para",
+      "byQuality": "Qualidade"
     }
   },
   "video-converter": {
@@ -1065,7 +1075,15 @@
       "capped": "Limite de {n} quadros. Encurte o trecho ou reduza a taxa de quadros.",
       "trySampleClip": "Testar com um clipe de exemplo",
       "makingSample": "Gravando um clipe de exemplo de 4 segundos...",
-      "sampleFailed": "Este navegador não consegue gravar um exemplo. Solte seu próprio vídeo."
+      "sampleFailed": "Este navegador não consegue gravar um exemplo. Solte seu próprio vídeo.",
+      "pSticker": "Figurinha",
+      "pStickerHint": "240 px, 10 fps, 64 cores: um arquivo minúsculo para reações.",
+      "pChat": "Slack e Discord",
+      "pChatHint": "360 px, 12 fps: pequeno o bastante para envios em chats.",
+      "pSmooth": "Suave",
+      "pSmoothHint": "480 px a 20 fps para movimentos mais fluidos.",
+      "pHq": "Alta qualidade",
+      "pHqHint": "640 px, 24 fps, cores completas. Arquivo maior."
     }
   },
   "gif-maker-media": {
@@ -1365,8 +1383,22 @@
       "qHigh": "Alta",
       "systemAudio": "Gravar áudio do sistema ou da aba",
       "audioNote": "O áudio do sistema depende do navegador e do que você compartilha: o Chrome e o Edge capturam o áudio de abas em qualquer sistema e o áudio da tela inteira no Windows e no ChromeOS. O Firefox e o Safari gravam apenas o vídeo. Celulares não conseguem compartilhar a tela pelo navegador.",
-      "shareDenied": "O compartilhamento de tela foi cancelado ou bloqueado."
-    }
+      "shareDenied": "O compartilhamento de tela foi cancelado ou bloqueado.",
+      "pTutorial": "Tutorial",
+      "pTutorialHint": "Tela, som do computador e sua voz a 30 fps.",
+      "pBug": "Relatório de bug",
+      "pBugHint": "Sem áudio, 15 fps e leve, fácil de anexar a um ticket.",
+      "pMeeting": "Reunião",
+      "pMeetingHint": "Som do computador e seu microfone a 15 fps, leve para chamadas longas.",
+      "pSmooth": "Movimento suave",
+      "pSmoothHint": "60 fps em alta qualidade para demonstrações e jogos. Arquivos maiores."
+    },
+    "howto": [
+      "Escolha o formato, a qualidade e a taxa de quadros, e ative o microfone ou o áudio do sistema se precisar de som.",
+      "Clique em Iniciar gravação e escolha a tela, a janela ou a aba que deseja compartilhar.",
+      "Pause e retome quando quiser e, depois, clique em Parar.",
+      "Reproduza a gravação e baixe o arquivo. Nada é enviado."
+    ]
   },
   "webcam-recorder": {
     "name": "Gravador de webcam",
@@ -1440,7 +1472,13 @@
       "noiseSuppression": "Supressão de ruído",
       "echoCancellation": "Cancelamento de eco",
       "autoGain": "Ganho automático",
-      "convertLatest": "Sua gravação mais recente, pronta para salvar como WAV, MP3 ou outro formato:"
+      "convertLatest": "Sua gravação mais recente, pronta para salvar como WAV, MP3 ou outro formato:",
+      "pVoice": "Nota de voz",
+      "pVoiceHint": "Remoção de ruído e eco com controle de volume, para fala em um ambiente comum.",
+      "pPodcast": "Podcast",
+      "pPodcastHint": "Apenas remoção de ruído, para que sua voz mantenha a dinâmica natural.",
+      "pMusic": "Música",
+      "pMusicHint": "Sem nenhum processamento, para instrumentos e canto."
     }
   }
 }

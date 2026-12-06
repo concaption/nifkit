@@ -3,7 +3,7 @@ import { DateTimePicker } from "@/components/ui/DatePicker";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { Controls, CopyButton, fmt, type ToolProps } from "./kit";
+import { Controls, CopyButton, Presets, fmt, usePresets, type ToolProps } from "./kit";
 import { useNow, useTitle } from "./_utilities-2/hooks";
 
 const toLocalInput = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
@@ -52,7 +52,13 @@ export default function CountdownTimer({ t, c }: ToolProps) {
     [Math.floor((a % 60000) / 1000), t.seconds],
   ] as const;
   useTitle(now && tgt ? `${parts[0][0]}d ${String(parts[1][0]).padStart(2, "0")}:${String(parts[2][0]).padStart(2, "0")}:${String(parts[3][0]).padStart(2, "0")}` : null);
-  const P = now ? presets(now) : null;
+  // Holiday presets (next occurrence); ?preset=christmas opens one.
+  const P = presets(now ?? new Date());
+  const IDS = { newYear: "new-year", christmas: "christmas", halloween: "halloween", valentine: "valentines-day" } as const;
+  const ctl = usePresets(
+    (Object.keys(P) as (keyof typeof P)[]).map((k) => ({ id: IDS[k], label: t[k], values: { target: toLocalInput(P[k]), title: t[k] } })),
+    { target: [target, setTarget], title: [title, setTitle] },
+  );
 
   return (
     <div className="space-y-4">
@@ -62,15 +68,7 @@ export default function CountdownTimer({ t, c }: ToolProps) {
           <Input label={t.title} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t.titlePlaceholder} dir="auto" />
         </div>
       </Controls>
-      {P && (
-        <div className="flex flex-wrap gap-2">
-          {(Object.keys(P) as (keyof typeof P)[]).map((k) => (
-            <Button key={k} size="sm" variant="secondary" onClick={() => (setTarget(toLocalInput(P[k])), setTitle(t[k]))}>
-              {t[k]}
-            </Button>
-          ))}
-        </div>
-      )}
+      <Presets ctl={ctl} c={c} />
       <div ref={box} className="panel flex flex-col items-center justify-center gap-4 py-10 text-center [&:fullscreen]:bg-surface-page">
         {title && (
           <p className="text-xl font-medium text-text-primary" dir="auto">

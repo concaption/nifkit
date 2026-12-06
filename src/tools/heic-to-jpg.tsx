@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
-import { Controls, ErrorText, MoreOptions, Segmented, download, fmt, formatBytes, type ToolProps } from "./kit";
+import { Controls, ErrorText, MoreOptions, Presets, Segmented, download, fmt, formatBytes, usePresets, type ToolProps } from "./kit";
 import { canEncode, closeBitmap, dims, encode, makeCanvas, outName, yieldUI, zipBlobs } from "./_image-3/img";
 import { ImageDrop, Thumb } from "./_image-3/ui";
 
@@ -41,6 +41,14 @@ export default function HeicToJpg({ t, c }: ToolProps) {
   const [webp, setWebp] = useState(true);
   const [skipped, setSkipped] = useState(0);
   const stop = useRef(false);
+  const presets = usePresets(
+    [
+      { id: "full", label: t.pFull, hint: t.pFullHint, values: { type: "image/jpeg", q: 95, maxSide: "0" } },
+      { id: "share", label: t.pShare, hint: t.pShareHint, values: { type: "image/jpeg", q: 85, maxSide: "2048" } },
+      { id: "web", label: t.pWeb, hint: t.pWebHint, values: { type: "image/webp", q: 80, maxSide: "1600" } },
+    ],
+    { type: [type, setType], q: [q, setQ], maxSide: [maxSide, setMaxSide] },
+  );
   useEffect(() => {
     canEncode("image/webp").then(setWebp);
   }, []);
@@ -99,6 +107,7 @@ export default function HeicToJpg({ t, c }: ToolProps) {
   return (
     <div className="space-y-4">
       <Controls>
+        <Presets ctl={presets} c={c} className="basis-full" />
         <Segmented
           label={t.convertTo}
           showLabel

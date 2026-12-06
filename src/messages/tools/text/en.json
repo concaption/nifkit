@@ -87,6 +87,12 @@
   "word-counter": {
     "name": "Word Counter",
     "desc": "Count words, characters, sentences and reading time as you type.",
+    "howto": [
+      "Type or paste your text into the box, or open a text file.",
+      "Read the words, characters, sentences, paragraphs, and reading and speaking time as you type.",
+      "Select part of the text to count just that part, or set a word goal to see how many words are left.",
+      "Check the top words list for repeated words. Your text stays in this browser, so a reload does not lose it."
+    ],
     "t": {
       "placeholder": "Start typing or paste your text here",
       "words": "Words",
@@ -98,7 +104,30 @@
       "readingTime": "Reading time",
       "min": "min",
       "example": "Try an example",
-      "openFile": "Open file"
+      "openFile": "Open file",
+      "speakingTime": "Speaking time",
+      "selection": "Selected: {words} words, {chars} characters",
+      "perSentence": "Average sentence: {n} words. Select part of the text to count just that.",
+      "savedNote": "Your text is kept in this browser, so a reload does not lose it.",
+      "goal": "Goal",
+      "goalHint": "Optional target, such as an essay or post limit.",
+      "goalLeft": "{n} words to go",
+      "keywords": "Top words",
+      "skipCommon": "Skip common words",
+      "word": "Word",
+      "count": "Count",
+      "density": "Share",
+      "noKeywords": "No word is used more than once yet.",
+      "goalUnit": "Count",
+      "charsLeft": "{n} characters left",
+      "pX": "X post",
+      "pXHint": "280 characters, the limit for a standard post on X.",
+      "pMeta": "Meta description",
+      "pMetaHint": "About 160 characters before search results cut it off.",
+      "pEssay": "Essay, 500 words",
+      "pEssayHint": "A common essay or assignment length.",
+      "pTalk": "5-minute talk",
+      "pTalkHint": "About 650 words at a relaxed speaking pace."
     }
   },
   "character-counter": {
@@ -399,7 +428,16 @@
       "list": "List items",
       "classic": "Start with \"Lorem ipsum\"",
       "html": "HTML tags",
-      "chars": "characters"
+      "chars": "characters",
+      "pHeadline": "Headline",
+      "pHeadlineHint": "Eight words for a title or button mock-up.",
+      "pParagraph": "One paragraph",
+      "pParagraphHint": "A single block of filler text.",
+      "pArticle": "Article",
+      "pArticleHint": "Five paragraphs to fill a blog or page layout.",
+      "pList": "List",
+      "pListHint": "Six bullet items for a feature list.",
+      "pHtmlHint": "Five paragraphs wrapped in <p> tags, ready to paste into code."
     }
   },
   "slug-generator": {

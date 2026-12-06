@@ -334,7 +334,8 @@
       "xfadeLength": "Durée du fondu enchaîné",
       "matchLevels": "Harmoniser l'intensité sonore",
       "join": "Fusionner les fichiers",
-      "summary": "{n} fichiers · {d} au total"
+      "summary": "{n} fichiers · {d} au total",
+      "summary_one": "{n} fichier · {d} au total"
     }
   },
   "audio-speed": {
@@ -890,7 +891,16 @@
       "pBalancedHint": "720p, idéal pour partager",
       "pHigh": "Haute qualité",
       "pHighHint": "1080p, gain léger",
-      "pSizeHint": "Choisissez une taille en Mo"
+      "pSizeHint": "Choisissez une taille en Mo",
+      "uEmail": "E-mail (25 Mo)",
+      "uEmailHint": "Respecte la limite de 25 Mo des pièces jointes de la plupart des messageries.",
+      "uDiscordHint": "Respecte la limite d'envoi de 10 Mo d'un compte Discord gratuit.",
+      "uChat": "Applis de messagerie (16 Mo)",
+      "uChatHint": "Respecte la limite de 16 Mo pour les vidéos des applis de messagerie courantes.",
+      "uWeb": "Web 1080p",
+      "uWebHint": "Bonne qualité jusqu'en 1080p pour un site web ou une page vidéo.",
+      "compressBy": "Compresser selon",
+      "byQuality": "Qualité"
     }
   },
   "video-converter": {
@@ -1065,7 +1075,15 @@
       "capped": "Limité à {n} images. Raccourcissez l'extrait ou baissez la fréquence d'images.",
       "trySampleClip": "Essayer avec une vidéo d'exemple",
       "makingSample": "Enregistrement d'une vidéo d'exemple de 4 secondes...",
-      "sampleFailed": "Ce navigateur ne peut pas enregistrer d'exemple. Déposez votre propre vidéo."
+      "sampleFailed": "Ce navigateur ne peut pas enregistrer d'exemple. Déposez votre propre vidéo.",
+      "pSticker": "Sticker",
+      "pStickerHint": "240 px, 10 i/s, 64 couleurs : un fichier minuscule pour les réactions.",
+      "pChat": "Slack et Discord",
+      "pChatHint": "360 px, 12 i/s : assez léger pour les envois dans les chats.",
+      "pSmooth": "Fluide",
+      "pSmoothHint": "480 px à 20 i/s pour un mouvement plus fluide.",
+      "pHq": "Haute qualité",
+      "pHqHint": "640 px, 24 i/s, couleurs complètes. Fichier plus volumineux."
     }
   },
   "gif-maker-media": {
@@ -1365,8 +1383,22 @@
       "qHigh": "Élevée",
       "systemAudio": "Enregistrer le son du système ou de l'onglet",
       "audioNote": "Le son du système dépend du navigateur et de ce que vous partagez : Chrome et Edge peuvent capter le son d'un onglet partout, et le son de l'écran entier sous Windows et ChromeOS. Firefox et Safari n'enregistrent que la vidéo. Les téléphones ne peuvent pas partager leur écran depuis un navigateur.",
-      "shareDenied": "Le partage d'écran a été annulé ou bloqué."
-    }
+      "shareDenied": "Le partage d'écran a été annulé ou bloqué.",
+      "pTutorial": "Tutoriel",
+      "pTutorialHint": "L'écran, le son de l'ordinateur et votre voix à 30 i/s.",
+      "pBug": "Rapport de bug",
+      "pBugHint": "Sans son, 15 i/s et léger, facile à joindre à un ticket.",
+      "pMeeting": "Réunion",
+      "pMeetingHint": "Son de l'ordinateur et micro à 15 i/s, léger pour les longs appels.",
+      "pSmooth": "Mouvement fluide",
+      "pSmoothHint": "60 i/s en haute qualité pour les démos et les jeux. Fichiers plus volumineux."
+    },
+    "howto": [
+      "Choisissez le format, la qualité et la fréquence d'images, puis activez le micro ou le son du système si vous avez besoin de son.",
+      "Cliquez sur Démarrer l'enregistrement et sélectionnez l'écran, la fenêtre ou l'onglet à partager.",
+      "Mettez en pause et reprenez quand vous voulez, puis cliquez sur Arrêter.",
+      "Lisez l'enregistrement et téléchargez-le. Rien n'est envoyé en ligne."
+    ]
   },
   "webcam-recorder": {
     "name": "Enregistreur webcam",
@@ -1440,7 +1472,13 @@
       "noiseSuppression": "Réduction du bruit",
       "echoCancellation": "Annulation de l'écho",
       "autoGain": "Gain automatique",
-      "convertLatest": "Votre dernier enregistrement, prêt à être enregistré en WAV, MP3 ou un autre format :"
+      "convertLatest": "Votre dernier enregistrement, prêt à être enregistré en WAV, MP3 ou un autre format :",
+      "pVoice": "Note vocale",
+      "pVoiceHint": "Réduction du bruit et de l'écho avec contrôle du niveau, pour la voix dans une pièce normale.",
+      "pPodcast": "Podcast",
+      "pPodcastHint": "Réduction du bruit uniquement, pour que votre voix garde sa dynamique naturelle.",
+      "pMusic": "Musique",
+      "pMusicHint": "Aucun traitement, pour les instruments et le chant."
     }
   }
 }

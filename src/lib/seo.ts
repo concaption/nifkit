@@ -2,10 +2,16 @@ import type { Metadata } from "next";
 import { LOCALE_CODES, type Locale } from "./i18n";
 import { SITE } from "./site";
 
+/**
+ * Site pages that scripts/gen-og.mjs does not draw a card for; they share the home card. gen-og draws only home,
+ * categories (c-*), tags (t-*) and tools. Remove a page here once gen-og draws its own card.
+ */
+const OG_HOME_PAGES = new Set(["start", "settings", "sponsor", "privacy", "sitemap", "bookmarks", "contact", "offline"]);
+
 /** Social preview image for a page path (built by scripts/gen-og.mjs into public/og/). */
 export function ogImage(path: string) {
   const p = path.replace(/\/$/, "");
-  const name = !p ? "home" : p.startsWith("c/") ? `c-${p.slice(2)}` : p.startsWith("t/") ? `t-${p.slice(2)}` : p;
+  const name = !p || OG_HOME_PAGES.has(p) ? "home" : p.startsWith("c/") ? `c-${p.slice(2)}` : p.startsWith("t/") ? `t-${p.slice(2)}` : p.includes("/") ? "home" : p;
   return `${SITE.url}/og/${name}.jpg`;
 }
 

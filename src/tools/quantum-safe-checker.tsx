@@ -132,7 +132,7 @@ export default function QuantumSafeChecker({ t, c }: ToolProps) {
   const pqSig = sig.some((h) => h.rule.status === "safe");
   return (
     <div className="space-y-4">
-      <TextFile id="qs-in" label={t.input} value={text} set={setText} c={c} accept=".conf,.cfg,.txt,.pem,.crt,.cer,.pub,.json,.yaml,.yml,text/plain" binaryLabel="CERTIFICATE" openLabel={t.open} placeholder={t.placeholder} sample={SAMPLE} sampleLabel={t.sample} rows={10} />
+      <TextFile id="qs-in" label={t.input} value={text} set={setText} c={c} accept=".conf,.cfg,.txt,.pem,.crt,.cer,.pub,.json,.yaml,.yml,text/plain" binaryLabel="CERTIFICATE" openLabel={t.open} placeholder={t.placeholder} sample={SAMPLE} rows={10} />
       {text.trim() && (
         hits.length ? (
           <>

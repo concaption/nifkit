@@ -20,8 +20,24 @@
       "fair": "Mittel",
       "strong": "Stark",
       "veryStrong": "Sehr stark",
-      "bits": "Bit Entropie"
-    }
+      "bits": "Bit Entropie",
+      "pStrong": "Stark",
+      "pStrongHint": "20 Zeichen mit allen Zeichenarten, für die meisten Konten.",
+      "pEasy": "Einfach zu tippen",
+      "pEasyHint": "16 Buchstaben und Ziffern, keine ähnlich aussehenden Zeichen, zum Tippen auf dem Handy.",
+      "pWifi": "WLAN-Schlüssel",
+      "pWifiHint": "20 Buchstaben und Ziffern ohne ähnlich aussehende Zeichen, leicht einzugeben am Fernseher oder Drucker.",
+      "pPin": "PIN",
+      "pPinHint": "6 zufällige Ziffern für den Sperrbildschirm oder die Karte.",
+      "pMax": "Maximal",
+      "pMaxHint": "64 Zeichen für einen Passwortmanager-Tresor oder ein API-Secret."
+    },
+    "howto": [
+      "Lege die Länge fest und wähle die Zeichenarten: Großbuchstaben, Kleinbuchstaben, Ziffern und Sonderzeichen.",
+      "Aktiviere „Ähnlich aussehende Zeichen vermeiden“ oder gib Zeichen an, die ausgelassen werden sollen, falls eine Website einige davon ablehnt.",
+      "Lies das Passwort und seine Stärke ab. Klicke auf „Weiteres erzeugen“ für ein neues.",
+      "Lege unter „Anzahl“ fest, wie viele Passwörter auf einmal erstellt werden, und kopiere oder lade sie dann herunter."
+    ]
   },
   "passphrase-generator": {
     "name": "Passphrasen-Generator",
@@ -320,7 +336,8 @@
       "unsupported": "In diesem Browser nicht unterstützt",
       "summary": "{n} Dateien · {size} Metadaten entfernt",
       "note": "JPEG, PNG und WebP werden durch Löschen der Metadatenblöcke bereinigt, die Pixel bleiben unverändert. HEIC, AVIF und TIFF können im Browser nicht direkt bearbeitet werden; sie werden als JPEG neu kodiert, was nur funktioniert, wenn dein Browser das Format öffnen kann (HEIC: Safari).",
-      "trySample": "Beispieldatei ausprobieren"
+      "trySample": "Beispieldatei ausprobieren",
+      "summaryOne": "1 Datei · {size} an Metadaten entfernt"
     }
   }
 }

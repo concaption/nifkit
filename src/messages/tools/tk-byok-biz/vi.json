@@ -1,0 +1,40 @@
+{
+  "stock-quotes": {
+    "name": "Giá cổ phiếu",
+    "desc": "Giá cổ phiếu trực tiếp và danh sách theo dõi bằng khóa Finnhub hoặc Twelve Data miễn phí của riêng bạn. Tìm theo tên công ty, xem biến động và biên độ trong ngày, biểu đồ 90 ngày và xuất ra CSV. Khóa của bạn được mã hóa ngay trong trình duyệt.",
+    "howto": [
+      "Chọn Finnhub hoặc Twelve Data và dán khóa API miễn phí của bạn một lần. Khóa được mã hóa trên thiết bị này và chỉ gửi đến dịch vụ đó.",
+      "Tìm theo tên công ty hoặc nhập mã rồi nhấn Enter để thêm vào danh sách theo dõi.",
+      "Nhấp vào một mã để xem chi tiết: giá mở cửa, giá đóng cửa trước đó, biên độ trong ngày và 52 tuần, cùng biểu đồ 90 ngày (Twelve Data).",
+      "Làm mới, bật tự động làm mới, hoặc sao chép và tải xuống bảng giá. Danh sách theo dõi được lưu trong liên kết của trang."
+    ],
+    "t": {
+      "provider": "Nguồn dữ liệu",
+      "add": "Thêm mã",
+      "addPh": "Tìm công ty hoặc nhập mã (AAPL, VOD.L, BTC/USD)",
+      "refresh": "Làm mới",
+      "auto": "Làm mới mỗi phút",
+      "updated": "Cập nhật {time}",
+      "slowTd": "Gói miễn phí của Twelve Data cho phép 8 yêu cầu mỗi phút, nên danh sách theo dõi dài sẽ làm mới chậm.",
+      "close": "Đóng",
+      "loading": "Đang tải...",
+      "loadingChart": "Đang tải biểu đồ...",
+      "noChart": "Không có lịch sử giá cho mã này.",
+      "chartTdOnly": "Biểu đồ cần Twelve Data: gói miễn phí của Finnhub không có lịch sử giá.",
+      "chartLabel": "Giá đóng cửa hằng ngày của {sym} từ {from} đến {to}",
+      "open": "Mở cửa",
+      "prevClose": "Đóng cửa trước đó",
+      "dayRange": "Biên độ trong ngày",
+      "range52": "Biên độ 52 tuần",
+      "volume": "Khối lượng",
+      "empty": "Danh sách theo dõi của bạn đang trống. Hãy thêm một mã ở trên.",
+      "remove": "Xóa {sym}",
+      "copy": "Sao chép bảng",
+      "csv": "Tải CSV",
+      "errLimit": "Đã đạt giới hạn yêu cầu của {name}. Hãy đợi một phút rồi làm mới.",
+      "errSymbol": "Mã không xác định",
+      "errPaid": "Thị trường này cần gói trả phí",
+      "privacy": "Yêu cầu được gửi từ trình duyệt này thẳng đến {name} bằng khóa của riêng bạn, không qua Nifkit. Giá có thể bị trễ tùy theo sàn giao dịch và gói của bạn. Chỉ mang tính tham khảo, không phải lời khuyên đầu tư."
+    }
+  }
+}

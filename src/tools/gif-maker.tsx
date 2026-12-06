@@ -5,7 +5,7 @@ import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { Download, Play } from "@/components/icons";
-import { Check, Controls, ErrorText, Segmented, download, fmt, formatBytes, type ToolProps, MoreOptions } from "./kit";
+import { Check, Controls, ErrorText, Presets, Segmented, download, fmt, formatBytes, usePresets, type ToolProps, MoreOptions } from "./kit";
 import { CHECKER, ctx2d, newCanvas, tick } from "./_image-2/canvas";
 import { ImageListView, useImageList } from "./_image-2/ImageList";
 import { ColorField, Grow } from "./_image-2/ui";
@@ -29,6 +29,14 @@ export default function GifMaker({ t, c }: ToolProps) {
     h: number;
   } | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const presets = usePresets(
+    [
+      { id: "chat", label: t.pChat, hint: t.pChatHint, values: { width: "320", delay: 200, colors: "128", boomerang: false } },
+      { id: "slideshow", label: t.pSlideshow, hint: t.pSlideshowHint, values: { width: "640", delay: 1500, colors: "256", boomerang: false } },
+      { id: "boomerang", label: t.pBoomerang, hint: t.pBoomerangHint, values: { width: "480", delay: 100, boomerang: true } },
+    ],
+    { width: [width, setWidth], delay: [delay, setDelay], colors: [colors, setColors], boomerang: [boomerang, setBoomerang] },
+  );
   const items = list.items;
 
   useEffect(() => () => void (out && URL.revokeObjectURL(out.url)), [out]);
@@ -90,6 +98,7 @@ export default function GifMaker({ t, c }: ToolProps) {
       />
       {items.length > 0 && (
         <Controls>
+          <Presets ctl={presets} c={c} className="basis-full" />
           <Select
             label={t.width}
             value={width}

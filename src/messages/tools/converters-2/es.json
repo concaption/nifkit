@@ -209,7 +209,8 @@
       "note": "L/100 km y galones cada 100 millas miden el consumo, así que cuanto menor, mejor. mpg y km/L miden la distancia, así que cuanto mayor, mejor.",
       "positive": "Introduce un valor mayor que cero.",
       "per100km": "Combustible usado cada 100 km",
-      "per100mi": "Combustible usado cada 100 millas"
+      "per100mi": "Combustible usado cada 100 millas",
+      "u_kmgalUK": "Kilómetros por galón imperial"
     }
   },
   "angle-converter": {

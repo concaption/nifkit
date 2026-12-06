@@ -36,6 +36,7 @@ export function LogInput({
   accept: string;
   placeholder?: string;
   sample?: string;
+  /** Defaults to the common "Try a sample". */
   sampleLabel?: string;
   rows?: number;
   hint?: string;
@@ -55,10 +56,10 @@ export function LogInput({
   return (
     <div className="min-w-0 space-y-2">
       <PaneHeader label={label} htmlFor="log-in">
-        {sample && sampleLabel && !value.text && (
+        {sample && !value.text && (
           <Button type="button" size="sm" variant="secondary" className="gap-1.5" onClick={() => onChange({ text: sample })}>
             <Sparkles size={15} aria-hidden="true" />
-            {sampleLabel}
+            {sampleLabel ?? c.trySample}
           </Button>
         )}
         <Button type="button" size="sm" variant="ghost" disabled={!value.text} onClick={() => onChange({ text: "" })}>

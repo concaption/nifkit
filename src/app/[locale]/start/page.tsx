@@ -24,5 +24,5 @@ export async function generateMetadata({ params }: P) {
 export default async function Start({ params }: P) {
   const { locale } = await params;
   const m = await getMessages(locale as Locale);
-  return <StartPage locale={locale} ui={m.ui as unknown as Record<string, string>} />;
+  return <StartPage locale={locale} ui={m.ui as unknown as Record<string, string>} common={m.common as unknown as Record<string, string>} />;
 }

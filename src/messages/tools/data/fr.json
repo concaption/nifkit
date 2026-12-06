@@ -480,7 +480,21 @@
       "tableName": "Nom de la table",
       "typeName": "Nom du type",
       "dialect": "Base de données",
-      "previewCut": "L'aperçu est raccourci ; la copie et le téléchargement incluent tout."
+      "previewCut": "L'aperçu est raccourci ; la copie et le téléchargement incluent tout.",
+      "locale": "Noms et lieux",
+      "loc_mixed": "Mixte (monde entier)",
+      "loc_en-US": "Anglais (États-Unis)",
+      "loc_en-GB": "Anglais (Royaume-Uni)",
+      "loc_de-DE": "Allemand",
+      "loc_fr-FR": "Français",
+      "loc_es-ES": "Espagnol",
+      "loc_it-IT": "Italien",
+      "loc_pt-BR": "Portugais (Brésil)",
+      "loc_nl-NL": "Néerlandais",
+      "loc_ja-JP": "Japonais",
+      "loc_zh-CN": "Chinois",
+      "loc_hi-IN": "Indien",
+      "loc_ar-SA": "Arabe (Arabie saoudite)"
     }
   },
   "json-minifier": {

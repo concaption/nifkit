@@ -58,7 +58,8 @@
       "font": "字体",
       "fontFromPdf": "来自 PDF（{font}）",
       "fontDefault": "Word 默认",
-      "privacy": "你的文件不会离开此设备。设置会保存在这里。"
+      "privacy": "你的文件不会离开此设备。设置会保存在这里。",
+      "remembered": "设置会保存在此浏览器中。"
     }
   },
   "pdf-to-excel": {
@@ -117,7 +118,8 @@
       "decAuto": "自动识别",
       "decDot": "点 (1,234.56)",
       "decComma": "逗号 (1.234,56)",
-      "privacy": "你的文件不会离开此设备。设置会保存在这里。"
+      "privacy": "你的文件不会离开此设备。设置会保存在这里。",
+      "remembered": "设置会保存在此浏览器中。"
     }
   },
   "jpg-to-pdf": {

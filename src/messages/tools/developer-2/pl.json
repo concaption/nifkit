@@ -1228,7 +1228,13 @@
       "stop": "Zatrzymaj",
       "wav": "Pobierz WAV",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wybierz opcję Tekst na Morse'a lub Morse na tekst.",
+      "Wpisz lub wklej tekst albo kod Morse'a, albo kliknij Wypróbuj przykład.",
+      "Przeczytaj tłumaczenie i skopiuj je.",
+      "Ustaw szybkość i ton, a następnie kliknij Odtwórz, aby je usłyszeć, lub pobierz jako plik WAV."
+    ]
   },
   "rot13": {
     "name": "Koder / dekoder ROT13",

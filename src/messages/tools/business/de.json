@@ -77,7 +77,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, Vereinigtes Königreich\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\nz. Hd. Sara Khan\n48 Market Road\nLeeds LS1 6DT, Vereinigtes Königreich",
       "ex_items": "Website-Relaunch\nTexterstellung, pro Seite\nHosting, 12 Monate",
-      "lineN": "Position {n}"
+      "lineN": "Position {n}",
+      "dir": "Richtung",
+      "dirAuto": "Automatisch",
+      "dirLtr": "Von links nach rechts",
+      "dirRtl": "Von rechts nach links",
+      "fontNote": "Für diese Sprache benötigt das PDF zusätzliche Schriftarten. „PDF herunterladen“ lädt sie einmalig ({size}) und speichert sie in diesem Browser.",
+      "fontLoading": "Schriftarten für diese Sprache werden heruntergeladen ({size}), nur beim ersten Mal...",
+      "pdfShaping": "Der Text-Shaper konnte nicht heruntergeladen werden (sind Sie offline?). Buchstaben in Schriften wie Hindi oder Arabisch werden in diesem PDF deshalb möglicherweise nicht korrekt verbunden. Nutzen Sie „Drucken“ und wählen Sie „Als PDF speichern“, oder versuchen Sie es online erneut."
     }
   },
   "receipt-generator": {
@@ -158,7 +165,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, Vereinigtes Königreich\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\nz. Hd. Sara Khan\n48 Market Road\nLeeds LS1 6DT, Vereinigtes Königreich",
       "ex_items": "Kaffeebohnen, 1 kg\nEspressomühle\nPapierfilter, 100er-Pack",
-      "lineN": "Position {n}"
+      "lineN": "Position {n}",
+      "dir": "Richtung",
+      "dirAuto": "Automatisch",
+      "dirLtr": "Von links nach rechts",
+      "dirRtl": "Von rechts nach links",
+      "fontNote": "Für diese Sprache benötigt das PDF zusätzliche Schriftarten. „PDF herunterladen“ lädt sie einmalig ({size}) und speichert sie in diesem Browser.",
+      "fontLoading": "Schriftarten für diese Sprache werden heruntergeladen ({size}), nur beim ersten Mal...",
+      "pdfShaping": "Der Text-Shaper konnte nicht heruntergeladen werden (sind Sie offline?). Buchstaben in Schriften wie Hindi oder Arabisch werden in diesem PDF deshalb möglicherweise nicht korrekt verbunden. Nutzen Sie „Drucken“ und wählen Sie „Als PDF speichern“, oder versuchen Sie es online erneut."
     }
   },
   "quote-generator": {
@@ -240,7 +254,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, Vereinigtes Königreich\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\nz. Hd. Sara Khan\n48 Market Road\nLeeds LS1 6DT, Vereinigtes Königreich",
       "ex_items": "Design der mobilen App\nEntwicklung, Stunden\nEinrichtung im App Store",
-      "lineN": "Position {n}"
+      "lineN": "Position {n}",
+      "dir": "Richtung",
+      "dirAuto": "Automatisch",
+      "dirLtr": "Von links nach rechts",
+      "dirRtl": "Von rechts nach links",
+      "fontNote": "Für diese Sprache benötigt das PDF zusätzliche Schriftarten. „PDF herunterladen“ lädt sie einmalig ({size}) und speichert sie in diesem Browser.",
+      "fontLoading": "Schriftarten für diese Sprache werden heruntergeladen ({size}), nur beim ersten Mal...",
+      "pdfShaping": "Der Text-Shaper konnte nicht heruntergeladen werden (sind Sie offline?). Buchstaben in Schriften wie Hindi oder Arabisch werden in diesem PDF deshalb möglicherweise nicht korrekt verbunden. Nutzen Sie „Drucken“ und wählen Sie „Als PDF speichern“, oder versuchen Sie es online erneut."
     }
   },
   "bill-generator": {
@@ -319,7 +340,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, Vereinigtes Königreich\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\nz. Hd. Sara Khan\n48 Market Road\nLeeds LS1 6DT, Vereinigtes Königreich",
       "ex_items": "Pizza Margherita\nCatering-Platte\nSoftdrink",
-      "lineN": "Position {n}"
+      "lineN": "Position {n}",
+      "dir": "Richtung",
+      "dirAuto": "Automatisch",
+      "dirLtr": "Von links nach rechts",
+      "dirRtl": "Von rechts nach links",
+      "fontNote": "Für diese Sprache benötigt das PDF zusätzliche Schriftarten. „PDF herunterladen“ lädt sie einmalig ({size}) und speichert sie in diesem Browser.",
+      "fontLoading": "Schriftarten für diese Sprache werden heruntergeladen ({size}), nur beim ersten Mal...",
+      "pdfShaping": "Der Text-Shaper konnte nicht heruntergeladen werden (sind Sie offline?). Buchstaben in Schriften wie Hindi oder Arabisch werden in diesem PDF deshalb möglicherweise nicht korrekt verbunden. Nutzen Sie „Drucken“ und wählen Sie „Als PDF speichern“, oder versuchen Sie es online erneut."
     }
   },
   "expense-report": {
@@ -406,7 +434,14 @@
       "ex_from": "Sara Khan\nMarketingleiterin\nsara@bluepeak.example",
       "ex_to": "Blue Peak Ltd\nBuchhaltung",
       "ex_items": "Zugticket hin und zurück\nHotel, 1 Nacht\nMittagessen mit Kunden",
-      "lineN": "Zeile {n}"
+      "lineN": "Zeile {n}",
+      "dir": "Richtung",
+      "dirAuto": "Automatisch",
+      "dirLtr": "Von links nach rechts",
+      "dirRtl": "Von rechts nach links",
+      "fontNote": "Für diese Sprache benötigt das PDF zusätzliche Schriftarten. „PDF herunterladen“ lädt sie einmalig ({size}) und speichert sie in diesem Browser.",
+      "fontLoading": "Schriftarten für diese Sprache werden heruntergeladen ({size}), nur beim ersten Mal...",
+      "pdfShaping": "Der Text-Shaper konnte nicht heruntergeladen werden (sind Sie offline?). Buchstaben in Schriften wie Hindi oder Arabisch werden in diesem PDF deshalb möglicherweise nicht korrekt verbunden. Nutzen Sie „Drucken“ und wählen Sie „Als PDF speichern“, oder versuchen Sie es online erneut."
     }
   },
   "packing-slip": {
@@ -491,7 +526,14 @@
       "ex_to": "Blue Peak Ltd\nz. Hd. Sara Khan\n48 Market Road\nLeeds LS1 6DT, Vereinigtes Königreich",
       "ex_items": "Keramiktasse, weiß\nUntersetzer-Set\nGeschenkbox",
       "ex_ship": "Blue Peak Ltd - Lager\n7 Dock Lane\nHull HU1 2AA, Vereinigtes Königreich",
-      "lineN": "Zeile {n}"
+      "lineN": "Zeile {n}",
+      "dir": "Richtung",
+      "dirAuto": "Automatisch",
+      "dirLtr": "Von links nach rechts",
+      "dirRtl": "Von rechts nach links",
+      "fontNote": "Für diese Sprache benötigt das PDF zusätzliche Schriftarten. „PDF herunterladen“ lädt sie einmalig ({size}) und speichert sie in diesem Browser.",
+      "fontLoading": "Schriftarten für diese Sprache werden heruntergeladen ({size}), nur beim ersten Mal...",
+      "pdfShaping": "Der Text-Shaper konnte nicht heruntergeladen werden (sind Sie offline?). Buchstaben in Schriften wie Hindi oder Arabisch werden in diesem PDF deshalb möglicherweise nicht korrekt verbunden. Nutzen Sie „Drucken“ und wählen Sie „Als PDF speichern“, oder versuchen Sie es online erneut."
     }
   },
   "purchase-order": {
@@ -576,7 +618,14 @@
       "ex_to": "Blue Peak Ltd\nz. Hd. Sara Khan\n48 Market Road\nLeeds LS1 6DT, Vereinigtes Königreich",
       "ex_items": "Bürostuhl\nDruckerpapier, Karton\nSchreibtischlampe",
       "ex_ship": "Blue Peak Ltd - Lager\n7 Dock Lane\nHull HU1 2AA, Vereinigtes Königreich",
-      "lineN": "Zeile {n}"
+      "lineN": "Zeile {n}",
+      "dir": "Richtung",
+      "dirAuto": "Automatisch",
+      "dirLtr": "Von links nach rechts",
+      "dirRtl": "Von rechts nach links",
+      "fontNote": "Für diese Sprache benötigt das PDF zusätzliche Schriftarten. „PDF herunterladen“ lädt sie einmalig ({size}) und speichert sie in diesem Browser.",
+      "fontLoading": "Schriftarten für diese Sprache werden heruntergeladen ({size}), nur beim ersten Mal...",
+      "pdfShaping": "Der Text-Shaper konnte nicht heruntergeladen werden (sind Sie offline?). Buchstaben in Schriften wie Hindi oder Arabisch werden in diesem PDF deshalb möglicherweise nicht korrekt verbunden. Nutzen Sie „Drucken“ und wählen Sie „Als PDF speichern“, oder versuchen Sie es online erneut."
     }
   },
   "proforma-invoice": {
@@ -663,7 +712,14 @@
       "ex_to": "Blue Peak Ltd\nz. Hd. Sara Khan\n48 Market Road\nLeeds LS1 6DT, Vereinigtes Königreich",
       "ex_items": "Baumwoll-T-Shirt, Größe M\nStoffbeutel aus Canvas\nWollschal",
       "ex_ship": "Blue Peak Ltd - Lager\n7 Dock Lane\nHull HU1 2AA, Vereinigtes Königreich",
-      "lineN": "Zeile {n}"
+      "lineN": "Zeile {n}",
+      "dir": "Richtung",
+      "dirAuto": "Automatisch",
+      "dirLtr": "Von links nach rechts",
+      "dirRtl": "Von rechts nach links",
+      "fontNote": "Für diese Sprache benötigt das PDF zusätzliche Schriftarten. „PDF herunterladen“ lädt sie einmalig ({size}) und speichert sie in diesem Browser.",
+      "fontLoading": "Schriftarten für diese Sprache werden heruntergeladen ({size}), nur beim ersten Mal...",
+      "pdfShaping": "Der Text-Shaper konnte nicht heruntergeladen werden (sind Sie offline?). Buchstaben in Schriften wie Hindi oder Arabisch werden in diesem PDF deshalb möglicherweise nicht korrekt verbunden. Nutzen Sie „Drucken“ und wählen Sie „Als PDF speichern“, oder versuchen Sie es online erneut."
     }
   },
   "credit-note": {
@@ -745,7 +801,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, Vereinigtes Königreich\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\nz. Hd. Sara Khan\n48 Market Road\nLeeds LS1 6DT, Vereinigtes Königreich",
       "ex_items": "Hosting-Erstattung, 12 Monate\nNicht genutzte Inhaltsseiten\nRabatt wegen verspäteter Lieferung",
-      "lineN": "Position {n}"
+      "lineN": "Position {n}",
+      "dir": "Richtung",
+      "dirAuto": "Automatisch",
+      "dirLtr": "Von links nach rechts",
+      "dirRtl": "Von rechts nach links",
+      "fontNote": "Für diese Sprache benötigt das PDF zusätzliche Schriftarten. „PDF herunterladen“ lädt sie einmalig ({size}) und speichert sie in diesem Browser.",
+      "fontLoading": "Schriftarten für diese Sprache werden heruntergeladen ({size}), nur beim ersten Mal...",
+      "pdfShaping": "Der Text-Shaper konnte nicht heruntergeladen werden (sind Sie offline?). Buchstaben in Schriften wie Hindi oder Arabisch werden in diesem PDF deshalb möglicherweise nicht korrekt verbunden. Nutzen Sie „Drucken“ und wählen Sie „Als PDF speichern“, oder versuchen Sie es online erneut."
     }
   },
   "invoice-hours": {
@@ -828,7 +891,14 @@
       "ex_from": "Northwind Studio\n12 Harbour Street\nBristol BS1 4DJ, Vereinigtes Königreich\nhello@northwind.example",
       "ex_to": "Blue Peak Ltd\nz. Hd. Sara Khan\n48 Market Road\nLeeds LS1 6DT, Vereinigtes Königreich",
       "ex_items": "Discovery-Workshop\nBackend-Entwicklung\nCode-Review und Deployment",
-      "lineN": "Position {n}"
+      "lineN": "Position {n}",
+      "dir": "Richtung",
+      "dirAuto": "Automatisch",
+      "dirLtr": "Von links nach rechts",
+      "dirRtl": "Von rechts nach links",
+      "fontNote": "Für diese Sprache benötigt das PDF zusätzliche Schriftarten. „PDF herunterladen“ lädt sie einmalig ({size}) und speichert sie in diesem Browser.",
+      "fontLoading": "Schriftarten für diese Sprache werden heruntergeladen ({size}), nur beim ersten Mal...",
+      "pdfShaping": "Der Text-Shaper konnte nicht heruntergeladen werden (sind Sie offline?). Buchstaben in Schriften wie Hindi oder Arabisch werden in diesem PDF deshalb möglicherweise nicht korrekt verbunden. Nutzen Sie „Drucken“ und wählen Sie „Als PDF speichern“, oder versuchen Sie es online erneut."
     }
   },
   "amount-in-words": {
@@ -901,8 +971,24 @@
       "errCheck": "Die letzte Ziffer sollte {d} sein. Prüfe die Nummer oder lass die Prüfziffer weg.",
       "bulk": "Mehrere Barcodes",
       "bulkHint": "Ein Wert pro Zeile. Lädt eine ZIP-Datei mit SVG-Dateien herunter.",
-      "bulkCount": "{ok} bereit, {bad} mit Fehlern"
-    }
+      "bulkCount": "{ok} bereit, {bad} mit Fehlern",
+      "pRetail": "Handelsprodukt",
+      "pRetailHint": "EAN-13, der Barcode auf Produkten, die weltweit in Geschäften verkauft werden.",
+      "pUs": "Einzelhandel USA und Kanada",
+      "pUsHint": "UPC-A, der 12-stellige Produktcode in Nordamerika.",
+      "pShipping": "Versandetikett",
+      "pShippingHint": "Code 128 für Sendungsnummern, Artikelnummern sowie beliebige Buchstaben oder Ziffern.",
+      "pInventory": "Inventaretikett",
+      "pInventoryHint": "Code 39 für Inventarkennzeichen, Ausweise und ältere Scanner.",
+      "pSmall": "Kleine Verpackung",
+      "pSmallHint": "EAN-8, der kurze Code für Artikel, die zu klein für EAN-13 sind."
+    },
+    "howto": [
+      "Wähle den Barcode-Typ: Code 128, EAN-13, UPC-A, EAN-8 oder Code 39.",
+      "Gib den Wert ein. Bei EAN und UPC wird die Prüfziffer automatisch ergänzt.",
+      "Lege Strichbreite, Höhe und Farben fest und entscheide, ob der Text unter den Strichen angezeigt werden soll.",
+      "Lade den Barcode als SVG oder PNG herunter. Für viele Codes öffnest du Barcodes im Stapel und lädst eine ZIP-Datei herunter."
+    ]
   },
   "break-even-calculator": {
     "name": "Break-even-Rechner",
@@ -932,7 +1018,28 @@
       "revenue": "Umsatz",
       "totalCost": "Gesamtkosten",
       "bePoint": "Break-even",
-      "chartNote": "Unten die verkauften Einheiten. Der Gewinn beginnt dort, wo die Umsatzlinie die Kostenlinie kreuzt."
+      "chartNote": "Unten die verkauften Einheiten. Der Gewinn beginnt dort, wo die Umsatzlinie die Kostenlinie kreuzt.",
+      "kind": "Geschäftsart",
+      "kindUnits": "Produkte (Stück)",
+      "kindSubs": "Abonnements (Kunden)",
+      "subFixed": "Monatliche Fixkosten",
+      "subFixedHint": "Gehälter, Miete, Tools: Kosten, die nicht mit der Kundenzahl wachsen.",
+      "subPrice": "Preis pro Kunde und Monat",
+      "subPriceHint": "Dein ARPU.",
+      "subVariable": "Kosten pro Kunde und Monat",
+      "subVariableHint": "Hosting, Support und Zahlungsgebühren pro Kunde.",
+      "subNow": "Aktuelle Kunden",
+      "subAdds": "Netto-Neukunden pro Monat",
+      "subAddsHint": "Neukunden minus Kündigungen.",
+      "subNeed": "Kunden bis zur Gewinnschwelle",
+      "subNeedSub": "{mrr} MRR bei {m} Gewinn pro Kunde und Monat",
+      "subGap": "Noch benötigte Kunden",
+      "subThere": "Bereits erreicht",
+      "subMonths": "Monate bis zur Gewinnschwelle",
+      "subMonthsHint": "Bei deinem aktuellen Nettowachstum.",
+      "subProfit": "Aktueller Monatsgewinn",
+      "subProfitHint": "Aktuelle Kunden x Marge - Fixkosten.",
+      "subNote": "Fixkosten, die mit dem Wachstum steigen (Neueinstellungen), verschieben die Gewinnschwelle; prüfe sie jedes Quartal neu."
     }
   },
   "commission-calculator": {
@@ -1134,8 +1241,23 @@
       "schedule": "Tilgungsplan",
       "yearly": "Nach Jahr",
       "monthlyView": "Nach Monat",
-      "enterValues": "Gib einen Preis über dem Eigenkapital, einen Zinssatz und eine Laufzeit bis 50 Jahre ein."
-    }
+      "enterValues": "Gib einen Preis über dem Eigenkapital, einen Zinssatz und eine Laufzeit bis 50 Jahre ein.",
+      "costsTitle": "Steuern, Versicherung und Extras",
+      "pConv30": "30 Jahre, 20 % Anzahlung",
+      "pConv30Hint": "Der übliche konventionelle Kredit: keine PMI bei 20 % Anzahlung.",
+      "pConv15": "15 Jahre",
+      "pConv15Hint": "Höhere Rate, deutlich weniger Zinsen über die Laufzeit des Kredits.",
+      "pFha": "FHA, 3,5 % Anzahlung",
+      "pFhaHint": "Kredit mit niedriger Anzahlung und jährlicher Hypothekenversicherung (etwa 0,55 %).",
+      "pVa": "VA, 0 % Anzahlung",
+      "pVaHint": "Keine Anzahlung und keine monatliche Hypothekenversicherung für berechtigte Veteranen."
+    },
+    "howto": [
+      "Gib den Kaufpreis, deine Anzahlung (als Betrag oder Prozentsatz), den Zinssatz und die Laufzeit ein.",
+      "Füge Grundsteuer, Wohngebäudeversicherung, HOA-Gebühren und PMI hinzu, um die vollständige monatliche Rate zu sehen.",
+      "Lies die monatliche Rate, die Gesamtzinsen, das Tilgungsdatum und die Gesamtkosten der Immobilie ab.",
+      "Probiere eine zusätzliche monatliche Zahlung aus, um die eingesparten Zinsen zu sehen, und öffne den Tilgungsplan nach Jahr oder Monat."
+    ]
   },
   "profit-margin": {
     "name": "Gewinnmargen-Rechner",
@@ -1159,7 +1281,18 @@
       "totalProfit": "Gesamtgewinn",
       "loss": "Die Kosten sind höher als der Preis, dieser Verkauf bringt also Verlust.",
       "enterValues": "Gib Zahlen ein, um das Ergebnis zu sehen.",
-      "priceTable": "Nötiger Preis je Marge"
+      "priceTable": "Nötiger Preis je Marge",
+      "modeGross": "Bruttogewinn",
+      "revenue": "Umsatz",
+      "revenueHint": "Gesamtverkäufe im Zeitraum.",
+      "cogs": "Herstellungskosten der verkauften Waren",
+      "cogsHint": "Direkte Kosten für das Verkaufte: Material, Produktion, Hosting bei SaaS.",
+      "opex": "Betriebskosten",
+      "opexHint": "Optional: Gehälter, Miete, Marketing.",
+      "grossProfit": "Bruttogewinn",
+      "cogsShare": "Anteil der Herstellungskosten am Umsatz",
+      "operatingProfit": "Betriebsgewinn",
+      "operatingMargin": "Betriebsmarge"
     }
   },
   "revenue-calculator": {
@@ -1275,7 +1408,13 @@
       "note": "Monats- und Halbmonatsbeträge sind die gleichmäßig verteilte Jahressumme. Wochenbeträge gelten für eine Arbeitswoche.",
       "enterValues": "Gib Lohn, Stunden pro Tag (bis 24) und Tage pro Woche (bis 7) ein.",
       "table": "Lohn je Zeitraum"
-    }
+    },
+    "howto": [
+      "Gib dein Gehalt ein und wähle den Zeitraum: Stunde, Tag, Woche, Monat oder Jahr.",
+      "Lege deine Stunden pro Tag, Tage pro Woche und eventuelle unbezahlte freie Wochen fest.",
+      "Sieh dir dein Jahres- und Stundengehalt sowie das Gehalt für alle anderen Zeiträume in der Tabelle an.",
+      "Gib einen Steuer- und Abzugssatz ein, um eine Schätzung des Nettogehalts zu sehen."
+    ]
   },
   "signature-extractor": {
     "name": "Unterschrift freistellen",

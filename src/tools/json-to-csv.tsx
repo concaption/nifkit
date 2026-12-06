@@ -47,7 +47,7 @@ export default function JsonToCsv({ t, c }: ToolProps) {
             ]}
           />
           <Check label={t.flatten} v={flat} set={setFlat} />
-          <MoreOptions t={t}>
+          <MoreOptions c={c}>
             <Select
               label={t.quoting}
               size="sm"

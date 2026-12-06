@@ -6,9 +6,13 @@ import { cn } from "@/lib/utils";
 import { Check, Controls, CopyButton, ErrorText, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
 import { PEERS, generate, isConsistent, parse, solve, stringify, type Grid, type Level } from "./_games-sc/sudoku";
 import { randInt } from "./_games-sc/rng";
-import { Banner, clock, useClock, useSaved } from "./_games-sc/ui";
+import { Banner, clock, load, save, useClock, useSaved } from "./_games-sc/ui";
 
 type Snap = { values: Grid; notes: number[] };
+/** The game in progress, saved so a reload or a closed tab carries on where it stopped. */
+type Saved = { level: Level; givens: Grid; solution: Grid; values: Grid; notes: number[]; mistakes: number; hints: number; secs: number };
+const CURRENT = "sudoku:current";
+const okGrid = (g: unknown) => Array.isArray(g) && g.length === 81 && g.every((x) => Number.isInteger(x) && x >= 0 && x <= 511);
 
 export default function Sudoku({ t, c }: ToolProps) {
   const [mode, setMode] = useState<"play" | "solver">("play");
@@ -28,6 +32,9 @@ export default function Sudoku({ t, c }: ToolProps) {
   const [importText, setImportText] = useState("");
   const [err, setErr] = useState<string | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
+  const [resumeSecs, setResumeSecs] = useState(0);
+  const firstRun = useRef(true);
+  const skipLevel = useRef(false);
 
   const newGame = useCallback((lv: Level) => {
     const { puzzle, solution } = generate(lv, randInt);
@@ -39,10 +46,36 @@ export default function Sudoku({ t, c }: ToolProps) {
     setMistakes(0);
     setHints(0);
     setErr(null);
+    setResumeSecs(0);
     setGameId((g) => g + 1);
   }, []);
 
   useEffect(() => {
+    if (skipLevel.current) {
+      skipLevel.current = false;
+      return;
+    }
+    if (firstRun.current && mode === "play") {
+      firstRun.current = false;
+      const g = load<Saved | null>(CURRENT, null);
+      if (g && okGrid(g.givens) && okGrid(g.solution) && okGrid(g.values) && okGrid(g.notes) && ["easy", "medium", "hard", "expert"].includes(g.level)) {
+        setGivens(g.givens);
+        setSolution(g.solution);
+        setValues(g.values);
+        setNotes(g.notes);
+        setHistory([]);
+        setMistakes(g.mistakes || 0);
+        setHints(g.hints || 0);
+        setResumeSecs(g.secs || 0);
+        setGameId((x) => x + 1);
+        if (g.level !== level) {
+          skipLevel.current = true;
+          setLevel(g.level);
+        }
+        return;
+      }
+    }
+    firstRun.current = false;
     if (mode === "play") newGame(level);
     else {
       const blank = new Array(81).fill(0);
@@ -56,7 +89,14 @@ export default function Sudoku({ t, c }: ToolProps) {
   }, [mode, level, newGame]);
 
   const solved = mode === "play" && solution[0] !== 0 && values.every((v, i) => v === solution[i]);
-  const secs = useClock(mode === "play" && !solved, gameId);
+  const secs = useClock(mode === "play" && !solved, gameId, resumeSecs);
+
+  // Save the game in progress; forget it once solved.
+  useEffect(() => {
+    if (mode !== "play" || solution[0] === 0) return;
+    if (solved) save(CURRENT, null);
+    else save(CURRENT, { level, givens, solution, values, notes, mistakes, hints, secs } satisfies Saved);
+  }, [mode, level, givens, solution, values, notes, mistakes, hints, secs, solved]);
   const counted = useRef(-1);
   useEffect(() => {
     if (!solved || counted.current === gameId) return;
@@ -180,6 +220,21 @@ export default function Sudoku({ t, c }: ToolProps) {
     e.preventDefault();
   };
 
+  // Digits, erase, notes and undo also work when focus is elsewhere on the page (after tapping the number pad).
+  const onKeyRef = useRef(onKey);
+  onKeyRef.current = onKey;
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (e.defaultPrevented || el?.closest("input, textarea, select, [contenteditable=true], [role=grid], [role=listbox], [role=combobox]")) return;
+      if (e.altKey || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() !== "z")) return;
+      if (!/^[0-9nN]$/.test(e.key) && e.key !== "Backspace" && e.key !== "Delete" && e.key.toLowerCase() !== "z") return;
+      onKeyRef.current(e as unknown as React.KeyboardEvent);
+    };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, []);
+
   useEffect(() => {
     if (!gridRef.current?.contains(document.activeElement)) return;
     gridRef.current.querySelector<HTMLElement>(`[data-i="${sel}"]`)?.focus({ preventScroll: true });
@@ -199,7 +254,7 @@ export default function Sudoku({ t, c }: ToolProps) {
       </Controls>
 
       {mode === "play" && (
-        <Stats>
+        <Stats className="grid-cols-4 gap-2 sm:grid-cols-4 sm:gap-3">
           <Stat label={t.time} value={clock(secs)} />
           <Stat label={t.mistakes} value={mistakes} />
           <Stat label={t.hintsUsed} value={hints} />
@@ -271,7 +326,12 @@ export default function Sudoku({ t, c }: ToolProps) {
                 className="h-12 rounded-lg border border-border bg-surface-card text-lg font-semibold text-text-primary shadow-xs hover:border-border-hover hover:bg-surface-section focus-visible:shadow-focus focus-visible:outline-none disabled:opacity-35"
                 aria-label={fmt(noteMode ? t.noteDigit : t.placeDigit, { d: d + 1 })}
               >
-                {d + 1}
+                <span className="block leading-none">{d + 1}</span>
+                {mode === "play" && solution[0] !== 0 && (
+                  <span className="mt-0.5 block text-[10px] font-normal leading-none text-text-tertiary" aria-hidden="true">
+                    {Math.max(0, 9 - digitCount(d + 1))}
+                  </span>
+                )}
               </button>
             ))}
           </div>

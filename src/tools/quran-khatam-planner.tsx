@@ -210,7 +210,7 @@ export default function QuranKhatamPlanner({ t }: ToolProps) {
         )}
         <Note icon={<Info size={15} />}>{t.note}</Note>
       </div>
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.plan}>
           <Select
             label={t.unit}

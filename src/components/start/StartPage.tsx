@@ -6,10 +6,11 @@
 // are separate chunks loaded only when shown.
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
-import { Bookmark, Check, SlidersHorizontal } from "@/components/icons";
-import { useStart, type WidgetId } from "@/lib/start";
-import { activeMode, applySchedule, updateMode, useModes } from "@/lib/focus/modes";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { ArrowLeft, Bookmark, Check, Home, LayoutGrid, Plus, SlidersHorizontal, Sparkles } from "@/components/icons";
+import { catOf, isBase, toolOf, useStart, type WidgetId, type WidgetSlot } from "@/lib/start";
+import { activeMode, addMode, applySchedule, modeFromData, readShareConfig, updateMode, useModes, type Mode } from "@/lib/focus/modes";
+import type { Design } from "@/lib/start-designs";
 import { anyOn, getMix, sameLevels, setMix, useMix } from "@/lib/focus/sounds";
 import { setProfile } from "@/lib/focus/pomodoro";
 import { loadedAmbient, stopAmbient } from "@/lib/focus/player";
@@ -26,7 +27,10 @@ import { useWallpaper } from "./modes/useWallpaper";
 import ModeSwitcher, { modeName } from "./modes/ModeSwitcher";
 import StartGrid, { widthClass } from "./StartGrid";
 import type { Cols } from "@/lib/focus/modes";
-import { GHOST_BTN, type Ui } from "./widgets/common";
+import { GHOST_BTN, useIndex, type Ui } from "./widgets/common";
+import TemplateLayout, { type Zone } from "./Layouts";
+import { Dock, GenericWidget } from "./os/ToolWidgets";
+import { OSProvider, useLookups, type StartOS } from "./os/context";
 
 const Skel = ({ h }: { h: string }) => <div className={cn("skeleton rounded-2xl", h)} aria-hidden="true" />;
 const PomodoroWidget = dynamic(() => import("./widgets/PomodoroWidget"), { ssr: false, loading: () => <Skel h="h-80" /> });
@@ -43,25 +47,105 @@ const RadioWidget = dynamic(() => import("./widgets/RadioWidget"), { ssr: false,
 const Customize = dynamic(() => import("./modes/Customize"), { ssr: false });
 const Effects = dynamic(() => import("./modes/Effects"), { ssr: false });
 const ManageModes = dynamic(() => import("./modes/ManageModes"), { ssr: false });
+const DesignGallery = dynamic(() => import("./modes/DesignGallery"), { ssr: false });
+const SoundDock = dynamic(() => import("./os/SoundDock"), { ssr: false, loading: () => <Skel h="h-14 w-72 mx-auto !rounded-full" /> });
+const AppDrawer = dynamic(() => import("./os/AppDrawer"), { ssr: false });
+const WidgetGallery = dynamic(() => import("./os/WidgetGallery"), { ssr: false });
+const ToolPanel = dynamic(() => import("./os/ToolPanel"), { ssr: false });
 
 /** Seconds without pointer movement before the header controls fade out (pointer devices only, see globals.css). */
 const IDLE_MS = 2500;
 
-export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
+export default function StartPage({ locale, ui, common }: { locale: string; ui: Ui; common: Record<string, string> }) {
   const prefs = useStart();
   const modes = useModes();
-  const mode = activeMode(modes);
+  // "Try" a home design (or open a shared link): shown on the page without saving until "Use".
+  const [trial, setTrial] = useState<{ mode: Mode; name: string; from: "design" | "link" } | null>(null);
+  const mode = trial?.mode ?? activeMode(modes);
+  const [designs, setDesigns] = useState(false);
+  // Customize studio footprint: the page makes room for it (desktop: inline-end panel; phone: bottom sheet).
+  const [studio, setStudio] = useState<{ side: number; bottom: number }>({ side: 0, bottom: 0 });
+  // With the desktop studio open the page breaks out of the site container and fills the viewport left of the
+  // panel (normal side gutter), so the live result uses the freed space instead of a squeezed centred column.
+  const frame = useRef<HTMLDivElement>(null);
+  const [room, setRoom] = useState<CSSProperties | undefined>(undefined);
+  useLayoutEffect(() => {
+    const el = frame.current?.parentElement;
+    if (!studio.side || !el) return setRoom(studio.bottom ? { paddingBottom: studio.bottom } : undefined);
+    const fit = () => {
+      const r = el.getBoundingClientRect();
+      const cw = document.documentElement.clientWidth;
+      const rtl = getComputedStyle(el).direction === "rtl";
+      const startGap = rtl ? cw - r.right : r.left;
+      const endGap = rtl ? r.left : cw - r.right;
+      const gutter = cw >= 1024 ? 40 : 24;
+      setRoom({ marginInlineStart: gutter - startGap, marginInlineEnd: gutter - endGap + studio.side });
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [studio.side, studio.bottom]);
   const mix = useMix();
   const [mounted, setMounted] = useState(false);
   const [customize, setCustomize] = useState(false);
   const [manage, setManage] = useState(false);
   const [editing, setEditing] = useState(false);
   const [idle, setIdle] = useState(false);
+  const [drawer, setDrawer] = useState(false);
+  const [gallery, setGallery] = useState(false);
+  const [panel, setPanel] = useState<string | null>(null);
+  const [wantIx, setWantIx] = useState(false);
   // Load the sheets' code on first open, then keep them mounted so closing animates and restores focus.
-  const [seen, setSeen] = useState({ c: false, m: false });
+  const [seen, setSeen] = useState({ c: false, m: false, d: false, g: false, p: false, z: false });
   useEffect(() => {
-    if (customize || manage) setSeen((s) => ({ c: s.c || customize, m: s.m || manage }));
-  }, [customize, manage]);
+    if (customize || manage || drawer || gallery || panel || designs) setSeen((s) => ({ c: s.c || customize, m: s.m || manage, d: s.d || drawer, g: s.g || gallery, p: s.p || !!panel, z: s.z || designs }));
+  }, [customize, manage, drawer, gallery, panel, designs]);
+  // A shared link (#mode=...) opens as a preview; the hash is cleared so a reload does not re-open it.
+  useEffect(() => {
+    const m = /^#mode=([A-Za-z0-9_-]+)$/.exec(location.hash);
+    if (!m) return;
+    history.replaceState(null, "", location.pathname + location.search);
+    const data = readShareConfig(m[1]);
+    if (data) setTrial({ mode: { id: "trial-link", ...data }, name: ui.startShared, from: "link" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // Escape leaves a preview (and returns to the design library it came from).
+  useEffect(() => {
+    if (!trial) return;
+    const on = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      e.preventDefault();
+      const back = trial.from === "design";
+      setTrial(null);
+      if (back) setDesigns(true);
+    };
+    window.addEventListener("keydown", on);
+    return () => window.removeEventListener("keydown", on);
+  }, [trial]);
+  const tryDesign = (d: Design, name: string) => {
+    setDesigns(false);
+    setCustomize(false);
+    setTrial({ mode: { id: `trial-${d.id}`, ...modeFromData(d.data) }, name, from: "design" });
+  };
+  const applyTrial = (edit: boolean) => {
+    if (!trial) return;
+    const { id: _id, ...data } = trial.mode;
+    void _id;
+    addMode(data, trial.name);
+    setTrial(null);
+    if (edit) setCustomize(true);
+  };
+  // Alt+Shift+A opens the app drawer.
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      if (e.altKey && e.shiftKey && e.code === "KeyA") {
+        e.preventDefault();
+        setDrawer((d) => !d);
+      }
+    };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, []);
   useEffect(() => setMounted(true), []);
   // Bare by default (like a browser new tab): hide the site header and footer unless the user turned them on.
   // theme-script.ts sets this before paint on a full load; this keeps it right after client navigation and toggles.
@@ -142,10 +226,23 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
   const still = mode.night;
   const h12 = prefs.clock === "auto" ? undefined : prefs.clock === "12";
 
-  const render = (id: WidgetId): ReactNode => {
+  const layout = editing ? "grid" : mode.layout;
+  // The search index (tool names, descriptions, categories) loads only when something on screen needs it.
+  const shownRaw = mode.widgets.filter((w) => w.on);
+  const needIx = wantIx || customize || shownRaw.some((w) => !isBase(w.id) || w.id === "dock");
+  const ix = useIndex(locale, needIx);
+  const look = useLookups(ix);
+  const known = (w: WidgetSlot) => !ix || (w.id.startsWith("tool:") ? !!look.tool(toolOf(w.id)) : w.id.startsWith("cat:") ? look.hasCat(catOf(w.id)) : true);
+
+  const render = (w: WidgetSlot, zone?: Zone): ReactNode => {
+    const id = w.id;
+    if (!isBase(id)) return <GenericWidget slot={w} />;
     switch (id) {
-      case "clock":
-        return <Greeting locale={locale} ui={ui} name={prefs.name} hour={prefs.clock} onImage={image} compact={compact} style={mode.clockStyle} still={still} />;
+      case "clock": {
+        const hero = zone === "main" && (layout === "minimal" || layout === "relax" || layout === "night");
+        const size = hero ? "xl" : zone === "hero" || (zone === "band" && layout === "study") ? "s" : zone === "band" ? "m" : undefined;
+        return <Greeting locale={locale} ui={ui} name={prefs.name} hour={prefs.clock} onImage={image} compact={compact} style={mode.clockStyle} still={still} size={size} align={layout === "dashboard" && zone === "band" ? "start" : "center"} />;
+      }
       case "search":
         return <StartSearch locale={locale} ui={ui} engine={prefs.engine} />;
       case "onething":
@@ -153,7 +250,7 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
       case "pomodoro":
         return <PomodoroWidget ui={ui} modeId={mode.id} titleCountdown={mode.titleCountdown} compact={compact} />;
       case "sounds":
-        return <SoundsWidget ui={ui} compact={compact} sleep={mode.night ? 30 : undefined} />;
+        return zone === "dock" ? <SoundDock ui={ui} sleep={mode.night ? 30 : undefined} /> : <SoundsWidget ui={ui} compact={compact} sleep={mode.night ? 30 : undefined} />;
       case "stats":
         return <StatsWidget ui={ui} locale={locale} compact={compact} />;
       case "worldclocks":
@@ -181,18 +278,58 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
         return <NewsWidget ui={ui} locale={locale} compact={compact} />;
       case "radio":
         return <RadioWidget ui={ui} locale={locale} compact={compact} />;
+      case "dock":
+        return <Dock slot={w} />;
     }
   };
-  const shown = mode.widgets.filter((w) => w.on);
+  const label = (id: WidgetId): string => {
+    if (isBase(id)) return ui[`startW_${id}`] ?? id;
+    if (id.startsWith("tool:")) return look.tool(toolOf(id))?.name ?? toolOf(id);
+    if (id.startsWith("cat:")) return look.catName(catOf(id));
+    return mode.widgets.find((w) => w.id === id)?.name || ui.startFolder;
+  };
+  const shown = shownRaw.filter(known);
   const modeLabel = modeName(mode, ui);
+  const addWidget = useCallback(
+    (slot: WidgetSlot) => {
+      const cur = mode.widgets;
+      const had = cur.find((w) => w.id === slot.id);
+      if (had?.on) return;
+      const rest = cur.filter((w) => w.id !== slot.id);
+      const lastOn = rest.reduce((a, w, i) => (w.on ? i : a), -1);
+      const next = { ...(had ?? {}), ...slot, on: true };
+      updateMode(mode.id, { widgets: [...rest.slice(0, lastOn + 1), next, ...rest.slice(lastOn + 1)] });
+    },
+    [mode.id, mode.widgets],
+  );
+  const os: StartOS = useMemo(
+    () => ({
+      locale,
+      ui,
+      ix,
+      need: () => setWantIx(true),
+      tool: look.tool,
+      catName: look.catName,
+      modeName: modeLabel,
+      openPanel: (slug) => setPanel(slug),
+      openDrawer: () => setDrawer(true),
+      openGallery: () => setGallery(true),
+      addWidget,
+      updateSlot: (id, patch) => updateMode(mode.id, { widgets: mode.widgets.map((w) => (w.id === id ? { ...w, ...patch } : w)) }),
+      removeSlot: (id) => updateMode(mode.id, { widgets: mode.widgets.filter((w) => w.id !== id) }),
+      hasWidget: (id) => mode.widgets.some((w) => w.id === id && w.on),
+    }),
+    [locale, ui, ix, look, modeLabel, addWidget, mode.id, mode.widgets],
+  );
   const center = mode.valign === "center" && !editing;
   const font = mode.font === "site" ? undefined : `var(--fx-stack-${mode.font})`;
 
   return (
-    <>
+    <OSProvider value={os}>
       {mounted && <Background bg={mode.bg} dim={mode.dim} still={still} dark={image} wall={wall.view} />}
       {mounted && mode.effect !== "none" && !still && <Effects kind={mode.effect} dark={image || (mode.bg !== "wallpaper" && document.documentElement.classList.contains("dark"))} />}
       {mounted && <NightLayer on={mode.night} />}
+      <div ref={frame} style={room} className="motion-safe:transition-[margin,padding] motion-safe:duration-200">
       <div
         data-img={image || undefined}
         data-cards={mode.cards}
@@ -207,12 +344,30 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
         )}
       >
         <div data-idle={idle || undefined} className={cn("start-chrome relative z-30 flex items-center justify-between gap-2", editing && "sticky top-2 z-40 -mx-2 rounded-2xl bg-surface-page/80 p-1.5 shadow-xs backdrop-blur")}>
-          {mounted ? <ModeSwitcher ui={ui} state={modes} onCustomize={() => setCustomize(true)} onManage={() => setManage(true)} onEditLayout={() => setEditing(true)} /> : <span className="h-9" />}
-          {editing ? (
+          <div className="flex min-w-0 items-center gap-0.5">
+            {mounted ? <ModeSwitcher ui={ui} state={modes} onCustomize={() => setCustomize(true)} onManage={() => setManage(true)} onEditLayout={() => setEditing(true)} onAddWidget={() => setGallery(true)} onBrowse={() => setDesigns(true)} /> : <span className="h-9" />}
+            {!editing && (
+              <>
+                <Link prefetch={false} href={`/${locale}/`} className={GHOST_BTN} aria-label={ui.startHome} title={ui.startHome}>
+                  <Home size={16} aria-hidden="true" />
+                </Link>
+                <button type="button" onClick={() => setDrawer(true)} className={GHOST_BTN} aria-label={ui.startApps} title={`${ui.startApps} (Alt+Shift+A)`} aria-haspopup="dialog">
+                  <LayoutGrid size={16} aria-hidden="true" />
+                </button>
+              </>
+            )}
+          </div>
+          {trial ? null : editing ? (
+            <div className="flex items-center gap-1.5">
+            <button type="button" onClick={() => setGallery(true)} className={cn(GHOST_BTN, "border border-border bg-surface-card/80")} aria-haspopup="dialog">
+              <Plus size={15} aria-hidden="true" />
+              <span className="max-sm:sr-only">{ui.startAddWidget}</span>
+            </button>
             <button type="button" onClick={() => setEditing(false)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand-primary px-3.5 text-[13px] font-semibold text-brand-on-primary shadow-xs transition-colors hover:bg-brand-primary-hover focus-visible:shadow-focus focus-visible:outline-none touch:h-11">
               <Check size={15} aria-hidden="true" />
               {ui.startEditDone}
             </button>
+            </div>
           ) : (
             <div className="flex items-center gap-0.5">
               <Link prefetch={false} href={`/${locale}/bookmarks/`} className={GHOST_BTN} aria-label={ui.bmTitle} title={ui.bmTitle}>
@@ -258,22 +413,78 @@ export default function StartPage({ locale, ui }: { locale: string; ui: Ui }) {
             style={mode.scale !== 100 ? { zoom: mode.scale / 100 } : undefined}
             className={cn(!still && "animate-fade-in", compact ? "pt-4" : center ? "pt-4" : "pt-[6vh]", center && "my-auto pb-[8vh]", editing && "pb-24")}
           >
-            <StartGrid mode={mode} editing={editing} ui={ui} render={render} gap={compact ? "gap-4" : "gap-x-6 gap-y-8"} onChange={(widgets) => updateMode(mode.id, { widgets })} />
+            {layout === "grid" ? (
+              <StartGrid mode={editing ? mode : { ...mode, widgets: mode.widgets.filter((w) => !w.on || known(w)) }} editing={editing} ui={ui} render={render} label={label} gap={compact ? "gap-4" : "gap-x-6 gap-y-8"} onChange={(widgets) => updateMode(mode.id, { widgets })} />
+            ) : (
+              <TemplateLayout mode={mode} slots={shown} render={render} />
+            )}
             {!shown.length && !editing && (
-              <p className="py-16 text-center text-[14px] text-text-secondary">
-                <button type="button" className="font-medium text-brand-primary hover:underline" onClick={() => setEditing(true)}>
-                  {ui.startEditLayout}
-                </button>
-              </p>
+              <div className="flex flex-col items-center gap-3 py-16 text-center text-[14px] text-text-secondary">
+                <p>{ui.startEmpty}</p>
+                <div className="flex flex-wrap justify-center gap-2">
+                  <button type="button" className={cn(GHOST_BTN, "border border-border bg-surface-card/80")} onClick={() => setDesigns(true)}>
+                    <Sparkles size={15} aria-hidden="true" />
+                    {ui.startDesigns}
+                  </button>
+                  <button type="button" className={cn(GHOST_BTN, "border border-border bg-surface-card/80")} onClick={() => setEditing(true)}>
+                    <LayoutGrid size={15} aria-hidden="true" />
+                    {ui.startEditLayout}
+                  </button>
+                </div>
+              </div>
             )}
           </div>
         )}
       </div>
+      </div>
+      {trial && (
+        <div role="region" aria-label={ui.startPreviewing.replace("{name}", trial.name)} className="animate-pop-in fixed inset-x-3 top-3 z-50 mx-auto flex max-w-2xl flex-wrap items-center gap-2 rounded-2xl border border-border bg-surface-card/95 p-2 ps-3.5 text-text-primary shadow-2xl backdrop-blur-xl">
+          <Sparkles size={16} aria-hidden="true" className="shrink-0 text-brand-primary" />
+          <p className="min-w-0 flex-1 truncate text-[13.5px]">
+            {ui.startPreviewing.split("{name}").map((part, i) => (
+              <Fragment key={i}>
+                {i > 0 && (
+                  <strong className="font-semibold" dir="auto">
+                    {trial.name}
+                  </strong>
+                )}
+                {part}
+              </Fragment>
+            ))}
+          </p>
+          <div className="flex items-center gap-1.5">
+            <button type="button" onClick={() => (setTrial(null), trial.from === "design" && setDesigns(true))} className={cn(GHOST_BTN, "gap-1.5")} title="Esc">
+              <ArrowLeft size={15} aria-hidden="true" className="rtl:-scale-x-100" />
+              {ui.startPreviewBack}
+            </button>
+            <button type="button" onClick={() => applyTrial(true)} className={cn(GHOST_BTN, "border border-border max-sm:hidden")}>
+              <SlidersHorizontal size={15} aria-hidden="true" />
+              {ui.startDesignCopy}
+            </button>
+            <button type="button" onClick={() => applyTrial(false)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand-primary px-3.5 text-[13px] font-semibold text-brand-on-primary shadow-xs transition-colors hover:bg-brand-primary-hover focus-visible:shadow-focus focus-visible:outline-none touch:h-11">
+              <Check size={15} aria-hidden="true" />
+              {ui.startDesignUse}
+            </button>
+          </div>
+        </div>
+      )}
       {(customize || seen.c) && <Customize open={customize} onClose={() => setCustomize(false)} onEditLayout={() => {
             setCustomize(false);
             setEditing(true);
-          }} prefs={prefs} mode={mode} ui={ui} locale={locale} />}
+          }} onBrowse={() => (setCustomize(false), setDesigns(true))} onManage={() => setManage(true)} onStudio={setStudio} prefs={prefs} mode={mode} ui={ui} locale={locale} />}
+      {(designs || seen.z) && (
+        <DesignGallery
+          open={designs}
+          onClose={() => setDesigns(false)}
+          onTry={(d) => tryDesign(d, ui[`startDz_${d.id}`] ?? d.id)}
+          onUse={(d) => (addMode(d.data, ui[`startDz_${d.id}`] ?? d.id), setDesigns(false))}
+          onCopy={(d) => (addMode(d.data, ui[`startDz_${d.id}`] ?? d.id), setDesigns(false), setCustomize(true))}
+        />
+      )}
       {(manage || seen.m) && <ManageModes open={manage} onClose={() => setManage(false)} ui={ui} state={modes} locale={locale} />}
-    </>
+      {(drawer || seen.d) && <AppDrawer open={drawer} onClose={() => setDrawer(false)} />}
+      {(gallery || seen.g) && <WidgetGallery open={gallery} onClose={() => setGallery(false)} />}
+      {(panel || seen.p) && <ToolPanel slug={panel} common={common} onClose={() => setPanel(null)} />}
+    </OSProvider>
   );
 }

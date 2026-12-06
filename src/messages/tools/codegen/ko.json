@@ -1,0 +1,519 @@
+{
+  "json-to-zod": {
+    "name": "JSON을 Zod 스키마로 변환",
+    "desc": "샘플 JSON에서 중첩 객체, 선택 필드, 문자열 형식을 지원하는 Zod 유효성 검사 스키마를 생성합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시",
+      "notes": "참고",
+      "rootName": "루트 이름",
+      "invalidJson": "올바른 JSON이 아닙니다: {detail}",
+      "allRequired": "모든 필드를 필수로 처리",
+      "suffix": "스키마 이름 접미사",
+      "version": "Zod 버전",
+      "types": "추론된 타입 내보내기",
+      "formats": "형식 감지 (이메일, URL, 날짜, UUID)",
+      "strict": "엄격한 객체 (알 수 없는 키 거부)",
+      "nullish": "누락되거나 null인 값에 .nullish() 사용"
+    }
+  },
+  "json-to-java": {
+    "name": "JSON을 Java 클래스로 변환",
+    "desc": "샘플 JSON을 Jackson 또는 Gson 어노테이션이 적용된 Java POJO, Lombok 클래스, 레코드로 변환합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시",
+      "notes": "참고",
+      "rootName": "루트 이름",
+      "invalidJson": "올바른 JSON이 아닙니다: {detail}",
+      "allRequired": "모든 필드를 필수로 처리",
+      "pkg": "패키지",
+      "style": "클래스 스타일",
+      "stylePlain": "Getter 및 Setter",
+      "annotations": "어노테이션",
+      "none": "없음",
+      "nested": "중첩 정적 클래스 (파일 하나)",
+      "primitives": "기본형 사용 (int, boolean)",
+      "dates": "날짜 문자열에 java.time 사용"
+    }
+  },
+  "json-to-python": {
+    "name": "JSON을 Python 클래스로 변환",
+    "desc": "샘플 JSON에서 사용 중인 Python 버전에 맞는 타입 힌트가 포함된 Python dataclass 또는 TypedDict를 생성합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시",
+      "notes": "참고",
+      "rootName": "루트 이름",
+      "invalidJson": "올바른 JSON이 아닙니다: {detail}",
+      "allRequired": "모든 필드를 필수로 처리",
+      "style": "스타일",
+      "version": "Python 버전",
+      "fromDict": "from_dict 및 to_dict 추가",
+      "dates": "날짜 문자열에 datetime 사용",
+      "frozen": "Frozen (변경 불가)",
+      "slots": "slots 사용"
+    }
+  },
+  "json-to-pydantic": {
+    "name": "JSON을 Pydantic 모델로 변환",
+    "desc": "샘플 JSON에서 필드 별칭, 선택 필드, 중첩 모델을 지원하는 Pydantic v2 모델을 생성합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시",
+      "notes": "참고",
+      "rootName": "루트 이름",
+      "invalidJson": "올바른 JSON이 아닙니다: {detail}",
+      "allRequired": "모든 필드를 필수로 처리",
+      "version": "Python 버전",
+      "dates": "날짜 문자열에 datetime 사용",
+      "emailStr": "이메일에 EmailStr 사용",
+      "optionalDefault": "선택 필드의 기본값을 None으로 설정",
+      "frozen": "Frozen 모델",
+      "forbidExtra": "추가 필드 금지"
+    }
+  },
+  "json-to-go": {
+    "name": "JSON을 Go 구조체로 변환",
+    "desc": "샘플 JSON을 json 태그, omitempty, 올바른 Go 네이밍이 적용된 Go 구조체로 변환합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시",
+      "notes": "참고",
+      "rootName": "루트 이름",
+      "invalidJson": "올바른 JSON이 아닙니다: {detail}",
+      "allRequired": "모든 필드를 필수로 처리",
+      "pkg": "패키지",
+      "omitempty": "선택 필드에 omitempty 추가",
+      "pointers": "선택 필드에 포인터 사용",
+      "inline": "중첩 구조체를 인라인으로 작성",
+      "time": "날짜 문자열에 time.Time 사용",
+      "anyKeyword": "interface{} 대신 any 사용",
+      "int64": "정수에 int64 사용"
+    }
+  },
+  "json-to-csharp": {
+    "name": "JSON을 C# 클래스로 변환",
+    "desc": "샘플 JSON에서 System.Text.Json 또는 Newtonsoft 특성이 적용된 C# 클래스 또는 레코드를 생성합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시",
+      "notes": "참고",
+      "rootName": "루트 이름",
+      "invalidJson": "올바른 JSON이 아닙니다: {detail}",
+      "allRequired": "모든 필드를 필수로 처리",
+      "namespace": "네임스페이스",
+      "kind": "형식",
+      "serializer": "직렬화기",
+      "none": "없음",
+      "attrAlways": "이름 특성을 항상 추가",
+      "nullable": "Nullable 참조 형식",
+      "required": "필수 멤버 표시",
+      "init": "Init 전용 setter",
+      "dates": "날짜 문자열에 DateTime 사용"
+    }
+  },
+  "json-to-kotlin": {
+    "name": "JSON을 Kotlin 데이터 클래스로 변환",
+    "desc": "샘플 JSON에서 kotlinx.serialization, Moshi, Gson, Jackson용 Kotlin 데이터 클래스를 생성합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시",
+      "notes": "참고",
+      "rootName": "루트 이름",
+      "invalidJson": "올바른 JSON이 아닙니다: {detail}",
+      "allRequired": "모든 필드를 필수로 처리",
+      "pkg": "패키지",
+      "lib": "라이브러리",
+      "none": "없음",
+      "mutable": "변경 가능한 프로퍼티 (var)",
+      "defaults": "선택 필드에 기본값 설정",
+      "annotateAll": "모든 프로퍼티에 어노테이션 추가"
+    }
+  },
+  "json-to-swift": {
+    "name": "JSON을 Swift Codable로 변환",
+    "desc": "샘플 JSON에서 이름이 다른 경우에만 CodingKeys를 포함한 Swift Codable 구조체를 생성합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시",
+      "notes": "참고",
+      "rootName": "루트 이름",
+      "invalidJson": "올바른 JSON이 아닙니다: {detail}",
+      "allRequired": "모든 필드를 필수로 처리",
+      "protocol": "프로토콜",
+      "mutable": "변경 가능한 프로퍼티 (var)",
+      "alwaysKeys": "CodingKeys를 항상 작성",
+      "types": "Date 및 URL 타입 사용",
+      "hashable": "Hashable",
+      "pub": "Public 타입"
+    }
+  },
+  "json-to-rust": {
+    "name": "JSON을 Rust 구조체로 변환",
+    "desc": "샘플 JSON에서 Option 필드와 이름 변경을 포함한 serde derive가 적용된 Rust 구조체를 생성합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시",
+      "notes": "참고",
+      "rootName": "루트 이름",
+      "invalidJson": "올바른 JSON이 아닙니다: {detail}",
+      "allRequired": "모든 필드를 필수로 처리",
+      "pub": "Public 필드",
+      "skipNone": "직렬화 시 None 건너뛰기",
+      "renameAll": "가능하면 rename_all 사용",
+      "chrono": "날짜 문자열에 chrono 사용",
+      "i32": "작은 정수에 i32 사용"
+    }
+  },
+  "json-to-dart": {
+    "name": "JSON을 Dart 클래스로 변환",
+    "desc": "샘플 JSON에서 fromJson 및 toJson 또는 json_serializable을 사용하는 Dart 모델 클래스를 생성합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시",
+      "notes": "참고",
+      "rootName": "루트 이름",
+      "invalidJson": "올바른 JSON이 아닙니다: {detail}",
+      "allRequired": "모든 필드를 필수로 처리",
+      "style": "스타일",
+      "styleManual": "직접 작성한 fromJson",
+      "copyWith": "copyWith 추가",
+      "dates": "날짜 문자열에 DateTime 사용",
+      "requiredNamed": "필수 명명된 매개변수",
+      "toStringEq": "toString, ==, hashCode 추가"
+    }
+  },
+  "json-to-php": {
+    "name": "JSON을 PHP 클래스로 변환",
+    "desc": "샘플 JSON에서 생성자 프로모션과 fromArray 헬퍼를 포함한 타입이 지정된 PHP 8 클래스를 생성합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시",
+      "notes": "참고",
+      "rootName": "루트 이름",
+      "invalidJson": "올바른 JSON이 아닙니다: {detail}",
+      "allRequired": "모든 필드를 필수로 처리",
+      "namespace": "네임스페이스",
+      "propCase": "프로퍼티 이름",
+      "keepKeys": "JSON 키 유지",
+      "readonly": "읽기 전용 프로퍼티",
+      "final": "Final 클래스",
+      "fromArray": "fromArray 추가",
+      "jsonSerializable": "JsonSerializable 구현",
+      "strictTypes": "declare(strict_types=1)",
+      "dates": "날짜 문자열에 DateTimeImmutable 사용"
+    }
+  },
+  "fetch-to-curl": {
+    "name": "Fetch를 cURL로 변환",
+    "desc": "JavaScript fetch() 호출을 Bash, cmd.exe, PowerShell용 curl 명령어로 변환합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시",
+      "notes": "참고",
+      "inputLabel": "JavaScript",
+      "shell": "셸",
+      "multiline": "옵션을 한 줄에 하나씩",
+      "longFlags": "긴 옵션 이름 사용",
+      "location": "리디렉션 따라가기 (-L)",
+      "compressed": "압축된 응답 요청",
+      "silent": "조용히 실행 (-sS)",
+      "noFetch": "fetch( 호출을 찾을 수 없습니다. fetch(url, options)를 호출하는 코드를 붙여넣으세요.",
+      "call": "호출 {n}",
+      "psNote": "PowerShell이 자체 curl 별칭을 실행하지 않도록 curl.exe를 사용합니다. Windows PowerShell 5.1에서는 인수 안의 큰따옴표가 제거될 수 있으며, PowerShell 7.3 이상에서는 작성한 그대로 전달됩니다.",
+      "note_unresolved": "{detail}은(는) 실행 시점에 계산되므로 자리 표시자로 남겨 두었습니다. 실행하기 전에 바꿔 주세요.",
+      "note_template": "템플릿 표현식 {detail}을(를) 확인할 수 없어 작성된 그대로 남겨 두었습니다.",
+      "note_credentials": "credentials: \"{detail}\"은(는) 브라우저의 쿠키를 전송합니다. -b 자리 표시자를 실제 쿠키로 바꿔 주세요.",
+      "note_formFile": "양식 필드 {detail}에 파일이 들어 있습니다. @ 경로를 디스크에 있는 파일로 지정하세요.",
+      "note_bodyUnknown": "코드에서 본문({detail})을 읽을 수 없습니다. 명령어의 데이터를 확인해 주세요.",
+      "note_parse": "이 호출을 읽을 수 없습니다: {detail}",
+      "note_spread": "{detail}은(는) 코드에 없는 값에서 펼쳐진 것입니다. 해당 헤더를 직접 추가해 주세요.",
+      "note_mode": "mode: \"no-cors\"는 브라우저에서만 적용되며, curl은 요청을 그대로 전송합니다."
+    }
+  },
+  "sql-to-jpa": {
+    "name": "SQL을 JPA 엔티티로 변환",
+    "desc": "CREATE TABLE 문을 ID, 컬럼, 관계가 포함된 JPA 엔티티 클래스로 변환합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시",
+      "notes": "참고",
+      "invalidSql": "SQL을 읽을 수 없습니다: {detail}",
+      "noTables": "CREATE TABLE 문을 찾을 수 없습니다. CREATE TABLE 문을 하나 이상 붙여넣으세요.",
+      "singular": "단수형 이름 (users → User)",
+      "pkg": "패키지",
+      "ns": "Persistence API",
+      "dates": "날짜 타입",
+      "relations": "외래 키를 관계로 매핑"
+    }
+  },
+  "sql-to-prisma": {
+    "name": "SQL을 Prisma 스키마로 변환",
+    "desc": "CREATE TABLE 문을 모델, 관계, enum이 포함된 Prisma 스키마로 변환합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시",
+      "notes": "참고",
+      "invalidSql": "SQL을 읽을 수 없습니다: {detail}",
+      "noTables": "CREATE TABLE 문을 찾을 수 없습니다. CREATE TABLE 문을 하나 이상 붙여넣으세요.",
+      "singular": "단수형 이름 (users → User)",
+      "provider": "데이터베이스",
+      "camelFields": "camelCase 필드 (@map 사용)",
+      "nativeTypes": "네이티브 데이터베이스 타입 (@db)",
+      "relations": "관계 생성"
+    }
+  },
+  "sql-to-sqlalchemy": {
+    "name": "SQL을 SQLAlchemy 모델로 변환",
+    "desc": "CREATE TABLE 문에서 2.0 타입 스타일 또는 클래식 스타일의 SQLAlchemy ORM 모델을 생성합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시",
+      "notes": "참고",
+      "invalidSql": "SQL을 읽을 수 없습니다: {detail}",
+      "noTables": "CREATE TABLE 문을 찾을 수 없습니다. CREATE TABLE 문을 하나 이상 붙여넣으세요.",
+      "singular": "단수형 이름 (users → User)",
+      "style": "스타일",
+      "style20": "2.0 (Mapped)",
+      "style14": "클래식 (Column)",
+      "relationships": "relationship() 추가"
+    }
+  },
+  "sql-to-typescript": {
+    "name": "SQL to TypeScript 타입",
+    "desc": "CREATE TABLE 문에서 TypeScript 인터페이스, insert 타입, enum 유니온을 생성합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예제",
+      "notes": "참고",
+      "invalidSql": "SQL을 읽을 수 없습니다: {detail}",
+      "noTables": "CREATE TABLE 문을 찾을 수 없습니다. CREATE TABLE 문을 하나 이상 붙여넣으세요.",
+      "singular": "단수형 이름 (users → User)",
+      "style": "선언 방식",
+      "naming": "필드 이름",
+      "dates": "날짜 컬럼",
+      "nullStyle": "Null 허용 컬럼",
+      "insertTypes": "insert 타입 추가",
+      "exported": "타입 내보내기"
+    }
+  },
+  "sql-to-go-struct": {
+    "name": "SQL to Go Struct",
+    "desc": "CREATE TABLE 문을 db, json, GORM 태그가 포함된 Go 구조체로 변환합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예제",
+      "notes": "참고",
+      "invalidSql": "SQL을 읽을 수 없습니다: {detail}",
+      "noTables": "CREATE TABLE 문을 찾을 수 없습니다. CREATE TABLE 문을 하나 이상 붙여넣으세요.",
+      "singular": "단수형 이름 (users → User)",
+      "pkg": "패키지",
+      "nulls": "Null 허용 컬럼",
+      "json": "json 태그 추가",
+      "jsonCase": "JSON 키 표기법",
+      "gorm": "GORM 태그 추가"
+    }
+  },
+  "graphql-to-typescript": {
+    "name": "GraphQL to TypeScript",
+    "desc": "GraphQL 스키마에서 타입, 입력, enum, 유니온, 필드 인자를 TypeScript 타입으로 생성합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예제",
+      "notes": "참고",
+      "loading": "GraphQL 파서를 불러오는 중...",
+      "invalidSchema": "스키마를 파싱할 수 없습니다: {detail}",
+      "enums": "Enum",
+      "enumUnion": "문자열 유니온",
+      "nullable": "Null 허용 필드",
+      "scalars": "사용자 정의 스칼라 (이름=타입)",
+      "optionalNullable": "Null 허용 필드를 선택 사항으로 (?)",
+      "args": "인자 타입",
+      "typename": "__typename 추가",
+      "readonly": "읽기 전용",
+      "exported": "타입 내보내기"
+    }
+  },
+  "typescript-to-javascript": {
+    "name": "TypeScript to JavaScript",
+    "desc": "브라우저에서 TypeScript 타입을 제거하고 TS 또는 TSX를 일반 JavaScript로 컴파일합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예제",
+      "notes": "참고",
+      "loading": "컴파일러를 불러오는 중...",
+      "jsxPreserve": "JSX 유지",
+      "jsxAutomatic": "React 자동 런타임",
+      "jsxClassic": "React.createElement",
+      "modules": "모듈",
+      "format": "출력 서식 지정 (Prettier)",
+      "keepImports": "사용하지 않는 import 유지"
+    }
+  },
+  "css-to-tailwind": {
+    "name": "CSS to Tailwind",
+    "desc": "CSS 규칙을 hover, 미디어 쿼리 등의 변형을 포함한 Tailwind CSS 유틸리티 클래스로 변환합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예제",
+      "notes": "참고",
+      "output": "출력",
+      "classList": "클래스 목록",
+      "rootSize": "루트 글꼴 크기",
+      "arbitrary": "정확히 일치하지 않으면 임의 값 사용",
+      "nearest": "가장 가까운 색상으로 맞추기",
+      "unmatched": "{n}개의 선언이 Tailwind와 일치하지 않았습니다:"
+    }
+  },
+  "tailwind-to-css": {
+    "name": "Tailwind to CSS",
+    "desc": "Tailwind 유틸리티 클래스를 변형과 브레이크포인트를 포함한 일반 CSS로 변환합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예제",
+      "notes": "참고",
+      "inputLabel": "Tailwind 클래스 또는 HTML",
+      "mode": "출력",
+      "combined": "규칙 하나로",
+      "perClass": "클래스마다 규칙 하나씩",
+      "selector": "선택자",
+      "colors": "색상",
+      "unknown": "{n}개의 클래스를 인식하지 못했습니다:"
+    }
+  },
+  "css-to-js-object": {
+    "name": "CSS to JS Object",
+    "desc": "CSS를 React 또는 CSS-in-JS용 JavaScript 스타일 객체로 변환하고, 반대로도 변환합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예제",
+      "notes": "참고",
+      "direction": "변환 방향",
+      "cssToJs": "CSS → JS",
+      "jsToCss": "JS → CSS",
+      "jsObject": "JS 객체",
+      "format": "형식",
+      "jsLiteral": "JS 객체",
+      "quotes": "따옴표",
+      "pxToNumber": "px 값을 숫자로 쓰기",
+      "nest": "의사 클래스 중첩 (&:hover)",
+      "selector": "단일 객체용 선택자",
+      "addPx": "일반 숫자에 px 추가",
+      "notObject": "JavaScript 객체 리터럴을 붙여넣으세요. 예: { color: \"red\", padding: 8 }."
+    }
+  },
+  "scss-to-css": {
+    "name": "SCSS to CSS",
+    "desc": "공식 Dart Sass 컴파일러로 브라우저에서 SCSS 또는 들여쓰기 Sass를 CSS로 컴파일합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예제",
+      "notes": "참고",
+      "loading": "Sass 컴파일러를 불러오는 중 (수 MB를 한 번만 다운로드합니다)...",
+      "noImports": "다른 파일의 import는 여기서 처리할 수 없습니다. 가져올 코드를 편집기에 직접 붙여넣으세요.",
+      "syntax": "구문",
+      "indented": "들여쓰기 (.sass)",
+      "style": "출력",
+      "expanded": "확장",
+      "compressed": "압축",
+      "sourceMap": "인라인 소스 맵"
+    }
+  },
+  "less-to-css": {
+    "name": "LESS to CSS",
+    "desc": "변수, 믹스인, 가드, 함수를 지원하며 브라우저에서 LESS 스타일시트를 CSS로 컴파일합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예제",
+      "notes": "참고",
+      "loading": "LESS 컴파일러를 불러오는 중...",
+      "noImports": "다른 파일의 import는 여기서 처리할 수 없습니다. 가져올 코드를 편집기에 직접 붙여넣으세요.",
+      "output": "출력",
+      "expanded": "확장",
+      "compressed": "압축",
+      "math": "수학 연산",
+      "mathParens": "괄호 안에서만 나눗셈",
+      "mathAlways": "항상 계산",
+      "strictUnits": "엄격한 단위"
+    }
+  },
+  "html-to-jsx": {
+    "name": "HTML to JSX",
+    "desc": "HTML을 React용 유효한 JSX로 변환합니다: className, style 객체, 자체 닫힘 태그 등.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예제",
+      "notes": "참고",
+      "empty": "변환할 내용이 없습니다. HTML을 붙여넣으세요.",
+      "wrap": "출력",
+      "wrapComponent": "React 컴포넌트",
+      "wrapNone": "JSX만",
+      "componentName": "컴포넌트 이름",
+      "indent": "들여쓰기",
+      "spaces2": "공백 2칸",
+      "spaces4": "공백 4칸",
+      "tab": "탭",
+      "quotes": "따옴표",
+      "doubleQuotes": "큰따옴표",
+      "singleQuotes": "작은따옴표",
+      "selfClose": "빈 요소를 자체 닫힘으로",
+      "comments": "주석 유지",
+      "pxNum": "px 값을 숫자로 쓰기"
+    }
+  },
+  "svg-to-jsx": {
+    "name": "SVG to JSX",
+    "desc": "SVG 마크업을 camelCase 속성, props 전개, currentColor를 지원하는 React 컴포넌트로 변환합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예제",
+      "notes": "참고",
+      "componentName": "컴포넌트 이름",
+      "exportStyle": "내보내기",
+      "spread": "<svg>에 props 전개",
+      "em": "크기 1em (텍스트에 맞춰 조절)",
+      "currentColor": "currentColor 사용",
+      "clean": "편집기 메타데이터 제거",
+      "preview": "미리보기",
+      "noSvg": "<svg> 요소를 찾을 수 없습니다. SVG 마크업을 붙여넣으세요."
+    }
+  },
+  "svg-to-react-native": {
+    "name": "SVG to React Native",
+    "desc": "SVG 마크업을 iOS와 Android에서 바로 쓸 수 있는 react-native-svg 컴포넌트로 변환합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예제",
+      "notes": "참고",
+      "componentName": "컴포넌트 이름",
+      "exportStyle": "내보내기",
+      "spread": "<Svg>에 props 전개",
+      "currentColor": "currentColor 사용",
+      "clean": "편집기 메타데이터 제거",
+      "preview": "미리보기",
+      "noSvg": "<svg> 요소를 찾을 수 없습니다. SVG 마크업을 붙여넣으세요.",
+      "droppedTags": "react-native-svg에서 지원하지 않아 제거됨: {tags}",
+      "droppedClass": "class 속성이 제거되었습니다: React Native에는 CSS 클래스가 없습니다."
+    }
+  },
+  "openapi-to-typescript": {
+    "name": "OpenAPI to TypeScript",
+    "desc": "OpenAPI 3 또는 Swagger 2 명세에서 TypeScript 타입과 선택적으로 타입이 지정된 fetch 클라이언트를 생성합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예제",
+      "notes": "참고",
+      "inputLabel": "OpenAPI (JSON 또는 YAML)",
+      "invalidSpec": "명세를 읽을 수 없습니다: {detail}",
+      "notOpenApi": "OpenAPI 또는 Swagger 문서가 아닌 것 같습니다 (openapi 또는 swagger 필드 없음).",
+      "style": "객체 타입",
+      "enums": "Enum",
+      "enumUnion": "문자열 유니온",
+      "dates": "날짜-시간 필드",
+      "operations": "작업 타입 (params, body, response)",
+      "client": "타입이 지정된 fetch 클라이언트",
+      "readonly": "읽기 전용"
+    }
+  }
+}

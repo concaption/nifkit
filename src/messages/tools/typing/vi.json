@@ -70,7 +70,13 @@
       "wordsTyped": "{right} từ đúng, {wrong} từ sai",
       "wpm": "WPM",
       "wpmWords": "từ/phút"
-    }
+    },
+    "howto": [
+      "Chọn bài kiểm tra: giới hạn thời gian, số từ hoặc một đoạn văn, và ngôn ngữ.",
+      "Nhấp vào văn bản hoặc cứ bắt đầu gõ. Đồng hồ sẽ bắt đầu tính giờ khi bạn nhấn phím đầu tiên.",
+      "Gõ từng từ và nhấn Space để chuyển sang từ tiếp theo. Nhấn Esc để làm lại bất cứ lúc nào.",
+      "Xem số từ mỗi phút, độ chính xác và biểu đồ tốc độ của bạn, rồi nhấn Enter để làm bài kiểm tra tiếp theo."
+    ]
   },
   "hindi-typing-test": {
     "name": "Kiểm tra gõ tiếng Hindi",

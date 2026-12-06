@@ -65,8 +65,15 @@
       "startStop": "démarrer ou mettre en pause",
       "lapN": "Tour {n}",
       "split": "Temps au tour",
-      "total": "Total"
-    }
+      "total": "Total",
+      "persistNote": "Continue de tourner si vous rechargez ou fermez cet onglet."
+    },
+    "howto": [
+      "Appuyez sur Démarrer ou sur la barre d'espace pour lancer le chronométrage.",
+      "Appuyez sur Tour pour enregistrer un tour. Chaque ligne affiche le temps du tour et le total cumulé.",
+      "Appuyez sur Pause pour arrêter le chronomètre et sur Reprendre pour continuer. Réinitialiser efface tout.",
+      "Copiez ou téléchargez les tours au format CSV. Le chronomètre continue de tourner même si vous rechargez l'onglet."
+    ]
   },
   "timer": {
     "name": "Minuteur",
@@ -83,8 +90,19 @@
       "done": "Temps écoulé",
       "sound": "Son de l'alarme",
       "repeat": "Recommencer une fois terminé",
-      "note": "Gardez cet onglet ouvert. Le minuteur continue de compter en arrière-plan, mais certains téléphones mettent les pages web en pause quand l'écran se verrouille. Autorisez les notifications pour être alerté dans un autre onglet."
-    }
+      "note": "Gardez cet onglet ouvert. Le minuteur continue de compter en arrière-plan, mais certains téléphones mettent les pages web en pause quand l'écran se verrouille. Autorisez les notifications pour être alerté dans un autre onglet.",
+      "presetMin": "{n} min",
+      "presetH": "{n} h",
+      "addMin": "+1 min",
+      "label": "Nom du minuteur",
+      "labelPh": "Nom (facultatif)"
+    },
+    "howto": [
+      "Saisissez les heures, les minutes et les secondes, ou touchez un préréglage comme 5 min ou 25 min.",
+      "Ajoutez un libellé si vous le souhaitez, choisissez une sonnerie et indiquez si le minuteur doit se répéter.",
+      "Appuyez sur Démarrer ou sur la barre d'espace. Utilisez +1 min pour ajouter du temps pendant le décompte, et R pour réinitialiser.",
+      "Quand le temps est écoulé, l'alarme sonne. Ajoutez le lien de la page à vos favoris pour rouvrir le même minuteur plus tard."
+    ]
   },
   "pomodoro-timer": {
     "name": "Minuteur Pomodoro",
@@ -109,7 +127,14 @@
       "sound": "Son",
       "resetStats": "Réinitialiser les statistiques",
       "notifyFocus": "La pause est terminée. Place à la concentration.",
-      "notifyBreak": "Session de concentration terminée. Faites une pause."
+      "notifyBreak": "Session de concentration terminée. Faites une pause.",
+      "pClassic": "Classique 25/5",
+      "pClassicHint": "25 minutes de concentration, pauses de 5 minutes, une longue pause tous les 4 cycles.",
+      "p5217Hint": "52 minutes de travail, 17 de pause, un rythme que de nombreuses personnes productives disent adopter.",
+      "pDeep": "Travail profond 90",
+      "pDeepHint": "Blocs de concentration de 90 minutes avec des pauses de 20 minutes.",
+      "pShort": "Court 15/3",
+      "pShortHint": "De courts sprints quand il est difficile de se mettre au travail."
     }
   },
   "bmi-calculator": {
@@ -139,8 +164,17 @@
       "primeHint": "IMC divisé par 25",
       "ponderal": "Indice pondéral",
       "category": "Catégorie",
-      "disclaimer": "L'IMC est un indicateur de dépistage pour les adultes. Il ne distingue pas les muscles de la graisse et ne s'applique pas aux enfants, aux femmes enceintes ni aux personnes très musclées. Parlez de votre santé à un médecin."
-    }
+      "disclaimer": "L'IMC est un indicateur de dépistage pour les adultes. Il ne distingue pas les muscles de la graisse et ne s'applique pas aux enfants, aux femmes enceintes ni aux personnes très musclées. Parlez de votre santé à un médecin.",
+      "asian": "Seuils asiatiques (OMS)",
+      "forHeightAsian": "IMC de 18,5 à 22,9 pour votre taille",
+      "asianNote": "Seuils asiatiques : l'OMS suggère des seuils d'intervention plus bas pour les populations asiatiques (surpoids à partir de 23, obésité à partir de 27,5), car les risques pour la santé apparaissent à un IMC plus faible. Les recommandations du NICE britannique appliquent les mêmes seuils aux personnes d'origine sud-asiatique, chinoise, asiatique autre, moyen-orientale, africaine noire et afro-caribéenne."
+    },
+    "howto": [
+      "Choisissez les unités métriques ou impériales.",
+      "Saisissez votre taille et votre poids.",
+      "Consultez votre IMC, sa catégorie et la plage de poids santé pour votre taille.",
+      "Activez les seuils asiatiques s'ils vous concernent. L'IMC est un repère de dépistage pour les adultes, pas un diagnostic."
+    ]
   },
   "calorie-calculator": {
     "name": "Calculateur de calories (TDEE)",
@@ -189,7 +223,13 @@
       "carbs": "Glucides",
       "fat": "Lipides",
       "disclaimer": "Ce sont des estimations issues de formules standard. Les besoins réels varient d'une personne à l'autre. Consultez un médecin ou un diététicien avant un changement important d'alimentation."
-    }
+    },
+    "howto": [
+      "Choisissez votre sexe et vos unités, puis saisissez votre âge, votre taille et votre poids.",
+      "Sélectionnez le niveau d'activité qui correspond à une semaine habituelle.",
+      "Consultez vos calories de maintien et votre métabolisme de base (BMR).",
+      "Choisissez un objectif pour voir les calories par jour pour perdre, maintenir ou prendre du poids, avec des macros équilibrés."
+    ]
   },
   "random-picker": {
     "name": "Tirage au sort",
@@ -231,8 +271,24 @@
       "heads": "Face",
       "tails": "Pile",
       "total": "Total",
-      "flips": "{n} lancers"
-    }
+      "flips": "{n} lancers",
+      "pBoard": "Jeu de société",
+      "pBoardHint": "Deux dés à six faces, comme au Monopoly ou à Catan.",
+      "pD20": "D&D d20",
+      "pD20Hint": "Un dé à vingt faces pour les attaques et les tests.",
+      "pAbility": "Valeur de caractéristique",
+      "pAbilityHint": "Lancez quatre d6 et gardez les trois meilleurs.",
+      "pYahtzee": "Cinq dés",
+      "pYahtzeeHint": "Cinq dés à six faces, comme au Yahtzee.",
+      "pPercentile": "Pourcentage",
+      "pPercentileHint": "Un nombre de 1 à 100."
+    },
+    "howto": [
+      "Saisissez les dés souhaités en notation standard, comme d20, 3d6 ou 2d8+1d4-2.",
+      "Appuyez sur Lancer pour voir chaque dé et le total.",
+      "Utilisez garder les plus hauts ou garder les plus bas, comme 4d6kh3, pour les règles de jeu qui l'exigent.",
+      "Passez à Pile ou face pour lancer des pièces à la place. Les lancers précédents restent dans la liste ci-dessous."
+    ]
   },
   "world-clock": {
     "name": "Horloge mondiale",
@@ -254,7 +310,13 @@
       "workHours": "Heures de travail",
       "night": "Nuit",
       "offHours": "Hors heures de travail"
-    }
+    },
+    "howto": [
+      "Recherchez une ville ou un fuseau horaire et ajoutez-le à votre liste.",
+      "Consultez l'heure actuelle dans chaque lieu, ainsi que le décalage en heures par rapport à vous.",
+      "Choisissez une date et une heure à comparer pour voir ce moment partout. Les heures de travail et la nuit sont grisées.",
+      "Basculez entre l'affichage 12 heures et 24 heures. Réinitialiser la liste rétablit les villes par défaut."
+    ]
   },
   "countdown-timer": {
     "name": "Compte à rebours jusqu'à une date",
@@ -293,7 +355,13 @@
       "decimal": "Décimal",
       "percent": "Pourcentage",
       "steps": "Calcul détaillé"
-    }
+    },
+    "howto": [
+      "Saisissez la première fraction, comme 3/4, un nombre mixte comme 1 1/2, ou un nombre entier.",
+      "Choisissez additionner, soustraire, multiplier ou diviser.",
+      "Saisissez la deuxième fraction.",
+      "Consultez la réponse simplifiée, le nombre mixte, la valeur décimale et le pourcentage, avec le détail du calcul."
+    ]
   },
   "roman-numerals": {
     "name": "Convertisseur de chiffres romains",

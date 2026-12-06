@@ -147,7 +147,7 @@ export default function IslamicHolidayDates({ t }: ToolProps) {
         </section>
         <Note icon={<Info size={15} />}>{fmt(t.sightingNote, { cal: calName })}</Note>
       </div>
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.calendar}>
           <Select
             label={t.calendar}

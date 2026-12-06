@@ -11,7 +11,8 @@
       "tapToPick": "Toca para elegir",
       "paste": "Pega cualquier color",
       "quick": "Colores rápidos",
-      "shades": "Más claro y más oscuro"
+      "shades": "Más claro y más oscuro",
+      "eyedropper": "Elige un color de la pantalla"
     }
   },
   "contrast-checker": {
@@ -60,7 +61,46 @@
       "addStop": "Añadir color",
       "random": "Aleatorio",
       "presets": "Ajustes predefinidos",
-      "barHint": "Arrastra un control para moverlo. Toca la barra para añadir un color."
+      "barHint": "Arrastra un control para moverlo. Toca la barra para añadir un color.",
+      "mesh": "Malla",
+      "centerX": "Centro X",
+      "centerY": "Centro Y",
+      "removeStop": "Quitar color",
+      "reverse": "Invertir",
+      "looks": "Estilos",
+      "blending": "Mezcla",
+      "blendHint": "sRGB puede volverse gris o apagado en el centro. OKLab y OKLCH mantienen los colores vivos.",
+      "noIn": "Este navegador muestra una vista previa aproximada; el CSS incluye ambas versiones.",
+      "grain": "Grano",
+      "canvas": "Lienzo",
+      "ratio": "Relación de aspecto",
+      "points": "Puntos de color",
+      "point": "Punto de color",
+      "addPoint": "Añadir color",
+      "size": "Tamaño",
+      "base": "Color base",
+      "softness": "Suavidad",
+      "hintStops": "Arrastra un punto para moverlo. Haz doble clic para añadir un color.",
+      "hintMesh": "Arrastra un punto para moverlo. Haz doble clic para añadir uno.",
+      "preview": "Vista previa del degradado",
+      "tools": "Herramientas de degradado",
+      "settings": "Ajustes del degradado",
+      "fromPhoto": "Colores de una foto",
+      "fallbackComment": "Alternativa para navegadores sin degradados OKLab u OKLCH",
+      "meshNote": "Malla como degradados radiales apilados (las exportaciones PNG y SVG añaden suavidad y grano)",
+      "grainNote": "El grano solo está en las exportaciones PNG y SVG",
+      "look_aurora": "Aurora",
+      "look_ocean": "Océano",
+      "look_sunset": "Atardecer",
+      "look_mint": "Menta",
+      "look_peach": "Melocotón",
+      "look_night": "Noche",
+      "look_glow": "Resplandor",
+      "look_rainbow": "Arcoíris",
+      "look_stripes": "Rayas",
+      "look_lime": "Lima",
+      "look_candy": "Caramelo",
+      "look_dusk": "Crepúsculo"
     }
   },
   "px-to-rem": {
@@ -487,7 +527,15 @@
       "tooBig": "Ese tamaño es demasiado grande para el lienzo del navegador. Mantén cada lado por debajo de 16384 px.",
       "renderFail": "El navegador no pudo dibujar este SVG. Puede depender de archivos o fuentes externos que no están incrustados.",
       "hint": "Pulsa Convertir para renderizar a {w} x {h} px",
-      "limit": "Las imágenes externas, las fuentes web y los enlaces dentro del SVG no se cargan al dibujar, así que incrústalos primero. JPG no tiene transparencia, así que siempre se rellena un fondo."
+      "limit": "Las imágenes externas, las fuentes web y los enlaces dentro del SVG no se cargan al dibujar, así que incrústalos primero. JPG no tiene transparencia, así que siempre se rellena un fondo.",
+      "pFavicon": "Favicon",
+      "pFaviconHint": "PNG de 32 px para el icono de la pestaña del navegador.",
+      "pAppIcon": "Icono de app",
+      "pAppIconHint": "PNG de 512 px, el tamaño que piden las tiendas de apps y los manifiestos web.",
+      "pSocial": "Imagen para redes sociales",
+      "pSocialHint": "JPG de 1200 px de ancho para vistas previas de enlaces y publicaciones.",
+      "pRetina": "Set Retina",
+      "pRetinaHint": "PNG en 1x, 2x y 3x en un solo ZIP para pantallas nítidas."
     }
   },
   "svg-inspector": {

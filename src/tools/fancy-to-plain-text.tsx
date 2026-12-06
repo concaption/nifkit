@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Check, type ToolProps } from "./kit";
-import { Transform } from "./_text/Transform";
+import { TextTransform, Check, type ToolProps } from "./kit";
 import { fancyToPlain } from "./_text/clean";
 
 export default function FancyToPlainText({ t, c }: ToolProps) {
@@ -9,9 +8,9 @@ export default function FancyToPlainText({ t, c }: ToolProps) {
   const [keepAccents, setKeepAccents] = useState(true);
   const [flip, setFlip] = useState(true);
   return (
-    <Transform
+    <TextTransform
       c={c}
-      t={t}
+      openLabel={c.openFile}
       example={"𝐁𝐨𝐥𝐝 𝘪𝘵𝘢𝘭𝘪𝘤 𝓈𝒸𝓇𝒾𝓅𝓉 ⓒⓘⓡⓒⓛⓔⓓ Ｆｕｌｌｗｉｄｔｈ ꜱᴍᴀʟʟ ᴄᴀᴘꜱ s̶t̶r̶i̶k̶e̶ 🅽🅴🅶🅰🆃🅸🆅🅴 𝚖𝚘𝚗𝚘"}
       outName="plain.txt"
       controls={

@@ -759,7 +759,8 @@
       "supported": "Unterstützte Funktionen",
       "yes": "Ja",
       "no": "Nein",
-      "note": "Diese Informationen werden lokal ausgelesen und nirgendwohin gesendet. Manche Werte werden vom Browser zum Datenschutz gerundet oder verborgen."
+      "note": "Diese Informationen werden lokal ausgelesen und nirgendwohin gesendet. Manche Werte werden vom Browser zum Datenschutz gerundet oder verborgen.",
+      "roundedNote": "Einige Werte werden vom Browser aus Datenschutzgründen gerundet oder ausgeblendet."
     }
   },
   "keyboard-tester": {

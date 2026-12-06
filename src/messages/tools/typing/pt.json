@@ -70,7 +70,13 @@
       "wordsTyped": "{right} palavras certas, {wrong} erradas",
       "wpm": "WPM",
       "wpmWords": "palavras/min"
-    }
+    },
+    "howto": [
+      "Escolha um teste: um limite de tempo, um número de palavras ou um trecho, e o idioma.",
+      "Clique no texto ou simplesmente comece a digitar. O cronômetro começa na primeira tecla.",
+      "Digite cada palavra e pressione Espaço para continuar. Pressione Esc para reiniciar a qualquer momento.",
+      "Veja suas palavras por minuto, a precisão e o gráfico de velocidade, depois pressione Enter para o próximo teste."
+    ]
   },
   "hindi-typing-test": {
     "name": "Teste de Digitação em Hindi",

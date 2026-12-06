@@ -18,11 +18,20 @@ export type Radius = "sharp" | "rounded" | "round";
 export type Accent = "site" | PaletteId;
 export type StartFont = "site" | "sans" | "serif" | "mono" | "rounded";
 export type Width = "auto" | "narrow" | "wide" | "full";
+/**
+ * How a mode arranges its widgets (2026-12-06): "grid" is the free column grid (sizes and order exactly as set);
+ * the others are each built-in's own template, which places the visible widgets (in the user's order) into the
+ * template's zones (hero, rail, columns, dock). Any mode can use any template.
+ */
+export type Layout = "grid" | BuiltinId;
 export type BuiltinId = "minimal" | "focus" | "study" | "relax" | "night" | "dashboard";
 export const BUILTINS: BuiltinId[] = ["minimal", "focus", "study", "relax", "night", "dashboard"];
+export const LAYOUTS: Layout[] = ["grid", ...BUILTINS];
 
 export type ModeData = {
   widgets: WidgetSlot[];
+  /** Layout template (see Layout). */
+  layout: Layout;
   bg: Bg;
   dim: number;
   density: "comfortable" | "compact";
@@ -67,22 +76,25 @@ const order = (on: WidgetId[], first: WidgetId[] = on) => {
 /** Layout and look defaults; also what a custom mode saved before they existed gets. */
 export const LOOK_BASE = { cols: 1, width: "auto", valign: "top", cards: "solid", radius: "rounded", accent: "site", font: "site", scale: 100 } as const satisfies Pick<ModeData, "cols" | "width" | "valign" | "cards" | "radius" | "accent" | "font" | "scale">;
 const WP_BASE = { wallpaper: WP_DEFAULT, wpCat: "all", wpRotate: "off", wpDim: 0, effect: "none" } as const satisfies Pick<ModeData, "wallpaper" | "wpCat" | "wpRotate" | "wpDim" | "effect">;
-const base: Omit<ModeData, "widgets"> = { bg: "plain", dim: 35, density: "comfortable", clockStyle: "digital", sound: {}, timer: PROFILES.focus, night: false, titleCountdown: true, ...LOOK_BASE, ...WP_BASE };
+const base: Omit<ModeData, "widgets"> = { layout: "grid", bg: "plain", dim: 35, density: "comfortable", clockStyle: "digital", sound: {}, timer: PROFILES.focus, night: false, titleCountdown: true, ...LOOK_BASE, ...WP_BASE };
 
 export const PRESET: Record<BuiltinId, ModeData> = {
-  minimal: { ...base, widgets: order(["clock", "search"]), valign: "center" },
+  minimal: { ...base, layout: "minimal", widgets: order(["clock", "search"]), valign: "center" },
   focus: {
     ...base,
-    widgets: order(["clock", "onething", "pomodoro", "sounds", "todo", "shortcuts", "stats"]),
+    layout: "focus",
+    widgets: order(["clock", "onething", "pomodoro", "todo", "sounds", "stats"]),
     bg: "gradient",
     density: "compact",
     sound: { brown: 30, rain: 15 },
     cols: 2,
+    width: "wide",
     cards: "glass",
   },
   study: {
     ...base,
-    widgets: order(["clock", "pomodoro", "flashcards", "countdowns", "onething", "breathing", "sounds", "note", "todo", "stats"]),
+    layout: "study",
+    widgets: order(["clock", "pomodoro", "onething", "countdowns", "flashcards", "todo", "breathing", "note", "stats", "sounds"]),
     bg: "gradient",
     density: "compact",
     sound: { rain: 40, brown: 20 },
@@ -90,9 +102,9 @@ export const PRESET: Record<BuiltinId, ModeData> = {
     cols: 2,
     cards: "glass",
   },
-  relax: { ...base, widgets: order(["clock", "quote", "breathing", "sounds", "search"]), bg: "aurora", clockStyle: "flip", sound: { stream: 35, wind: 25 }, cards: "glass", valign: "center" },
-  night: { ...base, widgets: order(["clock", "sounds"]), bg: "night", clockStyle: "analog", sound: { brown: 35, ocean: 20 }, night: true, titleCountdown: false, valign: "center", cards: "bare" },
-  dashboard: { ...base, widgets: order(["clock", "search", "shortcuts", "worldclocks", "news", "todo", "habits", "countdowns", "radio", "favourites", "recent"]), cols: 3 },
+  relax: { ...base, layout: "relax", widgets: order(["clock", "quote", "breathing", "search", "sounds"]), bg: "aurora", clockStyle: "flip", sound: { stream: 35, wind: 25 }, cards: "glass", valign: "center" },
+  night: { ...base, layout: "night", widgets: order(["clock", "sounds"]), bg: "night", clockStyle: "analog", sound: { brown: 35, ocean: 20 }, night: true, titleCountdown: false, valign: "center", cards: "bare" },
+  dashboard: { ...base, layout: "dashboard", widgets: order(["clock", "search", "shortcuts", "worldclocks", "todo", "countdowns", "habits", "news", "radio", "favourites", "recent", "dock"]), cols: 3, width: "wide" },
 };
 
 /**
@@ -108,16 +120,27 @@ const V1_ON: Record<BuiltinId, WidgetId[]> = {
   night: ["clock", "sounds"],
   dashboard: ["clock", "search", "worldclocks", "countdowns", "shortcuts", "favourites", "recent", "todo"],
 };
+/**
+ * Visible widgets of each built-in in later shipped presets (phase 2 and the grid layout, 2026-12-05/06). A stored
+ * built-in still showing exactly one of these (with no sizes or "show on" limits set) was never customized either.
+ */
+const SHIPPED_ON: Record<BuiltinId, string[]> = {
+  minimal: [],
+  focus: [],
+  study: ["clock,pomodoro,flashcards,countdowns,onething,breathing,sounds,note,todo,stats"],
+  relax: ["clock,quote,breathing,sounds,search", "clock,quote,search,breathing,sounds"],
+  night: [],
+  dashboard: ["clock,search,worldclocks,news,habits,countdowns,shortcuts,radio,favourites,recent,todo", "clock,search,shortcuts,worldclocks,news,todo,habits,countdowns,radio,favourites,recent"],
+};
 const onIds = (w: { id: WidgetId; on: boolean }[]) => w.filter((x) => x.on).map((x) => x.id);
+/** Was this stored built-in left as shipped (any version)? */
+function untouched(b: BuiltinId, widgets: ModeData["widgets"]) {
+  if (widgets.some((w) => w.size || w.show || !(WIDGETS as string[]).includes(w.id))) return false;
+  const cur = onIds(widgets).join();
+  return cur === V1_ON[b].join() || SHIPPED_ON[b].includes(cur) || cur === onIds(PRESET[b].widgets).join();
+}
 function upgradeLayout(b: BuiltinId, widgets: ModeData["widgets"]): ModeData["widgets"] {
-  // Phase 2 dashboard order, before the grid layout (2026-12-06) moved shortcuts and the to-do up.
-  if (b === "dashboard" && onIds(widgets).join() === "clock,search,worldclocks,news,habits,countdowns,shortcuts,radio,favourites,recent,todo" && !widgets.some((w) => w.size || w.show))
-    return PRESET.dashboard.widgets.map((w) => ({ ...w }));
-  const cur = onIds(widgets);
-  const v1 = V1_ON[b];
-  const current = onIds(PRESET[b].widgets);
-  if (cur.join() === v1.join() && v1.join() !== current.join()) return PRESET[b].widgets.map((w) => ({ ...w }));
-  return widgets;
+  return untouched(b, widgets) ? PRESET[b].widgets.map((w) => ({ ...w })) : widgets;
 }
 
 const BGS: Bg[] = ["plain", "gradient", "image", "aurora", "night", "mesh", "dusk", "dots", "wallpaper"];
@@ -127,6 +150,7 @@ const ACCENTS: Accent[] = ["site", ...PALETTES.map((p) => p.id)];
 
 function cleanData(v: Partial<ModeData> | undefined, fallback: ModeData): ModeData {
   return {
+    layout: pickOne(v?.layout, LAYOUTS, fallback.layout ?? "grid"),
     widgets: v?.widgets ? cleanWidgets(v.widgets).map((w) => (v.widgets!.some((x) => x.id === w.id) ? w : { ...w, on: false })) : fallback.widgets,
     bg: BGS.includes(v?.bg as Bg) ? (v!.bg as Bg) : fallback.bg,
     dim: Number.isFinite(v?.dim) ? Math.max(0, Math.min(80, Number(v!.dim))) : fallback.dim,
@@ -162,7 +186,7 @@ function initial(): ModesState {
   if (hasSavedStart()) {
     const p = getStart();
     const legacyBg = p.bg === "gradient" || p.bg === "image" ? p.bg : "plain";
-    modes.unshift({ id: "mine", ...base, widgets: cleanWidgets(p.widgets).map((w) => (p.widgets.some((x) => x.id === w.id) || CLASSIC_ON.includes(w.id) ? w : { ...w, on: false })), bg: legacyBg, dim: p.dim, density: p.density });
+    modes.unshift({ id: "mine", ...base, widgets: cleanWidgets(p.widgets).map((w) => (p.widgets.some((x) => x.id === w.id) || (CLASSIC_ON as string[]).includes(w.id) ? w : { ...w, on: false })), bg: legacyBg, dim: p.dim, density: p.density });
     active = "mine";
   }
   return { v: 1, active, modes, schedule: { on: false, rules: [] } };
@@ -176,8 +200,14 @@ function parse(raw: unknown): ModesState {
       if (!m || typeof m.id !== "string" || modes.some((x) => x.id === m.id)) continue;
       const b = BUILTINS.includes(m.builtin as BuiltinId) ? (m.builtin as BuiltinId) : undefined;
       // A custom mode saved before the grid existed keeps its one-column look.
-      const data = cleanData(m, b ? PRESET[b] : { ...PRESET.dashboard, ...LOOK_BASE });
-      if (b) data.widgets = upgradeLayout(b, data.widgets);
+      const data = cleanData(m, b ? PRESET[b] : { ...PRESET.dashboard, ...LOOK_BASE, layout: "grid" });
+      if (b) {
+        // Saved before templates existed: an untouched built-in gets its template (and the current preset);
+        // a customized one keeps the free grid it was arranged in (Customize > Layout offers the template).
+        const fresh = !(m as Partial<ModeData>).layout;
+        if (fresh && !untouched(b, data.widgets)) data.layout = "grid";
+        data.widgets = upgradeLayout(b, data.widgets);
+      }
       modes.push({ id: m.id, ...(b ? { builtin: b } : {}), ...(typeof m.name === "string" ? { name: m.name.slice(0, 40) } : {}), ...data });
     }
   // A built-in added in a later version shows up without disturbing the user's modes.
@@ -334,7 +364,46 @@ export function importMode(text: string, fallbackName: string): string | null {
   if (!raw || raw.nifkit !== "start-mode" || !Array.isArray(raw.widgets)) return null;
   const s = getModes();
   const name = (typeof raw.name === "string" && raw.name.trim() ? raw.name.trim() : fallbackName).slice(0, 40);
-  const m: Mode = { id: newModeId(), name, ...cleanData(raw, { ...PRESET.dashboard, ...LOOK_BASE }) };
+  const m: Mode = { id: newModeId(), name, ...cleanData(raw, { ...PRESET.dashboard, ...LOOK_BASE, layout: "grid" }) };
   save({ ...s, modes: [...s.modes, m], active: m.id });
   return m.id;
+}
+
+/** A complete mode built from a partial preset (a home design or a shared link), cleaned like a stored mode. */
+export function modeFromData(data: Partial<ModeData>): ModeData {
+  return cleanData(data, { ...PRESET.dashboard, ...LOOK_BASE, layout: "grid" });
+}
+/** Add a mode built from `data` as a new custom mode and switch to it. Returns its id. */
+export function addMode(data: Partial<ModeData>, name: string): string {
+  const s = getModes();
+  const m: Mode = { id: newModeId(), name: name.slice(0, 40), ...modeFromData(data) };
+  save({ ...s, modes: [...s.modes, m], active: m.id });
+  return m.id;
+}
+
+/**
+ * Share links (2026-12-06): `/<locale>/start/#mode=<base64url JSON>`. Config only: no mode name, no folder names,
+ * and nothing from the user's data (to-dos, notes, bookmarks live in other stores and are never included).
+ */
+export function shareConfig(m: Mode): string {
+  const { id: _id, builtin: _b, name: _n, wpSlot: _s, ...data } = m;
+  void _id, void _b, void _n, void _s;
+  const widgets = data.widgets.map((w) => (w.name ? { ...w, name: "" } : w));
+  const json = JSON.stringify({ nifkit: "start-mode", v: 1, ...data, widgets });
+  const bytes = new TextEncoder().encode(json);
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+/** Read a share-link payload. Returns validated mode data, or null when it is not one (or too large). */
+export function readShareConfig(code: string): ModeData | null {
+  if (!code || code.length > 20000 || !/^[A-Za-z0-9_-]+$/.test(code)) return null;
+  try {
+    const bin = atob(code.replace(/-/g, "+").replace(/_/g, "/"));
+    const raw = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+    if (!raw || raw.nifkit !== "start-mode" || !Array.isArray(raw.widgets)) return null;
+    return modeFromData(raw);
+  } catch {
+    return null;
+  }
 }

@@ -55,7 +55,7 @@ export function DelimConvert({ t, c, from: fromInit, to: toInit, initial, choose
               <Input label={t.customDelim} value={custom} maxLength={5} onChange={(e) => setCustom(e.target.value)} dir="ltr" />
             </div>
           )}
-          <MoreOptions t={t}>
+          <MoreOptions c={c}>
             <Select label={t.quoting} size="sm" containerClassName="w-52" value={quote} onChange={(v) => setQuote(v as QuoteMode)} options={quoteOptions(t)} />
             <Select label={t.lineEndings} size="sm" containerClassName="w-48" value={eol} onChange={(v) => setEol(v as "\n" | "\r\n")} options={eolOptions} />
           </MoreOptions>

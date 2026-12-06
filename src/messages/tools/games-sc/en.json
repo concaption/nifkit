@@ -37,6 +37,12 @@
   "sudoku": {
     "name": "Sudoku",
     "desc": "Play generated sudoku at four difficulty levels with notes, hints and mistake checking, or paste any puzzle to solve it.",
+    "howto": [
+      "Choose a difficulty and press New puzzle, or switch to Solver to solve a puzzle of your own.",
+      "Select a square, then type 1 to 9 or use the number pad. Turn on Notes to pencil in candidates.",
+      "Use Hint, Undo or Show mistakes when you are stuck. The timer runs until the grid is complete.",
+      "To play a puzzle from a book or app, paste its 81 digits (0 or a dot for blanks) and press Play this puzzle."
+    ],
     "t": {
       "mode": "Mode",
       "play": "Play",
@@ -73,7 +79,7 @@
       "importPlay": "Play this puzzle",
       "copyPuzzle": "Copy puzzle",
       "badImport": "Need exactly 81 digits or dots.",
-      "help": "Select a cell, then type 1 to 9 or use the number pad. N toggles notes, Backspace erases, arrows move, Ctrl+Z undoes. Every generated puzzle has exactly one solution (easy about 40 clues, expert about 25).",
+      "help": "Select a cell, then type 1 to 9 or use the number pad (the small number shows how many of each are left). N toggles notes, Backspace erases, arrows move, Ctrl+Z undoes. Your game is saved in this browser, so a reload carries on where you stopped. Every generated puzzle has exactly one solution (easy about 40 clues, expert about 25).",
       "solverHelp": "Type the givens into the grid, then press Solve. The solver also tells you if the puzzle has no solution or more than one."
     }
   },
@@ -145,6 +151,12 @@
   "minesweeper": {
     "name": "Minesweeper",
     "desc": "Classic minesweeper with beginner, intermediate, expert and custom boards, flagging, chording and best times.",
+    "howto": [
+      "Choose Beginner, Intermediate or Expert, or set a custom width, height and number of mines.",
+      "Click a square to reveal it. A number tells you how many mines touch that square.",
+      "Right-click or long-press to flag a mine, or switch on flag mode on a phone. Click a number whose mines are all flagged to open its neighbours.",
+      "Clear every safe square to win. Your best time for each level is saved in this browser."
+    ],
     "t": {
       "level": "Level",
       "beginner": "Beginner",
@@ -169,12 +181,18 @@
       "emptyCell": "empty",
       "flagged": "flagged",
       "hidden": "hidden",
-      "help": "Click to reveal, right-click or long-press to flag (or switch on flag mode). Click a number whose flags are all placed to open its neighbours. The first click is always safe. Keyboard: arrows move, Enter reveals, F flags."
+      "help": "Click to reveal, right-click or long-press to flag (or switch on flag mode). Click a number whose flags are all placed to open its neighbours. The first click is always safe. Keyboard: arrows move, Enter reveals, F flags, N or F2 starts a new game. Your level and best times are saved in this browser."
     }
   },
   "chess": {
     "name": "Chess",
     "desc": "Play chess against a built-in engine with five strength levels or against a friend, with legal-move hints, PGN and FEN.",
+    "howto": [
+      "Choose to play the computer or a friend, which colour you play and the computer's strength.",
+      "Click a piece to see its legal moves, then click the square to move to.",
+      "Use Take back to undo a move, Flip board to turn it around, and New game to start again.",
+      "Copy the game as PGN, or load a position from a FEN string."
+    ],
     "t": {
       "opponent": "Opponent",
       "computer": "Computer",
@@ -327,7 +345,7 @@
     }
   },
   "connect-four": {
-    "name": "Connect Four",
+    "name": "Four in a Row",
     "desc": "Drop discs to line up four in a row against a minimax computer opponent or a friend on the same device.",
     "t": {
       "computer": "Computer",

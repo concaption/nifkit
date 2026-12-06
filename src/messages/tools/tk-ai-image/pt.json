@@ -1,0 +1,52 @@
+{
+  "image-describer": {
+    "name": "Descritor de Imagens com IA",
+    "desc": "Gere texto alternativo, legenda, descrição detalhada ou todo o texto de uma imagem, escritos pelo Gemini com sua própria chave de API gratuita. A imagem vai para o Google com a sua chave, nunca para o Nifkit.",
+    "howto": [
+      "Conecte sua chave gratuita do Gemini uma única vez (ela fica neste navegador).",
+      "Solte uma imagem ou cole uma captura de tela.",
+      "Escolha o que você precisa: texto alternativo, legenda, descrição detalhada, texto extraído, legenda para redes sociais ou descrição de produto.",
+      "Edite se necessário e depois copie ou baixe."
+    ],
+    "t": {
+      "gTitle": "Conecte sua própria chave do Gemini",
+      "gIntro": "Esta ferramenta usa o Gemini, do Google, com uma chave de API gratuita que você mesmo cria. É opcional e você pode removê-la a qualquer momento. O que você envia vai direto do seu navegador para o Google com a sua chave, nunca para o Nifkit.",
+      "gStep1": "Crie uma chave gratuita no Google AI Studio",
+      "gKeyLabel": "Cole sua chave de API",
+      "gVerify": "Verificar e salvar",
+      "gUsing": "Usando o Gemini com sua própria chave",
+      "gSent": "Enviado ao Google com a sua própria chave, nunca ao Nifkit.",
+      "gModel": "Modelo",
+      "gRemove": "Remover chave",
+      "gStoreNote": "A chave é verificada com uma chamada gratuita ao Google e depois fica guardada somente neste navegador, criptografada. Valem os termos do Google e os limites do plano gratuito. Remova-a aqui ou em Configurações.",
+      "gErrBadKey": "O Google rejeitou esta chave. Verifique se você a copiou inteira ou crie uma nova no Google AI Studio.",
+      "gErrQuota": "Sua chave atingiu o limite de taxa ou de uso no Google. Aguarde um minuto e tente novamente, ou confira sua cota no Google AI Studio.",
+      "gErrDenied": "O Google recusou a solicitação para esta chave. Verifique se a API Gemini está ativada no projeto da chave.",
+      "gErrModel": "Este modelo não está disponível para a sua chave. Escolha outro modelo.",
+      "gErrTooBig": "Este arquivo é grande demais para enviar (o limite é 14 MB). Tente um arquivo menor.",
+      "gErrBlocked": "O Gemini se recusou a responder ({reason}). Tente reformular o seu pedido.",
+      "gErrNetwork": "Não foi possível acessar o Google. Verifique sua conexão e tente novamente.",
+      "gErrOther": "O Gemini retornou um erro: {msg}",
+      "gErrJson": "A resposta da IA não veio no formato esperado. Clique no botão novamente.",
+      "engLabel": "Mecanismo de IA",
+      "engDevice": "Este dispositivo",
+      "engGemini": "Gemini (sua chave)",
+      "engDeviceHint": "IA integrada do Chrome: gratuita e privada, funciona offline depois de baixada.",
+      "engGeminiHint": "Mais poderoso, aceita textos mais longos. Enviado ao Google com a sua própria chave.",
+      "stop": "Parar",
+      "mode": "Escrever",
+      "m_alt": "Texto alternativo",
+      "m_caption": "Legenda",
+      "m_detailed": "Descrição detalhada",
+      "m_ocr": "Extrair texto",
+      "m_social": "Legenda para redes sociais",
+      "m_product": "Descrição de produto",
+      "context": "Contexto (opcional)",
+      "contextPh": "Onde a imagem será usada, por exemplo, em um post de blog sobre trilhas",
+      "describe": "Descrever imagem",
+      "altNote": "Leitores de tela leem o texto alternativo por completo, mas com {n} caracteres ou menos fica mais fácil de ouvir.",
+      "lenChars": "{n} / {max} caract.",
+      "lenPx": "{n} / {max} px"
+    }
+  }
+}

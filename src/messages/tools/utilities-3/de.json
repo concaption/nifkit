@@ -124,7 +124,8 @@
       "invalid": "Diese Dauer konnte nicht gelesen werden.",
       "readable": "Lesbar",
       "clock": "Uhrzeitformat",
-      "calendarNote": "Monate und Jahre werden mit Durchschnittslängen berechnet (30.44 und 365.25 Tage). Kalendermonate sind unterschiedlich lang; für genaue Daten einen Datumsrechner nutzen."
+      "calendarNote": "Monate und Jahre werden mit Durchschnittslängen berechnet (30.44 und 365.25 Tage). Kalendermonate sind unterschiedlich lang; für genaue Daten einen Datumsrechner nutzen.",
+      "u_fortnight": "Zwei-Wochen-Zeiträume"
     }
   },
   "bitwise-calculator": {

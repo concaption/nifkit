@@ -102,7 +102,15 @@
       "summary": "{n}枚の画像、合計{size}",
       "pageAlt": "{n}ページ目",
       "pageN": "{n}ページ目",
-      "unsupported": "お使いのブラウザはPNG画像を作成できません。"
+      "unsupported": "お使いのブラウザはPNG画像を作成できません。",
+      "pScreen": "画面表示用",
+      "pScreenHint": "150 DPI。画面で見やすく、共有しやすい軽さです。",
+      "pPrint": "印刷用 300 DPI",
+      "pPrintHint": "300 DPI。印刷に一般的な解像度です。",
+      "pThumbs": "サムネイル",
+      "pThumbsHint": "各ページの小さな72 DPIプレビューです。",
+      "pTransparent": "透過",
+      "pTransparentHint": "白い背景のない300 DPIのPNG。オーバーレイやスライドに最適です。"
     }
   },
   "pdf-crop": {
@@ -284,7 +292,13 @@
       "summary": "{n}枚の画像、合計{size}",
       "pageAlt": "{n}ページ目",
       "pageN": "{n}ページ目",
-      "unsupported": "お使いのブラウザ（古い Safari）はWebP画像を作成できません。「PDFをPNGに変換」を使うか、このページを Chrome、Edge、Firefox で開いてください。"
+      "unsupported": "お使いのブラウザ（古い Safari）はWebP画像を作成できません。「PDFをPNGに変換」を使うか、このページを Chrome、Edge、Firefox で開いてください。",
+      "pScreen": "画面表示用",
+      "pScreenHint": "150 DPI。画面で見やすく、共有しやすい軽さです。",
+      "pPrint": "印刷用 300 DPI",
+      "pPrintHint": "300 DPI。印刷に一般的な解像度です。",
+      "pThumbs": "サムネイル",
+      "pThumbsHint": "各ページの小さな72 DPIプレビューです。"
     }
   },
   "pdf-change-password": {

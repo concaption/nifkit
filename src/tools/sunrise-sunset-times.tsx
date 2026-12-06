@@ -80,7 +80,7 @@ export default function SunriseSunsetTimes({ t }: ToolProps) {
         {view === "day" ? <DayView t={t} lang={lang} astro={astro} day={day} spot={spot} def={def} mode={s.clock} now={now} placeName={place.name} /> : <MonthView t={t} lang={lang} astro={astro} day={day} spot={spot} def={def} mode={s.clock} placeName={place.name} />}
       </div>
 
-      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
+      <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset}>
         <Group title={t.definition}>
           <Select
             label={t.sunriseDef}

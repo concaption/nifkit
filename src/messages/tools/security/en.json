@@ -2,6 +2,12 @@
   "password-generator": {
     "name": "Password Generator",
     "desc": "Create strong random passwords with the characters you choose, one at a time or in bulk.",
+    "howto": [
+      "Set the length and choose the character sets: capitals, small letters, digits and symbols.",
+      "Switch on Avoid look-alikes or list characters to leave out if a site rejects some of them.",
+      "Read the password and its strength. Press Generate another for a new one.",
+      "Set How many to make a list at once, then copy or download them."
+    ],
     "t": {
       "length": "Length",
       "count": "How many",
@@ -20,7 +26,17 @@
       "fair": "Fair",
       "strong": "Strong",
       "veryStrong": "Very strong",
-      "bits": "bits of entropy"
+      "bits": "bits of entropy",
+      "pStrong": "Strong",
+      "pStrongHint": "20 characters with every character type, for most accounts.",
+      "pEasy": "Easy to type",
+      "pEasyHint": "16 letters and digits, no look-alike characters, for typing on a phone.",
+      "pWifi": "Wi-Fi key",
+      "pWifiHint": "20 letters and digits without look-alikes, easy to enter on a TV or printer.",
+      "pPin": "PIN",
+      "pPinHint": "6 random digits for a lock screen or card.",
+      "pMax": "Maximum",
+      "pMaxHint": "64 characters for a password manager vault or API secret."
     }
   },
   "passphrase-generator": {

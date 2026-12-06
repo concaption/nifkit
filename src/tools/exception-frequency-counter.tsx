@@ -79,7 +79,7 @@ export default function ExceptionFrequencyCounter({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
-      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".log,.txt,.json,.jsonl,.out,.gz,text/plain" placeholder={t.placeholder} sample={APP_LOG} sampleLabel={t.sample} />
+      <LogInput value={log} onChange={setLog} c={c} label={t.input} accept=".log,.txt,.json,.jsonl,.out,.gz,text/plain" placeholder={t.placeholder} sample={APP_LOG} />
       <Controls>
         <Segmented label={t.groupBy} showLabel value={by} onChange={setBy} options={[{ value: "message", label: t.byMessage }, { value: "type", label: t.byType }]} />
         <Check label={t.normalize} v={norm} set={setNorm} />

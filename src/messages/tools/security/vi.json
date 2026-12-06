@@ -20,8 +20,24 @@
       "fair": "Trung bình",
       "strong": "Mạnh",
       "veryStrong": "Rất mạnh",
-      "bits": "bit entropy"
-    }
+      "bits": "bit entropy",
+      "pStrong": "Mạnh",
+      "pStrongHint": "20 ký tự gồm đủ mọi loại ký tự, phù hợp với hầu hết tài khoản.",
+      "pEasy": "Dễ gõ",
+      "pEasyHint": "16 chữ cái và chữ số, không có ký tự dễ nhầm, tiện gõ trên điện thoại.",
+      "pWifi": "Mật khẩu Wi-Fi",
+      "pWifiHint": "20 chữ cái và chữ số, không có ký tự dễ nhầm, dễ nhập trên TV hoặc máy in.",
+      "pPin": "Mã PIN",
+      "pPinHint": "6 chữ số ngẫu nhiên cho màn hình khóa hoặc thẻ.",
+      "pMax": "Tối đa",
+      "pMaxHint": "64 ký tự cho kho trình quản lý mật khẩu hoặc khóa bí mật API."
+    },
+    "howto": [
+      "Đặt độ dài và chọn các nhóm ký tự: chữ hoa, chữ thường, chữ số và ký hiệu.",
+      "Bật Tránh ký tự dễ nhầm hoặc nhập các ký tự cần loại bỏ nếu một trang web từ chối một số ký tự.",
+      "Xem mật khẩu và độ mạnh của nó. Nhấn Tạo mật khẩu khác để tạo mật khẩu mới.",
+      "Đặt Số lượng để tạo cùng lúc một danh sách, sau đó sao chép hoặc tải xuống."
+    ]
   },
   "passphrase-generator": {
     "name": "Trình tạo cụm mật khẩu",
@@ -320,7 +336,8 @@
       "unsupported": "Trình duyệt này không hỗ trợ",
       "summary": "{n} tệp · đã xóa {size} siêu dữ liệu",
       "note": "JPEG, PNG và WebP được làm sạch bằng cách xóa các khối siêu dữ liệu nên điểm ảnh giữ nguyên. Không thể sửa trực tiếp HEIC, AVIF và TIFF trong trình duyệt; chúng được mã hóa lại thành JPEG, chỉ hoạt động khi trình duyệt mở được định dạng đó (HEIC: Safari).",
-      "trySample": "Thử tệp mẫu"
+      "trySample": "Thử tệp mẫu",
+      "summaryOne": "1 tệp · Đã xóa {size} siêu dữ liệu"
     }
   }
 }

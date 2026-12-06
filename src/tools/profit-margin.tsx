@@ -1,13 +1,70 @@
 "use client";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Controls, Field, Segmented, Stat, Stats, type ToolProps } from "./kit";
 import { money, nf, parseNum, plain, toCsv } from "./_business/num";
 import { DataTable, Headline, Num } from "./_business/ui";
 
-type Mode = "both" | "price" | "cost";
+type Mode = "both" | "price" | "cost" | "gross";
 
 export default function ProfitMargin({ t, c }: ToolProps) {
   const [mode, setMode] = useState<Mode>("both");
+  const modeField = (
+    <Field label={t.solveFor} className="col-span-full">
+      <Segmented size="field"
+        value={mode}
+        onChange={setMode}
+        label={t.solveFor}
+        options={[
+          { value: "both", label: t.modeMargin },
+          { value: "price", label: t.modePrice },
+          { value: "cost", label: t.modeCost },
+          { value: "gross", label: t.modeGross },
+        ]}
+      />
+    </Field>
+  );
+  if (mode === "gross") return <GrossProfit t={t} c={c} modeField={modeField} />;
+  return <UnitMargin t={t} c={c} mode={mode} modeField={modeField} />;
+}
+
+/** Gross profit from period totals: revenue minus cost of goods sold, then operating profit after operating expenses. */
+function GrossProfit({ t, c, modeField }: ToolProps & { modeField: ReactNode }) {
+  const [rev, setRev] = useState("250000");
+  const [cogs, setCogs] = useState("140000");
+  const [opex, setOpex] = useState("60000");
+  const R = parseNum(rev),
+    C = parseNum(cogs),
+    O = parseNum(opex) || 0;
+  const valid = Number.isFinite(R) && Number.isFinite(C) && R !== 0;
+  const gp = R - C,
+    op = gp - O;
+  return (
+    <div className="space-y-4">
+      <Controls className="grid items-start gap-4 sm:grid-cols-3">
+        {modeField}
+        <Num label={t.revenue} value={rev} onChange={setRev} hint={t.revenueHint} />
+        <Num label={t.cogs} value={cogs} onChange={setCogs} hint={t.cogsHint} />
+        <Num label={t.opex} value={opex} onChange={setOpex} hint={t.opexHint} />
+      </Controls>
+      {valid ? (
+        <>
+          <Headline label={t.grossProfit} value={money(gp)} sub={`${t.grossMargin}: ${nf((gp / R) * 100, 2)}%`} copy={plain(gp)} c={c} />
+          <Stats>
+            <Stat label={t.grossMargin} value={`${nf((gp / R) * 100, 2)}%`} />
+            <Stat label={t.cogsShare} value={`${nf((C / R) * 100, 2)}%`} />
+            <Stat label={t.operatingProfit} value={money(op)} />
+            <Stat label={t.operatingMargin} value={`${nf((op / R) * 100, 2)}%`} />
+          </Stats>
+          {gp < 0 && <p className="text-sm text-semantic-error">{t.loss}</p>}
+        </>
+      ) : (
+        <p className="text-sm text-text-tertiary">{t.enterValues}</p>
+      )}
+    </div>
+  );
+}
+
+function UnitMargin({ t, c, mode, modeField }: ToolProps & { mode: Exclude<Mode, "gross">; modeField: ReactNode }) {
   const [cost, setCost] = useState("40");
   const [price, setPrice] = useState("100");
   const [margin, setMargin] = useState("35");
@@ -30,18 +87,7 @@ export default function ProfitMargin({ t, c }: ToolProps) {
   return (
     <div className="space-y-4">
       <Controls className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Field label={t.solveFor} className="col-span-full">
-          <Segmented size="field"
-            value={mode}
-            onChange={setMode}
-            label={t.solveFor}
-            options={[
-              { value: "both", label: t.modeMargin },
-              { value: "price", label: t.modePrice },
-              { value: "cost", label: t.modeCost },
-            ]}
-          />
-        </Field>
+        {modeField}
         {mode !== "cost" && <Num label={t.cost} value={cost} onChange={setCost} />}
         {mode !== "price" && <Num label={t.price} value={price} onChange={setPrice} />}
         {mode !== "both" && <Num label={t.targetMargin} value={margin} onChange={setMargin} suffix="%" />}

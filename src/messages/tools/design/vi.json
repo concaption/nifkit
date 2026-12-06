@@ -11,7 +11,8 @@
       "tapToPick": "Chạm để chọn",
       "paste": "Dán màu bất kỳ",
       "quick": "Màu nhanh",
-      "shades": "Sáng hơn và tối hơn"
+      "shades": "Sáng hơn và tối hơn",
+      "eyedropper": "Chọn màu từ màn hình"
     }
   },
   "contrast-checker": {
@@ -60,7 +61,46 @@
       "addStop": "Thêm màu",
       "random": "Ngẫu nhiên",
       "presets": "Mẫu có sẵn",
-      "barHint": "Kéo núm để di chuyển. Chạm vào thanh để thêm màu."
+      "barHint": "Kéo núm để di chuyển. Chạm vào thanh để thêm màu.",
+      "mesh": "Mesh",
+      "centerX": "Tâm X",
+      "centerY": "Tâm Y",
+      "removeStop": "Xóa màu",
+      "reverse": "Đảo ngược",
+      "looks": "Kiểu mẫu",
+      "blending": "Chế độ hòa màu",
+      "blendHint": "sRGB có thể bị xám hoặc xỉn ở giữa. OKLab và OKLCH giữ màu luôn tươi rói.",
+      "noIn": "Trình duyệt này chỉ xem trước được bản gần giống; CSS đã bao gồm cả hai phiên bản.",
+      "grain": "Hạt nhiễu",
+      "canvas": "Khung vẽ",
+      "ratio": "Tỷ lệ khung hình",
+      "points": "Điểm màu",
+      "point": "Điểm màu",
+      "addPoint": "Thêm màu",
+      "size": "Kích thước",
+      "base": "Màu nền",
+      "softness": "Độ mềm",
+      "hintStops": "Kéo một chấm để di chuyển. Nhấp đúp để thêm màu.",
+      "hintMesh": "Kéo một chấm để di chuyển. Nhấp đúp để thêm chấm mới.",
+      "preview": "Xem trước gradient",
+      "tools": "Công cụ gradient",
+      "settings": "Cài đặt gradient",
+      "fromPhoto": "Lấy màu từ ảnh",
+      "fallbackComment": "Phương án dự phòng cho trình duyệt không hỗ trợ gradient OKLab hoặc OKLCH",
+      "meshNote": "Mesh dưới dạng các gradient tròn xếp chồng (bản xuất PNG và SVG có thêm độ mềm và hạt nhiễu)",
+      "grainNote": "Hạt nhiễu chỉ có trong bản xuất PNG và SVG",
+      "look_aurora": "Cực quang",
+      "look_ocean": "Đại dương",
+      "look_sunset": "Hoàng hôn",
+      "look_mint": "Bạc hà",
+      "look_peach": "Đào",
+      "look_night": "Đêm",
+      "look_glow": "Rực sáng",
+      "look_rainbow": "Cầu vồng",
+      "look_stripes": "Sọc",
+      "look_lime": "Chanh xanh",
+      "look_candy": "Kẹo ngọt",
+      "look_dusk": "Chạng vạng"
     }
   },
   "px-to-rem": {
@@ -487,7 +527,15 @@
       "tooBig": "Kích thước này quá lớn đối với canvas của trình duyệt. Giữ mỗi cạnh dưới 16384 px.",
       "renderFail": "Trình duyệt không vẽ được SVG này. Có thể nó phụ thuộc vào tệp hoặc phông chữ bên ngoài chưa được nhúng.",
       "hint": "Nhấn Chuyển đổi để kết xuất ở {w} x {h} px",
-      "limit": "Ảnh bên ngoài, phông web và liên kết trong SVG không được tải khi vẽ, nên hãy nhúng chúng trước. JPG không hỗ trợ trong suốt nên nền luôn được tô."
+      "limit": "Ảnh bên ngoài, phông web và liên kết trong SVG không được tải khi vẽ, nên hãy nhúng chúng trước. JPG không hỗ trợ trong suốt nên nền luôn được tô.",
+      "pFavicon": "Favicon",
+      "pFaviconHint": "PNG 32 px cho biểu tượng tab trình duyệt.",
+      "pAppIcon": "Biểu tượng ứng dụng",
+      "pAppIconHint": "PNG 512 px, kích thước mà các kho ứng dụng và web manifest yêu cầu.",
+      "pSocial": "Ảnh mạng xã hội",
+      "pSocialHint": "JPG rộng 1200 px cho bản xem trước liên kết và bài đăng.",
+      "pRetina": "Bộ Retina",
+      "pRetinaHint": "PNG ở 1x, 2x và 3x trong một tệp ZIP cho màn hình sắc nét."
     }
   },
   "svg-inspector": {

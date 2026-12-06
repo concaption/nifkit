@@ -77,7 +77,14 @@
       "ex_from": "Studio Nordvent\n12 rue du Port\n13002 Marseille, France\nbonjour@northwind.example",
       "ex_to": "Pic Bleu SARL\nÀ l'attention de Sara Martin\n48 avenue du Marché\n69002 Lyon, France",
       "ex_items": "Refonte du site web\nRédaction de contenu, par page\nHébergement, 12 mois",
-      "lineN": "Ligne {n}"
+      "lineN": "Ligne {n}",
+      "dir": "Direction",
+      "dirAuto": "Auto",
+      "dirLtr": "De gauche à droite",
+      "dirRtl": "De droite à gauche",
+      "fontNote": "Le PDF nécessite des polices supplémentaires pour cette langue. Télécharger le PDF les récupère une seule fois ({size}) et les conserve dans ce navigateur.",
+      "fontLoading": "Téléchargement des polices pour cette langue ({size}), uniquement la première fois...",
+      "pdfShaping": "Le moteur de mise en forme du texte n'a pas pu être téléchargé (êtes-vous hors ligne ?). Les lettres d'écritures comme l'hindi ou l'arabe risquent donc de ne pas se lier correctement dans ce PDF. Utilisez Imprimer et choisissez Enregistrer au format PDF, ou réessayez une fois en ligne."
     }
   },
   "receipt-generator": {
@@ -158,7 +165,14 @@
       "ex_from": "Studio Nordvent\n12 rue du Port\n13002 Marseille, France\nbonjour@northwind.example",
       "ex_to": "Pic Bleu SARL\nÀ l'attention de Sara Martin\n48 avenue du Marché\n69002 Lyon, France",
       "ex_items": "Café en grains, 1 kg\nMoulin à espresso\nFiltres papier, paquet de 100",
-      "lineN": "Ligne {n}"
+      "lineN": "Ligne {n}",
+      "dir": "Direction",
+      "dirAuto": "Auto",
+      "dirLtr": "De gauche à droite",
+      "dirRtl": "De droite à gauche",
+      "fontNote": "Le PDF nécessite des polices supplémentaires pour cette langue. Télécharger le PDF les récupère une seule fois ({size}) et les conserve dans ce navigateur.",
+      "fontLoading": "Téléchargement des polices pour cette langue ({size}), uniquement la première fois...",
+      "pdfShaping": "Le moteur de mise en forme du texte n'a pas pu être téléchargé (êtes-vous hors ligne ?). Les lettres d'écritures comme l'hindi ou l'arabe risquent donc de ne pas se lier correctement dans ce PDF. Utilisez Imprimer et choisissez Enregistrer au format PDF, ou réessayez une fois en ligne."
     }
   },
   "quote-generator": {
@@ -240,7 +254,14 @@
       "ex_from": "Studio Nordvent\n12 rue du Port\n13002 Marseille, France\nbonjour@northwind.example",
       "ex_to": "Pic Bleu SARL\nÀ l'attention de Sara Martin\n48 avenue du Marché\n69002 Lyon, France",
       "ex_items": "Design d'application mobile\nDéveloppement, heures\nMise en ligne sur les stores",
-      "lineN": "Ligne {n}"
+      "lineN": "Ligne {n}",
+      "dir": "Direction",
+      "dirAuto": "Auto",
+      "dirLtr": "De gauche à droite",
+      "dirRtl": "De droite à gauche",
+      "fontNote": "Le PDF nécessite des polices supplémentaires pour cette langue. Télécharger le PDF les récupère une seule fois ({size}) et les conserve dans ce navigateur.",
+      "fontLoading": "Téléchargement des polices pour cette langue ({size}), uniquement la première fois...",
+      "pdfShaping": "Le moteur de mise en forme du texte n'a pas pu être téléchargé (êtes-vous hors ligne ?). Les lettres d'écritures comme l'hindi ou l'arabe risquent donc de ne pas se lier correctement dans ce PDF. Utilisez Imprimer et choisissez Enregistrer au format PDF, ou réessayez une fois en ligne."
     }
   },
   "bill-generator": {
@@ -319,7 +340,14 @@
       "ex_from": "Studio Nordvent\n12 rue du Port\n13002 Marseille, France\nbonjour@northwind.example",
       "ex_to": "Pic Bleu SARL\nÀ l'attention de Sara Martin\n48 avenue du Marché\n69002 Lyon, France",
       "ex_items": "Pizza margherita\nPlateau traiteur\nBoisson fraîche",
-      "lineN": "Ligne {n}"
+      "lineN": "Ligne {n}",
+      "dir": "Direction",
+      "dirAuto": "Auto",
+      "dirLtr": "De gauche à droite",
+      "dirRtl": "De droite à gauche",
+      "fontNote": "Le PDF nécessite des polices supplémentaires pour cette langue. Télécharger le PDF les récupère une seule fois ({size}) et les conserve dans ce navigateur.",
+      "fontLoading": "Téléchargement des polices pour cette langue ({size}), uniquement la première fois...",
+      "pdfShaping": "Le moteur de mise en forme du texte n'a pas pu être téléchargé (êtes-vous hors ligne ?). Les lettres d'écritures comme l'hindi ou l'arabe risquent donc de ne pas se lier correctement dans ce PDF. Utilisez Imprimer et choisissez Enregistrer au format PDF, ou réessayez une fois en ligne."
     }
   },
   "expense-report": {
@@ -406,7 +434,14 @@
       "ex_from": "Sara Martin\nResponsable marketing\nsara@bluepeak.example",
       "ex_to": "Pic Bleu SARL\nService financier",
       "ex_items": "Billet de train aller-retour\nHôtel, 1 nuit\nDéjeuner client",
-      "lineN": "Ligne {n}"
+      "lineN": "Ligne {n}",
+      "dir": "Direction",
+      "dirAuto": "Auto",
+      "dirLtr": "De gauche à droite",
+      "dirRtl": "De droite à gauche",
+      "fontNote": "Le PDF nécessite des polices supplémentaires pour cette langue. Télécharger le PDF les récupère une seule fois ({size}) et les conserve dans ce navigateur.",
+      "fontLoading": "Téléchargement des polices pour cette langue ({size}), uniquement la première fois...",
+      "pdfShaping": "Le moteur de mise en forme du texte n'a pas pu être téléchargé (êtes-vous hors ligne ?). Les lettres d'écritures comme l'hindi ou l'arabe risquent donc de ne pas se lier correctement dans ce PDF. Utilisez Imprimer et choisissez Enregistrer au format PDF, ou réessayez une fois en ligne."
     }
   },
   "packing-slip": {
@@ -491,7 +526,14 @@
       "ex_to": "Pic Bleu SARL\nÀ l'attention de Sara Martin\n48 avenue du Marché\n69002 Lyon, France",
       "ex_items": "Tasse en céramique blanche\nLot de sous-verres\nBoîte cadeau",
       "ex_ship": "Pic Bleu SARL - Entrepôt\n7 quai des Docks\n76600 Le Havre, France",
-      "lineN": "Ligne {n}"
+      "lineN": "Ligne {n}",
+      "dir": "Direction",
+      "dirAuto": "Auto",
+      "dirLtr": "De gauche à droite",
+      "dirRtl": "De droite à gauche",
+      "fontNote": "Le PDF nécessite des polices supplémentaires pour cette langue. Télécharger le PDF les récupère une seule fois ({size}) et les conserve dans ce navigateur.",
+      "fontLoading": "Téléchargement des polices pour cette langue ({size}), uniquement la première fois...",
+      "pdfShaping": "Le moteur de mise en forme du texte n'a pas pu être téléchargé (êtes-vous hors ligne ?). Les lettres d'écritures comme l'hindi ou l'arabe risquent donc de ne pas se lier correctement dans ce PDF. Utilisez Imprimer et choisissez Enregistrer au format PDF, ou réessayez une fois en ligne."
     }
   },
   "purchase-order": {
@@ -576,7 +618,14 @@
       "ex_to": "Pic Bleu SARL\nÀ l'attention de Sara Martin\n48 avenue du Marché\n69002 Lyon, France",
       "ex_items": "Chaise de bureau\nPapier d'imprimante, carton\nLampe de bureau",
       "ex_ship": "Pic Bleu SARL - Entrepôt\n7 quai des Docks\n76600 Le Havre, France",
-      "lineN": "Ligne {n}"
+      "lineN": "Ligne {n}",
+      "dir": "Direction",
+      "dirAuto": "Auto",
+      "dirLtr": "De gauche à droite",
+      "dirRtl": "De droite à gauche",
+      "fontNote": "Le PDF nécessite des polices supplémentaires pour cette langue. Télécharger le PDF les récupère une seule fois ({size}) et les conserve dans ce navigateur.",
+      "fontLoading": "Téléchargement des polices pour cette langue ({size}), uniquement la première fois...",
+      "pdfShaping": "Le moteur de mise en forme du texte n'a pas pu être téléchargé (êtes-vous hors ligne ?). Les lettres d'écritures comme l'hindi ou l'arabe risquent donc de ne pas se lier correctement dans ce PDF. Utilisez Imprimer et choisissez Enregistrer au format PDF, ou réessayez une fois en ligne."
     }
   },
   "proforma-invoice": {
@@ -663,7 +712,14 @@
       "ex_to": "Pic Bleu SARL\nÀ l'attention de Sara Martin\n48 avenue du Marché\n69002 Lyon, France",
       "ex_items": "T-shirt en coton, taille M\nSac cabas en toile\nÉcharpe en laine",
       "ex_ship": "Pic Bleu SARL - Entrepôt\n7 quai des Docks\n76600 Le Havre, France",
-      "lineN": "Ligne {n}"
+      "lineN": "Ligne {n}",
+      "dir": "Direction",
+      "dirAuto": "Auto",
+      "dirLtr": "De gauche à droite",
+      "dirRtl": "De droite à gauche",
+      "fontNote": "Le PDF nécessite des polices supplémentaires pour cette langue. Télécharger le PDF les récupère une seule fois ({size}) et les conserve dans ce navigateur.",
+      "fontLoading": "Téléchargement des polices pour cette langue ({size}), uniquement la première fois...",
+      "pdfShaping": "Le moteur de mise en forme du texte n'a pas pu être téléchargé (êtes-vous hors ligne ?). Les lettres d'écritures comme l'hindi ou l'arabe risquent donc de ne pas se lier correctement dans ce PDF. Utilisez Imprimer et choisissez Enregistrer au format PDF, ou réessayez une fois en ligne."
     }
   },
   "credit-note": {
@@ -745,7 +801,14 @@
       "ex_from": "Studio Nordvent\n12 rue du Port\n13002 Marseille, France\nbonjour@northwind.example",
       "ex_to": "Pic Bleu SARL\nÀ l'attention de Sara Martin\n48 avenue du Marché\n69002 Lyon, France",
       "ex_items": "Remboursement d'hébergement, 12 mois\nPages de contenu non utilisées\nRemise pour retard de livraison",
-      "lineN": "Ligne {n}"
+      "lineN": "Ligne {n}",
+      "dir": "Direction",
+      "dirAuto": "Auto",
+      "dirLtr": "De gauche à droite",
+      "dirRtl": "De droite à gauche",
+      "fontNote": "Le PDF nécessite des polices supplémentaires pour cette langue. Télécharger le PDF les récupère une seule fois ({size}) et les conserve dans ce navigateur.",
+      "fontLoading": "Téléchargement des polices pour cette langue ({size}), uniquement la première fois...",
+      "pdfShaping": "Le moteur de mise en forme du texte n'a pas pu être téléchargé (êtes-vous hors ligne ?). Les lettres d'écritures comme l'hindi ou l'arabe risquent donc de ne pas se lier correctement dans ce PDF. Utilisez Imprimer et choisissez Enregistrer au format PDF, ou réessayez une fois en ligne."
     }
   },
   "invoice-hours": {
@@ -828,7 +891,14 @@
       "ex_from": "Studio Nordvent\n12 rue du Port\n13002 Marseille, France\nbonjour@northwind.example",
       "ex_to": "Pic Bleu SARL\nÀ l'attention de Sara Martin\n48 avenue du Marché\n69002 Lyon, France",
       "ex_items": "Atelier de cadrage\nDéveloppement backend\nRevue de code et déploiement",
-      "lineN": "Ligne {n}"
+      "lineN": "Ligne {n}",
+      "dir": "Direction",
+      "dirAuto": "Auto",
+      "dirLtr": "De gauche à droite",
+      "dirRtl": "De droite à gauche",
+      "fontNote": "Le PDF nécessite des polices supplémentaires pour cette langue. Télécharger le PDF les récupère une seule fois ({size}) et les conserve dans ce navigateur.",
+      "fontLoading": "Téléchargement des polices pour cette langue ({size}), uniquement la première fois...",
+      "pdfShaping": "Le moteur de mise en forme du texte n'a pas pu être téléchargé (êtes-vous hors ligne ?). Les lettres d'écritures comme l'hindi ou l'arabe risquent donc de ne pas se lier correctement dans ce PDF. Utilisez Imprimer et choisissez Enregistrer au format PDF, ou réessayez une fois en ligne."
     }
   },
   "amount-in-words": {
@@ -901,8 +971,24 @@
       "errCheck": "Le dernier chiffre devrait être {d}. Vérifiez le numéro ou omettez la clé de contrôle.",
       "bulk": "Codes-barres en lot",
       "bulkHint": "Une valeur par ligne. Télécharge un zip de fichiers SVG.",
-      "bulkCount": "{ok} prêts, {bad} en erreur"
-    }
+      "bulkCount": "{ok} prêts, {bad} en erreur",
+      "pRetail": "Produit de détail",
+      "pRetailHint": "EAN-13, le code-barres des produits vendus dans les magasins du monde entier.",
+      "pUs": "Commerce de détail US et Canada",
+      "pUsHint": "UPC-A, le code produit à 12 chiffres utilisé en Amérique du Nord.",
+      "pShipping": "Étiquette d'expédition",
+      "pShippingHint": "Code 128 pour les numéros de suivi, les SKU et toute combinaison de lettres ou de chiffres.",
+      "pInventory": "Étiquette d'inventaire",
+      "pInventoryHint": "Code 39 pour les étiquettes d'actifs, les badges et les anciens lecteurs.",
+      "pSmall": "Petit colis",
+      "pSmallHint": "EAN-8, le code court pour les articles trop petits pour l'EAN-13."
+    },
+    "howto": [
+      "Choisissez le type de code-barres : Code 128, EAN-13, UPC-A, EAN-8 ou Code 39.",
+      "Saisissez la valeur. Pour EAN et UPC, le chiffre de contrôle est ajouté automatiquement.",
+      "Réglez la largeur des barres, la hauteur, les couleurs et l'affichage du texte sous les barres.",
+      "Téléchargez le code-barres en SVG ou PNG. Pour plusieurs codes, ouvrez Codes-barres en masse et téléchargez un zip."
+    ]
   },
   "break-even-calculator": {
     "name": "Calculateur de seuil de rentabilité",
@@ -932,7 +1018,28 @@
       "revenue": "Chiffre d'affaires",
       "totalCost": "Coût total",
       "bePoint": "Seuil de rentabilité",
-      "chartNote": "Unités vendues en abscisse. Le bénéfice commence là où la courbe du chiffre d'affaires croise celle des coûts."
+      "chartNote": "Unités vendues en abscisse. Le bénéfice commence là où la courbe du chiffre d'affaires croise celle des coûts.",
+      "kind": "Type d'activité",
+      "kindUnits": "Produits (unités)",
+      "kindSubs": "Abonnements (clients)",
+      "subFixed": "Coûts fixes mensuels",
+      "subFixedHint": "Salaires, loyer, outils : des coûts qui n'augmentent pas avec le nombre de clients.",
+      "subPrice": "Prix par client et par mois",
+      "subPriceHint": "Votre ARPU.",
+      "subVariable": "Coût par client et par mois",
+      "subVariableHint": "Hébergement, support, frais de paiement par client.",
+      "subNow": "Clients actuels",
+      "subAdds": "Nouveaux clients nets par mois",
+      "subAddsHint": "Nouveaux clients moins résiliations.",
+      "subNeed": "Clients pour atteindre le seuil de rentabilité",
+      "subNeedSub": "{mrr} de MRR à {m} de profit par client chaque mois",
+      "subGap": "Clients encore nécessaires",
+      "subThere": "Déjà atteint",
+      "subMonths": "Mois avant le seuil de rentabilité",
+      "subMonthsHint": "Avec votre croissance nette actuelle.",
+      "subProfit": "Bénéfice mensuel actuel",
+      "subProfitHint": "Clients actuels x marge - coûts fixes.",
+      "subNote": "Les coûts fixes qui augmentent avec votre croissance (nouvelles embauches) déplacent le seuil de rentabilité ; revérifiez-le chaque trimestre."
     }
   },
   "commission-calculator": {
@@ -1134,8 +1241,23 @@
       "schedule": "Tableau d'amortissement",
       "yearly": "Par année",
       "monthlyView": "Par mois",
-      "enterValues": "Saisissez un prix supérieur à l'apport, un taux et une durée de 50 ans maximum."
-    }
+      "enterValues": "Saisissez un prix supérieur à l'apport, un taux et une durée de 50 ans maximum.",
+      "costsTitle": "Taxes, assurance et extras",
+      "pConv30": "30 ans, 20 % d'apport",
+      "pConv30Hint": "Le prêt conventionnel classique : pas de PMI avec 20 % d'apport.",
+      "pConv15": "15 ans",
+      "pConv15Hint": "Mensualité plus élevée, bien moins d'intérêts sur la durée du prêt.",
+      "pFha": "FHA, 3,5 % d'apport",
+      "pFhaHint": "Prêt à faible apport avec assurance hypothécaire annuelle (environ 0,55 %).",
+      "pVa": "VA, 0 % d'apport",
+      "pVaHint": "Aucun apport et aucune assurance hypothécaire mensuelle pour les anciens combattants éligibles."
+    },
+    "howto": [
+      "Saisissez le prix du bien, votre apport (en montant ou en pourcentage), le taux d'intérêt et la durée du prêt.",
+      "Ajoutez la taxe foncière, l'assurance habitation, les charges de copropriété (HOA) et le PMI pour voir la mensualité complète.",
+      "Consultez la mensualité, le total des intérêts, la date de fin de remboursement et le coût total du logement.",
+      "Essayez un versement mensuel supplémentaire pour voir les intérêts économisés, et ouvrez le tableau d'amortissement par année ou par mois."
+    ]
   },
   "profit-margin": {
     "name": "Calculateur de marge bénéficiaire",
@@ -1159,7 +1281,18 @@
       "totalProfit": "Bénéfice total",
       "loss": "Le coût est supérieur au prix : cette vente fait perdre de l'argent.",
       "enterValues": "Saisissez des nombres pour voir le résultat.",
-      "priceTable": "Prix nécessaire pour chaque marge"
+      "priceTable": "Prix nécessaire pour chaque marge",
+      "modeGross": "Marge brute",
+      "revenue": "Chiffre d'affaires",
+      "revenueHint": "Total des ventes sur la période.",
+      "cogs": "Coût des marchandises vendues",
+      "cogsHint": "Coûts directs de ce que vous avez vendu : matières, production, hébergement pour un SaaS.",
+      "opex": "Charges d'exploitation",
+      "opexHint": "Facultatif : salaires, loyer, marketing.",
+      "grossProfit": "Marge brute",
+      "cogsShare": "Part du coût des marchandises dans le chiffre d'affaires",
+      "operatingProfit": "Résultat d'exploitation",
+      "operatingMargin": "Marge d'exploitation"
     }
   },
   "revenue-calculator": {
@@ -1275,7 +1408,13 @@
       "note": "Les montants mensuels et semi-mensuels correspondent au total annuel réparti uniformément. Les montants hebdomadaires portent sur une semaine travaillée.",
       "enterValues": "Saisissez une rémunération, les heures par jour (24 max.) et les jours par semaine (7 max.).",
       "table": "Salaire par période"
-    }
+    },
+    "howto": [
+      "Saisissez votre rémunération et choisissez la période : heure, jour, semaine, mois ou année.",
+      "Indiquez vos heures par jour, vos jours par semaine et vos éventuelles semaines de congé non payées.",
+      "Consultez votre rémunération annuelle et horaire, ainsi que celle de chaque autre période dans le tableau.",
+      "Ajoutez un taux d'impôt et de déductions pour obtenir une estimation du salaire net."
+    ]
   },
   "signature-extractor": {
     "name": "Extracteur de signature",

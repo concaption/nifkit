@@ -11,7 +11,8 @@
       "tapToPick": "Zum Wählen tippen",
       "paste": "Beliebige Farbe einfügen",
       "quick": "Schnellfarben",
-      "shades": "Heller und dunkler"
+      "shades": "Heller und dunkler",
+      "eyedropper": "Farbe vom Bildschirm auswählen"
     }
   },
   "contrast-checker": {
@@ -60,7 +61,46 @@
       "addStop": "Farbe hinzufügen",
       "random": "Zufällig",
       "presets": "Vorlagen",
-      "barHint": "Ziehe einen Regler, um ihn zu verschieben. Tippe auf die Leiste, um eine Farbe hinzuzufügen."
+      "barHint": "Ziehe einen Regler, um ihn zu verschieben. Tippe auf die Leiste, um eine Farbe hinzuzufügen.",
+      "mesh": "Mesh",
+      "centerX": "Mittelpunkt X",
+      "centerY": "Mittelpunkt Y",
+      "removeStop": "Farbe entfernen",
+      "reverse": "Umkehren",
+      "looks": "Looks",
+      "blending": "Überblendung",
+      "blendHint": "sRGB kann in der Mitte grau oder blass wirken. OKLab und OKLCH halten die Farben lebendig.",
+      "noIn": "Dieser Browser zeigt eine ähnliche Vorschau; das CSS enthält beide Versionen.",
+      "grain": "Körnung",
+      "canvas": "Zeichenfläche",
+      "ratio": "Seitenverhältnis",
+      "points": "Farbpunkte",
+      "point": "Farbpunkt",
+      "addPoint": "Farbe hinzufügen",
+      "size": "Größe",
+      "base": "Grundfarbe",
+      "softness": "Weichheit",
+      "hintStops": "Punkt ziehen, um ihn zu verschieben. Doppelklicken, um eine Farbe hinzuzufügen.",
+      "hintMesh": "Punkt ziehen, um ihn zu verschieben. Doppelklicken, um einen hinzuzufügen.",
+      "preview": "Verlaufsvorschau",
+      "tools": "Verlaufswerkzeuge",
+      "settings": "Verlaufseinstellungen",
+      "fromPhoto": "Farben aus einem Foto",
+      "fallbackComment": "Fallback für Browser ohne OKLab- oder OKLCH-Verläufe",
+      "meshNote": "Mesh als gestapelte radiale Verläufe (der PNG- und SVG-Export fügt Weichheit und Körnung hinzu)",
+      "grainNote": "Körnung ist nur im PNG- und SVG-Export enthalten",
+      "look_aurora": "Aurora",
+      "look_ocean": "Ozean",
+      "look_sunset": "Sonnenuntergang",
+      "look_mint": "Minze",
+      "look_peach": "Pfirsich",
+      "look_night": "Nacht",
+      "look_glow": "Leuchten",
+      "look_rainbow": "Regenbogen",
+      "look_stripes": "Streifen",
+      "look_lime": "Limette",
+      "look_candy": "Bonbon",
+      "look_dusk": "Dämmerung"
     }
   },
   "px-to-rem": {
@@ -487,7 +527,15 @@
       "tooBig": "Diese Größe ist zu groß für das Browser-Canvas. Halte jede Seite unter 16384 px.",
       "renderFail": "Der Browser konnte dieses SVG nicht zeichnen. Eventuell benötigt es externe Dateien oder Schriften, die nicht eingebettet sind.",
       "hint": "Klicke auf Umwandeln, um in {w} x {h} px zu rendern",
-      "limit": "Externe Bilder, Webfonts und Links im SVG werden beim Zeichnen nicht geladen, bette sie also vorher ein. JPG kennt keine Transparenz, daher wird immer ein Hintergrund gefüllt."
+      "limit": "Externe Bilder, Webfonts und Links im SVG werden beim Zeichnen nicht geladen, bette sie also vorher ein. JPG kennt keine Transparenz, daher wird immer ein Hintergrund gefüllt.",
+      "pFavicon": "Favicon",
+      "pFaviconHint": "32-px-PNG für das Symbol im Browser-Tab.",
+      "pAppIcon": "App-Symbol",
+      "pAppIconHint": "512-px-PNG, die Größe, die App-Stores und Web-Manifeste verlangen.",
+      "pSocial": "Social-Media-Bild",
+      "pSocialHint": "JPG mit 1200 px Breite für Link-Vorschauen und Beiträge.",
+      "pRetina": "Retina-Set",
+      "pRetinaHint": "PNG in 1x, 2x und 3x in einer ZIP-Datei für scharfe Bildschirme."
     }
   },
   "svg-inspector": {

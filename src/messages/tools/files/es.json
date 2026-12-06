@@ -114,7 +114,8 @@
       "cat_text": "Texto",
       "cat_data": "Datos",
       "cat_other": "Otro",
-      "trySample": "Probar con un archivo de ejemplo"
+      "trySample": "Probar con un archivo de ejemplo",
+      "archiveSummary_one": "{n} archivo, {size} descomprimido"
     }
   },
   "file-type-detector": {
@@ -217,7 +218,9 @@
       "readFailed": "No se pudo leer {name}.",
       "selectAll": "Seleccionar todo",
       "listTruncated": "Se muestran los primeros {n} archivos. Usa la búsqueda para encontrar otros; Extraer todo sigue incluyendo todos los archivos.",
-      "trySample": "Probar con un archivo de ejemplo"
+      "trySample": "Probar con un archivo de ejemplo",
+      "downloadFiles_one": "Descargar {n} archivo ({size})",
+      "extracted_one": "{n} archivo extraído."
     }
   },
   "zip-create": {
@@ -347,7 +350,8 @@
       "scriptHint": "¿Prefieres renombrar los originales? Ejecuta este script en la carpeta desde la que añadiste los archivos (si soltaste una carpeta, en la carpeta que la contiene). Nunca se sobrescriben archivos existentes.",
       "script": "Script",
       "mapping": "Nombres antiguos y nuevos",
-      "trySample": "Probar con un archivo de ejemplo"
+      "trySample": "Probar con un archivo de ejemplo",
+      "summary_one": "{n} archivo, {changed} renombrado"
     }
   },
   "duplicate-files": {
@@ -449,7 +453,8 @@
       "colPath": "Ruta",
       "colBytes": "Tamaño (bytes)",
       "colModified": "Modificado",
-      "trySample": "Probar con un archivo de ejemplo"
+      "trySample": "Probar con un archivo de ejemplo",
+      "nFiles_one": "{n} archivo"
     }
   },
   "folder-inspector": {

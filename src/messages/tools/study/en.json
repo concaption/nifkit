@@ -2,6 +2,12 @@
   "gpa-calculator": {
     "name": "GPA Calculator",
     "desc": "Calculate GPA and CGPA by semester with grades or marks. Presets for the US (weighted), India 10-point, Pakistan HEC, Bangladesh, Nigeria and Philippines GWA, a target planner and CGPA to percentage.",
+    "howto": [
+      "Pick your grading scale, such as US 4.0, India 10-point or Pakistan HEC.",
+      "Add your courses with their credits and grades, or enter marks as percentages. Add a semester for each term.",
+      "Read your GPA for each semester and your overall CGPA. Add a previous CGPA to include earlier semesters.",
+      "Use the planner to see the GPA you need next semester to reach a target."
+    ],
     "t": {
       "about": "About {g}",
       "addCourse": "Add course",
@@ -87,12 +93,22 @@
       "scaleHint_bd": "A+ = 80% and above, D = 40%",
       "scaleHint_bdssc": "A+ = 80%, with the 4th subject rule",
       "scaleHint_ng": "A = 70%, B = 60%, C = 50%",
-      "scaleHint_ph": "1.00 = 97% and above, 3.00 = pass"
+      "scaleHint_ph": "1.00 = 97% and above, 3.00 = pass",
+      "scaleNow": "Scale: {scale}.",
+      "changeScale": "Change",
+      "tryExample": "Try an example",
+      "exampleCourses": "Math,English,Biology,History,Art"
     }
   },
   "graphing-calculator": {
     "name": "Graphing Calculator",
     "desc": "Plot functions, equations, inequalities, polar and parametric curves for free. Sliders for any letter, roots, maxima and intersections on tap, table of values, PNG export and share links. Works offline.",
+    "howto": [
+      "Type an equation such as y = x^2 in the first row, or open Examples for ready-made graphs.",
+      "Add more rows for more curves. Any extra letter, such as a in y = a x, becomes a slider you can drag or play.",
+      "Drag to move the graph and scroll or pinch to zoom. Tap a curve to see roots, maxima and where curves meet.",
+      "Open the table of values, export the graph as a PNG or copy a share link."
+    ],
     "t": {
       "expressions": "Expressions",
       "addRow": "Add expression",

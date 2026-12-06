@@ -7,11 +7,12 @@ import ToolLoader from "@/tools/ToolLoader";
 import HandoffReceiver from "@/components/HandoffReceiver";
 import ToolCard from "@/components/ToolCard";
 import ToolIcon from "@/components/ToolIcon";
-import ShareBar from "@/components/ShareBar";
+import ShareBar, { ShareButton } from "@/components/ShareBar";
+import { howtoSteps } from "@/lib/howto";
 import { RememberVisit } from "@/components/CommandPalette";
 import { SITE, toolSourceUrl } from "@/lib/site";
 import { BROAD_TAGS, tagName, tagsOf } from "@/lib/tags";
-import { needsNetwork, pricingOf, runtimeOf } from "@/lib/tool-meta";
+import { needsNetwork, pricingOf, runtimeOf, webNoteOf } from "@/lib/tool-meta";
 import { deviceOf } from "@/lib/device-meta";
 import DeviceNotice from "@/components/DeviceNotice";
 import OfflineNotice from "@/components/OfflineNotice";
@@ -27,7 +28,7 @@ import { Badge, badgeClass } from "@/components/ui/Badge";
 import { TONE } from "@/components/ui/tones";
 import { ATTR_VARIANT, type AttrKind } from "@/components/attr-badge";
 import { cn } from "@/lib/utils";
-import { ChevronRight, Cloud, CreditCard, Gift, Github, Globe, Lock, Monitor } from "@/components/icons";
+import { ChevronRight, Cloud, CreditCard, Gift, Github, Globe, Help, Lock, Monitor } from "@/components/icons";
 import MARK from "@/lib/brand-mark.json";
 import { UNIT_PAIRS, pairBySlug } from "@/lib/unit-pairs";
 import { pairText } from "@/lib/unit-pair-text";
@@ -70,16 +71,25 @@ export default async function ToolPage({ params }: P) {
   const workspace = meta.category === "editors" || tool === "pdf-editor";
   const tm = toolMsg(m, tool);
   const runtime = runtimeOf(tool);
+  // What a web tool sends (user input, test traffic, a rate request, an IP probe), so the notice is accurate.
+  const webKind = webNoteOf(tool);
+  const webNote = webKind === "input" ? m.ui.webNote : m.ui[`webNote_${webKind}`];
+  const faqWebA = webKind === "input" ? m.ui.faqWebA : m.ui[`faqWebA_${webKind}`];
   const pricing = pricingOf(tool);
   const device = deviceOf(tool);
   const deviceWhy = device ? (m.ui as unknown as Record<string, string>)[`deviceWhy_${device.why}`] : "";
   // In ar/ur, a tool whose strings fell back to English renders as an English LTR island (see toolAreaAttrs).
   const toolArea = await toolAreaAttrs(locale as Locale, tool);
   const f = (x: string) => x.replace(/\{tool\}/g, tm.name);
+  // "How to use": the tool's own steps when this locale has them (an English fallback would sit under a translated
+  // heading, so translated pages without their own steps get the generic, translated ones instead).
+  const enHowto = locale === "en" ? tm.howto : toolMsg(await getMessages("en"), tool).howto;
+  const ownHowto = locale === "en" || JSON.stringify(tm.howto) !== JSON.stringify(enHowto) ? tm.howto : undefined;
+  const steps = howtoSteps(m, tool, ownHowto, runtime === "local");
   const zenUi = { zenMode: m.ui.zenMode, zenModeTip: m.ui.zenModeTip, zenExit: m.ui.zenExit, zenFullscreen: m.ui.zenFullscreen, zenExitFullscreen: m.ui.zenExitFullscreen };
   const faq = [
     { q: f(m.ui.faqFreeQ), a: f(pricing === "free" ? m.ui.faqFreeA : m.ui.faqPaidA) },
-    { q: f(m.ui.faqPrivacyQ), a: f(runtime === "local" ? m.ui.faqPrivacyA : runtime === "web" ? m.ui.faqWebA : m.ui.faqCloudA) },
+    { q: f(m.ui.faqPrivacyQ), a: f(runtime === "local" ? m.ui.faqPrivacyA : runtime === "web" ? faqWebA : m.ui.faqCloudA) },
     { q: f(m.ui.faqOfflineQ), a: f(runtime === "local" ? m.ui.faqOfflineA : runtime === "web" ? m.ui.faqOfflineWebA : m.ui.faqOfflineCloudA) },
     { q: f(m.ui.faqDevicesQ), a: f(!device ? m.ui.faqDevicesA : (device.d === "only" ? m.ui.faqDevicesOnlyA : m.ui.faqDevicesBestA).replace("{why}", deviceWhy)) },
     { q: f(m.ui.faqAccountQ), a: f(m.ui.faqAccountA) },
@@ -121,23 +131,41 @@ export default async function ToolPage({ params }: P) {
       ) : (
         <ZenBar slug={tool} name={tm.name} ui={zenUi} />
       )}
-      <nav className="zen-hide flex items-center gap-1.5 pt-6 text-[13px] text-text-secondary">
-        <Link href={`/${locale}/`} prefetch={false} className="hover:text-text-primary">
-          {m.ui.allTools}
-        </Link>
-        <ChevronRight size={14} className="text-text-muted rtl:rotate-180" aria-hidden="true" />
-        <Link href={`/${locale}/c/${meta.category}/`} prefetch={false} className="hover:text-text-primary">
-          {m.categories[meta.category].name}
-        </Link>
+      <nav aria-label={m.ui.breadcrumb} className="zen-hide pt-6 text-[13px] text-text-secondary">
+        <ol className="flex min-w-0 items-center gap-1.5">
+          <li className="shrink-0">
+            <Link href={`/${locale}/`} prefetch={false} className="rounded hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none">
+              {m.ui.allTools}
+            </Link>
+          </li>
+          <li aria-hidden="true" className="shrink-0">
+            <ChevronRight size={14} className="text-text-muted rtl:rotate-180" />
+          </li>
+          <li className="min-w-0 shrink truncate">
+            <Link href={`/${locale}/c/${meta.category}/`} prefetch={false} className="rounded hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none">
+              {m.categories[meta.category].name}
+            </Link>
+          </li>
+          <li aria-hidden="true" className="shrink-0">
+            <ChevronRight size={14} className="text-text-muted rtl:rotate-180" />
+          </li>
+          <li aria-current="page" className="min-w-0 flex-1 truncate text-text-primary">
+            {tm.name}
+          </li>
+        </ol>
       </nav>
       <section className="zen-hide flex items-start gap-4 pb-6 pt-4">
         <ToolIcon slug={tool} category={meta.category} size="lg" />
         <div className="min-w-0 flex-1">
-          <div className="flex items-start justify-between gap-3">
-            <h1 className="min-w-0 text-[24px] font-semibold leading-8 tracking-tight text-text-primary [overflow-wrap:anywhere] [hyphens:auto] sm:text-[28px] sm:leading-9">{tm.name}</h1>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <h1 className="min-w-0 flex-[1_1_12rem] text-[24px] font-semibold leading-8 tracking-tight text-text-primary [overflow-wrap:anywhere] [hyphens:auto] sm:text-[28px] sm:leading-9">{tm.name}</h1>
             <div className="flex shrink-0 items-center gap-2">
               {!workspace && <ZenToggle slug={tool} ui={zenUi} />}
               <FavouriteButton slug={tool} name={tm.name} variant="page" />
+              <ShareButton url={`${SITE.url}/${locale}/${tool}/`} title={tm.name} label={f(m.ui.toolShareTip)} />
+              <a href="#how-to" aria-label={f(m.ui.toolHelpTip)} title={f(m.ui.toolHelpTip)} className={ICON_BTN}>
+                <Help size={18} aria-hidden="true" />
+              </a>
             </div>
           </div>
           <p className="mt-1 max-w-2xl text-[15px] leading-6 text-text-secondary">{tm.desc}</p>
@@ -183,7 +211,7 @@ export default async function ToolPage({ params }: P) {
       {runtime === "web" && (
         <p className={cn("zen-hide mb-3 flex items-start gap-2 rounded-xl border px-3 py-2 text-[13px] leading-5", TONE.warning.border, TONE.warning.soft, TONE.warning.softText)}>
           <Globe size={15} aria-hidden="true" className={cn("mt-0.5 shrink-0", TONE.warning.icon)} />
-          {m.ui.webNote}
+          {webNote}
         </p>
       )}
       {device && (
@@ -202,7 +230,7 @@ export default async function ToolPage({ params }: P) {
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <a href={`/${locale}/privacy/`} className="flex items-center gap-2 text-[12px] text-text-secondary underline-offset-2 hover:text-text-primary hover:underline">
           {runtime === "local" ? <Lock size={14} aria-hidden="true" /> : runtime === "web" ? <Globe size={14} aria-hidden="true" /> : <Cloud size={14} aria-hidden="true" />}
-          {runtime === "local" ? m.ui.privacyNote : runtime === "web" ? m.ui.webNote : m.ui.cloudNote}
+          {runtime === "local" ? m.ui.privacyNote : runtime === "web" ? webNote : m.ui.cloudNote}
         </a>
         <a href={toolSourceUrl(tool)} target="_blank" rel="noopener" className="flex items-center gap-2 text-[12px] text-text-secondary underline-offset-2 hover:text-text-primary hover:underline">
           <Github size={14} aria-hidden="true" />
@@ -213,8 +241,24 @@ export default async function ToolPage({ params }: P) {
       </div>
       <RememberVisit slug={tool} />
       <div className="zen-hide">
+      <section id="how-to" className="scroll-mt-20 pt-10" aria-labelledby="how-to-title">
+        <h2 id="how-to-title" className="mb-4 text-lg font-semibold text-text-primary">
+          {f(m.ui.howtoTitle)}
+        </h2>
+        <ol className="grid gap-3 sm:grid-cols-2">
+          {steps.map((s, i) => (
+            <li key={i} className="flex items-start gap-3 rounded-2xl border border-border bg-surface-card p-4">
+              <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-primary-light text-[13px] font-semibold tabular-nums text-brand-primary">
+                {i + 1}
+              </span>
+              <p className="min-w-0 pt-0.5 text-[14px] leading-6 text-text-secondary">{s}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
       <ShareBar
-        className="mt-6 border-t border-border pt-5"
+        id="share"
+        className="mt-8 border-t border-border pt-5"
         url={`${SITE.url}/${locale}/${tool}/`}
         title={tm.name}
         labels={{ share: m.ui.share, shareOn: m.ui.shareOn, copyLink: m.ui.copyLink, linkCopied: m.ui.linkCopied, email: m.ui.email }}
@@ -238,6 +282,9 @@ export default async function ToolPage({ params }: P) {
     </>
   );
 }
+
+const ICON_BTN =
+  "grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-border bg-surface-card text-text-muted shadow-xs transition-[color,border-color,transform] duration-150 hover:border-border-hover hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none active:scale-90";
 
 /** A Free / Paid / Runs locally / Uses the web / Cloud badge that links to its attribute tag page. */
 function AttrLink({ href, kind, icon: Icon, children }: { href: string; kind: AttrKind; icon: typeof Globe; children: React.ReactNode }) {

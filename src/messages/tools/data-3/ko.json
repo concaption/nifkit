@@ -1,0 +1,265 @@
+{
+  "env-to-json": {
+    "name": ".env to JSON",
+    "desc": "주석, 따옴표, export 줄, 여러 줄 값을 처리하며 .env 파일을 JSON으로 변환합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시 사용해 보기",
+      "indent": "들여쓰기",
+      "spaces": "칸",
+      "tab": "탭",
+      "minify": "최소화",
+      "nest": "중첩 키",
+      "nestNone": "키를 평면으로 유지",
+      "nestDouble": "__ 기준으로 분리 (DB__HOST)",
+      "nestSingle": "_ 기준으로 분리 (DB_HOST)",
+      "nestDot": ". 기준으로 분리 (db.host)",
+      "types": "숫자와 불리언 감지",
+      "expand": "${VAR} 참조 확장",
+      "sortKeys": "키 정렬",
+      "badLine": "{line}번째 줄을 건너뜀: {text}",
+      "dupe": "{key}이(가) 여러 번 설정되었습니다. 마지막 값이 적용됩니다.",
+      "conflict": "{key}이(가) 다른 키와 충돌하여 건너뛰었습니다.",
+      "vars": "변수",
+      "dupes": "중복",
+      "skipped": "건너뛴 줄"
+    }
+  },
+  "json-to-env": {
+    "name": "JSON to .env",
+    "desc": "JSON 객체를 .env 줄로 변환하고, 중첩된 키를 DB__HOST 같은 이름으로 평면화합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시 사용해 보기",
+      "invalidJson": "{line}번째 줄 {col}번째 열에 잘못된 JSON이 있습니다",
+      "needObject": "JSON 객체를 붙여넣으세요.",
+      "sep": "중첩 키 구분자",
+      "quote": "따옴표",
+      "quoteAuto": "필요할 때만",
+      "quoteDouble": "항상 \"큰따옴표\"",
+      "quoteSingle": "항상 '작은따옴표'",
+      "quoteNone": "사용 안 함",
+      "upper": "UPPER_SNAKE_CASE 이름",
+      "arrays": "배열",
+      "arraysIndex": "항목마다 변수 하나 (_0, _1)",
+      "arraysComma": "쉼표로 구분",
+      "arraysJson": "JSON 텍스트",
+      "prefix": "이름 접두사",
+      "exportPrefix": "\"export\" 추가",
+      "collision": "두 키가 같은 이름을 만듭니다:"
+    }
+  },
+  "properties-to-yaml": {
+    "name": "Properties to YAML",
+    "desc": "Java 또는 Spring Boot .properties 파일을 중첩된 application.yml YAML로 변환합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시 사용해 보기",
+      "indent": "들여쓰기",
+      "spaces": "칸",
+      "types": "숫자와 불리언 감지",
+      "sortKeys": "키 정렬",
+      "badLine": "{line}번째 줄을 건너뜀: {text}",
+      "conflict": "{key}이(가) 상위 키와 충돌하여 건너뛰었습니다 (YAML은 둘 다 가질 수 없습니다)."
+    }
+  },
+  "yaml-to-properties": {
+    "name": "YAML to Properties",
+    "desc": "YAML(Spring Boot application.yml 등)을 점으로 연결된 키의 .properties 파일로 평면화합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시 사용해 보기",
+      "invalidYaml": "YAML을 분석할 수 없습니다",
+      "needMap": "각 YAML 문서는 키로 이루어진 맵이어야 합니다.",
+      "arrays": "목록",
+      "arraysBracket": "인덱스: key[0]=a (Spring)",
+      "arraysDot": "점 표기: key.0=a",
+      "arraysComma": "쉼표로 구분: key=a,b",
+      "sep": "구분자",
+      "ascii": "비ASCII 문자 이스케이프 (\\uXXXX)",
+      "spaces": "구분자 주변 공백",
+      "sortKeys": "키 정렬"
+    }
+  },
+  "ini-to-json": {
+    "name": "INI to JSON",
+    "desc": "INI 및 .cfg 설정 파일을 섹션, 중첩 섹션, 배열, 주석과 함께 JSON으로 변환합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시 사용해 보기",
+      "indent": "들여쓰기",
+      "spaces": "칸",
+      "tab": "탭",
+      "minify": "최소화",
+      "types": "숫자와 불리언 감지",
+      "nested": "점으로 구분된 섹션을 중첩 객체로",
+      "dupes": "반복된 키",
+      "dupesLast": "마지막 값 적용",
+      "dupesArray": "배열로 모으기",
+      "badLine": "{line}번째 줄을 건너뜀: {text}"
+    }
+  },
+  "json-to-ini": {
+    "name": "JSON to INI",
+    "desc": "JSON 객체를 INI 파일로 변환합니다. 객체는 [섹션]으로, 배열은 반복된 키로 만듭니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시 사용해 보기",
+      "invalidJson": "{line}번째 줄 {col}번째 열에 잘못된 JSON이 있습니다",
+      "needObject": "JSON 객체를 붙여넣으세요.",
+      "nested": "중첩 객체",
+      "nestedDotted": "점으로 구분된 섹션 [a.b]",
+      "nestedFlatten": "섹션 안의 점으로 구분된 키",
+      "arrays": "배열",
+      "arraysRepeat": "키 반복",
+      "arraysComma": "쉼표로 구분",
+      "spaces": "= 주변 공백",
+      "quote": "필요한 문자열에 따옴표 사용"
+    }
+  },
+  "plist-to-json": {
+    "name": "Plist to JSON",
+    "desc": "Apple 속성 목록을 JSON으로 변환합니다. Info.plist 같은 XML plist와 바이너리 bplist 파일을 지원합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시 사용해 보기",
+      "indent": "들여쓰기",
+      "spaces": "칸",
+      "tab": "탭",
+      "minify": "최소화",
+      "plist": "속성 목록",
+      "dataAs": "데이터 값 형식",
+      "sortKeys": "키 정렬",
+      "invalid": "이 plist를 읽을 수 없습니다",
+      "binary": "바이너리 plist",
+      "placeholder": "XML plist를 붙여넣거나 .plist 파일(XML 또는 바이너리)을 열거나 끌어다 놓으세요",
+      "tryBinary": "바이너리 plist 샘플 사용해 보기"
+    }
+  },
+  "sql-to-json": {
+    "name": "SQL to JSON",
+    "desc": "SQL INSERT 문과 덤프에서 행을 추출해 테이블별 배열 하나씩 JSON으로 만듭니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시 사용해 보기",
+      "indent": "들여쓰기",
+      "spaces": "칸",
+      "tab": "탭",
+      "minify": "최소화",
+      "shape": "출력",
+      "shapeAuto": "행 (테이블이 여러 개면 그룹화)",
+      "shapeGrouped": "항상 테이블별로 그룹화",
+      "shapeArrays": "배열 (헤더 행 먼저)",
+      "backslash": "문자열의 백슬래시 이스케이프 (MySQL)",
+      "noInserts": "INSERT ... VALUES 문을 찾을 수 없습니다.",
+      "skippedStmt": "건너뜀 (INSERT ... VALUES만 읽습니다): {sql}",
+      "mismatch": "{table}: 한 행에 값이 {got}개 있지만 열은 {want}개입니다.",
+      "tables": "테이블",
+      "rows": "행",
+      "skipped": "건너뛴 문"
+    }
+  },
+  "sql-to-mongodb": {
+    "name": "SQL to MongoDB",
+    "desc": "SQL SELECT, INSERT, UPDATE, DELETE 쿼리를 MongoDB find, aggregate, update 호출로 변환합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시 사용해 보기",
+      "style": "구문",
+      "styleShell": "mongosh",
+      "styleNode": "Node.js 드라이버",
+      "pretty": "보기 좋게 출력",
+      "cannot": "이 쿼리를 변환할 수 없습니다",
+      "supported": "WHERE(=, <>, <, >, IN, BETWEEN, LIKE, IS NULL, AND, OR, NOT), COUNT, SUM, AVG, MIN, MAX를 사용하는 GROUP BY, HAVING, ORDER BY, LIMIT, OFFSET을 지원합니다. JOIN과 서브쿼리는 변환되지 않습니다."
+    }
+  },
+  "docker-run-to-compose": {
+    "name": "Docker Run to Compose",
+    "desc": "docker run 명령을 포트, 볼륨, 환경 변수, 상태 확인이 포함된 docker compose 파일로 변환합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시 사용해 보기",
+      "noRun": "docker run 명령을 찾을 수 없습니다.",
+      "env": "환경 변수",
+      "keepName": "container_name 유지",
+      "external": "볼륨과 네트워크를 external로 표시",
+      "version": "이전 version: 필드 추가"
+    }
+  },
+  "compose-to-kubernetes": {
+    "name": "Compose to Kubernetes",
+    "desc": "docker compose 파일을 Kubernetes Deployment, Service, PersistentVolumeClaim으로 변환합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시 사용해 보기",
+      "invalidYaml": "YAML을 분석할 수 없습니다",
+      "noServices": "이 compose 파일에서 services: 섹션을 찾을 수 없습니다.",
+      "serviceType": "Service 유형",
+      "namespace": "네임스페이스",
+      "configMap": "환경 변수를 ConfigMap으로",
+      "storage": "볼륨 크기",
+      "probes": "상태 확인을 프로브로"
+    }
+  },
+  "postman-to-openapi": {
+    "name": "Postman to OpenAPI",
+    "desc": "Postman 컬렉션(v2.0 또는 v2.1)을 YAML 또는 JSON 형식의 OpenAPI 3.0 사양으로 변환합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시 사용해 보기",
+      "invalidJson": "{line}번째 줄 {col}번째 열에 잘못된 JSON이 있습니다",
+      "collection": "Postman 컬렉션",
+      "notCollection": "Postman 컬렉션이 아닙니다 (\"item\" 목록을 찾을 수 없음).",
+      "converted": "요청 {n}개를 변환했습니다.",
+      "format": "형식",
+      "examples": "예시 포함",
+      "tags": "폴더를 태그로"
+    }
+  },
+  "json-to-graphql": {
+    "name": "JSON to GraphQL Schema",
+    "desc": "샘플 JSON 데이터로 중첩 타입과 non-null 필드가 포함된 GraphQL 타입 정의를 생성합니다.",
+    "t": {
+      "openFile": "파일 열기",
+      "example": "예시 사용해 보기",
+      "invalidJson": "{line}번째 줄 {col}번째 열에 잘못된 JSON이 있습니다",
+      "needObject": "JSON 객체 또는 객체 배열을 붙여넣으세요.",
+      "root": "루트 타입 이름",
+      "required": "항상 있는 필드를 non-null(!)로 표시",
+      "ids": "id 필드에 ID 사용",
+      "dateTime": "ISO 날짜에 DateTime 스칼라 사용",
+      "inputs": "입력 타입도 생성",
+      "query": "Query 타입 추가"
+    }
+  },
+  "protobuf-to-json": {
+    "name": "Protobuf to JSON",
+    "desc": "바이너리 Protocol Buffers 메시지를 .proto 스키마를 사용해 JSON으로 디코딩하거나, 스키마 없이 살펴봅니다.",
+    "t": {
+      "mode": "디코딩",
+      "withSchema": ".proto 스키마 사용",
+      "withoutSchema": "스키마 없음",
+      "messageType": "메시지 타입",
+      "stream": "길이 구분 스트림",
+      "enumNames": "열거형 이름",
+      "longs": "64비트 정수",
+      "longsString": "문자열로",
+      "longsNumber": "숫자로",
+      "bytesAs": "바이트 형식",
+      "bytesArray": "숫자 배열",
+      "defaults": "기본값 포함",
+      "schema": ".proto 스키마",
+      "openProto": ".proto 열기",
+      "message": "메시지 (hex 또는 base64)",
+      "messagePlaceholder": "0a 03 41 64 61 ... 또는 CgNBZGE=",
+      "dropHint": "또는 바이너리 메시지 파일(.bin, .pb)을 끌어다 놓으세요",
+      "binaryFile": "바이너리 파일",
+      "byteCount": "{n}바이트",
+      "badSchema": "스키마 오류",
+      "badBytes": "메시지를 hex 또는 base64로 입력하거나 바이너리 파일을 끌어다 놓으세요.",
+      "decodeFailed": "디코딩할 수 없습니다",
+      "messagesDecoded": "메시지 {n}개를 디코딩했습니다.",
+      "rawNote": "스키마가 없으면 키는 필드 번호로 표시됩니다. 텍스트처럼 보이는 값은 문자열로 표시되고 중첩 메시지는 추정되므로, 결과를 스키마와 대조해 확인하세요."
+    }
+  }
+}

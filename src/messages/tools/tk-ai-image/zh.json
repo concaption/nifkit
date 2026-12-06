@@ -1,0 +1,52 @@
+{
+  "image-describer": {
+    "name": "AI 图片描述器",
+    "desc": "使用你自己的免费 API 密钥，通过 Gemini 为图片生成替代文本、标题、详细描述或提取图片中的全部文字。图片会通过你的密钥发送给 Google，绝不会发送给 Nifkit。",
+    "howto": [
+      "一次性连接你的免费 Gemini 密钥（仅保存在此浏览器中）。",
+      "拖入图片，或粘贴截图。",
+      "选择你需要的内容：替代文本、标题、详细描述、提取文字、社交媒体文案或商品描述。",
+      "如有需要可进行编辑，然后复制或下载。"
+    ],
+    "t": {
+      "gTitle": "连接你自己的 Gemini 密钥",
+      "gIntro": "此工具使用 Google 的 Gemini，需要你自己创建的免费 API 密钥。该功能为可选项，你可以随时移除。你发送的内容会通过你的密钥直接从浏览器发送给 Google，绝不会发送给 Nifkit。",
+      "gStep1": "在 Google AI Studio 中创建免费密钥",
+      "gKeyLabel": "粘贴你的 API 密钥",
+      "gVerify": "验证并保存",
+      "gUsing": "正在使用你自己的密钥调用 Gemini",
+      "gSent": "通过你自己的密钥发送给 Google，绝不会发送给 Nifkit。",
+      "gModel": "模型",
+      "gRemove": "移除密钥",
+      "gStoreNote": "系统会通过一次免费的 Google 调用来检查密钥，然后加密保存在此浏览器中。适用 Google 的条款和免费额度限制。你可以在此处或在设置中移除。",
+      "gErrBadKey": "Google 拒绝了此密钥。请检查是否完整复制，或在 Google AI Studio 中创建新密钥。",
+      "gErrQuota": "你的密钥已达到 Google 的频率或使用上限。请等待一分钟后重试，或在 Google AI Studio 中查看你的配额。",
+      "gErrDenied": "Google 拒绝了此密钥的请求。请确认该密钥所属项目已启用 Gemini API。",
+      "gErrModel": "你的密钥无法使用此模型。请选择其他模型。",
+      "gErrTooBig": "此文件太大，无法发送（上限为 14 MB）。请尝试更小的文件。",
+      "gErrBlocked": "Gemini 拒绝回答（{reason}）。请尝试换一种方式描述你的请求。",
+      "gErrNetwork": "无法连接到 Google。请检查网络连接后重试。",
+      "gErrOther": "Gemini 返回了错误：{msg}",
+      "gErrJson": "AI 的回复格式不符合预期。请再次点击按钮。",
+      "engLabel": "AI 引擎",
+      "engDevice": "本设备",
+      "engGemini": "Gemini（你的密钥）",
+      "engDeviceHint": "Chrome 内置 AI：免费且保护隐私，下载后可离线使用。",
+      "engGeminiHint": "功能更强，可处理更长的输入。通过你自己的密钥发送给 Google。",
+      "stop": "停止",
+      "mode": "撰写",
+      "m_alt": "替代文本",
+      "m_caption": "标题",
+      "m_detailed": "详细描述",
+      "m_ocr": "提取文字",
+      "m_social": "社交媒体文案",
+      "m_product": "商品描述",
+      "context": "上下文（可选）",
+      "contextPh": "图片的使用场景，例如一篇徒步博客文章",
+      "describe": "描述图片",
+      "altNote": "屏幕阅读器会完整朗读替代文本，但控制在 {n} 个字符以内更便于收听。",
+      "lenChars": "{n} / {max} 字符",
+      "lenPx": "{n} / {max} 像素"
+    }
+  }
+}

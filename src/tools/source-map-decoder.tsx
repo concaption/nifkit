@@ -141,7 +141,7 @@ export default function SourceMapDecoder({ t, c }: ToolProps) {
                   setPos(SAMPLE_TRACE);
                 }}
               >
-                {t.sample}
+                {c.trySample}
               </Button>
             )}
           </PaneHeader>

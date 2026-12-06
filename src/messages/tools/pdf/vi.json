@@ -345,7 +345,15 @@
       "strongHint": "Ảnh nhỏ hơn, chất lượng thấp hơn.",
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng.",
-      "imagesOptimizedN": "Đã nén lại {n}/{total} ảnh"
+      "imagesOptimizedN": "Đã nén lại {n}/{total} ảnh",
+      "pEmail": "Email",
+      "pEmailHint": "Nén mạnh, đủ nhỏ để đính kèm.",
+      "pScreen": "Màn hình",
+      "pScreenHint": "Dung lượng cân bằng, vẫn sắc nét khi đọc trên màn hình.",
+      "pPrint": "In ấn",
+      "pPrintHint": "Nén nhẹ, giữ hình ảnh đẹp để in.",
+      "pSmallest": "Nhỏ nhất",
+      "pSmallestHint": "Chuyển các trang thành ảnh xám để có tệp nhỏ nhất. Không thể chọn văn bản được nữa."
     }
   },
   "pdf-organizer": {
@@ -723,7 +731,13 @@
       "password": "Mật khẩu",
       "quality": "Độ phân giải",
       "unlock": "Mở khóa",
-      "wrongPassword": "Mật khẩu không đúng."
+      "wrongPassword": "Mật khẩu không đúng.",
+      "pScreen": "Màn hình",
+      "pScreenHint": "JPG 144 DPI, rõ nét trên màn hình và nhẹ để chia sẻ.",
+      "pPrint": "In ấn",
+      "pPrintHint": "JPG 288 DPI chất lượng cao, gần với độ phân giải in.",
+      "pThumbs": "Ảnh thu nhỏ",
+      "pThumbsHint": "Bản xem trước nhỏ 72 DPI cho từng trang."
     }
   },
   "pdf-watermark": {
@@ -762,7 +776,19 @@
       "tl": "Trên trái",
       "tr": "Trên phải",
       "unlock": "Mở khóa",
-      "wrongPassword": "Mật khẩu không đúng."
+      "wrongPassword": "Mật khẩu không đúng.",
+      "pConfidential": "Mật",
+      "pConfidentialHint": "Chữ CONFIDENTIAL màu đỏ ở giữa mỗi trang.",
+      "pDraft": "Bản nháp",
+      "pDraftHint": "Chữ DRAFT màu xám trên mỗi trang khi tài liệu chưa hoàn thành.",
+      "pCopy": "Bản sao",
+      "pCopyHint": "Chữ COPY màu xám nhạt lặp kín mọi trang.",
+      "pSample": "Mẫu",
+      "pSampleHint": "Chữ SAMPLE lặp kín mọi trang, dùng cho bản xem trước gửi trước khi thanh toán.",
+      "wConfidential": "CONFIDENTIAL",
+      "wDraft": "DRAFT",
+      "wCopy": "COPY",
+      "wSample": "SAMPLE"
     }
   },
   "pdf-page-numbers": {
@@ -804,7 +830,17 @@
       "tokensHint": "Dùng {n} cho số trang, {total} cho tổng số trang, {roman} hoặc {letter} cho các kiểu khác.",
       "tr": "Trên phải",
       "unlock": "Mở khóa",
-      "wrongPassword": "Mật khẩu không đúng."
+      "wrongPassword": "Mật khẩu không đúng.",
+      "fmtPage": "Trang {n}",
+      "fmtPageOf": "Trang {n} trên {total}",
+      "pReport": "Báo cáo",
+      "pReportHint": "\"Trang 1 / 10\" ở giữa cuối trang.",
+      "pSimple": "Đơn giản",
+      "pSimpleHint": "Chỉ có số trang, ở giữa cuối trang.",
+      "pBook": "Sách",
+      "pBookHint": "Số trang ở góc ngoài, đối xứng giữa trang trái và phải để in hai mặt.",
+      "pRoman": "Phần đầu sách",
+      "pRomanHint": "Số La Mã (i, ii, iii) cho lời nói đầu hoặc trang mục lục."
     }
   },
   "pdf-header-footer": {
@@ -1051,7 +1087,30 @@
       "thisPage": "Trang này đã thay đổi",
       "unlock": "Mở khóa",
       "view": "Chế độ xem",
-      "wrongPassword": "Mật khẩu không đúng."
+      "wrongPassword": "Mật khẩu không đúng.",
+      "textMode": "Văn bản",
+      "readingText": "Đang đọc văn bản của cả hai PDF... {p}",
+      "noText": "Cả hai PDF đều không có lớp văn bản (có thể là ảnh quét), nên không có văn bản để so sánh. Hãy chạy OCR trước, hoặc dùng chế độ xem hình ảnh.",
+      "oneEmpty": "Một trong hai PDF không có lớp văn bản, nên mọi từ đều hiển thị là được thêm hoặc bị xóa.",
+      "wordsAdded": "Từ được thêm",
+      "wordsRemoved": "Từ bị xóa",
+      "pagesWithTextChanges": "Trang có thay đổi văn bản",
+      "similarity": "Từ giống nhau",
+      "scope": "So sánh",
+      "wholeDoc": "Toàn bộ tài liệu",
+      "perPage": "Từng trang",
+      "ignoreCase": "Bỏ qua chữ hoa và chữ thường",
+      "summaryLine": "Đã thêm {added} từ, đã xóa {removed} từ",
+      "removedWord": "đã xóa",
+      "addedWord": "đã thêm",
+      "approximate": "Có nhiều thay đổi: trước tiên sẽ khớp theo từng đoạn văn, nên một số đoạn được di chuyển có thể hiển thị là xóa và thêm.",
+      "foldUnchanged": "Thu gọn văn bản không đổi",
+      "showAll": "Hiện toàn bộ văn bản",
+      "folded": "{n} từ không đổi",
+      "noTextPage": "Trang này không có văn bản trong cả hai PDF.",
+      "noChangesPage": "Trang này không có thay đổi văn bản.",
+      "textReport": "So sánh văn bản PDF ([-đã xóa-] {+đã thêm+})",
+      "textNote": "Văn bản được đọc theo thứ tự đọc (từ trên xuống dưới, từ trái sang phải) và so sánh từng từ. Các trang nhiều cột sẽ được đọc ngang qua các cột, còn bố cục, phông chữ và hình ảnh không được so sánh ở đây: hãy dùng chế độ xem hình ảnh cho những phần đó."
     }
   },
   "pdf-inspector": {

@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Check, Field, Segmented, type ToolProps } from "./kit";
-import { Transform } from "./_text/Transform";
+import { TextTransform, Check, Field, Segmented, type ToolProps } from "./kit";
 import { curlyQuotes, straightDashes, straightEllipsis, straightQuotes } from "./_text/clean";
 
 export default function SmartQuotes({ t, c }: ToolProps) {
@@ -9,9 +8,9 @@ export default function SmartQuotes({ t, c }: ToolProps) {
   const [dashes, setDashes] = useState(true);
   const [ellipsis, setEllipsis] = useState(true);
   return (
-    <Transform
+    <TextTransform
       c={c}
-      t={t}
+      openLabel={c.openFile}
       example={"“It’s a ‘smart’ quote,” she said — and then…"}
       outName="quotes.txt"
       controls={

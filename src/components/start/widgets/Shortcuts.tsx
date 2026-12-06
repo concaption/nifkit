@@ -28,7 +28,8 @@ export default function Shortcuts({ ui, locale, icons, compact }: { ui: Ui; loca
       >
         {ui.startShortcuts}
       </Label>
-      <ul className={cn("grid", compact ? "grid-cols-4 gap-1.5 @xl:grid-cols-8" : "grid-cols-3 gap-2 @xl:grid-cols-5 @2xl:grid-cols-7")}>
+      {/* With no shortcuts yet, the suggestion card (which has its own "Add shortcut" chip) replaces the grid. */}
+      <ul className={cn("grid", !pins.length && "hidden", compact ? "grid-cols-4 gap-1.5 @xl:grid-cols-8" : "grid-cols-3 gap-2 @xl:grid-cols-5 @2xl:grid-cols-7")}>
         {pins.map((b) => (
           <li key={b.id} className="group relative">
             <a
@@ -72,7 +73,7 @@ export default function Shortcuts({ ui, locale, icons, compact }: { ui: Ui; loca
           </button>
         </li>
       </ul>
-      {!pins.length && <Suggestions ui={ui} locale={locale} icons={icons} />}
+      {!pins.length && <Suggestions ui={ui} locale={locale} icons={icons} onCustom={() => setAdding(true)} />}
       <AddShortcut open={adding} onClose={() => setAdding(false)} ui={ui} />
     </section>
   );
@@ -139,9 +140,9 @@ const SUGGESTED = [
   { title: "ChatGPT", url: "https://chatgpt.com/" },
 ];
 
-function Suggestions({ ui, locale, icons }: { ui: Ui; locale: string; icons: boolean }) {
+function Suggestions({ ui, locale, icons, onCustom }: { ui: Ui; locale: string; icons: boolean; onCustom: () => void }) {
   return (
-    <div className="mt-3 rounded-2xl border border-dashed border-border-hover bg-surface-card/70 p-3 group-data-[img]/start:border-white/30 group-data-[img]/start:bg-black/30">
+    <div className="rounded-2xl border border-dashed border-border-hover bg-surface-card/70 p-3 group-data-[img]/start:border-white/30 group-data-[img]/start:bg-black/30">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <p className="text-[13px] text-text-secondary group-data-[img]/start:text-white/90">{ui.startSuggested}</p>
         <Link prefetch={false} href={`/${locale}/bookmarks/`} className="inline-flex items-center gap-1 text-[12.5px] font-medium text-brand-primary hover:underline group-data-[img]/start:text-white">
@@ -149,9 +150,9 @@ function Suggestions({ ui, locale, icons }: { ui: Ui; locale: string; icons: boo
           {ui.startImportBm}
         </Link>
       </div>
-      <ul className="flex flex-wrap gap-2">
+      <ul className="start-swipe flex gap-2 max-sm:-mx-3 max-sm:overflow-x-auto max-sm:px-3 max-sm:pb-1 sm:flex-wrap">
         {SUGGESTED.map((s) => (
-          <li key={s.url}>
+          <li key={s.url} className="shrink-0">
             <button
               type="button"
               onClick={() => addBookmark({ title: s.title, url: s.url, folder: null, pin: true })}
@@ -164,6 +165,16 @@ function Suggestions({ ui, locale, icons }: { ui: Ui; locale: string; icons: boo
             </button>
           </li>
         ))}
+        <li className="shrink-0">
+          <button
+            type="button"
+            onClick={onCustom}
+            className="flex h-9 items-center gap-1.5 rounded-xl border border-dashed border-border-hover px-2.5 text-[13px] font-medium text-text-secondary transition-colors hover:border-brand-primary hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none touch:h-11 group-data-[img]/start:border-white/40 group-data-[img]/start:text-white/90"
+          >
+            <Plus size={14} aria-hidden="true" />
+            {ui.startAddShortcut}
+          </button>
+        </li>
       </ul>
     </div>
   );

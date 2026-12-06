@@ -101,6 +101,12 @@
   "alarm-clock": {
     "name": "Alarm Clock",
     "desc": "A free online alarm clock with several alarms, repeat days, snooze and built-in sounds. Keep the tab open and it rings on time.",
+    "howto": [
+      "Set the alarm time and add a label if you like.",
+      "Pick a sound and press Test to hear it. Choose repeat days, or leave it to ring once.",
+      "Switch the alarm on. Add more alarms with Add alarm.",
+      "Keep this tab open and the device awake. When it rings, press Stop or Snooze."
+    ],
     "t": {
       "alarm": "Alarm",
       "nextAlarm": "Next: {label} {in}",

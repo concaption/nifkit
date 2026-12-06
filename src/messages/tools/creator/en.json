@@ -328,7 +328,7 @@
   },
   "link-preview-checker": {
     "name": "Link Preview Checker",
-    "desc": "Paste a page's HTML or fill in the fields to see how your link looks on X, LinkedIn, Facebook, Slack, Discord and Google, with tag checks and meta tags to copy.",
+    "desc": "Paste a page's HTML or fill in the fields to see how your link looks on X, LinkedIn, Facebook, Slack, Discord, WhatsApp and Google, with tag checks and meta tags to copy.",
     "t": {
       "source": "Source",
       "fields": "Fill in fields",

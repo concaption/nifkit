@@ -201,7 +201,8 @@
       "badArchive": "Dieses Archiv konnte nicht gelesen werden. Unterstützt werden ZIP, TAR und gzip-komprimierte TAR-Archive.",
       "encrypted": "Diese ZIP-Datei ist passwortgeschützt, was nicht unterstützt wird.",
       "failed": "Das Archiv konnte nicht erstellt werden. Es ist möglicherweise zu groß für den Arbeitsspeicher deines Browsers.",
-      "more": "{n} weitere Einträge nicht angezeigt"
+      "more": "{n} weitere Einträge nicht angezeigt",
+      "contents_one": "{n} Datei, {size}"
     }
   }
 }

@@ -35,7 +35,7 @@ export default function WorldClocks({ ui, locale, h12 }: { ui: Ui; locale: strin
   return (
     <section>
       <Label icon={<Globe size={13} aria-hidden="true" />}>{ui.startW_worldclocks}</Label>
-      <ul className="grid grid-cols-2 gap-2 @xl:grid-cols-3 @2xl:grid-cols-4">
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,8.75rem),1fr))] gap-2">
         {zones.map((z) => {
           const w = wall(now, z);
           const diff = offsetMin(now, z) - hereOff;
@@ -46,11 +46,11 @@ export default function WorldClocks({ ui, locale, h12 }: { ui: Ui; locale: strin
             <li key={z} className={cn(CARD, "group relative px-3 py-2.5")}>
               <div className="flex items-center gap-1.5 pe-6">
                 {day ? <Sun size={13} className="shrink-0 text-amber-500" aria-label={ui.startWcDay} /> : <Moon size={13} className="shrink-0 text-indigo-400" aria-label={ui.startWcNight} />}
-                <span className="truncate text-[13px] font-medium text-text-secondary" title={z}>
+                <span className="min-w-0 truncate text-[13px] font-medium text-text-secondary" title={z}>
                   {cityOf(z)}
                 </span>
               </div>
-              <p className="mt-0.5 text-[22px] font-semibold tabular-nums leading-8 text-text-primary [unicode-bidi:plaintext]">{time}</p>
+              <p className="mt-0.5 whitespace-nowrap text-[22px] font-semibold tabular-nums leading-8 text-text-primary [unicode-bidi:plaintext]">{time}</p>
               <p className="truncate text-[12px] text-text-tertiary">
                 {diff === 0 ? ui.startWcSame : (diff > 0 ? ui.startWcAhead : ui.startWcBehind).replace("{t}", fmtDiff(diff))}
                 {rel && ` · ${rel}`}
@@ -67,7 +67,7 @@ export default function WorldClocks({ ui, locale, h12 }: { ui: Ui; locale: strin
           );
         })}
         {zones.length < 12 && (
-          <li className="col-span-2 flex items-center @xl:col-span-1">
+          <li className="flex items-center">
             {adding ? (
               <Select
                 size="sm"

@@ -556,8 +556,20 @@
       "make": "GIF erstellen",
       "frames": "{n} Einzelbilder",
       "result": "Fertiges animiertes GIF",
-      "sample": "Beispielbilder ausprobieren"
-    }
+      "sample": "Beispielbilder ausprobieren",
+      "pChat": "Chat-Reaktion",
+      "pChatHint": "320 px mit weniger Farben, klein genug zum Senden in jedem Chat.",
+      "pSlideshow": "Diashow",
+      "pSlideshowHint": "640 px, 1,5 Sekunden pro Bild, volle Farbtiefe.",
+      "pBoomerang": "Boomerang",
+      "pBoomerangHint": "Schnelle Einzelbilder, die vorwärts und dann rückwärts laufen."
+    },
+    "howto": [
+      "Ziehe zwei oder mehr Bilder in das Feld oder klicke auf Beispielbilder testen. Bringe sie mit den Pfeilen in die richtige Reihenfolge.",
+      "Lege Breite, Anpassung, Hintergrund und die Pause zwischen den Einzelbildern fest.",
+      "Wähle, wie oft die Animation wiederholt wird, wie viele Farben sie hat und ob sie vor und zurück abgespielt werden soll.",
+      "Klicke auf GIF erstellen, prüfe die Vorschau und lade das GIF herunter."
+    ]
   },
   "image-to-ico": {
     "name": "Bild zu ICO",
@@ -597,8 +609,30 @@
       "backgroundColor": "Neuer Hintergrund",
       "pickHint": "Klicke ins Bild, um die Hintergrundfarbe aufzunehmen. „Mit Rand verbunden“ behält passende Farben innerhalb deines Motivs.",
       "sample": "Beispielbild ausprobieren",
-      "compare": "Zum Vergleichen gedrückt halten"
-    }
+      "compare": "Zum Vergleichen gedrückt halten",
+      "resetAreas": "Bereichsklicks rückgängig machen",
+      "photoHint": "Foto mit unruhigem Hintergrund?",
+      "photoLink": "Oder weichzeichnen mit Porträt-Hintergrundunschärfe",
+      "method": "Methode",
+      "modeColor": "Einfarbig (sofort)",
+      "modeAi": "KI (jedes Foto)",
+      "useAi": "KI-Modus verwenden",
+      "aiDownloadRun": "Modell herunterladen ({mb} MB) und Hintergrund entfernen",
+      "aiRun": "Hintergrund mit KI entfernen",
+      "aiNoteGpu": "Verwendet BiRefNet-lite (MIT-Lizenz) auf deiner Grafikkarte. Das Modell wird einmalig heruntergeladen (ca. {mb} MB) und bleibt danach im Cache deines Browsers. Dein Foto wird nie hochgeladen.",
+      "aiNoteCpu": "Verwendet BiRefNet-lite (MIT-Lizenz) auf deinem Prozessor, da dieser Browser kein geeignetes WebGPU hat. Das Modell wird einmalig heruntergeladen (ca. {mb} MB) und bleibt danach im Cache deines Browsers. Ein Foto kann 20 bis 60 Sekunden dauern. Dein Foto wird nie hochgeladen.",
+      "aiDownloading": "Modell wird heruntergeladen (ca. {mb} MB)… {p} %",
+      "aiWorking": "Motiv wird erkannt…",
+      "aiDone": "Fertig. Lade ein transparentes PNG herunter oder aktiviere eine neue Hintergrundfarbe.",
+      "aiFailed": "Das KI-Modell konnte in diesem Browser nicht ausgeführt werden (möglicherweise fehlt Arbeitsspeicher). Versuche es mit einem kleineren Bild oder nutze Einfarbig.",
+      "aiTryCpu": "Stattdessen auf dem Prozessor versuchen ({mb} MB)"
+    },
+    "howto": [
+      "Ziehe ein Bild in das Feld oder klicke auf Beispielbild testen.",
+      "Lass bei einfarbigem oder weißem Hintergrund Einfarbig aktiviert, klicke auf den Hintergrund, um die zu entfernende Farbe auszuwählen, und passe dann die Toleranz an.",
+      "Wähle bei einem Foto mit unruhigem Hintergrund KI (jedes Foto). Das Modell wird einmalig heruntergeladen, die Größe wird vorher angezeigt, und es läuft auf deinem Gerät.",
+      "Fülle den Hintergrund optional mit einer neuen Farbe und lade dann ein transparentes PNG herunter oder kopiere das Ergebnis."
+    ]
   },
   "remove-white-background": {
     "name": "Weißen Hintergrund entfernen",
@@ -673,7 +707,13 @@
       "outlineColor": "Konturfarbe",
       "uppercase": "Großbuchstaben",
       "sample": "Beispielbild ausprobieren"
-    }
+    },
+    "howto": [
+      "Ziehe ein Bild in das Feld oder klicke auf Beispielbild testen.",
+      "Gib den oberen und den unteren Text ein.",
+      "Passe Schriftart, Textgröße, Farben, Umriss und Rand an, bis es passt.",
+      "Lade das Meme herunter oder kopiere das Bild, um es in einen Chat einzufügen."
+    ]
   },
   "add-caption": {
     "name": "Bildunterschrift hinzufügen",

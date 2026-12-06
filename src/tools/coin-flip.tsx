@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Coins, RotateCcw } from "@/components/icons";
-import { Controls, CopyButton, Field, MoreOptions, Panel, Segmented, Stat, Stats, fmt, type ToolProps } from "./kit";
+import { Controls, CopyButton, Field, MoreOptions, Panel, Segmented, Stat, Stats, fmt, useUrlState, type ToolProps } from "./kit";
 import { randInt } from "./_random/rng";
 
 type Face = "h" | "t";
@@ -48,6 +48,20 @@ export default function CoinFlip({ t, c }: ToolProps) {
   const [history, setHistory] = useState<Face[]>([]);
   const timer = useRef(0);
   useEffect(() => () => clearTimeout(timer.current), []);
+  // ?h=Pizza&t=Tacos&n=3 opens a shareable decision coin.
+  useUrlState({
+    h: { value: headsLabel.trim(), set: setHeadsLabel, default: "", maxLen: 24 },
+    t: { value: tailsLabel.trim(), set: setTailsLabel, default: "", maxLen: 24 },
+    n: {
+      value: count,
+      set: setCount,
+      default: 1,
+      parse: (raw) => {
+        const qn = Number(raw);
+        return Number.isInteger(qn) && qn >= 1 && qn <= 50 ? qn : null;
+      },
+    },
+  });
 
   const H = headsLabel.trim() || t.heads;
   const T = tailsLabel.trim() || t.tails;
@@ -108,36 +122,14 @@ export default function CoinFlip({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
-      <Controls>
-        <div className="w-32">
-          <NumberField label={t.coins} value={count} onChange={setCount} min={1} max={50} />
-        </div>
-        <Field label={t.metal}>
-          <Segmented size="field"
-            value={style}
-            onChange={setStyle}
-            label={t.metal}
-            options={[
-              { value: "gold", label: t.gold },
-              { value: "silver", label: t.silver },
-              { value: "copper", label: t.copper },
-            ]}
-          />
-        </Field>
-        <MoreOptions c={c} className="w-full">
-          <div className="grid w-full gap-3 sm:grid-cols-2">
-            <Input label={t.headsLabel} value={headsLabel} onChange={(e) => setHeadsLabel(e.target.value)} placeholder={t.heads} maxLength={24} dir="auto" />
-            <Input label={t.tailsLabel} value={tailsLabel} onChange={(e) => setTailsLabel(e.target.value)} placeholder={t.tails} maxLength={24} dir="auto" />
-          </div>
-        </MoreOptions>
-      </Controls>
 
       <Panel className="space-y-5">
         <div className="flex flex-wrap justify-center gap-4 py-4" style={{ perspective: 900 }}>
           {Array.from({ length: n }, (_, i) => (
             <div
               key={i}
-              className={`relative ${size}`}
+              onClick={flip}
+              className={`relative cursor-pointer ${size}`}
               style={{
                 transformStyle: "preserve-3d",
                 transform: `rotateY(${rot[i] ?? 0}deg)`,
@@ -172,8 +164,32 @@ export default function CoinFlip({ t, c }: ToolProps) {
             {t.reset}
           </Button>
         </div>
-        <p className="text-center text-xs text-text-tertiary">{t.spaceHint}</p>
+        {history.length > 0 && <p className="text-center text-xs text-text-tertiary">{t.spaceHint}</p>}
       </Panel>
+
+      <Controls>
+        <div className="w-32">
+          <NumberField label={t.coins} value={count} onChange={setCount} min={1} max={50} />
+        </div>
+        <Field label={t.metal}>
+          <Segmented size="field"
+            value={style}
+            onChange={setStyle}
+            label={t.metal}
+            options={[
+              { value: "gold", label: t.gold },
+              { value: "silver", label: t.silver },
+              { value: "copper", label: t.copper },
+            ]}
+          />
+        </Field>
+        <MoreOptions c={c} className="w-full">
+          <div className="grid w-full gap-3 sm:grid-cols-2">
+            <Input label={t.headsLabel} value={headsLabel} onChange={(e) => setHeadsLabel(e.target.value)} placeholder={t.heads} maxLength={24} dir="auto" />
+            <Input label={t.tailsLabel} value={tailsLabel} onChange={(e) => setTailsLabel(e.target.value)} placeholder={t.tails} maxLength={24} dir="auto" />
+          </div>
+        </MoreOptions>
+      </Controls>
 
       <Stats>
         <Stat label={H} value={heads} hint={pct(heads)} />

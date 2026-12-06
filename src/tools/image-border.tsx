@@ -1,124 +1,146 @@
 "use client";
-import { useState } from "react";
-import { Slider } from "@/components/ui/Slider";
-import { Check, Chip, MoreOptions, type ToolProps } from "./kit";
+// Image border / frame, on the design-kit inspector (2026-12-06, design-adopt): Studio editor layout, frame looks
+// gallery, ValueSlider / HexField / SwatchRow, undo/redo, URL state for every setting.
+import { Check, InspectorSection, PresetGallery, HexField, useUndo, useUrlState, ValueSlider, type ToolProps } from "./kit";
 import Studio from "./_image-2/Studio";
 import { ctx2d, newCanvas, roundRect } from "./_image-2/canvas";
-import { BASIC, ColorField, Grow, Swatches } from "./_image-2/ui";
+import { BASIC, Swatches } from "./_image-2/ui";
+import { EditToolbar } from "./_image/editor";
 
-const PRESETS: { key: string; v: [number, number, number, number, boolean, number] }[] = [
-  // padding%, border%, radius%, margin%, shadow, (unused)
-  { key: "presetThin", v: [0, 0.6, 0, 0, false, 0] },
-  { key: "presetPolaroid", v: [4, 0, 0, 0, false, 0] },
-  { key: "presetCard", v: [0, 0, 3, 6, true, 0] },
-  { key: "presetGallery", v: [8, 1, 0, 0, false, 0] },
+type S = { pad: number; padColor: string; border: number; borderColor: string; radius: number; margin: number; shadow: boolean; shadowSize: number; bgOn: boolean; bg: string };
+const INIT: S = { pad: 0, padColor: "#ffffff", border: 1.5, borderColor: "#111111", radius: 0, margin: 5, shadow: true, shadowSize: 40, bgOn: true, bg: "#eef1f5" };
+const PRESETS: { key: string; v: Partial<S> }[] = [
+  { key: "presetThin", v: { pad: 0, border: 0.6, radius: 0, margin: 0, shadow: false } },
+  { key: "presetPolaroid", v: { pad: 4, border: 0, radius: 0, margin: 0, shadow: false } },
+  { key: "presetCard", v: { pad: 0, border: 0, radius: 3, margin: 6, shadow: true } },
+  { key: "presetGallery", v: { pad: 8, border: 1, radius: 0, margin: 0, shadow: false } },
 ];
+const PHOTO = "linear-gradient(160deg, #7dd3fc 0%, #93c5fd 45%, #4d7c0f 46%, #365314 100%)";
+const hex = (k: keyof S) => ({ value: (INIT[k] as string).slice(1), parse: (v: string) => (/^[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : null) });
 
 export default function ImageBorder({ t, c }: ToolProps) {
-  const [pad, setPad] = useState(0);
-  const [padColor, setPadColor] = useState("#ffffff");
-  const [border, setBorder] = useState(1.5);
-  const [borderColor, setBorderColor] = useState("#111111");
-  const [radius, setRadius] = useState(0);
-  const [margin, setMargin] = useState(5);
-  const [shadow, setShadow] = useState(true);
-  const [shadowSize, setShadowSize] = useState(40);
-  const [bgOn, setBgOn] = useState(true);
-  const [bg, setBg] = useState("#eef1f5");
+  const u = useUndo<S>(INIT);
+  const s = u.state;
+  const set = (p: Partial<S>, merge?: string) => u.set((x) => ({ ...x, ...p }), merge ? { merge } : undefined);
+  const quiet = (p: Partial<S>) => u.set((x) => ({ ...x, ...p }), { history: false });
+  const num = (k: keyof S, lo: number, hi: number) => ({ value: s[k] as number, default: INIT[k] as number, set: (v: number) => quiet({ [k]: Math.min(hi, Math.max(lo, v)) } as Partial<S>) });
+  const col = (k: keyof S) => ({ value: (s[k] as string).slice(1), default: hex(k).value, parse: hex(k).parse, set: (v: string) => quiet({ [k]: `#${v}` } as Partial<S>) });
+  useUrlState({
+    pad: num("pad", 0, 25),
+    padc: col("padColor"),
+    b: num("border", 0, 10),
+    bc: col("borderColor"),
+    r: num("radius", 0, 25),
+    m: num("margin", 0, 25),
+    sh: { value: s.shadow, default: INIT.shadow, set: (v: boolean) => quiet({ shadow: v }) },
+    shs: num("shadowSize", 5, 100),
+    bgon: { value: s.bgOn, default: INIT.bgOn, set: (v: boolean) => quiet({ bgOn: v }) },
+    bg: col("bg"),
+  });
+  const look = PRESETS.find((p) => (Object.keys(p.v) as (keyof S)[]).every((k) => p.v[k] === s[k]))?.key ?? null;
+  const slider = (k: keyof S, label: string, max: number, step: number, unit = "%") => (
+    <ValueSlider label={label} value={s[k] as number} onChange={(v) => set({ [k]: v } as Partial<S>, k)} onChangeEnd={u.commit} min={k === "shadowSize" ? 5 : 0} max={max} step={step} unit={unit} defaultValue={INIT[k] as number} />
+  );
 
   return (
     <Studio
       t={t}
       c={c}
       suffix="framed"
-      deps={[pad, padColor, border, borderColor, radius, margin, shadow, shadowSize, bgOn, bg]}
-      draw={(s) => {
-        const u = Math.min(s.w, s.h) / 100; // 1% of the shorter side
-        const P = pad * u,
-          B = border * u,
-          R = radius * u,
-          Mg = margin * u;
-        const fw = s.w + 2 * (P + B),
-          fh = s.h + 2 * (P + B);
+      editor={{ label: c.settings, toolbar: <EditToolbar c={c} u={u} onReset={() => set(INIT)} label={c.settings ?? "Settings"} /> }}
+      deps={[s.pad, s.padColor, s.border, s.borderColor, s.radius, s.margin, s.shadow, s.shadowSize, s.bgOn, s.bg]}
+      draw={(src) => {
+        const un = Math.min(src.w, src.h) / 100; // 1% of the shorter side
+        const P = s.pad * un,
+          B = s.border * un,
+          R = s.radius * un,
+          Mg = s.margin * un;
+        const fw = src.w + 2 * (P + B),
+          fh = src.h + 2 * (P + B);
         const out = newCanvas(fw + 2 * Mg, fh + 2 * Mg);
         const x = ctx2d(out);
-        if (bgOn) {
-          x.fillStyle = bg;
+        if (s.bgOn) {
+          x.fillStyle = s.bg;
           x.fillRect(0, 0, out.width, out.height);
         }
         // Frame (border colour), with optional shadow.
         x.save();
-        if (shadow && Mg > 0) {
+        if (s.shadow && Mg > 0) {
           x.shadowColor = "rgba(0,0,0,0.35)";
-          x.shadowBlur = (shadowSize / 100) * Mg * 1.2;
-          x.shadowOffsetY = (shadowSize / 100) * Mg * 0.35;
+          x.shadowBlur = (s.shadowSize / 100) * Mg * 1.2;
+          x.shadowOffsetY = (s.shadowSize / 100) * Mg * 0.35;
         }
         roundRect(x, Mg, Mg, fw, fh, R);
-        x.fillStyle = B > 0 ? borderColor : P > 0 ? padColor : "#000";
+        x.fillStyle = B > 0 ? s.borderColor : P > 0 ? s.padColor : "#000";
         x.fill();
         x.restore();
         // Mat (padding colour).
         const ir = Math.max(0, R - B);
         if (P > 0) {
           roundRect(x, Mg + B, Mg + B, fw - 2 * B, fh - 2 * B, ir);
-          x.fillStyle = padColor;
+          x.fillStyle = s.padColor;
           x.fill();
         }
         // Photo.
         x.save();
-        roundRect(x, Mg + B + P, Mg + B + P, s.w, s.h, Math.max(0, ir - P));
+        roundRect(x, Mg + B + P, Mg + B + P, src.w, src.h, Math.max(0, ir - P));
         x.clip();
-        x.clearRect(Mg + B + P, Mg + B + P, s.w, s.h);
-        if (bgOn && P === 0 && B === 0) {
-          x.fillStyle = bg;
-          x.fillRect(Mg, Mg, s.w, s.h);
+        x.clearRect(Mg + B + P, Mg + B + P, src.w, src.h);
+        if (s.bgOn && P === 0 && B === 0) {
+          x.fillStyle = s.bg;
+          x.fillRect(Mg, Mg, src.w, src.h);
         }
-        x.drawImage(s.cv, Mg + B + P, Mg + B + P);
+        x.drawImage(src.cv, Mg + B + P, Mg + B + P);
         x.restore();
         return out;
       }}
       controls={
         <>
-          <div className="flex w-full flex-wrap gap-2">
-            {PRESETS.map((p) => (
-              <Chip
-                key={p.key}
-                onClick={() => {
-                  setPad(p.v[0]);
-                  setBorder(p.v[1]);
-                  setRadius(p.v[2]);
-                  setMargin(p.v[3]);
-                  setShadow(p.v[4]);
-                }}
-              >
-                {t[p.key]}
-              </Chip>
-            ))}
-          </div>
-          <Grow>
-            <Slider label={t.border} value={border} onChange={setBorder} min={0} max={10} step={0.1} showValue formatValue={(v) => `${v.toFixed(1)}%`} thumbLabel={t.border} />
-          </Grow>
-          <Swatches label={t.borderColor} value={borderColor} onChange={setBorderColor} colors={BASIC} />
-          <MoreOptions c={c} className="w-full">
-          <Grow>
-            <Slider label={t.padding} value={pad} onChange={setPad} min={0} max={25} step={0.5} showValue formatValue={(v) => `${v}%`} thumbLabel={t.padding} />
-          </Grow>
-          <ColorField label={t.paddingColor} value={padColor} onChange={setPadColor} />
-          <Grow>
-            <Slider label={t.radius} value={radius} onChange={setRadius} min={0} max={25} step={0.5} showValue formatValue={(v) => `${v}%`} thumbLabel={t.radius} />
-          </Grow>
-          <Grow>
-            <Slider label={t.margin} value={margin} onChange={setMargin} min={0} max={25} step={0.5} showValue formatValue={(v) => `${v}%`} thumbLabel={t.margin} />
-          </Grow>
-          <Check label={t.shadow} v={shadow} set={setShadow} />
-          {shadow && (
-            <Grow>
-              <Slider label={t.shadowSize} value={shadowSize} onChange={setShadowSize} min={5} max={100} showValue formatValue={(v) => `${v}%`} thumbLabel={t.shadowSize} />
-            </Grow>
-          )}
-          <Check label={t.background} v={bgOn} set={setBgOn} />
-          {bgOn && <ColorField label={t.backgroundColor} value={bg} onChange={setBg} />}
-          </MoreOptions>
+          <InspectorSection label={c.presets ?? "Presets"}>
+            <PresetGallery
+              captions
+              label={c.presets ?? "Presets"}
+              value={look}
+              onPick={(k) => set(PRESETS.find((p) => p.key === k)!.v)}
+              items={PRESETS.map((p) => {
+                const v = { ...s, ...p.v };
+                return {
+                  value: p.key,
+                  label: t[p.key],
+                  preview: (
+                    <span className="absolute inset-0 grid place-items-center" style={{ background: v.bgOn ? v.bg : "transparent", padding: `${v.margin * 1.6}%` }}>
+                      <span
+                        className="block h-full w-full"
+                        style={{
+                          background: `${PHOTO} content-box, ${v.padColor}`,
+                          padding: `${v.pad * 1.6}%`,
+                          border: v.border ? `${Math.max(1, v.border * 1.2)}px solid ${v.borderColor}` : undefined,
+                          borderRadius: `${v.radius * 1.6}%`,
+                          boxShadow: v.shadow && v.margin ? "0 4px 10px rgb(0 0 0 / 0.3)" : undefined,
+                        }}
+                      />
+                    </span>
+                  ),
+                };
+              })}
+            />
+          </InspectorSection>
+          <InspectorSection label={t.border}>
+            {slider("border", t.border, 10, 0.1)}
+            <Swatches label={t.borderColor} value={s.borderColor} onChange={(v) => set({ borderColor: v }, "bc")} colors={BASIC} />
+          </InspectorSection>
+          <InspectorSection label={t.padding}>
+            {slider("pad", t.padding, 25, 0.5)}
+            <HexField label={t.paddingColor} showLabel value={s.padColor} onChange={(v) => set({ padColor: v }, "pc")} />
+            {slider("radius", t.radius, 25, 0.5)}
+          </InspectorSection>
+          <InspectorSection label={t.margin}>
+            {slider("margin", t.margin, 25, 0.5)}
+            <Check label={t.shadow} v={s.shadow} set={(v) => set({ shadow: v })} />
+            {s.shadow && slider("shadowSize", t.shadowSize, 100, 1)}
+            <Check label={t.background} v={s.bgOn} set={(v) => set({ bgOn: v })} />
+            {s.bgOn && <HexField label={t.backgroundColor} showLabel value={s.bg} onChange={(v) => set({ bg: v }, "bg")} />}
+          </InspectorSection>
         </>
       }
     />

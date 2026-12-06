@@ -480,7 +480,21 @@
       "tableName": "Nazwa tabeli",
       "typeName": "Nazwa typu",
       "dialect": "Baza danych",
-      "previewCut": "Podgląd jest skrócony; kopiowanie i pobieranie obejmują całość."
+      "previewCut": "Podgląd jest skrócony; kopiowanie i pobieranie obejmują całość.",
+      "locale": "Imiona i miejscowości",
+      "loc_mixed": "Mieszane (cały świat)",
+      "loc_en-US": "angielski (USA)",
+      "loc_en-GB": "angielski (Wielka Brytania)",
+      "loc_de-DE": "niemiecki",
+      "loc_fr-FR": "francuski",
+      "loc_es-ES": "hiszpański",
+      "loc_it-IT": "włoski",
+      "loc_pt-BR": "portugalski (Brazylia)",
+      "loc_nl-NL": "niderlandzki",
+      "loc_ja-JP": "japoński",
+      "loc_zh-CN": "chiński",
+      "loc_hi-IN": "indyjski",
+      "loc_ar-SA": "arabski (Arabia Saudyjska)"
     }
   },
   "json-minifier": {

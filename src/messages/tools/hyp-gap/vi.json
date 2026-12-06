@@ -1,0 +1,30 @@
+{
+  "pdf-flip": {
+    "name": "Lật trang PDF",
+    "desc": "Lật đối xứng các trang PDF theo chiều ngang hoặc chiều dọc, cho tất cả các trang hoặc chỉ những trang bạn chọn, giữ chữ và vector luôn sắc nét.",
+    "t": {
+      "direction": "Hướng lật",
+      "horizontal": "Lật trái sang phải",
+      "horizontalHint": "Giống như hình phản chiếu trong gương. Phù hợp cho in ép nhiệt lên áo và bản in đèn nền.",
+      "vertical": "Lật ngược lên xuống",
+      "verticalHint": "Phần trên và phần dưới đổi chỗ, trang sẽ hiển thị như bị soi gương.",
+      "both": "Cả hai",
+      "bothHint": "Lật theo cả hai chiều. Trông như xoay 180 độ.",
+      "pagesLabel": "Trang",
+      "allPages": "Tất cả các trang",
+      "badRange": "Hãy kiểm tra lại số trang. Dùng dạng như 1-3, 5, 8-.",
+      "preview": "Xem trước",
+      "previewOf": "Xem trước trang {n}",
+      "willFlip": "Sẽ lật {n} trên {total} trang",
+      "save": "Lưu PDF",
+      "note": "Nội dung trang được lật dưới dạng vector nên chữ vẫn chọn được và sắc nét. Liên kết di chuyển theo nội dung. Trường biểu mẫu và chú thích vẫn giữ chữ dễ đọc.",
+      "failed": "Đã xảy ra lỗi khi xử lý PDF này.",
+      "badPdf": "Không thể mở PDF này. Tệp có thể bị hỏng hoặc không phải là PDF.",
+      "pageCount": "{n} trang",
+      "needPassword": "PDF này được bảo vệ bằng mật khẩu. Hãy nhập mật khẩu để mở.",
+      "password": "Mật khẩu",
+      "wrongPassword": "Mật khẩu không đúng.",
+      "unlock": "Mở khóa"
+    }
+  }
+}

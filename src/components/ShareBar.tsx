@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 type Labels = { share: string; shareOn: string; copyLink: string; linkCopied: string; email: string };
 
 /** Share links for a page. Plain links to each platform's public share URL; nothing is sent until the user clicks. */
-export default function ShareBar({ url, title, labels, className }: { url: string; title: string; labels: Labels; className?: string }) {
+export default function ShareBar({ url, title, labels, className, id }: { url: string; title: string; labels: Labels; className?: string; id?: string }) {
   const [copied, setCopied] = useState(false);
   const [native, setNative] = useState(false);
   useEffect(() => setNative(typeof navigator !== "undefined" && typeof navigator.share === "function"), []);
@@ -23,7 +23,7 @@ export default function ShareBar({ url, title, labels, className }: { url: strin
   ];
   const btn = "grid h-9 w-9 place-items-center rounded-lg border border-border bg-surface-card text-text-secondary shadow-xs transition-[border-color,color,background-color] duration-150 hover:border-border-hover hover:bg-surface-section hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none";
   return (
-    <div className={cn("flex flex-wrap items-center gap-2", className)}>
+    <div id={id} className={cn("flex scroll-mt-20 flex-wrap items-center gap-2", className)}>
       <span className="me-1 text-[13px] font-medium text-text-secondary">{labels.share}</span>
       {native && (
         <button type="button" className={btn} aria-label={labels.share} title={labels.share} onClick={() => navigator.share({ title, url }).catch(() => {})}>
@@ -54,5 +54,34 @@ export default function ShareBar({ url, title, labels, className }: { url: strin
         <span aria-live="polite">{copied ? labels.linkCopied : labels.copyLink}</span>
       </button>
     </div>
+  );
+}
+
+/**
+ * Compact share button for a page title. Opens the system share sheet where the browser has one (phones, Safari,
+ * Edge); elsewhere it is a plain link to the page's ShareBar (`#<target>`), so it also works before hydration.
+ */
+export function ShareButton({ url, title, label, target = "share", className }: { url: string; title: string; label: string; target?: string; className?: string }) {
+  return (
+    <a
+      href={`#${target}`}
+      aria-label={label}
+      title={label}
+      onClick={(e) => {
+        if (typeof navigator === "undefined" || typeof navigator.share !== "function") {
+          // Let the anchor scroll, then move focus into the bar so keyboard users land on the share links.
+          setTimeout(() => document.getElementById(target)?.querySelector<HTMLElement>("a,button")?.focus({ preventScroll: true }), 0);
+          return;
+        }
+        e.preventDefault();
+        navigator.share({ title, url }).catch(() => {});
+      }}
+      className={cn(
+        "grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-border bg-surface-card text-text-muted shadow-xs transition-[color,border-color,transform] duration-150 hover:border-border-hover hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none active:scale-90",
+        className,
+      )}
+    >
+      <Share2 size={18} aria-hidden="true" />
+    </a>
   );
 }

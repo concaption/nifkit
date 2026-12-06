@@ -1,0 +1,40 @@
+{
+  "stock-quotes": {
+    "name": "Aktienkurse",
+    "desc": "Aktienkurse live und eine Watchlist mit deinem eigenen kostenlosen Finnhub- oder Twelve-Data-Schlüssel. Suche nach Firmennamen, sieh die Tagesveränderung und die Spanne, ein 90-Tage-Diagramm und exportiere als CSV. Dein Schlüssel bleibt verschlüsselt in deinem Browser.",
+    "howto": [
+      "Wähle Finnhub oder Twelve Data und füge einmalig deinen kostenlosen API-Schlüssel ein. Er wird auf diesem Gerät verschlüsselt und nur an diesen Dienst gesendet.",
+      "Suche nach dem Firmennamen oder gib ein Symbol ein und drücke die Eingabetaste, um es zur Watchlist hinzuzufügen.",
+      "Klicke auf ein Symbol für Details: Eröffnung, letzter Schlusskurs, Tages- und 52-Wochen-Spanne und ein 90-Tage-Diagramm (Twelve Data).",
+      "Aktualisiere, aktiviere die automatische Aktualisierung oder kopiere und lade die Kurse herunter. Die Watchlist wird im Seitenlink gespeichert."
+    ],
+    "t": {
+      "provider": "Datenquelle",
+      "add": "Symbol hinzufügen",
+      "addPh": "Firma suchen oder Symbol eingeben (AAPL, VOD.L, BTC/USD)",
+      "refresh": "Aktualisieren",
+      "auto": "Jede Minute aktualisieren",
+      "updated": "Aktualisiert {time}",
+      "slowTd": "Der kostenlose Tarif von Twelve Data erlaubt 8 Anfragen pro Minute, daher wird eine lange Watchlist langsam aktualisiert.",
+      "close": "Schließen",
+      "loading": "Wird geladen...",
+      "loadingChart": "Diagramm wird geladen...",
+      "noChart": "Kein Kursverlauf für dieses Symbol.",
+      "chartTdOnly": "Diagramme benötigen Twelve Data: Der kostenlose Tarif von Finnhub enthält keinen Kursverlauf.",
+      "chartLabel": "Täglicher Schlusskurs von {sym} vom {from} bis {to}",
+      "open": "Eröffnung",
+      "prevClose": "Letzter Schlusskurs",
+      "dayRange": "Tagesspanne",
+      "range52": "52-Wochen-Spanne",
+      "volume": "Volumen",
+      "empty": "Deine Watchlist ist leer. Füge oben ein Symbol hinzu.",
+      "remove": "{sym} entfernen",
+      "copy": "Tabelle kopieren",
+      "csv": "CSV herunterladen",
+      "errLimit": "Anfragelimit von {name} erreicht. Warte eine Minute und aktualisiere.",
+      "errSymbol": "Unbekanntes Symbol",
+      "errPaid": "Für diesen Markt ist ein kostenpflichtiger Tarif nötig",
+      "privacy": "Anfragen gehen mit deinem eigenen Schlüssel direkt von diesem Browser an {name}, nie über Nifkit. Kurse können je nach Börse und Tarif verzögert sein. Nur zur Information, keine Anlageberatung."
+    }
+  }
+}

@@ -209,7 +209,8 @@
       "note": "L/100 km und Gallonen pro 100 Meilen messen den Verbrauch, daher ist ein niedrigerer Wert besser. mpg und km/L messen die Strecke, daher ist ein höherer Wert besser.",
       "positive": "Gib einen Wert größer als null ein.",
       "per100km": "Verbrauch pro 100 km",
-      "per100mi": "Verbrauch pro 100 Meilen"
+      "per100mi": "Verbrauch pro 100 Meilen",
+      "u_kmgalUK": "Kilometer pro Imperial Gallone"
     }
   },
   "angle-converter": {

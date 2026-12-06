@@ -86,7 +86,7 @@ export default function MockCsv({ t, c }: ToolProps) {
               {c.generate}
             </Button>
           )}
-          <MoreOptions t={t}>
+          <MoreOptions c={c}>
             <Select label={t.quoting} size="sm" containerClassName="w-52" value={quote} onChange={(v) => setQuote(v as QuoteMode)} options={quoteOptions(t)} />
             <Select label={t.lineEndings} size="sm" containerClassName="w-48" value={eol} onChange={(v) => setEol(v as "\n" | "\r\n")} options={eolOptions} />
           </MoreOptions>

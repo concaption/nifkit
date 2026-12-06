@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Download, Refresh } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
-import { Controls, ErrorText, MoreOptions, download, type ToolProps } from "./kit";
+import { Controls, ErrorText, MoreOptions, Presets, download, usePresets, type ToolProps } from "./kit";
 import RectEditor, { fitAspect, roundRect, type Rect } from "./_image/RectEditor";
 import { encode, makeCanvas, outName, sameType } from "./_image/img";
 import { useObjectUrl } from "./_image/hooks";
@@ -23,6 +23,16 @@ export default function ImageCrop({ t, c }: ToolProps) {
   const [quality, setQuality] = useState(92);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const presets = usePresets(
+    [
+      { id: "instagram", label: t.pInstagram, hint: t.pInstagramHint, values: { ratio: "1:1", outW: 1080 } },
+      { id: "instagram-portrait", label: t.pPortrait, hint: t.pPortraitHint, values: { ratio: "4:5", outW: 1080 } },
+      { id: "story", label: t.pStory, hint: t.pStoryHint, values: { ratio: "9:16", outW: 1080 } },
+      { id: "youtube", label: t.pYoutube, hint: t.pYoutubeHint, values: { ratio: "16:9", outW: 1280 } },
+      { id: "profile", label: t.pProfile, hint: t.pProfileHint, values: { ratio: "1:1", outW: 400 } },
+    ],
+    { ratio: [ratio, setRatio], outW: [outW, setOutW] },
+  );
   const W = img.loaded?.w ?? 1,
     H = img.loaded?.h ?? 1;
 
@@ -85,6 +95,7 @@ export default function ImageCrop({ t, c }: ToolProps) {
       {img.loaded && (
         <>
           <div className="space-y-2">
+            <Presets ctl={presets} c={c} />
             <Chips label={t.ratio} value={ratio} onChange={setRatio} options={RATIOS.map((x) => ({ value: x, label: t[`r_${x}`] ?? x }))} />
             {ratio === "custom" && (
               <div className="flex flex-wrap gap-3">

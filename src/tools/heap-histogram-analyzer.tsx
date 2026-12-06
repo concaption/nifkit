@@ -94,7 +94,7 @@ export default function HeapHistogramAnalyzer({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
-      <LogInput value={log} onChange={setLog} c={c} label={compare ? t.inputBefore : t.input} accept=".txt,.histo,.log,text/plain" placeholder={t.placeholder} sample={HEAP_HISTO} sampleLabel={t.sample} rows={8} />
+      <LogInput value={log} onChange={setLog} c={c} label={compare ? t.inputBefore : t.input} accept=".txt,.histo,.log,text/plain" placeholder={t.placeholder} sample={HEAP_HISTO} rows={8} />
       <Check label={t.compare} v={compare} set={setCompare} />
       {compare && <LogInput value={log2} onChange={setLog2} c={c} label={t.inputAfter} accept=".txt,.histo,.log,text/plain" placeholder={t.placeholder2} rows={8} />}
       {text.trim() && !a.rows.length && <p className="text-sm text-semantic-warning">{t.none}</p>}
