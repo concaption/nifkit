@@ -7,6 +7,7 @@ const icons: ToolIconMap = {
   "bpm-detector": "Stopwatch",
   "beat-maker": "Grid3X3",
   teleprompter: "Monitor",
+  "live-captions": "Captions",
 };
 
 export default icons;

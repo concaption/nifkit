@@ -2,6 +2,8 @@
 // After editing, run: node scripts/gen-loader.mjs
 const tools: string[] = [
   "object-remover",
+  "segment-anything",
+  "chat-with-image",
 ];
 
 export default tools;

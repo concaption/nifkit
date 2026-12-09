@@ -1,6 +1,7 @@
 "use client";
 // AI image generator on the user's own key: OpenAI (GPT Image, DALL-E 3), Stability AI and Gemini image models.
 // Research and spec: memory/discovery/tool-research/ai-image-generator.md. Keys: src/lib/key-vault.ts.
+// Second mode, "On this device": free local models on WebGPU (./_local-imagegen, see ai-image-generator-local.md).
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Copy, Download, RefreshCw, Sparkles, Square, Trash2 } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
@@ -12,6 +13,7 @@ import { Textarea } from "@/components/ui/Textarea";
 import { ChipGroup, Check, download, fmt, MoreOptions, Presets, type ToolProps, usePresets, useUrlState } from "./kit";
 import { generateImages, IMG_MODELS, openaiSize, type Aspect, type ImgProvider } from "./_tk-byok/images";
 import { byokErrorText, KeyGate, useKeyReady } from "./_tk-byok/ui";
+import { LocalImageGen } from "./_local-imagegen/LocalImageGen";
 
 type Result = { id: number; url: string; blob: Blob; prompt: string; model: string; provider: ImgProvider; size: string; revised?: string };
 const PROVIDERS: ImgProvider[] = ["openai", "stability", "gemini"];
@@ -23,7 +25,29 @@ const usd = (n: number) => `$${n < 0.1 ? n.toFixed(3) : n.toFixed(2)}`;
 const extOf = (b: Blob) => (b.type.split("/")[1] || "png").replace("jpeg", "jpg");
 const slugify = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 40) || "image";
 
+type Mode = "key" | "local";
+
 export default function AiImageGenerator({ t, c }: ToolProps) {
+  const [mode, setMode] = useState<Mode>("key");
+  // The local mode measures the GPU and checks the disk when it mounts: mount it the first time it is opened, then
+  // keep both modes mounted so switching keeps each one's pictures and settings.
+  const [seenLocal, setSeenLocal] = useState(false);
+  useEffect(() => {
+    if (mode === "local") setSeenLocal(true);
+  }, [mode]);
+  useUrlState({ mode: { value: mode, set: (v) => (v === "local" || v === "key") && setMode(v), default: "key" } });
+  return (
+    <div className="space-y-4">
+      <ChipGroup label={t.locMode} showLabel="inline" value={mode} onChange={setMode} options={[{ value: "key" as Mode, label: t.modeKey }, { value: "local" as Mode, label: t.modeLocal }]} />
+      <div hidden={mode !== "key"}>
+        <KeyMode t={t} c={c} />
+      </div>
+      <div hidden={mode !== "local"}>{(seenLocal || mode === "local") && <LocalImageGen t={t} c={c} onUseKey={() => setMode("key")} />}</div>
+    </div>
+  );
+}
+
+function KeyMode({ t, c }: ToolProps) {
   const [provider, setProvider] = useState<ImgProvider>("openai");
   const [model, setModel] = useState(DEF_MODEL.openai);
   const [aspect, setAspect] = useState<Aspect>("1:1");

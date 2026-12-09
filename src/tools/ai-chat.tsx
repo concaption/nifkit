@@ -69,9 +69,9 @@ import { getSaveMode, listItems, newId, putItem, removeItem, clearItems, setSave
 import { byokErrorText, KeyGate, useKeyReady } from "./_tk-byok/ui";
 import { LocalSetup } from "./_tk-byok/LocalSetup";
 import { useVault } from "./kit-vault";
-import { chooseModel, fit, generate as openGenerate, initOpenModel, pause as pauseOpen, prepare, target, useOpenModel } from "./_open-model/client";
+import { chooseModel, generate as openGenerate, initOpenModel, listedModels, pause as pauseOpen, prepare, runnable, target, useOpenModel } from "./_open-model/client";
 import { errText as openErrText, OpenModelPanel } from "./_open-model/OpenModelPanel";
-import { modelById, OPEN_MODELS, type OpenModelId } from "./_open-model/models";
+import { modelById, type OpenModelId } from "./_open-model/models";
 
 /** "browser" = the free open model running on this device; the others are key-based providers. */
 type Prov = ChatProvider | "browser";
@@ -99,7 +99,17 @@ const ProvIcon = ({ p, size = 15, className }: { p: Prov; size?: number; classNa
 };
 
 type Attach = { name: string; size: number; text: string };
-type Msg = ChatMsg & { model?: string; usage?: { input?: number; output?: number }; citations?: string[]; ms?: number; text?: string; files?: Attach[] };
+type Msg = ChatMsg & {
+  model?: string;
+  usage?: { input?: number; output?: number };
+  citations?: string[];
+  ms?: number;
+  text?: string;
+  files?: Attach[];
+  /** A reasoning model's thinking (shown collapsed, never sent back to the model) and how long it took. */
+  think?: string;
+  thinkMs?: number;
+};
 type Conv = { id: string; title: string; system: string; provider: Prov; model: string; messages: Msg[]; updated: number; pinned?: boolean };
 const COLL = "ai-chat";
 const HANDOFF = "nifkit:chat:handoff";
@@ -160,6 +170,52 @@ function Dots({ label }: { label: string }) {
   );
 }
 
+/**
+ * A reasoning model's thinking, apart from the answer. While it thinks, the section is open and follows the text with
+ * a running timer; once the answer starts it folds to one line ("Thought for 12 s") that opens on click.
+ */
+function ThinkBlock({ text, ms, live, t }: { text: string; ms?: number; live: boolean; t: Record<string, string> }) {
+  const [open, setOpen] = useState<boolean | null>(null);
+  const [now, setNow] = useState(() => performance.now());
+  const start = useRef(performance.now());
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!live) return;
+    const id = setInterval(() => setNow(performance.now()), 500);
+    return () => clearInterval(id);
+  }, [live]);
+  useLayoutEffect(() => {
+    if (live && box.current) box.current.scrollTop = box.current.scrollHeight;
+  }, [text, live]);
+  const shown = open ?? live;
+  const secs = Math.max(1, Math.round((ms ?? now - start.current) / 1000));
+  return (
+    <div className="mb-2">
+      <button
+        type="button"
+        onClick={() => setOpen(!shown)}
+        aria-expanded={shown}
+        className="inline-flex items-center gap-1.5 rounded-md py-1 text-xs font-medium text-text-secondary hover:text-text-primary focus-visible:outline-2 focus-visible:outline-brand-primary"
+      >
+        <Lightbulb size={14} aria-hidden="true" className={cn(live && "animate-pulse motion-reduce:animate-none")} />
+        <span className="tabular-nums" aria-live={live ? "off" : "polite"}>
+          {fmt(live ? t.thinkingLive : t.thoughtFor, { s: secs })}
+        </span>
+        <ChevronDown size={14} aria-hidden="true" className={cn("transition-transform motion-reduce:transition-none", shown ? "rotate-180" : "")} />
+      </button>
+      {shown && text && (
+        <div
+          ref={box}
+          className="mt-1 max-h-64 overflow-y-auto whitespace-pre-wrap break-words border-s-2 border-border ps-3 text-[13px] leading-5 text-text-tertiary"
+          dir="auto"
+        >
+          {text}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function AiChat({ t, c }: ToolProps) {
   const [provider, setProvider] = useState<Prov>("browser");
   const om = useOpenModel();
@@ -182,7 +238,7 @@ export default function AiChat({ t, c }: ToolProps) {
   // The free model: one click downloads it, and a message sent before it is ready waits for it.
   const omMeta = modelById(om.model);
   const dlSize = om.hw && omMeta ? formatBytes(target(omMeta, om.hw).mb * 1048576) : "";
-  const canRunHere = !!om.hw && !!omMeta && fit(omMeta, om.hw) !== "nogpu";
+  const canRunHere = !!om.hw && !!omMeta && runnable(omMeta, om.hw);
   const omBusy = om.phase === "downloading" || om.phase === "loading" || om.phase === "warmup";
   const needDownload = browser && !omReady && !omBusy && om.phase !== "checking" && canRunHere;
   const startDownload = () => prepare().catch(() => {});
@@ -252,14 +308,18 @@ export default function AiChat({ t, c }: ToolProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [provider, key.ready]);
   const modelOptions = useMemo(() => {
-    if (provider === "browser") return OPEN_MODELS.map((m) => ({ value: m.id, label: m.name, description: m.licence }));
+    if (provider === "browser")
+      return listedModels(om.hw).map((m) => {
+        const no = !!om.hw && !runnable(m, om.hw);
+        return { value: m.id, label: m.name, description: no ? (m.desktopOnly && om.hw?.webgpu ? c.omDesktop : t.needsGpu) : m.licence, disabled: no };
+      });
     const list = models[provider] ?? [];
     const all = [...new Set([model, DEFAULT_MODELS[provider], ...list].filter(Boolean))];
     return all.map((m) => {
       const p = priceOf(prices, provider, m);
       return { value: m, label: m, description: p ? (isLocal(provider) ? t.free : fmt(t.priceHint, { price: per1m(p) })) : undefined };
     });
-  }, [models, provider, model, prices, t]);
+  }, [models, provider, model, prices, t, c, om.hw]);
   const price = provider === "browser" ? null : priceOf(prices, provider, model);
 
   // composer + run
@@ -324,10 +384,19 @@ export default function AiChat({ t, c }: ToolProps) {
     const ac = new AbortController();
     abort.current = ac;
     let partial = "";
+    let think: string | undefined;
+    let thinkMs: number | undefined;
     const t0 = performance.now();
+    const reply = (content: string, extra: Partial<Msg> = {}): Msg => ({ role: "assistant", content, model, ...(think != null ? { think, thinkMs } : {}), ...extra });
+    const paint = () => setCur((x) => (x.id === cv.id ? { ...x, messages: [...msgs, reply(partial)] } : x));
     const onText = (s: string) => {
       partial = s;
-      setCur((x) => (x.id === cv.id ? { ...x, messages: [...msgs, { role: "assistant", content: s, model }] } : x));
+      paint();
+    };
+    const onThink = (s: string, done: boolean) => {
+      think = s;
+      if (done && thinkMs == null) thinkMs = Math.round(performance.now() - t0);
+      paint();
     };
     const history = trimHistory(msgs.map(({ role, content }) => ({ role, content })), ctxN);
     try {
@@ -340,6 +409,7 @@ export default function AiChat({ t, c }: ToolProps) {
                 maxNew: maxTok || 1024,
                 signal: ac.signal,
                 onText,
+                onThink,
               }),
               usage: undefined,
               citations: undefined,
@@ -354,7 +424,8 @@ export default function AiChat({ t, c }: ToolProps) {
               signal: ac.signal,
               onText,
             });
-      const done: Conv = { ...cv, messages: [...msgs, { role: "assistant", content: res.text, model, usage: res.usage, citations: res.citations, ms: Math.round(performance.now() - t0) }], updated: Date.now() };
+      if (think != null && thinkMs == null) thinkMs = Math.round(performance.now() - t0);
+      const done: Conv = { ...cv, messages: [...msgs, reply(res.text, { usage: res.usage, citations: res.citations, ms: Math.round(performance.now() - t0) })], updated: Date.now() };
       setCur((x) => (x.id === cv.id ? done : x));
       persist(done);
     } catch (e) {
@@ -365,12 +436,13 @@ export default function AiChat({ t, c }: ToolProps) {
             ? null
             : openErrText(ek, c, undefined, (e as Error)?.message ?? "")
           : byokErrorText(e, c, provider, { model: t.errModel, tooLong: t.errTooLong, blocked: t.errBlocked });
-      const kept: Conv = { ...cv, messages: partial ? [...msgs, { role: "assistant", content: partial, model, ms: Math.round(performance.now() - t0) }] : msgs, updated: Date.now() };
+      const keep = !!partial || !!think;
+      const kept: Conv = { ...cv, messages: keep ? [...msgs, reply(partial, { ms: Math.round(performance.now() - t0) })] : msgs, updated: Date.now() };
       setCur((x) => (x.id === cv.id ? kept : x));
-      if (partial) persist(kept);
+      if (keep) persist(kept);
       if (m) {
         setErr(m);
-        if (!partial) {
+        if (!keep) {
           // Give the message back so nothing typed is lost.
           setCur((x) => (x.id === cv.id ? { ...x, messages: base } : x));
           setDraft(typed);
@@ -976,7 +1048,8 @@ export default function AiChat({ t, c }: ToolProps) {
                         <ProvIcon p={cur.provider} size={14} />
                       </span>
                       <div className="min-w-0 flex-1">
-                        {m.content ? <Markdown text={m.content} c={c} /> : <Dots label={t.thinking} />}
+                        {m.think != null && <ThinkBlock text={m.think} ms={m.thinkMs} live={streaming && m.thinkMs == null} t={t} />}
+                        {m.content ? <Markdown text={m.content} c={c} /> : m.think != null ? null : <Dots label={t.thinking} />}
                         {streaming && m.content && <span className="ms-0.5 inline-block h-4 w-1.5 animate-pulse rounded-sm bg-brand-primary align-text-bottom motion-reduce:animate-none" aria-hidden="true" />}
                         {m.citations?.length ? (
                           <ol className="mt-3 flex flex-wrap gap-1.5 text-xs">

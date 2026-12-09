@@ -167,7 +167,10 @@
       "pinChat": "Pin chat {title}",
       "unpinChat": "Unpin chat {title}",
       "readAloud": "Read aloud",
-      "stopReading": "Stop reading"
+      "stopReading": "Stop reading",
+      "thinkingLive": "Thinking · {s} s",
+      "thoughtFor": "Thought for {s} s",
+      "needsGpu": "Needs WebGPU (recent Chrome, Edge or Safari)"
     }
   },
   "ai-web-search": {

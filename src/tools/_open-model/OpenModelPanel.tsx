@@ -8,8 +8,8 @@ import { Select } from "@/components/ui/Select";
 import { Spinner } from "@/components/ui/Spinner";
 import { cn } from "@/lib/utils";
 import { formatBytes, fmt, ProgressBar } from "../kit";
-import { chooseModel, fit, initOpenModel, pause, prepare, removeModel, target, useOpenModel, type OpenErrKind } from "./client";
-import { modelById, OPEN_MODELS, type OpenModelId } from "./models";
+import { chooseModel, fit, initOpenModel, listedModels, pause, prepare, removeModel, runnable, target, useOpenModel, type OpenErrKind } from "./client";
+import { modelById, type OpenModelId } from "./models";
 
 type S = Record<string, string>;
 
@@ -29,6 +29,8 @@ export function errText(kind: OpenErrKind | string | null | undefined, c: S, mb?
       return c.omErrTooLong;
     case "nogpu":
       return c.omNoGpu;
+    case "desktop":
+      return c.omDesktop;
     case "paused":
       return null;
     default:
@@ -70,13 +72,12 @@ export function OpenModelPanel({ c, className }: { c: S; className?: string }) {
           onChange={(v) => chooseModel(v as OpenModelId)}
           disabled={busy}
           containerClassName="w-full sm:w-80"
-          options={OPEN_MODELS.map((x) => {
-            const ok = fit(x, hw);
+          options={listedModels(hw).map((x) => {
             const mb = target(x, hw).mb;
             return {
               value: x.id,
               label: `${x.name} · ${formatBytes(mb * 1048576)} · ${lang(x.id)}${s.saved.includes(x.id) ? ` · ${c.omOnDevice}` : ""}`,
-              disabled: ok === "nogpu",
+              disabled: !runnable(x, hw),
             };
           })}
         />
@@ -88,7 +89,19 @@ export function OpenModelPanel({ c, className }: { c: S; className?: string }) {
         )}
       </div>
 
-      {f === "tight" && s.phase === "absent" && (
+      {m.desktopOnly && s.phase === "absent" && f !== "desktop" && (
+        <p className="flex items-start gap-2 text-xs text-semantic-warning">
+          <AlertTriangle size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
+          {fmt(c.omBig, { size: formatBytes(t.mb * 1048576) })}
+        </p>
+      )}
+      {f === "desktop" && (
+        <p className="flex items-start gap-2 text-xs text-semantic-warning">
+          <AlertTriangle size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
+          {c.omDesktop}
+        </p>
+      )}
+      {f === "tight" && !m.desktopOnly && s.phase === "absent" && (
         <p className="flex items-start gap-2 text-xs text-semantic-warning">
           <AlertTriangle size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
           {c.omTight}
@@ -97,7 +110,7 @@ export function OpenModelPanel({ c, className }: { c: S; className?: string }) {
 
       {s.phase === "absent" && (
         <div className="space-y-2">
-          <Button variant="secondary" size="sm" className="gap-1.5" onClick={start} disabled={f === "nogpu"}>
+          <Button variant="secondary" size="sm" className="gap-1.5" onClick={start} disabled={!runnable(m, hw)}>
             <Download size={14} aria-hidden="true" />
             {fmt(c.omDownload, { size: formatBytes(t.mb * 1048576) })}
           </Button>
@@ -151,7 +164,7 @@ export function OpenModelPanel({ c, className }: { c: S; className?: string }) {
             <AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
             {errText(s.err, c, t.mb, s.errMsg)}
           </p>
-          {s.err !== "nogpu" && (
+          {s.err !== "nogpu" && s.err !== "desktop" && (
             <Button variant="secondary" size="sm" className="gap-1.5" onClick={start}>
               <Play size={14} aria-hidden="true" />
               {s.err === "network" ? c.omResume : c.omRetry}

@@ -325,8 +325,8 @@ export default function EpubToPdf({ t, c }: ToolProps) {
                                   : t.queued}
                         </span>
                         {busy && (
-                          <span className="mt-1 block h-1 overflow-hidden rounded-full bg-surface-tertiary" aria-hidden="true">
-                            <span className="block h-full rounded-full bg-accent-primary transition-[width] motion-reduce:transition-none" style={{ width: `${Math.round(j.progress * 100)}%` }} />
+                          <span className="mt-1 block h-1 overflow-hidden rounded-full bg-surface-section" aria-hidden="true">
+                            <span className="block h-full rounded-full bg-brand-primary transition-[width] motion-reduce:transition-none" style={{ width: `${Math.round(j.progress * 100)}%` }} />
                           </span>
                         )}
                       </span>
@@ -455,7 +455,7 @@ function Preview({ blob, t, busy }: { blob: Blob; t: Record<string, string>; bus
       </div>
       <div
         ref={box}
-        className={`flex justify-center rounded-lg bg-surface-tertiary p-2 outline-none focus-visible:ring-2 focus-visible:ring-focus ${busy ? "opacity-60" : ""}`}
+        className={`flex justify-center rounded-lg bg-surface-section p-2 outline-none focus-visible:ring-2 focus-visible:ring-focus ${busy ? "opacity-60" : ""}`}
         tabIndex={0}
         role="group"
         aria-label={t.preview}
