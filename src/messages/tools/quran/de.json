@@ -63,8 +63,18 @@
       "scrollHint": "Deine Position wird beim Lesen gespeichert, sodass der Reader dort öffnet, wo du aufgehört hast. Tippe auf einen Vers, um ein Lesezeichen zu setzen, ihn zu kopieren, zu teilen oder anzuhören. Links wie ?s=18&a=10, ?p=293 oder ?j=30 öffnen direkt eine Stelle.",
       "privacy": "Der Text wird von dieser Website geladen. Deine Position, Lesezeichen und Einstellungen bleiben nur in diesem Browser gespeichert.",
       "textNote": "Koran-Text: Tanzil Project (tanzil.net), Uthmani 1.1, CC BY 3.0, unverändert angezeigt. Übersetzungen: Pickthall (1930), gemeinfrei; Urdu von Muhammad Ibrahim Junagarhi, Rowwad Translation Center, von QuranEnc.com (mit dem Text angezeigte Version), unverändert samt Fußnoten neu veröffentlicht. Schrift: Amiri Quran (SIL Open Font License).",
-      "footnotes": "Fußnoten"
-    }
+      "footnotes": "Fußnoten",
+      "tone": "Lesedesign",
+      "tone_auto": "Standard",
+      "tone_paper": "Papier",
+      "tone_night": "Nacht"
+    },
+    "howto": [
+      "Wähle eine Sure, einen Dschuz, einen Hizb oder eine Seite, oder gib eine Referenz wie 2:255, Kahf 10 oder Seite 293 ein.",
+      "Lies in Mushaf-Seiten und blättere mit den Pfeilen, per Wischen oder mit den Pfeiltasten, oder wechsle zum durchgehenden Scrollen.",
+      "Wähle in den Einstellungen eine Übersetzung, die arabische Schriftgröße und ein Lesedesign: Papier oder Nacht.",
+      "Tippe auf einen Vers, um ihn als Lesezeichen zu speichern, zu kopieren, zu teilen, anzuhören oder auswendig zu lernen. Der Reader öffnet sich wieder dort, wo du aufgehört hast."
+    ]
   },
   "quran-search": {
     "name": "Koran-Suche",

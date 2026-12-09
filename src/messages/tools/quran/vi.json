@@ -63,8 +63,18 @@
       "scrollHint": "Vị trí của bạn được lưu khi đọc, nên trình đọc sẽ mở đúng chỗ bạn đã dừng. Chạm vào một ayah để đánh dấu, sao chép, chia sẻ hoặc nghe. Các liên kết như ?s=18&a=10, ?p=293 hoặc ?j=30 mở trực tiếp một vị trí.",
       "privacy": "Văn bản được tải từ trang này. Vị trí, dấu trang và cài đặt của bạn chỉ được lưu trong trình duyệt này.",
       "textNote": "Văn bản Quran: Tanzil Project (tanzil.net), Uthmani 1.1, CC BY 3.0, hiển thị không chỉnh sửa. Bản dịch: Pickthall (1930), thuộc phạm vi công cộng; bản tiếng Urdu của Muhammad Ibrahim Junagarhi, Rowwad Translation Center, từ QuranEnc.com (phiên bản hiển thị cùng văn bản), được phát hành lại nguyên vẹn kèm chú thích. Phông chữ: Amiri Quran (SIL Open Font License).",
-      "footnotes": "Chú thích"
-    }
+      "footnotes": "Chú thích",
+      "tone": "Giao diện đọc",
+      "tone_auto": "Mặc định",
+      "tone_paper": "Giấy",
+      "tone_night": "Ban đêm"
+    },
+    "howto": [
+      "Chọn một surah, juz, hizb hoặc trang, hoặc nhập tham chiếu như 2:255, Kahf 10 hoặc page 293.",
+      "Đọc theo từng trang mushaf, lật trang bằng các mũi tên, thao tác vuốt hoặc phím mũi tên, hoặc chuyển sang chế độ cuộn liên tục.",
+      "Chọn bản dịch, cỡ chữ Ả Rập và giao diện đọc Giấy hoặc Ban đêm trong Cài đặt.",
+      "Chạm vào một ayah để đánh dấu, sao chép, chia sẻ, nghe hoặc học thuộc. Trình đọc sẽ mở lại đúng chỗ bạn đã dừng."
+    ]
   },
   "quran-search": {
     "name": "Tìm kiếm Quran",

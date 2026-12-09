@@ -63,8 +63,18 @@
       "scrollHint": "Votre position est enregistrée pendant la lecture, le lecteur s'ouvre donc là où vous vous êtes arrêté. Touchez un verset pour l'ajouter aux favoris, le copier, le partager ou l'écouter. Des liens comme ?s=18&a=10, ?p=293 ou ?j=30 ouvrent directement un endroit précis.",
       "privacy": "Le texte est chargé depuis ce site. Votre position, vos favoris et vos paramètres sont conservés uniquement dans ce navigateur.",
       "textNote": "Texte du Coran : Tanzil Project (tanzil.net), Uthmani 1.1, CC BY 3.0, affiché sans modification. Traductions : Pickthall (1930), domaine public ; ourdou par Muhammad Ibrahim Junagarhi, Rowwad Translation Center, depuis QuranEnc.com (version affichée avec le texte), republiée sans modification avec ses notes. Police : Amiri Quran (SIL Open Font License).",
-      "footnotes": "Notes"
-    }
+      "footnotes": "Notes",
+      "tone": "Thème de lecture",
+      "tone_auto": "Par défaut",
+      "tone_paper": "Papier",
+      "tone_night": "Nuit"
+    },
+    "howto": [
+      "Choisissez une sourate, un juz, un hizb ou une page, ou saisissez une référence comme 2:255, Kahf 10 ou page 293.",
+      "Lisez en pages de mushaf, que vous tournez avec les flèches, d'un balayage ou avec les touches fléchées, ou passez au défilement continu.",
+      "Choisissez une traduction, la taille de l'arabe et un thème de lecture Papier ou Nuit dans les Paramètres.",
+      "Touchez un verset pour l'ajouter aux favoris, le copier, le partager, l'écouter ou le mémoriser. Le lecteur se rouvre là où vous vous êtes arrêté."
+    ]
   },
   "quran-search": {
     "name": "Recherche dans le Coran",

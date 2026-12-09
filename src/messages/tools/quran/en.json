@@ -2,6 +2,12 @@
   "quran": {
     "name": "Read Quran Online",
     "desc": "Read the whole Quran in Arabic as mushaf pages (604 Madani pages) or a continuous scroll, by surah, juz or hizb, with an optional English or Urdu translation, bookmarks and continue where you left off.",
+    "howto": [
+      "Pick a surah, juz, hizb or page, or type a reference such as 2:255, Kahf 10 or page 293.",
+      "Read as mushaf pages, turning them with the arrows, a swipe or the arrow keys, or switch to a continuous scroll.",
+      "Choose a translation, the Arabic size and a Paper or Night reading theme in Settings.",
+      "Tap an ayah to bookmark, copy, share, listen to it or memorise it. The reader reopens where you stopped."
+    ],
     "t": {
       "ayahs": "{n} ayahs",
       "meccan": "Meccan",
@@ -63,7 +69,11 @@
       "scrollHint": "Your place is saved as you read, so the reader opens where you stopped. Tap an ayah to bookmark, copy, share or listen. Links like ?s=18&a=10, ?p=293 or ?j=30 open a place directly.",
       "privacy": "The text loads from this site. Your place, bookmarks and settings are kept in this browser only.",
       "textNote": "Quran text: Tanzil Project (tanzil.net), Uthmani 1.1, CC BY 3.0, shown without changes. Translations: Pickthall (1930), public domain; Urdu by Muhammad Ibrahim Junagarhi, Rowwad Translation Center, from QuranEnc.com (version shown with the text), republished unchanged with its footnotes. Font: Amiri Quran (SIL Open Font License).",
-      "footnotes": "Footnotes"
+      "footnotes": "Footnotes",
+      "tone": "Reading theme",
+      "tone_auto": "Default",
+      "tone_paper": "Paper",
+      "tone_night": "Night"
     }
   },
   "quran-search": {

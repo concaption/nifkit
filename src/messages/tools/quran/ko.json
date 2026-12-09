@@ -63,8 +63,18 @@
       "scrollHint": "읽는 위치가 자동 저장되어 멈춘 곳에서 다시 열립니다. 아야를 탭하면 북마크, 복사, 공유, 듣기를 할 수 있습니다. ?s=18&a=10, ?p=293, ?j=30 같은 링크로 해당 위치를 바로 열 수 있습니다.",
       "privacy": "본문은 이 사이트에서 불러옵니다. 읽던 위치, 북마크, 설정은 이 브라우저에만 저장됩니다.",
       "textNote": "꾸란 본문: Tanzil Project (tanzil.net), Uthmani 1.1, CC BY 3.0, 변경 없이 표시. 번역: Pickthall (1930), 퍼블릭 도메인; 우르두어는 Muhammad Ibrahim Junagarhi, Rowwad Translation Center, QuranEnc.com 제공(본문과 함께 표시된 버전), 각주 포함 원문 그대로 재게시. 글꼴: Amiri Quran (SIL Open Font License).",
-      "footnotes": "각주"
-    }
+      "footnotes": "각주",
+      "tone": "읽기 테마",
+      "tone_auto": "기본",
+      "tone_paper": "종이",
+      "tone_night": "야간"
+    },
+    "howto": [
+      "수라, 주즈, 히즈브 또는 페이지를 선택하거나 2:255, Kahf 10, page 293 같은 참조를 입력하세요.",
+      "무스하프 페이지처럼 읽으며 화살표, 스와이프 또는 방향키로 넘기거나 연속 스크롤로 전환하세요.",
+      "설정에서 번역본, 아랍어 글자 크기, 종이 또는 야간 읽기 테마를 선택하세요.",
+      "아야를 탭하면 북마크, 복사, 공유, 듣기, 암기를 할 수 있습니다. 리더는 마지막으로 읽던 위치에서 다시 열립니다."
+    ]
   },
   "quran-search": {
     "name": "꾸란 검색",

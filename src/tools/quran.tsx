@@ -22,8 +22,11 @@ import { KEYS, pickTranslation, readJson, toolLink, trFont, useSurahs, useTransl
 import { AyahMark, Basmala, Sources, SurahHeader, TrNotes, attributionText, refLabel, surahOptions, trWithNotes } from "./_quran/ui";
 
 type View = "page" | "scroll";
-type S = { view: View; size: number; tr: string; markers: boolean };
-const DEF: S = { view: "page", size: 28, tr: "auto", markers: true };
+type Tone = "auto" | "paper" | "night";
+type S = { view: View; size: number; tr: string; markers: boolean; tone: Tone };
+const DEF: S = { view: "page", size: 28, tr: "auto", markers: true, tone: "auto" };
+/** Reading themes for the reader panel only: "night" reuses the site dark tokens, "paper" a warm mushaf paper. */
+const PAPER = { "--fx-surface-card": "249 243 228", "--fx-surface-muted": "241 231 209", "--fx-surface-section": "244 236 218", "--fx-surface-elevated": "252 248 238", "--fx-text-primary": "58 45 28", "--fx-text-secondary": "92 75 52", "--fx-text-tertiary": "118 99 74", "--fx-text-muted": "132 113 88", "--fx-brand-black": "70 52 28", "--fx-border-hover": "222 207 178", "--fx-border-strong": "196 176 140" } as CSSProperties;
 type Pos = { kind: UnitKind; n: number };
 type Mark = { k: string; at: number };
 const KINDS: UnitKind[] = ["surah", "juz", "hizb", "page"];
@@ -130,7 +133,8 @@ export default function Quran({ t, c }: ToolProps) {
   // ---------------------------------------------------------------- reading position, last read, URL
   useEffect(() => {
     if (!span) return;
-    const f = focus?.r;
+    // The focused ayah, else (page view opened by surah / juz / hizb) where that unit starts on this page.
+    const f = focus?.r ?? (pos && shown && pos.kind !== shown.kind ? unitSpan(pos.kind, pos.n).from : undefined);
     const inside = f && refs.some((r) => r.s === f.s && r.a === f.a);
     setCur(inside ? f : span.from);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -252,7 +256,7 @@ export default function Quran({ t, c }: ToolProps) {
     else go("surah", r.s);
   };
 
-  const style = { "--ar": font, fontSize: `${s.size}px` } as CSSProperties;
+  const style = { "--ar": font, fontSize: `${s.size}px`, ...(s.tone === "paper" ? PAPER : null) } as CSSProperties;
   const pageInfo = shown && span ? (shown.kind === "page" ? fmt(t.pageOf, { n: num(shown.n, lang), total: num(604, lang) }) : unitLabel(shown.kind, shown.n)) : "";
   const juzInfo = span ? `${fmt(t.juzN, { n: num(juzOf(span.from), lang) })} · ${fmt(t.hizbN, { n: num(hizbOf(span.from), lang) })}` : "";
 
@@ -385,13 +389,13 @@ export default function Quran({ t, c }: ToolProps) {
       <div className={cn("flex items-center justify-between gap-2", bottom && "border-t border-border pt-3")} dir={s.view === "page" ? "rtl" : undefined}>
         <Button type="button" size="sm" variant="secondary" className="gap-1" disabled={shown.n <= 1} onClick={() => step(-1)}>
           {s.view === "page" ? <ChevronRight size={16} aria-hidden="true" /> : <ChevronLeft size={16} aria-hidden="true" className="rtl:rotate-180" />}
-          {t[`prev_${shown.kind}`]}
+          <span className="max-sm:sr-only">{t[`prev_${shown.kind}`]}</span>
         </Button>
         <span className="truncate text-center text-xs text-text-tertiary" dir="auto">
           {pageInfo}
         </span>
         <Button type="button" size="sm" variant={bottom ? "primary" : "secondary"} className="gap-1" disabled={shown.n >= UNIT_COUNT[shown.kind]} onClick={() => step(1)}>
-          {t[`next_${shown.kind}`]}
+          <span className="max-sm:sr-only">{t[`next_${shown.kind}`]}</span>
           {s.view === "page" ? <ChevronLeft size={16} aria-hidden="true" /> : <ChevronRight size={16} aria-hidden="true" className="rtl:rotate-180" />}
         </Button>
       </div>
@@ -424,7 +428,7 @@ export default function Quran({ t, c }: ToolProps) {
           )}
         </div>
 
-        <section ref={readerRef} className="panel space-y-4 [overflow-wrap:anywhere]" aria-label={pageInfo} aria-busy={!ready && !error} style={style}>
+        <section ref={readerRef} className={cn("panel space-y-4 [overflow-wrap:anywhere]", s.tone === "night" && "dark text-text-primary")} aria-label={pageInfo} aria-busy={!ready && !error} style={style}>
           <div style={{ fontSize: "1rem" }}>{prevNext(false)}</div>
           {error && <ErrorText msg={fmt(t.loadError, { e: error })} className="mt-0" />}
           {!ready && !error && <div className="h-96 skeleton rounded-xl" />}
@@ -468,6 +472,7 @@ export default function Quran({ t, c }: ToolProps) {
 
       <SettingsPanel title={t.settings} reset={t.reset} changed={changed} onReset={reset} footer={t.privacy}>
         <Group title={t.display}>
+          <Segmented label={t.tone} showLabel size="sm" value={s.tone} onChange={(v) => set({ tone: v })} options={[{ value: "auto", label: t.tone_auto }, { value: "paper", label: t.tone_paper }, { value: "night", label: t.tone_night }]} />
           <Slider label={t.size} value={s.size} onChange={(v) => set({ size: v })} min={18} max={56} step={2} showValue formatValue={(v) => `${v}px`} />
           <Select
             label={t.translation}

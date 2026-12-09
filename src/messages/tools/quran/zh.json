@@ -63,8 +63,18 @@
       "scrollHint": "阅读时会自动保存您的位置，下次打开将回到您停下的地方。点按经文可添加书签、复制、分享或收听。使用 ?s=18&a=10、?p=293 或 ?j=30 这样的链接可直接打开指定位置。",
       "privacy": "经文从本站加载。您的位置、书签和设置仅保存在此浏览器中。",
       "textNote": "古兰经经文：Tanzil Project (tanzil.net)，Uthmani 1.1，CC BY 3.0，未作修改。译文：Pickthall（1930），属公有领域；乌尔都语译文由 Muhammad Ibrahim Junagarhi 翻译，Rowwad Translation Center 提供，来自 QuranEnc.com（显示的版本与经文一致），原样转载并保留脚注。字体：Amiri Quran（SIL Open Font License）。",
-      "footnotes": "脚注"
-    }
+      "footnotes": "脚注",
+      "tone": "阅读主题",
+      "tone_auto": "默认",
+      "tone_paper": "纸张",
+      "tone_night": "夜间"
+    },
+    "howto": [
+      "选择一个章（surah）、分卷（juz）、hizb 或页码，或直接输入引用，例如 2:255、Kahf 10 或 page 293。",
+      "以经书页面的形式阅读，可通过箭头、滑动或方向键翻页，也可切换为连续滚动。",
+      "在设置中选择译文、阿拉伯文字号，以及“纸张”或“夜间”阅读主题。",
+      "点按某一节（ayah）即可收藏、复制、分享、收听或背诵。阅读器会从你上次停下的位置继续。"
+    ]
   },
   "quran-search": {
     "name": "古兰经搜索",
