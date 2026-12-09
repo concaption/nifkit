@@ -4,6 +4,7 @@
 // so this needs no TypeScript runtime. Fonts: scripts/og-fonts (Inter, OFL).
 // Run: node scripts/gen-og.mjs [--only <slug>]
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { createElement as h } from "react";
 import { createRequire } from "node:module";
 import { ImageResponse } from "next/dist/compiled/@vercel/og/index.node.js";
@@ -222,10 +223,26 @@ for (const t of tools) {
   ]);
 }
 
-// Skip images newer than every input, so repeat builds are fast.
+// Skip images that are already up to date. public/og/.manifest.json maps each image to a hash of exactly
+// what it draws (its element tree) plus this script and the fonts. A changed tool redraws only its own image,
+// and the check works after a fresh checkout too, where every file looks new. Images missing from the
+// manifest fall back to the old rule (image newer than every input) and are then recorded.
+const MANIFEST = OUT + ".manifest.json";
+let manifest = {};
+try {
+  manifest = JSON.parse(readFileSync(MANIFEST, "utf8"));
+} catch {}
+const base = createHash("sha1");
+base.update(read("scripts/gen-og.mjs"));
+for (const f of readdirSync(ROOT + "scripts/og-fonts").sort()) base.update(readFileSync(ROOT + "scripts/og-fonts/" + f));
+const baseHash = base.digest("hex");
+const treeHash = (el) =>
+  createHash("sha1")
+    .update(baseHash)
+    .update(JSON.stringify(el, (k, v) => (k.startsWith("_") ? undefined : typeof v === "function" ? `fn:${v.name}` : v)))
+    .digest("hex");
 const inputs = ["scripts/gen-og.mjs", "src/lib/brand-mark.json", "src/components/icons/tool-glyphs/index.ts", "src/messages/en.json", "src/lib/categories.ts", "src/components/icons/icons.generated.ts"];
 const stamp = Math.max(...inputs.map((p) => statSync(ROOT + p).mtimeMs));
-// A tool's image also depends on its pack's strings and icon map.
 const extra = {};
 for (const t of tools) {
   const files = [`src/messages/tools/${t.pack}/en.json`, `src/lib/tool-icons/${t.pack}.ts`].filter((p) => existsSync(ROOT + p));
@@ -233,10 +250,23 @@ for (const t of tools) {
 }
 let made = 0;
 const t0 = Date.now();
+const next = {};
 for (const [file, make] of jobs) {
-  if (only && file !== `${only}.jpg`) continue;
-  if (!only && existsSync(OUT + file) && statSync(OUT + file).mtimeMs > Math.max(stamp, extra[file] ?? 0)) continue;
-  await render(file, make());
+  if (only && file !== `${only}.jpg`) {
+    if (manifest[file]) next[file] = manifest[file];
+    continue;
+  }
+  const el = make();
+  const key = treeHash(el);
+  const exists = existsSync(OUT + file);
+  const current = exists && (manifest[file] ? manifest[file] === key : statSync(OUT + file).mtimeMs > Math.max(stamp, extra[file] ?? 0));
+  if (!only && current) {
+    next[file] = key;
+    continue;
+  }
+  await render(file, el);
+  next[file] = key;
   made++;
 }
+writeFileSync(MANIFEST, JSON.stringify(next));
 console.log(`og: ${made} images written, ${jobs.length - made} up to date (${((Date.now() - t0) / 1000).toFixed(1)}s)`);

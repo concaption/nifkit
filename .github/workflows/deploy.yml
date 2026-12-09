@@ -59,18 +59,15 @@ jobs:
           key: next-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**', 'next.config.ts') }}
           restore-keys: next-${{ hashFiles('pnpm-lock.yaml') }}-
 
-      # Share images. gen-og skips images newer than their inputs, but a fresh checkout makes every input
-      # look new. So reuse them only on an exact match of every input, then mark them current.
+      # Share images. gen-og keeps public/og/.manifest.json (a hash of what each image draws), so a restored
+      # set is checked image by image and only changed ones are redrawn. Always restore the newest set and
+      # save a new one per run (cache entries cannot be overwritten).
       - name: Restore share images
-        id: og
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: public/og
-          key: og-${{ hashFiles('scripts/gen-og.mjs', 'src/lib/brand-mark.json', 'src/components/icons/tool-glyphs/index.ts', 'src/messages/en.json', 'src/lib/categories.ts', 'src/components/icons/icons.generated.ts', 'src/messages/tools/*/en.json', 'src/lib/tool-icons/*.ts', 'src/lib/registry/**') }}
-
-      - name: Mark share images current
-        if: steps.og.outputs.cache-hit == 'true'
-        run: find public/og -type f -exec touch {} +
+          key: og-${{ github.run_id }}
+          restore-keys: og-
 
       - name: Build
         env:

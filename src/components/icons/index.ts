@@ -9,5 +9,5 @@ export type { IconComponent, IconGlyph, IconProps, SolidGlyph } from './create-i
 export type { IconComponent as LucideIcon, IconProps as LucideProps } from './create-icon'
 
 // Company logos, as each company publishes them (not part of the drawn set).
-export { Github, Instagram, Linkedin, Slack, XLogo, Youtube, Facebook, Tiktok, Pinterest, Threads, Bluesky, Reddit, Whatsapp, Telegram, Snapchat, Twitch, Mastodon, Tumblr, Discord, Vimeo, Spotify } from './brands'
+export { Github, Instagram, Linkedin, Slack, XLogo, Youtube, Facebook, Tiktok, Pinterest, Threads, Bluesky, Reddit, Whatsapp, Telegram, Snapchat, Twitch, Mastodon, Tumblr, Discord, Vimeo, Spotify, OpenaiLogo, AnthropicLogo, GeminiLogo, GroqLogo, MistralLogo, DeepseekLogo, XaiLogo, PerplexityLogo, OpenrouterLogo, OllamaLogo, LmstudioLogo } from './brands'
 export * from './tool-glyphs'
