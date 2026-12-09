@@ -59,8 +59,19 @@
       "protect": "Protéger PDF",
       "remember": "Il est impossible de récupérer un mot de passe oublié. Conservez-le en lieu sûr.",
       "suggest": "Suggérer un mot de passe fort",
-      "suggested": "Copiez ce mot de passe avant de protéger le fichier."
-    }
+      "suggested": "Copiez ce mot de passe avant de protéger le fichier.",
+      "weak": "Faible",
+      "fair": "Moyen",
+      "strong": "Fort",
+      "veryStrong": "Très fort",
+      "bits": "bits"
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est envoyé.",
+      "Saisissez un mot de passe deux fois, ou cliquez sur Suggérer un mot de passe fort et copiez-le dans un endroit sûr.",
+      "Facultatif : dans Plus d'options, bloquez aussi l'impression, la copie ou la modification.",
+      "Cliquez sur Protéger le PDF et téléchargez le fichier verrouillé. Sans le mot de passe, personne ne peut l'ouvrir, nous non plus."
+    ]
   },
   "pptx-to-pdf": {
     "name": "PowerPoint en PDF",

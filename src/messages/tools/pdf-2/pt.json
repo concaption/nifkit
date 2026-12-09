@@ -59,8 +59,19 @@
       "protect": "Proteger PDF",
       "remember": "Não há como recuperar uma senha esquecida. Guarde-a em um lugar seguro.",
       "suggest": "Sugerir uma senha forte",
-      "suggested": "Copie esta senha antes de proteger o arquivo."
-    }
+      "suggested": "Copie esta senha antes de proteger o arquivo.",
+      "weak": "Fraca",
+      "fair": "Razoável",
+      "strong": "Forte",
+      "veryStrong": "Muito forte",
+      "bits": "bits"
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um arquivo. Nada é enviado.",
+      "Digite uma senha duas vezes, ou clique em Sugerir uma senha forte e copie-a para um lugar seguro.",
+      "Opcional: em Mais opções, bloqueie também a impressão, a cópia ou a edição.",
+      "Clique em Proteger PDF e baixe o arquivo protegido. Sem a senha, ninguém consegue abri-lo, nem nós."
+    ]
   },
   "pptx-to-pdf": {
     "name": "PowerPoint para PDF",

@@ -59,8 +59,19 @@
       "protect": "Bảo vệ PDF",
       "remember": "Không có cách nào khôi phục mật khẩu đã quên. Hãy cất giữ ở nơi an toàn.",
       "suggest": "Gợi ý mật khẩu mạnh",
-      "suggested": "Hãy sao chép mật khẩu này trước khi bảo vệ tệp."
-    }
+      "suggested": "Hãy sao chép mật khẩu này trước khi bảo vệ tệp.",
+      "weak": "Yếu",
+      "fair": "Trung bình",
+      "strong": "Mạnh",
+      "veryStrong": "Rất mạnh",
+      "bits": "bit"
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Nhập mật khẩu hai lần, hoặc nhấn Gợi ý mật khẩu mạnh rồi sao chép và lưu ở nơi an toàn.",
+      "Tùy chọn: trong Tùy chọn khác, bạn cũng có thể chặn in, sao chép hoặc chỉnh sửa.",
+      "Nhấn Bảo vệ PDF và tải xuống tệp đã khóa. Không có mật khẩu thì không ai mở được, kể cả chúng tôi."
+    ]
   },
   "pptx-to-pdf": {
     "name": "PowerPoint sang PDF",

@@ -892,7 +892,6 @@
   },
   "pdf-watermark": {
     "name": "Wasserzeichen in PDF einfügen",
-    "desc": "Text wie VERTRAULICH oder ENTWURF auf PDF-Seiten stempeln, einzeln oder gekachelt, in jedem Winkel.",
     "t": {
       "allPages": "Alle Seiten",
       "angle": "Winkel",
@@ -938,8 +937,22 @@
       "wConfidential": "VERTRAULICH",
       "wDraft": "ENTWURF",
       "wCopy": "KOPIE",
-      "wSample": "MUSTER"
-    }
+      "wSample": "MUSTER",
+      "kind": "Wasserzeichen-Typ",
+      "kindText": "Text",
+      "kindImage": "Bild",
+      "logoHint": "PNG oder JPG. Ein transparentes PNG funktioniert am besten.",
+      "logoType": "Verwende ein PNG- oder JPG-Bild.",
+      "removeImage": "Bild entfernen",
+      "imageSize": "Bildgröße"
+    },
+    "desc": "Füge einem PDF Text oder dein Logo als Wasserzeichen hinzu: ein großes Motiv oder gekachelt, in beliebigem Winkel und beliebiger Deckkraft, auf jeder Seite oder nur auf ausgewählten.",
+    "howto": [
+      "Ziehe eine PDF-Datei hierher oder wähle eine aus. Es wird nichts hochgeladen.",
+      "Wähle Text und gib ihn ein, oder wähle Bild und füge ein Logo als PNG oder JPG hinzu.",
+      "Wähle ein einzelnes oder gekacheltes Wasserzeichen sowie Position, Winkel und Deckkraft. Die Vorschau zeigt die erste Seite.",
+      "Klicke auf Wasserzeichen-PDF speichern und lade die neue Datei herunter."
+    ]
   },
   "pdf-page-numbers": {
     "name": "Seitenzahlen in PDF einfügen",

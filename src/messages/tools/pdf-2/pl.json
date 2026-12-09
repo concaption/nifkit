@@ -59,8 +59,19 @@
       "protect": "Zabezpiecz PDF",
       "remember": "Zapomnianego hasła nie da się odzyskać. Przechowuj je w bezpiecznym miejscu.",
       "suggest": "Zaproponuj silne hasło",
-      "suggested": "Skopiuj to hasło, zanim zabezpieczysz plik."
-    }
+      "suggested": "Skopiuj to hasło, zanim zabezpieczysz plik.",
+      "weak": "Słabe",
+      "fair": "Przeciętne",
+      "strong": "Silne",
+      "veryStrong": "Bardzo silne",
+      "bits": "bity"
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub wybierz go z dysku. Nic nie jest przesyłane.",
+      "Wpisz hasło dwa razy lub kliknij „Zaproponuj silne hasło” i skopiuj je w bezpieczne miejsce.",
+      "Opcjonalnie: w sekcji Więcej opcji możesz też zablokować drukowanie, kopiowanie lub edytowanie.",
+      "Kliknij Zabezpiecz PDF i pobierz zablokowany plik. Bez hasła nikt go nie otworzy, nawet my."
+    ]
   },
   "pptx-to-pdf": {
     "name": "PowerPoint na PDF",

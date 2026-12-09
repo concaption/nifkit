@@ -892,7 +892,6 @@
   },
   "pdf-watermark": {
     "name": "PDF加水印",
-    "desc": "在 PDF 页面上以任意角度添加 CONFIDENTIAL 或 DRAFT 等文字水印，可单个或平铺。",
     "t": {
       "allPages": "所有页",
       "angle": "角度",
@@ -938,8 +937,22 @@
       "wConfidential": "机密",
       "wDraft": "草稿",
       "wCopy": "副本",
-      "wSample": "样本"
-    }
+      "wSample": "样本",
+      "kind": "水印类型",
+      "kindText": "文字",
+      "kindImage": "图片",
+      "logoHint": "PNG 或 JPG。透明背景的 PNG 效果最佳。",
+      "logoType": "请使用 PNG 或 JPG 图片。",
+      "removeImage": "移除图片",
+      "imageSize": "图片大小"
+    },
+    "desc": "在 PDF 上添加文字或你的 Logo 水印：可以是单个大水印，也可以平铺，角度和不透明度随意调整，可应用于每一页或你选择的页面。",
+    "howto": [
+      "将 PDF 拖放到此处，或点击选择文件。不会上传任何内容。",
+      "选择“文字”并输入内容，或选择“图片”并添加 PNG 或 JPG 标志。",
+      "选择单个水印或平铺水印，并设置位置、角度和不透明度。预览显示第一页。",
+      "点击“保存带水印的 PDF”，下载新文件。"
+    ]
   },
   "pdf-page-numbers": {
     "name": "PDF添加页码",

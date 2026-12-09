@@ -59,8 +59,19 @@
       "protect": "Protect PDF",
       "remember": "There is no way to recover a forgotten password. Keep it somewhere safe.",
       "suggest": "Suggest a strong password",
-      "suggested": "Copy this password before you protect the file."
-    }
+      "suggested": "Copy this password before you protect the file.",
+      "weak": "Weak",
+      "fair": "Fair",
+      "strong": "Strong",
+      "veryStrong": "Very strong",
+      "bits": "bits"
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Type a password twice, or press Suggest a strong password and copy it somewhere safe.",
+      "Optional: under More options, also block printing, copying or editing.",
+      "Press Protect PDF and download the locked file. Without the password nobody can open it, including us."
+    ]
   },
   "pptx-to-pdf": {
     "name": "PowerPoint to PDF",

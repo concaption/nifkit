@@ -892,7 +892,6 @@
   },
   "pdf-watermark": {
     "name": "Ajouter un filigrane à un PDF",
-    "desc": "Apposez un texte comme CONFIDENTIEL ou BROUILLON sur les pages de votre PDF, une fois ou en mosaïque, sous n'importe quel angle.",
     "t": {
       "allPages": "Toutes les pages",
       "angle": "Angle",
@@ -938,8 +937,22 @@
       "wConfidential": "CONFIDENTIEL",
       "wDraft": "BROUILLON",
       "wCopy": "COPIE",
-      "wSample": "ÉCHANTILLON"
-    }
+      "wSample": "ÉCHANTILLON",
+      "kind": "Type de filigrane",
+      "kindText": "Texte",
+      "kindImage": "Image",
+      "logoHint": "PNG ou JPG. Un PNG transparent donne le meilleur résultat.",
+      "logoType": "Utilisez une image PNG ou JPG.",
+      "removeImage": "Supprimer l'image",
+      "imageSize": "Taille de l'image"
+    },
+    "desc": "Ajoutez un texte ou votre logo sur un PDF : une grande marque unique ou en mosaïque, avec l'angle et l'opacité de votre choix, sur toutes les pages ou seulement celles que vous choisissez.",
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est envoyé.",
+      "Choisissez Texte et saisissez-le, ou choisissez Image et ajoutez un logo PNG ou JPG.",
+      "Choisissez une seule marque ou une mosaïque, ainsi que la position, l'angle et l'opacité. L'aperçu affiche la première page.",
+      "Cliquez sur Enregistrer le PDF avec filigrane et téléchargez le nouveau fichier."
+    ]
   },
   "pdf-page-numbers": {
     "name": "Numéroter les pages d'un PDF",

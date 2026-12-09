@@ -9,7 +9,15 @@ import { pdfBlob } from "./pdf";
 import { PdfPicker, pickerText, usePdfFile } from "./_pdf-2/file";
 import { PermissionsEditor } from "./_pdf-2/Security";
 import { ResultCard } from "./_pdf-2/ui";
+import { Strength } from "./_security/ui";
 import { ALL_PERMS, encryptPdf, randomPassword, type Perms } from "./_pdf-2/util";
+
+/** Rough strength of a typed password: length x log2(character pool), scaled down for repeated characters. */
+function pwBits(p: string) {
+  if (!p) return 0;
+  const pool = (/[a-z]/.test(p) ? 26 : 0) + (/[A-Z]/.test(p) ? 26 : 0) + (/[0-9]/.test(p) ? 10 : 0) + (/[^A-Za-z0-9]/.test(p) ? 33 : 0);
+  return p.length * Math.log2(Math.max(pool, 2)) * (new Set(p).size / p.length);
+}
 
 export default function PdfProtect({ t, c }: ToolProps) {
   const pdf = usePdfFile();
@@ -71,6 +79,7 @@ export default function PdfProtect({ t, c }: ToolProps) {
               <Input type={type} label={t.openPw} value={pw} onChange={(e) => (setPw(e.target.value), setSuggested(""))} autoComplete="new-password" dir="ltr" />
               <Input type={type} label={t.confirmPw} value={pw2} onChange={(e) => (setPw2(e.target.value), setSuggested(""))} autoComplete="new-password" dir="ltr" error={mismatch ? t.noMatch : undefined} />
             </div>
+            {pw && <Strength bits={pwBits(pw)} l={{ weak: t.weak, fair: t.fair, strong: t.strong, veryStrong: t.veryStrong, bits: t.bits }} />}
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <Check label={t.showPw} v={show} set={setShow} />
               <Button type="button" variant="ghost" size="sm" className="gap-1.5" onClick={suggest}>
@@ -108,7 +117,7 @@ export default function PdfProtect({ t, c }: ToolProps) {
             </MoreOptions>
           </div>
           {restrict && <PermissionsEditor t={t} perms={perms} set={setPerms} />}
-          <Button type="submit" variant="primary" size="lg" className="gap-1.5" isLoading={busy} disabled={!pw || pw !== pw2}>
+          <Button type="submit" variant="primary" size="lg" className="w-full gap-1.5 sm:w-auto" isLoading={busy} disabled={!pw || pw !== pw2}>
             <Lock size={16} aria-hidden="true" />
             {t.protect}
           </Button>

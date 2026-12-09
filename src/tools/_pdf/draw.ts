@@ -156,3 +156,12 @@ export async function embedImage(doc: PDFDocument, src: string | Uint8Array, typ
   } else bytes = src;
   return type === "image/png" ? doc.embedPng(bytes) : doc.embedJpg(bytes);
 }
+
+/** Draw an embedded image of size w x h centred on the visual point (cx, cy), rotated `angle` degrees counter-clockwise. */
+export async function drawImageCentred(page: PDFPage, img: PDFImage, o: { cx: number; cy: number; w: number; h: number; angle?: number; opacity?: number }) {
+  const { degrees } = await loadPdfLib();
+  const angle = o.angle ?? 0;
+  const d = rot(-o.w / 2, o.h / 2, angle); // visual bottom-left corner, relative to the centre
+  const p = toUser(page, o.cx + d.x, o.cy + d.y);
+  page.drawImage(img, { x: p.x, y: p.y, width: o.w, height: o.h, opacity: o.opacity ?? 1, rotate: degrees(pageFrame(page).rot + angle) });
+}

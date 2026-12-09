@@ -892,7 +892,6 @@
   },
   "pdf-watermark": {
     "name": "Añadir marca de agua a PDF",
-    "desc": "Estampa un texto como CONFIDENCIAL o BORRADOR en las páginas de tu PDF, una vez o en mosaico, con cualquier ángulo.",
     "t": {
       "allPages": "Todas las páginas",
       "angle": "Ángulo",
@@ -938,8 +937,22 @@
       "wConfidential": "CONFIDENCIAL",
       "wDraft": "BORRADOR",
       "wCopy": "COPIA",
-      "wSample": "MUESTRA"
-    }
+      "wSample": "MUESTRA",
+      "kind": "Tipo de marca de agua",
+      "kindText": "Texto",
+      "kindImage": "Imagen",
+      "logoHint": "PNG o JPG. Un PNG transparente funciona mejor.",
+      "logoType": "Usa una imagen PNG o JPG.",
+      "removeImage": "Quitar imagen",
+      "imageSize": "Tamaño de la imagen"
+    },
+    "desc": "Estampa texto o tu logotipo en un PDF: una marca grande o en mosaico, con cualquier ángulo y opacidad, en todas las páginas o solo en las que elijas.",
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Elige Texto y escríbelo, o elige Imagen y añade un logotipo PNG o JPG.",
+      "Elige una sola marca o en mosaico, la posición, el ángulo y la opacidad. La vista previa muestra la primera página.",
+      "Pulsa Guardar PDF con marca de agua y descarga el nuevo archivo."
+    ]
   },
   "pdf-page-numbers": {
     "name": "Numerar páginas de PDF",

@@ -892,7 +892,6 @@
   },
   "pdf-watermark": {
     "name": "Thêm watermark vào PDF",
-    "desc": "Đóng dấu chữ như MẬT hoặc BẢN NHÁP lên các trang PDF, một lần hoặc lặp lại, ở góc bất kỳ.",
     "t": {
       "allPages": "Tất cả trang",
       "angle": "Góc xoay",
@@ -938,8 +937,22 @@
       "wConfidential": "CONFIDENTIAL",
       "wDraft": "DRAFT",
       "wCopy": "COPY",
-      "wSample": "SAMPLE"
-    }
+      "wSample": "SAMPLE",
+      "kind": "Loại hình mờ",
+      "kindText": "Chữ",
+      "kindImage": "Hình ảnh",
+      "logoHint": "PNG hoặc JPG. PNG nền trong suốt cho kết quả đẹp nhất.",
+      "logoType": "Hãy dùng ảnh PNG hoặc JPG.",
+      "removeImage": "Xóa ảnh",
+      "imageSize": "Kích thước ảnh"
+    },
+    "desc": "Đóng dấu chữ hoặc logo của bạn lên PDF: một dấu lớn hoặc xếp lặp, với góc xoay và độ mờ tùy chỉnh, trên mọi trang hoặc các trang bạn chọn.",
+    "howto": [
+      "Kéo thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Chọn Văn bản và nhập nội dung, hoặc chọn Hình ảnh và thêm logo PNG hoặc JPG.",
+      "Chọn một dấu hoặc lát kín, vị trí, góc xoay và độ mờ. Bản xem trước hiển thị trang đầu tiên.",
+      "Nhấn Lưu PDF đã chèn watermark và tải tệp mới xuống."
+    ]
   },
   "pdf-page-numbers": {
     "name": "Đánh số trang PDF",

@@ -892,7 +892,6 @@
   },
   "pdf-watermark": {
     "name": "PDF 워터마크 추가",
-    "desc": "CONFIDENTIAL이나 DRAFT 같은 텍스트를 PDF 페이지에 원하는 각도로 한 번 또는 바둑판식으로 넣습니다.",
     "t": {
       "allPages": "모든 페이지",
       "angle": "각도",
@@ -938,8 +937,22 @@
       "wConfidential": "CONFIDENTIAL",
       "wDraft": "DRAFT",
       "wCopy": "COPY",
-      "wSample": "SAMPLE"
-    }
+      "wSample": "SAMPLE",
+      "kind": "워터마크 유형",
+      "kindText": "텍스트",
+      "kindImage": "이미지",
+      "logoHint": "PNG 또는 JPG. 투명 PNG가 가장 좋습니다.",
+      "logoType": "PNG 또는 JPG 이미지를 사용하세요.",
+      "removeImage": "이미지 삭제",
+      "imageSize": "이미지 크기"
+    },
+    "desc": "PDF에 텍스트나 로고를 워터마크로 넣어 보세요. 큰 워터마크 하나 또는 타일 형태로, 원하는 각도와 투명도로, 모든 페이지 또는 선택한 페이지에 적용할 수 있습니다.",
+    "howto": [
+      "PDF를 여기에 끌어다 놓거나 파일을 선택하세요. 업로드되는 내용은 없습니다.",
+      "텍스트를 선택해 문구를 입력하거나, 이미지를 선택해 PNG 또는 JPG 로고를 추가하세요.",
+      "워터마크를 하나만 넣을지 타일 형태로 반복할지, 그리고 위치, 각도, 불투명도를 선택하세요. 미리보기에는 첫 페이지가 표시됩니다.",
+      "워터마크가 적용된 PDF 저장을 누르고 새 파일을 다운로드하세요."
+    ]
   },
   "pdf-page-numbers": {
     "name": "PDF 페이지 번호 추가",

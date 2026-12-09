@@ -892,7 +892,6 @@
   },
   "pdf-watermark": {
     "name": "Dodaj znak wodny do PDF",
-    "desc": "Nanieś tekst, np. POUFNE lub WERSJA ROBOCZA, na strony PDF: raz lub kafelkowo, pod dowolnym kątem.",
     "t": {
       "allPages": "Wszystkie strony",
       "angle": "Kąt",
@@ -938,8 +937,22 @@
       "wConfidential": "POUFNE",
       "wDraft": "WERSJA ROBOCZA",
       "wCopy": "KOPIA",
-      "wSample": "PRÓBKA"
-    }
+      "wSample": "PRÓBKA",
+      "kind": "Typ znaku wodnego",
+      "kindText": "Tekst",
+      "kindImage": "Obraz",
+      "logoHint": "PNG lub JPG. Najlepiej sprawdza się PNG z przezroczystym tłem.",
+      "logoType": "Użyj obrazu PNG lub JPG.",
+      "removeImage": "Usuń obraz",
+      "imageSize": "Rozmiar obrazu"
+    },
+    "desc": "Nanieś tekst lub swoje logo na PDF: jeden duży znak albo wzór kafelkowy, pod dowolnym kątem i z dowolną przezroczystością, na każdej stronie lub na wybranych.",
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest przesyłane.",
+      "Wybierz Tekst i wpisz go albo wybierz Obraz i dodaj logo w formacie PNG lub JPG.",
+      "Wybierz pojedynczy znak lub kafelki, a także położenie, kąt i przezroczystość. Podgląd pokazuje pierwszą stronę.",
+      "Naciśnij Zapisz PDF ze znakiem wodnym i pobierz nowy plik."
+    ]
   },
   "pdf-page-numbers": {
     "name": "Dodaj numery stron do PDF",

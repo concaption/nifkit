@@ -892,7 +892,7 @@
   },
   "pdf-watermark": {
     "name": "Add Watermark to PDF",
-    "desc": "Stamp text such as CONFIDENTIAL or DRAFT across your PDF pages, once or tiled, at any angle.",
+    "desc": "Stamp text or your logo on a PDF: one big mark or tiled, at any angle and opacity, on every page or the ones you choose.",
     "t": {
       "allPages": "All pages",
       "angle": "Angle",
@@ -938,8 +938,21 @@
       "wConfidential": "CONFIDENTIAL",
       "wDraft": "DRAFT",
       "wCopy": "COPY",
-      "wSample": "SAMPLE"
-    }
+      "wSample": "SAMPLE",
+      "kind": "Watermark type",
+      "kindText": "Text",
+      "kindImage": "Image",
+      "logoHint": "PNG or JPG. A transparent PNG works best.",
+      "logoType": "Use a PNG or JPG image.",
+      "removeImage": "Remove image",
+      "imageSize": "Image size"
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Pick Text and type it, or pick Image and add a PNG or JPG logo.",
+      "Choose one mark or tiled, the position, angle and opacity. The preview shows the first page.",
+      "Press Save watermarked PDF and download the new file."
+    ]
   },
   "pdf-page-numbers": {
     "name": "Add Page Numbers to PDF",

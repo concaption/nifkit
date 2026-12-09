@@ -59,8 +59,19 @@
       "protect": "PDF schützen",
       "remember": "Ein vergessenes Passwort lässt sich nicht wiederherstellen. Bewahre es sicher auf.",
       "suggest": "Sicheres Passwort vorschlagen",
-      "suggested": "Kopiere dieses Passwort, bevor du die Datei schützt."
-    }
+      "suggested": "Kopiere dieses Passwort, bevor du die Datei schützt.",
+      "weak": "Schwach",
+      "fair": "Mittel",
+      "strong": "Stark",
+      "veryStrong": "Sehr stark",
+      "bits": "Bit"
+    },
+    "howto": [
+      "Ziehe eine PDF-Datei hierher oder wähle eine aus. Es wird nichts hochgeladen.",
+      "Gib ein Passwort zweimal ein oder klicke auf „Starkes Passwort vorschlagen“ und kopiere es an einen sicheren Ort.",
+      "Optional: Blockiere unter „Weitere Optionen“ zusätzlich das Drucken, Kopieren oder Bearbeiten.",
+      "Klicke auf „PDF schützen“ und lade die gesperrte Datei herunter. Ohne das Passwort kann niemand sie öffnen, auch wir nicht."
+    ]
   },
   "pptx-to-pdf": {
     "name": "PowerPoint in PDF",

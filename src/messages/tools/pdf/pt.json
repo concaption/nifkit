@@ -892,7 +892,6 @@
   },
   "pdf-watermark": {
     "name": "Adicionar marca d'água ao PDF",
-    "desc": "Carimbe textos como CONFIDENCIAL ou RASCUNHO nas páginas do PDF, uma vez ou lado a lado, em qualquer ângulo.",
     "t": {
       "allPages": "Todas as páginas",
       "angle": "Ângulo",
@@ -938,8 +937,22 @@
       "wConfidential": "CONFIDENCIAL",
       "wDraft": "RASCUNHO",
       "wCopy": "CÓPIA",
-      "wSample": "AMOSTRA"
-    }
+      "wSample": "AMOSTRA",
+      "kind": "Tipo de marca d'água",
+      "kindText": "Texto",
+      "kindImage": "Imagem",
+      "logoHint": "PNG ou JPG. Um PNG transparente funciona melhor.",
+      "logoType": "Use uma imagem PNG ou JPG.",
+      "removeImage": "Remover imagem",
+      "imageSize": "Tamanho da imagem"
+    },
+    "desc": "Carimbe um texto ou o seu logotipo em um PDF: uma marca grande ou em mosaico, em qualquer ângulo e opacidade, em todas as páginas ou só nas que você escolher.",
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Escolha Texto e digite o conteúdo, ou escolha Imagem e adicione um logotipo em PNG ou JPG.",
+      "Escolha uma única marca ou em mosaico, a posição, o ângulo e a opacidade. A pré-visualização mostra a primeira página.",
+      "Clique em Salvar PDF com marca d'água e baixe o novo arquivo."
+    ]
   },
   "pdf-page-numbers": {
     "name": "Numerar páginas de PDF",
