@@ -1,46 +1,63 @@
-# Nifkit New Tab (Chrome extension)
+# Nifkit browser extension
 
-Install: https://chromewebstore.google.com/detail/cgdaakaaipddolemjenblmaddglbnchd (works in Chrome, Edge and Brave).
+Install: https://chromewebstore.google.com/detail/cgdaakaaipddolemjenblmaddglbnchd (Chrome, Edge, Brave).
+The folder is still called `new-tab/` because v1 was only a new tab page; it is the whole extension now.
 
-A tiny Manifest V3 extension that makes every new tab open Nifkit. It has **no permissions**: `newtab.html` just
-redirects to `https://nifkit.com/?src=newtab`, and the site's root page sends you to whatever you chose in
-**Settings > Start > New tab** (default: the Start page). Your bookmarks and settings live in nifkit.com's own
-storage, so they are the same whether you open Nifkit from a new tab or by hand.
+## What it does (v2)
 
-It is a redirect, not an iframe: an iframe would get partitioned storage and show different data.
-It is not part of the Next.js build.
+- **New tab**: every new tab opens Nifkit (`newtab.js` redirects to `https://nifkit.com/?src=newtab`; the site picks
+  the page from Settings > Start). A redirect, not an iframe, so storage is not partitioned.
+- **Toolbar popup** (`popup/`, Alt+Shift+K): search all tools offline from the bundled `lib/tools.json`, category
+  chips, favourites (star), recent tools, and "For this page" suggestions for the current tab. Works without site
+  access: clicking the icon grants `activeTab`.
+- **Floating button + search panel** (`content/content.js`, Alt+Shift+N): a draggable button at the page edge with a
+  count of suggestions, a one-time hint pill ("Edit this PDF"), and a search panel. All inside a closed shadow root.
+- **Buttons on content**: point at a large image for image tools, or at a YouTube player for video tools.
+- **Right-click menus**: selected text, images, links, PDF links, the page.
+- **Settings page** (`options/`): site access, floating button (side, height, tuck), image/video buttons, hidden
+  sites, suggestions (hint, toolbar label, per context), open in tab/this tab/window, tool language, theme,
+  menus, shortcuts, privacy, reset.
 
-## Load it unpacked (for yourself or for testing)
+## Suggestions
 
-1. Open `chrome://extensions` (Edge: `edge://extensions`, Brave: `brave://extensions`).
-2. Turn on **Developer mode**.
-3. Click **Load unpacked** and choose this `extension/new-tab/` folder (or the unzipped download).
-4. Open a new tab. Chrome asks once whether to keep the changed new tab page: choose **Keep it**.
+`lib/context.js` maps the page (address + `document.contentType`) to tools: YouTube, PDF, image, JSON, CSV,
+Markdown, YAML, XML, GitHub, X / LinkedIn / Instagram, any page. Each suggestion says what it hands over:
+`url` (page address as text), `file` (the PDF or image itself), `text` (the page body) or nothing.
+
+## Hand-over to a tool
+
+The service worker keeps the input under a one-time token and opens
+`https://nifkit.com/<locale>/<slug>/#nk=<token>&nkx=<extension id>`. The tool page (`src/lib/handoff.ts`,
+`HandoffReceiver`) asks for it with `chrome.runtime.sendMessage` (allowed by `externally_connectable`, nifkit.com
+only) and fills the tool's file input or text box. Files travel in 4 MB base64 parts; tokens expire after 5
+minutes and are deleted once read. If the service worker cannot fetch a file (bot protection, cookies) it retries
+from inside the tab. If that fails too, the tool opens empty and the user is told to download and drop the file.
+
+## Permissions
+
+`storage`, `contextMenus`, `activeTab`, `scripting`: no install warning, so the v1 -> v2 update does not disable the
+extension. `<all_urls>` is an **optional** host permission, asked for from the popup or the settings page; when
+granted, the in-page script is registered with `chrome.scripting.registerContentScripts` (never on nifkit.com).
+Files opened from disk need "Allow access to file URLs" in the extension details.
+
+## Load it unpacked
+
+`chrome://extensions` > Developer mode > Load unpacked > this folder. A dev install has a different ID; the
+hand-over still works because the ID travels in the URL (`nkx`).
 
 ## Zip it
 
 ```bash
-node scripts/pack-extension.mjs
+node scripts/pack-extension.mjs   # runs scripts/gen-extension-index.mjs first (out/en/search.json, else the live site)
 ```
 
-This writes `public/downloads/nifkit-new-tab.zip`, which the site serves at `/downloads/nifkit-new-tab.zip`
-(Settings > Start > Download extension). Re-run it after changing anything in this folder, and bump `version` in
+Writes `public/downloads/nifkit-new-tab.zip` (served at `/downloads/nifkit-new-tab.zip`). Bump `version` in
 `manifest.json` first.
 
-## Publish to the Chrome Web Store
+## Publish an update
 
-1. Sign in to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) with your
-   own developer account (one-time registration fee).
-2. **New item**, upload `public/downloads/nifkit-new-tab.zip`.
-3. Store listing: name "Nifkit New Tab", a 128px icon (`icons/icon-128.png`), at least one 1280x800 screenshot of the
-   Start page, category "Productivity".
-4. Privacy: single purpose "Replaces the new tab page with nifkit.com". No permissions, no data collected, no remote code.
-5. Submit for review. Published 2026-12-07; the store URL is `SITE.chromeExtension` in `src/lib/site.ts`, linked from
-   Settings > Start ("Add to Chrome") and the site footer. For an update, bump `version`, re-pack and upload the zip
-   in the dashboard.
-
-## Known behaviour
-
-- Because the page redirects, the address bar shows the nifkit.com address and the cursor is not in the address bar.
-  This is how every redirecting new-tab extension behaves; Nifkit's own search box is on the Start page.
-- Offline, the new tab shows Nifkit's cached pages once you have visited them.
+Chrome Web Store Developer Dashboard > the Nifkit item > Package > upload the zip. Update the listing for v2:
+name "Nifkit: 1,600+ free tools on every page", screenshots of the popup, the panel on a PDF and the settings
+page. Privacy: single purpose "Quick access to Nifkit's browser tools from any page"; host permission (optional)
+justification: show the Nifkit button and page-specific suggestions, and read the PDF/image/text the user chooses to
+open in a tool; no data collected, no remote code.

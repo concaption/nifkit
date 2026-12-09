@@ -57,3 +57,5 @@ ul.plain li{margin:4px 0}
 .foot{text-align:center;color:var(--mut);font-size:12.5px;margin-top:24px}
 .foot a{color:var(--mut)}
 @media (max-width:560px){.opt{flex-wrap:wrap}.sub-opt{padding-left:0}.line{flex-wrap:wrap}}
+.opt small span,.kbds span{display:inline}
+.kbds div span:last-child{white-space:nowrap}

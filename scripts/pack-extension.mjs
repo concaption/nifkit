@@ -1,15 +1,19 @@
 #!/usr/bin/env node
-// Zips extension/new-tab/ into public/downloads/nifkit-new-tab.zip (served at /downloads/nifkit-new-tab.zip and
+// Zips extension/new-tab/ (the whole Nifkit extension; the folder name predates v2) into public/downloads/nifkit-new-tab.zip (served at /downloads/nifkit-new-tab.zip and
 // linked from Settings > Start). The same zip is what you upload to the Chrome Web Store.
 // No dependencies: a plain "stored" (uncompressed) zip; the files are a few KB.
 // Usage: node scripts/pack-extension.mjs
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { execFileSync } from "node:child_process";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const SRC = join(ROOT, "extension/new-tab");
 const OUT = join(ROOT, "public/downloads/nifkit-new-tab.zip");
 const SKIP = new Set(["README.md", ".DS_Store"]);
+
+// Refresh the bundled tool list first (lib/tools.json), so the zip searches the current tools.
+execFileSync(process.execPath, [join(ROOT, "scripts/gen-extension-index.mjs")], { stdio: "inherit" });
 
 const CRC = new Uint32Array(256).map((_, n) => {
   let c = n;
