@@ -72,7 +72,7 @@ jobs:
       - name: Build
         env:
           NIFKIT_BUILD_CPUS: ${{ inputs.cpus }}
-          NODE_OPTIONS: --max-old-space-size=4096
+          NODE_OPTIONS: --max-old-space-size=8192
           NEXT_TELEMETRY_DISABLED: "1"
         run: |
           pnpm build > build.log 2>&1 || { tail -60 build.log; exit 1; }
