@@ -59,8 +59,27 @@
       "fontFromPdf": "Theo PDF ({font})",
       "fontDefault": "Mặc định của Word",
       "privacy": "Tệp của bạn không bao giờ rời khỏi thiết bị này. Cài đặt được ghi nhớ tại đây.",
-      "remembered": "Cài đặt được lưu trong trình duyệt này."
-    }
+      "remembered": "Cài đặt được lưu trong trình duyệt này.",
+      "viewWord": "Word",
+      "viewPdf": "PDF gốc",
+      "originalNote": "Các trang PDF bạn đã chọn, để đối chiếu",
+      "choosePages": "Chọn trang",
+      "pageN": "Trang {n}",
+      "selectAll": "Chọn tất cả",
+      "selectNone": "Bỏ chọn tất cả",
+      "odd": "Lẻ",
+      "even": "Chẵn",
+      "selectedCount": "Đã chọn {n}/{total}",
+      "cancel": "Hủy",
+      "done": "Xong",
+      "close": "Đóng"
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp từ thiết bị của bạn. Văn bản, tiêu đề, danh sách và bảng sẽ được đọc ngay lập tức.",
+      "Xem bản xem trước Word. Chuyển sang PDF gốc để so sánh với các trang nguồn.",
+      "Điều chỉnh cài đặt: văn bản có thể chỉnh sửa hoặc giữ nguyên giao diện, chọn trang, tiêu đề, bảng, khổ giấy và phông chữ.",
+      "Tải xuống tệp .docx và mở bằng Word, Google Docs, LibreOffice hoặc Pages."
+    ]
   },
   "pdf-to-excel": {
     "name": "PDF sang Excel",
@@ -185,8 +204,15 @@
       "gray": "Đen trắng",
       "grayHint": "Giúp tài liệu quét nhỏ hơn và rõ hơn",
       "split": "Mỗi trang một PDF",
-      "splitHint": "Tải tệp zip chứa PDF riêng cho từng trang"
-    }
+      "splitHint": "Tải tệp zip chứa PDF riêng cho từng trang",
+      "addPhotos": "Thêm ảnh"
+    },
+    "howto": [
+      "Kéo thả ảnh hoặc ảnh quét vào đây, chọn từ thiết bị của bạn, hoặc chụp ảnh bằng điện thoại.",
+      "Kéo các ảnh thu nhỏ để sắp xếp thứ tự, xoay những ảnh bị lệch hướng và thêm ảnh bằng thẻ Thêm ảnh.",
+      "Chọn khổ trang, lề, số ảnh trên mỗi trang và chất lượng tệp trong phần Cài đặt. Bản xem trước sẽ cập nhật ngay.",
+      "Đặt tên cho tệp, nhấn Tạo PDF rồi tải xuống."
+    ]
   },
   "compress-pdf-to-size": {
     "name": "Nén PDF theo dung lượng",

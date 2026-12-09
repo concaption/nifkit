@@ -40,13 +40,25 @@
       "pPrint": "Flyer oder Poster",
       "pPrintHint": "2048 px mit breiterer Ruhezone, damit er auch aus der Ferne gescannt wird.",
       "pOutdoor": "Schilder und Aufkleber",
-      "pOutdoorHint": "2048 px mit der stärksten Fehlerkorrektur, lässt sich auch zerkratzt noch scannen."
+      "pOutdoorHint": "2048 px mit der stärksten Fehlerkorrektur, lässt sich auch zerkratzt noch scannen.",
+      "dotStyle": "Punkte",
+      "cornerStyle": "Ecken",
+      "shapeSquare": "Quadrat",
+      "shapeRounded": "Abgerundet",
+      "shapeDots": "Punkte",
+      "shapeCircle": "Kreis",
+      "frame": "Rahmen mit Text hinzufügen",
+      "frameText": "Rahmentext",
+      "scanMe": "SCANNEN",
+      "scanOk": "Lässt sich korrekt scannen",
+      "scanBad": "Lässt sich eventuell nicht zuverlässig scannen. Versuche quadratische Punkte, mehr Kontrast, einen größeren Rand oder eine höhere Fehlerkorrektur.",
+      "scanChecking": "Scanbarkeit wird geprüft ..."
     },
     "howto": [
-      "Gib einen Link oder beliebigen Text ein oder füge ihn ein. Für WLAN, eine Visitenkarte oder einen Termin wähle stattdessen die passende Code-Art.",
-      "Lege Größe, Farben, Ruhezone und Fehlerkorrektur fest. Auf Wunsch kannst du in der Mitte ein Logo einfügen.",
-      "Prüfe die Live-Vorschau. Eine Warnung erscheint, wenn der Farbkontrast zu gering zum Scannen ist.",
-      "Lade den Code als PNG oder SVG herunter oder kopiere das Bild."
+      "Gib einen Link, einen Text, eine E-Mail-Adresse oder eine Telefonnummer ein oder füge sie ein. Bei reinen Links und Nummern genügt ein Klick zur Korrektur, damit Smartphones sie öffnen.",
+      "Gestalte ihn nach Wunsch: Punkt- und Eckenformen, Farben, ein Logo in der Mitte und optional ein Rahmen mit dem Text SCAN ME.",
+      "Beachte die Prüfung unter der Vorschau: Sie liest den fertigen Code wieder ein und zeigt dir, ob er sich scannen lässt.",
+      "Lade ein PNG oder SVG herunter oder kopiere das Bild. Deine Einstellungen werden für das nächste Mal gespeichert."
     ]
   },
   "unit-converter": {

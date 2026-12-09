@@ -606,7 +606,6 @@
       "everywhere": "Em toda a imagem",
       "cleanEdges": "Limpar halos de cor",
       "newBackground": "Substituir por uma cor",
-      "backgroundColor": "Novo fundo",
       "pickHint": "Clique na imagem para escolher a cor de fundo. A opção de áreas que tocam as bordas preserva cores semelhantes dentro do objeto.",
       "sample": "Testar com uma imagem de exemplo",
       "compare": "Segure para comparar",
@@ -623,15 +622,18 @@
       "aiNoteCpu": "Usa o BiRefNet-lite (licença MIT) no seu processador, pois este navegador não tem um WebGPU compatível. O modelo é baixado uma única vez, cerca de {mb} MB, e depois fica no cache do navegador. Uma foto pode levar de 20 a 60 segundos. Sua foto nunca é enviada.",
       "aiDownloading": "Baixando o modelo (cerca de {mb} MB)… {p}%",
       "aiWorking": "Identificando o objeto…",
-      "aiDone": "Pronto. Baixe um PNG transparente ou ative uma nova cor de fundo.",
       "aiFailed": "Não foi possível executar o modelo de IA neste navegador (pode ter faltado memória). Tente uma imagem menor ou use Cor sólida.",
-      "aiTryCpu": "Tentar no processador ({mb} MB)"
+      "aiTryCpu": "Tentar no processador ({mb} MB)",
+      "backgroundColor": "Fundo",
+      "aiDone": "Pronto. Baixe um PNG transparente ou escolha uma cor de fundo abaixo.",
+      "transparent": "Transparente",
+      "customColour": "Qualquer cor"
     },
     "howto": [
-      "Solte uma imagem na caixa ou clique em Testar uma imagem de exemplo.",
-      "Para um fundo liso ou branco, mantenha Cor sólida e clique no fundo para escolher a cor a ser removida. Depois, ajuste a tolerância.",
-      "Para uma foto com fundo complexo, escolha IA (qualquer foto). O modelo é baixado uma única vez, mostra o tamanho antes e roda no seu dispositivo.",
-      "Se quiser, preencha o fundo com uma nova cor e baixe um PNG transparente ou copie o resultado."
+      "Solte uma foto, cole-a ou experimente o exemplo. O modo IA encontra o objeto principal; o modelo é baixado uma única vez e depois funciona offline.",
+      "Aguarde um instante enquanto o fundo é removido no seu dispositivo. Sua foto nunca é enviada.",
+      "Mantenha transparente ou clique em uma cor de fundo. Para logotipos e fotos de produtos com fundo liso, o modo Cor lisa é instantâneo.",
+      "Baixe um PNG com transparência ou copie a imagem."
     ]
   },
   "remove-white-background": {

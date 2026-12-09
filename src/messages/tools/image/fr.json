@@ -5,7 +5,6 @@
     "t": {
       "quality": "Qualité",
       "format": "Format de sortie",
-      "keep": "Conserver l'original",
       "maxWidth": "Largeur max.",
       "original": "Original",
       "pasteHint": "ou cliquez pour choisir, ou collez avec Ctrl+V",
@@ -24,8 +23,16 @@
       "pUpload": "Limite d'envoi",
       "pUploadHint": "Petit JPG jusqu'à 1024 px pour les formulaires qui limitent la taille des fichiers.",
       "compressBy": "Compresser à",
-      "targetSize": "Taille cible"
-    }
+      "targetSize": "Taille cible",
+      "keep": "Conserver le format",
+      "png8": "PNG (256 couleurs)"
+    },
+    "howto": [
+      "Déposez des images ou collez-les avec Ctrl+V. JPG, PNG, WebP et bien d'autres formats sont pris en charge, plusieurs à la fois.",
+      "Choisissez un cas d'usage, ou réglez une qualité ou une taille cible, par exemple 200 Ko. Chaque fichier est compressé immédiatement.",
+      "Faites glisser le curseur avant/après pour vérifier la qualité. Les PNG restent des PNG grâce à une palette intelligente de 256 couleurs, comme le font la plupart des outils de compression PNG.",
+      "Téléchargez chaque image, ou toutes dans un fichier ZIP. Les images ne quittent jamais votre appareil."
+    ]
   },
   "image-converter": {
     "name": "Convertisseur d'images",

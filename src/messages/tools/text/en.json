@@ -91,7 +91,7 @@
       "Type or paste your text into the box, or open a text file.",
       "Read the words, characters, sentences, paragraphs, and reading and speaking time as you type.",
       "Select part of the text to count just that part, or set a word goal to see how many words are left.",
-      "Check the top words list for repeated words. Your text stays in this browser, so a reload does not lose it."
+      "Check the readability score, the character limits for posts and titles, and the most repeated words or 2 and 3 word phrases. Your text stays in this browser, so a reload does not lose it."
     ],
     "t": {
       "placeholder": "Start typing or paste your text here",
@@ -127,7 +127,33 @@
       "pEssay": "Essay, 500 words",
       "pEssayHint": "A common essay or assignment length.",
       "pTalk": "5-minute talk",
-      "pTalkHint": "About 650 words at a relaxed speaking pace."
+      "pTalkHint": "About 650 words at a relaxed speaking pace.",
+      "limits": "Character limits",
+      "overBy": "{n} over",
+      "limX": "X (Twitter) post",
+      "limMeta": "Meta description",
+      "limTitle": "Google title",
+      "limSms": "SMS",
+      "limYoutube": "YouTube title",
+      "limInstagram": "Instagram caption",
+      "limLinkedin": "LinkedIn post",
+      "readability": "Readability",
+      "gradeLevel": "Grade level {n}",
+      "rVeryEasy": "Very easy",
+      "rEasy": "Easy",
+      "rPlain": "Plain English",
+      "rFairlyHard": "Fairly hard",
+      "rHard": "Hard",
+      "rVeryHard": "Very hard",
+      "uniqueWords": "Unique words",
+      "avgWordLength": "Avg. word length",
+      "longestSentence": "Longest sentence",
+      "nWords": "{n} words",
+      "readabilityNote": "Flesch reading ease for English text: 60 to 70 is plain English, higher is easier.",
+      "phraseLength": "Phrase length",
+      "oneWord": "1 word",
+      "twoWords": "2 words",
+      "threeWords": "3 words"
     }
   },
   "character-counter": {

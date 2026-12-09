@@ -59,8 +59,27 @@
       "fontFromPdf": "From PDF ({font})",
       "fontDefault": "Word default",
       "privacy": "Your file never leaves this device. Settings are remembered here.",
-      "remembered": "Settings are remembered in this browser."
-    }
+      "remembered": "Settings are remembered in this browser.",
+      "viewWord": "Word",
+      "viewPdf": "Original PDF",
+      "originalNote": "The PDF pages you picked, to check against",
+      "choosePages": "Choose pages",
+      "pageN": "Page {n}",
+      "selectAll": "Select all",
+      "selectNone": "Select none",
+      "odd": "Odd",
+      "even": "Even",
+      "selectedCount": "{n} of {total} selected",
+      "cancel": "Cancel",
+      "done": "Done",
+      "close": "Close"
+    },
+    "howto": [
+      "Drop a PDF or pick one from your device. Its text, headings, lists and tables are read right away.",
+      "Check the Word preview. Switch to Original PDF to compare it with the source pages.",
+      "Adjust the settings: editable text or exact look, which pages, headings, tables, page size and font.",
+      "Download the .docx and open it in Word, Google Docs, LibreOffice or Pages."
+    ]
   },
   "pdf-to-excel": {
     "name": "PDF to Excel",
@@ -185,8 +204,15 @@
       "gray": "Black and white",
       "grayHint": "Makes scanned documents smaller and cleaner",
       "split": "One PDF per page",
-      "splitHint": "Download a zip with a separate PDF for each page"
-    }
+      "splitHint": "Download a zip with a separate PDF for each page",
+      "addPhotos": "Add photos"
+    },
+    "howto": [
+      "Drop photos or scans, pick them from your device, or take a photo on your phone.",
+      "Drag the thumbnails into order, rotate any that are sideways, and add more with the Add photos card.",
+      "Choose the page size, margins, photos per page and file quality in Settings. The preview updates as you go.",
+      "Name the file, press Create PDF and download it."
+    ]
   },
   "compress-pdf-to-size": {
     "name": "Compress PDF to Size",

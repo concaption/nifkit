@@ -8,6 +8,20 @@ import { PresetCards, Presets, usePresets, type ToolProps } from "./kit";
 import { fileName, render } from "./image-batch";
 import LiveBatch from "./_image/LiveBatch";
 import { fileBitmap } from "./kit-image";
+import { colorsFor, encodePng8 } from "./_image/png8";
+
+/** Draw a file at the output size and read its pixels, for the palette PNG encoder. */
+async function pixels(f: File, w: number, h: number) {
+  const bmp = await fileBitmap(f);
+  const cv = document.createElement("canvas");
+  cv.width = Math.max(1, Math.round(w));
+  cv.height = Math.max(1, Math.round(h));
+  const ctx = cv.getContext("2d", { willReadFrequently: true })!;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(bmp, 0, 0, cv.width, cv.height);
+  bmp.close();
+  return { data: ctx.getImageData(0, 0, cv.width, cv.height).data, w: cv.width, h: cv.height };
+}
 
 export default function ImageCompressor({ t, c }: ToolProps) {
   const [q, setQ] = useState(75);
@@ -88,6 +102,7 @@ export default function ImageCompressor({ t, c }: ToolProps) {
               containerClassName="w-40"
               options={[
                 { value: "keep", label: t.keep },
+                { value: "image/png", label: t.png8 },
                 { value: "image/webp", label: "WebP" },
                 { value: "image/jpeg", label: "JPG" },
               ]}
@@ -108,13 +123,25 @@ export default function ImageCompressor({ t, c }: ToolProps) {
           </>
         }
         process={async (f) => {
-          // PNG has no quality setting in browsers, so "keep" re-encodes PNG as WebP.
-          const type = fmt !== "keep" ? fmt : f.type === "image/jpeg" ? "image/jpeg" : "image/webp";
+          // JPG and PNG keep their format (PNG through the palette encoder); other inputs become WebP.
+          const type = fmt !== "keep" ? fmt : f.type === "image/jpeg" || f.type === "image/png" ? f.type : "image/webp";
           const probe = await fileBitmap(f);
           const mw = +maxW;
           const scale = mw && probe.width > mw ? mw / probe.width : 1;
           const size = { w: probe.width * scale, h: probe.height * scale, type };
           probe.close();
+          if (type === "image/png") {
+            const px = await pixels(f, size.w, size.h);
+            let out = await encodePng8(px.data, px.w, px.h, mode === "size" ? 256 : colorsFor(q));
+            if (mode === "size" && targetKb)
+              for (const n of [128, 64, 32, 16]) {
+                if (out.size <= targetKb * 1024) break;
+                const x = await encodePng8(px.data, px.w, px.h, n);
+                if (x.size < out.size) out = x;
+              }
+            const blob = out.size < f.size || scale !== 1 || f.type !== "image/png" ? out : f;
+            return { blob, name: fileName(f, "image/png", "-min"), dims: `${px.w}×${px.h}` };
+          }
           let r = await render(f, { ...size, quality: q / 100 });
           if (mode === "size" && targetKb) {
             // Binary search on quality for the largest file that fits the target; falls back to the smallest.

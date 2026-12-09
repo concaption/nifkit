@@ -1,12 +1,15 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import QRCode from "qrcode";
-import { Copy, Download, ImagePlus, X } from "@/components/icons";
+import { CheckCircle, Copy, Download, ImagePlus, TriangleAlert, X } from "@/components/icons";
+import { Input } from "@/components/ui/Input";
+import { Switch } from "@/components/ui/Switch";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { Textarea } from "@/components/ui/Textarea";
-import { ColorField, ErrorText, Panel, PresetCards, Presets, download, usePresets, type ToolProps } from "./kit";
+import { ColorField, ErrorText, Panel, PresetCards, Presets, Segmented, download, usePresets, type ToolProps } from "./kit";
+import { qrCanvas, qrSvg, type Dots, type Eyes } from "./_qr/render";
+import { decodeCanvas } from "./_utilities-2/qrdecode";
 
 type Ecc = "L" | "M" | "Q" | "H";
 
@@ -17,49 +20,6 @@ function lum(hex: string) {
 }
 
 const KEY = "nifkit:qr";
-
-function loadImg(src: string) {
-  return new Promise<HTMLImageElement>((res, rej) => {
-    const i = new Image();
-    i.onload = () => res(i);
-    i.onerror = rej;
-    i.src = src;
-  });
-}
-
-/** Draws the logo in the middle of the QR PNG on a padded square in the background colour (about 22% of the width). */
-async function withLogoPng(qr: string, logo: string, bg: string | null) {
-  const [q, l] = await Promise.all([loadImg(qr), loadImg(logo)]);
-  const cv = document.createElement("canvas");
-  cv.width = q.width;
-  cv.height = q.height;
-  const x = cv.getContext("2d")!;
-  x.drawImage(q, 0, 0);
-  const box = Math.round(q.width * 0.22);
-  const pad = Math.round(box * 0.12);
-  const o = Math.round((q.width - box) / 2);
-  x.fillStyle = bg ?? "#ffffff";
-  x.beginPath();
-  x.roundRect(o - pad, o - pad, box + pad * 2, box + pad * 2, pad);
-  x.fill();
-  const r = Math.min(box / l.width, box / l.height);
-  const w = l.width * r,
-    h = l.height * r;
-  x.drawImage(l, o + (box - w) / 2, o + (box - h) / 2, w, h);
-  return cv.toDataURL("image/png");
-}
-
-/** Same logo placement inside the SVG (viewBox is in modules). */
-function withLogoSvg(svg: string, logo: string, bg: string | null) {
-  const m = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg);
-  if (!m) return svg;
-  const W = +m[1];
-  const box = W * 0.22,
-    pad = box * 0.12,
-    o = (W - box) / 2;
-  const add = `<rect x="${o - pad}" y="${o - pad}" width="${box + pad * 2}" height="${box + pad * 2}" rx="${pad}" fill="${bg ?? "#ffffff"}"/><image href="${logo}" x="${o}" y="${o}" width="${box}" height="${box}" preserveAspectRatio="xMidYMid meet"/>`;
-  return svg.replace(/<\/svg>\s*$/, `${add}</svg>`);
-}
 
 /** Text that is clearly a bare domain, email or phone number, and the URI form scanners act on. */
 function suggestScheme(s: string): { kind: "https" | "mailto" | "tel"; value: string } | null {
@@ -82,6 +42,11 @@ export default function QrCodeGenerator({ t, c }: ToolProps) {
   const fileRef = useRef<HTMLInputElement>(null);
   const loaded = useRef(false);
   const [ecc, setEcc] = useState<Ecc>("M");
+  const [dots, setDots] = useState<Dots>("square");
+  const [eyes, setEyes] = useState<Eyes>("square");
+  const [framed, setFramed] = useState(false);
+  const [caption, setCaption] = useState("");
+  const [scan, setScan] = useState<"checking" | "ok" | "bad" | "">("");
   const [png, setPng] = useState("");
   const [svg, setSvg] = useState("");
   const [err, setErr] = useState("");
@@ -97,15 +62,19 @@ export default function QrCodeGenerator({ t, c }: ToolProps) {
       if (/^#[0-9a-f]{6}$/i.test(d.fg)) setFg(d.fg);
       if (d.bg === null || /^#[0-9a-f]{6}$/i.test(d.bg)) setBg(d.bg);
       if (["L", "M", "Q", "H"].includes(d.ecc)) setEcc(d.ecc);
+      if (["square", "rounded", "dots"].includes(d.dots)) setDots(d.dots);
+      if (["square", "rounded", "circle"].includes(d.eyes)) setEyes(d.eyes);
+      if (typeof d.framed === "boolean") setFramed(d.framed);
+      if (typeof d.caption === "string") setCaption(d.caption.slice(0, 40));
     } catch {}
     loaded.current = true;
   }, []);
   useEffect(() => {
     if (!loaded.current) return;
     try {
-      localStorage.setItem(KEY, JSON.stringify({ size, margin, fg, bg, ecc }));
+      localStorage.setItem(KEY, JSON.stringify({ size, margin, fg, bg, ecc, dots, eyes, framed, caption }));
     } catch {}
-  }, [size, margin, fg, bg, ecc]);
+  }, [size, margin, fg, bg, ecc, dots, eyes, framed, caption]);
   // After the saved-style effect, so a ?preset= link wins over the last visit's style.
   const presets = usePresets(
     [
@@ -126,36 +95,48 @@ export default function QrCodeGenerator({ t, c }: ToolProps) {
   // A logo covers modules, so it always uses the strongest error correction.
   const level: Ecc = logo ? "H" : ecc;
 
+  const label = framed ? caption.trim() || t.scanMe : "";
   useEffect(() => {
     if (!text) {
       setPng("");
       setSvg("");
       setErr("");
+      setScan("");
       return;
     }
     let live = true;
-    const o = { width: +size, margin, errorCorrectionLevel: level, color: { dark: fg, light: bg ?? "#ffffff00" } };
-    Promise.all([QRCode.toDataURL(text, o), QRCode.toString(text, { ...o, type: "svg" })])
-      .then(async ([p, s]) => {
-        if (logo) {
-          p = await withLogoPng(p, logo, bg);
-          s = withLogoSvg(s, logo, bg);
-        }
-        if (!live) return;
-        setPng(p);
-        setSvg(s);
-        setErr("");
-      })
-      .catch(() => {
+    const id = setTimeout(async () => {
+      let sv: string;
+      try {
+        sv = qrSvg(text, { ecc: level, margin, fg, bg, dots, eyes, logo: logo || undefined, caption: label || undefined });
+      } catch {
         if (!live) return;
         setPng("");
         setSvg("");
+        setScan("");
         setErr(t.tooLong);
-      });
+        return;
+      }
+      try {
+        const cv = await qrCanvas(sv, +size);
+        if (!live) return;
+        setSvg(sv);
+        setPng(cv.toDataURL("image/png"));
+        setErr("");
+        // Read the finished image back with the scanner's decoder, so a style that breaks scanning shows at once.
+        setScan("checking");
+        const small = await qrCanvas(sv, 600);
+        const hits = await decodeCanvas(small, true).catch(() => []);
+        if (live) setScan(hits.some((h) => h.text === text) ? "ok" : "bad");
+      } catch {
+        if (live) setErr(t.tooLong);
+      }
+    }, 120);
     return () => {
       live = false;
+      clearTimeout(id);
     };
-  }, [text, size, margin, fg, bg, level, logo, t.tooLong]);
+  }, [text, size, margin, fg, bg, level, logo, dots, eyes, label, t.tooLong]);
 
   const [l1, l2] = [lum(fg), lum(bg ?? "#ffffff")];
   const fix = suggestScheme(text);
@@ -208,9 +189,16 @@ export default function QrCodeGenerator({ t, c }: ToolProps) {
       </Panel>
       <Panel className="flex flex-col items-center gap-3 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1">
         {png ? (
-          <img src={png} alt={t.previewAlt} className="aspect-square w-full max-w-72 rounded-lg border border-border bg-[repeating-conic-gradient(#e4e4e7_0_25%,#fff_0_50%)] bg-[length:16px_16px]" />
+          <img src={png} alt={t.previewAlt} className="w-full max-w-72 rounded-lg border border-border" style={{ background: "repeating-conic-gradient(#e4e4e7 0 25%, #fff 0 50%) 0 0 / 16px 16px" }} />
         ) : (
           <div className="aspect-square w-full max-w-72 rounded-lg bg-surface-section" />
+        )}
+        {scan && (
+          <p aria-live="polite" className={`flex items-center gap-1.5 text-xs ${scan === "ok" ? "text-semantic-success" : scan === "bad" ? "text-semantic-warning" : "text-text-tertiary"}`}>
+            {scan === "ok" && <CheckCircle size={14} aria-hidden="true" />}
+            {scan === "bad" && <TriangleAlert size={14} aria-hidden="true" />}
+            {scan === "ok" ? t.scanOk : scan === "bad" ? t.scanBad : t.scanChecking}
+          </p>
         )}
         <div className="grid w-full grid-cols-2 gap-2">
           <Button type="button" className="gap-1.5" disabled={!png} onClick={() => pngBlob().then((b) => download(b, "qr-code.png"))}>
@@ -249,6 +237,24 @@ export default function QrCodeGenerator({ t, c }: ToolProps) {
           />
         </div>
         <Slider label={t.margin} min={0} max={10} step={1} value={margin} onChange={setMargin} showValue thumbLabel={t.margin} />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="space-y-1.5">
+            <span className="label">{t.dotStyle}</span>
+            <Segmented label={t.dotStyle} value={dots} onChange={setDots} options={[{ value: "square", label: t.shapeSquare }, { value: "rounded", label: t.shapeRounded }, { value: "dots", label: t.shapeDots }]} />
+          </div>
+          <div className="space-y-1.5">
+            <span className="label">{t.cornerStyle}</span>
+            <Segmented label={t.cornerStyle} value={eyes} onChange={setEyes} options={[{ value: "square", label: t.shapeSquare }, { value: "rounded", label: t.shapeRounded }, { value: "circle", label: t.shapeCircle }]} />
+          </div>
+        </div>
+        <div className="space-y-2">
+          <Switch checked={framed} onChange={setFramed} label={t.frame} />
+          {framed && (
+            <div className="max-w-xs">
+              <Input label={t.frameText} value={caption} placeholder={t.scanMe} maxLength={40} dir="auto" onChange={(e) => setCaption(e.target.value)} />
+            </div>
+          )}
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <ColorField label={t.foreground} value={fg} onChange={setFg} />
           <ColorField label={t.background} value={bg} onChange={setBg} allowNone noneLabel={t.transparent} />

@@ -1781,7 +1781,8 @@
     "omErrTooLong": "النص طويل جدًا لهذا النموذج. اختصره، أو استخدم Gemini بمفتاحك للنصوص الطويلة.",
     "omErrOther": "تعذّر تشغيل النموذج: {msg}",
     "omAbout": "{name}، مفتوح المصدر (رخصة {licence})، من Hugging Face.",
-    "omEngineShort": "مجاني، يعمل في هذا المتصفح، بلا مفتاح"
+    "omEngineShort": "مجاني، يعمل في هذا المتصفح، بلا مفتاح",
+    "continueWith": "المتابعة باستخدام"
   },
   "categories": {
     "pdf": {

@@ -1781,7 +1781,8 @@
     "omErrTooLong": "テキストがこのモデルには長すぎます。短くするか、長い入力にはキーを設定してGeminiをご利用ください。",
     "omErrOther": "モデルを実行できませんでした: {msg}",
     "omAbout": "{name}、オープンソース({licence}ライセンス)、Hugging Face提供。",
-    "omEngineShort": "無料、このブラウザ上で動作、キー不要"
+    "omEngineShort": "無料、このブラウザ上で動作、キー不要",
+    "continueWith": "続けて使う"
   },
   "categories": {
     "pdf": {

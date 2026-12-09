@@ -59,8 +59,27 @@
       "fontFromPdf": "Aus dem PDF ({font})",
       "fontDefault": "Word-Standard",
       "privacy": "Deine Datei verlässt dieses Gerät nie. Die Einstellungen werden hier gespeichert.",
-      "remembered": "Einstellungen werden in diesem Browser gespeichert."
-    }
+      "remembered": "Einstellungen werden in diesem Browser gespeichert.",
+      "viewWord": "Word",
+      "viewPdf": "Original-PDF",
+      "originalNote": "Die ausgewählten PDF-Seiten zum Abgleichen",
+      "choosePages": "Seiten auswählen",
+      "pageN": "Seite {n}",
+      "selectAll": "Alle auswählen",
+      "selectNone": "Keine auswählen",
+      "odd": "Ungerade",
+      "even": "Gerade",
+      "selectedCount": "{n} von {total} ausgewählt",
+      "cancel": "Abbrechen",
+      "done": "Fertig",
+      "close": "Schließen"
+    },
+    "howto": [
+      "Ziehen Sie eine PDF hierher oder wählen Sie eine von Ihrem Gerät aus. Text, Überschriften, Listen und Tabellen werden sofort eingelesen.",
+      "Prüfen Sie die Word-Vorschau. Wechseln Sie zu „Original-PDF“, um sie mit den Originalseiten zu vergleichen.",
+      "Passen Sie die Einstellungen an: bearbeitbarer Text oder exakte Darstellung, Seiten, Überschriften, Tabellen, Seitengröße und Schriftart.",
+      "Laden Sie die .docx-Datei herunter und öffnen Sie sie in Word, Google Docs, LibreOffice oder Pages."
+    ]
   },
   "pdf-to-excel": {
     "name": "PDF in Excel",
@@ -185,8 +204,15 @@
       "gray": "Schwarzweiß",
       "grayHint": "Macht gescannte Dokumente kleiner und sauberer",
       "split": "Ein PDF pro Seite",
-      "splitHint": "ZIP-Datei mit einem eigenen PDF für jede Seite herunterladen"
-    }
+      "splitHint": "ZIP-Datei mit einem eigenen PDF für jede Seite herunterladen",
+      "addPhotos": "Fotos hinzufügen"
+    },
+    "howto": [
+      "Ziehen Sie Fotos oder Scans hierher, wählen Sie sie auf Ihrem Gerät aus oder machen Sie mit dem Smartphone ein Foto.",
+      "Ordnen Sie die Miniaturansichten per Drag-and-drop, drehen Sie seitlich liegende Bilder und fügen Sie über die Karte „Fotos hinzufügen“ weitere hinzu.",
+      "Wählen Sie in den Einstellungen Seitengröße, Ränder, Fotos pro Seite und Dateiqualität. Die Vorschau wird laufend aktualisiert.",
+      "Geben Sie der Datei einen Namen, klicken Sie auf „PDF erstellen“ und laden Sie sie herunter."
+    ]
   },
   "compress-pdf-to-size": {
     "name": "PDF auf Zielgröße komprimieren",

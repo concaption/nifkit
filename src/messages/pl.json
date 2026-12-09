@@ -1780,7 +1780,8 @@
     "omErrTooLong": "Tekst jest za długi dla tego modelu. Skróć go lub użyj Gemini z własnym kluczem do długich tekstów.",
     "omErrOther": "Nie udało się uruchomić modelu: {msg}",
     "omAbout": "{name}, open source (licencja {licence}), z Hugging Face.",
-    "omEngineShort": "Bezpłatny, działa w tej przeglądarce, bez klucza"
+    "omEngineShort": "Bezpłatny, działa w tej przeglądarce, bez klucza",
+    "continueWith": "Kontynuuj przez"
   },
   "categories": {
     "pdf": {

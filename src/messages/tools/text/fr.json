@@ -121,13 +121,39 @@
       "pEssay": "Dissertation, 500 mots",
       "pEssayHint": "Une longueur courante pour une dissertation ou un devoir.",
       "pTalk": "Discours de 5 minutes",
-      "pTalkHint": "Environ 650 mots à un rythme de parole détendu."
+      "pTalkHint": "Environ 650 mots à un rythme de parole détendu.",
+      "limits": "Limites de caractères",
+      "overBy": "{n} en trop",
+      "limX": "Publication X (Twitter)",
+      "limMeta": "Méta-description",
+      "limTitle": "Titre Google",
+      "limSms": "SMS",
+      "limYoutube": "Titre YouTube",
+      "limInstagram": "Légende Instagram",
+      "limLinkedin": "Publication LinkedIn",
+      "readability": "Lisibilité",
+      "gradeLevel": "Niveau scolaire {n}",
+      "rVeryEasy": "Très facile",
+      "rEasy": "Facile",
+      "rPlain": "Langage clair",
+      "rFairlyHard": "Assez difficile",
+      "rHard": "Difficile",
+      "rVeryHard": "Très difficile",
+      "uniqueWords": "Mots uniques",
+      "avgWordLength": "Longueur moyenne des mots",
+      "longestSentence": "Phrase la plus longue",
+      "nWords": "{n} mots",
+      "readabilityNote": "Indice de lisibilité de Flesch pour un texte en anglais : entre 60 et 70, le langage est clair ; plus le score est élevé, plus le texte est facile.",
+      "phraseLength": "Longueur de l'expression",
+      "oneWord": "1 mot",
+      "twoWords": "2 mots",
+      "threeWords": "3 mots"
     },
     "howto": [
       "Saisissez ou collez votre texte dans la zone, ou ouvrez un fichier texte.",
-      "Consultez en direct le nombre de mots, de caractères, de phrases, de paragraphes, ainsi que le temps de lecture et de parole pendant la saisie.",
-      "Sélectionnez une partie du texte pour ne compter que cette partie, ou définissez un objectif de mots pour voir combien il vous en reste.",
-      "Consultez la liste des mots les plus fréquents pour repérer les répétitions. Votre texte reste dans ce navigateur : il n'est pas perdu si vous rechargez la page."
+      "Consultez le nombre de mots, de caractères, de phrases, de paragraphes ainsi que le temps de lecture et de parole au fil de votre saisie.",
+      "Sélectionnez une partie du texte pour ne compter que cette partie, ou définissez un objectif de mots pour voir combien il en reste.",
+      "Vérifiez le score de lisibilité, les limites de caractères pour les publications et les titres, ainsi que les mots les plus répétés ou les expressions de 2 et 3 mots. Votre texte reste dans ce navigateur : un rechargement de la page ne le fait donc pas disparaître."
     ]
   },
   "character-counter": {

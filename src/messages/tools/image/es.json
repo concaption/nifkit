@@ -5,7 +5,6 @@
     "t": {
       "quality": "Calidad",
       "format": "Formato de salida",
-      "keep": "Mantener original",
       "maxWidth": "Ancho máximo",
       "original": "Original",
       "pasteHint": "o haz clic para elegir, o pega con Ctrl+V",
@@ -24,8 +23,16 @@
       "pUpload": "Límite de subida",
       "pUploadHint": "JPG pequeño de hasta 1024 px para formularios que limitan el tamaño del archivo.",
       "compressBy": "Comprimir a",
-      "targetSize": "Tamaño objetivo"
-    }
+      "targetSize": "Tamaño objetivo",
+      "keep": "Mantener formato",
+      "png8": "PNG (256 colores)"
+    },
+    "howto": [
+      "Suelta imágenes o pégalas con Ctrl+V. Funciona con JPG, PNG, WebP y más, varias a la vez.",
+      "Elige un caso de uso, o define una calidad o un tamaño objetivo, como 200 KB. Cada archivo se comprime al instante.",
+      "Arrastra el control deslizante de antes/después para comprobar la calidad. Los PNG siguen siendo PNG con una paleta inteligente de 256 colores, como hacen la mayoría de los compresores de PNG.",
+      "Descarga cada imagen, o todas en un ZIP. Las imágenes nunca salen de tu dispositivo."
+    ]
   },
   "image-converter": {
     "name": "Convertidor de imágenes",

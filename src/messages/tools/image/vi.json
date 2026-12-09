@@ -5,7 +5,6 @@
     "t": {
       "quality": "Chất lượng",
       "format": "Định dạng đầu ra",
-      "keep": "Giữ nguyên",
       "maxWidth": "Chiều rộng tối đa",
       "original": "Gốc",
       "pasteHint": "hoặc nhấp để chọn, hoặc dán bằng Ctrl+V",
@@ -24,8 +23,16 @@
       "pUpload": "Giới hạn tải lên",
       "pUploadHint": "JPG nhỏ tối đa 1024 px cho các biểu mẫu giới hạn dung lượng tệp.",
       "compressBy": "Nén theo",
-      "targetSize": "Dung lượng mục tiêu"
-    }
+      "targetSize": "Dung lượng mục tiêu",
+      "keep": "Giữ nguyên định dạng",
+      "png8": "PNG (256 màu)"
+    },
+    "howto": [
+      "Thả ảnh vào hoặc dán bằng Ctrl+V. Hỗ trợ JPG, PNG, WebP và nhiều định dạng khác, có thể xử lý nhiều ảnh cùng lúc.",
+      "Chọn một mục đích sử dụng, hoặc đặt chất lượng hay dung lượng mục tiêu như 200 KB. Mỗi tệp sẽ được nén ngay lập tức.",
+      "Kéo thanh trượt trước/sau để kiểm tra chất lượng. Ảnh PNG vẫn giữ định dạng PNG với bảng màu 256 màu thông minh, giống như cách hầu hết công cụ nén PNG hoạt động.",
+      "Tải từng ảnh xuống, hoặc tải tất cả dưới dạng ZIP. Ảnh không bao giờ rời khỏi thiết bị của bạn."
+    ]
   },
   "image-converter": {
     "name": "Chuyển đổi ảnh",

@@ -2,7 +2,7 @@
 // Shared building blocks for every tool. Built on FoxReach's components (src/components/ui)
 // and icons (@/components/icons). Prefer these over hand-rolled markup so all tools match.
 import { currentTool, track } from "@/lib/analytics";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { AlertCircle, Check as CheckIcon, ChevronDown, Copy, Download, File as FileIcon, Sparkles, Upload, Wand2 } from "@/components/icons";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -918,7 +918,9 @@ export function MoreOptions({ c, children, defaultOpen = false, className, more,
  * The finished file of a file tool: name, before -> after size (with the % saved when smaller) and a primary
  * download button. Put it where the result appears; it reserves no space until there is a blob.
  */
-export function FileResult({ c, blob, filename, before, extra, className }: { c: Common; blob: Blob | null | undefined; filename: string; before?: number; extra?: ReactNode; className?: string }) {
+const ContinueWith = lazy(() => import("./kit-continue"));
+
+export function FileResult({ c, blob, filename, before, extra, className, next = true }: { c: Common; blob: Blob | null | undefined; filename: string; before?: number; extra?: ReactNode; className?: string; next?: boolean }) {
   if (!blob) return null;
   const after = blob.size;
   const saved = before && after < before ? Math.round((1 - after / before) * 100) : 0;
@@ -946,6 +948,11 @@ export function FileResult({ c, blob, filename, before, extra, className }: { c:
       </div>
       {extra}
       <DownloadButton data={blob} filename={filename} c={c} variant="primary" size="md" />
+      {next && c.continueWith && (
+        <Suspense fallback={null}>
+          <ContinueWith blob={blob} filename={filename} label={c.continueWith} />
+        </Suspense>
+      )}
     </div>
   );
 }

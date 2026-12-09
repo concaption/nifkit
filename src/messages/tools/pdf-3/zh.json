@@ -59,8 +59,27 @@
       "fontFromPdf": "来自 PDF（{font}）",
       "fontDefault": "Word 默认",
       "privacy": "你的文件不会离开此设备。设置会保存在这里。",
-      "remembered": "设置会保存在此浏览器中。"
-    }
+      "remembered": "设置会保存在此浏览器中。",
+      "viewWord": "Word",
+      "viewPdf": "原始 PDF",
+      "originalNote": "您所选的 PDF 页面，可用于对照检查",
+      "choosePages": "选择页面",
+      "pageN": "第 {n} 页",
+      "selectAll": "全选",
+      "selectNone": "全不选",
+      "odd": "奇数页",
+      "even": "偶数页",
+      "selectedCount": "已选 {n} / {total}",
+      "cancel": "取消",
+      "done": "完成",
+      "close": "关闭"
+    },
+    "howto": [
+      "拖入 PDF 或从设备中选择一个文件，文字、标题、列表和表格会立即被识别。",
+      "查看 Word 预览。切换到“原始 PDF”，可与源页面进行对比。",
+      "调整设置：可编辑文字或精确还原版式、页面范围、标题、表格、页面大小和字体。",
+      "下载 .docx 文件，用 Word、Google Docs、LibreOffice 或 Pages 打开。"
+    ]
   },
   "pdf-to-excel": {
     "name": "PDF 转 Excel",
@@ -185,8 +204,15 @@
       "gray": "黑白",
       "grayHint": "让扫描文档更小更清晰",
       "split": "每页一个 PDF",
-      "splitHint": "下载 zip，每页一个单独的 PDF"
-    }
+      "splitHint": "下载 zip，每页一个单独的 PDF",
+      "addPhotos": "添加照片"
+    },
+    "howto": [
+      "拖放照片或扫描件，从设备中选择，或用手机拍照。",
+      "拖动缩略图调整顺序，旋转方向不对的图片，并通过“添加照片”卡片继续添加更多。",
+      "在“设置”中选择页面大小、页边距、每页照片数和文件质量。预览会实时更新。",
+      "为文件命名，点击“创建 PDF”并下载。"
+    ]
   },
   "compress-pdf-to-size": {
     "name": "PDF 压缩到指定大小",

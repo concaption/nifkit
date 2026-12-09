@@ -591,10 +591,10 @@
     "name": "Remove Background",
     "desc": "Make a background transparent: instantly for plain backgrounds, or with an on-device AI model for any photo.",
     "howto": [
-      "Drop an image into the box, or press Try a sample image.",
-      "For a plain or white background, keep Plain colour and click the background to pick the colour to remove, then adjust the tolerance.",
-      "For a photo with a busy background, choose AI (any photo). The model downloads once, shows its size first, and runs on your device.",
-      "Optionally fill the background with a new colour, then download a transparent PNG or copy the result."
+      "Drop a photo, paste it, or try the sample. AI mode finds the subject; the model downloads once and then works offline.",
+      "Wait a moment while the background is removed on your device. Your photo is never uploaded.",
+      "Keep it transparent or click a background colour. For logos and product shots on a plain backdrop, Plain colour mode is instant.",
+      "Download a PNG with transparency, or copy the image."
     ],
     "t": {
       "format": "Format",
@@ -612,7 +612,7 @@
       "everywhere": "Everywhere",
       "cleanEdges": "Clean colour fringes",
       "newBackground": "Replace with a colour",
-      "backgroundColor": "New background",
+      "backgroundColor": "Background",
       "pickHint": "Click the background to pick its colour. Click a leftover patch (like the hole in a handle) to remove that area too.",
       "sample": "Try a sample image",
       "compare": "Hold to compare",
@@ -629,9 +629,11 @@
       "aiNoteCpu": "Uses BiRefNet-lite (MIT licence) on your processor, as this browser has no suitable WebGPU. The model downloads once, about {mb} MB, then stays in your browser's cache. A photo can take 20 to 60 seconds. Your photo is never uploaded.",
       "aiDownloading": "Downloading the model (about {mb} MB)… {p}%",
       "aiWorking": "Finding the subject…",
-      "aiDone": "Done. Download a transparent PNG, or switch on a new background colour.",
+      "aiDone": "Done. Download a transparent PNG, or pick a background colour below.",
       "aiFailed": "The AI model could not run in this browser (it may be out of memory). Try a smaller image, or use Plain colour.",
-      "aiTryCpu": "Try on the processor instead ({mb} MB)"
+      "aiTryCpu": "Try on the processor instead ({mb} MB)",
+      "transparent": "Transparent",
+      "customColour": "Any colour"
     }
   },
   "remove-white-background": {

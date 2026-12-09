@@ -121,13 +121,39 @@
       "pEssay": "Esej, 500 słów",
       "pEssayHint": "Typowa długość eseju lub pracy domowej.",
       "pTalk": "Wystąpienie na 5 minut",
-      "pTalkHint": "Około 650 słów w spokojnym tempie mówienia."
+      "pTalkHint": "Około 650 słów w spokojnym tempie mówienia.",
+      "limits": "Limity znaków",
+      "overBy": "o {n} za dużo",
+      "limX": "Post na X (Twitter)",
+      "limMeta": "Opis meta",
+      "limTitle": "Tytuł w Google",
+      "limSms": "SMS",
+      "limYoutube": "Tytuł na YouTube",
+      "limInstagram": "Opis na Instagramie",
+      "limLinkedin": "Post na LinkedIn",
+      "readability": "Czytelność",
+      "gradeLevel": "Poziom klasy {n}",
+      "rVeryEasy": "Bardzo łatwy",
+      "rEasy": "Łatwy",
+      "rPlain": "Prosty język",
+      "rFairlyHard": "Raczej trudny",
+      "rHard": "Trudny",
+      "rVeryHard": "Bardzo trudny",
+      "uniqueWords": "Unikalne słowa",
+      "avgWordLength": "Śr. długość słowa",
+      "longestSentence": "Najdłuższe zdanie",
+      "nWords": "{n} słów",
+      "readabilityNote": "Wskaźnik czytelności Flescha dla tekstu angielskiego: 60–70 oznacza prosty język, wyższy wynik to łatwiejszy tekst.",
+      "phraseLength": "Długość frazy",
+      "oneWord": "1 słowo",
+      "twoWords": "2 słowa",
+      "threeWords": "3 słowa"
     },
     "howto": [
       "Wpisz lub wklej tekst w polu albo otwórz plik tekstowy.",
       "Podczas pisania sprawdzaj liczbę słów, znaków, zdań, akapitów oraz czas czytania i mówienia.",
-      "Zaznacz fragment tekstu, aby policzyć tylko go, albo ustaw cel słów, by zobaczyć, ile jeszcze zostało.",
-      "Sprawdź listę najczęstszych słów, aby znaleźć powtórzenia. Tekst zostaje w tej przeglądarce, więc odświeżenie strony go nie usunie."
+      "Zaznacz fragment tekstu, aby policzyć tylko go, albo ustaw cel słów, aby zobaczyć, ile jeszcze zostało.",
+      "Sprawdź wskaźnik czytelności, limity znaków dla postów i tytułów oraz najczęściej powtarzane słowa lub frazy 2- i 3-wyrazowe. Tekst zostaje w tej przeglądarce, więc odświeżenie strony go nie usunie."
     ]
   },
   "character-counter": {

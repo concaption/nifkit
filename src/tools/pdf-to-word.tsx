@@ -2,14 +2,18 @@
 // PDF to Word: rebuilds the PDF as an editable .docx (headings, paragraphs, lists, tables) with a live
 // Word-style preview and a settings sidebar. Scanned pages go in as pictures.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Info } from "@/components/icons";
+import { Info, Layers } from "@/components/icons";
+import Modal from "@/components/Modal";
+import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { ErrorText, FileResult, Segmented, Stat, Stats, baseName, fmt, type ToolProps } from "./kit";
 import { PdfPicker, pickerText, usePdfFile } from "./_pdf-2/file";
 import { extractText, type PageText } from "./_pdf-2/text";
 import { HtmlPreview, Progress } from "./_pdf-2/ui";
-import { canvasBlob, openPdfjs, parseRanges, renderPage, type PdfjsDoc } from "./_pdf/core";
+import { canvasBlob, formatRanges, openPdfjs, parseRanges, renderPage, tryRanges, type PdfjsDoc } from "./_pdf/core";
+import { PagePicker } from "./_pdf/PagePicker";
+import { usePdfjs, useThumbs } from "./_pdf/pages";
 import { DEFAULT_LAYOUT, layout, type LayoutOpts } from "./_pdf-3/layout";
 import { buildDocx } from "./_pdf-3/docx";
 import { previewHtml } from "./_pdf-3/preview";
@@ -30,6 +34,8 @@ export default function PdfToWord({ t, c }: ToolProps) {
   const [s, set, reset, changed] = useStoredSettings("pdf-to-word", DEFAULTS);
   const [blob, setBlob] = useState<Blob | null>(null);
   const [building, setBuilding] = useState(false);
+  const [view, setView] = useState<"word" | "pdf">("word");
+  const [picking, setPicking] = useState(false);
   const [images, setImages] = useState<Map<number, { png: Uint8Array; url: string }>>(new Map());
   const docRef = useRef<PdfjsDoc | null>(null);
 
@@ -170,9 +176,19 @@ export default function PdfToWord({ t, c }: ToolProps) {
         <section aria-label={t.preview} className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-sm font-semibold text-text-primary">{t.preview}</h2>
-            <span className="text-xs text-text-tertiary">{t.previewNote}</span>
+            <span className="me-auto hidden text-xs text-text-tertiary sm:inline">{view === "word" ? t.previewNote : t.originalNote}</span>
+            <Segmented
+              label={t.preview}
+              size="sm"
+              value={view}
+              onChange={setView}
+              options={[
+                { value: "word", label: t.viewWord },
+                { value: "pdf", label: t.viewPdf },
+              ]}
+            />
           </div>
-          <HtmlPreview html={html} title={t.preview} className="h-[30rem] sm:h-[44rem]" />
+          {view === "word" ? <HtmlPreview html={html} title={t.preview} className="h-[30rem] sm:h-[44rem]" /> : <Original bytes={pdf.bytes} pages={picked.map((p) => p.n)} t={t} />}
         </section>
       </div>
 
@@ -192,6 +208,12 @@ export default function PdfToWord({ t, c }: ToolProps) {
 
         <Group title={t.pagesLabel}>
           <Input label={t.pageRange} placeholder={fmt(t.allPages, { n: text.length })} value={range} onChange={(e) => setRange(e.target.value)} error={rangeErr || undefined} dir="ltr" inputMode="numeric" />
+          {text.length > 1 && (
+            <Button variant="secondary" size="sm" className="gap-1.5 self-start" onClick={() => setPicking(true)}>
+              <Layers size={14} aria-hidden="true" />
+              {t.choosePages}
+            </Button>
+          )}
         </Group>
 
         {s.mode === "edit" && (
@@ -228,7 +250,72 @@ export default function PdfToWord({ t, c }: ToolProps) {
           )}
         </Group>
       </SettingsPanel>
+      {picking && pdf.bytes && (
+        <PickPages
+          bytes={pdf.bytes}
+          total={text.length}
+          range={range}
+          t={t}
+          onClose={() => setPicking(false)}
+          onSave={(r) => setRange(r)}
+        />
+      )}
     </div>
+  );
+}
+
+/** The PDF's own pages, rendered, so the Word preview can be checked against the original. */
+function Original({ bytes, pages, t }: { bytes: Uint8Array | null; pages: number[]; t: Record<string, string> }) {
+  const { doc } = usePdfjs(bytes);
+  const thumbs = useThumbs(doc, 760);
+  return (
+    <div className="h-[30rem] space-y-4 overflow-auto rounded-xl border border-border bg-surface-section p-4 sm:h-[44rem]">
+      {pages.map((n) => (
+        <figure key={n} className="mx-auto max-w-[760px] space-y-1">
+          {thumbs[n - 1] ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={thumbs[n - 1]} alt={fmt(t.pageN, { n })} className="w-full bg-white shadow-xs" />
+          ) : (
+            <span className="block aspect-[3/4] w-full animate-pulse rounded-sm bg-surface-elevated" />
+          )}
+          <figcaption className="text-center text-xs tabular-nums text-text-tertiary">{fmt(t.pageN, { n })}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+function PickPages({ bytes, total, range, t, onClose, onSave }: { bytes: Uint8Array; total: number; range: string; t: Record<string, string>; onClose: () => void; onSave: (r: string) => void }) {
+  const { doc } = usePdfjs(bytes);
+  const thumbs = useThumbs(doc, 140);
+  const [sel, setSel] = useState(() => new Set(tryRanges(range, total) ?? []));
+  return (
+    <Modal
+      open
+      wide
+      onClose={onClose}
+      title={t.choosePages}
+      closeLabel={t.close}
+      footer={
+        <>
+          <span className="me-auto text-sm tabular-nums text-text-secondary">{fmt(t.selectedCount, { n: sel.size, total })}</span>
+          <Button variant="ghost" onClick={onClose}>
+            {t.cancel}
+          </Button>
+          <Button
+            disabled={!sel.size}
+            onClick={() => {
+              onSave(sel.size === total ? "" : formatRanges([...sel]));
+              onClose();
+            }}
+          >
+            {t.done}
+          </Button>
+        </>
+      }
+    >
+      <PagePicker total={total} thumbs={thumbs} selected={sel} onChange={setSel} t={{ ...t, page: t.pageN, pagesLabel: t.pageRange }} label={t.pageRange} />
+    </Modal>
   );
 }
 

@@ -40,13 +40,25 @@
       "pPrint": "Tờ rơi hoặc áp phích",
       "pPrintHint": "2048 px với vùng trống rộng hơn để quét được từ xa.",
       "pOutdoor": "Biển hiệu và nhãn dán",
-      "pOutdoorHint": "2048 px với mức sửa lỗi cao nhất, vẫn quét được khi bị trầy xước."
+      "pOutdoorHint": "2048 px với mức sửa lỗi cao nhất, vẫn quét được khi bị trầy xước.",
+      "dotStyle": "Chấm",
+      "cornerStyle": "Góc",
+      "shapeSquare": "Vuông",
+      "shapeRounded": "Bo tròn",
+      "shapeDots": "Chấm",
+      "shapeCircle": "Tròn",
+      "frame": "Thêm khung có chữ",
+      "frameText": "Chữ trên khung",
+      "scanMe": "QUÉT MÃ",
+      "scanOk": "Quét được bình thường",
+      "scanBad": "Có thể không quét ổn định. Hãy thử chấm vuông, tăng độ tương phản, lề lớn hơn hoặc mức sửa lỗi cao hơn.",
+      "scanChecking": "Đang kiểm tra khả năng quét..."
     },
     "howto": [
-      "Nhập hoặc dán một liên kết hay bất kỳ văn bản nào. Với Wi-Fi, danh thiếp hoặc sự kiện, hãy chọn loại mã tương ứng.",
-      "Đặt kích thước, màu sắc, vùng trống và mức sửa lỗi. Bạn có thể thêm logo vào giữa mã.",
-      "Xem bản xem trước trực tiếp. Nếu màu có độ tương phản quá thấp để quét, sẽ có cảnh báo hiện ra.",
-      "Tải mã về dạng PNG hoặc SVG, hoặc sao chép hình ảnh."
+      "Nhập hoặc dán liên kết, văn bản, email hoặc số điện thoại. Liên kết và số trần sẽ có nút sửa nhanh bằng một cú nhấp để điện thoại mở được.",
+      "Tạo kiểu cho mã: hình dạng chấm và góc, màu sắc, logo ở giữa, cùng khung tùy chọn có chữ SCAN ME.",
+      "Xem phần kiểm tra bên dưới bản xem trước: công cụ sẽ đọc lại mã đã hoàn thiện và cho bạn biết mã có quét được không.",
+      "Tải xuống PNG hoặc SVG, hoặc sao chép hình ảnh. Các lựa chọn của bạn sẽ được ghi nhớ cho lần sau."
     ]
   },
   "unit-converter": {

@@ -5,7 +5,7 @@
     "t": {
       "quality": "Quality",
       "format": "Output format",
-      "keep": "Keep original",
+      "keep": "Keep format",
       "maxWidth": "Max width",
       "original": "Original",
       "pasteHint": "or click to choose, or paste with Ctrl+V",
@@ -24,8 +24,15 @@
       "pUpload": "Upload limit",
       "pUploadHint": "Small JPG up to 1024 px for forms that cap file size.",
       "compressBy": "Compress to",
-      "targetSize": "Target size"
-    }
+      "targetSize": "Target size",
+      "png8": "PNG (256 colours)"
+    },
+    "howto": [
+      "Drop images or paste them with Ctrl+V. JPG, PNG, WebP and more work, many at once.",
+      "Pick a use case, or set a quality or a target size such as 200 KB. Every file is compressed right away.",
+      "Drag the before/after slider to check the quality. PNGs stay PNG with a smart 256-colour palette, the way most PNG shrinkers work.",
+      "Download each image, or all of them as a ZIP. The images never leave your device."
+    ]
   },
   "image-converter": {
     "name": "Image Converter",

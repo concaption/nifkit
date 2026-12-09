@@ -3,10 +3,10 @@
     "name": "QR Code Generator",
     "desc": "Make QR codes for links and text, set colors and error correction, and download PNG or SVG.",
     "howto": [
-      "Type or paste a link or any text. For Wi-Fi, a contact card or an event, pick that kind of code instead.",
-      "Set the size, colours, quiet zone and error correction. Add a logo in the middle if you like.",
-      "Check the live preview. A warning shows if the colours are too low in contrast to scan.",
-      "Download the code as PNG or SVG, or copy the image."
+      "Type or paste a link, text, email or phone number. Bare links and numbers get a one-click fix so phones open them.",
+      "Style it: dot and corner shapes, colours, a logo in the middle, and an optional frame with SCAN ME text.",
+      "Watch the check under the preview: it reads the finished code back and tells you if it scans.",
+      "Download a PNG or SVG, or copy the image. Your choices are remembered for next time."
     ],
     "t": {
       "content": "Link or text",
@@ -46,7 +46,19 @@
       "pPrint": "Flyer or poster",
       "pPrintHint": "2048 px with a wider quiet zone so it scans from a distance.",
       "pOutdoor": "Signs and stickers",
-      "pOutdoorHint": "2048 px with the strongest error correction, still scans when scuffed."
+      "pOutdoorHint": "2048 px with the strongest error correction, still scans when scuffed.",
+      "dotStyle": "Dots",
+      "cornerStyle": "Corners",
+      "shapeSquare": "Square",
+      "shapeRounded": "Rounded",
+      "shapeDots": "Dots",
+      "shapeCircle": "Circle",
+      "frame": "Add a frame with text",
+      "frameText": "Frame text",
+      "scanMe": "SCAN ME",
+      "scanOk": "Scans correctly",
+      "scanBad": "May not scan reliably. Try square dots, more contrast, a larger margin or higher error correction.",
+      "scanChecking": "Checking that it scans..."
     }
   },
   "unit-converter": {

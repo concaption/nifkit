@@ -121,13 +121,39 @@
       "pEssay": "Bài luận 500 từ",
       "pEssayHint": "Độ dài thường gặp của một bài luận hoặc bài tập.",
       "pTalk": "Bài nói 5 phút",
-      "pTalkHint": "Khoảng 650 từ với tốc độ nói thong thả."
+      "pTalkHint": "Khoảng 650 từ với tốc độ nói thong thả.",
+      "limits": "Giới hạn ký tự",
+      "overBy": "Vượt {n}",
+      "limX": "Bài đăng X (Twitter)",
+      "limMeta": "Mô tả meta",
+      "limTitle": "Tiêu đề Google",
+      "limSms": "SMS",
+      "limYoutube": "Tiêu đề YouTube",
+      "limInstagram": "Chú thích Instagram",
+      "limLinkedin": "Bài đăng LinkedIn",
+      "readability": "Độ dễ đọc",
+      "gradeLevel": "Trình độ lớp {n}",
+      "rVeryEasy": "Rất dễ",
+      "rEasy": "Dễ",
+      "rPlain": "Tiếng Anh đơn giản",
+      "rFairlyHard": "Khá khó",
+      "rHard": "Khó",
+      "rVeryHard": "Rất khó",
+      "uniqueWords": "Từ duy nhất",
+      "avgWordLength": "Độ dài từ trung bình",
+      "longestSentence": "Câu dài nhất",
+      "nWords": "{n} từ",
+      "readabilityNote": "Chỉ số Flesch reading ease cho văn bản tiếng Anh: 60 đến 70 là tiếng Anh đơn giản, càng cao càng dễ đọc.",
+      "phraseLength": "Độ dài cụm từ",
+      "oneWord": "1 từ",
+      "twoWords": "2 từ",
+      "threeWords": "3 từ"
     },
     "howto": [
       "Nhập hoặc dán văn bản vào ô, hoặc mở một tệp văn bản.",
       "Xem số từ, ký tự, câu, đoạn văn cùng thời gian đọc và thời gian nói ngay khi bạn gõ.",
-      "Chọn một phần văn bản để chỉ đếm phần đó, hoặc đặt mục tiêu số từ để xem còn lại bao nhiêu từ.",
-      "Xem danh sách từ xuất hiện nhiều nhất để phát hiện từ bị lặp. Văn bản của bạn được giữ trong trình duyệt này nên tải lại trang cũng không bị mất."
+      "Chọn một phần văn bản để chỉ đếm phần đó, hoặc đặt mục tiêu số từ để xem còn thiếu bao nhiêu từ.",
+      "Xem điểm dễ đọc, giới hạn ký tự cho bài đăng và tiêu đề, cùng các từ hoặc cụm 2 và 3 từ lặp lại nhiều nhất. Văn bản của bạn chỉ lưu trong trình duyệt này nên tải lại trang cũng không bị mất."
     ]
   },
   "character-counter": {

@@ -121,13 +121,39 @@
       "pEssay": "作文，500 词",
       "pEssayHint": "常见的作文或作业篇幅。",
       "pTalk": "5 分钟演讲",
-      "pTalkHint": "以轻松的语速计算，约 650 个词。"
+      "pTalkHint": "以轻松的语速计算，约 650 个词。",
+      "limits": "字符限制",
+      "overBy": "超出 {n}",
+      "limX": "X (Twitter) 帖子",
+      "limMeta": "Meta 描述",
+      "limTitle": "Google 标题",
+      "limSms": "短信",
+      "limYoutube": "YouTube 标题",
+      "limInstagram": "Instagram 说明文字",
+      "limLinkedin": "LinkedIn 帖子",
+      "readability": "可读性",
+      "gradeLevel": "年级水平 {n}",
+      "rVeryEasy": "非常易读",
+      "rEasy": "易读",
+      "rPlain": "通俗易懂",
+      "rFairlyHard": "较难",
+      "rHard": "难",
+      "rVeryHard": "非常难",
+      "uniqueWords": "不重复单词",
+      "avgWordLength": "平均词长",
+      "longestSentence": "最长句子",
+      "nWords": "{n} 个单词",
+      "readabilityNote": "英文文本的 Flesch 易读性指数：60 到 70 为通俗易懂，分数越高越易读。",
+      "phraseLength": "短语长度",
+      "oneWord": "1 个词",
+      "twoWords": "2 个词",
+      "threeWords": "3 个词"
     },
     "howto": [
       "在文本框中输入或粘贴文本，也可以打开文本文件。",
-      "输入时即可查看字数、字符数、句数、段落数，以及阅读和朗读时间。",
-      "选中部分文本可单独统计该部分，也可以设置字数目标，查看还差多少字。",
-      "在高频词列表中查看重复的词。你的文本只保存在此浏览器中，刷新页面不会丢失。"
+      "输入时即可查看字数、字符数、句子数、段落数，以及阅读和朗读所需时间。",
+      "选中部分文本可单独统计该部分，或设置字数目标，查看还差多少字。",
+      "查看可读性评分、帖子和标题的字符限制，以及重复最多的单词或 2 到 3 个词的短语。你的文本只保存在此浏览器中，刷新页面也不会丢失。"
     ]
   },
   "character-counter": {

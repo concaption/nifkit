@@ -606,7 +606,6 @@
       "everywhere": "Wszędzie",
       "cleanEdges": "Usuń kolorową obwódkę",
       "newBackground": "Zastąp kolorem",
-      "backgroundColor": "Nowe tło",
       "pickHint": "Kliknij obraz, aby pobrać kolor tła. Opcja „Przy krawędziach” zachowuje podobne kolory wewnątrz obiektu.",
       "sample": "Wypróbuj przykładowy obraz",
       "compare": "Przytrzymaj, aby porównać",
@@ -623,15 +622,18 @@
       "aiNoteCpu": "Używa BiRefNet-lite (licencja MIT) na Twoim procesorze, ponieważ ta przeglądarka nie obsługuje odpowiedniego WebGPU. Model pobiera się raz, ma około {mb} MB, a potem zostaje w pamięci podręcznej przeglądarki. Przetworzenie zdjęcia może zająć od 20 do 60 sekund. Twoje zdjęcie nigdy nie jest przesyłane.",
       "aiDownloading": "Pobieranie modelu (około {mb} MB)… {p}%",
       "aiWorking": "Wykrywanie obiektu…",
-      "aiDone": "Gotowe. Pobierz przezroczysty plik PNG lub włącz nowy kolor tła.",
       "aiFailed": "Model AI nie mógł działać w tej przeglądarce (może zabraknąć pamięci). Spróbuj z mniejszym obrazem lub użyj trybu Jednolity kolor.",
-      "aiTryCpu": "Spróbuj na procesorze ({mb} MB)"
+      "aiTryCpu": "Spróbuj na procesorze ({mb} MB)",
+      "backgroundColor": "Tło",
+      "aiDone": "Gotowe. Pobierz przezroczysty plik PNG lub wybierz poniżej kolor tła.",
+      "transparent": "Przezroczyste",
+      "customColour": "Dowolny kolor"
     },
     "howto": [
-      "Przeciągnij obraz do pola albo kliknij Wypróbuj przykładowy obraz.",
-      "Przy jednolitym lub białym tle zostaw Jednolity kolor i kliknij tło, aby wybrać kolor do usunięcia, a potem dostosuj tolerancję.",
-      "Przy zdjęciu ze złożonym tłem wybierz AI (dowolne zdjęcie). Model pobiera się raz, najpierw pokazuje swój rozmiar i działa na Twoim urządzeniu.",
-      "Opcjonalnie wypełnij tło nowym kolorem, a następnie pobierz przezroczysty plik PNG lub skopiuj wynik."
+      "Upuść zdjęcie, wklej je lub wypróbuj przykład. Tryb AI wykrywa obiekt; model pobiera się tylko raz, a potem działa offline.",
+      "Poczekaj chwilę, aż tło zostanie usunięte na Twoim urządzeniu. Twoje zdjęcie nigdy nie jest przesyłane.",
+      "Zostaw przezroczyste lub kliknij kolor tła. W przypadku logo i zdjęć produktów na jednolitym tle tryb Jednolity kolor działa natychmiast.",
+      "Pobierz plik PNG z przezroczystością lub skopiuj obraz."
     ]
   },
   "remove-white-background": {

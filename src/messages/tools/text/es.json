@@ -121,13 +121,39 @@
       "pEssay": "Ensayo, 500 palabras",
       "pEssayHint": "Una extensión habitual para un ensayo o trabajo.",
       "pTalk": "Charla de 5 minutos",
-      "pTalkHint": "Unas 650 palabras a un ritmo de habla relajado."
+      "pTalkHint": "Unas 650 palabras a un ritmo de habla relajado.",
+      "limits": "Límites de caracteres",
+      "overBy": "{n} de más",
+      "limX": "Publicación en X (Twitter)",
+      "limMeta": "Meta descripción",
+      "limTitle": "Título de Google",
+      "limSms": "SMS",
+      "limYoutube": "Título de YouTube",
+      "limInstagram": "Pie de foto de Instagram",
+      "limLinkedin": "Publicación de LinkedIn",
+      "readability": "Legibilidad",
+      "gradeLevel": "Nivel de grado {n}",
+      "rVeryEasy": "Muy fácil",
+      "rEasy": "Fácil",
+      "rPlain": "Lenguaje sencillo",
+      "rFairlyHard": "Algo difícil",
+      "rHard": "Difícil",
+      "rVeryHard": "Muy difícil",
+      "uniqueWords": "Palabras únicas",
+      "avgWordLength": "Longitud media de palabra",
+      "longestSentence": "Frase más larga",
+      "nWords": "{n} palabras",
+      "readabilityNote": "Índice de facilidad de lectura Flesch para texto en inglés: de 60 a 70 es lenguaje sencillo, y cuanto más alto, más fácil.",
+      "phraseLength": "Longitud de la frase",
+      "oneWord": "1 palabra",
+      "twoWords": "2 palabras",
+      "threeWords": "3 palabras"
     },
     "howto": [
       "Escribe o pega tu texto en el cuadro, o abre un archivo de texto.",
       "Consulta las palabras, caracteres, frases, párrafos y el tiempo de lectura y de locución mientras escribes.",
       "Selecciona una parte del texto para contar solo esa parte, o fija un objetivo de palabras para ver cuántas te faltan.",
-      "Revisa la lista de palabras más frecuentes para detectar repeticiones. Tu texto se queda en este navegador, así que no se pierde al recargar la página."
+      "Revisa el índice de legibilidad, los límites de caracteres para publicaciones y títulos, y las palabras más repetidas o las frases de 2 y 3 palabras. Tu texto se queda en este navegador, así que no se pierde al recargar la página."
     ]
   },
   "character-counter": {

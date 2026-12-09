@@ -40,13 +40,25 @@
       "pPrint": "Panfleto ou cartaz",
       "pPrintHint": "2048 px com margem de silêncio maior para ser lido de longe.",
       "pOutdoor": "Placas e adesivos",
-      "pOutdoorHint": "2048 px com a correção de erros mais forte, continua sendo lido mesmo desgastado."
+      "pOutdoorHint": "2048 px com a correção de erros mais forte, continua sendo lido mesmo desgastado.",
+      "dotStyle": "Pontos",
+      "cornerStyle": "Cantos",
+      "shapeSquare": "Quadrado",
+      "shapeRounded": "Arredondado",
+      "shapeDots": "Pontos",
+      "shapeCircle": "Círculo",
+      "frame": "Adicionar moldura com texto",
+      "frameText": "Texto da moldura",
+      "scanMe": "ESCANEIE",
+      "scanOk": "Escaneia corretamente",
+      "scanBad": "Pode não ser lido com confiabilidade. Tente pontos quadrados, mais contraste, uma margem maior ou uma correção de erros mais alta.",
+      "scanChecking": "Verificando se o código é lido..."
     },
     "howto": [
-      "Digite ou cole um link ou qualquer texto. Para Wi-Fi, cartão de contato ou evento, escolha esse tipo de código.",
-      "Defina o tamanho, as cores, a margem de silêncio e a correção de erros. Se quiser, adicione um logo no centro.",
-      "Confira a pré-visualização em tempo real. Um aviso aparece se o contraste das cores for baixo demais para a leitura.",
-      "Baixe o código em PNG ou SVG, ou copie a imagem."
+      "Digite ou cole um link, texto, e-mail ou número de telefone. Links e números sem prefixo ganham um ajuste com um clique para que os celulares consigam abri-los.",
+      "Personalize: formato dos pontos e dos cantos, cores, um logo no centro e uma moldura opcional com o texto SCAN ME.",
+      "Confira a verificação abaixo da prévia: ela lê o código pronto e avisa se ele pode ser escaneado.",
+      "Baixe em PNG ou SVG, ou copie a imagem. Suas escolhas ficam salvas para a próxima vez."
     ]
   },
   "unit-converter": {

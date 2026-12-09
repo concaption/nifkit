@@ -59,8 +59,27 @@
       "fontFromPdf": "PDF 글꼴 ({font})",
       "fontDefault": "Word 기본값",
       "privacy": "파일은 이 기기를 벗어나지 않습니다. 설정은 이 기기에 저장됩니다.",
-      "remembered": "설정은 이 브라우저에 저장됩니다."
-    }
+      "remembered": "설정은 이 브라우저에 저장됩니다.",
+      "viewWord": "Word",
+      "viewPdf": "원본 PDF",
+      "originalNote": "선택한 PDF 페이지입니다. 비교하면서 확인해 보세요",
+      "choosePages": "페이지 선택",
+      "pageN": "{n}페이지",
+      "selectAll": "모두 선택",
+      "selectNone": "선택 해제",
+      "odd": "홀수",
+      "even": "짝수",
+      "selectedCount": "{total}개 중 {n}개 선택됨",
+      "cancel": "취소",
+      "done": "완료",
+      "close": "닫기"
+    },
+    "howto": [
+      "PDF를 끌어다 놓거나 기기에서 선택하세요. 텍스트, 제목, 목록, 표를 바로 읽어 들입니다.",
+      "Word 미리보기를 확인하세요. 원본 PDF로 전환하면 원본 페이지와 비교할 수 있습니다.",
+      "설정을 조정하세요. 편집 가능한 텍스트 또는 원본과 동일한 모양, 페이지 범위, 제목, 표, 페이지 크기, 글꼴을 선택할 수 있습니다.",
+      ".docx 파일을 다운로드하고 Word, Google Docs, LibreOffice 또는 Pages에서 여세요."
+    ]
   },
   "pdf-to-excel": {
     "name": "PDF Excel 변환",
@@ -185,8 +204,15 @@
       "gray": "흑백",
       "grayHint": "스캔 문서를 더 작고 깔끔하게 만듭니다",
       "split": "페이지마다 PDF 하나",
-      "splitHint": "페이지별 PDF가 담긴 zip을 다운로드합니다"
-    }
+      "splitHint": "페이지별 PDF가 담긴 zip을 다운로드합니다",
+      "addPhotos": "사진 추가"
+    },
+    "howto": [
+      "사진이나 스캔 파일을 끌어다 놓거나, 기기에서 선택하거나, 휴대폰으로 바로 촬영하세요.",
+      "썸네일을 끌어서 순서를 정하고, 옆으로 누운 사진은 회전한 다음, 사진 추가 카드로 더 추가하세요.",
+      "설정에서 페이지 크기, 여백, 페이지당 사진 수, 파일 품질을 선택하세요. 미리보기는 변경 즉시 업데이트됩니다.",
+      "파일 이름을 입력하고 PDF 만들기를 눌러 다운로드하세요."
+    ]
   },
   "compress-pdf-to-size": {
     "name": "PDF 목표 용량 압축",

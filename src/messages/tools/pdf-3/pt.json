@@ -59,8 +59,27 @@
       "fontFromPdf": "Do PDF ({font})",
       "fontDefault": "Padrão do Word",
       "privacy": "Seu arquivo nunca sai deste dispositivo. As configurações ficam salvas aqui.",
-      "remembered": "As configurações ficam salvas neste navegador."
-    }
+      "remembered": "As configurações ficam salvas neste navegador.",
+      "viewWord": "Word",
+      "viewPdf": "PDF original",
+      "originalNote": "As páginas do PDF que você escolheu, para conferir",
+      "choosePages": "Escolher páginas",
+      "pageN": "Página {n}",
+      "selectAll": "Selecionar tudo",
+      "selectNone": "Limpar seleção",
+      "odd": "Ímpares",
+      "even": "Pares",
+      "selectedCount": "{n} de {total} selecionadas",
+      "cancel": "Cancelar",
+      "done": "Concluir",
+      "close": "Fechar"
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um no seu dispositivo. O texto, os títulos, as listas e as tabelas são lidos na hora.",
+      "Confira a prévia do Word. Mude para PDF original para comparar com as páginas de origem.",
+      "Ajuste as configurações: texto editável ou aparência exata, páginas, títulos, tabelas, tamanho da página e fonte.",
+      "Baixe o arquivo .docx e abra no Word, Google Docs, LibreOffice ou Pages."
+    ]
   },
   "pdf-to-excel": {
     "name": "PDF para Excel",
@@ -185,8 +204,15 @@
       "gray": "Preto e branco",
       "grayHint": "Deixa documentos escaneados menores e mais limpos",
       "split": "Um PDF por página",
-      "splitHint": "Baixe um zip com um PDF separado para cada página"
-    }
+      "splitHint": "Baixe um zip com um PDF separado para cada página",
+      "addPhotos": "Adicionar fotos"
+    },
+    "howto": [
+      "Solte fotos ou digitalizações, escolha-as no seu dispositivo ou tire uma foto com o celular.",
+      "Arraste as miniaturas para ordená-las, gire as que estiverem de lado e adicione mais com o cartão Adicionar fotos.",
+      "Escolha o tamanho da página, as margens, as fotos por página e a qualidade do arquivo em Configurações. A pré-visualização é atualizada na hora.",
+      "Dê um nome ao arquivo, clique em Criar PDF e baixe-o."
+    ]
   },
   "compress-pdf-to-size": {
     "name": "Comprimir PDF por tamanho",

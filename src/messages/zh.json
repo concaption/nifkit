@@ -1780,7 +1780,8 @@
     "omErrTooLong": "文本对此模型来说太长了。请缩短文本，或使用你自己的密钥通过 Gemini 处理长文本。",
     "omErrOther": "模型无法运行：{msg}",
     "omAbout": "{name}，开源（{licence} 许可证），来自 Hugging Face。",
-    "omEngineShort": "免费，在此浏览器中运行，无需密钥"
+    "omEngineShort": "免费，在此浏览器中运行，无需密钥",
+    "continueWith": "继续使用"
   },
   "categories": {
     "pdf": {

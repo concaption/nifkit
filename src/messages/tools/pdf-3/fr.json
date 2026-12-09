@@ -59,8 +59,27 @@
       "fontFromPdf": "Du PDF ({font})",
       "fontDefault": "Police par défaut de Word",
       "privacy": "Votre fichier ne quitte jamais cet appareil. Les réglages sont mémorisés ici.",
-      "remembered": "Les paramètres sont mémorisés dans ce navigateur."
-    }
+      "remembered": "Les paramètres sont mémorisés dans ce navigateur.",
+      "viewWord": "Word",
+      "viewPdf": "PDF d'origine",
+      "originalNote": "Les pages du PDF que vous avez sélectionnées, pour comparer",
+      "choosePages": "Choisir les pages",
+      "pageN": "Page {n}",
+      "selectAll": "Tout sélectionner",
+      "selectNone": "Tout désélectionner",
+      "odd": "Impaires",
+      "even": "Paires",
+      "selectedCount": "{n} sur {total} sélectionnées",
+      "cancel": "Annuler",
+      "done": "Terminé",
+      "close": "Fermer"
+    },
+    "howto": [
+      "Déposez un PDF ou choisissez-en un sur votre appareil. Son texte, ses titres, ses listes et ses tableaux sont lus immédiatement.",
+      "Vérifiez l'aperçu Word. Passez à PDF d'origine pour le comparer aux pages sources.",
+      "Réglez les paramètres : texte modifiable ou rendu exact, pages, titres, tableaux, taille de page et police.",
+      "Téléchargez le fichier .docx et ouvrez-le dans Word, Google Docs, LibreOffice ou Pages."
+    ]
   },
   "pdf-to-excel": {
     "name": "PDF en Excel",
@@ -185,8 +204,15 @@
       "gray": "Noir et blanc",
       "grayHint": "Rend les documents scannés plus légers et plus nets",
       "split": "Un PDF par page",
-      "splitHint": "Téléchargez un zip avec un PDF séparé par page"
-    }
+      "splitHint": "Téléchargez un zip avec un PDF séparé par page",
+      "addPhotos": "Ajouter des photos"
+    },
+    "howto": [
+      "Déposez des photos ou des scans, sélectionnez-les depuis votre appareil ou prenez une photo avec votre téléphone.",
+      "Faites glisser les miniatures pour les réordonner, faites pivoter celles qui sont de travers et ajoutez-en d'autres avec la carte Ajouter des photos.",
+      "Choisissez le format de page, les marges, le nombre de photos par page et la qualité du fichier dans les Paramètres. L'aperçu se met à jour au fur et à mesure.",
+      "Nommez le fichier, appuyez sur Créer le PDF et téléchargez-le."
+    ]
   },
   "compress-pdf-to-size": {
     "name": "Compresser un PDF à une taille",

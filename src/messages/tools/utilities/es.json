@@ -40,13 +40,25 @@
       "pPrint": "Folleto o cartel",
       "pPrintHint": "2048 px con una zona de silencio más amplia para escanear a distancia.",
       "pOutdoor": "Letreros y pegatinas",
-      "pOutdoorHint": "2048 px con la corrección de errores más fuerte; se escanea incluso si está rayado."
+      "pOutdoorHint": "2048 px con la corrección de errores más fuerte; se escanea incluso si está rayado.",
+      "dotStyle": "Puntos",
+      "cornerStyle": "Esquinas",
+      "shapeSquare": "Cuadrado",
+      "shapeRounded": "Redondeado",
+      "shapeDots": "Puntos",
+      "shapeCircle": "Círculo",
+      "frame": "Añadir un marco con texto",
+      "frameText": "Texto del marco",
+      "scanMe": "ESCANÉAME",
+      "scanOk": "Se escanea correctamente",
+      "scanBad": "Puede que no se escanee de forma fiable. Prueba con puntos cuadrados, más contraste, un margen mayor o una corrección de errores más alta.",
+      "scanChecking": "Comprobando que se escanea..."
     },
     "howto": [
-      "Escribe o pega un enlace o cualquier texto. Para Wi-Fi, una tarjeta de contacto o un evento, elige ese tipo de código.",
-      "Define el tamaño, los colores, la zona de silencio y la corrección de errores. Si quieres, añade un logo en el centro.",
-      "Revisa la vista previa en vivo. Aparece una advertencia si el contraste de los colores es demasiado bajo para escanear.",
-      "Descarga el código como PNG o SVG, o copia la imagen."
+      "Escribe o pega un enlace, texto, correo electrónico o número de teléfono. Los enlaces y números sin formato se corrigen con un clic para que los móviles los abran.",
+      "Dale estilo: formas de puntos y esquinas, colores, un logotipo en el centro y un marco opcional con el texto ESCANÉAME.",
+      "Fíjate en la comprobación bajo la vista previa: lee el código terminado y te dice si se escanea.",
+      "Descarga un PNG o SVG, o copia la imagen. Tus ajustes se guardan para la próxima vez."
     ]
   },
   "unit-converter": {

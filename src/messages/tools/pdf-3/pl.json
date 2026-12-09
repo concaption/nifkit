@@ -59,8 +59,27 @@
       "fontFromPdf": "Z PDF ({font})",
       "fontDefault": "Domyślna w Word",
       "privacy": "Twój plik nigdy nie opuszcza tego urządzenia. Ustawienia są zapamiętywane tutaj.",
-      "remembered": "Ustawienia są zapamiętywane w tej przeglądarce."
-    }
+      "remembered": "Ustawienia są zapamiętywane w tej przeglądarce.",
+      "viewWord": "Word",
+      "viewPdf": "Oryginalny PDF",
+      "originalNote": "Wybrane strony PDF do porównania",
+      "choosePages": "Wybierz strony",
+      "pageN": "Strona {n}",
+      "selectAll": "Zaznacz wszystkie",
+      "selectNone": "Odznacz wszystkie",
+      "odd": "Nieparzyste",
+      "even": "Parzyste",
+      "selectedCount": "Wybrano {n} z {total}",
+      "cancel": "Anuluj",
+      "done": "Gotowe",
+      "close": "Zamknij"
+    },
+    "howto": [
+      "Upuść plik PDF lub wybierz go z urządzenia. Tekst, nagłówki, listy i tabele zostaną od razu odczytane.",
+      "Sprawdź podgląd Worda. Przełącz na Oryginalny PDF, aby porównać go ze stronami źródłowymi.",
+      "Dostosuj ustawienia: edytowalny tekst lub wierny wygląd, strony, nagłówki, tabele, rozmiar strony i czcionka.",
+      "Pobierz plik .docx i otwórz go w Wordzie, Dokumentach Google, LibreOffice lub Pages."
+    ]
   },
   "pdf-to-excel": {
     "name": "PDF do Excel",
@@ -185,8 +204,15 @@
       "gray": "Czarno-białe",
       "grayHint": "Zeskanowane dokumenty są mniejsze i czytelniejsze",
       "split": "Osobny PDF dla każdej strony",
-      "splitHint": "Pobierz plik zip z osobnym PDF dla każdej strony"
-    }
+      "splitHint": "Pobierz plik zip z osobnym PDF dla każdej strony",
+      "addPhotos": "Dodaj zdjęcia"
+    },
+    "howto": [
+      "Upuść zdjęcia lub skany, wybierz je z urządzenia albo zrób zdjęcie telefonem.",
+      "Przeciągnij miniatury, aby ustawić kolejność, obróć te, które są ułożone bokiem, i dodaj kolejne za pomocą karty Dodaj zdjęcia.",
+      "W Ustawieniach wybierz rozmiar strony, marginesy, liczbę zdjęć na stronie i jakość pliku. Podgląd aktualizuje się na bieżąco.",
+      "Nadaj plikowi nazwę, kliknij Utwórz PDF i pobierz go."
+    ]
   },
   "compress-pdf-to-size": {
     "name": "Kompresuj PDF do rozmiaru",

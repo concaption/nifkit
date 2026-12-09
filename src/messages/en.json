@@ -1779,7 +1779,8 @@
     "omErrTooLong": "The text is too long for this model. Shorten it, or use Gemini with your key for long input.",
     "omErrOther": "The model could not run: {msg}",
     "omAbout": "{name}, open-source ({licence} licence), from Hugging Face.",
-    "omEngineShort": "Free, runs in this browser, no key"
+    "omEngineShort": "Free, runs in this browser, no key",
+    "continueWith": "Continue with"
   },
   "categories": {
     "pdf": {

@@ -3,7 +3,7 @@
 // preview. Page size, orientation, margins, 1-9 photos per page (ID card front and back on one page),
 // fit or fill, quality (to keep the file small) and grey scans in a settings sidebar.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Camera, RotateCw, X } from "@/components/icons";
+import { ArrowLeft, ArrowRight, Camera, ImagePlus, RotateCw, X } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
@@ -29,6 +29,8 @@ export default function JpgToPdf({ t, c }: ToolProps) {
   const [err, setErr] = useState("");
   const [result, setResult] = useState<{ blob: Blob; filename: string; count: number } | null>(null);
   const [drag, setDrag] = useState<number | null>(null);
+  const [over, setOver] = useState<number | null>(null);
+  const more = useRef<HTMLInputElement>(null);
   const live = useRef(photos);
   live.current = photos;
   useEffect(() => () => live.current.forEach((p) => URL.revokeObjectURL(p.thumb)), []);
@@ -143,7 +145,18 @@ export default function JpgToPdf({ t, c }: ToolProps) {
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start">
       <div className="min-w-0 space-y-4">
         {/* Photos strip */}
-        <section aria-label={t.photos} className="panel space-y-3">
+        <section
+          aria-label={t.photos}
+          className="panel space-y-3"
+          onDragOver={(e) => {
+            if (drag === null && e.dataTransfer.types.includes("Files")) e.preventDefault();
+          }}
+          onDrop={(e) => {
+            if (drag !== null || !e.dataTransfer.files.length) return;
+            e.preventDefault();
+            void add([...e.dataTransfer.files]);
+          }}
+        >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-semibold text-text-primary">{fmt(t.photosCount, { n: photos.length })}</h2>
             <div className="flex flex-wrap gap-2">
@@ -160,11 +173,30 @@ export default function JpgToPdf({ t, c }: ToolProps) {
               <li
                 key={p.id}
                 draggable
-                onDragStart={() => setDrag(i)}
-                onDragOver={(e) => e.preventDefault()}
-                onDrop={() => (drag !== null && move(drag, i), setDrag(null))}
-                onDragEnd={() => setDrag(null)}
-                className={cn("group relative overflow-hidden rounded-xl border border-border bg-surface-section", drag === i && "opacity-40")}
+                onDragStart={(e) => {
+                  setDrag(i);
+                  e.dataTransfer.effectAllowed = "move";
+                  e.dataTransfer.setData("text/plain", String(i));
+                }}
+                onDragOver={(e) => {
+                  if (drag === null) return;
+                  e.preventDefault();
+                  setOver(i);
+                }}
+                onDragLeave={() => setOver((o) => (o === i ? null : o))}
+                onDrop={(e) => {
+                  if (drag === null) return;
+                  e.preventDefault();
+                  move(drag, i);
+                  setDrag(null);
+                  setOver(null);
+                }}
+                onDragEnd={() => (setDrag(null), setOver(null))}
+                className={cn(
+                  "group relative cursor-grab overflow-hidden rounded-xl border bg-surface-section transition-[border-color,box-shadow,opacity] duration-150 active:cursor-grabbing",
+                  over === i && drag !== i ? "border-brand-primary shadow-[0_0_0_2px_rgb(var(--fx-brand-primary)/0.25)]" : "border-border",
+                  drag === i && "opacity-40",
+                )}
               >
                 <div className="flex aspect-square items-center justify-center p-1.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -187,9 +219,32 @@ export default function JpgToPdf({ t, c }: ToolProps) {
                 </div>
               </li>
             ))}
+            <li>
+              <button
+                type="button"
+                onClick={() => more.current?.click()}
+                className="grid h-full min-h-32 w-full place-items-center rounded-xl border-2 border-dashed border-border p-3 text-sm text-text-secondary transition hover:border-brand-primary hover:text-brand-primary"
+              >
+                <span className="space-y-1.5 text-center">
+                  <ImagePlus size={22} aria-hidden="true" className="mx-auto" />
+                  <span className="block font-medium">{t.addPhotos}</span>
+                </span>
+              </button>
+              <input
+                ref={more}
+                type="file"
+                accept={ACCEPT}
+                multiple
+                hidden
+                onChange={(e) => {
+                  const f = record(e.target.files);
+                  e.target.value = "";
+                  if (f.length) void add(f);
+                }}
+              />
+            </li>
           </ol>
-          <div className="flex flex-wrap gap-2">
-            <FileDrop accept={ACCEPT} multiple onFiles={add} c={c} compact />
+          <div className="flex flex-wrap gap-2 sm:hidden">
             <Button type="button" variant="secondary" className="gap-1.5 sm:hidden" onClick={() => camera.current?.click()}>
               <Camera size={16} aria-hidden="true" />
               {t.takePhoto}

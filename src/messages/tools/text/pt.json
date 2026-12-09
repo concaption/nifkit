@@ -121,13 +121,39 @@
       "pEssay": "Redação, 500 palavras",
       "pEssayHint": "Um tamanho comum de redação ou trabalho.",
       "pTalk": "Apresentação de 5 minutos",
-      "pTalkHint": "Cerca de 650 palavras em um ritmo de fala tranquilo."
+      "pTalkHint": "Cerca de 650 palavras em um ritmo de fala tranquilo.",
+      "limits": "Limites de caracteres",
+      "overBy": "{n} a mais",
+      "limX": "Post do X (Twitter)",
+      "limMeta": "Meta description",
+      "limTitle": "Título do Google",
+      "limSms": "SMS",
+      "limYoutube": "Título do YouTube",
+      "limInstagram": "Legenda do Instagram",
+      "limLinkedin": "Post do LinkedIn",
+      "readability": "Legibilidade",
+      "gradeLevel": "Nível escolar {n}",
+      "rVeryEasy": "Muito fácil",
+      "rEasy": "Fácil",
+      "rPlain": "Linguagem simples",
+      "rFairlyHard": "Razoavelmente difícil",
+      "rHard": "Difícil",
+      "rVeryHard": "Muito difícil",
+      "uniqueWords": "Palavras únicas",
+      "avgWordLength": "Tamanho médio das palavras",
+      "longestSentence": "Frase mais longa",
+      "nWords": "{n} palavras",
+      "readabilityNote": "Índice de facilidade de leitura de Flesch para texto em inglês: 60 a 70 é linguagem simples, quanto maior, mais fácil.",
+      "phraseLength": "Tamanho da expressão",
+      "oneWord": "1 palavra",
+      "twoWords": "2 palavras",
+      "threeWords": "3 palavras"
     },
     "howto": [
       "Digite ou cole seu texto na caixa, ou abra um arquivo de texto.",
-      "Veja as palavras, caracteres, frases, parágrafos e os tempos de leitura e de fala enquanto você digita.",
+      "Veja as palavras, os caracteres, as frases, os parágrafos e o tempo de leitura e de fala enquanto você digita.",
       "Selecione uma parte do texto para contar só ela, ou defina uma meta de palavras para ver quantas faltam.",
-      "Confira a lista de palavras mais usadas para achar repetições. Seu texto fica neste navegador, então recarregar a página não o apaga."
+      "Confira a pontuação de legibilidade, os limites de caracteres para posts e títulos e as palavras mais repetidas ou expressões de 2 e 3 palavras. Seu texto fica neste navegador, então recarregar a página não faz você perdê-lo."
     ]
   },
   "character-counter": {

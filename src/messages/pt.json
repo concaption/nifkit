@@ -1780,7 +1780,8 @@
     "omErrTooLong": "O texto é longo demais para este modelo. Encurte-o ou use o Gemini com sua chave para textos longos.",
     "omErrOther": "Não foi possível executar o modelo: {msg}",
     "omAbout": "{name}, código aberto (licença {licence}), do Hugging Face.",
-    "omEngineShort": "Grátis, roda neste navegador, sem chave"
+    "omEngineShort": "Grátis, roda neste navegador, sem chave",
+    "continueWith": "Continuar com"
   },
   "categories": {
     "pdf": {

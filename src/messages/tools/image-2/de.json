@@ -606,7 +606,6 @@
       "everywhere": "Überall",
       "cleanEdges": "Farbsäume bereinigen",
       "newBackground": "Durch Farbe ersetzen",
-      "backgroundColor": "Neuer Hintergrund",
       "pickHint": "Klicke ins Bild, um die Hintergrundfarbe aufzunehmen. „Mit Rand verbunden“ behält passende Farben innerhalb deines Motivs.",
       "sample": "Beispielbild ausprobieren",
       "compare": "Zum Vergleichen gedrückt halten",
@@ -623,15 +622,18 @@
       "aiNoteCpu": "Verwendet BiRefNet-lite (MIT-Lizenz) auf deinem Prozessor, da dieser Browser kein geeignetes WebGPU hat. Das Modell wird einmalig heruntergeladen (ca. {mb} MB) und bleibt danach im Cache deines Browsers. Ein Foto kann 20 bis 60 Sekunden dauern. Dein Foto wird nie hochgeladen.",
       "aiDownloading": "Modell wird heruntergeladen (ca. {mb} MB)… {p} %",
       "aiWorking": "Motiv wird erkannt…",
-      "aiDone": "Fertig. Lade ein transparentes PNG herunter oder aktiviere eine neue Hintergrundfarbe.",
       "aiFailed": "Das KI-Modell konnte in diesem Browser nicht ausgeführt werden (möglicherweise fehlt Arbeitsspeicher). Versuche es mit einem kleineren Bild oder nutze Einfarbig.",
-      "aiTryCpu": "Stattdessen auf dem Prozessor versuchen ({mb} MB)"
+      "aiTryCpu": "Stattdessen auf dem Prozessor versuchen ({mb} MB)",
+      "backgroundColor": "Hintergrund",
+      "aiDone": "Fertig. Laden Sie ein transparentes PNG herunter oder wählen Sie unten eine Hintergrundfarbe.",
+      "transparent": "Transparent",
+      "customColour": "Beliebige Farbe"
     },
     "howto": [
-      "Ziehe ein Bild in das Feld oder klicke auf Beispielbild testen.",
-      "Lass bei einfarbigem oder weißem Hintergrund Einfarbig aktiviert, klicke auf den Hintergrund, um die zu entfernende Farbe auszuwählen, und passe dann die Toleranz an.",
-      "Wähle bei einem Foto mit unruhigem Hintergrund KI (jedes Foto). Das Modell wird einmalig heruntergeladen, die Größe wird vorher angezeigt, und es läuft auf deinem Gerät.",
-      "Fülle den Hintergrund optional mit einer neuen Farbe und lade dann ein transparentes PNG herunter oder kopiere das Ergebnis."
+      "Ziehen Sie ein Foto hierher, fügen Sie es ein oder probieren Sie das Beispiel aus. Der KI-Modus erkennt das Motiv; das Modell wird einmal heruntergeladen und funktioniert danach offline.",
+      "Einen Moment bitte, der Hintergrund wird auf Ihrem Gerät entfernt. Ihr Foto wird nie hochgeladen.",
+      "Lassen Sie ihn transparent oder wählen Sie eine Hintergrundfarbe. Bei Logos und Produktfotos vor einem einfarbigen Hintergrund ist der Modus „Einfarbig“ sofort fertig.",
+      "Laden Sie ein PNG mit Transparenz herunter oder kopieren Sie das Bild."
     ]
   },
   "remove-white-background": {

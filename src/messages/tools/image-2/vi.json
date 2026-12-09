@@ -606,7 +606,6 @@
       "everywhere": "Toàn bộ ảnh",
       "cleanEdges": "Làm sạch viền màu",
       "newBackground": "Thay bằng một màu",
-      "backgroundColor": "Nền mới",
       "pickHint": "Nhấp vào ảnh để chọn màu nền. Tùy chọn vùng chạm mép ảnh sẽ giữ lại các màu trùng khớp bên trong chủ thể.",
       "sample": "Dùng thử ảnh mẫu",
       "compare": "Giữ để so sánh",
@@ -623,15 +622,18 @@
       "aiNoteCpu": "Dùng BiRefNet-lite (giấy phép MIT) trên bộ xử lý của bạn, vì trình duyệt này không có WebGPU phù hợp. Mô hình chỉ tải một lần, khoảng {mb} MB, rồi được lưu trong bộ nhớ đệm của trình duyệt. Một ảnh có thể mất 20 đến 60 giây. Ảnh của bạn không bao giờ được tải lên.",
       "aiDownloading": "Đang tải mô hình (khoảng {mb} MB)… {p}%",
       "aiWorking": "Đang tìm chủ thể…",
-      "aiDone": "Xong. Hãy tải PNG trong suốt, hoặc bật màu nền mới.",
       "aiFailed": "Mô hình AI không chạy được trên trình duyệt này (có thể đã hết bộ nhớ). Hãy thử ảnh nhỏ hơn, hoặc dùng Màu đơn sắc.",
-      "aiTryCpu": "Thử chạy bằng bộ xử lý ({mb} MB)"
+      "aiTryCpu": "Thử chạy bằng bộ xử lý ({mb} MB)",
+      "backgroundColor": "Nền",
+      "aiDone": "Xong rồi. Hãy tải xuống PNG trong suốt, hoặc chọn màu nền bên dưới.",
+      "transparent": "Trong suốt",
+      "customColour": "Màu tùy chọn"
     },
     "howto": [
-      "Thả một ảnh vào khung, hoặc nhấn Thử ảnh mẫu.",
-      "Với nền đơn sắc hoặc nền trắng, giữ chế độ Màu đơn sắc và nhấp vào nền để chọn màu cần xóa, rồi chỉnh độ dung sai.",
-      "Với ảnh có nền phức tạp, chọn AI (mọi ảnh). Mô hình chỉ tải một lần, hiển thị dung lượng trước và chạy ngay trên thiết bị của bạn.",
-      "Có thể tô nền bằng màu mới, sau đó tải PNG trong suốt hoặc sao chép kết quả."
+      "Thả ảnh vào, dán ảnh hoặc thử ảnh mẫu. Chế độ AI sẽ tự tìm chủ thể; mô hình chỉ cần tải một lần rồi dùng được cả khi không có mạng.",
+      "Chờ một chút trong khi nền được xóa ngay trên thiết bị của bạn. Ảnh của bạn không bao giờ bị tải lên.",
+      "Giữ nền trong suốt hoặc nhấp để chọn màu nền. Với logo và ảnh sản phẩm trên nền đơn sắc, chế độ Màu đơn sắc xử lý tức thì.",
+      "Tải xuống PNG có nền trong suốt, hoặc sao chép ảnh."
     ]
   },
   "remove-white-background": {

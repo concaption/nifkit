@@ -606,7 +606,6 @@
       "everywhere": "Partout",
       "cleanEdges": "Nettoyer les franges de couleur",
       "newBackground": "Remplacer par une couleur",
-      "backgroundColor": "Nouvel arrière-plan",
       "pickHint": "Cliquez sur l'image pour choisir la couleur d'arrière-plan. « En contact avec les bords » conserve les couleurs similaires à l'intérieur de votre sujet.",
       "sample": "Essayer avec une image d'exemple",
       "compare": "Maintenir pour comparer",
@@ -623,15 +622,18 @@
       "aiNoteCpu": "Utilise BiRefNet-lite (licence MIT) sur votre processeur, car ce navigateur ne dispose pas de WebGPU adapté. Le modèle se télécharge une seule fois, environ {mb} Mo, puis reste dans le cache de votre navigateur. Le traitement d'une photo peut prendre de 20 à 60 secondes. Votre photo n'est jamais envoyée sur un serveur.",
       "aiDownloading": "Téléchargement du modèle (environ {mb} Mo)… {p} %",
       "aiWorking": "Détection du sujet…",
-      "aiDone": "Terminé. Téléchargez un PNG transparent, ou activez une nouvelle couleur d'arrière-plan.",
       "aiFailed": "Le modèle d'IA n'a pas pu s'exécuter dans ce navigateur (mémoire insuffisante, peut-être). Essayez une image plus petite, ou utilisez Couleur unie.",
-      "aiTryCpu": "Essayer plutôt avec le processeur ({mb} Mo)"
+      "aiTryCpu": "Essayer plutôt avec le processeur ({mb} Mo)",
+      "backgroundColor": "Arrière-plan",
+      "aiDone": "Terminé. Téléchargez un PNG transparent ou choisissez une couleur d'arrière-plan ci-dessous.",
+      "transparent": "Transparent",
+      "customColour": "Toute couleur"
     },
     "howto": [
-      "Déposez une image dans la zone, ou cliquez sur Essayer une image d'exemple.",
-      "Pour un arrière-plan uni ou blanc, gardez Couleur unie et cliquez sur l'arrière-plan pour choisir la couleur à supprimer, puis ajustez la tolérance.",
-      "Pour une photo avec un arrière-plan chargé, choisissez IA (toute photo). Le modèle se télécharge une seule fois, indique d'abord sa taille et s'exécute sur votre appareil.",
-      "Vous pouvez remplir l'arrière-plan avec une nouvelle couleur, puis télécharger un PNG transparent ou copier le résultat."
+      "Déposez une photo, collez-la ou essayez l'exemple. Le mode IA détecte le sujet ; le modèle se télécharge une seule fois, puis fonctionne hors ligne.",
+      "Patientez un instant pendant que l'arrière-plan est supprimé sur votre appareil. Votre photo n'est jamais envoyée.",
+      "Gardez la transparence ou cliquez sur une couleur d'arrière-plan. Pour les logos et les photos de produits sur fond uni, le mode Couleur unie est instantané.",
+      "Téléchargez un PNG avec transparence, ou copiez l'image."
     ]
   },
   "remove-white-background": {

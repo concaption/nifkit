@@ -40,13 +40,25 @@
       "pPrint": "Flyer ou affiche",
       "pPrintHint": "2048 px avec une zone de silence plus large pour être scanné de loin.",
       "pOutdoor": "Panneaux et autocollants",
-      "pOutdoorHint": "2048 px avec la correction d'erreur maximale, reste scannable même abîmé."
+      "pOutdoorHint": "2048 px avec la correction d'erreur maximale, reste scannable même abîmé.",
+      "dotStyle": "Points",
+      "cornerStyle": "Coins",
+      "shapeSquare": "Carré",
+      "shapeRounded": "Arrondi",
+      "shapeDots": "Points",
+      "shapeCircle": "Cercle",
+      "frame": "Ajouter un cadre avec du texte",
+      "frameText": "Texte du cadre",
+      "scanMe": "SCANNEZ-MOI",
+      "scanOk": "Se scanne correctement",
+      "scanBad": "Le scan risque d'être peu fiable. Essayez des points carrés, plus de contraste, une marge plus grande ou une correction d'erreur plus élevée.",
+      "scanChecking": "Vérification du scan..."
     },
     "howto": [
-      "Saisissez ou collez un lien ou n'importe quel texte. Pour un Wi-Fi, une carte de contact ou un événement, choisissez plutôt ce type de code.",
-      "Réglez la taille, les couleurs, la zone de silence et la correction d'erreur. Ajoutez un logo au centre si vous le souhaitez.",
-      "Vérifiez l'aperçu en direct. Un avertissement s'affiche si le contraste des couleurs est trop faible pour être scanné.",
-      "Téléchargez le code en PNG ou SVG, ou copiez l'image."
+      "Saisissez ou collez un lien, un texte, un e-mail ou un numéro de téléphone. Les liens et numéros bruts bénéficient d'une correction en un clic pour que les téléphones puissent les ouvrir.",
+      "Personnalisez-le : forme des points et des coins, couleurs, logo au centre, et un cadre facultatif avec le texte SCAN ME.",
+      "Surveillez la vérification sous l'aperçu : elle relit le code terminé et vous indique s'il se scanne.",
+      "Téléchargez un PNG ou un SVG, ou copiez l'image. Vos choix sont mémorisés pour la prochaine fois."
     ]
   },
   "unit-converter": {

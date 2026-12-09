@@ -40,13 +40,25 @@
       "pPrint": "Ulotka lub plakat",
       "pPrintHint": "2048 px z szerszym marginesem, aby kod skanował się z daleka.",
       "pOutdoor": "Szyldy i naklejki",
-      "pOutdoorHint": "2048 px z najmocniejszą korekcją błędów, skanuje się nawet po otarciach."
+      "pOutdoorHint": "2048 px z najmocniejszą korekcją błędów, skanuje się nawet po otarciach.",
+      "dotStyle": "Kropki",
+      "cornerStyle": "Narożniki",
+      "shapeSquare": "Kwadrat",
+      "shapeRounded": "Zaokrąglone",
+      "shapeDots": "Kropki",
+      "shapeCircle": "Koło",
+      "frame": "Dodaj ramkę z tekstem",
+      "frameText": "Tekst ramki",
+      "scanMe": "ZESKANUJ",
+      "scanOk": "Skanuje się poprawnie",
+      "scanBad": "Może nie skanować się niezawodnie. Spróbuj kwadratowych kropek, większego kontrastu, większego marginesu lub wyższej korekcji błędów.",
+      "scanChecking": "Sprawdzanie, czy kod się skanuje..."
     },
     "howto": [
-      "Wpisz lub wklej link albo dowolny tekst. Dla Wi-Fi, wizytówki lub wydarzenia wybierz odpowiedni rodzaj kodu.",
-      "Ustaw rozmiar, kolory, margines i korekcję błędów. Jeśli chcesz, dodaj logo na środku.",
-      "Sprawdź podgląd na żywo. Jeśli kontrast kolorów jest zbyt niski do skanowania, pojawi się ostrzeżenie.",
-      "Pobierz kod jako PNG lub SVG albo skopiuj obraz."
+      "Wpisz lub wklej link, tekst, adres e-mail albo numer telefonu. Same linki i numery można poprawić jednym kliknięciem, żeby telefony mogły je otworzyć.",
+      "Nadaj mu styl: kształty kropek i narożników, kolory, logo na środku oraz opcjonalną ramkę z napisem SCAN ME.",
+      "Sprawdź wynik pod podglądem: odczytuje gotowy kod i informuje, czy da się go zeskanować.",
+      "Pobierz PNG lub SVG albo skopiuj obraz. Twoje ustawienia zostaną zapamiętane na następny raz."
     ]
   },
   "unit-converter": {

@@ -1780,7 +1780,8 @@
     "omErrTooLong": "Văn bản quá dài đối với mô hình này. Hãy rút ngắn lại, hoặc dùng Gemini với khóa của bạn để xử lý văn bản dài.",
     "omErrOther": "Không thể chạy mô hình: {msg}",
     "omAbout": "{name}, mã nguồn mở (giấy phép {licence}), từ Hugging Face.",
-    "omEngineShort": "Miễn phí, chạy trong trình duyệt này, không cần khóa"
+    "omEngineShort": "Miễn phí, chạy trong trình duyệt này, không cần khóa",
+    "continueWith": "Tiếp tục với"
   },
   "categories": {
     "pdf": {

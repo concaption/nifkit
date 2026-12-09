@@ -59,8 +59,27 @@
       "fontFromPdf": "Del PDF ({font})",
       "fontDefault": "Predeterminada de Word",
       "privacy": "Tu archivo nunca sale de este dispositivo. Los ajustes se recuerdan aquí.",
-      "remembered": "La configuración se recuerda en este navegador."
-    }
+      "remembered": "La configuración se recuerda en este navegador.",
+      "viewWord": "Word",
+      "viewPdf": "PDF original",
+      "originalNote": "Las páginas del PDF que elegiste, para comparar",
+      "choosePages": "Elegir páginas",
+      "pageN": "Página {n}",
+      "selectAll": "Seleccionar todo",
+      "selectNone": "No seleccionar nada",
+      "odd": "Impares",
+      "even": "Pares",
+      "selectedCount": "{n} de {total} seleccionadas",
+      "cancel": "Cancelar",
+      "done": "Listo",
+      "close": "Cerrar"
+    },
+    "howto": [
+      "Suelta un PDF o elige uno desde tu dispositivo. Su texto, títulos, listas y tablas se leen al instante.",
+      "Revisa la vista previa de Word. Cambia a PDF original para compararla con las páginas de origen.",
+      "Ajusta la configuración: texto editable o aspecto exacto, qué páginas, títulos, tablas, tamaño de página y fuente.",
+      "Descarga el .docx y ábrelo en Word, Google Docs, LibreOffice o Pages."
+    ]
   },
   "pdf-to-excel": {
     "name": "PDF a Excel",
@@ -185,8 +204,15 @@
       "gray": "Blanco y negro",
       "grayHint": "Hace los documentos escaneados más pequeños y limpios",
       "split": "Un PDF por página",
-      "splitHint": "Descarga un zip con un PDF separado por página"
-    }
+      "splitHint": "Descarga un zip con un PDF separado por página",
+      "addPhotos": "Añadir fotos"
+    },
+    "howto": [
+      "Suelta fotos o escaneos, elígelos desde tu dispositivo o haz una foto con tu móvil.",
+      "Arrastra las miniaturas para ordenarlas, gira las que estén de lado y añade más con la tarjeta Añadir fotos.",
+      "Elige el tamaño de página, los márgenes, las fotos por página y la calidad del archivo en Ajustes. La vista previa se actualiza sobre la marcha.",
+      "Ponle nombre al archivo, pulsa Crear PDF y descárgalo."
+    ]
   },
   "compress-pdf-to-size": {
     "name": "Comprimir PDF a un tamaño",

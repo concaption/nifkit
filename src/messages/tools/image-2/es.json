@@ -606,7 +606,6 @@
       "everywhere": "En todas partes",
       "cleanEdges": "Limpiar halos de color",
       "newBackground": "Reemplazar con un color",
-      "backgroundColor": "Fondo nuevo",
       "pickHint": "Haz clic en la imagen para elegir el color de fondo. Con Que toque los bordes se conservan los colores coincidentes dentro de tu sujeto.",
       "sample": "Probar con una imagen de ejemplo",
       "compare": "Mantén para comparar",
@@ -623,15 +622,18 @@
       "aiNoteCpu": "Usa BiRefNet-lite (licencia MIT) en tu procesador, ya que este navegador no tiene WebGPU compatible. El modelo se descarga una sola vez, unos {mb} MB, y luego se queda en la caché de tu navegador. Una foto puede tardar de 20 a 60 segundos. Tu foto nunca se sube a ningún servidor.",
       "aiDownloading": "Descargando el modelo (unos {mb} MB)… {p}%",
       "aiWorking": "Buscando el sujeto…",
-      "aiDone": "Listo. Descarga un PNG transparente o activa un nuevo color de fondo.",
       "aiFailed": "El modelo de IA no pudo ejecutarse en este navegador (puede que se haya quedado sin memoria). Prueba con una imagen más pequeña o usa Color liso.",
-      "aiTryCpu": "Probar en el procesador ({mb} MB)"
+      "aiTryCpu": "Probar en el procesador ({mb} MB)",
+      "backgroundColor": "Fondo",
+      "aiDone": "Listo. Descarga un PNG transparente o elige un color de fondo abajo.",
+      "transparent": "Transparente",
+      "customColour": "Cualquier color"
     },
     "howto": [
-      "Suelta una imagen en el recuadro, o pulsa Probar una imagen de ejemplo.",
-      "Para un fondo liso o blanco, deja Color liso y haz clic en el fondo para elegir el color que quieres quitar; después ajusta la tolerancia.",
-      "Para una foto con un fondo complejo, elige IA (cualquier foto). El modelo se descarga una sola vez, te muestra antes su tamaño y se ejecuta en tu dispositivo.",
-      "Si quieres, rellena el fondo con un color nuevo y luego descarga un PNG transparente o copia el resultado."
+      "Suelta una foto, pégala o prueba el ejemplo. El modo IA detecta el sujeto; el modelo se descarga una sola vez y después funciona sin conexión.",
+      "Espera un momento mientras se elimina el fondo en tu dispositivo. Tu foto nunca se sube.",
+      "Déjala transparente o haz clic en un color de fondo. Para logotipos y fotos de producto con fondo liso, el modo Color liso es instantáneo.",
+      "Descarga un PNG con transparencia o copia la imagen."
     ]
   },
   "remove-white-background": {
