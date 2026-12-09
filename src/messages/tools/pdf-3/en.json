@@ -139,7 +139,13 @@
       "decComma": "Comma (1.234,56)",
       "privacy": "Your file never leaves this device. Settings are remembered here.",
       "remembered": "Settings are remembered in this browser."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Tables are found on their own. For bank statements, try Whole page under What to extract.",
+      "Check the preview. Numbers come through as real numbers you can add up.",
+      "Download the .xlsx file, save a CSV, or copy and paste into Google Sheets."
+    ]
   },
   "jpg-to-pdf": {
     "name": "JPG to PDF",

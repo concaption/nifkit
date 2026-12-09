@@ -139,7 +139,13 @@
       "decComma": "Przecinek (1.234,56)",
       "privacy": "Plik nigdy nie opuszcza tego urządzenia. Ustawienia są zapamiętywane tutaj.",
       "remembered": "Ustawienia są zapamiętywane w tej przeglądarce."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub go wybierz. Nic nie jest przesyłane na serwer.",
+      "Tabele są wykrywane automatycznie. W przypadku wyciągów bankowych wybierz opcję Whole page w sekcji What to extract.",
+      "Sprawdź podgląd. Liczby są przenoszone jako prawdziwe liczby, które można sumować.",
+      "Pobierz plik .xlsx, zapisz CSV albo skopiuj i wklej dane do Google Sheets."
+    ]
   },
   "jpg-to-pdf": {
     "name": "JPG do PDF",

@@ -66,7 +66,13 @@
       "pageMarker": "--- Trang {n} ---",
       "textLabel": "Văn bản nhận dạng được",
       "note": "Các trang trông hoàn toàn như cũ: văn bản nhận dạng được nằm vô hình phía trên hình ảnh, nên bạn có thể tìm kiếm, chọn và sao chép trong mọi trình đọc PDF. Độ chính xác phụ thuộc vào chất lượng bản quét; bản quét thẳng, rõ nét ở 200 đến 300 dpi cho kết quả tốt nhất."
-    }
+    },
+    "howto": [
+      "Thả tệp PDF đã quét vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn ngôn ngữ của tài liệu. Bạn có thể chọn nhiều ngôn ngữ.",
+      "Nhấn Cho phép tìm kiếm. Từng trang được đọc ngay trên thiết bị của bạn nên tệp lớn sẽ mất một lúc.",
+      "Tải xuống PDF có thể tìm kiếm hoặc sao chép văn bản đã nhận dạng."
+    ]
   },
   "excel-to-pdf": {
     "name": "Excel sang PDF",

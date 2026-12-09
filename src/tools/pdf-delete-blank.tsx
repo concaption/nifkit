@@ -4,7 +4,7 @@ import { Download } from "@/components/icons";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Slider } from "@/components/ui/Slider";
-import { ErrorText, baseName, download, fmt, type ToolProps } from "./kit";
+import { ErrorText, baseName, fmt, type ToolProps, useResultCard } from "./kit";
 import { openPdfLib, pdfBlob } from "./_pdf/core";
 import { pageInk } from "./_pdf/blank";
 import { PagePicker } from "./_pdf/PagePicker";
@@ -14,6 +14,7 @@ import { PdfInput, usePdfFile } from "./_pdf/PdfFile";
 
 export default function PdfDeleteBlank({ t, c }: ToolProps) {
   const pdf = usePdfFile();
+  const res = useResultCard(c, [pdf.version]);
   const { doc } = usePdfjs(pdf.bytes);
   const thumbs = useThumbs(doc);
   const [ratios, setRatios] = useState<number[]>([]);
@@ -50,7 +51,7 @@ export default function PdfDeleteBlank({ t, c }: ToolProps) {
     try {
       const d = await openPdfLib(pdf.bytes);
       [...sel].sort((a, b) => b - a).forEach((i) => d.removePage(i));
-      download(pdfBlob(await d.save({ useObjectStreams: true })), `${baseName(pdf.file.name)}-no-blanks.pdf`);
+      res.show(pdfBlob(await d.save({ useObjectStreams: true })), `${baseName(pdf.file.name)}-no-blanks.pdf`);
     } catch {
       setErr(t.failed);
     }
@@ -93,6 +94,7 @@ export default function PdfDeleteBlank({ t, c }: ToolProps) {
             )}
           />
           <ErrorText msg={err} />
+          {res.card}
         </>
       )}
     </div>

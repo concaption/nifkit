@@ -19,7 +19,13 @@
       "printHint": "Wähle im Druckdialog „Als PDF speichern“.",
       "limits": "Überschriften, Listen, Fett, Kursiv, Links, Tabellen, Fußnoten und Bilder bleiben erhalten. Kopf- und Fußzeilen, Spalten, Textfelder und genaue Schriftarten werden vereinfacht, daher entspricht das Layout nicht exakt dem in Word.",
       "warnings": "{n} nicht unterstützte(s) Element(e) wurden übersprungen."
-    }
+    },
+    "howto": [
+      "Ziehe eine .docx-Datei hierher oder wähle eine aus. Es wird nichts hochgeladen.",
+      "Prüfe die Vorschau. Ändere bei Bedarf Papierformat, Ränder, Schriftart oder Schriftgröße.",
+      "Klicke auf „Als PDF speichern“. Das Druckfenster deines Browsers öffnet sich.",
+      "Wähle „Als PDF speichern“ als Drucker und speichere. Der Text im PDF bleibt markierbar."
+    ]
   },
   "pdf-protect": {
     "name": "PDF schützen",

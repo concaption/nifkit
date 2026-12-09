@@ -139,7 +139,13 @@
       "decComma": "Virgule (1.234,56)",
       "privacy": "Votre fichier ne quitte jamais cet appareil. Les réglages sont mémorisés ici.",
       "remembered": "Les paramètres sont mémorisés dans ce navigateur."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est envoyé en ligne.",
+      "Les tableaux sont détectés automatiquement. Pour les relevés bancaires, essayez Page entière sous Éléments à extraire.",
+      "Vérifiez l'aperçu. Les nombres sont de vrais nombres que vous pouvez additionner.",
+      "Téléchargez le fichier .xlsx, enregistrez un CSV ou copiez-collez dans Google Sheets."
+    ]
   },
   "jpg-to-pdf": {
     "name": "JPG en PDF",

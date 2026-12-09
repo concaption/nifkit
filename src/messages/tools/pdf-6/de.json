@@ -66,7 +66,13 @@
       "pageMarker": "--- Seite {n} ---",
       "textLabel": "Erkannter Text",
       "note": "Die Seiten sehen exakt gleich aus: Der erkannte Text liegt unsichtbar über dem Bild, sodass du ihn in jedem PDF-Reader durchsuchen, auswählen und kopieren kannst. Die Genauigkeit hängt von der Scanqualität ab; gerade, scharfe Scans mit 200 bis 300 dpi funktionieren am besten."
-    }
+    },
+    "howto": [
+      "Ziehe ein gescanntes PDF hierher oder wähle eines aus. Es wird nichts hochgeladen.",
+      "Wähle die Sprache, in der das Dokument verfasst ist. Du kannst auch mehrere auswählen.",
+      "Klicke auf „Durchsuchbar machen“. Jede Seite wird auf deinem Gerät gelesen, daher dauert es bei großen Dateien eine Weile.",
+      "Lade das durchsuchbare PDF herunter oder kopiere den erkannten Text."
+    ]
   },
   "excel-to-pdf": {
     "name": "Excel zu PDF",

@@ -139,7 +139,13 @@
       "decComma": "Komma (1.234,56)",
       "privacy": "Deine Datei verlässt nie dieses Gerät. Die Einstellungen werden hier gespeichert.",
       "remembered": "Einstellungen werden in diesem Browser gespeichert."
-    }
+    },
+    "howto": [
+      "PDF hier ablegen oder auswählen. Es wird nichts hochgeladen.",
+      "Tabellen werden automatisch erkannt. Bei Kontoauszügen probiere unter „Was extrahieren“ die Option „Ganze Seite“.",
+      "Prüfe die Vorschau. Zahlen werden als echte Zahlen übernommen, mit denen du rechnen kannst.",
+      "Lade die .xlsx-Datei herunter, speichere als CSV oder kopiere die Daten in Google Sheets."
+    ]
   },
   "jpg-to-pdf": {
     "name": "JPG in PDF",

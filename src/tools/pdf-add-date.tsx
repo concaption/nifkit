@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { DatePicker } from "@/components/ui/DatePicker";
-import { Check, MoreOptions, Controls, ErrorText, baseName, download, type ToolProps } from "./kit";
+import { Check, MoreOptions, Controls, ErrorText, baseName, type ToolProps, useResultCard } from "./kit";
 import { openPdfLib, pdfBlob, tryRanges } from "./_pdf/core";
 import { DATE_FORMATS, formatDate, formatTime, parseInputDate } from "./_pdf/datefmt";
 import { PdfInput, usePdfFile } from "./_pdf/PdfFile";
@@ -15,6 +15,7 @@ import { toInput } from "./dates";
 
 export default function PdfAddDate({ t, c }: ToolProps) {
   const pdf = usePdfFile();
+  const res = useResultCard(c, [pdf.version]);
   const [date, setDate] = useState(() => toInput(new Date()));
   const [fmtKey, setFmtKey] = useState<string>("long");
   const [prefix, setPrefix] = useState("");
@@ -35,7 +36,7 @@ export default function PdfAddDate({ t, c }: ToolProps) {
     try {
       const doc = await openPdfLib(pdf.bytes);
       await apply(doc, targets);
-      download(pdfBlob(await doc.save({ useObjectStreams: true })), `${baseName(pdf.file.name)}-dated.pdf`);
+      res.show(pdfBlob(await doc.save({ useObjectStreams: true })), `${baseName(pdf.file.name)}-dated.pdf`);
     } catch {
       setErr(t.failed);
     }
@@ -74,6 +75,7 @@ export default function PdfAddDate({ t, c }: ToolProps) {
             </Controls>
           </StampLayout>
           <ErrorText msg={err} />
+          {res.card}
         </>
       )}
     </div>

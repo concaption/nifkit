@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Download } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { Controls, ErrorText, baseName, download, fmt, type ToolProps } from "./kit";
+import { Controls, ErrorText, baseName, fmt, type ToolProps, useResultCard } from "./kit";
 import { pdfBlob, tryRanges } from "./_pdf/core";
 import { pickPages } from "./_pdf/ops";
 import { PageGrid, usePdfjs, useThumbs } from "./_pdf/pages";
@@ -22,6 +22,7 @@ export function reverseOrder(total: number, part: number[] | null) {
 
 export default function PdfReverse({ t, c }: ToolProps) {
   const pdf = usePdfFile();
+  const res = useResultCard(c, [pdf.version]);
   const { doc } = usePdfjs(pdf.bytes);
   const thumbs = useThumbs(doc, 140);
   const [range, setRange] = useState("");
@@ -34,7 +35,7 @@ export default function PdfReverse({ t, c }: ToolProps) {
     setBusy(true);
     setErr("");
     try {
-      download(pdfBlob(await pickPages(pdf.bytes, order)), `${baseName(pdf.file.name)}-reversed.pdf`);
+      res.show(pdfBlob(await pickPages(pdf.bytes, order)), `${baseName(pdf.file.name)}-reversed.pdf`);
     } catch {
       setErr(t.failed);
     }
@@ -57,6 +58,7 @@ export default function PdfReverse({ t, c }: ToolProps) {
           <p className="text-sm font-medium text-text-primary">{t.preview}</p>
           <PageGrid size="sm" items={order.map((p, i) => ({ key: `${i}-${p}`, thumb: thumbs[p], label: `${i + 1} · ${fmt(t.page, { n: p + 1 })}` }))} />
           <ErrorText msg={err} />
+          {res.card}
         </>
       )}
     </div>

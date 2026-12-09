@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { Check, ErrorText, MoreOptions, Segmented, baseName, download, fmt, type ToolProps } from "./kit";
+import { Check, ErrorText, MoreOptions, Segmented, baseName, fmt, type ToolProps, useResultCard } from "./kit";
 import { openPdfLib, pdfBlob } from "./_pdf/core";
 import { stripMetadata } from "./_pdf/meta";
 import { OverlayPage, OverlayShell, burnRedactions, oid, useObjects, type Geom, type Obj } from "./_pdf/overlay";
@@ -24,6 +24,7 @@ const PRESETS: Record<string, RegExp> = {
 
 export default function PdfRedact({ t, c }: ToolProps) {
   const pdf = usePdfFile();
+  const res = useResultCard(c, [pdf.version]);
   const { doc } = usePdfjs(pdf.bytes);
   const o = useObjects();
   const [page, setPage] = useState(0);
@@ -68,7 +69,7 @@ export default function PdfRedact({ t, c }: ToolProps) {
       const d = await openPdfLib(pdf.bytes);
       await burnRedactions(d, doc, o.objs, { dpi: +dpi, color, pages: allPages ? Array.from({ length: pdf.pages }, (_, i) => i) : undefined });
       if (meta) await stripMetadata(d);
-      download(pdfBlob(await d.save({ useObjectStreams: true })), `${baseName(pdf.file.name)}-redacted.pdf`);
+      res.show(pdfBlob(await d.save({ useObjectStreams: true })), `${baseName(pdf.file.name)}-redacted.pdf`);
     } catch {
       setErr(t.failed);
     }
@@ -180,6 +181,7 @@ export default function PdfRedact({ t, c }: ToolProps) {
             <OverlayPage doc={doc} page={page} objs={o.objs.filter((x) => x.page === page)} selected={o.selected} onSelect={o.setSelected} onChange={o.change} onAdd={o.add} mode={tool === "draw" ? "drag" : "select"} create={create} preview={{ fill: color, opacity: 0.6, color }} />
           </OverlayShell>
           <ErrorText msg={err} />
+          {res.card}
         </>
       )}
     </div>

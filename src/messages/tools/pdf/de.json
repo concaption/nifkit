@@ -614,7 +614,13 @@
       "typeOrder": "Reihenfolge eingeben",
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist falsch."
-    }
+    },
+    "howto": [
+      "Zieh eine PDF hierher oder wähle eine aus. Nichts wird hochgeladen.",
+      "Zieh die Seitenvorschauen in die neue Reihenfolge.",
+      "Oder gib die gewünschte Reihenfolge ein, z. B. 3, 1, 2, und klick auf „Anwenden“.",
+      "Klick auf „PDF speichern“ und lade sie herunter."
+    ]
   },
   "pdf-sign": {
     "name": "PDF unterschreiben",
@@ -716,13 +722,18 @@
       "undo": "Rückgängig",
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist falsch."
-    }
+    },
+    "howto": [
+      "Zieh eine PDF hierher oder wähle eine aus. Nichts wird hochgeladen.",
+      "Wähle ein Werkzeug: Markieren, Unterstreichen, Durchstreichen, Zeichnen, Text oder Kommentar.",
+      "Klick oder zieh auf der Seite, um Markierungen einzufügen. Wähle eine Markierung aus, um sie zu ändern oder zu löschen.",
+      "Klick auf „Kommentierte PDF speichern“ und lade sie herunter."
+    ]
   },
   "pdf-redact": {
     "name": "PDF schwärzen",
     "desc": "Text endgültig schwärzen: Suchen oder Bereiche zeichnen, und der verdeckte Inhalt wird dauerhaft aus der Datei entfernt.",
     "t": {
-      "apply": "Schwärzen und herunterladen",
       "badPdf": "Diese PDF konnte nicht geöffnet werden. Sie ist möglicherweise beschädigt oder keine PDF.",
       "badRegex": "Dieser reguläre Ausdruck ist ungültig.",
       "black": "Schwarz",
@@ -761,8 +772,15 @@
       "white": "Weiß",
       "wrongPassword": "Das Passwort ist falsch.",
       "searchPlaceholder": "Name, Kontonummer, Adresse …",
-      "quickFind": "Alle markieren:"
-    }
+      "quickFind": "Alle markieren:",
+      "apply": "PDF schwärzen"
+    },
+    "howto": [
+      "Zieh eine PDF hierher oder wähle eine aus. Nichts wird hochgeladen.",
+      "Suche nach Wörtern zum Schwärzen oder zieh Kästen über alles, was weg soll.",
+      "Prüfe jede Seite. Beim Schwärzen wird der Text unter den Kästen endgültig entfernt, nicht nur verdeckt.",
+      "Klick auf „PDF schwärzen“ und lade die bereinigte Kopie herunter. Bewahre das Original an einem sicheren Ort auf."
+    ]
   },
   "pdf-unlock": {
     "name": "PDF entsperren",
@@ -816,7 +834,13 @@
       "wrongPassword": "Das Passwort ist falsch.",
       "zoomIn": "Vergrößern",
       "zoomOut": "Verkleinern"
-    }
+    },
+    "howto": [
+      "Zieh eine PDF hierher oder wähle eine aus. Nichts wird hochgeladen.",
+      "Scrolle, zoome, drehe oder spring zu einer Seite.",
+      "Suche im ganzen Dokument nach Wörtern.",
+      "Die Datei bleibt auf deinem Gerät, private Dokumente bleiben also privat."
+    ]
   },
   "pdf-to-text": {
     "name": "PDF in Text",
@@ -840,7 +864,13 @@
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist falsch.",
       "statsLine": "{pages} Seiten · {words} Wörter · {chars} Zeichen"
-    }
+    },
+    "howto": [
+      "Zieh eine PDF hierher oder wähle eine aus. Nichts wird hochgeladen.",
+      "Der Text aller Seiten wird sofort ausgelesen.",
+      "Behalte die ursprünglichen Zeilen bei oder füge sie zu Absätzen zusammen.",
+      "Kopiere den Text oder lade ihn als .txt-Datei herunter."
+    ]
   },
   "images-to-pdf": {
     "name": "Bilder in PDF",
@@ -858,7 +888,13 @@
       "pageSize": "Seitengröße",
       "portrait": "Hochformat",
       "small": "Klein"
-    }
+    },
+    "howto": [
+      "Zieh deine Bilder hierher: JPG, PNG, WebP und mehr. Nichts wird hochgeladen.",
+      "Zieh sie in die gewünschte Reihenfolge.",
+      "Wähle bei Bedarf Seitengröße, Ausrichtung und Ränder.",
+      "Klick auf „PDF erstellen“ und lade die Datei herunter."
+    ]
   },
   "pdf-to-jpg": {
     "name": "PDF in JPG",
@@ -1068,7 +1104,13 @@
       "tr": "Oben rechts",
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist falsch."
-    }
+    },
+    "howto": [
+      "Lege hier eine PDF ab oder wähle eine aus. Es wird nichts hochgeladen.",
+      "Gib den Text für jede Ecke ein. Nutze {file}, {date}, {page} und {total} für Dateiname, Datum und Seitenzahlen.",
+      "Überspringe bei Bedarf die erste Seite, wähle die Schriftgröße und prüfe die Vorschau.",
+      "Klicke auf „PDF speichern“ und lade die Datei herunter."
+    ]
   },
   "pdf-add-date": {
     "name": "Datum in PDF einfügen",
@@ -1106,7 +1148,13 @@
       "unlock": "Entsperren",
       "withTime": "Aktuelle Uhrzeit einfügen",
       "wrongPassword": "Das Passwort ist falsch."
-    }
+    },
+    "howto": [
+      "Zieh eine PDF hierher oder wähle eine aus. Nichts wird hochgeladen.",
+      "Wähle das Datum und das Format, z. B. 2026-12-09 oder 9. Dezember 2026.",
+      "Wähle, wo das Datum stehen soll, und prüfe die Vorschau.",
+      "Klick auf „PDF mit Datum speichern“ und lade sie herunter."
+    ]
   },
   "pdf-bates": {
     "name": "Bates-Nummerierung",
@@ -1147,7 +1195,13 @@
       "tr": "Oben rechts",
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist falsch."
-    }
+    },
+    "howto": [
+      "Zieh eine PDF oder einen ganzen Satz hierher. Nichts wird hochgeladen.",
+      "Gib das Präfix ein, z. B. ACME-, die Startnummer und die Anzahl der Stellen.",
+      "Wähle, wo die Nummer stehen soll, und prüfe die Vorschau.",
+      "Klick auf „Nummerieren“ und lade das Ergebnis herunter. Ein Satz kommt als ZIP mit einem Verzeichnis der Nummernbereiche."
+    ]
   },
   "pdf-duplicate": {
     "name": "PDF-Seiten duplizieren",
@@ -1176,7 +1230,13 @@
       "selectedCount": "{n} von {total} ausgewählt",
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist falsch."
-    }
+    },
+    "howto": [
+      "Zieh eine PDF hierher oder wähle eine aus. Nichts wird hochgeladen.",
+      "Wähle die Seiten, die du kopieren möchtest.",
+      "Wähle, wohin die Kopien sollen: direkt nach jede Seite, an den Anfang oder ans Ende.",
+      "Klick auf „PDF speichern“ und lade sie herunter."
+    ]
   },
   "pdf-reverse": {
     "name": "PDF-Seiten umkehren",
@@ -1195,7 +1255,13 @@
       "save": "Umgekehrtes PDF speichern",
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist nicht korrekt."
-    }
+    },
+    "howto": [
+      "Zieh eine PDF hierher oder wähle eine aus. Nichts wird hochgeladen.",
+      "Das ganze Dokument wird umgekehrt. Um nur einige Seiten umzukehren, gib einen Bereich ein.",
+      "Prüfe die neue Reihenfolge in der Vorschau.",
+      "Klick auf „Umgekehrte PDF speichern“ und lade sie herunter."
+    ]
   },
   "pdf-delete-blank": {
     "name": "Leere Seiten entfernen",
@@ -1203,7 +1269,6 @@
     "t": {
       "badPdf": "Dieses PDF konnte nicht geöffnet werden. Es ist möglicherweise beschädigt oder keine PDF-Datei.",
       "badRange": "Prüfe die Seitenzahlen. Verwende Angaben wie 1-3, 5, 8-.",
-      "delete": "Seiten entfernen und herunterladen",
       "even": "Gerade",
       "failed": "Beim Verarbeiten dieses PDF ist ein Fehler aufgetreten.",
       "inkBelow": "{v}%",
@@ -1223,8 +1288,15 @@
       "sensitivityHint": "Erhöhe den Wert für Scans mit Flecken oder schwachen Spuren. Jede Seite zeigt, wie viel davon bedruckt ist.",
       "summary": "{del} Seiten entfernt, {keep} behalten",
       "unlock": "Entsperren",
-      "wrongPassword": "Das Passwort ist nicht korrekt."
-    }
+      "wrongPassword": "Das Passwort ist nicht korrekt.",
+      "delete": "Leere Seiten entfernen"
+    },
+    "howto": [
+      "Zieh eine PDF hierher oder wähle eine aus. Nichts wird hochgeladen.",
+      "Leere Seiten werden automatisch erkannt und ausgewählt.",
+      "Verschiebe den Empfindlichkeitsregler, falls eine Seite falsch erkannt wird, oder tippe auf Seiten, um die Auswahl zu ändern.",
+      "Klick auf „Leere Seiten entfernen“ und lade die bereinigte PDF herunter."
+    ]
   },
   "pdf-screenshot": {
     "name": "PDF-Screenshot",
@@ -1247,7 +1319,13 @@
       "transparent": "Transparenter Hintergrund",
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist nicht korrekt."
-    }
+    },
+    "howto": [
+      "Zieh eine PDF hierher oder wähle eine aus. Nichts wird hochgeladen.",
+      "Geh zur gewünschten Seite.",
+      "Zieh einen Rahmen um den Bereich, den du erfassen willst, oder nimm die ganze Seite.",
+      "Lade das PNG herunter. Es ist schärfer als ein Screenshot deines Bildschirms."
+    ]
   },
   "pdf-compare": {
     "name": "PDFs vergleichen",
@@ -1300,7 +1378,13 @@
       "noChangesPage": "Keine Textänderungen auf dieser Seite.",
       "textReport": "PDF-Textvergleich ([-entfernt-] {+hinzugefügt+})",
       "textNote": "Der Text wird in Leserichtung (von oben nach unten, von links nach rechts) gelesen und Wort für Wort verglichen. Mehrspaltige Seiten werden spaltenübergreifend gelesen, und Layout, Schriftarten und Bilder werden hier nicht verglichen: Nutzen Sie dafür die Bildansichten."
-    }
+    },
+    "howto": [
+      "Zieh die zwei PDFs hierher, die du vergleichen willst. Nichts wird hochgeladen.",
+      "Sieh sie nebeneinander, überlagert, blinkend oder als Differenzbild an.",
+      "Jede Seite bekommt einen Änderungswert, so springst du direkt zu den Änderungen.",
+      "Damit kannst du eine neue Version eines Vertrags oder einen Korrekturabzug prüfen."
+    ]
   },
   "pdf-inspector": {
     "name": "PDF-Metadaten-Editor",
@@ -1342,7 +1426,13 @@
       "wrongPassword": "Das Passwort ist nicht korrekt.",
       "xmp": "XMP-Metadaten",
       "yes": "Ja"
-    }
+    },
+    "howto": [
+      "Zieh eine PDF hierher oder wähle eine aus. Nichts wird hochgeladen.",
+      "Sieh dir Titel, Autor, Seitengröße, PDF-Version und mehr an.",
+      "Bearbeite Titel, Autor, Betreff, Stichwörter oder Datumsangaben.",
+      "Klick auf „PDF mit neuen Metadaten speichern“ und lade sie herunter."
+    ]
   },
   "pdf-remove-metadata": {
     "name": "PDF-Metadaten entfernen",
@@ -1371,12 +1461,18 @@
       "pageCount": "{n} Seiten",
       "password": "Passwort",
       "pieceInfo": "App-Daten entfernt",
-      "strip": "Metadaten entfernen und herunterladen",
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist nicht korrekt.",
       "xmpPacket": "XMP-Paket, {size}",
-      "xmpRemoved": "XMP-Pakete entfernt"
-    }
+      "xmpRemoved": "XMP-Pakete entfernt",
+      "strip": "Metadaten entfernen"
+    },
+    "howto": [
+      "Lege hier eine PDF ab oder wähle eine aus. Es wird nichts hochgeladen.",
+      "Sieh dir an, was die Datei darüber verrät, wer sie wann erstellt hat.",
+      "Wähle, ob der Titel erhalten bleiben soll. Autor, Apps, Datumsangaben und XMP-Daten werden entfernt.",
+      "Klicke auf „Metadaten entfernen“ und lade die bereinigte Kopie herunter."
+    ]
   },
   "pdf-size-analyzer": {
     "name": "PDF-Größenanalyse",
@@ -1415,6 +1511,12 @@
       "tipImages": "Bilder machen den größten Teil dieser Datei aus. „PDF komprimieren“ kann sie meist deutlich verkleinern.",
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist nicht korrekt."
-    }
+    },
+    "howto": [
+      "Zieh eine PDF hierher oder wähle eine aus. Nichts wird hochgeladen.",
+      "Sieh, was den Platz belegt: Bilder, Schriften, Seiteninhalte und Anhänge.",
+      "Die größten Elemente stehen ganz oben.",
+      "Verkleinere die Datei dann mit „PDF komprimieren“ oder entferne, was du nicht brauchst."
+    ]
   }
 }

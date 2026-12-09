@@ -66,7 +66,13 @@
       "pageMarker": "--- Page {n} ---",
       "textLabel": "Recognised text",
       "note": "The pages look exactly the same: the recognised text sits invisibly on top of the image, so you can search, select and copy it in any PDF reader. Accuracy depends on scan quality; straight, sharp scans at 200 to 300 dpi work best."
-    }
+    },
+    "howto": [
+      "Drop a scanned PDF here or choose one. Nothing is uploaded.",
+      "Pick the language the document is written in. You can pick more than one.",
+      "Press Make searchable. Each page is read on your device, so big files take a while.",
+      "Download the searchable PDF, or copy the recognised text."
+    ]
   },
   "excel-to-pdf": {
     "name": "Excel to PDF",

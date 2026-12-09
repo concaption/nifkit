@@ -19,7 +19,13 @@
       "printHint": "Elige \"Guardar como PDF\" en el cuadro de diálogo de impresión.",
       "limits": "Se conservan los títulos, las listas, la negrita, la cursiva, los enlaces, las tablas, las notas al pie y las imágenes. Los encabezados, los pies de página, las columnas, los cuadros de texto y las fuentes exactas se simplifican, así que el diseño no coincidirá exactamente con Word.",
       "warnings": "Se omitieron {n} elemento(s) no compatibles."
-    }
+    },
+    "howto": [
+      "Suelta aquí un archivo .docx o elige uno. No se sube nada.",
+      "Revisa la vista previa. Cambia el tamaño del papel, los márgenes, la fuente o el tamaño del texto si hace falta.",
+      "Pulsa Guardar como PDF. Se abrirá la ventana de impresión del navegador.",
+      "Elige Guardar como PDF como impresora y guarda el archivo. El texto del PDF seguirá siendo seleccionable."
+    ]
   },
   "pdf-protect": {
     "name": "Proteger PDF",

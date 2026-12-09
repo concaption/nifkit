@@ -139,7 +139,13 @@
       "decComma": "Dấu phẩy (1.234,56)",
       "privacy": "Tệp của bạn không bao giờ rời khỏi thiết bị này. Cài đặt được lưu tại đây.",
       "remembered": "Cài đặt được lưu trong trình duyệt này."
-    }
+    },
+    "howto": [
+      "Thả file PDF vào đây hoặc chọn file. Không có gì bị tải lên.",
+      "Bảng được tìm tự động. Với sao kê ngân hàng, hãy thử chọn Cả trang ở mục Nội dung cần trích xuất.",
+      "Kiểm tra bản xem trước. Số được giữ đúng dạng số để bạn có thể cộng.",
+      "Tải file .xlsx, lưu CSV hoặc sao chép rồi dán vào Google Sheets."
+    ]
   },
   "jpg-to-pdf": {
     "name": "JPG sang PDF",

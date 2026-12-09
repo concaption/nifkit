@@ -614,7 +614,13 @@
       "typeOrder": "Nhập thứ tự",
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Kéo ảnh thu nhỏ của các trang theo thứ tự mới.",
+      "Hoặc nhập thứ tự bạn muốn, ví dụ 3, 1, 2, rồi nhấn Áp dụng.",
+      "Nhấn Lưu PDF và tải về."
+    ]
   },
   "pdf-sign": {
     "name": "Ký PDF",
@@ -716,13 +722,18 @@
       "undo": "Hoàn tác",
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn công cụ: tô sáng, gạch dưới, gạch ngang, vẽ, văn bản hoặc ghi chú.",
+      "Nhấp hoặc kéo trên trang để thêm đánh dấu. Chọn một đánh dấu để sửa hoặc xóa.",
+      "Nhấn Lưu PDF đã chú thích và tải về."
+    ]
   },
   "pdf-redact": {
     "name": "Che thông tin PDF",
     "desc": "Bôi đen văn bản vĩnh viễn: tìm kiếm hoặc vẽ vùng cần che, nội dung bị che sẽ được xóa hẳn khỏi tệp.",
     "t": {
-      "apply": "Che và tải xuống",
       "badPdf": "Không mở được PDF này. Tệp có thể bị hỏng hoặc không phải PDF.",
       "badRegex": "Biểu thức chính quy không hợp lệ.",
       "black": "Đen",
@@ -761,8 +772,15 @@
       "white": "Trắng",
       "wrongPassword": "Mật khẩu không đúng.",
       "searchPlaceholder": "Họ tên, số tài khoản, địa chỉ...",
-      "quickFind": "Đánh dấu tất cả:"
-    }
+      "quickFind": "Đánh dấu tất cả:",
+      "apply": "Che thông tin PDF"
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Tìm những từ cần bôi đen, hoặc vẽ khung lên phần cần xóa.",
+      "Kiểm tra mọi trang. Văn bản dưới khung sẽ bị xóa vĩnh viễn, không chỉ bị ẩn đi.",
+      "Nhấn Che thông tin PDF và tải bản đã xử lý. Hãy cất bản gốc ở nơi an toàn."
+    ]
   },
   "pdf-unlock": {
     "name": "Mở khóa PDF",
@@ -816,7 +834,13 @@
       "wrongPassword": "Mật khẩu không đúng.",
       "zoomIn": "Phóng to",
       "zoomOut": "Thu nhỏ"
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Cuộn, thu phóng, xoay hoặc nhảy đến một trang.",
+      "Tìm từ trong toàn bộ tài liệu.",
+      "Tệp vẫn nằm trên thiết bị của bạn, nên tài liệu riêng tư luôn được giữ kín."
+    ]
   },
   "pdf-to-text": {
     "name": "PDF sang văn bản",
@@ -840,7 +864,13 @@
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng.",
       "statsLine": "{pages} trang · {words} từ · {chars} ký tự"
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Văn bản của mọi trang được trích xuất ngay.",
+      "Giữ nguyên các dòng gốc, hoặc nối chúng thành đoạn văn.",
+      "Sao chép văn bản hoặc tải về dưới dạng tệp .txt."
+    ]
   },
   "images-to-pdf": {
     "name": "Ảnh sang PDF",
@@ -858,7 +888,13 @@
       "pageSize": "Khổ giấy",
       "portrait": "Dọc",
       "small": "Nhỏ"
-    }
+    },
+    "howto": [
+      "Thả ảnh của bạn vào đây: JPG, PNG, WebP và nhiều định dạng khác. Không có gì được tải lên.",
+      "Kéo để sắp xếp theo thứ tự bạn muốn.",
+      "Chọn khổ giấy, hướng trang và lề nếu cần.",
+      "Nhấn Tạo PDF và tải tệp về."
+    ]
   },
   "pdf-to-jpg": {
     "name": "PDF sang JPG",
@@ -1068,7 +1104,13 @@
       "tr": "Trên phải",
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả file PDF vào đây hoặc chọn một file. Không có gì bị tải lên.",
+      "Nhập nội dung cho từng góc. Dùng {file}, {date}, {page} và {total} để chèn tên file, ngày và số trang.",
+      "Bỏ qua trang đầu nếu cần, chọn cỡ chữ và kiểm tra bản xem trước.",
+      "Nhấn Lưu PDF rồi tải về."
+    ]
   },
   "pdf-add-date": {
     "name": "Thêm ngày vào PDF",
@@ -1106,7 +1148,13 @@
       "unlock": "Mở khóa",
       "withTime": "Kèm giờ hiện tại",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn ngày và định dạng, ví dụ 2026-12-09 hoặc ngày 9 tháng 12 năm 2026.",
+      "Chọn vị trí đặt ngày và kiểm tra bản xem trước.",
+      "Nhấn Lưu PDF có ngày và tải về."
+    ]
   },
   "pdf-bates": {
     "name": "Đánh số Bates",
@@ -1147,7 +1195,13 @@
       "tr": "Trên phải",
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả một tệp PDF hoặc cả bộ vào đây. Không có gì được tải lên.",
+      "Nhập tiền tố, ví dụ ACME-, số bắt đầu và số chữ số.",
+      "Chọn vị trí đặt số và kiểm tra bản xem trước.",
+      "Nhấn Đánh số và tải về. Cả bộ sẽ được đóng thành tệp ZIP kèm danh mục các dải số."
+    ]
   },
   "pdf-duplicate": {
     "name": "Nhân bản trang PDF",
@@ -1176,7 +1230,13 @@
       "selectedCount": "Đã chọn {n}/{total}",
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn các trang bạn muốn sao chép.",
+      "Chọn vị trí đặt bản sao: ngay sau mỗi trang, hoặc ở đầu hay cuối tài liệu.",
+      "Nhấn Lưu PDF và tải về."
+    ]
   },
   "pdf-reverse": {
     "name": "Đảo ngược trang PDF",
@@ -1195,7 +1255,13 @@
       "save": "Lưu PDF đã đảo ngược",
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Toàn bộ tài liệu được đảo ngược. Nếu chỉ muốn đảo một số trang, hãy nhập khoảng trang.",
+      "Kiểm tra thứ tự mới trong bản xem trước.",
+      "Nhấn Lưu PDF đã đảo và tải về."
+    ]
   },
   "pdf-delete-blank": {
     "name": "Xóa trang trắng",
@@ -1203,7 +1269,6 @@
     "t": {
       "badPdf": "Không mở được PDF này. Tệp có thể bị hỏng hoặc không phải PDF.",
       "badRange": "Kiểm tra lại số trang. Nhập dạng như 1-3, 5, 8-.",
-      "delete": "Xóa trang và tải xuống",
       "even": "Chẵn",
       "failed": "Đã xảy ra lỗi khi xử lý PDF này.",
       "inkBelow": "{v}%",
@@ -1223,8 +1288,15 @@
       "sensitivityHint": "Tăng mức này với bản quét có đốm hoặc vết mờ. Mỗi trang đều hiển thị tỷ lệ diện tích có mực.",
       "summary": "Đã xóa {del} trang, giữ lại {keep}",
       "unlock": "Mở khóa",
-      "wrongPassword": "Mật khẩu không đúng."
-    }
+      "wrongPassword": "Mật khẩu không đúng.",
+      "delete": "Xóa trang trắng"
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Các trang trắng được tự động tìm và chọn.",
+      "Kéo thanh độ nhạy nếu có trang bị chọn nhầm, hoặc chạm vào trang để đổi lựa chọn.",
+      "Nhấn Xóa trang trắng và tải tệp PDF đã dọn sạch."
+    ]
   },
   "pdf-screenshot": {
     "name": "Chụp màn hình PDF",
@@ -1247,7 +1319,13 @@
       "transparent": "Nền trong suốt",
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Đi đến trang bạn muốn.",
+      "Kéo khung quanh vùng cần chụp, hoặc lấy cả trang.",
+      "Tải ảnh PNG về. Ảnh này sắc nét hơn ảnh chụp màn hình."
+    ]
   },
   "pdf-compare": {
     "name": "So sánh PDF",
@@ -1300,7 +1378,13 @@
       "noChangesPage": "Trang này không có thay đổi văn bản.",
       "textReport": "So sánh văn bản PDF ([-đã xóa-] {+đã thêm+})",
       "textNote": "Văn bản được đọc theo thứ tự đọc (từ trên xuống dưới, từ trái sang phải) và so sánh từng từ. Các trang nhiều cột sẽ được đọc ngang qua các cột, còn bố cục, phông chữ và hình ảnh không được so sánh ở đây: hãy dùng chế độ xem hình ảnh cho những phần đó."
-    }
+    },
+    "howto": [
+      "Thả hai tệp PDF cần so sánh vào đây. Không có gì được tải lên.",
+      "Xem song song, chồng lớp, nhấp nháy hoặc dưới dạng bản đồ khác biệt.",
+      "Mỗi trang có một điểm mức độ thay đổi, giúp bạn nhảy đến chỗ đã sửa.",
+      "Dùng để kiểm tra phiên bản mới của hợp đồng hoặc bản in thử."
+    ]
   },
   "pdf-inspector": {
     "name": "Chỉnh sửa metadata PDF",
@@ -1342,7 +1426,13 @@
       "wrongPassword": "Mật khẩu không đúng.",
       "xmp": "Metadata XMP",
       "yes": "Có"
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Xem tiêu đề, tác giả, khổ trang, phiên bản PDF và nhiều thông tin khác.",
+      "Sửa tiêu đề, tác giả, chủ đề, từ khóa hoặc ngày.",
+      "Nhấn Lưu PDF với siêu dữ liệu mới và tải về."
+    ]
   },
   "pdf-remove-metadata": {
     "name": "Xóa metadata PDF",
@@ -1371,12 +1461,18 @@
       "pageCount": "{n} trang",
       "password": "Mật khẩu",
       "pieceInfo": "Dữ liệu ứng dụng đã xóa",
-      "strip": "Xóa metadata và tải xuống",
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng.",
       "xmpPacket": "Gói XMP, {size}",
-      "xmpRemoved": "Gói XMP đã xóa"
-    }
+      "xmpRemoved": "Gói XMP đã xóa",
+      "strip": "Xóa siêu dữ liệu"
+    },
+    "howto": [
+      "Thả file PDF vào đây hoặc chọn một file. Không có gì bị tải lên.",
+      "Xem thông tin trong file về người tạo và thời điểm tạo.",
+      "Chọn có giữ lại tiêu đề hay không. Tác giả, ứng dụng, ngày tháng và dữ liệu XMP sẽ bị xóa.",
+      "Nhấn Xóa metadata rồi tải bản đã làm sạch về."
+    ]
   },
   "pdf-size-analyzer": {
     "name": "Phân tích dung lượng PDF",
@@ -1415,6 +1511,12 @@
       "tipImages": "Hình ảnh chiếm phần lớn tệp này. Công cụ Nén PDF thường có thể giảm đáng kể dung lượng.",
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Xem thành phần nào chiếm dung lượng: hình ảnh, phông chữ, nội dung trang và tệp đính kèm.",
+      "Các mục lớn nhất được liệt kê trước.",
+      "Sau đó giảm dung lượng tệp bằng công cụ Nén PDF hoặc xóa những gì bạn không cần."
+    ]
   }
 }

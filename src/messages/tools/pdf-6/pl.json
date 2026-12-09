@@ -66,7 +66,13 @@
       "pageMarker": "--- Strona {n} ---",
       "textLabel": "Rozpoznany tekst",
       "note": "Strony wyglądają dokładnie tak samo: rozpoznany tekst jest niewidocznie umieszczony nad obrazem, więc możesz go wyszukiwać, zaznaczać i kopiować w dowolnym czytniku PDF. Dokładność zależy od jakości skanu; najlepiej działają proste, ostre skany w rozdzielczości 200–300 dpi."
-    }
+    },
+    "howto": [
+      "Upuść tutaj zeskanowany PDF lub wybierz go z dysku. Nic nie jest wysyłane na serwer.",
+      "Wybierz język, w którym napisano dokument. Możesz wybrać więcej niż jeden.",
+      "Naciśnij Dodaj wyszukiwanie. Każda strona jest odczytywana na Twoim urządzeniu, więc duże pliki wymagają więcej czasu.",
+      "Pobierz PDF z możliwością wyszukiwania lub skopiuj rozpoznany tekst."
+    ]
   },
   "excel-to-pdf": {
     "name": "Excel do PDF",

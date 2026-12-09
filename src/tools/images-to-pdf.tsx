@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Download, X } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
-import { Controls, ErrorText, FileDrop, Segmented, baseName, download, type ToolProps } from "./kit";
+import { Controls, ErrorText, FileDrop, Segmented, baseName, type ToolProps, useResultCard } from "./kit";
 import { loadPdfLib, pdfBlob } from "./_pdf/core";
 import { addImagePage } from "./_pdf/images";
 import { sampleImages } from "./_pdf/sample";
@@ -15,6 +15,7 @@ let ids = 0;
 
 export default function ImagesToPdf({ t, c }: ToolProps) {
   const [files, setFiles] = useState<Img[]>([]);
+  const res = useResultCard(c, [files]);
   const [size, setSize] = useState("a4");
   const [orient, setOrient] = useState<"auto" | "portrait" | "landscape">("auto");
   const [margin, setMargin] = useState("24");
@@ -31,7 +32,7 @@ export default function ImagesToPdf({ t, c }: ToolProps) {
       const { PDFDocument } = await loadPdfLib();
       const doc = await PDFDocument.create();
       for (const { f } of files) await addImagePage(doc, f, size, +margin, orient);
-      download(pdfBlob(await doc.save()), `${files.length === 1 ? baseName(files[0].f.name) : "images"}.pdf`);
+      res.show(pdfBlob(await doc.save()), `${files.length === 1 ? baseName(files[0].f.name) : "images"}.pdf`);
     } catch {
       setErr(t.failed);
     }
@@ -114,6 +115,7 @@ export default function ImagesToPdf({ t, c }: ToolProps) {
         </div>
       )}
       <ErrorText msg={err} />
+      {res.card}
     </div>
   );
 }

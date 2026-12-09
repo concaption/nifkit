@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Slider } from "@/components/ui/Slider";
 import { Textarea } from "@/components/ui/Textarea";
-import { ErrorText, Field, baseName, download, fmt, type ToolProps } from "./kit";
+import { ErrorText, Field, baseName, fmt, type ToolProps, useResultCard } from "./kit";
 import { openPdfLib, pdfBlob } from "./_pdf/core";
 import { OverlayPage, OverlayShell, applyObjects, measureText, oid, useObjects, type Geom, type Mode, type Obj } from "./_pdf/overlay";
 import { usePdfjs } from "./_pdf/pages";
@@ -17,6 +17,7 @@ const SWATCHES = ["#facc15", "#4ade80", "#38bdf8", "#f472b6", "#ef4444", "#00000
 
 export default function PdfAnnotate({ t, c }: ToolProps) {
   const pdf = usePdfFile();
+  const res = useResultCard(c, [pdf.version]);
   const { doc } = usePdfjs(pdf.bytes);
   const o = useObjects();
   const [page, setPage] = useState(0);
@@ -54,7 +55,7 @@ export default function PdfAnnotate({ t, c }: ToolProps) {
     try {
       const d = await openPdfLib(pdf.bytes);
       await applyObjects(d, o.objs);
-      download(pdfBlob(await d.save({ useObjectStreams: true })), `${baseName(pdf.file.name)}-annotated.pdf`);
+      res.show(pdfBlob(await d.save({ useObjectStreams: true })), `${baseName(pdf.file.name)}-annotated.pdf`);
     } catch {
       setErr(t.failed);
     }
@@ -165,6 +166,7 @@ export default function PdfAnnotate({ t, c }: ToolProps) {
             <OverlayPage doc={doc} page={page} objs={onPage} selected={o.selected} onSelect={o.setSelected} onChange={o.change} onAdd={o.add} mode={MODES[tool]} create={create} preview={{ color, fill: tool === "highlight" ? color : undefined, opacity: tool === "highlight" ? 0.4 : 1, width }} />
           </OverlayShell>
           <ErrorText msg={err} />
+          {res.card}
         </>
       )}
     </div>

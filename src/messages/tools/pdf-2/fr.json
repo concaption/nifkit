@@ -19,7 +19,13 @@
       "printHint": "Choisissez « Enregistrer au format PDF » dans la boîte de dialogue d'impression.",
       "limits": "Les titres, listes, gras, italique, liens, tableaux, notes de bas de page et images sont conservés. Les en-têtes, pieds de page, colonnes, zones de texte et polices exactes sont simplifiés : la mise en page ne correspondra donc pas exactement à Word.",
       "warnings": "{n} élément(s) non pris en charge ont été ignorés."
-    }
+    },
+    "howto": [
+      "Déposez un fichier .docx ici ou choisissez-en un. Rien n'est envoyé.",
+      "Vérifiez l'aperçu. Au besoin, changez le format du papier, les marges, la police ou la taille du texte.",
+      "Appuyez sur Enregistrer en PDF. La fenêtre d'impression de votre navigateur s'ouvre.",
+      "Choisissez Enregistrer au format PDF comme imprimante, puis enregistrez. Le texte du PDF reste sélectionnable."
+    ]
   },
   "pdf-protect": {
     "name": "Protéger PDF",

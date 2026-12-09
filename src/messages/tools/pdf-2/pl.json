@@ -19,7 +19,13 @@
       "printHint": "W oknie drukowania wybierz „Zapisz jako PDF”.",
       "limits": "Nagłówki, listy, pogrubienie, kursywa, linki, tabele, przypisy i obrazy są zachowywane. Nagłówki i stopki stron, kolumny, pola tekstowe i dokładne czcionki są upraszczane, więc układ nie będzie identyczny jak w Wordzie.",
       "warnings": "Pominięto nieobsługiwane elementy: {n}."
-    }
+    },
+    "howto": [
+      "Upuść tutaj plik .docx lub go wybierz. Nic nie jest przesyłane.",
+      "Sprawdź podgląd. W razie potrzeby zmień rozmiar papieru, marginesy, czcionkę lub rozmiar tekstu.",
+      "Naciśnij Zapisz jako PDF. Otworzy się okno drukowania przeglądarki.",
+      "Jako drukarkę wybierz Zapisz jako PDF i zapisz plik. Tekst w pliku PDF nadal można zaznaczać."
+    ]
   },
   "pdf-protect": {
     "name": "Zabezpiecz PDF",

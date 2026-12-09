@@ -920,6 +920,24 @@ export function MoreOptions({ c, children, defaultOpen = false, className, more,
  */
 const ContinueWith = lazy(() => import("./kit-continue"));
 
+/**
+ * A result card for tools that make one file: `show(blob, name)` instead of downloading straight away, and render
+ * `card` where the result belongs. The card clears when any `reset` value changes (a new input file, usually), and
+ * scrolls into view when it appears. The person still gets size, Download and "Continue with".
+ */
+export function useResultCard(c: Common, reset: unknown[] = [], before?: number) {
+  const [res, setRes] = useState<{ blob: Blob; name: string } | null>(null);
+  const ref = useRef<HTMLDivElement>(null);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => setRes(null), reset);
+  useEffect(() => {
+    if (res) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [res]);
+  const show = useCallback((blob: Blob, name: string) => setRes({ blob, name }), []);
+  const card = <div ref={ref}>{res && <FileResult c={c} blob={res.blob} filename={res.name} before={before} />}</div>;
+  return { show, card, result: res };
+}
+
 export function FileResult({ c, blob, filename, before, extra, className, next = true }: { c: Common; blob: Blob | null | undefined; filename: string; before?: number; extra?: ReactNode; className?: string; next?: boolean }) {
   if (!blob) return null;
   const after = blob.size;

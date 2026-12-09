@@ -19,7 +19,13 @@
       "printHint": "Escolha \"Salvar como PDF\" na janela de impressão.",
       "limits": "Títulos, listas, negrito, itálico, links, tabelas, notas de rodapé e imagens são mantidos. Cabeçalhos, rodapés, colunas, caixas de texto e fontes exatas são simplificados, então o layout não ficará idêntico ao do Word.",
       "warnings": "{n} elemento(s) não compatível(is) foram ignorados."
-    }
+    },
+    "howto": [
+      "Solte um arquivo .docx aqui ou escolha um. Nada é enviado.",
+      "Confira a pré-visualização. Se precisar, altere o tamanho do papel, as margens, a fonte ou o tamanho do texto.",
+      "Clique em Salvar como PDF. A janela de impressão do navegador será aberta.",
+      "Escolha Salvar como PDF como impressora e salve. O texto no PDF continua selecionável."
+    ]
   },
   "pdf-protect": {
     "name": "Proteger PDF",

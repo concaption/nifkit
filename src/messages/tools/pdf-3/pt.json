@@ -139,7 +139,13 @@
       "decComma": "Vírgula (1.234,56)",
       "privacy": "Seu arquivo nunca sai deste aparelho. As configurações ficam salvas aqui.",
       "remembered": "As configurações ficam salvas neste navegador."
-    }
+    },
+    "howto": [
+      "Arraste um PDF para cá ou escolha um arquivo. Nada é enviado.",
+      "As tabelas são encontradas automaticamente. Para extratos bancários, tente Página inteira em O que extrair.",
+      "Confira a prévia. Os números vêm como números de verdade, que você pode somar.",
+      "Baixe o arquivo .xlsx, salve um CSV ou copie e cole no Google Sheets."
+    ]
   },
   "jpg-to-pdf": {
     "name": "JPG para PDF",

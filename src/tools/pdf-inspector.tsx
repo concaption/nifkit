@@ -4,7 +4,7 @@ import { Download } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { DateTimePicker } from "@/components/ui/DatePicker";
-import { Check, ErrorText, Field, Output, Stat, Stats, baseName, download, formatBytes, type ToolProps } from "./kit";
+import { Check, ErrorText, Field, Output, Stat, Stats, baseName, formatBytes, type ToolProps, useResultCard } from "./kit";
 import { loadPdfLib, openPdfLib, pdfBlob } from "./_pdf/core";
 import { parsePdfDate, readInfo, readXmp } from "./_pdf/meta";
 import { PdfInput, usePdfFile } from "./_pdf/PdfFile";
@@ -21,6 +21,7 @@ const toLocalInput = (d: Date | null) => {
 
 export default function PdfInspector({ t, c }: ToolProps) {
   const pdf = usePdfFile();
+  const res = useResultCard(c, [pdf.version]);
   const [fields, setFields] = useState<Record<string, string>>({});
   const [created, setCreated] = useState("");
   const [modified, setModified] = useState("");
@@ -96,7 +97,7 @@ export default function PdfInspector({ t, c }: ToolProps) {
       if (created) doc.setCreationDate(new Date(created));
       if (touchMod) doc.setModificationDate(new Date());
       else if (modified) doc.setModificationDate(new Date(modified));
-      download(pdfBlob(await doc.save({ useObjectStreams: true })), `${baseName(pdf.file.name)}.pdf`);
+      res.show(pdfBlob(await doc.save({ useObjectStreams: true })), `${baseName(pdf.file.name)}.pdf`);
     } catch {
       setErr(t.failed);
     }
@@ -160,6 +161,7 @@ export default function PdfInspector({ t, c }: ToolProps) {
         </>
       )}
       <ErrorText msg={err} />
+      {res.card}
     </div>
   );
 }

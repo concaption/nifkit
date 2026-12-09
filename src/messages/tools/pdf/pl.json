@@ -614,7 +614,13 @@
       "typeOrder": "Wpisz kolejność",
       "unlock": "Odblokuj",
       "wrongPassword": "Nieprawidłowe hasło."
-    }
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest przesyłane.",
+      "Przeciągnij miniatury stron, aby ułożyć je w nowej kolejności.",
+      "Albo wpisz żądaną kolejność, np. 3, 1, 2, i naciśnij Zastosuj.",
+      "Naciśnij Zapisz PDF i pobierz plik."
+    ]
   },
   "pdf-sign": {
     "name": "Podpisz PDF",
@@ -716,13 +722,18 @@
       "undo": "Cofnij",
       "unlock": "Odblokuj",
       "wrongPassword": "Nieprawidłowe hasło."
-    }
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest przesyłane.",
+      "Wybierz narzędzie: zakreślanie, podkreślenie, przekreślenie, rysowanie, tekst lub komentarz.",
+      "Klikaj lub przeciągaj po stronie, aby dodać adnotacje. Zaznacz adnotację, aby ją zmienić lub usunąć.",
+      "Naciśnij Zapisz PDF z adnotacjami i pobierz plik."
+    ]
   },
   "pdf-redact": {
     "name": "Zaczernij PDF",
     "desc": "Trwale zaczerniaj tekst: wyszukaj go lub zaznacz obszary, a zakryta treść zostanie na stałe usunięta z pliku.",
     "t": {
-      "apply": "Zaczernij i pobierz",
       "badPdf": "Nie można otworzyć tego PDF. Plik może być uszkodzony lub nie jest plikiem PDF.",
       "badRegex": "To wyrażenie regularne jest nieprawidłowe.",
       "black": "Czarny",
@@ -761,8 +772,15 @@
       "white": "Biały",
       "wrongPassword": "Nieprawidłowe hasło.",
       "searchPlaceholder": "Nazwisko, numer konta, adres...",
-      "quickFind": "Oznacz wszystkie:"
-    }
+      "quickFind": "Oznacz wszystkie:",
+      "apply": "Zaczernij PDF"
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest przesyłane.",
+      "Wyszukaj słowa do zaczernienia albo narysuj prostokąty na tym, co ma zniknąć.",
+      "Sprawdź każdą stronę. Zaczernianie trwale usuwa tekst pod prostokątami, a nie tylko go ukrywa.",
+      "Naciśnij Zaczernij PDF i pobierz oczyszczoną kopię. Oryginał zachowaj w bezpiecznym miejscu."
+    ]
   },
   "pdf-unlock": {
     "name": "Odblokuj PDF",
@@ -816,7 +834,13 @@
       "wrongPassword": "Nieprawidłowe hasło.",
       "zoomIn": "Powiększ",
       "zoomOut": "Pomniejsz"
-    }
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest przesyłane.",
+      "Przewijaj, powiększaj, obracaj lub przejdź do wybranej strony.",
+      "Wyszukuj słowa w całym dokumencie.",
+      "Plik zostaje na Twoim urządzeniu, więc prywatne dokumenty pozostają prywatne."
+    ]
   },
   "pdf-to-text": {
     "name": "PDF na tekst",
@@ -840,7 +864,13 @@
       "unlock": "Odblokuj",
       "wrongPassword": "Nieprawidłowe hasło.",
       "statsLine": "Strony: {pages} · słowa: {words} · znaki: {chars}"
-    }
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest przesyłane.",
+      "Tekst z każdej strony jest wyodrębniany od razu.",
+      "Zachowaj oryginalne wiersze lub połącz je w akapity.",
+      "Skopiuj tekst lub pobierz go jako plik .txt."
+    ]
   },
   "images-to-pdf": {
     "name": "Obrazy na PDF",
@@ -858,7 +888,13 @@
       "pageSize": "Rozmiar strony",
       "portrait": "Pionowa",
       "small": "Mały"
-    }
+    },
+    "howto": [
+      "Upuść tutaj obrazy: JPG, PNG, WebP i inne. Nic nie jest przesyłane.",
+      "Przeciągnij je, aby ułożyć w wybranej kolejności.",
+      "W razie potrzeby wybierz rozmiar strony, orientację i marginesy.",
+      "Naciśnij Utwórz PDF i pobierz plik."
+    ]
   },
   "pdf-to-jpg": {
     "name": "PDF na JPG",
@@ -1068,7 +1104,13 @@
       "tr": "U góry po prawej",
       "unlock": "Odblokuj",
       "wrongPassword": "Nieprawidłowe hasło."
-    }
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub wybierz go z dysku. Nic nie jest przesyłane na serwer.",
+      "Wpisz tekst dla każdego rogu. Użyj {file}, {date}, {page} i {total}, aby wstawić nazwę pliku, datę i numery stron.",
+      "W razie potrzeby pomiń pierwszą stronę, wybierz rozmiar czcionki i sprawdź podgląd.",
+      "Naciśnij Zapisz PDF i pobierz plik."
+    ]
   },
   "pdf-add-date": {
     "name": "Dodaj datę do PDF",
@@ -1106,7 +1148,13 @@
       "unlock": "Odblokuj",
       "withTime": "Dołącz bieżącą godzinę",
       "wrongPassword": "Nieprawidłowe hasło."
-    }
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest przesyłane.",
+      "Wybierz datę i format, np. 2026-12-09 lub 9 grudnia 2026.",
+      "Wybierz miejsce na datę i sprawdź podgląd.",
+      "Naciśnij Zapisz PDF z datą i pobierz plik."
+    ]
   },
   "pdf-bates": {
     "name": "Numeracja Batesa",
@@ -1147,7 +1195,13 @@
       "tr": "U góry po prawej",
       "unlock": "Odblokuj",
       "wrongPassword": "Nieprawidłowe hasło."
-    }
+    },
+    "howto": [
+      "Upuść jeden plik PDF lub cały zestaw. Nic nie jest przesyłane.",
+      "Wpisz prefiks, np. ACME-, numer początkowy i liczbę cyfr.",
+      "Wybierz miejsce na numer i sprawdź podgląd.",
+      "Naciśnij Ponumeruj i pobierz. Zestaw otrzymasz jako ZIP ze spisem zakresów."
+    ]
   },
   "pdf-duplicate": {
     "name": "Powiel strony PDF",
@@ -1176,7 +1230,13 @@
       "selectedCount": "Zaznaczono {n} z {total}",
       "unlock": "Odblokuj",
       "wrongPassword": "Nieprawidłowe hasło."
-    }
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest przesyłane.",
+      "Wybierz strony, które chcesz skopiować.",
+      "Wybierz, gdzie trafią kopie: tuż za każdą stroną, na początek czy na koniec.",
+      "Naciśnij Zapisz PDF i pobierz plik."
+    ]
   },
   "pdf-reverse": {
     "name": "Odwróć kolejność stron PDF",
@@ -1195,7 +1255,13 @@
       "save": "Zapisz odwrócony PDF",
       "unlock": "Odblokuj",
       "wrongPassword": "To hasło jest nieprawidłowe."
-    }
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest przesyłane.",
+      "Kolejność w całym dokumencie zostanie odwrócona. Aby odwrócić tylko część stron, wpisz zakres.",
+      "Sprawdź nową kolejność w podglądzie.",
+      "Naciśnij Zapisz odwrócony PDF i pobierz plik."
+    ]
   },
   "pdf-delete-blank": {
     "name": "Usuń puste strony",
@@ -1203,7 +1269,6 @@
     "t": {
       "badPdf": "Nie można otworzyć tego pliku PDF. Może być uszkodzony lub nie jest plikiem PDF.",
       "badRange": "Sprawdź numery stron. Użyj zapisu takiego jak 1-3, 5, 8-.",
-      "delete": "Usuń strony i pobierz",
       "even": "Parzyste",
       "failed": "Coś poszło nie tak podczas przetwarzania tego pliku PDF.",
       "inkBelow": "{v}%",
@@ -1223,8 +1288,15 @@
       "sensitivityHint": "Zwiększ tę wartość dla skanów z kropkami lub bladymi śladami. Przy każdej stronie widać, jaka jej część jest pokryta tuszem.",
       "summary": "Usunięte strony: {del}, zachowane: {keep}",
       "unlock": "Odblokuj",
-      "wrongPassword": "To hasło jest nieprawidłowe."
-    }
+      "wrongPassword": "To hasło jest nieprawidłowe.",
+      "delete": "Usuń puste strony"
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest przesyłane.",
+      "Puste strony są wykrywane i zaznaczane automatycznie.",
+      "Jeśli strona została błędnie zaznaczona, przesuń suwak czułości lub dotykaj stron, aby zmienić zaznaczenie.",
+      "Naciśnij Usuń puste strony i pobierz oczyszczony PDF."
+    ]
   },
   "pdf-screenshot": {
     "name": "Zrzut ekranu z PDF",
@@ -1247,7 +1319,13 @@
       "transparent": "Przezroczyste tło",
       "unlock": "Odblokuj",
       "wrongPassword": "To hasło jest nieprawidłowe."
-    }
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest przesyłane.",
+      "Przejdź do wybranej strony.",
+      "Zaznacz prostokątem obszar do przechwycenia lub weź całą stronę.",
+      "Pobierz PNG. Jest ostrzejszy niż zrzut ekranu."
+    ]
   },
   "pdf-compare": {
     "name": "Porównaj pliki PDF",
@@ -1300,7 +1378,13 @@
       "noChangesPage": "Brak zmian w tekście na tej stronie.",
       "textReport": "Porównanie tekstu PDF ([-usunięto-] {+dodano+})",
       "textNote": "Tekst jest odczytywany w kolejności czytania (od góry do dołu, od lewej do prawej) i porównywany słowo po słowie. Strony wielokolumnowe są odczytywane w poprzek kolumn, a układ, czcionki i obrazy nie są tu porównywane: do tego użyj widoków obrazu."
-    }
+    },
+    "howto": [
+      "Upuść dwa pliki PDF, które chcesz porównać. Nic nie jest przesyłane.",
+      "Oglądaj je obok siebie, jako nakładkę, w trybie migania lub jako mapę różnic.",
+      "Każda strona dostaje ocenę zmian, więc od razu przejdziesz do tego, co się zmieniło.",
+      "Sprawdzisz tak nową wersję umowy lub próbny wydruk."
+    ]
   },
   "pdf-inspector": {
     "name": "Edytor metadanych PDF",
@@ -1342,7 +1426,13 @@
       "wrongPassword": "To hasło jest nieprawidłowe.",
       "xmp": "Metadane XMP",
       "yes": "Tak"
-    }
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest przesyłane.",
+      "Zobacz tytuł, autora, rozmiar strony, wersję PDF i więcej.",
+      "Edytuj tytuł, autora, temat, słowa kluczowe lub daty.",
+      "Naciśnij Zapisz PDF z nowymi metadanymi i pobierz plik."
+    ]
   },
   "pdf-remove-metadata": {
     "name": "Usuń metadane PDF",
@@ -1371,12 +1461,18 @@
       "pageCount": "Liczba stron: {n}",
       "password": "Hasło",
       "pieceInfo": "Usunięte dane aplikacji",
-      "strip": "Usuń metadane i pobierz",
       "unlock": "Odblokuj",
       "wrongPassword": "To hasło jest nieprawidłowe.",
       "xmpPacket": "Pakiet XMP, {size}",
-      "xmpRemoved": "Usunięte pakiety XMP"
-    }
+      "xmpRemoved": "Usunięte pakiety XMP",
+      "strip": "Usuń metadane"
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub wybierz go z dysku. Nic nie jest przesyłane na serwer.",
+      "Zobacz, co plik mówi o tym, kto i kiedy go utworzył.",
+      "Wybierz, czy zachować tytuł. Autor, aplikacje, daty i dane XMP zostaną usunięte.",
+      "Naciśnij Usuń metadane i pobierz oczyszczoną kopię."
+    ]
   },
   "pdf-size-analyzer": {
     "name": "Analizator rozmiaru PDF",
@@ -1415,6 +1511,12 @@
       "tipImages": "Obrazy stanowią większość tego pliku. Narzędzie Kompresuj PDF zwykle może go znacznie zmniejszyć.",
       "unlock": "Odblokuj",
       "wrongPassword": "To hasło jest nieprawidłowe."
-    }
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest przesyłane.",
+      "Zobacz, co zajmuje miejsce: obrazy, czcionki, zawartość stron i załączniki.",
+      "Największe elementy są na początku listy.",
+      "Następnie zmniejsz plik narzędziem Kompresuj PDF lub usuń to, czego nie potrzebujesz."
+    ]
   }
 }

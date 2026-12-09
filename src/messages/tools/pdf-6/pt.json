@@ -66,7 +66,13 @@
       "pageMarker": "--- Página {n} ---",
       "textLabel": "Texto reconhecido",
       "note": "As páginas ficam exatamente iguais: o texto reconhecido fica invisível sobre a imagem, e você pode pesquisar, selecionar e copiar em qualquer leitor de PDF. A precisão depende da qualidade da digitalização; digitalizações retas e nítidas, entre 200 e 300 dpi, funcionam melhor."
-    }
+    },
+    "howto": [
+      "Arraste um PDF digitalizado para cá ou escolha um arquivo. Nada é enviado.",
+      "Escolha o idioma em que o documento está escrito. Você pode escolher mais de um.",
+      "Clique em Tornar pesquisável. Cada página é lida no seu dispositivo, então arquivos grandes demoram um pouco.",
+      "Baixe o PDF pesquisável ou copie o texto reconhecido."
+    ]
   },
   "excel-to-pdf": {
     "name": "Excel para PDF",

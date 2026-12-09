@@ -19,7 +19,13 @@
       "printHint": "Choose \"Save as PDF\" in the print dialog.",
       "limits": "Headings, lists, bold, italic, links, tables, footnotes and images are kept. Headers, footers, columns, text boxes and exact fonts are simplified, so the layout will not match Word exactly.",
       "warnings": "{n} unsupported element(s) were skipped."
-    }
+    },
+    "howto": [
+      "Drop a .docx file here or choose one. Nothing is uploaded.",
+      "Check the preview. Change the paper size, margins, font or text size if needed.",
+      "Press Save as PDF. Your browser's print window opens.",
+      "Choose Save as PDF as the printer and save. The text in the PDF stays selectable."
+    ]
   },
   "pdf-protect": {
     "name": "Protect PDF",

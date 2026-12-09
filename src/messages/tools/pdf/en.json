@@ -614,7 +614,13 @@
       "typeOrder": "Type an order",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Drag the page thumbnails into the new order.",
+      "Or type the order you want, like 3, 1, 2, and press Apply.",
+      "Press Save PDF and download it."
+    ]
   },
   "pdf-sign": {
     "name": "Sign PDF",
@@ -716,13 +722,19 @@
       "undo": "Undo",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Pick a tool: highlight, underline, strike through, draw, text or comment.",
+      "Click or drag on the page to add marks. Select a mark to change or delete it.",
+      "Press Save annotated PDF and download it."
+    ]
   },
   "pdf-redact": {
     "name": "Redact PDF",
     "desc": "Black out text for good: search or draw areas, and the covered content is permanently removed from the file.",
     "t": {
-      "apply": "Redact and download",
+      "apply": "Redact PDF",
       "badPdf": "Could not open this PDF. It may be damaged or not a PDF.",
       "badRegex": "That regular expression is not valid.",
       "black": "Black",
@@ -762,7 +774,13 @@
       "wrongPassword": "That password is not correct.",
       "searchPlaceholder": "Name, account number, address...",
       "quickFind": "Mark all:"
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Search for words to black out, or draw boxes over what should go.",
+      "Check every page. Redaction removes the text under the boxes for good, not just hides it.",
+      "Press Redact PDF and download the cleaned copy. Keep the original somewhere safe."
+    ]
   },
   "pdf-unlock": {
     "name": "Unlock PDF",
@@ -816,7 +834,13 @@
       "wrongPassword": "That password is not correct.",
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out"
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Scroll, zoom, rotate or jump to a page.",
+      "Search for words across the whole document.",
+      "The file stays on your device, so private documents stay private."
+    ]
   },
   "pdf-to-text": {
     "name": "PDF to Text",
@@ -840,7 +864,13 @@
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct.",
       "statsLine": "{pages} pages · {words} words · {chars} characters"
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "The text of every page is pulled out right away.",
+      "Keep the original lines, or join them into paragraphs.",
+      "Copy the text or download it as a .txt file."
+    ]
   },
   "images-to-pdf": {
     "name": "Images to PDF",
@@ -858,7 +888,13 @@
       "pageSize": "Page size",
       "portrait": "Portrait",
       "small": "Small"
-    }
+    },
+    "howto": [
+      "Drop your images here: JPG, PNG, WebP and more. Nothing is uploaded.",
+      "Drag them into the order you want.",
+      "Choose the page size, orientation and margins if needed.",
+      "Press Create PDF and download the file."
+    ]
   },
   "pdf-to-jpg": {
     "name": "PDF to JPG",
@@ -1068,7 +1104,13 @@
       "tr": "Top right",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Type the text for each corner. Use {file}, {date}, {page} and {total} for the file name, date and page numbers.",
+      "Skip the first page if needed, choose the font size and check the preview.",
+      "Press Save PDF and download it."
+    ]
   },
   "pdf-add-date": {
     "name": "Add Date to PDF",
@@ -1106,7 +1148,13 @@
       "unlock": "Unlock",
       "withTime": "Include the current time",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Pick the date and the format, like 2026-12-09 or 9 December 2026.",
+      "Choose where the date goes and check the preview.",
+      "Press Save dated PDF and download it."
+    ]
   },
   "pdf-bates": {
     "name": "Bates Numbering",
@@ -1147,7 +1195,13 @@
       "tr": "Top right",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop one PDF or a whole set. Nothing is uploaded.",
+      "Type the prefix, like ACME-, the start number and how many digits.",
+      "Choose where the number goes and check the preview.",
+      "Press Number and download. A set comes as a ZIP with an index of the ranges."
+    ]
   },
   "pdf-duplicate": {
     "name": "Duplicate PDF Pages",
@@ -1176,7 +1230,13 @@
       "selectedCount": "{n} of {total} selected",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Pick the pages you want to copy.",
+      "Choose where the copies go: right after each page, or at the start or end.",
+      "Press Save PDF and download it."
+    ]
   },
   "pdf-reverse": {
     "name": "Reverse PDF Pages",
@@ -1195,7 +1255,13 @@
       "save": "Save reversed PDF",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "The whole document is reversed. To reverse only some pages, type a range.",
+      "Check the new order in the preview.",
+      "Press Save reversed PDF and download it."
+    ]
   },
   "pdf-delete-blank": {
     "name": "Remove Blank Pages",
@@ -1203,7 +1269,7 @@
     "t": {
       "badPdf": "Could not open this PDF. It may be damaged or not a PDF.",
       "badRange": "Check the page numbers. Use numbers like 1-3, 5, 8-.",
-      "delete": "Remove pages and download",
+      "delete": "Remove blank pages",
       "even": "Even",
       "failed": "Something went wrong while processing this PDF.",
       "inkBelow": "{v}%",
@@ -1224,7 +1290,13 @@
       "summary": "{del} pages removed, {keep} kept",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Blank pages are found and selected on their own.",
+      "Move the sensitivity slider if a page is wrongly picked, or tap pages to change the selection.",
+      "Press Remove blank pages and download the cleaned PDF."
+    ]
   },
   "pdf-screenshot": {
     "name": "PDF Screenshot",
@@ -1247,7 +1319,13 @@
       "transparent": "Transparent background",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Go to the page you want.",
+      "Drag a box around the area to capture, or take the whole page.",
+      "Download the PNG. It is sharper than a screenshot of your screen."
+    ]
   },
   "pdf-compare": {
     "name": "Compare PDFs",
@@ -1300,7 +1378,13 @@
       "noChangesPage": "No text changes on this page.",
       "textReport": "PDF text comparison ([-removed-] {+added+})",
       "textNote": "Text is read in reading order (top to bottom, left to right) and compared word by word. Multi-column pages are read across the columns, and layout, fonts and images are not compared here: use the picture views for those."
-    }
+    },
+    "howto": [
+      "Drop the two PDFs you want to compare. Nothing is uploaded.",
+      "See them side by side, as an overlay, blinking or as a difference map.",
+      "Each page gets a change score, so you can jump to what changed.",
+      "Use it to check a new version of a contract or a proof."
+    ]
   },
   "pdf-inspector": {
     "name": "PDF Metadata Editor",
@@ -1342,7 +1426,13 @@
       "wrongPassword": "That password is not correct.",
       "xmp": "XMP metadata",
       "yes": "Yes"
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "See the title, author, page size, PDF version and more.",
+      "Edit the title, author, subject, keywords or dates.",
+      "Press Save PDF with new metadata and download it."
+    ]
   },
   "pdf-remove-metadata": {
     "name": "Remove PDF Metadata",
@@ -1371,12 +1461,18 @@
       "pageCount": "{n} pages",
       "password": "Password",
       "pieceInfo": "App data removed",
-      "strip": "Remove metadata and download",
+      "strip": "Remove metadata",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct.",
       "xmpPacket": "XMP packet, {size}",
       "xmpRemoved": "XMP packets removed"
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "See what the file says about who made it and when.",
+      "Choose whether to keep the title. The author, apps, dates and XMP data are removed.",
+      "Press Remove metadata and download the clean copy."
+    ]
   },
   "pdf-size-analyzer": {
     "name": "PDF Size Analyzer",
@@ -1415,6 +1511,12 @@
       "tipImages": "Images are most of this file. Compress PDF can usually shrink it a lot.",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "See what takes up the space: images, fonts, page content and attachments.",
+      "The biggest items are listed first.",
+      "Then shrink the file with Compress PDF or remove what you do not need."
+    ]
   }
 }

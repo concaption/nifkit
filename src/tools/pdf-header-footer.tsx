@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Check, MoreOptions, Controls, ErrorText, baseName, download, type ToolProps } from "./kit";
+import { Check, MoreOptions, Controls, ErrorText, baseName, type ToolProps, useResultCard } from "./kit";
 import { openPdfLib, pdfBlob, tryRanges } from "./_pdf/core";
 import { DATE_FORMATS, formatDate, formatTime } from "./_pdf/datefmt";
 import { PdfInput, usePdfFile } from "./_pdf/PdfFile";
@@ -16,6 +16,7 @@ const SLOTS: Pos[] = ["tl", "tc", "tr", "bl", "bc", "br"];
 
 export default function PdfHeaderFooter({ t, c }: ToolProps) {
   const pdf = usePdfFile();
+  const res = useResultCard(c, [pdf.version]);
   const [slots, setSlots] = useState<Record<string, string>>({ tl: "{file}", tc: "", tr: "{date}", bl: "", bc: "", br: "{page} / {total}" });
   const [dateFmt, setDateFmt] = useState<string>("YYYY-MM-DD");
   const [start, setStart] = useState<number | null>(1);
@@ -45,7 +46,7 @@ export default function PdfHeaderFooter({ t, c }: ToolProps) {
     try {
       const doc = await openPdfLib(pdf.bytes);
       await apply(doc, targets, (j) => j, doc.getTitle() ?? "");
-      download(pdfBlob(await doc.save({ useObjectStreams: true })), `${baseName(pdf.file.name)}-header-footer.pdf`);
+      res.show(pdfBlob(await doc.save({ useObjectStreams: true })), `${baseName(pdf.file.name)}-header-footer.pdf`);
     } catch {
       setErr(t.failed);
     }
@@ -93,6 +94,7 @@ export default function PdfHeaderFooter({ t, c }: ToolProps) {
             </Controls>
           </StampLayout>
           <ErrorText msg={err} />
+          {res.card}
         </>
       )}
     </div>

@@ -614,7 +614,13 @@
       "typeOrder": "Escribir un orden",
       "unlock": "Desbloquear",
       "wrongPassword": "Esa contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Arrastra las miniaturas de las páginas al nuevo orden.",
+      "O escribe el orden que quieras, por ejemplo 3, 1, 2, y pulsa Aplicar.",
+      "Pulsa Guardar PDF y descárgalo."
+    ]
   },
   "pdf-sign": {
     "name": "Firmar PDF",
@@ -716,13 +722,18 @@
       "undo": "Deshacer",
       "unlock": "Desbloquear",
       "wrongPassword": "Esa contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Elige una herramienta: resaltar, subrayar, tachar, dibujar, texto o comentario.",
+      "Haz clic o arrastra sobre la página para añadir marcas. Selecciona una marca para cambiarla o eliminarla.",
+      "Pulsa Guardar PDF anotado y descárgalo."
+    ]
   },
   "pdf-redact": {
     "name": "Censurar PDF",
     "desc": "Tapa texto de forma definitiva: busca o dibuja zonas y el contenido cubierto se elimina permanentemente del archivo.",
     "t": {
-      "apply": "Censurar y descargar",
       "badPdf": "No se pudo abrir este PDF. Puede estar dañado o no ser un PDF.",
       "badRegex": "Esa expresión regular no es válida.",
       "black": "Negro",
@@ -761,8 +772,15 @@
       "white": "Blanco",
       "wrongPassword": "Esa contraseña no es correcta.",
       "searchPlaceholder": "Nombre, número de cuenta, dirección...",
-      "quickFind": "Marcar todo:"
-    }
+      "quickFind": "Marcar todo:",
+      "apply": "Censurar PDF"
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Busca las palabras que quieras tachar en negro o dibuja recuadros sobre lo que deba desaparecer.",
+      "Revisa todas las páginas. La censura elimina para siempre el texto bajo los recuadros, no solo lo oculta.",
+      "Pulsa Censurar PDF y descarga la copia limpia. Guarda el original en un lugar seguro."
+    ]
   },
   "pdf-unlock": {
     "name": "Desbloquear PDF",
@@ -816,7 +834,13 @@
       "wrongPassword": "Esa contraseña no es correcta.",
       "zoomIn": "Acercar",
       "zoomOut": "Alejar"
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Desplázate, haz zoom, gira o salta a una página.",
+      "Busca palabras en todo el documento.",
+      "El archivo se queda en tu dispositivo, así que los documentos privados siguen siendo privados."
+    ]
   },
   "pdf-to-text": {
     "name": "PDF a texto",
@@ -840,7 +864,13 @@
       "unlock": "Desbloquear",
       "wrongPassword": "Esa contraseña no es correcta.",
       "statsLine": "{pages} páginas · {words} palabras · {chars} caracteres"
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "El texto de todas las páginas se extrae al instante.",
+      "Mantén las líneas originales o únelas en párrafos.",
+      "Copia el texto o descárgalo como archivo .txt."
+    ]
   },
   "images-to-pdf": {
     "name": "Imágenes a PDF",
@@ -858,7 +888,13 @@
       "pageSize": "Tamaño de página",
       "portrait": "Vertical",
       "small": "Pequeño"
-    }
+    },
+    "howto": [
+      "Suelta aquí tus imágenes: JPG, PNG, WebP y más. No se sube nada.",
+      "Arrástralas en el orden que quieras.",
+      "Si lo necesitas, elige el tamaño de página, la orientación y los márgenes.",
+      "Pulsa Crear PDF y descarga el archivo."
+    ]
   },
   "pdf-to-jpg": {
     "name": "PDF a JPG",
@@ -1068,7 +1104,13 @@
       "tr": "Arriba a la derecha",
       "unlock": "Desbloquear",
       "wrongPassword": "Esa contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Escribe el texto de cada esquina. Usa {file}, {date}, {page} y {total} para el nombre del archivo, la fecha y los números de página.",
+      "Omite la primera página si lo necesitas, elige el tamaño de letra y revisa la vista previa.",
+      "Pulsa Guardar PDF y descárgalo."
+    ]
   },
   "pdf-add-date": {
     "name": "Añadir fecha a PDF",
@@ -1106,7 +1148,13 @@
       "unlock": "Desbloquear",
       "withTime": "Incluir la hora actual",
       "wrongPassword": "Esa contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Elige la fecha y el formato, como 2026-12-09 o 9 de diciembre de 2026.",
+      "Elige dónde va la fecha y revisa la vista previa.",
+      "Pulsa Guardar PDF con fecha y descárgalo."
+    ]
   },
   "pdf-bates": {
     "name": "Numeración Bates",
@@ -1147,7 +1195,13 @@
       "tr": "Arriba a la derecha",
       "unlock": "Desbloquear",
       "wrongPassword": "Esa contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF o un conjunto entero. No se sube nada.",
+      "Escribe el prefijo, por ejemplo ACME-, el número inicial y la cantidad de dígitos.",
+      "Elige dónde va el número y revisa la vista previa.",
+      "Pulsa Numerar y descargar. Un conjunto se descarga en un ZIP con un índice de los intervalos."
+    ]
   },
   "pdf-duplicate": {
     "name": "Duplicar páginas de PDF",
@@ -1176,7 +1230,13 @@
       "selectedCount": "{n} de {total} seleccionadas",
       "unlock": "Desbloquear",
       "wrongPassword": "Esa contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Elige las páginas que quieras copiar.",
+      "Elige dónde van las copias: justo después de cada página, o al principio o al final.",
+      "Pulsa Guardar PDF y descárgalo."
+    ]
   },
   "pdf-reverse": {
     "name": "Invertir orden de páginas de PDF",
@@ -1195,7 +1255,13 @@
       "save": "Guardar PDF invertido",
       "unlock": "Desbloquear",
       "wrongPassword": "Esa contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Se invierte todo el documento. Para invertir solo algunas páginas, escribe un intervalo.",
+      "Comprueba el nuevo orden en la vista previa.",
+      "Pulsa Guardar PDF invertido y descárgalo."
+    ]
   },
   "pdf-delete-blank": {
     "name": "Eliminar páginas en blanco",
@@ -1203,7 +1269,6 @@
     "t": {
       "badPdf": "No se pudo abrir este PDF. Puede estar dañado o no ser un PDF.",
       "badRange": "Revisa los números de página. Usa números como 1-3, 5, 8-.",
-      "delete": "Quitar páginas y descargar",
       "even": "Pares",
       "failed": "Algo salió mal al procesar este PDF.",
       "inkBelow": "{v}%",
@@ -1223,8 +1288,15 @@
       "sensitivityHint": "Súbelo para escaneos con motas o marcas tenues. Cada página muestra qué parte tiene tinta.",
       "summary": "{del} páginas eliminadas, {keep} conservadas",
       "unlock": "Desbloquear",
-      "wrongPassword": "Esa contraseña no es correcta."
-    }
+      "wrongPassword": "Esa contraseña no es correcta.",
+      "delete": "Quitar páginas en blanco"
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Las páginas en blanco se detectan y seleccionan solas.",
+      "Mueve el control de sensibilidad si se marca una página por error, o toca las páginas para cambiar la selección.",
+      "Pulsa Quitar páginas en blanco y descarga el PDF limpio."
+    ]
   },
   "pdf-screenshot": {
     "name": "Captura de pantalla de PDF",
@@ -1247,7 +1319,13 @@
       "transparent": "Fondo transparente",
       "unlock": "Desbloquear",
       "wrongPassword": "Esa contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Ve a la página que quieras.",
+      "Arrastra un recuadro sobre la zona que quieras capturar o toma la página entera.",
+      "Descarga el PNG. Es más nítido que una captura de tu pantalla."
+    ]
   },
   "pdf-compare": {
     "name": "Comparar PDF",
@@ -1300,7 +1378,13 @@
       "noChangesPage": "No hay cambios de texto en esta página.",
       "textReport": "Comparación de texto de PDF ([-eliminado-] {+añadido+})",
       "textNote": "El texto se lee en orden de lectura (de arriba abajo, de izquierda a derecha) y se compara palabra por palabra. Las páginas con varias columnas se leen a lo ancho de las columnas, y aquí no se comparan el diseño, las fuentes ni las imágenes: usa las vistas de imagen para eso."
-    }
+    },
+    "howto": [
+      "Suelta los dos PDF que quieras comparar. No se sube nada.",
+      "Míralos en paralelo, superpuestos, alternando o como mapa de diferencias.",
+      "Cada página recibe una puntuación de cambios, para que puedas ir directamente a lo que ha cambiado.",
+      "Úsalo para revisar una nueva versión de un contrato o una prueba de imprenta."
+    ]
   },
   "pdf-inspector": {
     "name": "Editor de metadatos de PDF",
@@ -1342,7 +1426,13 @@
       "wrongPassword": "Esa contraseña no es correcta.",
       "xmp": "Metadatos XMP",
       "yes": "Sí"
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Consulta el título, el autor, el tamaño de página, la versión de PDF y más.",
+      "Edita el título, el autor, el asunto, las palabras clave o las fechas.",
+      "Pulsa Guardar PDF con nuevos metadatos y descárgalo."
+    ]
   },
   "pdf-remove-metadata": {
     "name": "Eliminar metadatos de PDF",
@@ -1371,12 +1461,18 @@
       "pageCount": "{n} páginas",
       "password": "Contraseña",
       "pieceInfo": "Datos de aplicación eliminados",
-      "strip": "Eliminar metadatos y descargar",
       "unlock": "Desbloquear",
       "wrongPassword": "Esa contraseña no es correcta.",
       "xmpPacket": "Paquete XMP, {size}",
-      "xmpRemoved": "Paquetes XMP eliminados"
-    }
+      "xmpRemoved": "Paquetes XMP eliminados",
+      "strip": "Quitar metadatos"
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Mira lo que el archivo dice sobre quién lo creó y cuándo.",
+      "Elige si quieres conservar el título. Se eliminan el autor, las apps, las fechas y los datos XMP.",
+      "Pulsa Eliminar metadatos y descarga la copia limpia."
+    ]
   },
   "pdf-size-analyzer": {
     "name": "Analizador de tamaño de PDF",
@@ -1415,6 +1511,12 @@
       "tipImages": "Las imágenes son la mayor parte de este archivo. Comprimir PDF suele reducirlo mucho.",
       "unlock": "Desbloquear",
       "wrongPassword": "Esa contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Mira qué ocupa espacio: imágenes, fuentes, contenido de las páginas y archivos adjuntos.",
+      "Los elementos más grandes aparecen primero.",
+      "Después, reduce el archivo con Comprimir PDF o quita lo que no necesites."
+    ]
   }
 }

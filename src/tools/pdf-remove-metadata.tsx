@@ -3,13 +3,14 @@ import { useEffect, useState } from "react";
 import { Download } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { Check, ErrorText, Stat, Stats, baseName, download, fmt, formatBytes, type ToolProps } from "./kit";
+import { Check, ErrorText, Stat, Stats, baseName, fmt, formatBytes, type ToolProps, useResultCard } from "./kit";
 import { loadPdfLib, openPdfLib, pdfBlob } from "./_pdf/core";
 import { parsePdfDate, readInfo, readXmp, stripMetadata, type StripReport } from "./_pdf/meta";
 import { PdfInput, usePdfFile } from "./_pdf/PdfFile";
 
 export default function PdfRemoveMetadata({ t, c }: ToolProps) {
   const pdf = usePdfFile();
+  const res = useResultCard(c, [pdf.version]);
   const [info, setInfo] = useState<Record<string, string>>({});
   const [xmp, setXmp] = useState(0);
   const [keepTitle, setKeepTitle] = useState(false);
@@ -47,7 +48,7 @@ export default function PdfRemoveMetadata({ t, c }: ToolProps) {
       }
       const bytes = await doc.save({ useObjectStreams: true, updateFieldAppearances: false });
       setResult({ report, size: bytes.length });
-      download(pdfBlob(bytes), `${baseName(pdf.file.name)}-clean.pdf`);
+      res.show(pdfBlob(bytes), `${baseName(pdf.file.name)}-clean.pdf`);
     } catch {
       setErr(t.failed);
     }
@@ -102,6 +103,7 @@ export default function PdfRemoveMetadata({ t, c }: ToolProps) {
         </>
       )}
       <ErrorText msg={err} />
+      {res.card}
     </div>
   );
 }

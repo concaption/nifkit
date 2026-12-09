@@ -19,7 +19,13 @@
       "printHint": "Chọn \"Lưu dưới dạng PDF\" trong hộp thoại in.",
       "limits": "Tiêu đề, danh sách, chữ đậm, chữ nghiêng, liên kết, bảng, chú thích cuối trang và hình ảnh được giữ lại. Đầu trang, chân trang, cột, hộp văn bản và phông chữ chính xác được đơn giản hóa, nên bố cục sẽ không khớp hoàn toàn với Word.",
       "warnings": "Đã bỏ qua {n} thành phần không được hỗ trợ."
-    }
+    },
+    "howto": [
+      "Kéo thả tệp .docx vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Xem trước kết quả. Thay đổi khổ giấy, lề, phông chữ hoặc cỡ chữ nếu cần.",
+      "Nhấn Lưu thành PDF. Cửa sổ in của trình duyệt sẽ mở ra.",
+      "Chọn Lưu thành PDF làm máy in rồi lưu. Văn bản trong PDF vẫn có thể chọn được."
+    ]
   },
   "pdf-protect": {
     "name": "Bảo vệ PDF",

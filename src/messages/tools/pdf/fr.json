@@ -614,7 +614,13 @@
       "typeOrder": "Saisir un ordre",
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Faites glisser les miniatures des pages dans le nouvel ordre.",
+      "Ou saisissez l’ordre voulu, par exemple 3, 1, 2, puis appuyez sur Appliquer.",
+      "Appuyez sur Enregistrer le PDF et téléchargez-le."
+    ]
   },
   "pdf-sign": {
     "name": "Signer PDF",
@@ -716,13 +722,18 @@
       "undo": "Annuler",
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Choisissez un outil : surlignage, soulignement, barré, dessin, texte ou commentaire.",
+      "Cliquez ou faites glisser sur la page pour ajouter des annotations. Sélectionnez-en une pour la modifier ou la supprimer.",
+      "Appuyez sur Enregistrer le PDF annoté et téléchargez-le."
+    ]
   },
   "pdf-redact": {
     "name": "Caviarder PDF",
     "desc": "Noircissez du texte pour de bon : recherchez ou dessinez des zones, et le contenu couvert est définitivement supprimé du fichier.",
     "t": {
-      "apply": "Caviarder et télécharger",
       "badPdf": "Impossible d'ouvrir ce PDF. Il est peut-être endommagé ou ce n'est pas un PDF.",
       "badRegex": "Cette expression régulière n'est pas valide.",
       "black": "Noir",
@@ -761,8 +772,15 @@
       "white": "Blanc",
       "wrongPassword": "Ce mot de passe est incorrect.",
       "searchPlaceholder": "Nom, numéro de compte, adresse...",
-      "quickFind": "Tout marquer :"
-    }
+      "quickFind": "Tout marquer :",
+      "apply": "Caviarder le PDF"
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Recherchez les mots à noircir ou tracez des cadres sur ce qui doit disparaître.",
+      "Vérifiez chaque page. Le caviardage supprime définitivement le texte sous les cadres, il ne se contente pas de le masquer.",
+      "Appuyez sur Caviarder le PDF et téléchargez la copie nettoyée. Conservez l’original en lieu sûr."
+    ]
   },
   "pdf-unlock": {
     "name": "Déverrouiller PDF",
@@ -816,7 +834,13 @@
       "wrongPassword": "Ce mot de passe est incorrect.",
       "zoomIn": "Zoom avant",
       "zoomOut": "Zoom arrière"
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Faites défiler, zoomez, faites pivoter ou allez directement à une page.",
+      "Recherchez des mots dans tout le document.",
+      "Le fichier reste sur votre appareil : vos documents privés le restent."
+    ]
   },
   "pdf-to-text": {
     "name": "PDF en texte",
@@ -840,7 +864,13 @@
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe est incorrect.",
       "statsLine": "{pages} pages · {words} mots · {chars} caractères"
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Le texte de toutes les pages est extrait immédiatement.",
+      "Gardez les lignes d’origine ou regroupez-les en paragraphes.",
+      "Copiez le texte ou téléchargez-le en fichier .txt."
+    ]
   },
   "images-to-pdf": {
     "name": "Images en PDF",
@@ -858,7 +888,13 @@
       "pageSize": "Format de page",
       "portrait": "Portrait",
       "small": "Petit"
-    }
+    },
+    "howto": [
+      "Déposez vos images ici : JPG, PNG, WebP et plus. Rien n’est envoyé en ligne.",
+      "Faites-les glisser dans l’ordre voulu.",
+      "Choisissez au besoin le format de page, l’orientation et les marges.",
+      "Appuyez sur Créer le PDF et téléchargez le fichier."
+    ]
   },
   "pdf-to-jpg": {
     "name": "PDF en JPG",
@@ -1068,7 +1104,13 @@
       "tr": "En haut à droite",
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est envoyé en ligne.",
+      "Saisissez le texte de chaque coin. Utilisez {file}, {date}, {page} et {total} pour le nom du fichier, la date et les numéros de page.",
+      "Ignorez la première page si besoin, choisissez la taille de police et vérifiez l'aperçu.",
+      "Cliquez sur Enregistrer le PDF, puis téléchargez-le."
+    ]
   },
   "pdf-add-date": {
     "name": "Ajouter une date à un PDF",
@@ -1106,7 +1148,13 @@
       "unlock": "Déverrouiller",
       "withTime": "Inclure l'heure actuelle",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Choisissez la date et le format, par exemple 2026-12-09 ou 9 décembre 2026.",
+      "Choisissez l’emplacement de la date et vérifiez l’aperçu.",
+      "Appuyez sur Enregistrer le PDF daté et téléchargez-le."
+    ]
   },
   "pdf-bates": {
     "name": "Numérotation Bates",
@@ -1147,7 +1195,13 @@
       "tr": "En haut à droite",
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ou tout un lot. Rien n’est envoyé en ligne.",
+      "Saisissez le préfixe (par exemple ACME-), le numéro de départ et le nombre de chiffres.",
+      "Choisissez l’emplacement du numéro et vérifiez l’aperçu.",
+      "Appuyez sur Numéroter et téléchargez. Un lot est fourni en ZIP avec un index des plages."
+    ]
   },
   "pdf-duplicate": {
     "name": "Dupliquer des pages PDF",
@@ -1176,7 +1230,13 @@
       "selectedCount": "{n} sur {total} sélectionnées",
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Choisissez les pages à copier.",
+      "Choisissez où placer les copies : juste après chaque page, au début ou à la fin.",
+      "Appuyez sur Enregistrer le PDF et téléchargez-le."
+    ]
   },
   "pdf-reverse": {
     "name": "Inverser les pages PDF",
@@ -1195,7 +1255,13 @@
       "save": "Enregistrer le PDF inversé",
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "L’ordre de tout le document est inversé. Pour n’inverser que certaines pages, saisissez une plage.",
+      "Vérifiez le nouvel ordre dans l’aperçu.",
+      "Appuyez sur Enregistrer le PDF inversé et téléchargez-le."
+    ]
   },
   "pdf-delete-blank": {
     "name": "Supprimer les pages blanches",
@@ -1203,7 +1269,6 @@
     "t": {
       "badPdf": "Impossible d'ouvrir ce PDF. Il est peut-être endommagé ou ce n'est pas un PDF.",
       "badRange": "Vérifiez les numéros de page. Utilisez des numéros comme 1-3, 5, 8-.",
-      "delete": "Supprimer les pages et télécharger",
       "even": "Paires",
       "failed": "Une erreur s'est produite lors du traitement de ce PDF.",
       "inkBelow": "{v} %",
@@ -1223,8 +1288,15 @@
       "sensitivityHint": "Augmentez-le pour les scans avec des taches ou de légères marques. Chaque page indique la part couverte d'encre.",
       "summary": "{del} pages supprimées, {keep} conservées",
       "unlock": "Déverrouiller",
-      "wrongPassword": "Ce mot de passe est incorrect."
-    }
+      "wrongPassword": "Ce mot de passe est incorrect.",
+      "delete": "Supprimer les pages blanches"
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Les pages blanches sont détectées et sélectionnées automatiquement.",
+      "Si une page est sélectionnée à tort, réglez le curseur de sensibilité ou touchez des pages pour modifier la sélection.",
+      "Appuyez sur Supprimer les pages blanches et téléchargez le PDF nettoyé."
+    ]
   },
   "pdf-screenshot": {
     "name": "Capture d'écran PDF",
@@ -1247,7 +1319,13 @@
       "transparent": "Arrière-plan transparent",
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Allez à la page voulue.",
+      "Tracez un cadre autour de la zone à capturer ou prenez la page entière.",
+      "Téléchargez le PNG. Il est plus net qu’une capture de votre écran."
+    ]
   },
   "pdf-compare": {
     "name": "Comparer des PDF",
@@ -1300,7 +1378,13 @@
       "noChangesPage": "Aucune modification du texte sur cette page.",
       "textReport": "Comparaison du texte des PDF ([-supprimé-] {+ajouté+})",
       "textNote": "Le texte est lu dans l'ordre de lecture (de haut en bas, de gauche à droite) et comparé mot à mot. Les pages à plusieurs colonnes sont lues en traversant les colonnes, et la mise en page, les polices et les images ne sont pas comparées ici : utilisez les vues en image pour cela."
-    }
+    },
+    "howto": [
+      "Déposez les deux PDF à comparer. Rien n’est envoyé en ligne.",
+      "Affichez-les côte à côte, superposés, en clignotement ou sous forme de carte des différences.",
+      "Chaque page reçoit un score de changement pour aller directement à ce qui a été modifié.",
+      "Pratique pour vérifier la nouvelle version d’un contrat ou une épreuve."
+    ]
   },
   "pdf-inspector": {
     "name": "Éditeur de métadonnées PDF",
@@ -1342,7 +1426,13 @@
       "wrongPassword": "Ce mot de passe est incorrect.",
       "xmp": "Métadonnées XMP",
       "yes": "Oui"
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Consultez le titre, l’auteur, le format de page, la version PDF et plus encore.",
+      "Modifiez le titre, l’auteur, le sujet, les mots-clés ou les dates.",
+      "Appuyez sur Enregistrer le PDF avec les nouvelles métadonnées et téléchargez-le."
+    ]
   },
   "pdf-remove-metadata": {
     "name": "Supprimer les métadonnées PDF",
@@ -1371,12 +1461,18 @@
       "pageCount": "{n} pages",
       "password": "Mot de passe",
       "pieceInfo": "Données d'application supprimées",
-      "strip": "Supprimer les métadonnées et télécharger",
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe est incorrect.",
       "xmpPacket": "Paquet XMP, {size}",
-      "xmpRemoved": "Paquets XMP supprimés"
-    }
+      "xmpRemoved": "Paquets XMP supprimés",
+      "strip": "Supprimer les métadonnées"
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est envoyé en ligne.",
+      "Consultez ce que le fichier révèle sur son auteur et sa date de création.",
+      "Choisissez si vous souhaitez conserver le titre. L'auteur, les applications, les dates et les données XMP sont supprimés.",
+      "Cliquez sur Supprimer les métadonnées et téléchargez la copie nettoyée."
+    ]
   },
   "pdf-size-analyzer": {
     "name": "Analyseur de taille PDF",
@@ -1415,6 +1511,12 @@
       "tipImages": "Les images constituent l'essentiel de ce fichier. Compresser PDF peut généralement le réduire fortement.",
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Voyez ce qui prend de la place : images, polices, contenu des pages et pièces jointes.",
+      "Les éléments les plus lourds sont listés en premier.",
+      "Réduisez ensuite le fichier avec Compresser un PDF ou supprimez ce qui est inutile."
+    ]
   }
 }

@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Download } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
-import { Controls, ErrorText, baseName, download, fmt, type ToolProps } from "./kit";
+import { Controls, ErrorText, baseName, fmt, type ToolProps, useResultCard } from "./kit";
 import { parseRanges, pdfBlob } from "./_pdf/core";
 import { pickPages } from "./_pdf/ops";
 import { PageGrid, move, usePdfjs, useThumbs } from "./_pdf/pages";
@@ -12,6 +12,7 @@ import { PdfInput, usePdfFile } from "./_pdf/PdfFile";
 
 export default function PdfReorder({ t, c }: ToolProps) {
   const pdf = usePdfFile();
+  const res = useResultCard(c, [pdf.version]);
   const { doc } = usePdfjs(pdf.bytes);
   const thumbs = useThumbs(doc);
   const [order, setOrder] = useState<number[]>([]);
@@ -36,7 +37,7 @@ export default function PdfReorder({ t, c }: ToolProps) {
     if (!pdf.bytes || !pdf.file) return;
     setBusy(true);
     try {
-      download(pdfBlob(await pickPages(pdf.bytes, order)), `${baseName(pdf.file.name)}-reordered.pdf`);
+      res.show(pdfBlob(await pickPages(pdf.bytes, order)), `${baseName(pdf.file.name)}-reordered.pdf`);
     } catch {
       setErr(t.failed);
     }
@@ -91,6 +92,7 @@ export default function PdfReorder({ t, c }: ToolProps) {
         </>
       )}
       <ErrorText msg={err} />
+      {res.card}
     </div>
   );
 }

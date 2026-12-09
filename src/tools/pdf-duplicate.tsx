@@ -4,7 +4,7 @@ import { Download } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { ErrorText, baseName, download, fmt, type ToolProps } from "./kit";
+import { ErrorText, baseName, fmt, type ToolProps, useResultCard } from "./kit";
 import { pdfBlob } from "./_pdf/core";
 import { pickPages } from "./_pdf/ops";
 import { PagePicker } from "./_pdf/PagePicker";
@@ -23,6 +23,7 @@ export function duplicateOrder(total: number, sel: Set<number>, copies: number, 
 
 export default function PdfDuplicate({ t, c }: ToolProps) {
   const pdf = usePdfFile();
+  const res = useResultCard(c, [pdf.version]);
   const { doc } = usePdfjs(pdf.bytes);
   const thumbs = useThumbs(doc);
   const [sel, setSel] = useState<Set<number>>(new Set());
@@ -38,7 +39,7 @@ export default function PdfDuplicate({ t, c }: ToolProps) {
     setBusy(true);
     setErr("");
     try {
-      download(pdfBlob(await pickPages(pdf.bytes, order)), `${baseName(pdf.file.name)}-duplicated.pdf`);
+      res.show(pdfBlob(await pickPages(pdf.bytes, order)), `${baseName(pdf.file.name)}-duplicated.pdf`);
     } catch {
       setErr(t.failed);
     }
@@ -70,6 +71,7 @@ export default function PdfDuplicate({ t, c }: ToolProps) {
             </Button>
           </div>
           <ErrorText msg={err} />
+          {res.card}
         </>
       )}
     </div>

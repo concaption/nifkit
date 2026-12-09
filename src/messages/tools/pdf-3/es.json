@@ -139,7 +139,13 @@
       "decComma": "Coma (1.234,56)",
       "privacy": "Tu archivo nunca sale de este dispositivo. Los ajustes se recuerdan aquí.",
       "remembered": "La configuración se recuerda en este navegador."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Las tablas se detectan solas. Para extractos bancarios, prueba Página completa en Qué extraer.",
+      "Revisa la vista previa. Los números salen como números reales que puedes sumar.",
+      "Descarga el archivo .xlsx, guarda un CSV o copia y pega en Google Sheets."
+    ]
   },
   "jpg-to-pdf": {
     "name": "JPG a PDF",

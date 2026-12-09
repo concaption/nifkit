@@ -66,7 +66,13 @@
       "pageMarker": "--- Page {n} ---",
       "textLabel": "Texte reconnu",
       "note": "Les pages ont exactement le même aspect : le texte reconnu est placé de façon invisible au-dessus de l'image, ce qui vous permet de le rechercher, de le sélectionner et de le copier dans n'importe quel lecteur PDF. La précision dépend de la qualité du scan ; les scans nets et bien droits à 200-300 dpi donnent les meilleurs résultats."
-    }
+    },
+    "howto": [
+      "Déposez un PDF scanné ici ou choisissez-en un. Rien n'est envoyé en ligne.",
+      "Choisissez la langue dans laquelle le document est rédigé. Vous pouvez en sélectionner plusieurs.",
+      "Appuyez sur Rendre interrogeable. Chaque page est lue sur votre appareil, les gros fichiers prennent donc un moment.",
+      "Téléchargez le PDF interrogeable ou copiez le texte reconnu."
+    ]
   },
   "excel-to-pdf": {
     "name": "Excel en PDF",
