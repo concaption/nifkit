@@ -55,7 +55,13 @@
       "pTransparentHint": "PNG: bezstratny, zachowuje przezroczyste tła.",
       "pSmallest": "Najmniejszy plik",
       "pSmallestHint": "AVIF w 60%: najmniejsze pliki, dla nowszych przeglądarek."
-    }
+    },
+    "howto": [
+      "Upuść tu jeden lub więcej obrazów, wklej obraz albo wybierz pliki. Nic nie jest wysyłane.",
+      "Wybierz gotowe ustawienie albo format WebP, JPG, PNG lub AVIF w polu Konwertuj na.",
+      "Ustaw jakość. Po każdej zmianie wszystkie obrazy są konwertowane ponownie.",
+      "Pobierz obrazy pojedynczo albo kliknij Pobierz ZIP, aby zapisać wszystkie."
+    ]
   },
   "image-resizer": {
     "name": "Zmiana rozmiaru obrazów",
@@ -83,7 +89,13 @@
       "pYoutubeHint": "Mieści się w 1280 x 720. Użyj obrazu 16:9, aby uzyskać dokładne dopasowanie.",
       "pHalf": "Połowa rozmiaru",
       "pHalfHint": "50% oryginalnej szerokości i wysokości."
-    }
+    },
+    "howto": [
+      "Upuść tu jeden lub więcej obrazów, wklej obraz albo wybierz pliki. Nic nie jest wysyłane.",
+      "Wybierz gotowe ustawienie albo zmień rozmiar w pikselach lub procentach.",
+      "Wpisz szerokość lub wysokość. Zostaw włączoną opcję Zachowaj proporcje, aby nic się nie rozciągnęło.",
+      "Pobierz obrazy pojedynczo albo kliknij Pobierz ZIP, aby zapisać wszystkie."
+    ]
   },
   "image-rotate-flip": {
     "name": "Obracanie i odbijanie obrazów",
@@ -97,7 +109,13 @@
       "badImage": "Nie można otworzyć tego pliku jako obrazu. Spróbuj z plikiem JPG, PNG lub WebP.",
       "unsupported": "Ta przeglądarka nie może zapisać tego formatu. Wybierz inny.",
       "rotate": "Obróć"
-    }
+    },
+    "howto": [
+      "Upuść tu jeden lub więcej obrazów, wklej obraz albo wybierz pliki. Nic nie jest wysyłane.",
+      "Obracaj co 90 stopni.",
+      "W razie potrzeby użyj opcji Odbij w poziomie lub Odbij w pionie.",
+      "Pobierz obrazy pojedynczo albo kliknij Pobierz ZIP, aby zapisać wszystkie."
+    ]
   },
   "image-to-base64": {
     "name": "Obraz na Base64",
@@ -107,7 +125,13 @@
       "dataUri": "Data URI",
       "css": "Tło CSS",
       "pasteHint": "lub kliknij, aby wybrać, albo wklej przez Ctrl+V"
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Wybierz format wyniku: data URI, czysty Base64, tag HTML <img>, CSS lub Markdown.",
+      "Sprawdź, o ile zakodowany tekst jest większy od pliku.",
+      "Skopiuj kod i wklej go tam, gdzie potrzebujesz."
+    ]
   },
   "photo-editor": {
     "name": "Edytor zdjęć",
@@ -176,7 +200,13 @@
       "grain": "Ziarno",
       "maxSide": "Maks. rozmiar (dłuższy bok)",
       "badImage": "Nie można otworzyć tego pliku jako obrazu. Spróbuj z plikiem JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "W sekcji Korekta zmienisz światło i kolory, a w sekcji Filtry znajdziesz gotowe style.",
+      "Użyj opcji Przytnij i obróć, aby przyciąć, obrócić lub wyprostować zdjęcie. Zmiany można cofnąć w każdej chwili.",
+      "Wybierz format i kliknij Pobierz."
+    ]
   },
   "screenshot-studio": {
     "name": "Studio zrzutów ekranu",
@@ -215,7 +245,13 @@
       "downloadPng": "Pobierz PNG",
       "copyFailed": "Przeglądarka zablokowała kopiowanie obrazów. Użyj przycisku pobierania.",
       "badImage": "Nie można otworzyć tego pliku jako obrazu. Spróbuj z plikiem JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zrzut ekranu, wklej go albo wybierz plik. Nic nie jest wysyłane.",
+      "Wybierz gradient tła i ramkę okna.",
+      "Ustaw margines, zaokrąglenie rogów, cień i proporcje płótna.",
+      "Kliknij Kopiuj obraz lub Pobierz PNG."
+    ]
   },
   "pdf-to-images": {
     "name": "PDF na obrazy",
@@ -240,7 +276,13 @@
       "wrongPassword": "To hasło nie otworzyło pliku PDF.",
       "capped": "Niektóre strony wyrenderowano w mniejszym rozmiarze, aby zmieścić się w limicie canvas przeglądarki.",
       "downloadZip": "Pobierz ZIP"
-    }
+    },
+    "howto": [
+      "Upuść tu PDF albo go wybierz. Nic nie jest wysyłane.",
+      "Wybierz format obrazu, rozdzielczość i strony do konwersji.",
+      "Kliknij Konwertuj.",
+      "Dotknij strony, aby ją pobrać, albo kliknij Pobierz ZIP, aby pobrać wszystkie."
+    ]
   },
   "remove-metadata": {
     "name": "Usuwanie metadanych obrazów",
@@ -260,7 +302,13 @@
       "removed": "Usunięto: {what} ({size})",
       "nothing": "Nie znaleziono metadanych",
       "reencoded": "{format} nie ma bezstratnej metody: zapisano ponownie jako {to}, usunięto wszystkie metadane"
-    }
+    },
+    "howto": [
+      "Upuść tu jedno lub więcej zdjęć albo dodaj cały folder. Nic nie jest wysyłane.",
+      "Zdecyduj, czy zachować profil kolorów i obrót.",
+      "Kliknij Przetwórz, aby usunąć EXIF, lokalizację GPS i komentarze bez ponownej kompresji.",
+      "Pobierz zdjęcia pojedynczo albo kliknij Pobierz ZIP."
+    ]
   },
   "image-crop": {
     "name": "Kadrowanie obrazów",
@@ -305,7 +353,13 @@
       "pYoutubeHint": "16:9, zapisany w 1280 x 720.",
       "pProfile": "Zdjęcie profilowe",
       "pProfileHint": "Kwadrat, zapisany w 400 x 400 na awatary."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Wybierz gotowe ustawienie lub proporcje, np. 1:1 albo 16:9.",
+      "Przeciągnij ramkę lub jej uchwyty na fragment, który chcesz zachować. Dokładne wartości wpiszesz w sekcji Więcej opcji.",
+      "Kliknij Przytnij i pobierz."
+    ]
   },
   "image-metadata": {
     "name": "Przeglądarka metadanych obrazów",
@@ -334,7 +388,13 @@
       "value": "Wartość",
       "noTags": "W tym pliku nie znaleziono tagów EXIF.",
       "removeIt": "Usuń je"
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie albo je wybierz. Nic nie jest wysyłane.",
+      "U góry zobaczysz aparat, obiektyw, ustawienia, datę i rozmiar.",
+      "Jeśli zdjęcie ma lokalizację GPS, kliknij Otwórz w OpenStreetMap, aby zobaczyć, gdzie je zrobiono.",
+      "Filtruj pełną listę tagów EXIF. Kliknij Usuń, aby wyczyścić je narzędziem Usuń metadane."
+    ]
   },
   "image-optimizer": {
     "name": "Optymalizator obrazów",
@@ -356,7 +416,13 @@
       "alt": "Tekst alternatywny",
       "html": "HTML",
       "badImage": "Nie można otworzyć tego pliku jako obrazu. Spróbuj z plikiem JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Ustaw jakość i potrzebne szerokości. Jeśli chcesz, włącz AVIF lub zapasowy JPG.",
+      "Kliknij Optymalizuj, aby utworzyć wszystkie rozmiary.",
+      "Kliknij Pobierz ZIP i wklej na swoją stronę kod HTML ze swoim tekstem alternatywnym."
+    ]
   },
   "batch-resize": {
     "name": "Hurtowa zmiana rozmiaru obrazów",
@@ -390,7 +456,13 @@
       "keepFormat": "Taki jak oryginał",
       "noUpscale": "Nie powiększaj małych obrazów",
       "badImage": "Nie można otworzyć tego pliku jako obrazu. Spróbuj z plikiem JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu wiele obrazów albo dodaj cały folder. Nic nie jest wysyłane.",
+      "Wybierz sposób zmiany rozmiaru: dopasowanie do ramki, dokładny rozmiar, szerokość, wysokość, dłuższy bok lub procent.",
+      "W razie potrzeby ustaw format i nazwy plików, a potem kliknij Przetwórz.",
+      "Kliknij Pobierz ZIP, aby zapisać wszystkie przeskalowane obrazy."
+    ]
   },
   "batch-convert": {
     "name": "Hurtowy konwerter obrazów",
@@ -408,7 +480,13 @@
       "quality": "Jakość",
       "background": "Tło w miejsce przezroczystości",
       "badImage": "Nie można otworzyć tego pliku jako obrazu. Spróbuj z plikiem JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu wiele obrazów albo dodaj cały folder. Nic nie jest wysyłane.",
+      "Wybierz format w polu Konwertuj na i ustaw jakość.",
+      "Kliknij Przetwórz.",
+      "Kliknij Pobierz ZIP, aby zapisać przekonwertowane obrazy."
+    ]
   },
   "batch-compress": {
     "name": "Hurtowy kompresor obrazów",
@@ -434,7 +512,13 @@
       "keepSmaller": "Zachowaj oryginał, jeśli mniejszy",
       "keptOriginal": "Zachowano oryginał (już mniejszy)",
       "badImage": "Nie można otworzyć tego pliku jako obrazu. Spróbuj z plikiem JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu wiele obrazów albo dodaj cały folder. Nic nie jest wysyłane.",
+      "Kompresuj według jakości albo docelowego rozmiaru każdego obrazu.",
+      "Kliknij Przetwórz i sprawdź, ile udało się zaoszczędzić na każdym obrazie.",
+      "Kliknij Pobierz ZIP, aby zapisać skompresowane obrazy."
+    ]
   },
   "image-redact": {
     "name": "Rozmywanie i zakrywanie na obrazach",
@@ -461,7 +545,13 @@
       "blurWarning": "Lekkie rozmycie tekstu można czasem odwrócić. Dla nazwisk i numerów najbezpieczniejsze jest pełne pole.",
       "badImage": "Nie można otworzyć tego pliku jako obrazu. Spróbuj z plikiem JPG, PNG lub WebP.",
       "addBox": "Dodaj pole"
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Przeciągnij po obrazie, aby zakryć twarze, nazwiska lub numery, albo kliknij Dodaj ramkę.",
+      "Wybierz sposób zakrycia: pełny prostokąt, pikselizacja lub rozmycie, a także kształt.",
+      "Wybierz format i kliknij Pobierz. Ukrytych fragmentów nie da się odzyskać."
+    ]
   },
   "image-pixelate": {
     "name": "Pikselizacja części obrazu",
@@ -488,7 +578,13 @@
       "blurWarning": "Lekkie rozmycie tekstu można czasem odwrócić. Dla nazwisk i numerów najbezpieczniejsze jest pełne pole.",
       "badImage": "Nie można otworzyć tego pliku jako obrazu. Spróbuj z plikiem JPG, PNG lub WebP.",
       "addBox": "Dodaj pole"
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Przeciągnij po każdej twarzy lub tablicy rejestracyjnej albo kliknij Dodaj ramkę.",
+      "Wybierz pikselizację, rozmycie lub pełny prostokąt oraz rozmiar bloków lub siłę efektu.",
+      "Wybierz format i kliknij Pobierz."
+    ]
   },
   "image-split": {
     "name": "Dzielenie obrazów",
@@ -516,7 +612,13 @@
       "split": "Podziel",
       "downloadZip": "Pobierz ZIP",
       "badImage": "Nie można otworzyć tego pliku jako obrazu. Spróbuj z plikiem JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Wybierz gotowe ustawienie, np. siatkę na Instagram (3×3), albo ustaw liczbę wierszy i kolumn.",
+      "Kliknij Podziel.",
+      "Dotknij kafelka, aby go pobrać, albo kliknij Pobierz ZIP, aby pobrać wszystkie."
+    ]
   },
   "image-combine": {
     "name": "Łączenie obrazów",
@@ -547,7 +649,13 @@
       "transparent": "Przezroczyste tło",
       "preview": "Podgląd",
       "badImage": "Nie można otworzyć tego pliku jako obrazu. Spróbuj z plikiem JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu co najmniej dwa obrazy. Nic nie jest wysyłane.",
+      "Wybierz układ: obok siebie, jeden pod drugim lub siatka.",
+      "Ustaw dopasowanie rozmiarów, odstępy, margines i kolor tła.",
+      "Wybierz format i kliknij Pobierz."
+    ]
   },
   "image-dimensions": {
     "name": "Wymiary obrazu",
@@ -564,7 +672,13 @@
       "orientation": "Orientacja",
       "print": "Rozmiar wydruku",
       "file": "Plik"
-    }
+    },
+    "howto": [
+      "Upuść tu jeden lub więcej obrazów albo wybierz pliki. Nic nie jest wysyłane.",
+      "Zobacz szerokość, wysokość, proporcje i liczbę megapikseli.",
+      "Zmień DPI, aby sprawdzić rozmiar wydruku.",
+      "Kliknij Kopiuj, aby skopiować tabelę do arkusza kalkulacyjnego."
+    ]
   },
   "image-compare": {
     "name": "Porównywanie obrazów",
@@ -587,7 +701,13 @@
       "identical": "Identyczne",
       "sizes": "Rozmiar A / B",
       "samplePair": "Wypróbuj na dwóch przykładowych obrazach"
-    }
+    },
+    "howto": [
+      "Upuść obraz „przed” jako Obraz A, a obraz „po” jako Obraz B. Nic nie jest wysyłane.",
+      "Wybierz tryb: suwak, obok siebie, nakładka lub różnica.",
+      "W trybie różnicy zobaczysz, ile pikseli się zmieniło. Wzmocnienie uwidacznia drobne zmiany.",
+      "Przeciągnij suwak lub zmień krycie, aby przyjrzeć się bliżej."
+    ]
   },
   "image-watermark": {
     "name": "Znak wodny na zdjęciu",
@@ -640,7 +760,13 @@
       "pProofHint": "Delikatny tekst powtórzony na całym obrazie, aby nie dało się go wyciąć.",
       "pStamp": "Ukośna pieczęć",
       "pStampHint": "Jeden duży ukośny znak na środku, jak SZKIC lub PRÓBKA."
-    }
+    },
+    "howto": [
+      "Upuść tu jeden lub więcej obrazów albo dodaj folder. Nic nie jest wysyłane.",
+      "Wpisz tekst znaku wodnego lub kliknij Dodaj logo.",
+      "Ustaw rozmiar, krycie, obrót i położenie albo powtórz znak na całym obrazie.",
+      "Kliknij Przetwórz, a potem pobierz obrazy lub ZIP."
+    ]
   },
   "image-filters": {
     "name": "Filtry do zdjęć",
@@ -669,7 +795,13 @@
       "p_teal": "Morski i pomarańcz",
       "p_silver": "Srebrny",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Dotknij wybranego stylu, np. Noir, Vintage, Mat lub Złota godzina.",
+      "Ustaw intensywność i przeciągnij linię podziału, aby porównać z oryginałem.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   },
   "image-effects": {
     "name": "Efekty na zdjęciach",
@@ -760,7 +892,13 @@
       "palette_mono": "Odcienie szarości",
       "palette_color": "Kolor (8 kolorów)",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Wybierz efekt, np. duotone, półton, szkic lub posteryzację.",
+      "Dotknij stylu lub ustaw jego suwaki. Przeciągnij linię podziału, aby porównać.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   },
   "grayscale-image": {
     "name": "Zdjęcie w odcieniach szarości",
@@ -784,7 +922,13 @@
       "method_green": "Kanał zielony",
       "method_blue": "Kanał niebieski",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Zacznij od wybranego stylu albo wybierz metodę konwersji i siłę efektu.",
+      "Przeciągnij linię podziału na podglądzie, aby porównać oryginał z wynikiem.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   },
   "sepia-filter": {
     "name": "Filtr sepia",
@@ -801,7 +945,13 @@
       "scaled": "Ten obraz jest większy, niż przeglądarka może narysować, więc zostanie zapisany w rozmiarze {size}.",
       "amount": "Siła",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Zacznij od wybranego stylu albo ustaw siłę sepii.",
+      "Przeciągnij linię podziału na podglądzie, aby porównać oryginał z wynikiem.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   },
   "invert-image": {
     "name": "Odwracanie kolorów obrazu",
@@ -818,7 +968,13 @@
       "scaled": "Ten obraz jest większy, niż przeglądarka może narysować, więc zostanie zapisany w rozmiarze {size}.",
       "amount": "Siła",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Zacznij od wybranego stylu albo ustaw siłę odwrócenia kolorów.",
+      "Przeciągnij linię podziału na podglądzie, aby porównać oryginał z wynikiem.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   },
   "duotone-generator": {
     "name": "Efekt duotone",
@@ -838,7 +994,13 @@
       "contrast": "Kontrast",
       "amount": "Natężenie",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Zacznij od wybranego stylu albo wybierz kolory cieni i świateł.",
+      "Przeciągnij linię podziału na podglądzie, aby porównać oryginał z wynikiem.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   },
   "posterize-image": {
     "name": "Posteryzacja obrazu",
@@ -856,7 +1018,13 @@
       "levels": "Poziomy na kanał",
       "mono": "Czarno-białe",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Zacznij od wybranego stylu albo ustaw liczbę poziomów koloru.",
+      "Przeciągnij linię podziału na podglądzie, aby porównać oryginał z wynikiem.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   },
   "threshold-image": {
     "name": "Czarno-biały próg",
@@ -876,7 +1044,13 @@
       "light": "Jasny kolor",
       "invert": "Odwróć",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Zacznij od wybranego stylu albo przesuń próg i wybierz dwa kolory.",
+      "Przeciągnij linię podziału na podglądzie, aby porównać oryginał z wynikiem.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   },
   "emboss-image": {
     "name": "Efekt płaskorzeźby",
@@ -898,7 +1072,13 @@
       "direction_t": "Góra",
       "direction_l": "Lewa",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Zacznij od wybranego stylu albo ustaw siłę efektu i kierunek światła.",
+      "Przeciągnij linię podziału na podglądzie, aby porównać oryginał z wynikiem.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   },
   "edge-detection": {
     "name": "Wykrywanie krawędzi",
@@ -918,7 +1098,13 @@
       "invert": "Ciemne linie na białym",
       "color": "Zachowaj kolory",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Zacznij od wybranego stylu albo ustaw siłę efektu i wybierz ciemne linie na białym tle lub jasne na czarnym.",
+      "Przeciągnij linię podziału na podglądzie, aby porównać oryginał z wynikiem.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   },
   "photo-to-sketch": {
     "name": "Zdjęcie na szkic ołówkiem",
@@ -937,7 +1123,13 @@
       "darkness": "Przyciemnienie",
       "color": "Kredki",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Zacznij od wybranego stylu, ustaw grubość i ciemność kreski albo włącz kolorowe kredki.",
+      "Przeciągnij linię podziału na podglądzie, aby porównać oryginał z wynikiem.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   },
   "halftone-generator": {
     "name": "Generator rastra",
@@ -964,7 +1156,13 @@
       "mode_mono": "Jeden tusz",
       "mode_color": "Kolory obrazu",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Zacznij od wybranego stylu albo ustaw rozmiar, kąt i kształt punktów, w jednym kolorze farby lub w pełnym kolorze.",
+      "Przeciągnij linię podziału na podglądzie, aby porównać oryginał z wynikiem.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   },
   "pixel-art-maker": {
     "name": "Kreator pixel art",
@@ -983,7 +1181,13 @@
       "levels": "Poziomy kolorów (0 = wszystkie)",
       "grid": "Pokaż siatkę pikseli",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Zacznij od wybranego stylu albo ustaw rozmiar piksela i liczbę kolorów.",
+      "Przeciągnij linię podziału na podglądzie, aby porównać oryginał z wynikiem.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   },
   "colorize-image": {
     "name": "Koloryzacja obrazu",
@@ -1004,7 +1208,13 @@
       "mode_tint": "Zabarwienie",
       "mode_wash": "Nakładka koloru",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Zacznij od wybranego stylu albo wybierz kolor i siłę zabarwienia.",
+      "Przeciągnij linię podziału na podglądzie, aby porównać oryginał z wynikiem.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   },
   "vignette-effect": {
     "name": "Efekt winiety",
@@ -1024,7 +1234,13 @@
       "softness": "Miękkość",
       "color": "Kolor brzegów",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Zacznij od wybranego stylu albo ustaw przyciemnienie, rozmiar, miękkość i kolor brzegów.",
+      "Przeciągnij linię podziału na podglądzie, aby porównać oryginał z wynikiem.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   },
   "film-grain": {
     "name": "Ziarno filmowe",
@@ -1043,7 +1259,13 @@
       "size": "Rozmiar ziarna",
       "mono": "Ziarno monochromatyczne",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Zacznij od wybranego stylu albo ustaw ilość i rozmiar ziarna, czarno-białego lub kolorowego.",
+      "Przeciągnij linię podziału na podglądzie, aby porównać oryginał z wynikiem.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   },
   "blur-image": {
     "name": "Rozmywanie obrazu",
@@ -1060,7 +1282,13 @@
       "scaled": "Ten obraz jest większy, niż przeglądarka może narysować, więc zostanie zapisany w rozmiarze {size}.",
       "radius": "Promień rozmycia",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Zacznij od wybranego stylu albo ustaw promień rozmycia.",
+      "Przeciągnij linię podziału na podglądzie, aby porównać oryginał z wynikiem.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   },
   "sharpen-image": {
     "name": "Wyostrzanie obrazu",
@@ -1079,7 +1307,13 @@
       "radius": "Promień",
       "threshold": "Próg",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Zacznij od wybranego stylu albo ustaw siłę i promień wyostrzania.",
+      "Przeciągnij linię podziału na podglądzie, aby porównać oryginał z wynikiem.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   },
   "gamma-correction": {
     "name": "Korekcja gamma",
@@ -1101,6 +1335,12 @@
       "channel_green": "Zielony",
       "channel_blue": "Niebieski",
       "badImage": "Nie udało się otworzyć tego pliku jako obrazu. Spróbuj pliku JPG, PNG lub WebP."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Zacznij od wybranego stylu albo ustaw gammę dla wszystkich kolorów lub jednego kanału.",
+      "Przeciągnij linię podziału na podglądzie, aby porównać oryginał z wynikiem.",
+      "Wybierz format i kliknij Pobierz lub Kopiuj obraz."
+    ]
   }
 }

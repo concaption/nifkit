@@ -30,7 +30,13 @@
       "pWebsiteHint": "Moins de 200 Ko en WebP, rapide à charger sur n'importe quelle page.",
       "pEmail": "E-mail",
       "pEmailHint": "Moins de 1 Mo en JPG, facile à joindre en plusieurs exemplaires dans un même message."
-    }
+    },
+    "howto": [
+      "Déposez une ou plusieurs photos ici, collez-en une ou choisissez des fichiers. Rien n'est envoyé en ligne.",
+      "Choisissez une limite courante comme Signature ou Photo de passeport, ou saisissez la taille cible en Ko ou Mo.",
+      "Choisissez le format. Activez la réduction des dimensions si nécessaire pour les très petites limites.",
+      "Comparez avant et après, puis appuyez sur Télécharger ou Tout télécharger."
+    ]
   },
   "heic-to-jpg": {
     "name": "Convertisseur HEIC en JPG",
@@ -54,7 +60,13 @@
       "pShareHint": "JPG à 85 %, jusqu'à 2048 px, s'ouvre partout et reste léger.",
       "pWeb": "Site web",
       "pWebHint": "WebP à 80 %, jusqu'à 1600 px, pour les blogs et les boutiques en ligne."
-    }
+    },
+    "howto": [
+      "Déposez ici vos photos HEIC ou HEIF d'iPhone. Rien n'est envoyé en ligne.",
+      "Choisissez un préréglage, ou JPG, PNG ou WebP, la qualité et la longueur du plus grand côté.",
+      "Appuyez sur Convertir.",
+      "Téléchargez chaque photo, ou appuyez sur Tout télécharger (ZIP)."
+    ]
   },
   "photo-enhancer": {
     "name": "Amélioration de photos",
@@ -80,7 +92,13 @@
       "saveFull": "Enregistrer en taille réelle",
       "previewNote": "L'aperçu utilise une copie réduite pour que les curseurs restent réactifs. L'enregistrement applique les mêmes réglages à la photo en taille réelle.",
       "bigNote": "Les photos de plus de 16 mégapixels sont enregistrées en 16 mégapixels pour ne pas dépasser la mémoire du navigateur."
-    }
+    },
+    "howto": [
+      "Déposez une photo ici, collez-en une ou choisissez un fichier. Rien n'est envoyé en ligne.",
+      "Appuyez sur Amélioration auto pour corriger la lumière et les couleurs en un clic.",
+      "Ajustez l'exposition, le contraste, les ombres, la chaleur et la netteté, puis comparez avant et après.",
+      "Appuyez sur Enregistrer en taille réelle."
+    ]
   },
   "image-upscaler": {
     "name": "Agrandisseur d'images IA",
@@ -119,7 +137,13 @@
       "pJpegHint": "IA 4x qui nettoie aussi les blocs de compression.",
       "pQuick": "Rapide 2x",
       "pQuickHint": "Redimensionnement 2x rapide avec netteté accrue, terminé en quelques secondes."
-    }
+    },
+    "howto": [
+      "Déposez une photo ici, collez-en une ou choisissez un fichier. Rien n'est envoyé en ligne.",
+      "Choisissez IA pour le résultat le plus net, ou Rapide pour un agrandissement express.",
+      "Choisissez 2× ou 4× et le modèle pour les vraies photos ou les JPG compressés. Le modèle d'IA se télécharge une seule fois, puis fonctionne sur votre appareil.",
+      "Appuyez sur Agrandir, comparez avec l'original, puis téléchargez."
+    ]
   },
   "passport-photo-maker": {
     "name": "Créateur de photos d'identité",
@@ -170,7 +194,13 @@
       "sheetHint": "Jusqu'à {n} copies tiennent sur la feuille. Imprimez à 100 % (taille réelle), et non « ajuster à la page ».",
       "sheetInfo": "{n} copies sur {paper}",
       "disclaimer": "Les formats suivent les règles photo publiées par chaque pays, mais celles-ci changent et certains services sont stricts sur l'éclairage, l'expression et les lunettes. Vérifiez les exigences en vigueur avant d'envoyer."
-    }
+    },
+    "howto": [
+      "Déposez ici une photo sur fond uni ou choisissez-en une. Rien n'est envoyé en ligne.",
+      "Choisissez votre document, par exemple passeport américain ou UE / Schengen.",
+      "Zoomez, déplacez et redressez la photo jusqu'à ce que la tête s'ajuste aux repères.",
+      "Appuyez sur Enregistrer la photo, ou sur Enregistrer la planche à imprimer et imprimez-la à 100 % (taille réelle)."
+    ]
   },
   "polaroid-frame": {
     "name": "Créateur de cadres Polaroid",
@@ -202,7 +232,13 @@
       "format": "Format",
       "pngTransparent": "PNG (transparent)",
       "background": "Arrière-plan"
-    }
+    },
+    "howto": [
+      "Déposez une ou plusieurs photos ici ou choisissez des fichiers. Rien n'est envoyé en ligne.",
+      "Choisissez le style de cadre et saisissez une légende pour toutes les photos ou pour chacune.",
+      "Réglez l'inclinaison, la couleur du cadre et la police de la légende.",
+      "Appuyez sur Télécharger."
+    ]
   },
   "photo-collage": {
     "name": "Créateur de collages photo",
@@ -240,6 +276,12 @@
       "unused": "{n} non affichée(s) ; choisissez une disposition avec plus de cases.",
       "format": "Format",
       "create": "Créer le collage"
-    }
+    },
+    "howto": [
+      "Déposez au moins deux photos ici ou choisissez des fichiers. Rien n'est envoyé en ligne.",
+      "Choisissez une disposition et un format de toile, comme Carré ou Story 9:16.",
+      "Réglez l'espacement, l'arrondi des coins et l'arrière-plan. Faites glisser dans une case pour déplacer une photo, ou déposez-la sur une autre case pour les échanger.",
+      "Téléchargez le collage."
+    ]
   }
 }

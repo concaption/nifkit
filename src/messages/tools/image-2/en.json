@@ -18,7 +18,13 @@
       "reset": "Reset",
       "sample": "Try a sample image",
       "compare": "Hold to compare"
-    }
+    },
+    "howto": [
+      "Drop an image here, paste one or choose a file. Nothing is uploaded.",
+      "Move the hue slider to rotate every color, or turn on Colorize for a single hue.",
+      "Set the saturation and lightness.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "solarize-image": {
     "name": "Solarize Image",
@@ -41,7 +47,13 @@
       "blue": "Blue",
       "sample": "Try a sample image",
       "compare": "Hold to compare"
-    }
+    },
+    "howto": [
+      "Drop an image here, paste one or choose a file. Nothing is uploaded.",
+      "Choose whether to invert the bright tones or the dark tones.",
+      "Set the threshold and strength, and which color channels to change.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "image-color-blindness": {
     "name": "Colour Blindness Check for Screenshots",
@@ -61,7 +73,13 @@
       "achromatopsia": "Achromatopsia",
       "achromatopsiaDesc": "No colour vision at all",
       "sample": "Try a sample image"
-    }
+    },
+    "howto": [
+      "Drop a screenshot, chart or design here. Nothing is uploaded.",
+      "See it side by side with protanopia, deuteranopia, tritanopia and achromatopsia.",
+      "Set the severity to see milder forms.",
+      "Press Download this view to share one simulation."
+    ]
   },
   "image-viewer": {
     "name": "Image Viewer",
@@ -85,7 +103,13 @@
       "keyFit": "fit",
       "keyFlip": "flip",
       "sample": "Try sample images"
-    }
+    },
+    "howto": [
+      "Drop one or many images here or choose files. Nothing is uploaded.",
+      "Move between images with the arrow keys or the previous and next buttons.",
+      "Zoom, drag to pan, rotate and flip. Double-click to zoom in or fit.",
+      "Press Full screen to look closer."
+    ]
   },
   "image-transform": {
     "name": "Rotate, Flip, Crop and Frame",
@@ -108,7 +132,13 @@
       "frame": "Frame",
       "frameColor": "Frame colour",
       "transparentFrame": "Transparent frame"
-    }
+    },
+    "howto": [
+      "Drop one or many images here or choose files. Nothing is uploaded.",
+      "Rotate or flip, and crop to an aspect ratio if needed.",
+      "Add a frame in any color, or a transparent one.",
+      "Download each image, or press Download all."
+    ]
   },
   "image-flip": {
     "name": "Image Flipper",
@@ -127,7 +157,13 @@
       "both": "Both",
       "sample": "Try a sample image",
       "compare": "Hold to compare"
-    }
+    },
+    "howto": [
+      "Drop an image here, paste one or choose a file. Nothing is uploaded.",
+      "Choose Horizontal, Vertical or Both.",
+      "Press Compare to check the result against the original.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "batch-rotate": {
     "name": "Batch Rotate Images",
@@ -143,7 +179,13 @@
       "flipV": "Flip vertical",
       "fillCorners": "Fill corners",
       "background": "Corner colour"
-    }
+    },
+    "howto": [
+      "Drop one or many images here or choose files. Nothing is uploaded.",
+      "Rotate in 90 degree steps, or type any angle in Custom.",
+      "Flip horizontal or vertical, and fill the corners for odd angles.",
+      "Download each image, or press Download all."
+    ]
   },
   "batch-crop": {
     "name": "Batch Crop to Ratio",
@@ -163,7 +205,13 @@
       "customRatio": "Ratio (W:H)",
       "badRatio": "Enter a ratio like 7:5.",
       "gravityHint": "Keep chooses which part survives: Start keeps the left or top, End keeps the right or bottom."
-    }
+    },
+    "howto": [
+      "Drop one or many images here or choose files. Nothing is uploaded.",
+      "Pick an aspect ratio such as 1:1, 4:5 or 16:9, or type your own.",
+      "Choose which part to keep (start, center or end) and the output width.",
+      "Download each image, or press Download all."
+    ]
   },
   "image-border": {
     "name": "Add Border and Frame",
@@ -191,7 +239,13 @@
       "background": "Background",
       "backgroundColor": "Background colour",
       "sample": "Try a sample image"
-    }
+    },
+    "howto": [
+      "Drop an image here, paste one or choose a file. Nothing is uploaded.",
+      "Pick a preset such as Thin line, Polaroid or Gallery mat.",
+      "Set the border, mat, corner radius, shadow and background colors.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "rounded-corners": {
     "name": "Rounded Corners",
@@ -215,7 +269,13 @@
       "background": "Corner colour",
       "sample": "Try a sample image",
       "compare": "Hold to compare"
-    }
+    },
+    "howto": [
+      "Drop an image here, paste one or choose a file. Nothing is uploaded.",
+      "Set the corner radius in pixels or percent.",
+      "Round all corners or only some, or fill the corners with a color.",
+      "Press Download PNG to keep transparent corners, or Copy image."
+    ]
   },
   "circle-crop": {
     "name": "Circle Crop",
@@ -238,7 +298,13 @@
       "center": "Re-center",
       "dragHint": "Drag on the preview to move the photo inside the circle.",
       "sample": "Try a sample image"
-    }
+    },
+    "howto": [
+      "Drop an image here, paste one or choose a file. Nothing is uploaded.",
+      "Drag the photo and set the zoom so the face sits in the circle.",
+      "Set the size, and add a ring or a fill behind if you like.",
+      "Press Download PNG for a transparent circle, or Copy image."
+    ]
   },
   "screenshot-stitch-vertical": {
     "name": "Stitch Screenshots Vertically",
@@ -263,7 +329,13 @@
       "preview": "Preview",
       "tooBig": "The combined image is too large for a browser canvas (max 16,384 px per side). Remove some images or scale down to the smallest.",
       "sample": "Try sample images"
-    }
+    },
+    "howto": [
+      "Drop two or more screenshots or photos here. Nothing is uploaded.",
+      "Use the up and down arrows to put them in order, top to bottom.",
+      "Choose how to match the widths, the gap, the alignment and the background color.",
+      "Press Download to save one long image."
+    ]
   },
   "screenshot-stitch-horizontal": {
     "name": "Stitch Images Side by Side",
@@ -288,7 +360,13 @@
       "preview": "Preview",
       "tooBig": "The combined image is too large for a browser canvas (max 16,384 px per side). Remove some images or scale down to the smallest.",
       "sample": "Try sample images"
-    }
+    },
+    "howto": [
+      "Drop two or more images here. Nothing is uploaded.",
+      "Use the up and down arrows to put them in order, left to right.",
+      "Choose how to match the heights, the gap, the alignment and the background color.",
+      "Press Download to save one wide image."
+    ]
   },
   "browser-mockup": {
     "name": "Browser Mockup",
@@ -312,7 +390,13 @@
       "showUrl": "Show address bar",
       "colorDots": "Coloured buttons",
       "sample": "Try a sample image"
-    }
+    },
+    "howto": [
+      "Drop a screenshot here, paste one or choose a file. Nothing is uploaded.",
+      "Type the address and pick the light or dark theme.",
+      "Set the backdrop, padding and shadow.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "macos-window-frame": {
     "name": "macOS Window Frame",
@@ -335,7 +419,13 @@
       "windowTitle": "Window title",
       "titleBar": "Title bar",
       "sample": "Try a sample image"
-    }
+    },
+    "howto": [
+      "Drop a screenshot here, paste one or choose a file. Nothing is uploaded.",
+      "Type a window title and pick the light or dark theme.",
+      "Set the backdrop, padding and shadow.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "windows-window-frame": {
     "name": "Windows Window Frame",
@@ -358,7 +448,13 @@
       "windowTitle": "Window title",
       "untitled": "Untitled",
       "sample": "Try a sample image"
-    }
+    },
+    "howto": [
+      "Drop a screenshot here, paste one or choose a file. Nothing is uploaded.",
+      "Type a window title and pick the light or dark theme.",
+      "Set the backdrop, padding and shadow.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "phone-mockup": {
     "name": "Phone Mockup",
@@ -387,7 +483,13 @@
       "sideButtons": "Side buttons",
       "phoneHint": "The frame wraps your screenshot at its own size, so use a phone-shaped screenshot (portrait) for a realistic result.",
       "sample": "Try a sample image"
-    }
+    },
+    "howto": [
+      "Drop a mobile screenshot here, paste one or choose a file. Nothing is uploaded.",
+      "Pick the frame color and the camera cutout.",
+      "Set the backdrop, padding and shadow.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "laptop-mockup": {
     "name": "Laptop Mockup",
@@ -413,7 +515,13 @@
       "screenColor": "Screen colour",
       "laptopHint": "The screen is 16:10. Fill crops from the bottom; Show whole adds bars.",
       "sample": "Try a sample image"
-    }
+    },
+    "howto": [
+      "Drop a screenshot here, paste one or choose a file. Nothing is uploaded.",
+      "Pick the finish and whether the screenshot fills the screen or shows whole.",
+      "Set the backdrop, padding and shadow.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "jpg-to-png": {
     "name": "JPG to PNG",
@@ -425,7 +533,13 @@
       "original": "Original",
       "noEncode": "Your browser cannot save this format. Choose PNG or JPG, or use Chrome or Firefox for WebP.",
       "note": "Drop JPG files (any image works). PNG is lossless, so files usually get bigger."
-    }
+    },
+    "howto": [
+      "Drop one or many JPG images here, paste one or choose files. Nothing is uploaded.",
+      "Each image turns into PNG as soon as you add it.",
+      "Open More options to set the quality or a maximum width.",
+      "Download each image, or press Download all."
+    ]
   },
   "png-to-jpg": {
     "name": "PNG to JPG",
@@ -437,7 +551,13 @@
       "original": "Original",
       "noEncode": "Your browser cannot save this format. Choose PNG or JPG, or use Chrome or Firefox for WebP.",
       "note": "Transparent areas are filled with the background colour, since JPG has no transparency."
-    }
+    },
+    "howto": [
+      "Drop one or many PNG images here, paste one or choose files. Nothing is uploaded.",
+      "Each image turns into JPG as soon as you add it.",
+      "Open More options to set the quality, the color for transparent areas or a maximum width.",
+      "Download each image, or press Download all."
+    ]
   },
   "jpg-to-webp": {
     "name": "JPG to WebP",
@@ -449,7 +569,13 @@
       "original": "Original",
       "noEncode": "Your browser cannot save this format. Choose PNG or JPG, or use Chrome or Firefox for WebP.",
       "note": "WebP is usually 25-35% smaller than JPG at the same quality."
-    }
+    },
+    "howto": [
+      "Drop one or many JPG images here, paste one or choose files. Nothing is uploaded.",
+      "Each image turns into WebP as soon as you add it.",
+      "Open More options to set the quality or a maximum width.",
+      "Download each image, or press Download all."
+    ]
   },
   "png-to-webp": {
     "name": "PNG to WebP",
@@ -461,7 +587,13 @@
       "original": "Original",
       "noEncode": "Your browser cannot save this format. Choose PNG or JPG, or use Chrome or Firefox for WebP.",
       "note": "WebP keeps transparency and is often much smaller than PNG."
-    }
+    },
+    "howto": [
+      "Drop one or many PNG images here, paste one or choose files. Nothing is uploaded.",
+      "Each image turns into WebP as soon as you add it.",
+      "Open More options to set the quality or a maximum width.",
+      "Download each image, or press Download all."
+    ]
   },
   "webp-to-jpg": {
     "name": "WebP to JPG",
@@ -473,7 +605,13 @@
       "original": "Original",
       "noEncode": "Your browser cannot save this format. Choose PNG or JPG, or use Chrome or Firefox for WebP.",
       "note": "Transparent areas are filled with the background colour."
-    }
+    },
+    "howto": [
+      "Drop one or many WebP images here, paste one or choose files. Nothing is uploaded.",
+      "Each image turns into JPG as soon as you add it.",
+      "Open More options to set the quality, the color for transparent areas or a maximum width.",
+      "Download each image, or press Download all."
+    ]
   },
   "webp-to-png": {
     "name": "WebP to PNG",
@@ -485,7 +623,13 @@
       "original": "Original",
       "noEncode": "Your browser cannot save this format. Choose PNG or JPG, or use Chrome or Firefox for WebP.",
       "note": "Animated WebP files are saved as their first frame."
-    }
+    },
+    "howto": [
+      "Drop one or many WebP images here, paste one or choose files. Nothing is uploaded.",
+      "Each image turns into PNG as soon as you add it.",
+      "Open More options to set the quality or a maximum width.",
+      "Download each image, or press Download all."
+    ]
   },
   "avif-to-jpg": {
     "name": "AVIF to JPG",
@@ -497,7 +641,13 @@
       "original": "Original",
       "noEncode": "Your browser cannot save this format. Choose PNG or JPG, or use Chrome or Firefox for WebP.",
       "note": "Decoding AVIF needs a current browser (Chrome, Edge, Firefox, Safari 16.4 or newer)."
-    }
+    },
+    "howto": [
+      "Drop one or many AVIF images here, paste one or choose files. Nothing is uploaded.",
+      "Each image turns into JPG as soon as you add it.",
+      "Open More options to set the quality, the color for transparent areas or a maximum width.",
+      "Download each image, or press Download all."
+    ]
   },
   "avif-to-png": {
     "name": "AVIF to PNG",
@@ -509,7 +659,13 @@
       "original": "Original",
       "noEncode": "Your browser cannot save this format. Choose PNG or JPG, or use Chrome or Firefox for WebP.",
       "note": "Decoding AVIF needs a current browser (Chrome, Edge, Firefox, Safari 16.4 or newer)."
-    }
+    },
+    "howto": [
+      "Drop one or many AVIF images here, paste one or choose files. Nothing is uploaded.",
+      "Each image turns into PNG as soon as you add it.",
+      "Open More options to set the quality or a maximum width.",
+      "Download each image, or press Download all."
+    ]
   },
   "bmp-to-png": {
     "name": "BMP to PNG",
@@ -521,7 +677,13 @@
       "original": "Original",
       "noEncode": "Your browser cannot save this format. Choose PNG or JPG, or use Chrome or Firefox for WebP.",
       "note": "PNG is lossless, so nothing is lost, and files are usually far smaller than BMP."
-    }
+    },
+    "howto": [
+      "Drop one or many BMP images here, paste one or choose files. Nothing is uploaded.",
+      "Each image turns into PNG as soon as you add it.",
+      "Open More options to set the quality or a maximum width.",
+      "Download each image, or press Download all."
+    ]
   },
   "gif-to-png": {
     "name": "GIF to PNG",
@@ -533,7 +695,13 @@
       "original": "Original",
       "noEncode": "Your browser cannot save this format. Choose PNG or JPG, or use Chrome or Firefox for WebP.",
       "note": "Animated GIFs are saved as their first frame. To get every frame, use the GIF Frame Extractor."
-    }
+    },
+    "howto": [
+      "Drop one or many GIF images here, paste one or choose files. Nothing is uploaded.",
+      "Each image turns into PNG as soon as you add it.",
+      "Open More options to set the quality or a maximum width.",
+      "Download each image, or press Download all."
+    ]
   },
   "gif-maker": {
     "name": "GIF Maker",
@@ -585,7 +753,13 @@
       "backgroundColor": "Background colour",
       "downloadIco": "Download .ico",
       "sample": "Try a sample image"
-    }
+    },
+    "howto": [
+      "Drop a PNG, JPG or SVG here or choose a file. Nothing is uploaded.",
+      "Pick the sizes to put inside the .ico, such as 16, 32 and 48 px.",
+      "Choose show whole or fill square, and add a margin, rounded corners or a background.",
+      "Press Download .ico."
+    ]
   },
   "remove-background": {
     "name": "Remove Background",
@@ -658,7 +832,13 @@
       "cutHint": "Cut removes only near-white pixels and keeps all other colours unchanged.",
       "sample": "Try a sample image",
       "compare": "Hold to compare"
-    }
+    },
+    "howto": [
+      "Drop an image here, paste one or choose a file. Nothing is uploaded.",
+      "Choose Smooth for line art and logos, or Cut near-white for photos.",
+      "Set how light a color counts as white and how soft the edges are. Replace it with a color if you like.",
+      "Press Download PNG to keep the transparency, or Copy image."
+    ]
   },
   "green-screen-remover": {
     "name": "Green Screen Remover",
@@ -684,7 +864,13 @@
       "pickHint": "Click the screen in the image to pick its exact colour.",
       "sample": "Try a sample image",
       "compare": "Hold to compare"
-    }
+    },
+    "howto": [
+      "Drop an image here, paste one or choose a file. Nothing is uploaded.",
+      "Choose green or blue, or tap the background to pick its color.",
+      "Set the tolerance, edge softness and spill suppression. Replace it with a color if you like.",
+      "Press Download PNG to keep the transparency, or Copy image."
+    ]
   },
   "meme-generator": {
     "name": "Meme Generator",
@@ -745,7 +931,13 @@
       "textColor": "Text colour",
       "overlay": "Overlay on the image",
       "sampleText": "Write your caption here"
-    }
+    },
+    "howto": [
+      "Drop an image here, paste one or choose a file. Nothing is uploaded.",
+      "Type your caption.",
+      "Put it above or below the image, or over it, and set the font, size and colors.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "add-text-to-image": {
     "name": "Add Text to Image",
@@ -777,7 +969,13 @@
       "posY": "Vertical position",
       "dragHint": "Click or drag on the preview to move the selected text.",
       "sampleText": "Your text"
-    }
+    },
+    "howto": [
+      "Drop an image here, paste one or choose a file. Nothing is uploaded.",
+      "Type your text, then press Add text for more layers.",
+      "Set the font, color, outline, size and rotation. Drag the text on the photo to place it.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "image-to-ascii": {
     "name": "Image to ASCII Art",
@@ -802,7 +1000,13 @@
       "preview": "ASCII art preview",
       "text": "Text",
       "sample": "Try a sample image"
-    }
+    },
+    "howto": [
+      "Drop an image here, paste one or choose a file. Nothing is uploaded.",
+      "Set the width in characters and pick a character set, such as Standard, Blocks or Braille dots.",
+      "Adjust contrast and brightness, and turn on color or invert.",
+      "Copy the text, or download it as text, HTML or PNG."
+    ]
   },
   "pdf-images": {
     "name": "Extract Images from PDF",
@@ -819,7 +1023,13 @@
       "limit": "Images are re-encoded from the decoded pixels, so the file bytes differ from the original. Image masks and vector art are not extracted.",
       "encrypted": "This PDF is password protected. Unlock it first.",
       "badPdf": "This file could not be read as a PDF."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Wait while every page is scanned for embedded pictures.",
+      "Skip small images such as icons if you want.",
+      "Tap an image to download it, or press Download all."
+    ]
   },
   "gif-frames": {
     "name": "GIF Frame Extractor",
@@ -835,7 +1045,13 @@
       "noEncode": "Your browser cannot save this format. Choose PNG or JPG, or use Chrome or Firefox for WebP.",
       "manyFrames": "Showing the first 600 frames. Download all includes every frame.",
       "sample": "Try a sample GIF"
-    }
+    },
+    "howto": [
+      "Drop an animated GIF here or choose one. Nothing is uploaded.",
+      "See the number of frames, the size and the duration.",
+      "Keep every frame, or only every Nth frame.",
+      "Tap a frame to download it, or press Download all."
+    ]
   },
   "webcam-photo": {
     "name": "Webcam Photo",
@@ -856,6 +1072,12 @@
       "noCamera": "No camera found, or this browser cannot use one here.",
       "denied": "Camera access was blocked. Allow it in the browser's site settings and try again.",
       "noEncode": "Your browser cannot save this format. Choose PNG or JPG, or use Chrome or Firefox for WebP."
-    }
+    },
+    "howto": [
+      "Press Start camera and allow access. Nothing is uploaded.",
+      "Pick the camera, resolution, timer and how many photos per shot.",
+      "Press Take photo.",
+      "Download the photos you like, then press Stop camera."
+    ]
   }
 }

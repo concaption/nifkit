@@ -1586,7 +1586,15 @@
     "setSound": "Dźwięki interfejsu",
     "soundMute": "Wycisz dźwięki interfejsu",
     "soundTurnOn": "Włącz dźwięki interfejsu",
-    "setSoundDesc": "Ciche kliknięcia i dźwięki, gdy kopiujesz, pobierasz lub upuszczasz plik. Generowane w przeglądarce. Domyślnie włączone; przycisk głośnika w nagłówku je wyłącza."
+    "setSoundDesc": "Ciche kliknięcia i dźwięki, gdy kopiujesz, pobierasz lub upuszczasz plik. Generowane w przeglądarce. Domyślnie włączone; przycisk głośnika w nagłówku je wyłącza.",
+    "toolShortcuts": "Skróty klawiszowe",
+    "kbSearch": "Szukaj narzędzi",
+    "kbHelp": "Pokaż pomoc i skróty",
+    "kbZenExit": "Wyjdź z trybu zen",
+    "showTips": "Pokaż ponownie ukryte wskazówki",
+    "hideTip": "Ukryj tę wskazówkę",
+    "backToTop": "Wróć na górę",
+    "howtoSteps": "Kroki: {n}"
   },
   "common": {
     "input": "Dane wejściowe",
@@ -1781,7 +1789,8 @@
     "omErrOther": "Nie udało się uruchomić modelu: {msg}",
     "omAbout": "{name}, open source (licencja {licence}), z Hugging Face.",
     "omEngineShort": "Bezpłatny, działa w tej przeglądarce, bez klucza",
-    "continueWith": "Kontynuuj przez"
+    "continueWith": "Kontynuuj przez",
+    "hideTip": "Ukryj tę wskazówkę"
   },
   "categories": {
     "pdf": {

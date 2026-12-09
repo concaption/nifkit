@@ -1587,7 +1587,15 @@
     "setSound": "Oberflächensounds",
     "soundMute": "Oberflächensounds stummschalten",
     "soundTurnOn": "Oberflächensounds einschalten",
-    "setSoundDesc": "Leise Klicks und Signaltöne beim Kopieren, Herunterladen oder Ablegen einer Datei. Werden in deinem Browser erzeugt. Standardmäßig aktiviert; mit der Lautsprecher-Schaltfläche in der Kopfzeile kannst du sie ausschalten."
+    "setSoundDesc": "Leise Klicks und Signaltöne beim Kopieren, Herunterladen oder Ablegen einer Datei. Werden in deinem Browser erzeugt. Standardmäßig aktiviert; mit der Lautsprecher-Schaltfläche in der Kopfzeile kannst du sie ausschalten.",
+    "toolShortcuts": "Tastenkürzel",
+    "kbSearch": "Tools suchen",
+    "kbHelp": "Hilfe und Tastenkürzel anzeigen",
+    "kbZenExit": "Zen-Modus verlassen",
+    "showTips": "Ausgeblendete Tipps wieder anzeigen",
+    "hideTip": "Diesen Tipp ausblenden",
+    "backToTop": "Nach oben",
+    "howtoSteps": "{n} Schritte"
   },
   "common": {
     "input": "Eingabe",
@@ -1782,7 +1790,8 @@
     "omErrOther": "Das Modell konnte nicht ausgeführt werden: {msg}",
     "omAbout": "{name}, Open Source (Lizenz: {licence}), von Hugging Face.",
     "omEngineShort": "Kostenlos, läuft in diesem Browser, ohne Schlüssel",
-    "continueWith": "Weiter mit"
+    "continueWith": "Weiter mit",
+    "hideTip": "Diesen Tipp ausblenden"
   },
   "categories": {
     "pdf": {

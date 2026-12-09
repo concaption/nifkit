@@ -17,16 +17,20 @@ export default function Header({ locale, ui }: { locale: Locale; ui: Messages["u
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link href={`/${locale}/`} className="flex shrink-0 items-center gap-2 font-semibold tracking-tight">
           <Logo />
-          <span>{SITE.name}</span>
+          <span className="hdr-name">{SITE.name}</span>
         </Link>
-        <div className="flex items-center gap-2">
+        {/* Tool pages put their compact bar here once the title scrolls away (components/ToolHeaderBar.tsx). */}
+        <div id="hdr-tool" className="flex min-w-0 flex-1 empty:hidden" />
+        <div className="flex shrink-0 items-center gap-2">
           <OfflineBadge label={ui.offlineBadge} tip={ui.offlineBadgeTip} />
           <PaletteTrigger locale={locale} ui={paletteUi(ui)} />
+          <span className="hdr-opt flex items-center gap-2">
           <LanguageSwitcher locale={locale} label={ui.language} />
           <SoundToggle onLabel={ui.soundTurnOn} offLabel={ui.soundMute} />
           <ThemePicker
             ui={{ label: ui.lookTheme, mode: ui.setTheme, modes: { system: ui.themeSystem, light: ui.themeLight, dark: ui.themeDark }, style: ui.setStyle, font: ui.setFont, colour: ui.setPalette, monoNote: ui.styleMonoNote, sound: ui.setSound, palettes: ui.palettes, styles: ui.styles, fonts: ui.fonts }}
           />
+          </span>
           <Link
             href={`/${locale}/settings/`}
             aria-label={ui.settings}

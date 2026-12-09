@@ -23,7 +23,13 @@
       "readError": "Nie udało się odczytać tego GIF-a.",
       "encodeError": "Nie udało się zakodować GIF-a.",
       "note": "Ponowne użycie pikseli zapisuje tylko to, co zmienia się między klatkami, co daje największy zysk przy nagraniach ekranu. GIF-y z przezroczystymi obszarami pomijają tę opcję, ponieważ przezroczystość jest używana dla elementów prześwitujących."
-    }
+    },
+    "howto": [
+      "Upuść tutaj animowany GIF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Ustaw skalę, liczbę kolorów i liczbę klatek do zachowania.",
+      "Kliknij Kompresuj i porównaj rozmiar oraz animację.",
+      "Pobierz mniejszy GIF."
+    ]
   },
   "trim-image-whitespace": {
     "name": "Przytnij puste marginesy obrazu",
@@ -42,7 +48,13 @@
       "readError": "nie udało się odczytać tego pliku",
       "skipped": "Pominięto plików: {n}. To nie jest obraz.",
       "note": "Tryb automatyczny wybiera kolor wspólny dla większości czterech rogów. Zwiększ tolerancję dla skanów i plików JPG, w których obramowanie nie jest idealnie równe."
-    }
+    },
+    "howto": [
+      "Upuść tutaj jeden lub wiele obrazów albo wybierz pliki. Nic nie jest wysyłane na serwer.",
+      "Usuń białe, przezroczyste lub dowolnego koloru obramowanie albo pozwól wykryć je na podstawie narożników.",
+      "Ustaw tolerancję i dodaj margines, jeśli chcesz zostawić trochę miejsca.",
+      "Pobierz każdy przycięty obraz."
+    ]
   },
   "flatten-transparency": {
     "name": "Spłaszcz przezroczystość",
@@ -57,7 +69,13 @@
       "readError": "nie udało się odczytać tego pliku",
       "skipped": "Pominięto plików: {n}. To nie jest obraz.",
       "note": "Półprzezroczyste krawędzie i cienie są mieszane z kolorem tak, jak wyglądałyby na takim tle."
-    }
+    },
+    "howto": [
+      "Upuść tutaj jeden lub wiele obrazów PNG, WebP lub GIF. Nic nie jest wysyłane na serwer.",
+      "Wybierz kolor wypełnienia przezroczystych fragmentów.",
+      "Wybierz format wyjściowy i jakość.",
+      "Pobierz każdy obraz osobno lub wszystkie naraz."
+    ]
   },
   "tiff-to-png": {
     "name": "TIFF na PNG",
@@ -84,7 +102,13 @@
       "readError": "nie udało się odczytać tego pliku",
       "skipped": "Pominięto plików: {n}. To nie jest obraz, który to narzędzie potrafi odczytać.",
       "note": "Odczytuje pliki TIFF nieskompresowane oraz skompresowane metodami LZW, Deflate, PackBits i JPEG, z 8 lub 16 bitami na kanał. Każda strona staje się osobnym obrazem."
-    }
+    },
+    "howto": [
+      "Upuść tutaj jeden lub wiele plików TIFF albo je wybierz. Nic nie jest wysyłane na serwer.",
+      "Każdy plik zmienia się w PNG lub JPG zaraz po dodaniu.",
+      "W przypadku wielostronicowych plików TIFF wybierz pierwszą stronę lub wszystkie.",
+      "Pobierz każdy plik osobno lub wszystkie naraz."
+    ]
   },
   "ico-to-png": {
     "name": "ICO na PNG",
@@ -111,7 +135,13 @@
       "readError": "nie udało się odczytać tego pliku",
       "skipped": "Pominięto plików: {n}. To nie jest obraz, który to narzędzie potrafi odczytać.",
       "note": "Odczytuje oba rodzaje ikon w pliku .ico: obrazy PNG i klasyczne bitmapy (1, 4, 8, 24 i 32-bit) wraz z maską przezroczystości. Kursory .cur też działają."
-    }
+    },
+    "howto": [
+      "Upuść tutaj jeden lub wiele plików .ico albo je wybierz. Nic nie jest wysyłane na serwer.",
+      "Każdy plik zmienia się w PNG zaraz po dodaniu.",
+      "Zachowaj tylko największy rozmiar lub wszystkie rozmiary zawarte w ikonie.",
+      "Pobierz każdy plik osobno lub wszystkie naraz."
+    ]
   },
   "png-to-gif": {
     "name": "PNG na GIF",
@@ -138,7 +168,13 @@
       "readError": "nie udało się odczytać tego pliku",
       "skipped": "Pominięto plików: {n}. To nie jest obraz, który to narzędzie potrafi odczytać.",
       "note": "GIF obsługuje najwyżej 256 kolorów i przezroczystość typu włącz/wyłącz, więc zdjęcia tracą nieco na płynności przejść. Dithering ukrywa pasma kolorów kosztem niewielkiego wzrostu rozmiaru."
-    }
+    },
+    "howto": [
+      "Upuść tutaj jeden lub wiele plików PNG albo je wybierz. Nic nie jest wysyłane na serwer.",
+      "Każdy plik zmienia się w GIF zaraz po dodaniu.",
+      "Ustaw liczbę kolorów, dithering i przezroczystość.",
+      "Pobierz każdy plik osobno lub wszystkie naraz."
+    ]
   },
   "jpg-to-gif": {
     "name": "JPG na GIF",
@@ -165,7 +201,13 @@
       "readError": "nie udało się odczytać tego pliku",
       "skipped": "Pominięto plików: {n}. To nie jest obraz, który to narzędzie potrafi odczytać.",
       "note": "GIF obsługuje najwyżej 256 kolorów i przezroczystość typu włącz/wyłącz, więc zdjęcia tracą nieco na płynności przejść. Dithering ukrywa pasma kolorów kosztem niewielkiego wzrostu rozmiaru."
-    }
+    },
+    "howto": [
+      "Upuść tutaj jeden lub wiele plików JPG albo je wybierz. Nic nie jest wysyłane na serwer.",
+      "Każdy plik zmienia się w GIF zaraz po dodaniu.",
+      "Ustaw liczbę kolorów i dithering.",
+      "Pobierz każdy plik osobno lub wszystkie naraz."
+    ]
   },
   "webp-to-gif": {
     "name": "WebP na GIF",
@@ -192,7 +234,13 @@
       "readError": "nie udało się odczytać tego pliku",
       "skipped": "Pominięto plików: {n}. To nie jest obraz, który to narzędzie potrafi odczytać.",
       "note": "GIF obsługuje najwyżej 256 kolorów i przezroczystość typu włącz/wyłącz, więc zdjęcia tracą nieco na płynności przejść. Dithering ukrywa pasma kolorów kosztem niewielkiego wzrostu rozmiaru. Animowany WebP wymaga przeglądarki z dekodowaniem obrazów WebCodecs (Chrome, Edge, nowszy Firefox); w innych dostaniesz pierwszą klatkę."
-    }
+    },
+    "howto": [
+      "Upuść tutaj jeden lub wiele plików WebP albo je wybierz. Nic nie jest wysyłane na serwer.",
+      "Każdy plik zmienia się w GIF zaraz po dodaniu.",
+      "Zachowaj animację animowanych plików WebP oraz ustaw kolory i dithering.",
+      "Pobierz każdy plik osobno lub wszystkie naraz."
+    ]
   },
   "png-to-bmp": {
     "name": "PNG na BMP",
@@ -219,7 +267,13 @@
       "readError": "nie udało się odczytać tego pliku",
       "skipped": "Pominięto plików: {n}. To nie jest obraz, który to narzędzie potrafi odczytać.",
       "note": "BMP jest nieskompresowany, więc pliki są duże: około 3 bajtów na piksel w 24-bit i 4 w 32-bit. Wybierz 32-bit, aby zachować przezroczystość; nie każdy program odczytuje kanał alfa w BMP."
-    }
+    },
+    "howto": [
+      "Upuść tutaj jeden lub wiele plików PNG albo je wybierz. Nic nie jest wysyłane na serwer.",
+      "Każdy plik zmienia się w BMP zaraz po dodaniu.",
+      "Wybierz 24 bity lub 32 bity, aby zachować przezroczystość.",
+      "Pobierz każdy plik osobno lub wszystkie naraz."
+    ]
   },
   "jpg-to-bmp": {
     "name": "JPG na BMP",
@@ -246,7 +300,13 @@
       "readError": "nie udało się odczytać tego pliku",
       "skipped": "Pominięto plików: {n}. To nie jest obraz, który to narzędzie potrafi odczytać.",
       "note": "BMP jest nieskompresowany, więc pliki są duże: około 3 bajtów na piksel w 24-bit i 4 w 32-bit. Wybierz 32-bit, aby zachować przezroczystość; nie każdy program odczytuje kanał alfa w BMP."
-    }
+    },
+    "howto": [
+      "Upuść tutaj jeden lub wiele plików JPG albo je wybierz. Nic nie jest wysyłane na serwer.",
+      "Każdy plik zmienia się w BMP zaraz po dodaniu.",
+      "W razie potrzeby wybierz głębię bitową.",
+      "Pobierz każdy plik osobno lub wszystkie naraz."
+    ]
   },
   "heic-to-gif": {
     "name": "HEIC na GIF",
@@ -273,7 +333,13 @@
       "readError": "nie udało się odczytać tego pliku",
       "skipped": "Pominięto plików: {n}. To nie jest obraz, który to narzędzie potrafi odczytać.",
       "note": "Safari samo odczytuje HEIC. W innych przeglądarkach dekoder HEIC (około 1 MB) pobiera się jednorazowo, przy pierwszej konwersji. GIF obsługuje najwyżej 256 kolorów i przezroczystość typu włącz/wyłącz, więc zdjęcia tracą nieco na płynności przejść. Dithering ukrywa pasma kolorów kosztem niewielkiego wzrostu rozmiaru."
-    }
+    },
+    "howto": [
+      "Upuść tutaj jeden lub wiele plików HEIC albo je wybierz. Nic nie jest wysyłane na serwer.",
+      "Każdy plik zmienia się w GIF zaraz po dodaniu.",
+      "Ustaw liczbę kolorów i dithering.",
+      "Pobierz każdy plik osobno lub wszystkie naraz."
+    ]
   },
   "ico-to-jpg": {
     "name": "ICO na JPG",
@@ -300,7 +366,13 @@
       "readError": "nie udało się odczytać tego pliku",
       "skipped": "Pominięto plików: {n}. To nie jest obraz, który to narzędzie potrafi odczytać.",
       "note": "Odczytuje oba rodzaje ikon w pliku .ico: obrazy PNG i klasyczne bitmapy (1, 4, 8, 24 i 32-bit) wraz z maską przezroczystości. Kursory .cur też działają. JPG nie obsługuje przezroczystości, więc przezroczyste obszary dostają wypełnienie tła."
-    }
+    },
+    "howto": [
+      "Upuść tutaj jeden lub wiele plików .ico albo je wybierz. Nic nie jest wysyłane na serwer.",
+      "Każdy plik zmienia się w JPG zaraz po dodaniu.",
+      "Wybierz kolor tła i zachowaj największy rozmiar lub wszystkie rozmiary.",
+      "Pobierz każdy plik osobno lub wszystkie naraz."
+    ]
   },
   "ico-to-webp": {
     "name": "ICO na WebP",
@@ -327,7 +399,13 @@
       "readError": "nie udało się odczytać tego pliku",
       "skipped": "Pominięto plików: {n}. To nie jest obraz, który to narzędzie potrafi odczytać.",
       "note": "Odczytuje oba rodzaje ikon w pliku .ico: obrazy PNG i klasyczne bitmapy (1, 4, 8, 24 i 32-bit) wraz z maską przezroczystości. Kursory .cur też działają."
-    }
+    },
+    "howto": [
+      "Upuść tutaj jeden lub wiele plików .ico albo je wybierz. Nic nie jest wysyłane na serwer.",
+      "Każdy plik zmienia się w WebP zaraz po dodaniu.",
+      "Zachowaj tylko największy rozmiar lub wszystkie rozmiary zawarte w ikonie.",
+      "Pobierz każdy plik osobno lub wszystkie naraz."
+    ]
   },
   "webp-to-bmp": {
     "name": "WebP na BMP",
@@ -354,7 +432,13 @@
       "readError": "nie udało się odczytać tego pliku",
       "skipped": "Pominięto plików: {n}. To nie jest obraz, który to narzędzie potrafi odczytać.",
       "note": "BMP jest nieskompresowany, więc pliki są duże: około 3 bajtów na piksel w 24-bit i 4 w 32-bit. Wybierz 32-bit, aby zachować przezroczystość; nie każdy program odczytuje kanał alfa w BMP."
-    }
+    },
+    "howto": [
+      "Upuść tutaj jeden lub wiele plików WebP albo je wybierz. Nic nie jest wysyłane na serwer.",
+      "Każdy plik zmienia się w BMP zaraz po dodaniu.",
+      "Wybierz 24 bity lub 32 bity, aby zachować przezroczystość.",
+      "Pobierz każdy plik osobno lub wszystkie naraz."
+    ]
   },
   "bmp-to-gif": {
     "name": "BMP na GIF",
@@ -381,7 +465,13 @@
       "readError": "nie udało się odczytać tego pliku",
       "skipped": "Pominięto plików: {n}. To nie jest obraz, który to narzędzie potrafi odczytać.",
       "note": "GIF obsługuje najwyżej 256 kolorów i przezroczystość typu włącz/wyłącz, więc zdjęcia tracą nieco na płynności przejść. Dithering ukrywa pasma kolorów kosztem niewielkiego wzrostu rozmiaru."
-    }
+    },
+    "howto": [
+      "Upuść tutaj jeden lub wiele plików BMP albo je wybierz. Nic nie jest wysyłane na serwer.",
+      "Każdy plik zmienia się w GIF zaraz po dodaniu.",
+      "Ustaw liczbę kolorów i dithering.",
+      "Pobierz każdy plik osobno lub wszystkie naraz."
+    ]
   },
   "gif-to-bmp": {
     "name": "GIF na BMP",
@@ -408,7 +498,13 @@
       "readError": "nie udało się odczytać tego pliku",
       "skipped": "Pominięto plików: {n}. To nie jest obraz, który to narzędzie potrafi odczytać.",
       "note": "BMP jest nieskompresowany, więc pliki są duże: około 3 bajtów na piksel w 24-bit i 4 w 32-bit. Wybierz 32-bit, aby zachować przezroczystość; nie każdy program odczytuje kanał alfa w BMP. Z animowanych GIF-ów powstaje pierwsza klatka; pozostałe wyodrębnisz narzędziem do wyodrębniania klatek GIF."
-    }
+    },
+    "howto": [
+      "Upuść tutaj jeden lub wiele plików GIF albo je wybierz. Nic nie jest wysyłane na serwer.",
+      "Każdy plik zmienia się w BMP zaraz po dodaniu.",
+      "Z animowanych plików GIF pobierana jest pierwsza klatka. W razie potrzeby wybierz głębię bitową.",
+      "Pobierz każdy plik osobno lub wszystkie naraz."
+    ]
   },
   "ico-to-gif": {
     "name": "ICO na GIF",
@@ -435,7 +531,13 @@
       "readError": "nie udało się odczytać tego pliku",
       "skipped": "Pominięto plików: {n}. To nie jest obraz, który to narzędzie potrafi odczytać.",
       "note": "Odczytuje oba rodzaje ikon w pliku .ico: obrazy PNG i klasyczne bitmapy (1, 4, 8, 24 i 32-bit) wraz z maską przezroczystości. Kursory .cur też działają."
-    }
+    },
+    "howto": [
+      "Upuść tutaj jeden lub wiele plików .ico albo je wybierz. Nic nie jest wysyłane na serwer.",
+      "Każdy plik zmienia się w GIF zaraz po dodaniu.",
+      "Zachowaj tylko największy rozmiar lub wszystkie rozmiary zawarte w ikonie.",
+      "Pobierz każdy plik osobno lub wszystkie naraz."
+    ]
   },
   "ico-to-bmp": {
     "name": "ICO na BMP",
@@ -462,6 +564,12 @@
       "readError": "nie udało się odczytać tego pliku",
       "skipped": "Pominięto plików: {n}. To nie jest obraz obsługiwany przez to narzędzie.",
       "note": "Odczytuje oba rodzaje ikon w pliku .ico: obrazy PNG oraz klasyczne mapy bitowe (1, 4, 8, 24 i 32-bitowe) wraz z maską przezroczystości. Kursory .cur również działają."
-    }
+    },
+    "howto": [
+      "Upuść tutaj jeden lub wiele plików .ico albo je wybierz. Nic nie jest wysyłane na serwer.",
+      "Każdy plik zmienia się w BMP zaraz po dodaniu.",
+      "Zachowaj tylko największy rozmiar lub wszystkie rozmiary zawarte w ikonie.",
+      "Pobierz każdy plik osobno lub wszystkie naraz."
+    ]
   }
 }

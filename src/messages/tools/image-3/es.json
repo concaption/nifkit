@@ -30,7 +30,13 @@
       "pWebsiteHint": "Menos de 200 KB en WebP, carga rápido en cualquier página.",
       "pEmail": "Correo electrónico",
       "pEmailHint": "Menos de 1 MB en JPG, fácil de adjuntar varias en un mismo mensaje."
-    }
+    },
+    "howto": [
+      "Suelta aquí una o varias fotos, pega una o elige archivos. No se sube nada.",
+      "Elige un límite habitual, como Firma o Foto de pasaporte, o escribe el tamaño deseado en KB o MB.",
+      "Elige el formato. Activa Reducir dimensiones si lo necesitas para límites muy pequeños.",
+      "Compara el antes y el después y pulsa Descargar o Descargar todo."
+    ]
   },
   "heic-to-jpg": {
     "name": "Convertidor de HEIC a JPG",
@@ -54,7 +60,13 @@
       "pShareHint": "JPG al 85 %, hasta 2048 px, se abre en cualquier lugar y pesa poco.",
       "pWeb": "Sitio web",
       "pWebHint": "WebP al 80 %, hasta 1600 px, para blogs y tiendas en línea."
-    }
+    },
+    "howto": [
+      "Suelta aquí tus fotos HEIC o HEIF del iPhone. No se sube nada.",
+      "Elige un ajuste predefinido o selecciona JPG, PNG o WebP, la calidad y el lado más largo.",
+      "Pulsa Convertir.",
+      "Descarga cada foto o pulsa Descargar todo (ZIP)."
+    ]
   },
   "photo-enhancer": {
     "name": "Mejorador de fotos",
@@ -80,7 +92,13 @@
       "saveFull": "Guardar a tamaño completo",
       "previewNote": "La vista previa usa una copia más pequeña para que los controles respondan al instante. Al guardar se aplican los mismos ajustes a la foto a tamaño completo.",
       "bigNote": "Las fotos de más de 16 megapíxeles se guardan a 16 megapíxeles para no exceder la memoria del navegador."
-    }
+    },
+    "howto": [
+      "Suelta aquí una foto, pega una o elige un archivo. No se sube nada.",
+      "Pulsa Mejora automática para corregir la luz y el color con un clic.",
+      "Ajusta la exposición, el contraste, las sombras, la calidez y la nitidez, y compara el antes y el después.",
+      "Pulsa Guardar a tamaño completo."
+    ]
   },
   "image-upscaler": {
     "name": "Ampliador de imágenes con IA",
@@ -119,7 +137,13 @@
       "pJpegHint": "IA 4x que además limpia los bloques de compresión.",
       "pQuick": "Rápido 2x",
       "pQuickHint": "Cambio de tamaño 2x rápido con nitidez, listo en segundos."
-    }
+    },
+    "howto": [
+      "Suelta aquí una foto, pega una o elige un archivo. No se sube nada.",
+      "Elige IA para obtener el resultado más nítido o Rápido para ampliar en un momento.",
+      "Elige 2× o 4× y el modelo para fotos reales o JPG comprimidos. El modelo de IA se descarga una sola vez y luego funciona en tu dispositivo.",
+      "Pulsa Ampliar, compara con el original y descarga."
+    ]
   },
   "passport-photo-maker": {
     "name": "Creador de fotos para pasaporte",
@@ -170,7 +194,13 @@
       "sheetHint": "Caben hasta {n} copias. Imprime al 100% (tamaño real), no con \"ajustar a la página\".",
       "sheetInfo": "{n} copias en {paper}",
       "disclaimer": "Los tamaños siguen las normas de fotos publicadas por cada país, pero las normas cambian y algunas oficinas son estrictas con la iluminación, la expresión y las gafas. Revisa los requisitos vigentes antes de enviarla."
-    }
+    },
+    "howto": [
+      "Suelta aquí una foto con fondo liso o elige una. No se sube nada.",
+      "Elige tu documento, como pasaporte de EE. UU. o UE / Schengen.",
+      "Haz zoom, mueve y endereza la foto hasta que la cabeza encaje en las guías.",
+      "Pulsa Guardar foto, o Guardar hoja para imprimir e imprímela al 100% (tamaño real)."
+    ]
   },
   "polaroid-frame": {
     "name": "Creador de marcos Polaroid",
@@ -202,7 +232,13 @@
       "format": "Formato",
       "pngTransparent": "PNG (transparente)",
       "background": "Fondo"
-    }
+    },
+    "howto": [
+      "Suelta aquí una o varias fotos o elige archivos. No se sube nada.",
+      "Elige el estilo del marco y escribe un pie de foto para todas o para cada una.",
+      "Ajusta la inclinación, el color del marco y la fuente del pie de foto.",
+      "Pulsa Descargar."
+    ]
   },
   "photo-collage": {
     "name": "Creador de collages de fotos",
@@ -240,6 +276,12 @@
       "unused": "{n} sin mostrar; elige un diseño con más celdas.",
       "format": "Formato",
       "create": "Crear collage"
-    }
+    },
+    "howto": [
+      "Suelta aquí dos o más fotos o elige archivos. No se sube nada.",
+      "Elige un diseño y un tamaño de lienzo, como Cuadrado o Historia 9:16.",
+      "Ajusta el espaciado, el radio de las esquinas y el fondo. Arrastra dentro de una celda para mover una foto, o suéltala en otra celda para intercambiarlas.",
+      "Descarga el collage."
+    ]
   }
 }

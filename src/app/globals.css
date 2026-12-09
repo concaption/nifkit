@@ -216,6 +216,12 @@ body {
 
 /* Plain-element styles matching FoxReach's Input/Textarea/Card, for places
    where a native element is simpler than a component. */
+/* Sideways-scrolling rows (tool page tags on phones) without a visible scrollbar. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
 @utility field {
   @apply w-full rounded-xl border border-border bg-surface-card px-4 py-2.5 text-sm text-text-primary shadow-field transition-[border-color,box-shadow] duration-150 placeholder:text-text-muted hover:border-border-hover hover:shadow-field-hover focus:border-brand-primary focus:shadow-focus focus:outline-none disabled:cursor-not-allowed disabled:opacity-50;
 }
@@ -723,4 +729,11 @@ svg[data-styled] > :not([data-styled]) { display: none; }
   :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"]), textarea, select):is(.field, .text-xs, .text-sm, [class~="text-[10px]"], [class~="text-[11px]"], [class~="text-[12px]"], [class~="text-[13px]"], [class~="text-[14px]"], [class~="text-[15px]"]) {
     font-size: 16px;
   }
+}
+
+/* Tool header bar (components/ToolHeaderBar.tsx): once a tool's title scrolls away, the header shows the tool's bar.
+   On phones it takes the place of the site name and the language, sound and theme buttons, so it fits one row. */
+.hdr-name, .hdr-opt { transition: opacity 0.2s ease-out; }
+@media (max-width: 639px) {
+  html[data-toolbar] .hdr-name, html[data-toolbar] .hdr-opt { display: none; }
 }

@@ -1587,7 +1587,15 @@
     "setSound": "Sonidos de la interfaz",
     "soundMute": "Silenciar los sonidos de la interfaz",
     "soundTurnOn": "Activar los sonidos de la interfaz",
-    "setSoundDesc": "Clics y tonos suaves al copiar, descargar o soltar un archivo. Se generan en tu navegador. Vienen activados por defecto; el botón del altavoz en la cabecera los desactiva."
+    "setSoundDesc": "Clics y tonos suaves al copiar, descargar o soltar un archivo. Se generan en tu navegador. Vienen activados por defecto; el botón del altavoz en la cabecera los desactiva.",
+    "toolShortcuts": "Atajos de teclado",
+    "kbSearch": "Buscar herramientas",
+    "kbHelp": "Mostrar ayuda y atajos",
+    "kbZenExit": "Salir del modo zen",
+    "showTips": "Volver a mostrar los consejos ocultos",
+    "hideTip": "Ocultar este consejo",
+    "backToTop": "Volver arriba",
+    "howtoSteps": "{n} pasos"
   },
   "common": {
     "input": "Entrada",
@@ -1782,7 +1790,8 @@
     "omErrOther": "No se pudo ejecutar el modelo: {msg}",
     "omAbout": "{name}, de código abierto (licencia {licence}), de Hugging Face.",
     "omEngineShort": "Gratis, se ejecuta en este navegador, sin clave",
-    "continueWith": "Continuar con"
+    "continueWith": "Continuar con",
+    "hideTip": "Ocultar este consejo"
   },
   "categories": {
     "pdf": {

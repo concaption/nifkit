@@ -18,7 +18,13 @@
       "reset": "Restablecer",
       "sample": "Probar con una imagen de ejemplo",
       "compare": "Mantén para comparar"
-    }
+    },
+    "howto": [
+      "Suelta aquí una imagen, pégala o elige un archivo. No se sube nada.",
+      "Mueve el control de tono para girar todos los colores, o activa Colorear para usar un solo tono.",
+      "Ajusta la saturación y la luminosidad.",
+      "Elige el formato y pulsa Descargar o Copiar imagen."
+    ]
   },
   "solarize-image": {
     "name": "Solarizar imagen",
@@ -41,7 +47,13 @@
       "blue": "Azul",
       "sample": "Probar con una imagen de ejemplo",
       "compare": "Mantén para comparar"
-    }
+    },
+    "howto": [
+      "Suelta aquí una imagen, pégala o elige un archivo. No se sube nada.",
+      "Elige si quieres invertir los tonos claros o los oscuros.",
+      "Ajusta el umbral y la intensidad, y qué canales de color cambiar.",
+      "Elige el formato y pulsa Descargar o Copiar imagen."
+    ]
   },
   "image-color-blindness": {
     "name": "Revisión de daltonismo para capturas",
@@ -61,7 +73,13 @@
       "achromatopsia": "Acromatopsia",
       "achromatopsiaDesc": "Sin ninguna visión del color",
       "sample": "Probar con una imagen de ejemplo"
-    }
+    },
+    "howto": [
+      "Suelta aquí una captura, un gráfico o un diseño. No se sube nada.",
+      "Compáralo lado a lado con protanopía, deuteranopía, tritanopía y acromatopsia.",
+      "Ajusta la gravedad para ver formas más leves.",
+      "Pulsa Descargar esta vista para compartir una simulación."
+    ]
   },
   "image-viewer": {
     "name": "Visor de imágenes",
@@ -85,7 +103,13 @@
       "keyFit": "ajustar",
       "keyFlip": "voltear",
       "sample": "Probar con imágenes de ejemplo"
-    }
+    },
+    "howto": [
+      "Suelta aquí una o varias imágenes, o elige archivos. No se sube nada.",
+      "Pasa de una imagen a otra con las flechas del teclado o los botones anterior y siguiente.",
+      "Amplía, arrastra para desplazarte, gira y voltea. Haz doble clic para ampliar o ajustar.",
+      "Pulsa Pantalla completa para ver más de cerca."
+    ]
   },
   "image-transform": {
     "name": "Girar, voltear, recortar y enmarcar",
@@ -108,7 +132,13 @@
       "frame": "Marco",
       "frameColor": "Color del marco",
       "transparentFrame": "Marco transparente"
-    }
+    },
+    "howto": [
+      "Suelta aquí una o varias imágenes, o elige archivos. No se sube nada.",
+      "Gira o voltea, y recorta a una relación de aspecto si lo necesitas.",
+      "Añade un marco de cualquier color o uno transparente.",
+      "Descarga cada imagen o pulsa Descargar todo."
+    ]
   },
   "image-flip": {
     "name": "Voltear imagen",
@@ -127,7 +157,13 @@
       "both": "Ambos",
       "sample": "Probar con una imagen de ejemplo",
       "compare": "Mantén para comparar"
-    }
+    },
+    "howto": [
+      "Suelta aquí una imagen, pégala o elige un archivo. No se sube nada.",
+      "Elige Horizontal, Vertical o Ambos.",
+      "Pulsa Comparar para contrastar el resultado con el original.",
+      "Elige el formato y pulsa Descargar o Copiar imagen."
+    ]
   },
   "batch-rotate": {
     "name": "Girar imágenes por lotes",
@@ -143,7 +179,13 @@
       "flipV": "Voltear vertical",
       "fillCorners": "Rellenar esquinas",
       "background": "Color de las esquinas"
-    }
+    },
+    "howto": [
+      "Suelta aquí una o varias imágenes, o elige archivos. No se sube nada.",
+      "Gira en pasos de 90 grados o escribe cualquier ángulo en Personalizado.",
+      "Voltea en horizontal o vertical y rellena las esquinas en ángulos no rectos.",
+      "Descarga cada imagen o pulsa Descargar todo."
+    ]
   },
   "batch-crop": {
     "name": "Recortar imágenes por lotes a una proporción",
@@ -163,7 +205,13 @@
       "customRatio": "Proporción (An:Al)",
       "badRatio": "Introduce una proporción como 7:5.",
       "gravityHint": "Conservar elige qué parte se mantiene: Inicio conserva la izquierda o la parte superior, Final conserva la derecha o la parte inferior."
-    }
+    },
+    "howto": [
+      "Suelta aquí una o varias imágenes, o elige archivos. No se sube nada.",
+      "Elige una relación de aspecto como 1:1, 4:5 o 16:9, o escribe la tuya.",
+      "Elige qué parte conservar (inicio, centro o final) y el ancho de salida.",
+      "Descarga cada imagen o pulsa Descargar todo."
+    ]
   },
   "image-border": {
     "name": "Añadir borde y marco a una imagen",
@@ -191,7 +239,13 @@
       "background": "Fondo",
       "backgroundColor": "Color de fondo",
       "sample": "Probar con una imagen de ejemplo"
-    }
+    },
+    "howto": [
+      "Suelta aquí una imagen, pégala o elige un archivo. No se sube nada.",
+      "Elige un estilo como Línea fina, Polaroid o Paspartú de galería.",
+      "Ajusta el borde, el paspartú, el radio de las esquinas, la sombra y los colores de fondo.",
+      "Elige el formato y pulsa Descargar o Copiar imagen."
+    ]
   },
   "rounded-corners": {
     "name": "Esquinas redondeadas",
@@ -215,7 +269,13 @@
       "background": "Color de las esquinas",
       "sample": "Probar con una imagen de ejemplo",
       "compare": "Mantén para comparar"
-    }
+    },
+    "howto": [
+      "Suelta aquí una imagen, pégala o elige un archivo. No se sube nada.",
+      "Ajusta el radio de las esquinas en píxeles o porcentaje.",
+      "Redondea todas las esquinas o solo algunas, o rellénalas con un color.",
+      "Pulsa Descargar PNG para conservar las esquinas transparentes, o Copiar imagen."
+    ]
   },
   "circle-crop": {
     "name": "Recortar imagen en círculo",
@@ -238,7 +298,13 @@
       "center": "Volver a centrar",
       "dragHint": "Arrastra sobre la vista previa para mover la foto dentro del círculo.",
       "sample": "Probar con una imagen de ejemplo"
-    }
+    },
+    "howto": [
+      "Suelta aquí una imagen, pégala o elige un archivo. No se sube nada.",
+      "Arrastra la foto y ajusta el zoom para que la cara quede dentro del círculo.",
+      "Elige el tamaño y, si quieres, añade un aro o un relleno de fondo.",
+      "Pulsa Descargar PNG para obtener un círculo transparente, o Copiar imagen."
+    ]
   },
   "screenshot-stitch-vertical": {
     "name": "Unir capturas de pantalla en vertical",
@@ -263,7 +329,13 @@
       "preview": "Vista previa",
       "tooBig": "La imagen combinada es demasiado grande para el lienzo del navegador (máximo 16.384 px por lado). Quita algunas imágenes o redúcelas a la más pequeña.",
       "sample": "Probar con imágenes de ejemplo"
-    }
+    },
+    "howto": [
+      "Suelta aquí dos o más capturas o fotos. No se sube nada.",
+      "Usa las flechas arriba y abajo para ordenarlas de arriba abajo.",
+      "Elige cómo igualar los anchos, la separación, la alineación y el color de fondo.",
+      "Pulsa Descargar para guardar una sola imagen larga."
+    ]
   },
   "screenshot-stitch-horizontal": {
     "name": "Unir imágenes una al lado de otra",
@@ -288,7 +360,13 @@
       "preview": "Vista previa",
       "tooBig": "La imagen combinada es demasiado grande para el lienzo del navegador (máximo 16.384 px por lado). Quita algunas imágenes o redúcelas a la más pequeña.",
       "sample": "Probar con imágenes de ejemplo"
-    }
+    },
+    "howto": [
+      "Suelta aquí dos o más imágenes. No se sube nada.",
+      "Usa las flechas arriba y abajo para ordenarlas de izquierda a derecha.",
+      "Elige cómo igualar las alturas, la separación, la alineación y el color de fondo.",
+      "Pulsa Descargar para guardar una sola imagen ancha."
+    ]
   },
   "browser-mockup": {
     "name": "Mockup de navegador",
@@ -312,7 +390,13 @@
       "showUrl": "Mostrar barra de direcciones",
       "colorDots": "Botones de colores",
       "sample": "Probar con una imagen de ejemplo"
-    }
+    },
+    "howto": [
+      "Suelta aquí una captura, pégala o elige un archivo. No se sube nada.",
+      "Escribe la dirección y elige el tema claro u oscuro.",
+      "Ajusta el fondo, el margen y la sombra.",
+      "Elige el formato y pulsa Descargar o Copiar imagen."
+    ]
   },
   "macos-window-frame": {
     "name": "Marco de ventana de macOS",
@@ -335,7 +419,13 @@
       "windowTitle": "Título de la ventana",
       "titleBar": "Barra de título",
       "sample": "Probar con una imagen de ejemplo"
-    }
+    },
+    "howto": [
+      "Suelta aquí una captura, pégala o elige un archivo. No se sube nada.",
+      "Escribe un título para la ventana y elige el tema claro u oscuro.",
+      "Ajusta el fondo, el margen y la sombra.",
+      "Elige el formato y pulsa Descargar o Copiar imagen."
+    ]
   },
   "windows-window-frame": {
     "name": "Marco de ventana de Windows",
@@ -358,7 +448,13 @@
       "windowTitle": "Título de la ventana",
       "untitled": "Sin título",
       "sample": "Probar con una imagen de ejemplo"
-    }
+    },
+    "howto": [
+      "Suelta aquí una captura, pégala o elige un archivo. No se sube nada.",
+      "Escribe un título para la ventana y elige el tema claro u oscuro.",
+      "Ajusta el fondo, el margen y la sombra.",
+      "Elige el formato y pulsa Descargar o Copiar imagen."
+    ]
   },
   "phone-mockup": {
     "name": "Mockup de teléfono",
@@ -387,7 +483,13 @@
       "sideButtons": "Botones laterales",
       "phoneHint": "El marco envuelve tu captura de pantalla a su propio tamaño, así que usa una captura con forma de teléfono (vertical) para un resultado realista.",
       "sample": "Probar con una imagen de ejemplo"
-    }
+    },
+    "howto": [
+      "Suelta aquí una captura del móvil, pégala o elige un archivo. No se sube nada.",
+      "Elige el color del marco y el recorte de la cámara.",
+      "Ajusta el fondo, el margen y la sombra.",
+      "Elige el formato y pulsa Descargar o Copiar imagen."
+    ]
   },
   "laptop-mockup": {
     "name": "Mockup de portátil",
@@ -413,7 +515,13 @@
       "screenColor": "Color de la pantalla",
       "laptopHint": "La pantalla es 16:10. Llenar recorta por abajo; Mostrar completa añade barras.",
       "sample": "Probar con una imagen de ejemplo"
-    }
+    },
+    "howto": [
+      "Suelta aquí una captura, pégala o elige un archivo. No se sube nada.",
+      "Elige el acabado y si la captura llena la pantalla o se muestra entera.",
+      "Ajusta el fondo, el margen y la sombra.",
+      "Elige el formato y pulsa Descargar o Copiar imagen."
+    ]
   },
   "jpg-to-png": {
     "name": "JPG a PNG",
@@ -425,7 +533,13 @@
       "original": "Original",
       "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
       "note": "Suelta archivos JPG (sirve cualquier imagen). PNG no tiene pérdida, así que los archivos suelen ser más grandes."
-    }
+    },
+    "howto": [
+      "Suelta aquí una o varias imágenes JPG, pégalas o elige archivos. No se sube nada.",
+      "Cada imagen se convierte a PNG en cuanto la añades.",
+      "Abre Más opciones para ajustar la calidad o un ancho máximo.",
+      "Descarga cada imagen o pulsa Descargar todo."
+    ]
   },
   "png-to-jpg": {
     "name": "PNG a JPG",
@@ -437,7 +551,13 @@
       "original": "Original",
       "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
       "note": "Las zonas transparentes se rellenan con el color de fondo, ya que JPG no admite transparencia."
-    }
+    },
+    "howto": [
+      "Suelta aquí una o varias imágenes PNG, pégalas o elige archivos. No se sube nada.",
+      "Cada imagen se convierte a JPG en cuanto la añades.",
+      "Abre Más opciones para ajustar la calidad, el color de las zonas transparentes o un ancho máximo.",
+      "Descarga cada imagen o pulsa Descargar todo."
+    ]
   },
   "jpg-to-webp": {
     "name": "JPG a WebP",
@@ -449,7 +569,13 @@
       "original": "Original",
       "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
       "note": "WebP suele ser entre un 25 y un 35% más pequeño que JPG con la misma calidad."
-    }
+    },
+    "howto": [
+      "Suelta aquí una o varias imágenes JPG, pégalas o elige archivos. No se sube nada.",
+      "Cada imagen se convierte a WebP en cuanto la añades.",
+      "Abre Más opciones para ajustar la calidad o un ancho máximo.",
+      "Descarga cada imagen o pulsa Descargar todo."
+    ]
   },
   "png-to-webp": {
     "name": "PNG a WebP",
@@ -461,7 +587,13 @@
       "original": "Original",
       "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
       "note": "WebP conserva la transparencia y suele ser mucho más pequeño que PNG."
-    }
+    },
+    "howto": [
+      "Suelta aquí una o varias imágenes PNG, pégalas o elige archivos. No se sube nada.",
+      "Cada imagen se convierte a WebP en cuanto la añades.",
+      "Abre Más opciones para ajustar la calidad o un ancho máximo.",
+      "Descarga cada imagen o pulsa Descargar todo."
+    ]
   },
   "webp-to-jpg": {
     "name": "WebP a JPG",
@@ -473,7 +605,13 @@
       "original": "Original",
       "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
       "note": "Las zonas transparentes se rellenan con el color de fondo."
-    }
+    },
+    "howto": [
+      "Suelta aquí una o varias imágenes WebP, pégalas o elige archivos. No se sube nada.",
+      "Cada imagen se convierte a JPG en cuanto la añades.",
+      "Abre Más opciones para ajustar la calidad, el color de las zonas transparentes o un ancho máximo.",
+      "Descarga cada imagen o pulsa Descargar todo."
+    ]
   },
   "webp-to-png": {
     "name": "WebP a PNG",
@@ -485,7 +623,13 @@
       "original": "Original",
       "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
       "note": "Los archivos WebP animados se guardan con su primer fotograma."
-    }
+    },
+    "howto": [
+      "Suelta aquí una o varias imágenes WebP, pégalas o elige archivos. No se sube nada.",
+      "Cada imagen se convierte a PNG en cuanto la añades.",
+      "Abre Más opciones para ajustar la calidad o un ancho máximo.",
+      "Descarga cada imagen o pulsa Descargar todo."
+    ]
   },
   "avif-to-jpg": {
     "name": "AVIF a JPG",
@@ -497,7 +641,13 @@
       "original": "Original",
       "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
       "note": "Para decodificar AVIF necesitas un navegador actual (Chrome, Edge, Firefox, Safari 16.4 o posterior)."
-    }
+    },
+    "howto": [
+      "Suelta aquí una o varias imágenes AVIF, pégalas o elige archivos. No se sube nada.",
+      "Cada imagen se convierte a JPG en cuanto la añades.",
+      "Abre Más opciones para ajustar la calidad, el color de las zonas transparentes o un ancho máximo.",
+      "Descarga cada imagen o pulsa Descargar todo."
+    ]
   },
   "avif-to-png": {
     "name": "AVIF a PNG",
@@ -509,7 +659,13 @@
       "original": "Original",
       "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
       "note": "Para decodificar AVIF necesitas un navegador actual (Chrome, Edge, Firefox, Safari 16.4 o posterior)."
-    }
+    },
+    "howto": [
+      "Suelta aquí una o varias imágenes AVIF, pégalas o elige archivos. No se sube nada.",
+      "Cada imagen se convierte a PNG en cuanto la añades.",
+      "Abre Más opciones para ajustar la calidad o un ancho máximo.",
+      "Descarga cada imagen o pulsa Descargar todo."
+    ]
   },
   "bmp-to-png": {
     "name": "BMP a PNG",
@@ -521,7 +677,13 @@
       "original": "Original",
       "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
       "note": "PNG no tiene pérdida, así que no se pierde nada, y los archivos suelen ser mucho más pequeños que BMP."
-    }
+    },
+    "howto": [
+      "Suelta aquí una o varias imágenes BMP, pégalas o elige archivos. No se sube nada.",
+      "Cada imagen se convierte a PNG en cuanto la añades.",
+      "Abre Más opciones para ajustar la calidad o un ancho máximo.",
+      "Descarga cada imagen o pulsa Descargar todo."
+    ]
   },
   "gif-to-png": {
     "name": "GIF a PNG",
@@ -533,7 +695,13 @@
       "original": "Original",
       "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
       "note": "Los GIF animados se guardan con su primer fotograma. Para obtener todos los fotogramas, usa el Extractor de fotogramas de GIF."
-    }
+    },
+    "howto": [
+      "Suelta aquí una o varias imágenes GIF, pégalas o elige archivos. No se sube nada.",
+      "Cada imagen se convierte a PNG en cuanto la añades.",
+      "Abre Más opciones para ajustar la calidad o un ancho máximo.",
+      "Descarga cada imagen o pulsa Descargar todo."
+    ]
   },
   "gif-maker": {
     "name": "Creador de GIF",
@@ -585,7 +753,13 @@
       "backgroundColor": "Color de fondo",
       "downloadIco": "Descargar .ico",
       "sample": "Probar con una imagen de ejemplo"
-    }
+    },
+    "howto": [
+      "Suelta aquí un PNG, JPG o SVG, o elige un archivo. No se sube nada.",
+      "Elige los tamaños que incluirá el .ico, como 16, 32 y 48 px.",
+      "Elige mostrar entera o llenar el cuadrado, y añade un margen, esquinas redondeadas o un fondo.",
+      "Pulsa Descargar .ico."
+    ]
   },
   "remove-background": {
     "name": "Quitar fondo de color sólido",
@@ -658,7 +832,13 @@
       "cutHint": "Cortar quita solo los píxeles casi blancos y deja todos los demás colores sin cambios.",
       "sample": "Probar con una imagen de ejemplo",
       "compare": "Mantén para comparar"
-    }
+    },
+    "howto": [
+      "Suelta aquí una imagen, pégala o elige un archivo. No se sube nada.",
+      "Elige Suave para dibujos de línea y logotipos, o Recortar casi blancos para fotos.",
+      "Ajusta lo claro que debe ser un color para contar como blanco y la suavidad de los bordes. Si quieres, sustitúyelo por un color.",
+      "Pulsa Descargar PNG para conservar la transparencia, o Copiar imagen."
+    ]
   },
   "green-screen-remover": {
     "name": "Quitar pantalla verde",
@@ -684,7 +864,13 @@
       "pickHint": "Haz clic en la pantalla dentro de la imagen para elegir su color exacto.",
       "sample": "Probar con una imagen de ejemplo",
       "compare": "Mantén para comparar"
-    }
+    },
+    "howto": [
+      "Suelta aquí una imagen, pégala o elige un archivo. No se sube nada.",
+      "Elige verde o azul, o toca el fondo para tomar su color.",
+      "Ajusta la tolerancia, la suavidad de los bordes y la eliminación del reflejo de color. Si quieres, sustituye el fondo por un color.",
+      "Pulsa Descargar PNG para conservar la transparencia, o Copiar imagen."
+    ]
   },
   "meme-generator": {
     "name": "Generador de memes",
@@ -745,7 +931,13 @@
       "textColor": "Color del texto",
       "overlay": "Superponer sobre la imagen",
       "sampleText": "Escribe tu pie de foto aquí"
-    }
+    },
+    "howto": [
+      "Suelta aquí una imagen, pégala o elige un archivo. No se sube nada.",
+      "Escribe tu leyenda.",
+      "Colócala encima, debajo o sobre la imagen, y ajusta la fuente, el tamaño y los colores.",
+      "Elige el formato y pulsa Descargar o Copiar imagen."
+    ]
   },
   "add-text-to-image": {
     "name": "Añadir texto a una imagen",
@@ -777,7 +969,13 @@
       "posY": "Posición vertical",
       "dragHint": "Haz clic o arrastra sobre la vista previa para mover el texto seleccionado.",
       "sampleText": "Tu texto"
-    }
+    },
+    "howto": [
+      "Suelta aquí una imagen, pégala o elige un archivo. No se sube nada.",
+      "Escribe tu texto y pulsa Añadir texto para crear más capas.",
+      "Ajusta la fuente, el color, el contorno, el tamaño y el giro. Arrastra el texto sobre la foto para colocarlo.",
+      "Elige el formato y pulsa Descargar o Copiar imagen."
+    ]
   },
   "image-to-ascii": {
     "name": "Imagen a arte ASCII",
@@ -802,7 +1000,13 @@
       "preview": "Vista previa del arte ASCII",
       "text": "Texto",
       "sample": "Probar con una imagen de ejemplo"
-    }
+    },
+    "howto": [
+      "Suelta aquí una imagen, pégala o elige un archivo. No se sube nada.",
+      "Define el ancho en caracteres y elige un juego de caracteres, como Estándar, Bloques o puntos Braille.",
+      "Ajusta el contraste y el brillo, y activa el color o la inversión.",
+      "Copia el texto o descárgalo como texto, HTML o PNG."
+    ]
   },
   "pdf-images": {
     "name": "Extraer imágenes de un PDF",
@@ -819,7 +1023,13 @@
       "limit": "Las imágenes se vuelven a codificar a partir de los píxeles decodificados, así que los bytes del archivo difieren del original. No se extraen las máscaras de imagen ni el arte vectorial.",
       "encrypted": "Este PDF está protegido con contraseña. Desbloquéalo primero.",
       "badPdf": "No se pudo leer este archivo como PDF."
-    }
+    },
+    "howto": [
+      "Suelta aquí un PDF o elige uno. No se sube nada.",
+      "Espera mientras se analizan todas las páginas en busca de imágenes incrustadas.",
+      "Si quieres, omite las imágenes pequeñas, como los iconos.",
+      "Toca una imagen para descargarla o pulsa Descargar todo."
+    ]
   },
   "gif-frames": {
     "name": "Extractor de fotogramas de GIF",
@@ -835,7 +1045,13 @@
       "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP.",
       "manyFrames": "Se muestran los primeros 600 fotogramas. Descargar todo incluye todos los fotogramas.",
       "sample": "Probar con un GIF de ejemplo"
-    }
+    },
+    "howto": [
+      "Suelta aquí un GIF animado o elige uno. No se sube nada.",
+      "Consulta el número de fotogramas, el tamaño y la duración.",
+      "Conserva todos los fotogramas o solo uno de cada N.",
+      "Toca un fotograma para descargarlo o pulsa Descargar todo."
+    ]
   },
   "webcam-photo": {
     "name": "Foto con webcam",
@@ -856,6 +1072,12 @@
       "noCamera": "No se encontró ninguna cámara o este navegador no puede usarla aquí.",
       "denied": "Se bloqueó el acceso a la cámara. Permítelo en los ajustes del sitio del navegador y vuelve a intentarlo.",
       "noEncode": "Tu navegador no puede guardar este formato. Elige PNG o JPG, o usa Chrome o Firefox para WebP."
-    }
+    },
+    "howto": [
+      "Pulsa Iniciar cámara y permite el acceso. No se sube nada.",
+      "Elige la cámara, la resolución, el temporizador y cuántas fotos por disparo.",
+      "Pulsa Hacer foto.",
+      "Descarga las fotos que te gusten y pulsa Detener cámara."
+    ]
   }
 }

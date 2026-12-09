@@ -23,7 +23,13 @@
       "readError": "Dieses GIF konnte nicht gelesen werden.",
       "encodeError": "Das GIF konnte nicht kodiert werden.",
       "note": "Bei der Pixel-Wiederverwendung wird nur gespeichert, was sich von Frame zu Frame ändert. Das bringt bei Bildschirmaufnahmen am meisten. GIFs mit transparenten Bereichen überspringen dies, da Transparenz für die durchsichtigen Teile genutzt wird."
-    }
+    },
+    "howto": [
+      "Zieh ein animiertes GIF hierher oder wähle eins aus. Nichts wird hochgeladen.",
+      "Lege die Skalierung, die Anzahl der Farben und die zu behaltenden Frames fest.",
+      "Klicke auf „Komprimieren“ und vergleiche Größe und Animation.",
+      "Lade das kleinere GIF herunter."
+    ]
   },
   "trim-image-whitespace": {
     "name": "Bildränder zuschneiden",
@@ -42,7 +48,13 @@
       "readError": "Diese Datei konnte nicht gelesen werden",
       "skipped": "{n} Datei(en) übersprungen: kein Bild.",
       "note": "Auto wählt die Farbe, die die meisten der vier Ecken gemeinsam haben. Erhöhe die Toleranz bei Scans und JPGs, wo der Rand nicht ganz gleichmäßig ist."
-    }
+    },
+    "howto": [
+      "Zieh ein oder mehrere Bilder hierher oder wähle Dateien aus. Nichts wird hochgeladen.",
+      "Entferne einen weißen, transparenten oder beliebig farbigen Rand, oder lass den Rand anhand der Ecken erkennen.",
+      "Stell die Toleranz ein und füge einen Innenabstand hinzu, wenn du etwas Platz willst.",
+      "Lade jedes zugeschnittene Bild herunter."
+    ]
   },
   "flatten-transparency": {
     "name": "Transparenz entfernen",
@@ -57,7 +69,13 @@
       "readError": "Diese Datei konnte nicht gelesen werden",
       "skipped": "{n} Datei(en) übersprungen: kein Bild.",
       "note": "Halbtransparente Ränder und Schatten werden mit der Farbe verrechnet, so wie sie auf diesem Hintergrund aussehen würden."
-    }
+    },
+    "howto": [
+      "Zieh ein oder mehrere PNG-, WebP- oder GIF-Bilder hierher. Nichts wird hochgeladen.",
+      "Wähle die Füllfarbe für die durchsichtigen Bereiche.",
+      "Wähle Ausgabeformat und Qualität.",
+      "Lade jedes Bild einzeln oder alle auf einmal herunter."
+    ]
   },
   "tiff-to-png": {
     "name": "TIFF zu PNG",
@@ -84,7 +102,13 @@
       "readError": "Diese Datei konnte nicht gelesen werden",
       "skipped": "{n} Datei(en) übersprungen: kein Bild, das dieses Tool lesen kann.",
       "note": "Liest unkomprimierte, LZW-, Deflate-, PackBits- und JPEG-komprimierte TIFFs mit 8 oder 16 Bit pro Kanal. Jede Seite wird zu einem eigenen Bild."
-    }
+    },
+    "howto": [
+      "Zieh eine oder mehrere TIFF-Dateien hierher oder wähle sie aus. Nichts wird hochgeladen.",
+      "Jede Datei wird direkt beim Hinzufügen in PNG oder JPG umgewandelt.",
+      "Wähle bei mehrseitigen TIFFs die erste Seite oder alle Seiten.",
+      "Lade jede Datei einzeln oder alle auf einmal herunter."
+    ]
   },
   "ico-to-png": {
     "name": "ICO zu PNG",
@@ -111,7 +135,13 @@
       "readError": "Diese Datei konnte nicht gelesen werden",
       "skipped": "{n} Datei(en) übersprungen: kein Bild, das dieses Tool lesen kann.",
       "note": "Liest beide Arten von Symbolen in einer .ico: PNG-Bilder und klassische Bitmaps (1, 4, 8, 24 und 32 Bit) mit ihrer Transparenzmaske. .cur-Cursor funktionieren ebenfalls."
-    }
+    },
+    "howto": [
+      "Zieh eine oder mehrere .ico-Dateien hierher oder wähle sie aus. Nichts wird hochgeladen.",
+      "Jede Datei wird direkt beim Hinzufügen in PNG umgewandelt.",
+      "Behalte nur die größte Größe oder alle Größen im Icon.",
+      "Lade jede Datei einzeln oder alle auf einmal herunter."
+    ]
   },
   "png-to-gif": {
     "name": "PNG zu GIF",
@@ -138,7 +168,13 @@
       "readError": "Diese Datei konnte nicht gelesen werden",
       "skipped": "{n} Datei(en) übersprungen: kein Bild, das dieses Tool lesen kann.",
       "note": "GIF unterstützt höchstens 256 Farben und nur Ein/Aus-Transparenz, daher verlieren Fotos etwas an Weichheit. Dithering kaschiert die Farbstufen bei geringem Größenzuwachs."
-    }
+    },
+    "howto": [
+      "Zieh eine oder mehrere PNG-Dateien hierher oder wähle sie aus. Nichts wird hochgeladen.",
+      "Jede Datei wird direkt beim Hinzufügen in GIF umgewandelt.",
+      "Stell Farbanzahl, Dithering und Transparenz ein.",
+      "Lade jede Datei einzeln oder alle auf einmal herunter."
+    ]
   },
   "jpg-to-gif": {
     "name": "JPG zu GIF",
@@ -165,7 +201,13 @@
       "readError": "Diese Datei konnte nicht gelesen werden",
       "skipped": "{n} Datei(en) übersprungen: kein Bild, das dieses Tool lesen kann.",
       "note": "GIF unterstützt höchstens 256 Farben und nur Ein/Aus-Transparenz, daher verlieren Fotos etwas an Weichheit. Dithering kaschiert die Farbstufen bei geringem Größenzuwachs."
-    }
+    },
+    "howto": [
+      "Zieh eine oder mehrere JPG-Dateien hierher oder wähle sie aus. Nichts wird hochgeladen.",
+      "Jede Datei wird direkt beim Hinzufügen in GIF umgewandelt.",
+      "Stell Farbanzahl und Dithering ein.",
+      "Lade jede Datei einzeln oder alle auf einmal herunter."
+    ]
   },
   "webp-to-gif": {
     "name": "WebP zu GIF",
@@ -192,7 +234,13 @@
       "readError": "Diese Datei konnte nicht gelesen werden",
       "skipped": "{n} Datei(en) übersprungen: kein Bild, das dieses Tool lesen kann.",
       "note": "GIF unterstützt höchstens 256 Farben und nur Ein/Aus-Transparenz, daher verlieren Fotos etwas an Weichheit. Dithering kaschiert die Farbstufen bei geringem Größenzuwachs. Animiertes WebP benötigt einen Browser mit WebCodecs-Bilddekodierung (Chrome, Edge, aktuelles Firefox); anderswo erhältst du den ersten Frame."
-    }
+    },
+    "howto": [
+      "Zieh eine oder mehrere WebP-Dateien hierher oder wähle sie aus. Nichts wird hochgeladen.",
+      "Jede Datei wird direkt beim Hinzufügen in GIF umgewandelt.",
+      "Behalte die Animation animierter WebP-Dateien bei und stell Farben und Dithering ein.",
+      "Lade jede Datei einzeln oder alle auf einmal herunter."
+    ]
   },
   "png-to-bmp": {
     "name": "PNG zu BMP",
@@ -219,7 +267,13 @@
       "readError": "Diese Datei konnte nicht gelesen werden",
       "skipped": "{n} Datei(en) übersprungen: kein Bild, das dieses Tool lesen kann.",
       "note": "BMP ist unkomprimiert, daher sind die Dateien groß: etwa 3 Byte pro Pixel bei 24 Bit und 4 bei 32 Bit. Wähle 32 Bit, um die Transparenz zu behalten; nicht jedes Programm liest BMP-Alpha."
-    }
+    },
+    "howto": [
+      "Zieh eine oder mehrere PNG-Dateien hierher oder wähle sie aus. Nichts wird hochgeladen.",
+      "Jede Datei wird direkt beim Hinzufügen in BMP umgewandelt.",
+      "Wähle 24-Bit oder 32-Bit, um die Transparenz zu behalten.",
+      "Lade jede Datei einzeln oder alle auf einmal herunter."
+    ]
   },
   "jpg-to-bmp": {
     "name": "JPG zu BMP",
@@ -246,7 +300,13 @@
       "readError": "Diese Datei konnte nicht gelesen werden",
       "skipped": "{n} Datei(en) übersprungen: kein Bild, das dieses Tool lesen kann.",
       "note": "BMP ist unkomprimiert, daher sind die Dateien groß: etwa 3 Byte pro Pixel bei 24 Bit und 4 bei 32 Bit. Wähle 32 Bit, um die Transparenz zu behalten; nicht jedes Programm liest BMP-Alpha."
-    }
+    },
+    "howto": [
+      "Zieh eine oder mehrere JPG-Dateien hierher oder wähle sie aus. Nichts wird hochgeladen.",
+      "Jede Datei wird direkt beim Hinzufügen in BMP umgewandelt.",
+      "Wähle bei Bedarf die Bittiefe.",
+      "Lade jede Datei einzeln oder alle auf einmal herunter."
+    ]
   },
   "heic-to-gif": {
     "name": "HEIC zu GIF",
@@ -273,7 +333,13 @@
       "readError": "Diese Datei konnte nicht gelesen werden",
       "skipped": "{n} Datei(en) übersprungen: kein Bild, das dieses Tool lesen kann.",
       "note": "Safari liest HEIC selbst. In anderen Browsern wird beim ersten Konvertieren einmalig ein HEIC-Decoder (ca. 1 MB) heruntergeladen. GIF unterstützt höchstens 256 Farben und nur Ein/Aus-Transparenz, daher verlieren Fotos etwas an Weichheit. Dithering kaschiert die Farbstufen bei geringem Größenzuwachs."
-    }
+    },
+    "howto": [
+      "Zieh eine oder mehrere HEIC-Dateien hierher oder wähle sie aus. Nichts wird hochgeladen.",
+      "Jede Datei wird direkt beim Hinzufügen in GIF umgewandelt.",
+      "Stell Farbanzahl und Dithering ein.",
+      "Lade jede Datei einzeln oder alle auf einmal herunter."
+    ]
   },
   "ico-to-jpg": {
     "name": "ICO zu JPG",
@@ -300,7 +366,13 @@
       "readError": "Diese Datei konnte nicht gelesen werden",
       "skipped": "{n} Datei(en) übersprungen: kein Bild, das dieses Tool lesen kann.",
       "note": "Liest beide Arten von Symbolen in einer .ico: PNG-Bilder und klassische Bitmaps (1, 4, 8, 24 und 32 Bit) mit ihrer Transparenzmaske. .cur-Cursor funktionieren ebenfalls. JPG unterstützt keine Transparenz, daher erhalten durchsichtige Bereiche die Hintergrundfüllung."
-    }
+    },
+    "howto": [
+      "Zieh eine oder mehrere .ico-Dateien hierher oder wähle sie aus. Nichts wird hochgeladen.",
+      "Jede Datei wird direkt beim Hinzufügen in JPG umgewandelt.",
+      "Wähle die Hintergrundfarbe und behalte die größte Größe oder alle Größen.",
+      "Lade jede Datei einzeln oder alle auf einmal herunter."
+    ]
   },
   "ico-to-webp": {
     "name": "ICO zu WebP",
@@ -327,7 +399,13 @@
       "readError": "Diese Datei konnte nicht gelesen werden",
       "skipped": "{n} Datei(en) übersprungen: kein Bild, das dieses Tool lesen kann.",
       "note": "Liest beide Arten von Symbolen in einer .ico: PNG-Bilder und klassische Bitmaps (1, 4, 8, 24 und 32 Bit) mit ihrer Transparenzmaske. .cur-Cursor funktionieren ebenfalls."
-    }
+    },
+    "howto": [
+      "Zieh eine oder mehrere .ico-Dateien hierher oder wähle sie aus. Nichts wird hochgeladen.",
+      "Jede Datei wird direkt beim Hinzufügen in WebP umgewandelt.",
+      "Behalte nur die größte Größe oder alle Größen im Icon.",
+      "Lade jede Datei einzeln oder alle auf einmal herunter."
+    ]
   },
   "webp-to-bmp": {
     "name": "WebP zu BMP",
@@ -354,7 +432,13 @@
       "readError": "Diese Datei konnte nicht gelesen werden",
       "skipped": "{n} Datei(en) übersprungen: kein Bild, das dieses Tool lesen kann.",
       "note": "BMP ist unkomprimiert, daher sind die Dateien groß: etwa 3 Byte pro Pixel bei 24 Bit und 4 bei 32 Bit. Wähle 32 Bit, um die Transparenz zu behalten; nicht jedes Programm liest BMP-Alpha."
-    }
+    },
+    "howto": [
+      "Zieh eine oder mehrere WebP-Dateien hierher oder wähle sie aus. Nichts wird hochgeladen.",
+      "Jede Datei wird direkt beim Hinzufügen in BMP umgewandelt.",
+      "Wähle 24-Bit oder 32-Bit, um die Transparenz zu behalten.",
+      "Lade jede Datei einzeln oder alle auf einmal herunter."
+    ]
   },
   "bmp-to-gif": {
     "name": "BMP zu GIF",
@@ -381,7 +465,13 @@
       "readError": "Diese Datei konnte nicht gelesen werden",
       "skipped": "{n} Datei(en) übersprungen: kein Bild, das dieses Tool lesen kann.",
       "note": "GIF unterstützt höchstens 256 Farben und nur Ein/Aus-Transparenz, daher verlieren Fotos etwas an Weichheit. Dithering kaschiert die Farbstufen bei geringem Größenzuwachs."
-    }
+    },
+    "howto": [
+      "Zieh eine oder mehrere BMP-Dateien hierher oder wähle sie aus. Nichts wird hochgeladen.",
+      "Jede Datei wird direkt beim Hinzufügen in GIF umgewandelt.",
+      "Stell Farbanzahl und Dithering ein.",
+      "Lade jede Datei einzeln oder alle auf einmal herunter."
+    ]
   },
   "gif-to-bmp": {
     "name": "GIF zu BMP",
@@ -408,7 +498,13 @@
       "readError": "Diese Datei konnte nicht gelesen werden",
       "skipped": "{n} Datei(en) übersprungen: kein Bild, das dieses Tool lesen kann.",
       "note": "BMP ist unkomprimiert, daher sind die Dateien groß: etwa 3 Byte pro Pixel bei 24 Bit und 4 bei 32 Bit. Wähle 32 Bit, um die Transparenz zu behalten; nicht jedes Programm liest BMP-Alpha. Bei animierten GIFs wird der erste Frame verwendet; für die übrigen nutze den GIF-Frame-Extraktor."
-    }
+    },
+    "howto": [
+      "Zieh eine oder mehrere GIF-Dateien hierher oder wähle sie aus. Nichts wird hochgeladen.",
+      "Jede Datei wird direkt beim Hinzufügen in BMP umgewandelt.",
+      "Bei animierten GIFs wird der erste Frame verwendet. Wähle bei Bedarf die Bittiefe.",
+      "Lade jede Datei einzeln oder alle auf einmal herunter."
+    ]
   },
   "ico-to-gif": {
     "name": "ICO zu GIF",
@@ -435,7 +531,13 @@
       "readError": "Diese Datei konnte nicht gelesen werden",
       "skipped": "{n} Datei(en) übersprungen: kein Bild, das dieses Tool lesen kann.",
       "note": "Liest beide Arten von Symbolen in einer .ico: PNG-Bilder und klassische Bitmaps (1, 4, 8, 24 und 32 Bit) mit ihrer Transparenzmaske. .cur-Cursor funktionieren ebenfalls."
-    }
+    },
+    "howto": [
+      "Zieh eine oder mehrere .ico-Dateien hierher oder wähle sie aus. Nichts wird hochgeladen.",
+      "Jede Datei wird direkt beim Hinzufügen in GIF umgewandelt.",
+      "Behalte nur die größte Größe oder alle Größen im Icon.",
+      "Lade jede Datei einzeln oder alle auf einmal herunter."
+    ]
   },
   "ico-to-bmp": {
     "name": "ICO zu BMP",
@@ -462,6 +564,12 @@
       "readError": "Diese Datei konnte nicht gelesen werden",
       "skipped": "{n} Datei(en) übersprungen: kein Bild, das dieses Tool lesen kann.",
       "note": "Liest beide Arten von Symbolen in einer .ico-Datei: PNG-Bilder und klassische Bitmaps (1, 4, 8, 24 und 32 Bit) mit ihrer Transparenzmaske. .cur-Cursor funktionieren ebenfalls."
-    }
+    },
+    "howto": [
+      "Zieh eine oder mehrere .ico-Dateien hierher oder wähle sie aus. Nichts wird hochgeladen.",
+      "Jede Datei wird direkt beim Hinzufügen in BMP umgewandelt.",
+      "Behalte nur die größte Größe oder alle Größen im Icon.",
+      "Lade jede Datei einzeln oder alle auf einmal herunter."
+    ]
   }
 }

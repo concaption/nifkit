@@ -23,7 +23,13 @@
       "readError": "Could not read this GIF.",
       "encodeError": "Could not encode the GIF.",
       "note": "Pixel reuse stores only what changes from frame to frame, which is the biggest win for screen recordings. GIFs with transparent areas skip it, since transparency is used for the see-through parts."
-    }
+    },
+    "howto": [
+      "Drop an animated GIF here or choose one. Nothing is uploaded.",
+      "Set the scale, the number of colors and how many frames to keep.",
+      "Press Compress and compare the size and the animation.",
+      "Download the smaller GIF."
+    ]
   },
   "trim-image-whitespace": {
     "name": "Trim Image Whitespace",
@@ -42,7 +48,13 @@
       "readError": "could not read this file",
       "skipped": "{n} file(s) skipped: not an image.",
       "note": "Auto picks the colour most of the four corners share. Raise the tolerance for scans and JPGs, where the border is not perfectly even."
-    }
+    },
+    "howto": [
+      "Drop one or many images here or choose files. Nothing is uploaded.",
+      "Remove a white, transparent or any color border, or let it detect the border from the corners.",
+      "Set the tolerance and add padding if you want a little space.",
+      "Download each trimmed image."
+    ]
   },
   "flatten-transparency": {
     "name": "Flatten Transparency",
@@ -57,7 +69,13 @@
       "readError": "could not read this file",
       "skipped": "{n} file(s) skipped: not an image.",
       "note": "Half-transparent edges and shadows are blended onto the colour, the way they would look on that background."
-    }
+    },
+    "howto": [
+      "Drop one or many PNG, WebP or GIF images here. Nothing is uploaded.",
+      "Pick the fill color for the see-through parts.",
+      "Choose the output format and quality.",
+      "Download each image, or download them all at once."
+    ]
   },
   "tiff-to-png": {
     "name": "TIFF to PNG",
@@ -84,7 +102,13 @@
       "readError": "could not read this file",
       "skipped": "{n} file(s) skipped: not an image this tool can read.",
       "note": "Reads uncompressed, LZW, Deflate, PackBits and JPEG-compressed TIFFs with 8 or 16 bits per channel. Each page becomes its own image."
-    }
+    },
+    "howto": [
+      "Drop one or many TIFF files here or choose them. Nothing is uploaded.",
+      "Each file turns into PNG or JPG as soon as you add it.",
+      "For multi-page TIFFs, choose the first page or every page.",
+      "Download each file, or download them all at once."
+    ]
   },
   "ico-to-png": {
     "name": "ICO to PNG",
@@ -111,7 +135,13 @@
       "readError": "could not read this file",
       "skipped": "{n} file(s) skipped: not an image this tool can read.",
       "note": "Reads both kinds of icon inside an .ico: PNG images and classic bitmaps (1, 4, 8, 24 and 32-bit) with their transparency mask. .cur cursors work too."
-    }
+    },
+    "howto": [
+      "Drop one or many .ico files here or choose them. Nothing is uploaded.",
+      "Each file turns into PNG as soon as you add it.",
+      "Keep only the largest size, or every size inside the icon.",
+      "Download each file, or download them all at once."
+    ]
   },
   "png-to-gif": {
     "name": "PNG to GIF",
@@ -138,7 +168,13 @@
       "readError": "could not read this file",
       "skipped": "{n} file(s) skipped: not an image this tool can read.",
       "note": "GIF holds at most 256 colours and on/off transparency, so photos lose some smoothness. Dithering hides the banding at a small size cost."
-    }
+    },
+    "howto": [
+      "Drop one or many PNG files here or choose them. Nothing is uploaded.",
+      "Each file turns into GIF as soon as you add it.",
+      "Set the number of colors, dithering and transparency.",
+      "Download each file, or download them all at once."
+    ]
   },
   "jpg-to-gif": {
     "name": "JPG to GIF",
@@ -165,7 +201,13 @@
       "readError": "could not read this file",
       "skipped": "{n} file(s) skipped: not an image this tool can read.",
       "note": "GIF holds at most 256 colours and on/off transparency, so photos lose some smoothness. Dithering hides the banding at a small size cost."
-    }
+    },
+    "howto": [
+      "Drop one or many JPG files here or choose them. Nothing is uploaded.",
+      "Each file turns into GIF as soon as you add it.",
+      "Set the number of colors and dithering.",
+      "Download each file, or download them all at once."
+    ]
   },
   "webp-to-gif": {
     "name": "WebP to GIF",
@@ -192,7 +234,13 @@
       "readError": "could not read this file",
       "skipped": "{n} file(s) skipped: not an image this tool can read.",
       "note": "GIF holds at most 256 colours and on/off transparency, so photos lose some smoothness. Dithering hides the banding at a small size cost. Animated WebP needs a browser with WebCodecs image decoding (Chrome, Edge, recent Firefox); elsewhere you get the first frame."
-    }
+    },
+    "howto": [
+      "Drop one or many WebP files here or choose them. Nothing is uploaded.",
+      "Each file turns into GIF as soon as you add it.",
+      "Keep the animation of animated WebP files, and set the colors and dithering.",
+      "Download each file, or download them all at once."
+    ]
   },
   "png-to-bmp": {
     "name": "PNG to BMP",
@@ -219,7 +267,13 @@
       "readError": "could not read this file",
       "skipped": "{n} file(s) skipped: not an image this tool can read.",
       "note": "BMP is uncompressed, so files are large: about 3 bytes per pixel at 24-bit and 4 at 32-bit. Choose 32-bit to keep transparency; not every program reads BMP alpha."
-    }
+    },
+    "howto": [
+      "Drop one or many PNG files here or choose them. Nothing is uploaded.",
+      "Each file turns into BMP as soon as you add it.",
+      "Choose 24-bit, or 32-bit to keep transparency.",
+      "Download each file, or download them all at once."
+    ]
   },
   "jpg-to-bmp": {
     "name": "JPG to BMP",
@@ -246,7 +300,13 @@
       "readError": "could not read this file",
       "skipped": "{n} file(s) skipped: not an image this tool can read.",
       "note": "BMP is uncompressed, so files are large: about 3 bytes per pixel at 24-bit and 4 at 32-bit. Choose 32-bit to keep transparency; not every program reads BMP alpha."
-    }
+    },
+    "howto": [
+      "Drop one or many JPG files here or choose them. Nothing is uploaded.",
+      "Each file turns into BMP as soon as you add it.",
+      "Choose the bit depth if needed.",
+      "Download each file, or download them all at once."
+    ]
   },
   "heic-to-gif": {
     "name": "HEIC to GIF",
@@ -273,7 +333,13 @@
       "readError": "could not read this file",
       "skipped": "{n} file(s) skipped: not an image this tool can read.",
       "note": "Safari reads HEIC itself. In other browsers a HEIC decoder (about 1 MB) downloads once, the first time you convert. GIF holds at most 256 colours and on/off transparency, so photos lose some smoothness. Dithering hides the banding at a small size cost."
-    }
+    },
+    "howto": [
+      "Drop one or many HEIC files here or choose them. Nothing is uploaded.",
+      "Each file turns into GIF as soon as you add it.",
+      "Set the number of colors and dithering.",
+      "Download each file, or download them all at once."
+    ]
   },
   "ico-to-jpg": {
     "name": "ICO to JPG",
@@ -300,7 +366,13 @@
       "readError": "could not read this file",
       "skipped": "{n} file(s) skipped: not an image this tool can read.",
       "note": "Reads both kinds of icon inside an .ico: PNG images and classic bitmaps (1, 4, 8, 24 and 32-bit) with their transparency mask. .cur cursors work too. JPG has no transparency, so see-through parts get the background fill."
-    }
+    },
+    "howto": [
+      "Drop one or many .ico files here or choose them. Nothing is uploaded.",
+      "Each file turns into JPG as soon as you add it.",
+      "Pick the background color and keep the largest size or every size.",
+      "Download each file, or download them all at once."
+    ]
   },
   "ico-to-webp": {
     "name": "ICO to WebP",
@@ -327,7 +399,13 @@
       "readError": "could not read this file",
       "skipped": "{n} file(s) skipped: not an image this tool can read.",
       "note": "Reads both kinds of icon inside an .ico: PNG images and classic bitmaps (1, 4, 8, 24 and 32-bit) with their transparency mask. .cur cursors work too."
-    }
+    },
+    "howto": [
+      "Drop one or many .ico files here or choose them. Nothing is uploaded.",
+      "Each file turns into WebP as soon as you add it.",
+      "Keep only the largest size, or every size inside the icon.",
+      "Download each file, or download them all at once."
+    ]
   },
   "webp-to-bmp": {
     "name": "WebP to BMP",
@@ -354,7 +432,13 @@
       "readError": "could not read this file",
       "skipped": "{n} file(s) skipped: not an image this tool can read.",
       "note": "BMP is uncompressed, so files are large: about 3 bytes per pixel at 24-bit and 4 at 32-bit. Choose 32-bit to keep transparency; not every program reads BMP alpha."
-    }
+    },
+    "howto": [
+      "Drop one or many WebP files here or choose them. Nothing is uploaded.",
+      "Each file turns into BMP as soon as you add it.",
+      "Choose 24-bit, or 32-bit to keep transparency.",
+      "Download each file, or download them all at once."
+    ]
   },
   "bmp-to-gif": {
     "name": "BMP to GIF",
@@ -381,7 +465,13 @@
       "readError": "could not read this file",
       "skipped": "{n} file(s) skipped: not an image this tool can read.",
       "note": "GIF holds at most 256 colours and on/off transparency, so photos lose some smoothness. Dithering hides the banding at a small size cost."
-    }
+    },
+    "howto": [
+      "Drop one or many BMP files here or choose them. Nothing is uploaded.",
+      "Each file turns into GIF as soon as you add it.",
+      "Set the number of colors and dithering.",
+      "Download each file, or download them all at once."
+    ]
   },
   "gif-to-bmp": {
     "name": "GIF to BMP",
@@ -408,7 +498,13 @@
       "readError": "could not read this file",
       "skipped": "{n} file(s) skipped: not an image this tool can read.",
       "note": "BMP is uncompressed, so files are large: about 3 bytes per pixel at 24-bit and 4 at 32-bit. Choose 32-bit to keep transparency; not every program reads BMP alpha. Animated GIFs give their first frame; use the GIF frame extractor for the others."
-    }
+    },
+    "howto": [
+      "Drop one or many GIF files here or choose them. Nothing is uploaded.",
+      "Each file turns into BMP as soon as you add it.",
+      "Animated GIFs give their first frame. Choose the bit depth if needed.",
+      "Download each file, or download them all at once."
+    ]
   },
   "ico-to-gif": {
     "name": "ICO to GIF",
@@ -435,7 +531,13 @@
       "readError": "could not read this file",
       "skipped": "{n} file(s) skipped: not an image this tool can read.",
       "note": "Reads both kinds of icon inside an .ico: PNG images and classic bitmaps (1, 4, 8, 24 and 32-bit) with their transparency mask. .cur cursors work too."
-    }
+    },
+    "howto": [
+      "Drop one or many .ico files here or choose them. Nothing is uploaded.",
+      "Each file turns into GIF as soon as you add it.",
+      "Keep only the largest size, or every size inside the icon.",
+      "Download each file, or download them all at once."
+    ]
   },
   "ico-to-bmp": {
     "name": "ICO to BMP",
@@ -462,6 +564,12 @@
       "readError": "could not read this file",
       "skipped": "{n} file(s) skipped: not an image this tool can read.",
       "note": "Reads both kinds of icon inside an .ico: PNG images and classic bitmaps (1, 4, 8, 24 and 32-bit) with their transparency mask. .cur cursors work too."
-    }
+    },
+    "howto": [
+      "Drop one or many .ico files here or choose them. Nothing is uploaded.",
+      "Each file turns into BMP as soon as you add it.",
+      "Keep only the largest size, or every size inside the icon.",
+      "Download each file, or download them all at once."
+    ]
   }
 }

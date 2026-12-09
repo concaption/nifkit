@@ -1586,7 +1586,15 @@
     "setSound": "界面音效",
     "soundMute": "关闭界面音效",
     "soundTurnOn": "开启界面音效",
-    "setSoundDesc": "复制、下载或拖入文件时会发出轻柔的点击声和提示音。音效在浏览器中生成。默认开启;点击顶部栏的扬声器按钮即可关闭。"
+    "setSoundDesc": "复制、下载或拖入文件时会发出轻柔的点击声和提示音。音效在浏览器中生成。默认开启;点击顶部栏的扬声器按钮即可关闭。",
+    "toolShortcuts": "键盘快捷键",
+    "kbSearch": "搜索工具",
+    "kbHelp": "显示帮助和快捷键",
+    "kbZenExit": "退出禅模式",
+    "showTips": "重新显示已隐藏的提示",
+    "hideTip": "隐藏此提示",
+    "backToTop": "返回顶部",
+    "howtoSteps": "{n} 个步骤"
   },
   "common": {
     "input": "输入",
@@ -1781,7 +1789,8 @@
     "omErrOther": "模型无法运行：{msg}",
     "omAbout": "{name}，开源（{licence} 许可证），来自 Hugging Face。",
     "omEngineShort": "免费，在此浏览器中运行，无需密钥",
-    "continueWith": "继续使用"
+    "continueWith": "继续使用",
+    "hideTip": "隐藏此提示"
   },
   "categories": {
     "pdf": {

@@ -23,7 +23,13 @@
       "readError": "No se pudo leer este GIF.",
       "encodeError": "No se pudo codificar el GIF.",
       "note": "La reutilización de píxeles guarda solo lo que cambia de un fotograma a otro, lo que supone la mayor mejora en grabaciones de pantalla. Los GIF con zonas transparentes no la usan, ya que la transparencia se emplea para las partes translúcidas."
-    }
+    },
+    "howto": [
+      "Suelta aquí un GIF animado o elige uno. No se sube nada.",
+      "Ajusta la escala, el número de colores y cuántos fotogramas conservar.",
+      "Pulsa Comprimir y compara el tamaño y la animación.",
+      "Descarga el GIF más ligero."
+    ]
   },
   "trim-image-whitespace": {
     "name": "Recortar espacio en blanco de imagen",
@@ -42,7 +48,13 @@
       "readError": "no se pudo leer este archivo",
       "skipped": "{n} archivo(s) omitido(s): no es una imagen.",
       "note": "Auto elige el color que comparten la mayoría de las cuatro esquinas. Sube la tolerancia para escaneos y JPG, donde el borde no es perfectamente uniforme."
-    }
+    },
+    "howto": [
+      "Suelta aquí una o varias imágenes o elige archivos. No se sube nada.",
+      "Quita un borde blanco, transparente o de cualquier color, o deja que se detecte a partir de las esquinas.",
+      "Ajusta la tolerancia y añade margen si quieres un poco de espacio.",
+      "Descarga cada imagen recortada."
+    ]
   },
   "flatten-transparency": {
     "name": "Aplanar transparencia",
@@ -57,7 +69,13 @@
       "readError": "no se pudo leer este archivo",
       "skipped": "{n} archivo(s) omitido(s): no es una imagen.",
       "note": "Los bordes y sombras semitransparentes se mezclan con el color, tal como se verían sobre ese fondo."
-    }
+    },
+    "howto": [
+      "Suelta aquí una o varias imágenes PNG, WebP o GIF. No se sube nada.",
+      "Elige el color de relleno para las partes transparentes.",
+      "Elige el formato de salida y la calidad.",
+      "Descarga cada imagen o todas a la vez."
+    ]
   },
   "tiff-to-png": {
     "name": "TIFF a PNG",
@@ -84,7 +102,13 @@
       "readError": "no se pudo leer este archivo",
       "skipped": "{n} archivo(s) omitido(s): no es una imagen que esta herramienta pueda leer.",
       "note": "Lee TIFF sin comprimir, LZW, Deflate, PackBits y comprimidos con JPEG, con 8 o 16 bits por canal. Cada página se convierte en una imagen independiente."
-    }
+    },
+    "howto": [
+      "Suelta aquí uno o varios archivos TIFF o elígelos. No se sube nada.",
+      "Cada archivo se convierte en PNG o JPG en cuanto lo añades.",
+      "En los TIFF de varias páginas, elige la primera página o todas.",
+      "Descarga cada archivo o todos a la vez."
+    ]
   },
   "ico-to-png": {
     "name": "ICO a PNG",
@@ -111,7 +135,13 @@
       "readError": "no se pudo leer este archivo",
       "skipped": "{n} archivo(s) omitido(s): no es una imagen que esta herramienta pueda leer.",
       "note": "Lee los dos tipos de icono que puede contener un .ico: imágenes PNG y mapas de bits clásicos (de 1, 4, 8, 24 y 32 bits) con su máscara de transparencia. Los cursores .cur también funcionan."
-    }
+    },
+    "howto": [
+      "Suelta aquí uno o varios archivos .ico o elígelos. No se sube nada.",
+      "Cada archivo se convierte en PNG en cuanto lo añades.",
+      "Conserva solo el tamaño más grande o todos los tamaños del icono.",
+      "Descarga cada archivo o todos a la vez."
+    ]
   },
   "png-to-gif": {
     "name": "PNG a GIF",
@@ -138,7 +168,13 @@
       "readError": "no se pudo leer este archivo",
       "skipped": "{n} archivo(s) omitido(s): no es una imagen que esta herramienta pueda leer.",
       "note": "GIF admite como máximo 256 colores y transparencia de sí o no, así que las fotos pierden algo de suavidad. El difuminado disimula las bandas a cambio de un pequeño aumento de tamaño."
-    }
+    },
+    "howto": [
+      "Suelta aquí uno o varios archivos PNG o elígelos. No se sube nada.",
+      "Cada archivo se convierte en GIF en cuanto lo añades.",
+      "Ajusta el número de colores, el tramado y la transparencia.",
+      "Descarga cada archivo o todos a la vez."
+    ]
   },
   "jpg-to-gif": {
     "name": "JPG a GIF",
@@ -165,7 +201,13 @@
       "readError": "no se pudo leer este archivo",
       "skipped": "{n} archivo(s) omitido(s): no es una imagen que esta herramienta pueda leer.",
       "note": "GIF admite como máximo 256 colores y transparencia de sí o no, así que las fotos pierden algo de suavidad. El difuminado disimula las bandas a cambio de un pequeño aumento de tamaño."
-    }
+    },
+    "howto": [
+      "Suelta aquí uno o varios archivos JPG o elígelos. No se sube nada.",
+      "Cada archivo se convierte en GIF en cuanto lo añades.",
+      "Ajusta el número de colores y el tramado.",
+      "Descarga cada archivo o todos a la vez."
+    ]
   },
   "webp-to-gif": {
     "name": "WebP a GIF",
@@ -192,7 +234,13 @@
       "readError": "no se pudo leer este archivo",
       "skipped": "{n} archivo(s) omitido(s): no es una imagen que esta herramienta pueda leer.",
       "note": "GIF admite como máximo 256 colores y transparencia de sí o no, así que las fotos pierden algo de suavidad. El difuminado disimula las bandas a cambio de un pequeño aumento de tamaño. El WebP animado requiere un navegador con decodificación de imágenes WebCodecs (Chrome, Edge, Firefox reciente); en otros se obtiene el primer fotograma."
-    }
+    },
+    "howto": [
+      "Suelta aquí uno o varios archivos WebP o elígelos. No se sube nada.",
+      "Cada archivo se convierte en GIF en cuanto lo añades.",
+      "Conserva la animación de los WebP animados y ajusta los colores y el tramado.",
+      "Descarga cada archivo o todos a la vez."
+    ]
   },
   "png-to-bmp": {
     "name": "PNG a BMP",
@@ -219,7 +267,13 @@
       "readError": "no se pudo leer este archivo",
       "skipped": "{n} archivo(s) omitido(s): no es una imagen que esta herramienta pueda leer.",
       "note": "BMP no está comprimido, por lo que los archivos son grandes: unos 3 bytes por píxel a 24 bits y 4 a 32 bits. Elige 32 bits para conservar la transparencia; no todos los programas leen el alfa de BMP."
-    }
+    },
+    "howto": [
+      "Suelta aquí uno o varios archivos PNG o elígelos. No se sube nada.",
+      "Cada archivo se convierte en BMP en cuanto lo añades.",
+      "Elige 24 bits, o 32 bits para conservar la transparencia.",
+      "Descarga cada archivo o todos a la vez."
+    ]
   },
   "jpg-to-bmp": {
     "name": "JPG a BMP",
@@ -246,7 +300,13 @@
       "readError": "no se pudo leer este archivo",
       "skipped": "{n} archivo(s) omitido(s): no es una imagen que esta herramienta pueda leer.",
       "note": "BMP no está comprimido, por lo que los archivos son grandes: unos 3 bytes por píxel a 24 bits y 4 a 32 bits. Elige 32 bits para conservar la transparencia; no todos los programas leen el alfa de BMP."
-    }
+    },
+    "howto": [
+      "Suelta aquí uno o varios archivos JPG o elígelos. No se sube nada.",
+      "Cada archivo se convierte en BMP en cuanto lo añades.",
+      "Elige la profundidad de bits si lo necesitas.",
+      "Descarga cada archivo o todos a la vez."
+    ]
   },
   "heic-to-gif": {
     "name": "HEIC a GIF",
@@ -273,7 +333,13 @@
       "readError": "no se pudo leer este archivo",
       "skipped": "{n} archivo(s) omitido(s): no es una imagen que esta herramienta pueda leer.",
       "note": "Safari lee HEIC por sí mismo. En otros navegadores se descarga una sola vez un decodificador HEIC (de aproximadamente 1 MB) la primera vez que conviertes. GIF admite como máximo 256 colores y transparencia de sí o no, así que las fotos pierden algo de suavidad. El difuminado disimula las bandas a cambio de un pequeño aumento de tamaño."
-    }
+    },
+    "howto": [
+      "Suelta aquí uno o varios archivos HEIC o elígelos. No se sube nada.",
+      "Cada archivo se convierte en GIF en cuanto lo añades.",
+      "Ajusta el número de colores y el tramado.",
+      "Descarga cada archivo o todos a la vez."
+    ]
   },
   "ico-to-jpg": {
     "name": "ICO a JPG",
@@ -300,7 +366,13 @@
       "readError": "no se pudo leer este archivo",
       "skipped": "{n} archivo(s) omitido(s): no es una imagen que esta herramienta pueda leer.",
       "note": "Lee los dos tipos de icono que puede contener un .ico: imágenes PNG y mapas de bits clásicos (de 1, 4, 8, 24 y 32 bits) con su máscara de transparencia. Los cursores .cur también funcionan. JPG no admite transparencia, así que las partes transparentes se rellenan con el color de fondo."
-    }
+    },
+    "howto": [
+      "Suelta aquí uno o varios archivos .ico o elígelos. No se sube nada.",
+      "Cada archivo se convierte en JPG en cuanto lo añades.",
+      "Elige el color de fondo y conserva el tamaño más grande o todos los tamaños.",
+      "Descarga cada archivo o todos a la vez."
+    ]
   },
   "ico-to-webp": {
     "name": "ICO a WebP",
@@ -327,7 +399,13 @@
       "readError": "no se pudo leer este archivo",
       "skipped": "{n} archivo(s) omitido(s): no es una imagen que esta herramienta pueda leer.",
       "note": "Lee los dos tipos de icono que puede contener un .ico: imágenes PNG y mapas de bits clásicos (de 1, 4, 8, 24 y 32 bits) con su máscara de transparencia. Los cursores .cur también funcionan."
-    }
+    },
+    "howto": [
+      "Suelta aquí uno o varios archivos .ico o elígelos. No se sube nada.",
+      "Cada archivo se convierte en WebP en cuanto lo añades.",
+      "Conserva solo el tamaño más grande o todos los tamaños del icono.",
+      "Descarga cada archivo o todos a la vez."
+    ]
   },
   "webp-to-bmp": {
     "name": "WebP a BMP",
@@ -354,7 +432,13 @@
       "readError": "no se pudo leer este archivo",
       "skipped": "{n} archivo(s) omitido(s): no es una imagen que esta herramienta pueda leer.",
       "note": "BMP no está comprimido, por lo que los archivos son grandes: unos 3 bytes por píxel a 24 bits y 4 a 32 bits. Elige 32 bits para conservar la transparencia; no todos los programas leen el alfa de BMP."
-    }
+    },
+    "howto": [
+      "Suelta aquí uno o varios archivos WebP o elígelos. No se sube nada.",
+      "Cada archivo se convierte en BMP en cuanto lo añades.",
+      "Elige 24 bits, o 32 bits para conservar la transparencia.",
+      "Descarga cada archivo o todos a la vez."
+    ]
   },
   "bmp-to-gif": {
     "name": "BMP a GIF",
@@ -381,7 +465,13 @@
       "readError": "no se pudo leer este archivo",
       "skipped": "{n} archivo(s) omitido(s): no es una imagen que esta herramienta pueda leer.",
       "note": "GIF admite como máximo 256 colores y transparencia de sí o no, así que las fotos pierden algo de suavidad. El difuminado disimula las bandas a cambio de un pequeño aumento de tamaño."
-    }
+    },
+    "howto": [
+      "Suelta aquí uno o varios archivos BMP o elígelos. No se sube nada.",
+      "Cada archivo se convierte en GIF en cuanto lo añades.",
+      "Ajusta el número de colores y el tramado.",
+      "Descarga cada archivo o todos a la vez."
+    ]
   },
   "gif-to-bmp": {
     "name": "GIF a BMP",
@@ -408,7 +498,13 @@
       "readError": "no se pudo leer este archivo",
       "skipped": "{n} archivo(s) omitido(s): no es una imagen que esta herramienta pueda leer.",
       "note": "BMP no está comprimido, por lo que los archivos son grandes: unos 3 bytes por píxel a 24 bits y 4 a 32 bits. Elige 32 bits para conservar la transparencia; no todos los programas leen el alfa de BMP. Los GIF animados dan su primer fotograma; usa el extractor de fotogramas GIF para los demás."
-    }
+    },
+    "howto": [
+      "Suelta aquí uno o varios archivos GIF o elígelos. No se sube nada.",
+      "Cada archivo se convierte en BMP en cuanto lo añades.",
+      "De los GIF animados se usa el primer fotograma. Elige la profundidad de bits si lo necesitas.",
+      "Descarga cada archivo o todos a la vez."
+    ]
   },
   "ico-to-gif": {
     "name": "ICO a GIF",
@@ -435,7 +531,13 @@
       "readError": "no se pudo leer este archivo",
       "skipped": "{n} archivo(s) omitido(s): no es una imagen que esta herramienta pueda leer.",
       "note": "Lee los dos tipos de icono que puede contener un .ico: imágenes PNG y mapas de bits clásicos (de 1, 4, 8, 24 y 32 bits) con su máscara de transparencia. Los cursores .cur también funcionan."
-    }
+    },
+    "howto": [
+      "Suelta aquí uno o varios archivos .ico o elígelos. No se sube nada.",
+      "Cada archivo se convierte en GIF en cuanto lo añades.",
+      "Conserva solo el tamaño más grande o todos los tamaños del icono.",
+      "Descarga cada archivo o todos a la vez."
+    ]
   },
   "ico-to-bmp": {
     "name": "ICO a BMP",
@@ -462,6 +564,12 @@
       "readError": "no se pudo leer este archivo",
       "skipped": "{n} archivo(s) omitido(s): no son imágenes que esta herramienta pueda leer.",
       "note": "Lee los dos tipos de icono que puede contener un .ico: imágenes PNG y mapas de bits clásicos (de 1, 4, 8, 24 y 32 bits) con su máscara de transparencia. Los cursores .cur también funcionan."
-    }
+    },
+    "howto": [
+      "Suelta aquí uno o varios archivos .ico o elígelos. No se sube nada.",
+      "Cada archivo se convierte en BMP en cuanto lo añades.",
+      "Conserva solo el tamaño más grande o todos los tamaños del icono.",
+      "Descarga cada archivo o todos a la vez."
+    ]
   }
 }

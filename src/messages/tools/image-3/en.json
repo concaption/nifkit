@@ -30,7 +30,13 @@
       "pWebsiteHint": "Under 200 KB WebP, quick to load on any page.",
       "pEmail": "Email",
       "pEmailHint": "Under 1 MB JPG, easy to attach several to one message."
-    }
+    },
+    "howto": [
+      "Drop one or many photos here, paste one or choose files. Nothing is uploaded.",
+      "Pick a common limit such as Signature or Passport photo, or type the target size in KB or MB.",
+      "Choose the format. Turn on Shrink dimensions if needed for very small limits.",
+      "Compare before and after, then press Download or Download all."
+    ]
   },
   "heic-to-jpg": {
     "name": "HEIC to JPG Converter",
@@ -54,7 +60,13 @@
       "pShareHint": "JPG at 85%, up to 2048 px, opens anywhere and stays small.",
       "pWeb": "Website",
       "pWebHint": "WebP at 80%, up to 1600 px, for blogs and online shops."
-    }
+    },
+    "howto": [
+      "Drop your iPhone HEIC or HEIF photos here. Nothing is uploaded.",
+      "Pick a preset, or choose JPG, PNG or WebP, the quality and the longest side.",
+      "Press Convert.",
+      "Download each photo, or press Download all (ZIP)."
+    ]
   },
   "photo-enhancer": {
     "name": "Photo Enhancer",
@@ -80,7 +92,13 @@
       "saveFull": "Save full size",
       "previewNote": "The preview uses a smaller copy so sliders stay instant. Saving applies the same settings to the full-size photo.",
       "bigNote": "Photos over 16 megapixels are saved at 16 megapixels to stay within browser memory."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Press Auto enhance to fix light and color in one click.",
+      "Fine-tune exposure, contrast, shadows, warmth and sharpening, and compare before and after.",
+      "Press Save full size."
+    ]
   },
   "image-upscaler": {
     "name": "AI Image Upscaler",
@@ -119,7 +137,13 @@
       "pJpegHint": "AI 4x that also cleans up compression blocks.",
       "pQuick": "Quick 2x",
       "pQuickHint": "Fast 2x resize with sharpening, done in seconds."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Choose AI for the sharpest result, or Fast for a quick enlargement.",
+      "Pick 2× or 4× and the model for real photos or compressed JPGs. The AI model downloads once, then runs on your device.",
+      "Press Upscale, compare with the original, then download."
+    ]
   },
   "passport-photo-maker": {
     "name": "Passport Photo Maker",
@@ -170,7 +194,13 @@
       "sheetHint": "Up to {n} copies fit. Print at 100% (actual size), not \"fit to page\".",
       "sheetInfo": "{n} copies on {paper}",
       "disclaimer": "Sizes follow each country's published photo rules, but rules change and some offices are strict about lighting, expression and glasses. Check the current requirements before you submit."
-    }
+    },
+    "howto": [
+      "Drop a photo with a plain background here or choose one. Nothing is uploaded.",
+      "Pick your document, such as US passport or EU / Schengen.",
+      "Zoom, move and straighten the photo until the head fits the guides.",
+      "Press Save photo, or Save print sheet and print it at 100% (actual size)."
+    ]
   },
   "polaroid-frame": {
     "name": "Polaroid Frame Maker",
@@ -202,7 +232,13 @@
       "format": "Format",
       "pngTransparent": "PNG (transparent)",
       "background": "Background"
-    }
+    },
+    "howto": [
+      "Drop one or many photos here or choose files. Nothing is uploaded.",
+      "Pick the frame style and type a caption for all photos or each one.",
+      "Set the tilt, frame color and caption font.",
+      "Press Download."
+    ]
   },
   "photo-collage": {
     "name": "Photo Collage Maker",
@@ -240,6 +276,12 @@
       "unused": "{n} not shown; pick a layout with more cells.",
       "format": "Format",
       "create": "Create collage"
-    }
+    },
+    "howto": [
+      "Drop two or more photos here or choose files. Nothing is uploaded.",
+      "Pick a layout and a canvas size, such as Square or Story 9:16.",
+      "Set the spacing, corner radius and background. Drag inside a cell to move a photo, or drop it on another cell to swap.",
+      "Download the collage."
+    ]
   }
 }

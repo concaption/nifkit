@@ -19,16 +19,18 @@ import OfflineNotice from "@/components/OfflineNotice";
 import Faq from "@/components/Faq";
 import FavouriteButton from "@/components/FavouriteButton";
 import { ZenBar, ZenToggle } from "@/components/Zen";
+import { HelpButton, HelpDialog } from "@/components/ToolHelp";
+import ToolHeaderBar from "@/components/ToolHeaderBar";
+import Hint from "@/components/Hint";
 import Feedback from "@/components/Feedback";
 import SponsorCard, { sponsorUi } from "@/components/SponsorCard";
 import { sponsorForTool } from "@/lib/sponsors";
 import { feedbackUi } from "@/lib/feedback-ui";
 import TagChip from "@/components/TagChip";
 import { Badge, badgeClass } from "@/components/ui/Badge";
-import { TONE } from "@/components/ui/tones";
 import { ATTR_VARIANT, type AttrKind } from "@/components/attr-badge";
 import { cn } from "@/lib/utils";
-import { ChevronRight, Cloud, CreditCard, Gift, Github, Globe, Help, Lock, Monitor } from "@/components/icons";
+import { ChevronDown, ChevronRight, Cloud, CreditCard, Gift, Github, Globe, ListOrdered, Lock, Monitor } from "@/components/icons";
 import MARK from "@/lib/brand-mark.json";
 import { UNIT_PAIRS, pairBySlug } from "@/lib/unit-pairs";
 import { pairText } from "@/lib/unit-pair-text";
@@ -87,7 +89,18 @@ export default async function ToolPage({ params }: P) {
   const enHowto = locale === "en" ? tm.howto : toolMsg(await getMessages("en"), tool).howto;
   const ownHowto = locale === "en" || JSON.stringify(tm.howto) !== JSON.stringify(enHowto) ? tm.howto : undefined;
   const steps = howtoSteps(m, tool, ownHowto, runtime === "local");
-  const zenUi = { zenMode: m.ui.zenMode, zenModeTip: m.ui.zenModeTip, zenExit: m.ui.zenExit, zenFullscreen: m.ui.zenFullscreen, zenExitFullscreen: m.ui.zenExitFullscreen };
+  const zenUi = { zenMode: m.ui.zenMode, zenModeTip: m.ui.zenModeTip, zenExit: m.ui.zenExit, zenFullscreen: m.ui.zenFullscreen, zenExitFullscreen: m.ui.zenExitFullscreen, helpTip: f(m.ui.toolHelpTip) };
+  const helpUi = {
+    help: m.ui.toolHelp,
+    helpTip: f(m.ui.toolHelpTip),
+    howto: f(m.ui.howtoTitle),
+    shortcuts: m.ui.toolShortcuts,
+    kbSearch: m.ui.kbSearch,
+    kbHelp: m.ui.kbHelp,
+    kbZenExit: m.ui.kbZenExit,
+    showTips: m.ui.showTips,
+    close: m.ui.close,
+  };
   const faq = [
     { q: f(m.ui.faqFreeQ), a: f(pricing === "free" ? m.ui.faqFreeA : m.ui.faqPaidA) },
     { q: f(m.ui.faqPrivacyQ), a: f(runtime === "local" ? m.ui.faqPrivacyA : runtime === "web" ? faqWebA : m.ui.faqCloudA) },
@@ -127,12 +140,19 @@ export default async function ToolPage({ params }: P) {
           </Link>
           <span className="h-5 w-px shrink-0 bg-border" aria-hidden="true" />
           <h1 className="min-w-0 flex-1 truncate text-[15px] font-semibold text-text-primary">{tm.name}</h1>
+          <HelpButton ui={helpUi} size="sm" />
           <FavouriteButton slug={tool} name={tm.name} variant="card" className="shrink-0 opacity-100" />
         </div>
       ) : (
-        <ZenBar slug={tool} name={tm.name} ui={zenUi} />
+        <>
+          <ZenBar slug={tool} name={tm.name} ui={zenUi} />
+          <ToolHeaderBar slug={tool} name={tm.name} icon={<ToolIcon slug={tool} category={meta.category} size="sm" />} ui={{ ...zenUi, top: m.ui.backToTop }} />
+        </>
       )}
-      <nav aria-label={m.ui.breadcrumb} className="zen-hide pt-6 text-[13px] text-text-secondary">
+      <HelpDialog title={f(m.ui.howtoTitle)} steps={steps} ui={helpUi} zen={!workspace} />
+      <div data-tool-hero className="zen-hide">
+      <div className="flex items-center gap-3 pt-2 sm:pt-5">
+      <nav aria-label={m.ui.breadcrumb} className="min-w-0 flex-1 text-[13px] text-text-secondary">
         <ol className="flex min-w-0 items-center gap-1.5">
           <li className="shrink-0">
             <Link href={`/${locale}/`} prefetch={false} className="rounded hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none">
@@ -150,27 +170,26 @@ export default async function ToolPage({ params }: P) {
           <li aria-hidden="true" className="shrink-0">
             <ChevronRight size={14} className="text-text-muted rtl:rotate-180" />
           </li>
-          <li aria-current="page" className="min-w-0 flex-1 truncate text-text-primary">
+          <li aria-current="page" className="min-w-0 flex-1 truncate text-text-primary max-sm:hidden">
             {tm.name}
           </li>
         </ol>
       </nav>
-      <section className="zen-hide flex items-start gap-4 pb-6 pt-4">
-        <ToolIcon slug={tool} category={meta.category} size="lg" />
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <h1 className="min-w-0 flex-[1_1_12rem] text-[24px] font-semibold leading-8 tracking-tight text-text-primary [overflow-wrap:anywhere] [hyphens:auto] sm:text-[28px] sm:leading-9">{tm.name}</h1>
-            <div className="flex shrink-0 items-center gap-2">
-              {!workspace && <ZenToggle slug={tool} ui={zenUi} />}
-              <FavouriteButton slug={tool} name={tm.name} variant="page" />
-              <ShareButton url={`${SITE.url}/${locale}/${tool}/`} title={tm.name} label={f(m.ui.toolShareTip)} />
-              <a href="#how-to" aria-label={f(m.ui.toolHelpTip)} title={f(m.ui.toolHelpTip)} className={ICON_BTN}>
-                <Help size={18} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-          <p className="mt-1 max-w-2xl text-[15px] leading-6 text-text-secondary">{tm.desc}</p>
-          <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={m.ui.tags}>
+      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        {!workspace && <ZenToggle slug={tool} ui={zenUi} />}
+        <FavouriteButton slug={tool} name={tm.name} variant="page" />
+        <ShareButton url={`${SITE.url}/${locale}/${tool}/`} title={tm.name} label={f(m.ui.toolShareTip)} />
+        <HelpButton ui={helpUi} />
+      </div>
+      </div>
+      {/* Phones: icon and title share the first row, the description (two lines, tap to read it all) and the tags
+          (one sideways-scrolling row) span the width, so the tool starts high on the screen. sm+: icon beside it all. */}
+      <section className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 pb-3 pt-2.5 sm:items-start sm:gap-x-4 sm:pb-6 sm:pt-4">
+        <ToolIcon slug={tool} category={meta.category} size="lg" className="max-sm:!h-10 max-sm:!w-10 max-sm:!rounded-xl sm:row-span-3" />
+        <h1 className="text-[20px] font-semibold leading-[26px] tracking-tight text-text-primary [overflow-wrap:anywhere] [hyphens:auto] sm:text-[28px] sm:leading-9">{tm.name}</h1>
+        <p tabIndex={0} className="col-span-2 mt-2 max-w-2xl rounded text-[14px] leading-[21px] text-text-secondary outline-none max-sm:line-clamp-2 max-sm:focus:line-clamp-none sm:col-span-1 sm:col-start-2 sm:mt-1 sm:text-[15px] sm:leading-6">{tm.desc}</p>
+        <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2">
+          <ul className="scrollbar-none -mx-4 mt-2 flex gap-1.5 overflow-x-auto px-4 [mask-image:linear-gradient(to_right,transparent,#000_16px,#000_calc(100%-24px),transparent)] sm:mx-0 sm:mt-3 sm:flex-wrap sm:overflow-visible sm:px-0 sm:[mask-image:none] [&>li]:shrink-0" aria-label={m.ui.tags}>
             <li>
               <AttrLink href={`/${locale}/t/${pricing}/`} kind={pricing} icon={pricing === "free" ? Gift : CreditCard}>
                 {tagName(m, pricing)}
@@ -208,12 +227,12 @@ export default async function ToolPage({ params }: P) {
           </ul>
         </div>
       </section>
+      </div>
       {needsNetwork(tool) && <OfflineNotice text={m.ui.offlineNeedsNetwork} />}
       {runtime === "web" && (
-        <p className={cn("zen-hide mb-3 flex items-start gap-2 rounded-xl border px-3 py-2 text-[13px] leading-5", TONE.warning.border, TONE.warning.soft, TONE.warning.softText)}>
-          <Globe size={15} aria-hidden="true" className={cn("mt-0.5 shrink-0", TONE.warning.icon)} />
+        <Hint id="web" tone="warning" icon={<Globe size={15} aria-hidden="true" />} dismissLabel={m.ui.hideTip} className="zen-hide mb-3">
           {webNote}
-        </p>
+        </Hint>
       )}
       {device && (
         <DeviceNotice
@@ -242,13 +261,18 @@ export default async function ToolPage({ params }: P) {
       </div>
       <RememberVisit slug={tool} />
       <div className="zen-hide">
-      <section id="how-to" className="scroll-mt-20 pt-10" aria-labelledby="how-to-title">
-        <h2 id="how-to-title" className="mb-4 text-lg font-semibold text-text-primary">
-          {f(m.ui.howtoTitle)}
-        </h2>
-        <ol className="grid gap-3 sm:grid-cols-2">
+      <details id="how-to" className="faq group/howto mt-10 scroll-mt-20 rounded-2xl border border-border bg-surface-card">
+        <summary className="flex cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-3.5 transition-colors hover:bg-surface-section focus-visible:shadow-focus focus-visible:outline-none sm:px-5 [&::-webkit-details-marker]:hidden">
+          <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-primary-light text-brand-primary">
+            <ListOrdered size={17} />
+          </span>
+          <h2 className="min-w-0 flex-1 text-[15px] font-semibold text-text-primary">{f(m.ui.howtoTitle)}</h2>
+          <span className="shrink-0 text-[12px] tabular-nums text-text-tertiary">{fmtSteps(m.ui.howtoSteps, steps.length)}</span>
+          <ChevronDown size={18} aria-hidden="true" className="shrink-0 text-text-tertiary transition-transform duration-200 group-open/howto:rotate-180" />
+        </summary>
+        <ol className="grid gap-3 px-4 pb-4 sm:grid-cols-2 sm:px-5 sm:pb-5">
           {steps.map((s, i) => (
-            <li key={i} className="flex items-start gap-3 rounded-2xl border border-border bg-surface-card p-4">
+            <li key={i} className="flex items-start gap-3 rounded-xl bg-surface-section p-3.5">
               <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-primary-light text-[13px] font-semibold tabular-nums text-brand-primary">
                 {i + 1}
               </span>
@@ -256,7 +280,7 @@ export default async function ToolPage({ params }: P) {
             </li>
           ))}
         </ol>
-      </section>
+      </details>
       <ShareBar
         id="share"
         className="mt-8 border-t border-border pt-5"
@@ -284,8 +308,7 @@ export default async function ToolPage({ params }: P) {
   );
 }
 
-const ICON_BTN =
-  "grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-border bg-surface-card text-text-muted shadow-xs transition-[color,border-color,transform] duration-150 hover:border-border-hover hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none active:scale-90";
+const fmtSteps = (tpl: string, n: number) => tpl.replace("{n}", String(n));
 
 /** A Free / Paid / Runs locally / Uses the web / Cloud badge that links to its attribute tag page. */
 function AttrLink({ href, kind, icon: Icon, children }: { href: string; kind: AttrKind; icon: typeof Globe; children: React.ReactNode }) {

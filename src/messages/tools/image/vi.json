@@ -55,7 +55,13 @@
       "pTransparentHint": "PNG: không mất dữ liệu, giữ nguyên nền trong suốt.",
       "pSmallest": "Tệp nhỏ nhất",
       "pSmallestHint": "AVIF 60%: tệp nhỏ nhất, dành cho các trình duyệt mới."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn một mẫu có sẵn, hoặc chọn WebP, JPG, PNG hay AVIF trong mục Chuyển sang.",
+      "Đặt chất lượng. Mọi ảnh sẽ được chuyển đổi lại mỗi khi bạn thay đổi.",
+      "Tải từng ảnh về, hoặc bấm Tải ZIP để lưu tất cả."
+    ]
   },
   "image-resizer": {
     "name": "Đổi kích thước ảnh",
@@ -83,7 +89,13 @@
       "pYoutubeHint": "Vừa trong khung 1280 x 720. Dùng ảnh 16:9 để khớp chính xác.",
       "pHalf": "Một nửa kích thước",
       "pHalfHint": "50% chiều rộng và chiều cao gốc."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn một mẫu có sẵn, hoặc đổi kích thước theo pixel hay phần trăm.",
+      "Nhập chiều rộng hoặc chiều cao. Luôn bật Giữ tỷ lệ khung hình để ảnh không bị kéo méo.",
+      "Tải từng ảnh về, hoặc bấm Tải ZIP để lưu tất cả."
+    ]
   },
   "image-rotate-flip": {
     "name": "Xoay và lật ảnh",
@@ -97,7 +109,13 @@
       "badImage": "Không thể mở tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP.",
       "unsupported": "Trình duyệt này không lưu được định dạng đó. Hãy chọn định dạng khác.",
       "rotate": "Xoay"
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Xoay từng nấc 90 độ.",
+      "Bấm Lật ngang hoặc Lật dọc nếu cần.",
+      "Tải từng ảnh về, hoặc bấm Tải ZIP để lưu tất cả."
+    ]
   },
   "image-to-base64": {
     "name": "Ảnh sang Base64",
@@ -107,7 +125,13 @@
       "dataUri": "Data URI",
       "css": "Nền CSS",
       "pasteHint": "hoặc nhấp để chọn, hoặc dán bằng Ctrl+V"
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn kiểu đầu ra: data URI, Base64 thuần, thẻ HTML <img>, CSS hoặc Markdown.",
+      "Xem văn bản mã hóa lớn hơn tệp gốc bao nhiêu.",
+      "Sao chép mã và dán vào nơi bạn cần."
+    ]
   },
   "photo-editor": {
     "name": "Chỉnh sửa ảnh",
@@ -176,7 +200,13 @@
       "grain": "Hạt nhiễu",
       "maxSide": "Kích thước tối đa (cạnh dài)",
       "badImage": "Không thể mở tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Dùng Điều chỉnh để chỉnh ánh sáng và màu sắc, hoặc Bộ lọc để có phong cách làm sẵn.",
+      "Dùng Cắt & xoay để cắt, xoay hoặc làm thẳng ảnh. Bạn có thể hoàn tác bất cứ lúc nào.",
+      "Chọn định dạng và bấm Tải xuống."
+    ]
   },
   "screenshot-studio": {
     "name": "Làm đẹp ảnh chụp màn hình",
@@ -215,7 +245,13 @@
       "downloadPng": "Tải PNG",
       "copyFailed": "Trình duyệt đã chặn sao chép ảnh. Hãy dùng nút Tải xuống.",
       "badImage": "Không thể mở tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh chụp màn hình vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn nền chuyển màu và khung cửa sổ.",
+      "Đặt khoảng đệm, độ bo góc, đổ bóng và tỷ lệ khung nền.",
+      "Bấm Sao chép ảnh hoặc Tải PNG."
+    ]
   },
   "pdf-to-images": {
     "name": "PDF sang ảnh",
@@ -240,7 +276,13 @@
       "wrongPassword": "Mật khẩu đó không mở được tệp PDF.",
       "capped": "Một số trang được kết xuất nhỏ hơn để vừa giới hạn canvas của trình duyệt.",
       "downloadZip": "Tải ZIP"
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn định dạng ảnh, độ phân giải và các trang cần chuyển.",
+      "Bấm Chuyển đổi.",
+      "Chạm vào một trang để tải về, hoặc bấm Tải ZIP để tải tất cả."
+    ]
   },
   "remove-metadata": {
     "name": "Xóa siêu dữ liệu ảnh",
@@ -260,7 +302,13 @@
       "removed": "Đã xóa {what} ({size})",
       "nothing": "Không tìm thấy siêu dữ liệu",
       "reencoded": "{format} không thể xử lý mà không mất dữ liệu: đã lưu lại thành {to}, toàn bộ siêu dữ liệu bị loại bỏ"
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều ảnh vào đây, hoặc thêm cả thư mục. Không có gì được tải lên.",
+      "Chọn có giữ cấu hình màu và hướng xoay hay không.",
+      "Bấm Xử lý để xóa EXIF, vị trí GPS và chú thích mà không nén lại ảnh.",
+      "Tải từng ảnh về, hoặc bấm Tải ZIP."
+    ]
   },
   "image-crop": {
     "name": "Cắt ảnh",
@@ -305,7 +353,13 @@
       "pYoutubeHint": "16:9, lưu ở kích thước 1280 x 720.",
       "pProfile": "Ảnh đại diện",
       "pProfileHint": "Hình vuông, lưu ở kích thước 400 x 400 cho avatar."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn một mẫu có sẵn hoặc tỷ lệ khung hình, ví dụ 1:1 hay 16:9.",
+      "Kéo khung hoặc các tay nắm lên phần bạn muốn giữ lại. Dùng Tùy chọn khác để nhập số chính xác.",
+      "Bấm Cắt và tải xuống."
+    ]
   },
   "image-metadata": {
     "name": "Xem siêu dữ liệu ảnh",
@@ -334,7 +388,13 @@
       "value": "Giá trị",
       "noTags": "Không tìm thấy thẻ EXIF nào trong tệp này.",
       "removeIt": "Xóa đi"
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây hoặc chọn ảnh. Không có gì được tải lên.",
+      "Xem máy ảnh, ống kính, thông số chụp, ngày chụp và kích thước ở phía trên.",
+      "Nếu ảnh có vị trí GPS, bấm Mở trong OpenStreetMap để xem ảnh được chụp ở đâu.",
+      "Lọc danh sách đầy đủ các thẻ EXIF. Bấm Xóa thông tin này để loại bỏ chúng bằng công cụ Xóa siêu dữ liệu."
+    ]
   },
   "image-optimizer": {
     "name": "Tối ưu ảnh",
@@ -356,7 +416,13 @@
       "alt": "Văn bản thay thế",
       "html": "HTML",
       "badImage": "Không thể mở tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Đặt chất lượng và các chiều rộng bạn cần. Bật AVIF hoặc JPG dự phòng nếu muốn.",
+      "Bấm Tối ưu để tạo mọi kích thước.",
+      "Bấm Tải ZIP rồi chép đoạn HTML, kèm văn bản thay thế của bạn, vào trang web."
+    ]
   },
   "batch-resize": {
     "name": "Đổi kích thước ảnh hàng loạt",
@@ -390,7 +456,13 @@
       "keepFormat": "Giống ảnh gốc",
       "noUpscale": "Không phóng to ảnh nhỏ",
       "badImage": "Không thể mở tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả nhiều ảnh vào đây hoặc thêm cả thư mục. Không có gì được tải lên.",
+      "Chọn cách đổi kích thước: vừa trong khung, kích thước chính xác, chiều rộng, chiều cao, cạnh dài hoặc phần trăm.",
+      "Đặt định dạng và tên tệp nếu cần, rồi bấm Xử lý.",
+      "Bấm Tải ZIP để lưu tất cả ảnh đã đổi kích thước."
+    ]
   },
   "batch-convert": {
     "name": "Chuyển đổi ảnh hàng loạt",
@@ -408,7 +480,13 @@
       "quality": "Chất lượng",
       "background": "Màu nền thay vùng trong suốt",
       "badImage": "Không thể mở tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả nhiều ảnh vào đây hoặc thêm cả thư mục. Không có gì được tải lên.",
+      "Chọn định dạng trong mục Chuyển sang và đặt chất lượng.",
+      "Bấm Xử lý.",
+      "Bấm Tải ZIP để lưu các ảnh đã chuyển đổi."
+    ]
   },
   "batch-compress": {
     "name": "Nén ảnh hàng loạt",
@@ -434,7 +512,13 @@
       "keepSmaller": "Giữ ảnh gốc nếu nhỏ hơn",
       "keptOriginal": "Giữ ảnh gốc (vốn đã nhỏ hơn)",
       "badImage": "Không thể mở tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả nhiều ảnh vào đây hoặc thêm cả thư mục. Không có gì được tải lên.",
+      "Nén theo chất lượng, hoặc theo dung lượng mục tiêu cho mỗi ảnh.",
+      "Bấm Xử lý và xem mỗi ảnh giảm được bao nhiêu.",
+      "Bấm Tải ZIP để lưu các ảnh đã nén."
+    ]
   },
   "image-redact": {
     "name": "Làm mờ và che ảnh",
@@ -461,7 +545,13 @@
       "blurWarning": "Làm mờ nhẹ đôi khi có thể bị khôi phục với chữ. Với tên và số, ô màu đặc là an toàn nhất.",
       "badImage": "Không thể mở tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP.",
       "addBox": "Thêm ô"
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Kéo trên ảnh để che từng khuôn mặt, tên hoặc con số, hoặc bấm Thêm khung.",
+      "Chọn che bằng khối đặc, làm vỡ pixel hay làm mờ, và chọn hình dạng.",
+      "Chọn định dạng và bấm Tải xuống. Phần đã che không thể khôi phục."
+    ]
   },
   "image-pixelate": {
     "name": "Pixel hóa một phần ảnh",
@@ -488,7 +578,13 @@
       "blurWarning": "Làm mờ nhẹ đôi khi có thể bị khôi phục với chữ. Với tên và số, ô màu đặc là an toàn nhất.",
       "badImage": "Không thể mở tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP.",
       "addBox": "Thêm ô"
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Kéo trên ảnh qua từng khuôn mặt hoặc biển số xe, hoặc bấm Thêm khung.",
+      "Chọn làm vỡ pixel, làm mờ hay khối đặc, rồi đặt cỡ ô hoặc độ mạnh.",
+      "Chọn định dạng và bấm Tải xuống."
+    ]
   },
   "image-split": {
     "name": "Chia nhỏ ảnh",
@@ -516,7 +612,13 @@
       "split": "Chia",
       "downloadZip": "Tải ZIP",
       "badImage": "Không thể mở tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn một mẫu có sẵn, ví dụ lưới Instagram (3×3), hoặc đặt số hàng và cột.",
+      "Bấm Cắt ảnh.",
+      "Chạm vào một mảnh để tải về, hoặc bấm Tải ZIP để tải tất cả."
+    ]
   },
   "image-combine": {
     "name": "Ghép ảnh",
@@ -547,7 +649,13 @@
       "transparent": "Nền trong suốt",
       "preview": "Xem trước",
       "badImage": "Không thể mở tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả từ hai ảnh trở lên vào đây. Không có gì được tải lên.",
+      "Chọn xếp cạnh nhau, xếp chồng dọc hoặc dạng lưới.",
+      "Đặt cách chỉnh kích thước, khoảng cách, khoảng đệm và màu nền.",
+      "Chọn định dạng và bấm Tải xuống."
+    ]
   },
   "image-dimensions": {
     "name": "Kiểm tra kích thước ảnh",
@@ -564,7 +672,13 @@
       "orientation": "Hướng",
       "print": "Khổ in",
       "file": "Tệp"
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều ảnh vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Xem chiều rộng, chiều cao, tỷ lệ khung hình và số megapixel.",
+      "Đổi DPI để xem kích thước khi in.",
+      "Bấm Sao chép để chép bảng vào bảng tính."
+    ]
   },
   "image-compare": {
     "name": "So sánh ảnh",
@@ -587,7 +701,13 @@
       "identical": "Giống hệt nhau",
       "sizes": "Kích thước A / B",
       "samplePair": "Thử với hai ảnh mẫu"
-    }
+    },
+    "howto": [
+      "Thả ảnh trước vào Ảnh A và ảnh sau vào Ảnh B. Không có gì được tải lên.",
+      "Chọn thanh trượt, cạnh nhau, chồng lớp hoặc khác biệt.",
+      "Ở chế độ khác biệt, xem có bao nhiêu pixel đã thay đổi. Khuếch đại giúp nhìn rõ các thay đổi nhỏ.",
+      "Kéo thanh trượt hoặc chỉnh độ mờ đục để xem kỹ hơn."
+    ]
   },
   "image-watermark": {
     "name": "Đóng dấu ảnh",
@@ -640,7 +760,13 @@
       "pProofHint": "Chữ mờ lặp kín toàn bộ ảnh để không thể cắt bỏ.",
       "pStamp": "Dấu chéo",
       "pStampHint": "Một dấu lớn nghiêng ngang giữa ảnh, như DRAFT hoặc SAMPLE."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều ảnh vào đây hoặc thêm thư mục. Không có gì được tải lên.",
+      "Nhập chữ đóng dấu hoặc bấm Thêm logo.",
+      "Đặt kích thước, độ mờ đục, góc xoay và vị trí, hoặc lặp lại khắp ảnh.",
+      "Bấm Xử lý, rồi tải từng ảnh hoặc tệp ZIP."
+    ]
   },
   "image-filters": {
     "name": "Bộ lọc ảnh",
@@ -669,7 +795,13 @@
       "p_teal": "Xanh mòng két & cam",
       "p_silver": "Bạc",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chạm vào một phong cách, như Noir, Cổ điển, Mờ lì hoặc Giờ vàng.",
+      "Đặt cường độ, rồi kéo thanh chia để so với ảnh gốc.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   },
   "image-effects": {
     "name": "Hiệu ứng ảnh",
@@ -760,7 +892,13 @@
       "palette_mono": "Thang xám",
       "palette_color": "Màu (8 màu)",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn một hiệu ứng, như hai tông màu, halftone, phác thảo hoặc posterize.",
+      "Chạm vào một kiểu hoặc chỉnh các thanh trượt. Kéo thanh chia để so sánh.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   },
   "grayscale-image": {
     "name": "Chuyển ảnh sang thang xám",
@@ -784,7 +922,13 @@
       "method_green": "Kênh xanh lá",
       "method_blue": "Kênh xanh dương",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chạm vào một kiểu để bắt đầu, hoặc chọn phương pháp chuyển đổi và độ mạnh.",
+      "Kéo thanh chia trên bản xem trước để so ảnh gốc với kết quả.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   },
   "sepia-filter": {
     "name": "Bộ lọc Sepia",
@@ -801,7 +945,13 @@
       "scaled": "Ảnh này lớn hơn mức trình duyệt có thể vẽ nên được lưu ở kích thước {size}.",
       "amount": "Cường độ",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chạm vào một kiểu để bắt đầu, hoặc đặt độ đậm của tông nâu sepia.",
+      "Kéo thanh chia trên bản xem trước để so ảnh gốc với kết quả.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   },
   "invert-image": {
     "name": "Đảo màu ảnh",
@@ -818,7 +968,13 @@
       "scaled": "Ảnh này lớn hơn mức trình duyệt có thể vẽ nên được lưu ở kích thước {size}.",
       "amount": "Cường độ",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chạm vào một kiểu để bắt đầu, hoặc đặt mức độ đảo màu.",
+      "Kéo thanh chia trên bản xem trước để so ảnh gốc với kết quả.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   },
   "duotone-generator": {
     "name": "Hiệu ứng Duotone",
@@ -838,7 +994,13 @@
       "contrast": "Độ tương phản",
       "amount": "Mức độ",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chạm vào một kiểu để bắt đầu, hoặc chọn màu cho vùng tối và vùng sáng.",
+      "Kéo thanh chia trên bản xem trước để so ảnh gốc với kết quả.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   },
   "posterize-image": {
     "name": "Posterize ảnh",
@@ -856,7 +1018,13 @@
       "levels": "Số mức mỗi kênh",
       "mono": "Đen trắng",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chạm vào một kiểu để bắt đầu, hoặc đặt số mức màu.",
+      "Kéo thanh chia trên bản xem trước để so ảnh gốc với kết quả.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   },
   "threshold-image": {
     "name": "Ngưỡng đen trắng",
@@ -876,7 +1044,13 @@
       "light": "Màu sáng",
       "invert": "Đảo màu",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chạm vào một kiểu để bắt đầu, hoặc chỉnh ngưỡng và chọn hai màu.",
+      "Kéo thanh chia trên bản xem trước để so ảnh gốc với kết quả.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   },
   "emboss-image": {
     "name": "Hiệu ứng chạm nổi",
@@ -898,7 +1072,13 @@
       "direction_t": "Trên",
       "direction_l": "Trái",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chạm vào một kiểu để bắt đầu, hoặc đặt độ mạnh và hướng ánh sáng.",
+      "Kéo thanh chia trên bản xem trước để so ảnh gốc với kết quả.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   },
   "edge-detection": {
     "name": "Phát hiện cạnh",
@@ -918,7 +1098,13 @@
       "invert": "Nét tối trên nền trắng",
       "color": "Giữ màu",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chạm vào một kiểu để bắt đầu, hoặc đặt độ mạnh và chọn nét tối trên nền trắng hay nét sáng trên nền đen.",
+      "Kéo thanh chia trên bản xem trước để so ảnh gốc với kết quả.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   },
   "photo-to-sketch": {
     "name": "Chuyển ảnh thành tranh chì",
@@ -937,7 +1123,13 @@
       "darkness": "Độ đậm",
       "color": "Chì màu",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chạm vào một kiểu để bắt đầu, đặt cỡ nét và độ đậm, hoặc bật chì màu.",
+      "Kéo thanh chia trên bản xem trước để so ảnh gốc với kết quả.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   },
   "halftone-generator": {
     "name": "Tạo hiệu ứng Halftone",
@@ -964,7 +1156,13 @@
       "mode_mono": "Một màu mực",
       "mode_color": "Màu của ảnh",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chạm vào một kiểu để bắt đầu, hoặc đặt cỡ chấm, góc và hình dạng, in một màu mực hoặc đủ màu.",
+      "Kéo thanh chia trên bản xem trước để so ảnh gốc với kết quả.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   },
   "pixel-art-maker": {
     "name": "Tạo ảnh Pixel Art",
@@ -983,7 +1181,13 @@
       "levels": "Số mức màu (0 = tất cả)",
       "grid": "Hiện lưới pixel",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chạm vào một kiểu để bắt đầu, hoặc đặt cỡ pixel và số màu.",
+      "Kéo thanh chia trên bản xem trước để so ảnh gốc với kết quả.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   },
   "colorize-image": {
     "name": "Phủ màu ảnh",
@@ -1004,7 +1208,13 @@
       "mode_tint": "Nhuộm màu",
       "mode_wash": "Phủ lớp màu",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chạm vào một kiểu để bắt đầu, hoặc chọn màu và độ đậm của lớp phủ màu.",
+      "Kéo thanh chia trên bản xem trước để so ảnh gốc với kết quả.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   },
   "vignette-effect": {
     "name": "Hiệu ứng tối góc",
@@ -1024,7 +1234,13 @@
       "softness": "Độ mềm",
       "color": "Màu viền",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chạm vào một kiểu để bắt đầu, hoặc đặt độ tối, kích thước, độ mềm và màu của viền.",
+      "Kéo thanh chia trên bản xem trước để so ảnh gốc với kết quả.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   },
   "film-grain": {
     "name": "Hạt phim",
@@ -1043,7 +1259,13 @@
       "size": "Cỡ hạt",
       "mono": "Hạt đơn sắc",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chạm vào một kiểu để bắt đầu, hoặc đặt lượng hạt và cỡ hạt, đen trắng hoặc có màu.",
+      "Kéo thanh chia trên bản xem trước để so ảnh gốc với kết quả.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   },
   "blur-image": {
     "name": "Làm mờ ảnh",
@@ -1060,7 +1282,13 @@
       "scaled": "Ảnh này lớn hơn mức trình duyệt có thể vẽ nên được lưu ở kích thước {size}.",
       "radius": "Bán kính làm mờ",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chạm vào một kiểu để bắt đầu, hoặc đặt bán kính làm mờ.",
+      "Kéo thanh chia trên bản xem trước để so ảnh gốc với kết quả.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   },
   "sharpen-image": {
     "name": "Làm nét ảnh",
@@ -1079,7 +1307,13 @@
       "radius": "Bán kính",
       "threshold": "Ngưỡng",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chạm vào một kiểu để bắt đầu, hoặc đặt lượng làm nét và bán kính.",
+      "Kéo thanh chia trên bản xem trước để so ảnh gốc với kết quả.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   },
   "gamma-correction": {
     "name": "Hiệu chỉnh Gamma",
@@ -1101,6 +1335,12 @@
       "channel_green": "Xanh lá",
       "channel_blue": "Xanh dương",
       "badImage": "Không mở được tệp này dưới dạng ảnh. Hãy thử tệp JPG, PNG hoặc WebP."
-    }
+    },
+    "howto": [
+      "Thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chạm vào một kiểu để bắt đầu, hoặc đặt gamma cho mọi màu hoặc một kênh.",
+      "Kéo thanh chia trên bản xem trước để so ảnh gốc với kết quả.",
+      "Chọn định dạng và bấm Tải xuống, hoặc Sao chép ảnh."
+    ]
   }
 }

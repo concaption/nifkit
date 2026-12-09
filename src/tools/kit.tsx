@@ -28,6 +28,7 @@ export { ValueSlider, type ValueSliderProps } from "@/components/ui/ValueSlider"
 export { ChipGrid, InspectorSection, InspectorAction, InspectorHint, EditorLayout, CanvasToolbar, ToolbarButton, ToolbarDivider, PairedNumber, SwatchRow, HexField, PresetGallery, AngleDial, thumbnail, useIsPhone, type ChipGridOption, type GalleryItem } from "./kit-inspector";
 export { useUndo, modKey, type UndoCtl, type UndoOptions } from "./kit-undo";
 export { ExportPanel, ColoursFromPhoto, type ExportFormat, type ExportCode } from "./kit-export";
+export { HeaderActions, HeaderButton, Hint, useShortcuts, openHelp, type Shortcut } from "./kit-chrome";
 
 export type Common = Record<string, string>;
 export type ToolProps = { t: Record<string, string>; c: Common };

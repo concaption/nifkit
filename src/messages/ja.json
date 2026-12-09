@@ -1587,7 +1587,15 @@
     "setSound": "インターフェース音",
     "soundMute": "操作音をミュート",
     "soundTurnOn": "操作音をオンにする",
-    "setSoundDesc": "コピー、ダウンロード、ファイルのドロップ時に、控えめなクリック音やチャイム音が鳴ります。音はブラウザ内で生成されます。初期設定ではオンで、ヘッダーのスピーカーボタンでオフにできます。"
+    "setSoundDesc": "コピー、ダウンロード、ファイルのドロップ時に、控えめなクリック音やチャイム音が鳴ります。音はブラウザ内で生成されます。初期設定ではオンで、ヘッダーのスピーカーボタンでオフにできます。",
+    "toolShortcuts": "キーボードショートカット",
+    "kbSearch": "ツールを検索",
+    "kbHelp": "ヘルプとショートカットを表示",
+    "kbZenExit": "禅モードを終了",
+    "showTips": "非表示のヒントを再表示",
+    "hideTip": "このヒントを非表示",
+    "backToTop": "トップへ戻る",
+    "howtoSteps": "{n}ステップ"
   },
   "common": {
     "input": "入力",
@@ -1782,7 +1790,8 @@
     "omErrOther": "モデルを実行できませんでした: {msg}",
     "omAbout": "{name}、オープンソース({licence}ライセンス)、Hugging Face提供。",
     "omEngineShort": "無料、このブラウザ上で動作、キー不要",
-    "continueWith": "続けて使う"
+    "continueWith": "続けて使う",
+    "hideTip": "このヒントを非表示"
   },
   "categories": {
     "pdf": {

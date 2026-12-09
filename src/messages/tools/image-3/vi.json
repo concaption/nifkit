@@ -30,7 +30,13 @@
       "pWebsiteHint": "WebP dưới 200 KB, tải nhanh trên mọi trang.",
       "pEmail": "Email",
       "pEmailHint": "JPG dưới 1 MB, dễ đính kèm nhiều ảnh trong một thư."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn một giới hạn phổ biến như Chữ ký hoặc Ảnh hộ chiếu, hoặc nhập dung lượng mong muốn theo KB hoặc MB.",
+      "Chọn định dạng. Bật Thu nhỏ kích thước nếu cần đạt giới hạn rất nhỏ.",
+      "So sánh trước và sau, rồi bấm Tải xuống hoặc Tải tất cả."
+    ]
   },
   "heic-to-jpg": {
     "name": "Chuyển HEIC sang JPG",
@@ -54,7 +60,13 @@
       "pShareHint": "JPG 85%, tối đa 2048 px, mở được ở mọi nơi và dung lượng nhỏ.",
       "pWeb": "Website",
       "pWebHint": "WebP 80%, tối đa 1600 px, dùng cho blog và cửa hàng trực tuyến."
-    }
+    },
+    "howto": [
+      "Thả ảnh HEIC hoặc HEIF từ iPhone vào đây. Không có gì được tải lên.",
+      "Chọn một thiết lập sẵn, hoặc chọn JPG, PNG hay WebP, chất lượng và cạnh dài nhất.",
+      "Bấm Chuyển đổi.",
+      "Tải từng ảnh, hoặc bấm Tải tất cả (ZIP)."
+    ]
   },
   "photo-enhancer": {
     "name": "Làm đẹp ảnh",
@@ -80,7 +92,13 @@
       "saveFull": "Lưu kích thước đầy đủ",
       "previewNote": "Bản xem trước dùng một bản sao nhỏ hơn để thanh trượt phản hồi tức thì. Khi lưu, các thiết lập sẽ được áp dụng cho ảnh kích thước đầy đủ.",
       "bigNote": "Ảnh trên 16 megapixel sẽ được lưu ở 16 megapixel để không vượt quá bộ nhớ của trình duyệt."
-    }
+    },
+    "howto": [
+      "Thả một ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Bấm Tự động làm đẹp để chỉnh ánh sáng và màu sắc chỉ với một cú nhấp.",
+      "Tinh chỉnh độ phơi sáng, độ tương phản, vùng tối, độ ấm và độ sắc nét, rồi so sánh trước và sau.",
+      "Bấm Lưu kích thước gốc."
+    ]
   },
   "image-upscaler": {
     "name": "Phóng to ảnh bằng AI",
@@ -119,7 +137,13 @@
       "pJpegHint": "AI 4x, đồng thời làm sạch các khối nén ảnh.",
       "pQuick": "Nhanh 2x",
       "pQuickHint": "Phóng to 2x nhanh kèm làm nét, xong trong vài giây."
-    }
+    },
+    "howto": [
+      "Thả một ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn AI để có ảnh sắc nét nhất, hoặc Nhanh để phóng to nhanh.",
+      "Chọn 2× hoặc 4× và mô hình cho ảnh chụp thật hoặc ảnh JPG đã nén. Mô hình AI chỉ tải về một lần, sau đó chạy trên thiết bị của bạn.",
+      "Bấm Phóng to, so sánh với ảnh gốc rồi tải xuống."
+    ]
   },
   "passport-photo-maker": {
     "name": "Tạo ảnh hộ chiếu",
@@ -170,7 +194,13 @@
       "sheetHint": "Xếp vừa tối đa {n} bản. Hãy in ở 100% (kích thước thực), không chọn \"vừa trang\".",
       "sheetInfo": "{n} bản trên {paper}",
       "disclaimer": "Kích thước theo quy định ảnh đã công bố của từng nước, nhưng quy định có thể thay đổi và một số cơ quan rất nghiêm ngặt về ánh sáng, biểu cảm và kính đeo. Hãy kiểm tra yêu cầu mới nhất trước khi nộp."
-    }
+    },
+    "howto": [
+      "Thả một ảnh có nền trơn vào đây hoặc chọn ảnh. Không có gì được tải lên.",
+      "Chọn loại giấy tờ, chẳng hạn Hộ chiếu Mỹ hoặc EU / Schengen.",
+      "Thu phóng, di chuyển và chỉnh thẳng ảnh cho đến khi đầu khớp với đường căn.",
+      "Bấm Lưu ảnh, hoặc Lưu tờ in rồi in ở tỷ lệ 100% (kích thước thật)."
+    ]
   },
   "polaroid-frame": {
     "name": "Tạo khung Polaroid",
@@ -202,7 +232,13 @@
       "format": "Định dạng",
       "pngTransparent": "PNG (nền trong suốt)",
       "background": "Nền"
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều ảnh vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn kiểu khung và nhập chú thích chung cho tất cả ảnh hoặc riêng từng ảnh.",
+      "Đặt độ nghiêng, màu khung và phông chữ chú thích.",
+      "Bấm Tải xuống."
+    ]
   },
   "photo-collage": {
     "name": "Tạo ảnh ghép",
@@ -240,6 +276,12 @@
       "unused": "{n} ảnh chưa hiển thị; hãy chọn bố cục có nhiều ô hơn.",
       "format": "Định dạng",
       "create": "Tạo ảnh ghép"
-    }
+    },
+    "howto": [
+      "Thả từ hai ảnh trở lên vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn bố cục và kích thước khung, chẳng hạn Vuông hoặc Story 9:16.",
+      "Đặt khoảng cách, độ bo góc và nền. Kéo bên trong ô để di chuyển ảnh, hoặc thả ảnh sang ô khác để đổi chỗ.",
+      "Tải ảnh ghép xuống."
+    ]
   }
 }

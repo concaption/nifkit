@@ -1586,7 +1586,15 @@
     "setSound": "Âm thanh giao diện",
     "soundMute": "Tắt âm thanh giao diện",
     "soundTurnOn": "Bật âm thanh giao diện",
-    "setSoundDesc": "Tiếng click và chuông nhẹ khi bạn sao chép, tải xuống hoặc thả tệp. Được tạo ngay trong trình duyệt của bạn. Mặc định là bật; nút loa trên đầu trang sẽ tắt chúng."
+    "setSoundDesc": "Tiếng click và chuông nhẹ khi bạn sao chép, tải xuống hoặc thả tệp. Được tạo ngay trong trình duyệt của bạn. Mặc định là bật; nút loa trên đầu trang sẽ tắt chúng.",
+    "toolShortcuts": "Phím tắt",
+    "kbSearch": "Tìm công cụ",
+    "kbHelp": "Hiện trợ giúp và phím tắt",
+    "kbZenExit": "Thoát chế độ zen",
+    "showTips": "Hiện lại các mẹo đã ẩn",
+    "hideTip": "Ẩn mẹo này",
+    "backToTop": "Lên đầu trang",
+    "howtoSteps": "{n} bước"
   },
   "common": {
     "input": "Đầu vào",
@@ -1781,7 +1789,8 @@
     "omErrOther": "Không thể chạy mô hình: {msg}",
     "omAbout": "{name}, mã nguồn mở (giấy phép {licence}), từ Hugging Face.",
     "omEngineShort": "Miễn phí, chạy trong trình duyệt này, không cần khóa",
-    "continueWith": "Tiếp tục với"
+    "continueWith": "Tiếp tục với",
+    "hideTip": "Ẩn mẹo này"
   },
   "categories": {
     "pdf": {

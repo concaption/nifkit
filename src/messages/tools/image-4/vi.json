@@ -23,7 +23,13 @@
       "readError": "Không thể đọc GIF này.",
       "encodeError": "Không thể mã hóa GIF.",
       "note": "Tái sử dụng điểm ảnh chỉ lưu những phần thay đổi giữa các khung hình, hiệu quả nhất với video quay màn hình. GIF có vùng trong suốt sẽ bỏ qua bước này vì độ trong suốt được dùng cho các phần nhìn xuyên qua."
-    }
+    },
+    "howto": [
+      "Thả ảnh GIF động vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Chọn tỷ lệ thu phóng, số màu và số khung hình cần giữ.",
+      "Nhấn Nén rồi so sánh dung lượng và chuyển động.",
+      "Tải xuống ảnh GIF nhỏ hơn."
+    ]
   },
   "trim-image-whitespace": {
     "name": "Cắt viền trống của ảnh",
@@ -42,7 +48,13 @@
       "readError": "không thể đọc tệp này",
       "skipped": "Đã bỏ qua {n} tệp: không phải ảnh.",
       "note": "Chế độ tự động chọn màu mà phần lớn bốn góc có chung. Hãy tăng dung sai với ảnh scan và JPG, vì viền ở đó không đều hoàn toàn."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều ảnh vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Xóa viền trắng, trong suốt hoặc màu bất kỳ, hoặc để công cụ tự nhận diện viền từ các góc.",
+      "Chỉnh dung sai và thêm lề đệm nếu muốn chừa một chút khoảng trống.",
+      "Tải xuống từng ảnh đã cắt."
+    ]
   },
   "flatten-transparency": {
     "name": "Xóa độ trong suốt",
@@ -57,7 +69,13 @@
       "readError": "không thể đọc tệp này",
       "skipped": "Đã bỏ qua {n} tệp: không phải ảnh.",
       "note": "Các cạnh và bóng bán trong suốt được hòa vào màu nền, giống như khi đặt trên nền đó."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều ảnh PNG, WebP hoặc GIF vào đây. Không có gì bị tải lên.",
+      "Chọn màu tô cho các phần trong suốt.",
+      "Chọn định dạng đầu ra và chất lượng.",
+      "Tải xuống từng ảnh hoặc tải tất cả cùng lúc."
+    ]
   },
   "tiff-to-png": {
     "name": "TIFF sang PNG",
@@ -84,7 +102,13 @@
       "readError": "không thể đọc tệp này",
       "skipped": "Đã bỏ qua {n} tệp: không phải ảnh mà công cụ này đọc được.",
       "note": "Đọc được TIFF không nén, LZW, Deflate, PackBits và nén JPEG với 8 hoặc 16 bit mỗi kênh. Mỗi trang trở thành một ảnh riêng."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều tệp TIFF vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Mỗi tệp được chuyển thành PNG hoặc JPG ngay khi bạn thêm vào.",
+      "Với TIFF nhiều trang, hãy chọn trang đầu tiên hoặc tất cả các trang.",
+      "Tải xuống từng tệp hoặc tải tất cả cùng lúc."
+    ]
   },
   "ico-to-png": {
     "name": "ICO sang PNG",
@@ -111,7 +135,13 @@
       "readError": "không thể đọc tệp này",
       "skipped": "Đã bỏ qua {n} tệp: không phải ảnh mà công cụ này đọc được.",
       "note": "Đọc được cả hai loại biểu tượng trong tệp .ico: ảnh PNG và bitmap cổ điển (1, 4, 8, 24 và 32-bit) cùng mặt nạ trong suốt. Con trỏ .cur cũng dùng được."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều tệp .ico vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Mỗi tệp được chuyển thành PNG ngay khi bạn thêm vào.",
+      "Chỉ giữ kích thước lớn nhất hoặc mọi kích thước có trong biểu tượng.",
+      "Tải xuống từng tệp hoặc tải tất cả cùng lúc."
+    ]
   },
   "png-to-gif": {
     "name": "PNG sang GIF",
@@ -138,7 +168,13 @@
       "readError": "không thể đọc tệp này",
       "skipped": "Đã bỏ qua {n} tệp: không phải ảnh mà công cụ này đọc được.",
       "note": "GIF chỉ chứa tối đa 256 màu và độ trong suốt dạng bật/tắt nên ảnh chụp sẽ mất một phần độ mượt. Dither che đi hiện tượng vệt màu với chi phí dung lượng nhỏ."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều tệp PNG vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Mỗi tệp được chuyển thành GIF ngay khi bạn thêm vào.",
+      "Chỉnh số màu, dithering và độ trong suốt.",
+      "Tải xuống từng tệp hoặc tải tất cả cùng lúc."
+    ]
   },
   "jpg-to-gif": {
     "name": "JPG sang GIF",
@@ -165,7 +201,13 @@
       "readError": "không thể đọc tệp này",
       "skipped": "Đã bỏ qua {n} tệp: không phải ảnh mà công cụ này đọc được.",
       "note": "GIF chỉ chứa tối đa 256 màu và độ trong suốt dạng bật/tắt nên ảnh chụp sẽ mất một phần độ mượt. Dither che đi hiện tượng vệt màu với chi phí dung lượng nhỏ."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều tệp JPG vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Mỗi tệp được chuyển thành GIF ngay khi bạn thêm vào.",
+      "Chỉnh số màu và dithering.",
+      "Tải xuống từng tệp hoặc tải tất cả cùng lúc."
+    ]
   },
   "webp-to-gif": {
     "name": "WebP sang GIF",
@@ -192,7 +234,13 @@
       "readError": "không thể đọc tệp này",
       "skipped": "Đã bỏ qua {n} tệp: không phải ảnh mà công cụ này đọc được.",
       "note": "GIF chỉ chứa tối đa 256 màu và độ trong suốt dạng bật/tắt nên ảnh chụp sẽ mất một phần độ mượt. Dither che đi hiện tượng vệt màu với chi phí dung lượng nhỏ. WebP động cần trình duyệt hỗ trợ giải mã ảnh bằng WebCodecs (Chrome, Edge, Firefox bản mới); trên trình duyệt khác bạn chỉ nhận được khung hình đầu tiên."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều tệp WebP vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Mỗi tệp được chuyển thành GIF ngay khi bạn thêm vào.",
+      "Giữ chuyển động của tệp WebP động, rồi chỉnh số màu và dithering.",
+      "Tải xuống từng tệp hoặc tải tất cả cùng lúc."
+    ]
   },
   "png-to-bmp": {
     "name": "PNG sang BMP",
@@ -219,7 +267,13 @@
       "readError": "không thể đọc tệp này",
       "skipped": "Đã bỏ qua {n} tệp: không phải ảnh mà công cụ này đọc được.",
       "note": "BMP không nén nên tệp rất nặng: khoảng 3 byte mỗi điểm ảnh ở 24-bit và 4 byte ở 32-bit. Chọn 32-bit để giữ độ trong suốt; không phải phần mềm nào cũng đọc được alpha của BMP."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều tệp PNG vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Mỗi tệp được chuyển thành BMP ngay khi bạn thêm vào.",
+      "Chọn 24-bit, hoặc 32-bit để giữ độ trong suốt.",
+      "Tải xuống từng tệp hoặc tải tất cả cùng lúc."
+    ]
   },
   "jpg-to-bmp": {
     "name": "JPG sang BMP",
@@ -246,7 +300,13 @@
       "readError": "không thể đọc tệp này",
       "skipped": "Đã bỏ qua {n} tệp: không phải ảnh mà công cụ này đọc được.",
       "note": "BMP không nén nên tệp rất nặng: khoảng 3 byte mỗi điểm ảnh ở 24-bit và 4 byte ở 32-bit. Chọn 32-bit để giữ độ trong suốt; không phải phần mềm nào cũng đọc được alpha của BMP."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều tệp JPG vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Mỗi tệp được chuyển thành BMP ngay khi bạn thêm vào.",
+      "Chọn độ sâu bit nếu cần.",
+      "Tải xuống từng tệp hoặc tải tất cả cùng lúc."
+    ]
   },
   "heic-to-gif": {
     "name": "HEIC sang GIF",
@@ -273,7 +333,13 @@
       "readError": "không thể đọc tệp này",
       "skipped": "Đã bỏ qua {n} tệp: không phải ảnh mà công cụ này đọc được.",
       "note": "Safari tự đọc được HEIC. Trên các trình duyệt khác, bộ giải mã HEIC (khoảng 1 MB) sẽ được tải một lần vào lần chuyển đổi đầu tiên. GIF chỉ chứa tối đa 256 màu và độ trong suốt dạng bật/tắt nên ảnh chụp sẽ mất một phần độ mượt. Dither che đi hiện tượng vệt màu với chi phí dung lượng nhỏ."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều tệp HEIC vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Mỗi tệp được chuyển thành GIF ngay khi bạn thêm vào.",
+      "Chỉnh số màu và dithering.",
+      "Tải xuống từng tệp hoặc tải tất cả cùng lúc."
+    ]
   },
   "ico-to-jpg": {
     "name": "ICO sang JPG",
@@ -300,7 +366,13 @@
       "readError": "không thể đọc tệp này",
       "skipped": "Đã bỏ qua {n} tệp: không phải ảnh mà công cụ này đọc được.",
       "note": "Đọc được cả hai loại biểu tượng trong tệp .ico: ảnh PNG và bitmap cổ điển (1, 4, 8, 24 và 32-bit) cùng mặt nạ trong suốt. Con trỏ .cur cũng dùng được. JPG không có độ trong suốt nên các phần nhìn xuyên qua sẽ được tô bằng màu nền."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều tệp .ico vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Mỗi tệp được chuyển thành JPG ngay khi bạn thêm vào.",
+      "Chọn màu nền và giữ kích thước lớn nhất hoặc mọi kích thước.",
+      "Tải xuống từng tệp hoặc tải tất cả cùng lúc."
+    ]
   },
   "ico-to-webp": {
     "name": "ICO sang WebP",
@@ -327,7 +399,13 @@
       "readError": "không thể đọc tệp này",
       "skipped": "Đã bỏ qua {n} tệp: không phải ảnh mà công cụ này đọc được.",
       "note": "Đọc được cả hai loại biểu tượng trong tệp .ico: ảnh PNG và bitmap cổ điển (1, 4, 8, 24 và 32-bit) cùng mặt nạ trong suốt. Con trỏ .cur cũng dùng được."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều tệp .ico vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Mỗi tệp được chuyển thành WebP ngay khi bạn thêm vào.",
+      "Chỉ giữ kích thước lớn nhất hoặc mọi kích thước có trong biểu tượng.",
+      "Tải xuống từng tệp hoặc tải tất cả cùng lúc."
+    ]
   },
   "webp-to-bmp": {
     "name": "WebP sang BMP",
@@ -354,7 +432,13 @@
       "readError": "không thể đọc tệp này",
       "skipped": "Đã bỏ qua {n} tệp: không phải ảnh mà công cụ này đọc được.",
       "note": "BMP không nén nên tệp rất nặng: khoảng 3 byte mỗi điểm ảnh ở 24-bit và 4 byte ở 32-bit. Chọn 32-bit để giữ độ trong suốt; không phải phần mềm nào cũng đọc được alpha của BMP."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều tệp WebP vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Mỗi tệp được chuyển thành BMP ngay khi bạn thêm vào.",
+      "Chọn 24-bit, hoặc 32-bit để giữ độ trong suốt.",
+      "Tải xuống từng tệp hoặc tải tất cả cùng lúc."
+    ]
   },
   "bmp-to-gif": {
     "name": "BMP sang GIF",
@@ -381,7 +465,13 @@
       "readError": "không thể đọc tệp này",
       "skipped": "Đã bỏ qua {n} tệp: không phải ảnh mà công cụ này đọc được.",
       "note": "GIF chỉ chứa tối đa 256 màu và độ trong suốt dạng bật/tắt nên ảnh chụp sẽ mất một phần độ mượt. Dither che đi hiện tượng vệt màu với chi phí dung lượng nhỏ."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều tệp BMP vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Mỗi tệp được chuyển thành GIF ngay khi bạn thêm vào.",
+      "Chỉnh số màu và dithering.",
+      "Tải xuống từng tệp hoặc tải tất cả cùng lúc."
+    ]
   },
   "gif-to-bmp": {
     "name": "GIF sang BMP",
@@ -408,7 +498,13 @@
       "readError": "không thể đọc tệp này",
       "skipped": "Đã bỏ qua {n} tệp: không phải ảnh mà công cụ này đọc được.",
       "note": "BMP không nén nên tệp rất nặng: khoảng 3 byte mỗi điểm ảnh ở 24-bit và 4 byte ở 32-bit. Chọn 32-bit để giữ độ trong suốt; không phải phần mềm nào cũng đọc được alpha của BMP. GIF động chỉ cho ra khung hình đầu tiên; hãy dùng công cụ tách khung hình GIF cho các khung còn lại."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều tệp GIF vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Mỗi tệp được chuyển thành BMP ngay khi bạn thêm vào.",
+      "GIF động sẽ lấy khung hình đầu tiên. Chọn độ sâu bit nếu cần.",
+      "Tải xuống từng tệp hoặc tải tất cả cùng lúc."
+    ]
   },
   "ico-to-gif": {
     "name": "ICO sang GIF",
@@ -435,7 +531,13 @@
       "readError": "không thể đọc tệp này",
       "skipped": "Đã bỏ qua {n} tệp: không phải ảnh mà công cụ này đọc được.",
       "note": "Đọc được cả hai loại biểu tượng trong tệp .ico: ảnh PNG và bitmap cổ điển (1, 4, 8, 24 và 32-bit) cùng mặt nạ trong suốt. Con trỏ .cur cũng dùng được."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều tệp .ico vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Mỗi tệp được chuyển thành GIF ngay khi bạn thêm vào.",
+      "Chỉ giữ kích thước lớn nhất hoặc mọi kích thước có trong biểu tượng.",
+      "Tải xuống từng tệp hoặc tải tất cả cùng lúc."
+    ]
   },
   "ico-to-bmp": {
     "name": "ICO sang BMP",
@@ -462,6 +564,12 @@
       "readError": "không thể đọc tệp này",
       "skipped": "Đã bỏ qua {n} tệp: không phải ảnh mà công cụ này có thể đọc.",
       "note": "Đọc được cả hai loại biểu tượng bên trong tệp .ico: ảnh PNG và bitmap cổ điển (1, 4, 8, 24 và 32 bit) cùng mặt nạ trong suốt của chúng. Con trỏ .cur cũng dùng được."
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều tệp .ico vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Mỗi tệp được chuyển thành BMP ngay khi bạn thêm vào.",
+      "Chỉ giữ kích thước lớn nhất hoặc mọi kích thước có trong biểu tượng.",
+      "Tải xuống từng tệp hoặc tải tất cả cùng lúc."
+    ]
   }
 }

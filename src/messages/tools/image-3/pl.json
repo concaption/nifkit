@@ -30,7 +30,13 @@
       "pWebsiteHint": "WebP poniżej 200 KB, szybko się wczytuje na każdej stronie.",
       "pEmail": "E-mail",
       "pEmailHint": "JPG poniżej 1 MB, łatwo dołączyć kilka do jednej wiadomości."
-    }
+    },
+    "howto": [
+      "Upuść tu jedno lub wiele zdjęć, wklej je albo wybierz pliki. Nic nie jest wysyłane.",
+      "Wybierz typowy limit, np. Podpis lub Zdjęcie paszportowe, albo wpisz docelowy rozmiar w KB lub MB.",
+      "Wybierz format. Przy bardzo małych limitach w razie potrzeby włącz opcję Zmniejsz wymiary.",
+      "Porównaj przed i po, a potem naciśnij Pobierz lub Pobierz wszystko."
+    ]
   },
   "heic-to-jpg": {
     "name": "Konwerter HEIC na JPG",
@@ -54,7 +60,13 @@
       "pShareHint": "JPG w 85%, do 2048 px, otwiera się wszędzie i zajmuje mało miejsca.",
       "pWeb": "Strona internetowa",
       "pWebHint": "WebP w 80%, do 1600 px, na blogi i sklepy internetowe."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcia HEIC lub HEIF z iPhone'a. Nic nie jest wysyłane.",
+      "Wybierz gotowe ustawienie albo sam wybierz JPG, PNG lub WebP, jakość i dłuższy bok.",
+      "Naciśnij Konwertuj.",
+      "Pobierz każde zdjęcie osobno lub naciśnij Pobierz wszystko (ZIP)."
+    ]
   },
   "photo-enhancer": {
     "name": "Poprawianie zdjęć",
@@ -80,7 +92,13 @@
       "saveFull": "Zapisz w pełnym rozmiarze",
       "previewNote": "Podgląd używa mniejszej kopii, dzięki czemu suwaki reagują natychmiast. Zapis stosuje te same ustawienia do zdjęcia w pełnym rozmiarze.",
       "bigNote": "Zdjęcia powyżej 16 megapikseli są zapisywane w 16 megapikselach, aby zmieścić się w pamięci przeglądarki."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Naciśnij Auto poprawa, aby jednym kliknięciem poprawić światło i kolory.",
+      "Dopracuj ekspozycję, kontrast, cienie, ocieplenie i wyostrzenie, a potem porównaj przed i po.",
+      "Naciśnij Zapisz w pełnym rozmiarze."
+    ]
   },
   "image-upscaler": {
     "name": "Powiększanie obrazów AI",
@@ -119,7 +137,13 @@
       "pJpegHint": "AI 4x, które dodatkowo usuwa artefakty kompresji.",
       "pQuick": "Szybkie 2x",
       "pQuickHint": "Szybkie powiększenie 2x z wyostrzaniem, gotowe w kilka sekund."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie, wklej je albo wybierz plik. Nic nie jest wysyłane.",
+      "Wybierz AI, aby uzyskać najostrzejszy efekt, lub Szybko, aby błyskawicznie powiększyć.",
+      "Wybierz 2× lub 4× oraz model do prawdziwych zdjęć lub skompresowanych plików JPG. Model AI pobiera się raz, a potem działa na Twoim urządzeniu.",
+      "Naciśnij Powiększ, porównaj z oryginałem i pobierz."
+    ]
   },
   "passport-photo-maker": {
     "name": "Zdjęcia paszportowe",
@@ -170,7 +194,13 @@
       "sheetHint": "Zmieści się maksymalnie kopii: {n}. Drukuj w skali 100% (rzeczywisty rozmiar), a nie „dopasuj do strony”.",
       "sheetInfo": "Kopii: {n}, papier: {paper}",
       "disclaimer": "Rozmiary są zgodne z opublikowanymi zasadami dotyczącymi zdjęć w każdym kraju, ale zasady się zmieniają, a niektóre urzędy są rygorystyczne w kwestii oświetlenia, wyrazu twarzy i okularów. Przed złożeniem wniosku sprawdź aktualne wymagania."
-    }
+    },
+    "howto": [
+      "Upuść tu zdjęcie na gładkim tle lub wybierz plik. Nic nie jest wysyłane.",
+      "Wybierz dokument, np. paszport USA lub UE / Schengen.",
+      "Przybliżaj, przesuwaj i prostuj zdjęcie, aż głowa zmieści się w liniach pomocniczych.",
+      "Naciśnij Zapisz zdjęcie albo Zapisz arkusz do druku i wydrukuj go w skali 100% (rzeczywisty rozmiar)."
+    ]
   },
   "polaroid-frame": {
     "name": "Ramka Polaroid",
@@ -202,7 +232,13 @@
       "format": "Format",
       "pngTransparent": "PNG (przezroczysty)",
       "background": "Tło"
-    }
+    },
+    "howto": [
+      "Upuść tu jedno lub wiele zdjęć albo wybierz pliki. Nic nie jest wysyłane.",
+      "Wybierz styl ramki i wpisz podpis dla wszystkich zdjęć lub dla każdego osobno.",
+      "Ustaw przechylenie, kolor ramki i czcionkę podpisu.",
+      "Naciśnij Pobierz."
+    ]
   },
   "photo-collage": {
     "name": "Kreator kolaży ze zdjęć",
@@ -240,6 +276,12 @@
       "unused": "Niepokazanych: {n}; wybierz układ z większą liczbą pól.",
       "format": "Format",
       "create": "Utwórz kolaż"
-    }
+    },
+    "howto": [
+      "Upuść tu co najmniej dwa zdjęcia lub wybierz pliki. Nic nie jest wysyłane.",
+      "Wybierz układ i rozmiar płótna, np. Kwadrat lub Story 9:16.",
+      "Ustaw odstępy, zaokrąglenie rogów i tło. Przeciągaj wewnątrz pola, aby przesunąć zdjęcie, lub upuść je na inne pole, aby zamienić zdjęcia miejscami.",
+      "Pobierz kolaż."
+    ]
   }
 }

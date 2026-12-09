@@ -23,7 +23,13 @@
       "readError": "Impossible de lire ce GIF.",
       "encodeError": "Impossible d'encoder le GIF.",
       "note": "La réutilisation des pixels ne stocke que ce qui change d'une image à l'autre, ce qui est le plus efficace pour les enregistrements d'écran. Les GIF avec des zones transparentes l'ignorent, car la transparence sert déjà aux parties translucides."
-    }
+    },
+    "howto": [
+      "Déposez un GIF animé ici ou choisissez-en un. Rien n'est envoyé en ligne.",
+      "Réglez l'échelle, le nombre de couleurs et le nombre d'images à conserver.",
+      "Cliquez sur Compresser et comparez la taille et l'animation.",
+      "Téléchargez le GIF allégé."
+    ]
   },
   "trim-image-whitespace": {
     "name": "Rogner les marges d'une image",
@@ -42,7 +48,13 @@
       "readError": "impossible de lire ce fichier",
       "skipped": "{n} fichier(s) ignoré(s) : ce n'est pas une image.",
       "note": "Le mode auto choisit la couleur partagée par la plupart des quatre coins. Augmentez la tolérance pour les scans et les JPG, dont la bordure n'est pas parfaitement uniforme."
-    }
+    },
+    "howto": [
+      "Déposez une ou plusieurs images ici ou choisissez des fichiers. Rien n'est envoyé en ligne.",
+      "Supprimez une bordure blanche, transparente ou de n'importe quelle couleur, ou laissez l'outil la détecter à partir des coins.",
+      "Réglez la tolérance et ajoutez une marge si vous voulez un peu d'espace.",
+      "Téléchargez chaque image recadrée."
+    ]
   },
   "flatten-transparency": {
     "name": "Aplatir la transparence",
@@ -57,7 +69,13 @@
       "readError": "impossible de lire ce fichier",
       "skipped": "{n} fichier(s) ignoré(s) : ce n'est pas une image.",
       "note": "Les bords semi-transparents et les ombres sont fondus dans la couleur, comme ils apparaîtraient sur ce fond."
-    }
+    },
+    "howto": [
+      "Déposez une ou plusieurs images PNG, WebP ou GIF ici. Rien n'est envoyé en ligne.",
+      "Choisissez la couleur de remplissage des zones transparentes.",
+      "Choisissez le format de sortie et la qualité.",
+      "Téléchargez chaque image, ou toutes en une fois."
+    ]
   },
   "tiff-to-png": {
     "name": "TIFF en PNG",
@@ -84,7 +102,13 @@
       "readError": "impossible de lire ce fichier",
       "skipped": "{n} fichier(s) ignoré(s) : ce n'est pas une image lisible par cet outil.",
       "note": "Lit les TIFF non compressés, LZW, Deflate, PackBits et compressés en JPEG, avec 8 ou 16 bits par canal. Chaque page devient une image distincte."
-    }
+    },
+    "howto": [
+      "Déposez un ou plusieurs fichiers TIFF ici ou choisissez-les. Rien n'est envoyé en ligne.",
+      "Chaque fichier est converti en PNG ou JPG dès que vous l'ajoutez.",
+      "Pour les TIFF de plusieurs pages, choisissez la première page ou toutes les pages.",
+      "Téléchargez chaque fichier, ou tous en une fois."
+    ]
   },
   "ico-to-png": {
     "name": "ICO en PNG",
@@ -111,7 +135,13 @@
       "readError": "impossible de lire ce fichier",
       "skipped": "{n} fichier(s) ignoré(s) : ce n'est pas une image lisible par cet outil.",
       "note": "Lit les deux types d'icônes contenus dans un .ico : images PNG et bitmaps classiques (1, 4, 8, 24 et 32 bits) avec leur masque de transparence. Les curseurs .cur fonctionnent aussi."
-    }
+    },
+    "howto": [
+      "Déposez un ou plusieurs fichiers .ico ici ou choisissez-les. Rien n'est envoyé en ligne.",
+      "Chaque fichier est converti en PNG dès que vous l'ajoutez.",
+      "Gardez uniquement la plus grande taille, ou toutes les tailles contenues dans l'icône.",
+      "Téléchargez chaque fichier, ou tous en une fois."
+    ]
   },
   "png-to-gif": {
     "name": "PNG en GIF",
@@ -138,7 +168,13 @@
       "readError": "impossible de lire ce fichier",
       "skipped": "{n} fichier(s) ignoré(s) : ce n'est pas une image lisible par cet outil.",
       "note": "Le GIF ne gère que 256 couleurs au maximum et une transparence tout ou rien, les photos perdent donc en douceur. Le tramage atténue les effets de bandes pour un faible surcoût de taille."
-    }
+    },
+    "howto": [
+      "Déposez un ou plusieurs fichiers PNG ici ou choisissez-les. Rien n'est envoyé en ligne.",
+      "Chaque fichier est converti en GIF dès que vous l'ajoutez.",
+      "Réglez le nombre de couleurs, le tramage et la transparence.",
+      "Téléchargez chaque fichier, ou tous en une fois."
+    ]
   },
   "jpg-to-gif": {
     "name": "JPG en GIF",
@@ -165,7 +201,13 @@
       "readError": "impossible de lire ce fichier",
       "skipped": "{n} fichier(s) ignoré(s) : ce n'est pas une image lisible par cet outil.",
       "note": "Le GIF ne gère que 256 couleurs au maximum et une transparence tout ou rien, les photos perdent donc en douceur. Le tramage atténue les effets de bandes pour un faible surcoût de taille."
-    }
+    },
+    "howto": [
+      "Déposez un ou plusieurs fichiers JPG ici ou choisissez-les. Rien n'est envoyé en ligne.",
+      "Chaque fichier est converti en GIF dès que vous l'ajoutez.",
+      "Réglez le nombre de couleurs et le tramage.",
+      "Téléchargez chaque fichier, ou tous en une fois."
+    ]
   },
   "webp-to-gif": {
     "name": "WebP en GIF",
@@ -192,7 +234,13 @@
       "readError": "impossible de lire ce fichier",
       "skipped": "{n} fichier(s) ignoré(s) : ce n'est pas une image lisible par cet outil.",
       "note": "Le GIF ne gère que 256 couleurs au maximum et une transparence tout ou rien, les photos perdent donc en douceur. Le tramage atténue les effets de bandes pour un faible surcoût de taille. Les WebP animés nécessitent un navigateur avec décodage d'images WebCodecs (Chrome, Edge, Firefox récent) ; ailleurs, vous obtenez la première image."
-    }
+    },
+    "howto": [
+      "Déposez un ou plusieurs fichiers WebP ici ou choisissez-les. Rien n'est envoyé en ligne.",
+      "Chaque fichier est converti en GIF dès que vous l'ajoutez.",
+      "Conservez l'animation des fichiers WebP animés et réglez les couleurs et le tramage.",
+      "Téléchargez chaque fichier, ou tous en une fois."
+    ]
   },
   "png-to-bmp": {
     "name": "PNG en BMP",
@@ -219,7 +267,13 @@
       "readError": "impossible de lire ce fichier",
       "skipped": "{n} fichier(s) ignoré(s) : ce n'est pas une image lisible par cet outil.",
       "note": "Le BMP n'est pas compressé, les fichiers sont donc volumineux : environ 3 octets par pixel en 24 bits et 4 en 32 bits. Choisissez 32 bits pour conserver la transparence ; tous les programmes ne lisent pas l'alpha du BMP."
-    }
+    },
+    "howto": [
+      "Déposez un ou plusieurs fichiers PNG ici ou choisissez-les. Rien n'est envoyé en ligne.",
+      "Chaque fichier est converti en BMP dès que vous l'ajoutez.",
+      "Choisissez 24 bits, ou 32 bits pour conserver la transparence.",
+      "Téléchargez chaque fichier, ou tous en une fois."
+    ]
   },
   "jpg-to-bmp": {
     "name": "JPG en BMP",
@@ -246,7 +300,13 @@
       "readError": "impossible de lire ce fichier",
       "skipped": "{n} fichier(s) ignoré(s) : ce n'est pas une image lisible par cet outil.",
       "note": "Le BMP n'est pas compressé, les fichiers sont donc volumineux : environ 3 octets par pixel en 24 bits et 4 en 32 bits. Choisissez 32 bits pour conserver la transparence ; tous les programmes ne lisent pas l'alpha du BMP."
-    }
+    },
+    "howto": [
+      "Déposez un ou plusieurs fichiers JPG ici ou choisissez-les. Rien n'est envoyé en ligne.",
+      "Chaque fichier est converti en BMP dès que vous l'ajoutez.",
+      "Choisissez la profondeur de couleur si nécessaire.",
+      "Téléchargez chaque fichier, ou tous en une fois."
+    ]
   },
   "heic-to-gif": {
     "name": "HEIC en GIF",
@@ -273,7 +333,13 @@
       "readError": "impossible de lire ce fichier",
       "skipped": "{n} fichier(s) ignoré(s) : ce n'est pas une image lisible par cet outil.",
       "note": "Safari lit le HEIC nativement. Dans les autres navigateurs, un décodeur HEIC (environ 1 Mo) est téléchargé une seule fois, lors de la première conversion. Le GIF ne gère que 256 couleurs au maximum et une transparence tout ou rien, les photos perdent donc en douceur. Le tramage atténue les effets de bandes pour un faible surcoût de taille."
-    }
+    },
+    "howto": [
+      "Déposez un ou plusieurs fichiers HEIC ici ou choisissez-les. Rien n'est envoyé en ligne.",
+      "Chaque fichier est converti en GIF dès que vous l'ajoutez.",
+      "Réglez le nombre de couleurs et le tramage.",
+      "Téléchargez chaque fichier, ou tous en une fois."
+    ]
   },
   "ico-to-jpg": {
     "name": "ICO en JPG",
@@ -300,7 +366,13 @@
       "readError": "impossible de lire ce fichier",
       "skipped": "{n} fichier(s) ignoré(s) : ce n'est pas une image lisible par cet outil.",
       "note": "Lit les deux types d'icônes contenus dans un .ico : images PNG et bitmaps classiques (1, 4, 8, 24 et 32 bits) avec leur masque de transparence. Les curseurs .cur fonctionnent aussi. Le JPG n'a pas de transparence, les parties transparentes reçoivent donc la couleur de fond."
-    }
+    },
+    "howto": [
+      "Déposez un ou plusieurs fichiers .ico ici ou choisissez-les. Rien n'est envoyé en ligne.",
+      "Chaque fichier est converti en JPG dès que vous l'ajoutez.",
+      "Choisissez la couleur de fond et gardez la plus grande taille ou toutes les tailles.",
+      "Téléchargez chaque fichier, ou tous en une fois."
+    ]
   },
   "ico-to-webp": {
     "name": "ICO en WebP",
@@ -327,7 +399,13 @@
       "readError": "impossible de lire ce fichier",
       "skipped": "{n} fichier(s) ignoré(s) : ce n'est pas une image lisible par cet outil.",
       "note": "Lit les deux types d'icônes contenus dans un .ico : images PNG et bitmaps classiques (1, 4, 8, 24 et 32 bits) avec leur masque de transparence. Les curseurs .cur fonctionnent aussi."
-    }
+    },
+    "howto": [
+      "Déposez un ou plusieurs fichiers .ico ici ou choisissez-les. Rien n'est envoyé en ligne.",
+      "Chaque fichier est converti en WebP dès que vous l'ajoutez.",
+      "Gardez uniquement la plus grande taille, ou toutes les tailles contenues dans l'icône.",
+      "Téléchargez chaque fichier, ou tous en une fois."
+    ]
   },
   "webp-to-bmp": {
     "name": "WebP en BMP",
@@ -354,7 +432,13 @@
       "readError": "impossible de lire ce fichier",
       "skipped": "{n} fichier(s) ignoré(s) : ce n'est pas une image lisible par cet outil.",
       "note": "Le BMP n'est pas compressé, les fichiers sont donc volumineux : environ 3 octets par pixel en 24 bits et 4 en 32 bits. Choisissez 32 bits pour conserver la transparence ; tous les programmes ne lisent pas l'alpha du BMP."
-    }
+    },
+    "howto": [
+      "Déposez un ou plusieurs fichiers WebP ici ou choisissez-les. Rien n'est envoyé en ligne.",
+      "Chaque fichier est converti en BMP dès que vous l'ajoutez.",
+      "Choisissez 24 bits, ou 32 bits pour conserver la transparence.",
+      "Téléchargez chaque fichier, ou tous en une fois."
+    ]
   },
   "bmp-to-gif": {
     "name": "BMP en GIF",
@@ -381,7 +465,13 @@
       "readError": "impossible de lire ce fichier",
       "skipped": "{n} fichier(s) ignoré(s) : ce n'est pas une image lisible par cet outil.",
       "note": "Le GIF ne gère que 256 couleurs au maximum et une transparence tout ou rien, les photos perdent donc en douceur. Le tramage atténue les effets de bandes pour un faible surcoût de taille."
-    }
+    },
+    "howto": [
+      "Déposez un ou plusieurs fichiers BMP ici ou choisissez-les. Rien n'est envoyé en ligne.",
+      "Chaque fichier est converti en GIF dès que vous l'ajoutez.",
+      "Réglez le nombre de couleurs et le tramage.",
+      "Téléchargez chaque fichier, ou tous en une fois."
+    ]
   },
   "gif-to-bmp": {
     "name": "GIF en BMP",
@@ -408,7 +498,13 @@
       "readError": "impossible de lire ce fichier",
       "skipped": "{n} fichier(s) ignoré(s) : ce n'est pas une image lisible par cet outil.",
       "note": "Le BMP n'est pas compressé, les fichiers sont donc volumineux : environ 3 octets par pixel en 24 bits et 4 en 32 bits. Choisissez 32 bits pour conserver la transparence ; tous les programmes ne lisent pas l'alpha du BMP. Les GIF animés donnent leur première image ; utilisez l'extracteur d'images GIF pour les autres."
-    }
+    },
+    "howto": [
+      "Déposez un ou plusieurs fichiers GIF ici ou choisissez-les. Rien n'est envoyé en ligne.",
+      "Chaque fichier est converti en BMP dès que vous l'ajoutez.",
+      "Pour les GIF animés, seule la première image est convertie. Choisissez la profondeur de couleur si nécessaire.",
+      "Téléchargez chaque fichier, ou tous en une fois."
+    ]
   },
   "ico-to-gif": {
     "name": "ICO en GIF",
@@ -435,7 +531,13 @@
       "readError": "impossible de lire ce fichier",
       "skipped": "{n} fichier(s) ignoré(s) : ce n'est pas une image lisible par cet outil.",
       "note": "Lit les deux types d'icônes contenus dans un .ico : images PNG et bitmaps classiques (1, 4, 8, 24 et 32 bits) avec leur masque de transparence. Les curseurs .cur fonctionnent aussi."
-    }
+    },
+    "howto": [
+      "Déposez un ou plusieurs fichiers .ico ici ou choisissez-les. Rien n'est envoyé en ligne.",
+      "Chaque fichier est converti en GIF dès que vous l'ajoutez.",
+      "Gardez uniquement la plus grande taille, ou toutes les tailles contenues dans l'icône.",
+      "Téléchargez chaque fichier, ou tous en une fois."
+    ]
   },
   "ico-to-bmp": {
     "name": "ICO vers BMP",
@@ -462,6 +564,12 @@
       "readError": "impossible de lire ce fichier",
       "skipped": "{n} fichier(s) ignoré(s) : ce n'est pas une image lisible par cet outil.",
       "note": "Lit les deux types d'icônes contenus dans un fichier .ico : les images PNG et les bitmaps classiques (1, 4, 8, 24 et 32 bits) avec leur masque de transparence. Les curseurs .cur fonctionnent aussi."
-    }
+    },
+    "howto": [
+      "Déposez un ou plusieurs fichiers .ico ici ou choisissez-les. Rien n'est envoyé en ligne.",
+      "Chaque fichier est converti en BMP dès que vous l'ajoutez.",
+      "Gardez uniquement la plus grande taille, ou toutes les tailles contenues dans l'icône.",
+      "Téléchargez chaque fichier, ou tous en une fois."
+    ]
   }
 }

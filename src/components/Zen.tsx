@@ -1,18 +1,19 @@
 "use client";
 // Zen mode controls for a tool page: a small icon toggle next to the favourite star, and two small icon buttons
-// pinned to the top corner in zen mode (full screen, leave). Esc leaves zen mode unless a dialog or menu has it.
+// pinned to the top corner in zen mode (help, full screen, leave). Esc leaves zen mode unless a dialog or menu has it.
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Fullscreen, FullscreenExit, Maximize2, Minimize2 } from "@/components/icons";
+import { Fullscreen, FullscreenExit, Help, Maximize2, Minimize2 } from "@/components/icons";
 import { useZen } from "@/lib/zen";
+import { openHelp } from "@/lib/tool-chrome";
 import { cn } from "@/lib/utils";
 
-type Ui = { zenMode: string; zenModeTip: string; zenExit: string; zenFullscreen: string; zenExitFullscreen: string };
+type Ui = { zenMode: string; zenModeTip: string; zenExit: string; zenFullscreen: string; zenExitFullscreen: string; helpTip?: string };
 
 // Esc belongs to open dialogs, menus and listboxes; anywhere else (text fields included) it leaves zen mode.
 const busy = (el: Element | null) => !!el?.closest("[role=dialog], [role=listbox], [role=menu], [role=combobox][aria-expanded=true]");
 
-export function ZenToggle({ slug, ui }: { slug: string; ui: Ui }) {
+export function ZenToggle({ slug, ui, size = "md" }: { slug: string; ui: Ui; size?: "sm" | "md" }) {
   const [, setZen] = useZen(slug);
   // An icon button the same size and style as the favourite star beside it.
   return (
@@ -21,9 +22,12 @@ export function ZenToggle({ slug, ui }: { slug: string; ui: Ui }) {
       onClick={() => setZen(true)}
       aria-label={ui.zenMode}
       title={`${ui.zenMode}: ${ui.zenModeTip}`}
-      className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-border bg-surface-card text-text-muted shadow-xs transition-[color,border-color,transform] duration-150 hover:border-border-hover hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none active:scale-90"
+      className={cn(
+        "grid shrink-0 place-items-center rounded-lg text-text-muted transition-[color,background-color,border-color,transform] duration-150 hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none active:scale-90",
+        size === "md" ? "h-10 w-10 border border-border bg-surface-card shadow-xs hover:border-border-hover" : "h-8 w-8 hover:bg-surface-section touch:h-10 touch:w-10",
+      )}
     >
-      <Maximize2 size={17} aria-hidden="true" />
+      <Maximize2 size={size === "md" ? 17 : 15} aria-hidden="true" />
     </button>
   );
 }
@@ -86,6 +90,11 @@ export function ZenBar({ slug, ui }: { slug: string; name?: string; ui: Ui }) {
         show ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0",
       )}
     >
+      {ui.helpTip && (
+        <button type="button" className={btn} onClick={openHelp} aria-label={ui.helpTip} title={`${ui.helpTip} (?)`} aria-haspopup="dialog">
+          <Help size={16} aria-hidden="true" />
+        </button>
+      )}
       {"requestFullscreen" in document.documentElement && (
         <button
           type="button"

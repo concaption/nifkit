@@ -208,7 +208,7 @@ export default function RectEditor({
                   onPointerMove={move}
                   onPointerUp={end}
                   onPointerCancel={end}
-                  className={cn("absolute h-3 w-3 rounded-sm border border-black/40 bg-white touch:h-5 touch:w-5", hd.cls)}
+                  className={cn("absolute h-3 w-3 rounded-sm border border-black/40 bg-white before:absolute before:-inset-2 before:content-[''] touch:h-5 touch:w-5 touch:before:-inset-3", hd.cls)}
                   style={{ cursor: hd.cur }}
                 />
               ))}

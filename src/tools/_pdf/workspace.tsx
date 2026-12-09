@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, Copy, FilePlus, RotateCcw, RotateCw, Trash2, Und
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
-import { fmt } from "../kit";
+import { fmt, HeaderActions, HeaderButton, useShortcuts } from "../kit";
 import { canvasBlob, loadPdfLib, nextFrame, normRot, openPdfjs, renderPageWidth, type PdfjsDoc } from "./core";
 import { PageGrid, move, useSelection } from "./pages";
 
@@ -177,8 +177,22 @@ export function WorkspaceView({ ws, t, showSource }: { ws: Workspace; t: Record<
     return () => window.removeEventListener("keydown", on);
   }, [ws]);
   const srcIndex = (id: string | null) => ws.sources.findIndex((s) => s.id === id);
+  useShortcuts(t.undo ? [{ keys: ["Mod", "Z"], label: t.undo }] : []);
   return (
     <div className="space-y-3">
+      {pages.length > 0 && (
+        <HeaderActions>
+          <HeaderButton label={t.undo ?? "Undo"} disabled={!ws.canUndo} onClick={ws.undo}>
+            <Undo2 aria-hidden="true" />
+          </HeaderButton>
+          <HeaderButton label={t.rotateLeft} onClick={() => ws.rotate(-90)}>
+            <RotateCcw aria-hidden="true" />
+          </HeaderButton>
+          <HeaderButton label={t.rotateRight} onClick={() => ws.rotate(90)}>
+            <RotateCw aria-hidden="true" />
+          </HeaderButton>
+        </HeaderActions>
+      )}
       <div className="panel flex flex-wrap items-center gap-2">
         <Button size="sm" variant="secondary" onClick={() => (n === pages.length ? sel.clear() : sel.all(ws.keys))}>
           {n === pages.length && n > 0 ? t.selectNone : t.selectAll}

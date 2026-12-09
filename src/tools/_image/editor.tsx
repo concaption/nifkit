@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Download, Redo, RotateCcw, Undo } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { currentTool, track } from "@/lib/analytics";
-import { CanvasToolbar, Check, ChipGrid, ErrorText, FileDrop, formatBytes, HexField, InspectorSection, ToolbarButton, ToolbarDivider, useRecordFiles, ValueSlider, type Common, type UndoCtl } from "../kit";
+import { CanvasToolbar, Check, HeaderActions, HeaderButton, ChipGrid, ErrorText, FileDrop, formatBytes, HexField, InspectorSection, ToolbarButton, ToolbarDivider, useRecordFiles, ValueSlider, type Common, type UndoCtl } from "../kit";
 import type { Param, Values } from "./effects";
 import { IMAGE_ACCEPT, samples, type Loaded, type T } from "./ui";
 import { fitSize, openImage, readPixels } from "./img";
@@ -202,6 +202,17 @@ export function EditToolbar({ c, u, onReset, label, children }: { c: Common; u: 
       <ToolbarButton label={c.reset ?? "Reset"} onClick={onReset}>
         <RotateCcw />
       </ToolbarButton>
+      <HeaderActions>
+        <HeaderButton label={c.undo ?? "Undo"} disabled={!u.canUndo} onClick={u.undo}>
+          <Undo />
+        </HeaderButton>
+        <HeaderButton label={c.redo ?? "Redo"} disabled={!u.canRedo} onClick={u.redo}>
+          <Redo />
+        </HeaderButton>
+        <HeaderButton label={c.reset ?? "Reset"} onClick={onReset}>
+          <RotateCcw />
+        </HeaderButton>
+      </HeaderActions>
     </CanvasToolbar>
   );
 }

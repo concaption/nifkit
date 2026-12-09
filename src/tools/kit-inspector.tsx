@@ -8,6 +8,7 @@ import { ChevronDown, Lock, Unlock } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { cssColorToHex, EyedropperIcon, normalizeHex } from "./kit-layout";
 import { modKey } from "./kit-undo";
+import { useShortcuts } from "@/lib/tool-chrome";
 
 /* ------------------------------------------------------------ helpers */
 
@@ -356,6 +357,8 @@ export function ToolbarButton({
 }) {
   const [mod, setMod] = useState("Ctrl");
   useEffect(() => setMod(modKey()), []);
+  // Listed in the page's help dialog ("?"); "Mod" shows as Ctrl or ⌘ there.
+  useShortcuts(shortcut ? [{ keys: shortcut.split("+").map((k) => (k === "mod" ? "Mod" : k)), label }] : []);
   const keys = shortcut?.replace(/mod/g, mod);
   const aria = shortcut?.replace(/mod/g, mod === "Ctrl" ? "Control" : "Meta");
   return (

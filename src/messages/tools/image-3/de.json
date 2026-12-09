@@ -30,7 +30,13 @@
       "pWebsiteHint": "Unter 200 KB als WebP, lädt auf jeder Seite schnell.",
       "pEmail": "E-Mail",
       "pEmailHint": "Unter 1 MB als JPG, so lassen sich mehrere Bilder leicht an eine Nachricht anhängen."
-    }
+    },
+    "howto": [
+      "Zieh ein oder mehrere Fotos hierher, füge eines ein oder wähle Dateien aus. Es wird nichts hochgeladen.",
+      "Wähle ein gängiges Limit wie Unterschrift oder Passfoto, oder gib die Zielgröße in KB oder MB ein.",
+      "Wähle das Format. Aktiviere bei Bedarf „Abmessungen verkleinern“ für sehr kleine Limits.",
+      "Vergleiche vorher und nachher und klicke dann auf Herunterladen oder Alle herunterladen."
+    ]
   },
   "heic-to-jpg": {
     "name": "HEIC-zu-JPG-Konverter",
@@ -54,7 +60,13 @@
       "pShareHint": "JPG mit 85 %, bis zu 2048 px, lässt sich überall öffnen und bleibt klein.",
       "pWeb": "Website",
       "pWebHint": "WebP mit 80 %, bis zu 1600 px, für Blogs und Onlineshops."
-    }
+    },
+    "howto": [
+      "Zieh deine HEIC- oder HEIF-Fotos vom iPhone hierher. Es wird nichts hochgeladen.",
+      "Wähle eine Vorlage oder JPG, PNG bzw. WebP, die Qualität und die längste Seite.",
+      "Klicke auf Konvertieren.",
+      "Lade jedes Foto einzeln herunter oder klicke auf Alle herunterladen (ZIP)."
+    ]
   },
   "photo-enhancer": {
     "name": "Fotoverbesserer",
@@ -80,7 +92,13 @@
       "saveFull": "In voller Größe speichern",
       "previewNote": "Die Vorschau nutzt eine kleinere Kopie, damit die Regler sofort reagieren. Beim Speichern werden dieselben Einstellungen auf das Foto in voller Größe angewendet.",
       "bigNote": "Fotos über 16 Megapixel werden mit 16 Megapixeln gespeichert, damit der Browserspeicher ausreicht."
-    }
+    },
+    "howto": [
+      "Zieh ein Foto hierher, füge eines ein oder wähle eine Datei aus. Es wird nichts hochgeladen.",
+      "Klicke auf Automatisch verbessern, um Licht und Farben mit einem Klick zu korrigieren.",
+      "Passe Belichtung, Kontrast, Schatten, Wärme und Schärfe fein an und vergleiche vorher und nachher.",
+      "Klicke auf In voller Größe speichern."
+    ]
   },
   "image-upscaler": {
     "name": "KI-Bildvergrößerer",
@@ -119,7 +137,13 @@
       "pJpegHint": "KI 4x, die auch Komprimierungsblöcke bereinigt.",
       "pQuick": "Schnell 2x",
       "pQuickHint": "Schnelle 2x-Vergrößerung mit Schärfung, in Sekunden fertig."
-    }
+    },
+    "howto": [
+      "Zieh ein Foto hierher, füge eines ein oder wähle eine Datei aus. Es wird nichts hochgeladen.",
+      "Wähle KI für das schärfste Ergebnis oder Schnell für eine rasche Vergrößerung.",
+      "Wähle 2× oder 4× und das Modell für echte Fotos oder komprimierte JPGs. Das KI-Modell wird einmal heruntergeladen und läuft dann auf deinem Gerät.",
+      "Klicke auf Hochskalieren, vergleiche mit dem Original und lade das Bild herunter."
+    ]
   },
   "passport-photo-maker": {
     "name": "Passfoto-Ersteller",
@@ -170,7 +194,13 @@
       "sheetHint": "Bis zu {n} Kopien passen darauf. Drucke mit 100% (tatsächliche Größe), nicht „An Seite anpassen“.",
       "sheetInfo": "{n} Kopien auf {paper}",
       "disclaimer": "Die Größen folgen den veröffentlichten Fotovorgaben des jeweiligen Landes, doch Regeln ändern sich und manche Behörden sind bei Beleuchtung, Gesichtsausdruck und Brillen streng. Prüfe vor dem Einreichen die aktuellen Anforderungen."
-    }
+    },
+    "howto": [
+      "Zieh ein Foto mit einfarbigem Hintergrund hierher oder wähle eines aus. Es wird nichts hochgeladen.",
+      "Wähle dein Dokument, zum Beispiel US-Reisepass oder EU / Schengen.",
+      "Zoome, verschiebe und richte das Foto aus, bis der Kopf in die Hilfslinien passt.",
+      "Klicke auf Foto speichern oder auf Druckbogen speichern und drucke ihn mit 100 % (Originalgröße)."
+    ]
   },
   "polaroid-frame": {
     "name": "Polaroid-Rahmen-Ersteller",
@@ -202,7 +232,13 @@
       "format": "Format",
       "pngTransparent": "PNG (transparent)",
       "background": "Hintergrund"
-    }
+    },
+    "howto": [
+      "Zieh ein oder mehrere Fotos hierher oder wähle Dateien aus. Es wird nichts hochgeladen.",
+      "Wähle den Rahmenstil und gib eine Bildunterschrift für alle Fotos oder für jedes einzeln ein.",
+      "Stelle Neigung, Rahmenfarbe und Schriftart der Bildunterschrift ein.",
+      "Klicke auf Herunterladen."
+    ]
   },
   "photo-collage": {
     "name": "Fotocollage-Ersteller",
@@ -240,6 +276,12 @@
       "unused": "{n} nicht angezeigt; wähle ein Layout mit mehr Feldern.",
       "format": "Format",
       "create": "Collage erstellen"
-    }
+    },
+    "howto": [
+      "Zieh zwei oder mehr Fotos hierher oder wähle Dateien aus. Es wird nichts hochgeladen.",
+      "Wähle ein Layout und ein Format, zum Beispiel Quadrat oder Story 9:16.",
+      "Stelle Abstand, Eckenradius und Hintergrund ein. Zieh innerhalb einer Zelle, um ein Foto zu verschieben, oder zieh es auf eine andere Zelle, um die Fotos zu tauschen.",
+      "Lade die Collage herunter."
+    ]
   }
 }

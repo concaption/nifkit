@@ -1585,7 +1585,15 @@
     "startDz_space": "Deep space",
     "startDzP_space": "Stars drifting across a dark sky",
     "startDz_bento": "Bento",
-    "startDzP_bento": "Everything at once in a tidy grid"
+    "startDzP_bento": "Everything at once in a tidy grid",
+    "toolShortcuts": "Keyboard shortcuts",
+    "kbSearch": "Search tools",
+    "kbHelp": "Show help and shortcuts",
+    "kbZenExit": "Leave zen mode",
+    "showTips": "Show hidden tips again",
+    "hideTip": "Hide this tip",
+    "backToTop": "Back to top",
+    "howtoSteps": "{n} steps"
   },
   "common": {
     "input": "Input",
@@ -1780,7 +1788,8 @@
     "omErrOther": "The model could not run: {msg}",
     "omAbout": "{name}, open-source ({licence} licence), from Hugging Face.",
     "omEngineShort": "Free, runs in this browser, no key",
-    "continueWith": "Continue with"
+    "continueWith": "Continue with",
+    "hideTip": "Hide this tip"
   },
   "categories": {
     "pdf": {

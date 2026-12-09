@@ -18,7 +18,13 @@
       "reset": "Đặt lại",
       "sample": "Thử ảnh mẫu",
       "compare": "Giữ để so sánh"
-    }
+    },
+    "howto": [
+      "Kéo thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Kéo thanh trượt sắc độ để xoay toàn bộ màu, hoặc bật Colorize để dùng một sắc độ duy nhất.",
+      "Chỉnh độ bão hòa và độ sáng.",
+      "Chọn định dạng rồi nhấn Tải xuống hoặc Sao chép ảnh."
+    ]
   },
   "solarize-image": {
     "name": "Hiệu ứng Solarize cho ảnh",
@@ -41,7 +47,13 @@
       "blue": "Xanh dương",
       "sample": "Thử ảnh mẫu",
       "compare": "Giữ để so sánh"
-    }
+    },
+    "howto": [
+      "Kéo thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn đảo ngược vùng sáng hay vùng tối.",
+      "Chỉnh ngưỡng, cường độ và chọn kênh màu cần thay đổi.",
+      "Chọn định dạng rồi nhấn Tải xuống hoặc Sao chép ảnh."
+    ]
   },
   "image-color-blindness": {
     "name": "Kiểm tra mù màu cho ảnh chụp màn hình",
@@ -61,7 +73,13 @@
       "achromatopsia": "Mù màu toàn phần (Achromatopsia)",
       "achromatopsiaDesc": "Hoàn toàn không phân biệt được màu",
       "sample": "Thử ảnh mẫu"
-    }
+    },
+    "howto": [
+      "Kéo thả ảnh chụp màn hình, biểu đồ hoặc bản thiết kế vào đây. Không có gì được tải lên.",
+      "Xem ảnh đặt cạnh các bản mô phỏng protanopia, deuteranopia, tritanopia và achromatopsia.",
+      "Chỉnh mức độ để xem các dạng nhẹ hơn.",
+      "Nhấn Tải chế độ xem này để chia sẻ một bản mô phỏng."
+    ]
   },
   "image-viewer": {
     "name": "Trình xem ảnh",
@@ -85,7 +103,13 @@
       "keyFit": "vừa khung",
       "keyFlip": "lật",
       "sample": "Thử các ảnh mẫu"
-    }
+    },
+    "howto": [
+      "Kéo thả một hoặc nhiều ảnh vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Chuyển ảnh bằng phím mũi tên hoặc nút trước và sau.",
+      "Thu phóng, kéo để di chuyển, xoay và lật. Nhấp đúp để phóng to hoặc vừa khung.",
+      "Nhấn Toàn màn hình để xem kỹ hơn."
+    ]
   },
   "image-transform": {
     "name": "Xoay, lật, cắt và đóng khung",
@@ -108,7 +132,13 @@
       "frame": "Khung",
       "frameColor": "Màu khung",
       "transparentFrame": "Khung trong suốt"
-    }
+    },
+    "howto": [
+      "Kéo thả một hoặc nhiều ảnh vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Xoay hoặc lật, và cắt theo tỷ lệ khung hình nếu cần.",
+      "Thêm khung màu bất kỳ hoặc khung trong suốt.",
+      "Tải từng ảnh hoặc nhấn Tải tất cả."
+    ]
   },
   "image-flip": {
     "name": "Lật ảnh",
@@ -127,7 +157,13 @@
       "both": "Cả hai",
       "sample": "Thử ảnh mẫu",
       "compare": "Giữ để so sánh"
-    }
+    },
+    "howto": [
+      "Kéo thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn Ngang, Dọc hoặc Cả hai.",
+      "Nhấn So sánh để đối chiếu kết quả với ảnh gốc.",
+      "Chọn định dạng rồi nhấn Tải xuống hoặc Sao chép ảnh."
+    ]
   },
   "batch-rotate": {
     "name": "Xoay ảnh hàng loạt",
@@ -143,7 +179,13 @@
       "flipV": "Lật dọc",
       "fillCorners": "Tô các góc",
       "background": "Màu góc"
-    }
+    },
+    "howto": [
+      "Kéo thả một hoặc nhiều ảnh vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Xoay từng bước 90 độ hoặc nhập góc bất kỳ ở mục Tùy chỉnh.",
+      "Lật ngang hoặc dọc, và tô màu các góc trống khi xoay góc lẻ.",
+      "Tải từng ảnh hoặc nhấn Tải tất cả."
+    ]
   },
   "batch-crop": {
     "name": "Cắt ảnh hàng loạt theo tỷ lệ",
@@ -163,7 +205,13 @@
       "customRatio": "Tỷ lệ (R:C)",
       "badRatio": "Nhập tỷ lệ dạng như 7:5.",
       "gravityHint": "Phần giữ lại quyết định vùng nào được giữ: Đầu giữ bên trái hoặc phía trên, Cuối giữ bên phải hoặc phía dưới."
-    }
+    },
+    "howto": [
+      "Kéo thả một hoặc nhiều ảnh vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn tỷ lệ khung hình như 1:1, 4:5 hay 16:9, hoặc tự nhập.",
+      "Chọn phần giữ lại (đầu, giữa hoặc cuối) và chiều rộng ảnh xuất ra.",
+      "Tải từng ảnh hoặc nhấn Tải tất cả."
+    ]
   },
   "image-border": {
     "name": "Thêm viền và khung ảnh",
@@ -191,7 +239,13 @@
       "background": "Nền",
       "backgroundColor": "Màu nền",
       "sample": "Thử ảnh mẫu"
-    }
+    },
+    "howto": [
+      "Kéo thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn mẫu có sẵn như Đường mảnh, Polaroid hoặc Khung tranh triển lãm.",
+      "Chỉnh màu viền, lớp đệm, độ bo góc, đổ bóng và màu nền.",
+      "Chọn định dạng rồi nhấn Tải xuống hoặc Sao chép ảnh."
+    ]
   },
   "rounded-corners": {
     "name": "Bo tròn góc ảnh",
@@ -215,7 +269,13 @@
       "background": "Màu góc",
       "sample": "Thử ảnh mẫu",
       "compare": "Giữ để so sánh"
-    }
+    },
+    "howto": [
+      "Kéo thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Đặt bán kính bo góc theo pixel hoặc phần trăm.",
+      "Bo tất cả hoặc chỉ một số góc, hoặc tô màu cho các góc.",
+      "Nhấn Tải PNG để giữ góc trong suốt, hoặc Sao chép ảnh."
+    ]
   },
   "circle-crop": {
     "name": "Cắt ảnh hình tròn",
@@ -238,7 +298,13 @@
       "center": "Căn giữa lại",
       "dragHint": "Kéo trên khung xem trước để di chuyển ảnh trong hình tròn.",
       "sample": "Thử ảnh mẫu"
-    }
+    },
+    "howto": [
+      "Kéo thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Kéo ảnh và chỉnh thu phóng để khuôn mặt nằm trong vòng tròn.",
+      "Chọn kích thước, thêm vòng viền hoặc màu nền phía sau nếu muốn.",
+      "Nhấn Tải PNG để có hình tròn nền trong suốt, hoặc Sao chép ảnh."
+    ]
   },
   "screenshot-stitch-vertical": {
     "name": "Ghép ảnh chụp màn hình theo chiều dọc",
@@ -263,7 +329,13 @@
       "preview": "Xem trước",
       "tooBig": "Ảnh ghép quá lớn so với canvas của trình duyệt (tối đa 16,384 px mỗi cạnh). Hãy bớt ảnh hoặc thu theo ảnh nhỏ nhất.",
       "sample": "Thử các ảnh mẫu"
-    }
+    },
+    "howto": [
+      "Kéo thả hai hoặc nhiều ảnh chụp màn hình hay ảnh vào đây. Không có gì được tải lên.",
+      "Dùng mũi tên lên và xuống để sắp xếp thứ tự từ trên xuống dưới.",
+      "Chọn cách khớp chiều rộng, khoảng cách, căn lề và màu nền.",
+      "Nhấn Tải xuống để lưu thành một ảnh dài."
+    ]
   },
   "screenshot-stitch-horizontal": {
     "name": "Ghép ảnh cạnh nhau",
@@ -288,7 +360,13 @@
       "preview": "Xem trước",
       "tooBig": "Ảnh ghép quá lớn so với canvas của trình duyệt (tối đa 16,384 px mỗi cạnh). Hãy bớt ảnh hoặc thu theo ảnh nhỏ nhất.",
       "sample": "Thử các ảnh mẫu"
-    }
+    },
+    "howto": [
+      "Kéo thả hai hoặc nhiều ảnh vào đây. Không có gì được tải lên.",
+      "Dùng mũi tên lên và xuống để sắp xếp thứ tự từ trái sang phải.",
+      "Chọn cách khớp chiều cao, khoảng cách, căn lề và màu nền.",
+      "Nhấn Tải xuống để lưu thành một ảnh ngang rộng."
+    ]
   },
   "browser-mockup": {
     "name": "Mockup trình duyệt",
@@ -312,7 +390,13 @@
       "showUrl": "Hiện thanh địa chỉ",
       "colorDots": "Nút màu",
       "sample": "Thử ảnh mẫu"
-    }
+    },
+    "howto": [
+      "Kéo thả ảnh chụp màn hình vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Nhập địa chỉ và chọn giao diện sáng hoặc tối.",
+      "Chỉnh phông nền, khoảng đệm và đổ bóng.",
+      "Chọn định dạng rồi nhấn Tải xuống hoặc Sao chép ảnh."
+    ]
   },
   "macos-window-frame": {
     "name": "Khung cửa sổ macOS",
@@ -335,7 +419,13 @@
       "windowTitle": "Tiêu đề cửa sổ",
       "titleBar": "Thanh tiêu đề",
       "sample": "Thử ảnh mẫu"
-    }
+    },
+    "howto": [
+      "Kéo thả ảnh chụp màn hình vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Nhập tiêu đề cửa sổ và chọn giao diện sáng hoặc tối.",
+      "Chỉnh phông nền, khoảng đệm và đổ bóng.",
+      "Chọn định dạng rồi nhấn Tải xuống hoặc Sao chép ảnh."
+    ]
   },
   "windows-window-frame": {
     "name": "Khung cửa sổ Windows",
@@ -358,7 +448,13 @@
       "windowTitle": "Tiêu đề cửa sổ",
       "untitled": "Không có tiêu đề",
       "sample": "Thử ảnh mẫu"
-    }
+    },
+    "howto": [
+      "Kéo thả ảnh chụp màn hình vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Nhập tiêu đề cửa sổ và chọn giao diện sáng hoặc tối.",
+      "Chỉnh phông nền, khoảng đệm và đổ bóng.",
+      "Chọn định dạng rồi nhấn Tải xuống hoặc Sao chép ảnh."
+    ]
   },
   "phone-mockup": {
     "name": "Mockup điện thoại",
@@ -387,7 +483,13 @@
       "sideButtons": "Nút cạnh bên",
       "phoneHint": "Khung bọc ảnh chụp theo đúng kích thước của ảnh, nên hãy dùng ảnh có dáng điện thoại (dọc) để trông chân thực.",
       "sample": "Thử ảnh mẫu"
-    }
+    },
+    "howto": [
+      "Kéo thả ảnh chụp màn hình điện thoại vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn màu viền máy và kiểu khoét camera.",
+      "Chỉnh phông nền, khoảng đệm và đổ bóng.",
+      "Chọn định dạng rồi nhấn Tải xuống hoặc Sao chép ảnh."
+    ]
   },
   "laptop-mockup": {
     "name": "Mockup laptop",
@@ -413,7 +515,13 @@
       "screenColor": "Màu màn hình",
       "laptopHint": "Màn hình có tỷ lệ 16:10. Lấp đầy màn hình sẽ cắt phần dưới; Hiện toàn bộ sẽ thêm dải trống.",
       "sample": "Thử ảnh mẫu"
-    }
+    },
+    "howto": [
+      "Kéo thả ảnh chụp màn hình vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn màu vỏ máy và để ảnh phủ kín màn hình hay hiển thị toàn bộ.",
+      "Chỉnh phông nền, khoảng đệm và đổ bóng.",
+      "Chọn định dạng rồi nhấn Tải xuống hoặc Sao chép ảnh."
+    ]
   },
   "jpg-to-png": {
     "name": "JPG sang PNG",
@@ -425,7 +533,13 @@
       "original": "Gốc",
       "noEncode": "Trình duyệt không lưu được định dạng này. Hãy chọn PNG hoặc JPG, hoặc dùng Chrome hay Firefox để lưu WebP.",
       "note": "Thả tệp JPG vào (ảnh nào cũng được). PNG không mất dữ liệu nên tệp thường lớn hơn."
-    }
+    },
+    "howto": [
+      "Kéo thả một hoặc nhiều ảnh JPG vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Mỗi ảnh được chuyển sang PNG ngay khi bạn thêm vào.",
+      "Mở Tùy chọn khác để đặt chất lượng hoặc chiều rộng tối đa.",
+      "Tải từng ảnh hoặc nhấn Tải tất cả."
+    ]
   },
   "png-to-jpg": {
     "name": "PNG sang JPG",
@@ -437,7 +551,13 @@
       "original": "Gốc",
       "noEncode": "Trình duyệt không lưu được định dạng này. Hãy chọn PNG hoặc JPG, hoặc dùng Chrome hay Firefox để lưu WebP.",
       "note": "Vùng trong suốt được tô bằng màu nền, vì JPG không hỗ trợ trong suốt."
-    }
+    },
+    "howto": [
+      "Kéo thả một hoặc nhiều ảnh PNG vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Mỗi ảnh được chuyển sang JPG ngay khi bạn thêm vào.",
+      "Mở Tùy chọn khác để đặt chất lượng, màu cho vùng trong suốt hoặc chiều rộng tối đa.",
+      "Tải từng ảnh hoặc nhấn Tải tất cả."
+    ]
   },
   "jpg-to-webp": {
     "name": "JPG sang WebP",
@@ -449,7 +569,13 @@
       "original": "Gốc",
       "noEncode": "Trình duyệt không lưu được định dạng này. Hãy chọn PNG hoặc JPG, hoặc dùng Chrome hay Firefox để lưu WebP.",
       "note": "Ở cùng mức chất lượng, WebP thường nhỏ hơn JPG 25-35%."
-    }
+    },
+    "howto": [
+      "Kéo thả một hoặc nhiều ảnh JPG vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Mỗi ảnh được chuyển sang WebP ngay khi bạn thêm vào.",
+      "Mở Tùy chọn khác để đặt chất lượng hoặc chiều rộng tối đa.",
+      "Tải từng ảnh hoặc nhấn Tải tất cả."
+    ]
   },
   "png-to-webp": {
     "name": "PNG sang WebP",
@@ -461,7 +587,13 @@
       "original": "Gốc",
       "noEncode": "Trình duyệt không lưu được định dạng này. Hãy chọn PNG hoặc JPG, hoặc dùng Chrome hay Firefox để lưu WebP.",
       "note": "WebP giữ độ trong suốt và thường nhỏ hơn PNG nhiều."
-    }
+    },
+    "howto": [
+      "Kéo thả một hoặc nhiều ảnh PNG vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Mỗi ảnh được chuyển sang WebP ngay khi bạn thêm vào.",
+      "Mở Tùy chọn khác để đặt chất lượng hoặc chiều rộng tối đa.",
+      "Tải từng ảnh hoặc nhấn Tải tất cả."
+    ]
   },
   "webp-to-jpg": {
     "name": "WebP sang JPG",
@@ -473,7 +605,13 @@
       "original": "Gốc",
       "noEncode": "Trình duyệt không lưu được định dạng này. Hãy chọn PNG hoặc JPG, hoặc dùng Chrome hay Firefox để lưu WebP.",
       "note": "Vùng trong suốt được tô bằng màu nền."
-    }
+    },
+    "howto": [
+      "Kéo thả một hoặc nhiều ảnh WebP vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Mỗi ảnh được chuyển sang JPG ngay khi bạn thêm vào.",
+      "Mở Tùy chọn khác để đặt chất lượng, màu cho vùng trong suốt hoặc chiều rộng tối đa.",
+      "Tải từng ảnh hoặc nhấn Tải tất cả."
+    ]
   },
   "webp-to-png": {
     "name": "WebP sang PNG",
@@ -485,7 +623,13 @@
       "original": "Gốc",
       "noEncode": "Trình duyệt không lưu được định dạng này. Hãy chọn PNG hoặc JPG, hoặc dùng Chrome hay Firefox để lưu WebP.",
       "note": "Tệp WebP động được lưu thành khung hình đầu tiên."
-    }
+    },
+    "howto": [
+      "Kéo thả một hoặc nhiều ảnh WebP vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Mỗi ảnh được chuyển sang PNG ngay khi bạn thêm vào.",
+      "Mở Tùy chọn khác để đặt chất lượng hoặc chiều rộng tối đa.",
+      "Tải từng ảnh hoặc nhấn Tải tất cả."
+    ]
   },
   "avif-to-jpg": {
     "name": "AVIF sang JPG",
@@ -497,7 +641,13 @@
       "original": "Gốc",
       "noEncode": "Trình duyệt không lưu được định dạng này. Hãy chọn PNG hoặc JPG, hoặc dùng Chrome hay Firefox để lưu WebP.",
       "note": "Cần trình duyệt đời mới để giải mã AVIF (Chrome, Edge, Firefox, Safari 16.4 trở lên)."
-    }
+    },
+    "howto": [
+      "Kéo thả một hoặc nhiều ảnh AVIF vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Mỗi ảnh được chuyển sang JPG ngay khi bạn thêm vào.",
+      "Mở Tùy chọn khác để đặt chất lượng, màu cho vùng trong suốt hoặc chiều rộng tối đa.",
+      "Tải từng ảnh hoặc nhấn Tải tất cả."
+    ]
   },
   "avif-to-png": {
     "name": "AVIF sang PNG",
@@ -509,7 +659,13 @@
       "original": "Gốc",
       "noEncode": "Trình duyệt không lưu được định dạng này. Hãy chọn PNG hoặc JPG, hoặc dùng Chrome hay Firefox để lưu WebP.",
       "note": "Cần trình duyệt đời mới để giải mã AVIF (Chrome, Edge, Firefox, Safari 16.4 trở lên)."
-    }
+    },
+    "howto": [
+      "Kéo thả một hoặc nhiều ảnh AVIF vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Mỗi ảnh được chuyển sang PNG ngay khi bạn thêm vào.",
+      "Mở Tùy chọn khác để đặt chất lượng hoặc chiều rộng tối đa.",
+      "Tải từng ảnh hoặc nhấn Tải tất cả."
+    ]
   },
   "bmp-to-png": {
     "name": "BMP sang PNG",
@@ -521,7 +677,13 @@
       "original": "Gốc",
       "noEncode": "Trình duyệt không lưu được định dạng này. Hãy chọn PNG hoặc JPG, hoặc dùng Chrome hay Firefox để lưu WebP.",
       "note": "PNG không mất dữ liệu nên không hao hụt gì, và tệp thường nhỏ hơn BMP rất nhiều."
-    }
+    },
+    "howto": [
+      "Kéo thả một hoặc nhiều ảnh BMP vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Mỗi ảnh được chuyển sang PNG ngay khi bạn thêm vào.",
+      "Mở Tùy chọn khác để đặt chất lượng hoặc chiều rộng tối đa.",
+      "Tải từng ảnh hoặc nhấn Tải tất cả."
+    ]
   },
   "gif-to-png": {
     "name": "GIF sang PNG",
@@ -533,7 +695,13 @@
       "original": "Gốc",
       "noEncode": "Trình duyệt không lưu được định dạng này. Hãy chọn PNG hoặc JPG, hoặc dùng Chrome hay Firefox để lưu WebP.",
       "note": "GIF động được lưu thành khung hình đầu tiên. Để lấy mọi khung hình, hãy dùng công cụ Tách khung hình GIF."
-    }
+    },
+    "howto": [
+      "Kéo thả một hoặc nhiều ảnh GIF vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Mỗi ảnh được chuyển sang PNG ngay khi bạn thêm vào.",
+      "Mở Tùy chọn khác để đặt chất lượng hoặc chiều rộng tối đa.",
+      "Tải từng ảnh hoặc nhấn Tải tất cả."
+    ]
   },
   "gif-maker": {
     "name": "Tạo ảnh GIF",
@@ -585,7 +753,13 @@
       "backgroundColor": "Màu nền",
       "downloadIco": "Tải .ico",
       "sample": "Dùng thử ảnh mẫu"
-    }
+    },
+    "howto": [
+      "Kéo thả tệp PNG, JPG hoặc SVG vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn các kích thước đưa vào tệp .ico, ví dụ 16, 32 và 48 px.",
+      "Chọn hiện toàn bộ hoặc phủ kín hình vuông, thêm lề, bo góc hoặc nền.",
+      "Nhấn Tải .ico."
+    ]
   },
   "remove-background": {
     "name": "Xóa nền đơn sắc",
@@ -658,7 +832,13 @@
       "cutHint": "Chế độ Cắt chỉ xóa các điểm ảnh gần trắng và giữ nguyên mọi màu khác.",
       "sample": "Dùng thử ảnh mẫu",
       "compare": "Giữ để so sánh"
-    }
+    },
+    "howto": [
+      "Kéo thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn Mịn cho tranh nét và logo, hoặc Cắt màu gần trắng cho ảnh chụp.",
+      "Chỉnh độ sáng của màu được coi là trắng và độ mềm của viền. Thay bằng màu khác nếu muốn.",
+      "Nhấn Tải PNG để giữ nền trong suốt, hoặc Sao chép ảnh."
+    ]
   },
   "green-screen-remover": {
     "name": "Xóa phông xanh",
@@ -684,7 +864,13 @@
       "pickHint": "Nhấp vào phông trong ảnh để lấy đúng màu của nó.",
       "sample": "Dùng thử ảnh mẫu",
       "compare": "Giữ để so sánh"
-    }
+    },
+    "howto": [
+      "Kéo thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Chọn xanh lá hoặc xanh dương, hoặc chạm vào nền để lấy màu.",
+      "Chỉnh dung sai, độ mềm viền và khử ám màu. Thay bằng màu khác nếu muốn.",
+      "Nhấn Tải PNG để giữ nền trong suốt, hoặc Sao chép ảnh."
+    ]
   },
   "meme-generator": {
     "name": "Tạo meme",
@@ -745,7 +931,13 @@
       "textColor": "Màu chữ",
       "overlay": "Đè lên ảnh",
       "sampleText": "Viết chú thích của bạn tại đây"
-    }
+    },
+    "howto": [
+      "Kéo thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Nhập chú thích.",
+      "Đặt chú thích phía trên, phía dưới hoặc đè lên ảnh, rồi chọn phông chữ, cỡ chữ và màu.",
+      "Chọn định dạng rồi nhấn Tải xuống hoặc Sao chép ảnh."
+    ]
   },
   "add-text-to-image": {
     "name": "Chèn chữ vào ảnh",
@@ -777,7 +969,13 @@
       "posY": "Vị trí dọc",
       "dragHint": "Nhấp hoặc kéo trên bản xem trước để di chuyển chữ đang chọn.",
       "sampleText": "Chữ của bạn"
-    }
+    },
+    "howto": [
+      "Kéo thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Nhập nội dung, rồi nhấn Thêm chữ để thêm lớp.",
+      "Chỉnh phông chữ, màu, viền chữ, cỡ chữ và góc xoay. Kéo chữ trên ảnh để đặt vị trí.",
+      "Chọn định dạng rồi nhấn Tải xuống hoặc Sao chép ảnh."
+    ]
   },
   "image-to-ascii": {
     "name": "Chuyển ảnh thành ASCII Art",
@@ -802,7 +1000,13 @@
       "preview": "Xem trước ASCII art",
       "text": "Văn bản",
       "sample": "Dùng thử ảnh mẫu"
-    }
+    },
+    "howto": [
+      "Kéo thả ảnh vào đây, dán ảnh hoặc chọn tệp. Không có gì được tải lên.",
+      "Đặt chiều rộng theo số ký tự và chọn bộ ký tự như Chuẩn, Khối hoặc Chấm Braille.",
+      "Chỉnh độ tương phản, độ sáng, và bật màu hoặc đảo ngược.",
+      "Sao chép văn bản, hoặc tải xuống dạng văn bản, HTML hay PNG."
+    ]
   },
   "pdf-images": {
     "name": "Trích xuất ảnh từ PDF",
@@ -819,7 +1023,13 @@
       "limit": "Ảnh được mã hóa lại từ điểm ảnh đã giải mã nên dữ liệu tệp khác với bản gốc. Mặt nạ ảnh và đồ họa vector không được trích xuất.",
       "encrypted": "PDF này được bảo vệ bằng mật khẩu. Hãy mở khóa trước.",
       "badPdf": "Không thể đọc tệp này dưới dạng PDF."
-    }
+    },
+    "howto": [
+      "Kéo thả tệp PDF vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Đợi trong khi từng trang được quét để tìm ảnh nhúng.",
+      "Bỏ qua ảnh nhỏ như biểu tượng nếu muốn.",
+      "Chạm vào ảnh để tải xuống, hoặc nhấn Tải tất cả."
+    ]
   },
   "gif-frames": {
     "name": "Tách khung hình GIF",
@@ -835,7 +1045,13 @@
       "noEncode": "Trình duyệt của bạn không lưu được định dạng này. Hãy chọn PNG hoặc JPG, hoặc dùng Chrome hay Firefox cho WebP.",
       "manyFrames": "Đang hiển thị 600 khung hình đầu tiên. Tải tất cả sẽ bao gồm mọi khung hình.",
       "sample": "Dùng thử GIF mẫu"
-    }
+    },
+    "howto": [
+      "Kéo thả ảnh GIF động vào đây hoặc chọn tệp. Không có gì được tải lên.",
+      "Xem số khung hình, kích thước và thời lượng.",
+      "Giữ tất cả khung hình hoặc chỉ mỗi khung thứ N.",
+      "Chạm vào khung hình để tải xuống, hoặc nhấn Tải tất cả."
+    ]
   },
   "webcam-photo": {
     "name": "Chụp ảnh bằng webcam",
@@ -856,6 +1072,12 @@
       "noCamera": "Không tìm thấy camera, hoặc trình duyệt này không dùng được camera ở đây.",
       "denied": "Quyền truy cập camera đã bị chặn. Hãy cho phép trong phần cài đặt trang web của trình duyệt rồi thử lại.",
       "noEncode": "Trình duyệt của bạn không lưu được định dạng này. Hãy chọn PNG hoặc JPG, hoặc dùng Chrome hay Firefox cho WebP."
-    }
+    },
+    "howto": [
+      "Nhấn Bật camera và cho phép truy cập. Không có gì được tải lên.",
+      "Chọn camera, độ phân giải, hẹn giờ và số ảnh mỗi lần chụp.",
+      "Nhấn Chụp ảnh.",
+      "Tải những ảnh bạn thích, rồi nhấn Tắt camera."
+    ]
   }
 }

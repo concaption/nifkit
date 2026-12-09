@@ -111,7 +111,7 @@ export default function ImageCrop({ t, c }: ToolProps) {
           </Stage>
           <p className="text-xs text-text-tertiary">{t.hint}</p>
           <Controls>
-            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
+            <div className="flex flex-1 basis-auto items-center">
               <span className="text-lg font-semibold text-text-primary tabular-nums" dir="ltr" aria-live="polite">
                 {outW && outW > 0 ? `${outW}×${Math.max(1, Math.round((outW / r.w) * r.h))}` : `${r.w}×${r.h}`}
               </span>
@@ -120,7 +120,7 @@ export default function ImageCrop({ t, c }: ToolProps) {
               <Refresh size={15} aria-hidden="true" />
               {t.reset}
             </Button>
-            <Button variant="primary" className="gap-1.5" isLoading={busy} onClick={save}>
+            <Button variant="primary" className="w-full gap-1.5 sm:w-auto" isLoading={busy} onClick={save}>
               <Download size={16} aria-hidden="true" />
               {t.cropDownload}
             </Button>

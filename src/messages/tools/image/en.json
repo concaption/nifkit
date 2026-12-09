@@ -55,7 +55,13 @@
       "pTransparentHint": "PNG: lossless, keeps transparent backgrounds.",
       "pSmallest": "Smallest file",
       "pSmallestHint": "AVIF at 60%: the smallest files, for newer browsers."
-    }
+    },
+    "howto": [
+      "Drop one or many images here, paste one or choose files. Nothing is uploaded.",
+      "Pick a preset, or choose WebP, JPG, PNG or AVIF in Convert to.",
+      "Set the quality. Every image converts again as you change it.",
+      "Download each image, or press Download ZIP to save them all."
+    ]
   },
   "image-resizer": {
     "name": "Image Resizer",
@@ -83,7 +89,13 @@
       "pYoutubeHint": "Fits inside 1280 x 720. Use a 16:9 image for an exact fit.",
       "pHalf": "Half size",
       "pHalfHint": "50% of the original width and height."
-    }
+    },
+    "howto": [
+      "Drop one or many images here, paste one or choose files. Nothing is uploaded.",
+      "Pick a preset, or resize by pixels or by percent.",
+      "Type a width or a height. Keep Keep aspect ratio on so nothing gets stretched.",
+      "Download each image, or press Download ZIP to save them all."
+    ]
   },
   "image-rotate-flip": {
     "name": "Rotate & Flip Image",
@@ -97,7 +109,13 @@
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file.",
       "unsupported": "This browser cannot save that format. Choose another one.",
       "rotate": "Rotate"
-    }
+    },
+    "howto": [
+      "Drop one or many images here, paste one or choose files. Nothing is uploaded.",
+      "Rotate in 90 degree steps.",
+      "Flip horizontal or Flip vertical if needed.",
+      "Download each image, or press Download ZIP to save them all."
+    ]
   },
   "image-to-base64": {
     "name": "Image to Base64",
@@ -107,7 +125,13 @@
       "dataUri": "Data URI",
       "css": "CSS background",
       "pasteHint": "or click to choose, or paste with Ctrl+V"
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Choose the output: a data URI, plain Base64, an HTML <img> tag, CSS or Markdown.",
+      "See how much bigger the encoded text is than the file.",
+      "Copy the code and paste it where you need it."
+    ]
   },
   "photo-editor": {
     "name": "Photo Editor",
@@ -176,7 +200,13 @@
       "grain": "Grain",
       "maxSide": "Max size (long side)",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Use Adjust for light and color, or Filters for a ready-made look.",
+      "Use Crop & rotate to crop, rotate or straighten the photo. Undo works at any time.",
+      "Pick the format and press Download."
+    ]
   },
   "screenshot-studio": {
     "name": "Screenshot Studio",
@@ -215,7 +245,13 @@
       "downloadPng": "Download PNG",
       "copyFailed": "Your browser blocked copying images. Use Download instead.",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a screenshot here, paste one or choose a file. Nothing is uploaded.",
+      "Pick a background gradient and a window frame.",
+      "Set the padding, corner radius, shadow and canvas ratio.",
+      "Press Copy image or Download PNG."
+    ]
   },
   "pdf-to-images": {
     "name": "PDF to Images",
@@ -240,7 +276,13 @@
       "wrongPassword": "That password did not open the PDF.",
       "capped": "Some pages were rendered smaller to fit your browser's canvas limit.",
       "downloadZip": "Download ZIP"
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Choose the image format, the resolution and which pages to convert.",
+      "Press Convert.",
+      "Tap a page to download it, or press Download ZIP for all of them."
+    ]
   },
   "remove-metadata": {
     "name": "Remove Image Metadata",
@@ -260,7 +302,13 @@
       "removed": "Removed {what} ({size})",
       "nothing": "No metadata found",
       "reencoded": "{format} has no lossless path: re-saved as {to}, all metadata dropped"
-    }
+    },
+    "howto": [
+      "Drop one or many photos here, or add a whole folder. Nothing is uploaded.",
+      "Choose whether to keep the color profile and rotation.",
+      "Press Process to strip EXIF, GPS location and comments without re-compressing.",
+      "Download each photo, or press Download ZIP."
+    ]
   },
   "image-crop": {
     "name": "Image Cropper",
@@ -305,7 +353,13 @@
       "pYoutubeHint": "16:9, saved at 1280 x 720.",
       "pProfile": "Profile photo",
       "pProfileHint": "Square, saved at 400 x 400 for avatars."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Pick a preset or an aspect ratio, such as 1:1 or 16:9.",
+      "Drag the box or its handles over the part you want to keep. Use More options for exact numbers.",
+      "Press Crop and download."
+    ]
   },
   "image-metadata": {
     "name": "Image Metadata Viewer",
@@ -334,7 +388,13 @@
       "value": "Value",
       "noTags": "No EXIF tags found in this file.",
       "removeIt": "Remove it"
-    }
+    },
+    "howto": [
+      "Drop a photo here or choose one. Nothing is uploaded.",
+      "See the camera, lens, settings, date and size at the top.",
+      "If the photo has a GPS location, press Open in OpenStreetMap to see where it was taken.",
+      "Filter the full list of EXIF tags. Press Remove it to strip them with Remove Metadata."
+    ]
   },
   "image-optimizer": {
     "name": "Image Optimizer",
@@ -356,7 +416,13 @@
       "alt": "Alt text",
       "html": "HTML",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Set the quality and the widths you need. Turn on AVIF or a JPG fallback if you want them.",
+      "Press Optimize to make every size.",
+      "Press Download ZIP and copy the HTML, with your alt text, into your page."
+    ]
   },
   "batch-resize": {
     "name": "Batch Image Resizer",
@@ -390,7 +456,13 @@
       "keepFormat": "Same as original",
       "noUpscale": "Don't enlarge small images",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop many images here or add a whole folder. Nothing is uploaded.",
+      "Choose how to resize: fit inside a box, exact size, width, height, long side or percent.",
+      "Set the format and file names if needed, then press Process.",
+      "Press Download ZIP to save every resized image."
+    ]
   },
   "batch-convert": {
     "name": "Batch Image Converter",
@@ -408,7 +480,13 @@
       "quality": "Quality",
       "background": "Background for transparency",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop many images here or add a whole folder. Nothing is uploaded.",
+      "Choose the format in Convert to and set the quality.",
+      "Press Process.",
+      "Press Download ZIP to save the converted images."
+    ]
   },
   "batch-compress": {
     "name": "Batch Image Compressor",
@@ -434,7 +512,13 @@
       "keepSmaller": "Keep original if smaller",
       "keptOriginal": "Original kept (already smaller)",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop many images here or add a whole folder. Nothing is uploaded.",
+      "Compress by quality, or by a target size per image.",
+      "Press Process and check how much each image saved.",
+      "Press Download ZIP to save the compressed images."
+    ]
   },
   "image-redact": {
     "name": "Blur & Redact Image",
@@ -461,7 +545,13 @@
       "blurWarning": "Light blur can sometimes be reversed on text. For names and numbers, a solid box is safest.",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file.",
       "addBox": "Add a box"
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Drag on the image to cover each face, name or number, or press Add a box.",
+      "Choose to cover with a solid box, pixelation or blur, and the shape.",
+      "Pick the format and press Download. The hidden parts cannot be recovered."
+    ]
   },
   "image-pixelate": {
     "name": "Pixelate Part of an Image",
@@ -488,7 +578,13 @@
       "blurWarning": "Light blur can sometimes be reversed on text. For names and numbers, a solid box is safest.",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file.",
       "addBox": "Add a box"
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Drag on the image over each face or license plate, or press Add a box.",
+      "Choose pixelate, blur or a solid box, and the block size or strength.",
+      "Pick the format and press Download."
+    ]
   },
   "image-split": {
     "name": "Image Splitter",
@@ -516,7 +612,13 @@
       "split": "Split",
       "downloadZip": "Download ZIP",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Pick a preset, such as Instagram grid (3×3), or set the rows and columns.",
+      "Press Split.",
+      "Tap a tile to download it, or press Download ZIP for all of them."
+    ]
   },
   "image-combine": {
     "name": "Image Combiner",
@@ -547,7 +649,13 @@
       "transparent": "Transparent background",
       "preview": "Preview",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop two or more images here. Nothing is uploaded.",
+      "Choose side by side, stacked or a grid.",
+      "Set the sizing, gap, padding and background color.",
+      "Pick the format and press Download."
+    ]
   },
   "image-dimensions": {
     "name": "Image Dimensions",
@@ -564,7 +672,13 @@
       "orientation": "Orientation",
       "print": "Print size",
       "file": "File"
-    }
+    },
+    "howto": [
+      "Drop one or many images here or choose files. Nothing is uploaded.",
+      "See the width, height, aspect ratio and megapixels.",
+      "Change the DPI to see the print size.",
+      "Press Copy to copy the table for a spreadsheet."
+    ]
   },
   "image-compare": {
     "name": "Image Compare",
@@ -587,7 +701,13 @@
       "identical": "Identical",
       "sizes": "A / B size",
       "samplePair": "Try with two sample images"
-    }
+    },
+    "howto": [
+      "Drop the before image as Image A and the after image as Image B. Nothing is uploaded.",
+      "Choose slider, side by side, overlay or difference.",
+      "In difference mode, see how many pixels changed. Amplify makes small changes visible.",
+      "Drag the slider or the opacity to look closer."
+    ]
   },
   "image-watermark": {
     "name": "Image Watermark",
@@ -640,7 +760,13 @@
       "pProofHint": "Faint text tiled across the whole image so it cannot be cropped out.",
       "pStamp": "Diagonal stamp",
       "pStampHint": "One large slanted mark across the middle, like DRAFT or SAMPLE."
-    }
+    },
+    "howto": [
+      "Drop one or many images here or add a folder. Nothing is uploaded.",
+      "Type your watermark text or press Add logo.",
+      "Set the size, opacity, rotation and position, or repeat it across the image.",
+      "Press Process, then download the images or the ZIP."
+    ]
   },
   "image-filters": {
     "name": "Photo Filters",
@@ -669,7 +795,13 @@
       "p_teal": "Teal & orange",
       "p_silver": "Silver",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Tap a look, such as Noir, Vintage, Matte or Golden hour.",
+      "Set the intensity, and drag the divider to compare with the original.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "image-effects": {
     "name": "Image Effects",
@@ -760,7 +892,13 @@
       "palette_mono": "Grayscale",
       "palette_color": "Color (8 colors)",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Pick an effect, such as duotone, halftone, sketch or posterize.",
+      "Tap a look or adjust its sliders. Drag the divider to compare.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "grayscale-image": {
     "name": "Grayscale Image",
@@ -784,7 +922,13 @@
       "method_green": "Green channel",
       "method_blue": "Blue channel",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Tap a look to start from, or choose a conversion method and the strength.",
+      "Drag the divider on the preview to compare the original with the result.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "sepia-filter": {
     "name": "Sepia Filter",
@@ -801,7 +945,13 @@
       "scaled": "This image is larger than your browser can draw, so it is saved at {size}.",
       "amount": "Strength",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Tap a look to start from, or set how strong the sepia tone is.",
+      "Drag the divider on the preview to compare the original with the result.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "invert-image": {
     "name": "Invert Image Colors",
@@ -818,7 +968,13 @@
       "scaled": "This image is larger than your browser can draw, so it is saved at {size}.",
       "amount": "Strength",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Tap a look to start from, or set how strong the inversion is.",
+      "Drag the divider on the preview to compare the original with the result.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "duotone-generator": {
     "name": "Duotone Effect",
@@ -838,7 +994,13 @@
       "contrast": "Contrast",
       "amount": "Amount",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Tap a look to start from, or pick the shadows and highlights colors.",
+      "Drag the divider on the preview to compare the original with the result.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "posterize-image": {
     "name": "Posterize Image",
@@ -856,7 +1018,13 @@
       "levels": "Levels per channel",
       "mono": "Black and white",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Tap a look to start from, or set the number of color levels.",
+      "Drag the divider on the preview to compare the original with the result.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "threshold-image": {
     "name": "Black & White Threshold",
@@ -876,7 +1044,13 @@
       "light": "Light color",
       "invert": "Invert",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Tap a look to start from, or move the threshold and pick the two colors.",
+      "Drag the divider on the preview to compare the original with the result.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "emboss-image": {
     "name": "Emboss Effect",
@@ -898,7 +1072,13 @@
       "direction_t": "Top",
       "direction_l": "Left",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Tap a look to start from, or set the strength and the light direction.",
+      "Drag the divider on the preview to compare the original with the result.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "edge-detection": {
     "name": "Edge Detection",
@@ -918,7 +1098,13 @@
       "invert": "Dark lines on white",
       "color": "Keep colors",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Tap a look to start from, or set the strength and choose dark lines on white or light lines on black.",
+      "Drag the divider on the preview to compare the original with the result.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "photo-to-sketch": {
     "name": "Photo to Pencil Sketch",
@@ -937,7 +1123,13 @@
       "darkness": "Darkness",
       "color": "Colored pencil",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Tap a look to start from, or set the stroke size and darkness, or turn on colored pencil.",
+      "Drag the divider on the preview to compare the original with the result.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "halftone-generator": {
     "name": "Halftone Generator",
@@ -964,7 +1156,13 @@
       "mode_mono": "One ink",
       "mode_color": "Image colors",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Tap a look to start from, or set the dot size, angle and shape, in one ink or full color.",
+      "Drag the divider on the preview to compare the original with the result.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "pixel-art-maker": {
     "name": "Pixel Art Maker",
@@ -983,7 +1181,13 @@
       "levels": "Color levels (0 = all)",
       "grid": "Show pixel grid",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Tap a look to start from, or set the pixel size and the number of colors.",
+      "Drag the divider on the preview to compare the original with the result.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "colorize-image": {
     "name": "Colorize Image",
@@ -1004,7 +1208,13 @@
       "mode_tint": "Tint",
       "mode_wash": "Color wash",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Tap a look to start from, or pick the color and how strong the tint is.",
+      "Drag the divider on the preview to compare the original with the result.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "vignette-effect": {
     "name": "Vignette Effect",
@@ -1024,7 +1234,13 @@
       "softness": "Softness",
       "color": "Edge color",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Tap a look to start from, or set the darkness, size, softness and color of the edges.",
+      "Drag the divider on the preview to compare the original with the result.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "film-grain": {
     "name": "Film Grain",
@@ -1043,7 +1259,13 @@
       "size": "Grain size",
       "mono": "Monochrome grain",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Tap a look to start from, or set the grain amount and size, in black and white or color.",
+      "Drag the divider on the preview to compare the original with the result.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "blur-image": {
     "name": "Blur Image",
@@ -1060,7 +1282,13 @@
       "scaled": "This image is larger than your browser can draw, so it is saved at {size}.",
       "radius": "Blur radius",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Tap a look to start from, or set the blur radius.",
+      "Drag the divider on the preview to compare the original with the result.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "sharpen-image": {
     "name": "Sharpen Image",
@@ -1079,7 +1307,13 @@
       "radius": "Radius",
       "threshold": "Threshold",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Tap a look to start from, or set the amount and the radius.",
+      "Drag the divider on the preview to compare the original with the result.",
+      "Pick the format and press Download, or Copy image."
+    ]
   },
   "gamma-correction": {
     "name": "Gamma Correction",
@@ -1101,6 +1335,12 @@
       "channel_green": "Green",
       "channel_blue": "Blue",
       "badImage": "This file could not be opened as an image. Try a JPG, PNG or WebP file."
-    }
+    },
+    "howto": [
+      "Drop a photo here, paste one or choose a file. Nothing is uploaded.",
+      "Tap a look to start from, or set the gamma, for all colors or one channel.",
+      "Drag the divider on the preview to compare the original with the result.",
+      "Pick the format and press Download, or Copy image."
+    ]
   }
 }
