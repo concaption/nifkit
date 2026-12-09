@@ -34,7 +34,8 @@
       "selectNone": "取消全选",
       "selectedCount": "已选择 {n} / {total}",
       "unlock": "解锁",
-      "wrongPassword": "密码不正确。"
+      "wrongPassword": "密码不正确。",
+      "undo": "撤销"
     }
   },
   "pdf-editor": {
@@ -461,8 +462,17 @@
       "selectNone": "取消全选",
       "selectedCount": "已选择 {n} / {total}",
       "unlock": "解锁",
-      "wrongPassword": "密码不正确。"
-    }
+      "wrongPassword": "密码不正确。",
+      "undo": "撤销",
+      "addPdf": "添加 PDF",
+      "addLocked": "无法添加。如果该文件设有密码，请先解锁。"
+    },
+    "howto": [
+      "将 PDF 拖放到此处，或点击选择文件。文件不会被上传。",
+      "拖动页面可调整顺序，也可使用每页上的箭头。支持旋转、复制、删除页面或添加空白页。",
+      "点击“添加 PDF”可从其他文件导入页面。操作失误了？按“撤销”或 Ctrl+Z。",
+      "点击“保存整理后的 PDF”，或仅保存你选中的页面。"
+    ]
   },
   "rotate-pdf": {
     "name": "旋转PDF",
@@ -570,8 +580,17 @@
       "selectedCount": "已选择 {n} / {total}",
       "unlock": "解锁",
       "wrongPassword": "密码不正确。",
-      "pickHint": "点击要保留在新 PDF 中的页面。"
-    }
+      "pickHint": "点击要保留在新 PDF 中的页面。",
+      "pickedOrder": "保持我选择的顺序",
+      "filesReady": "{n} 个文件已就绪",
+      "downloadZip": "全部下载（ZIP）"
+    },
+    "howto": [
+      "将 PDF 拖放到这里，或点击选择文件。文件不会被上传。",
+      "点击需要的页面，或输入页码，例如 1-3, 7。",
+      "可选择生成一个 PDF，或每页生成一个 PDF。生成一个 PDF 时，可以保持你选择页面的顺序。",
+      "点击“提取”后下载新文件，或将所有文件打包为一个 ZIP 下载。"
+    ]
   },
   "pdf-reorder": {
     "name": "PDF页面排序",

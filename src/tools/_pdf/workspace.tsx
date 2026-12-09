@@ -2,7 +2,7 @@
 // A page workspace: pages from one or more PDFs (and images), shown as a grid you can select,
 // reorder, rotate, duplicate, delete and pad with blank pages, then export as a new PDF.
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Copy, FilePlus, RotateCcw, RotateCw, Trash2 } from "@/components/icons";
+import { ArrowLeft, ArrowRight, Copy, FilePlus, RotateCcw, RotateCw, Trash2, Undo2 } from "@/components/icons";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
@@ -23,6 +23,24 @@ export function useWorkspace() {
   const sel = useSelection();
   const docs = useRef(new Map<string, PdfjsDoc>());
   const urls = useRef<string[]>([]);
+  // Undo: every change to the page list is a step (up to 50). Clearing the workspace clears the history.
+  const past = useRef<WPage[][]>([]);
+  const prev = useRef<WPage[]>([]);
+  const undoing = useRef(false);
+  const [canUndo, setCanUndo] = useState(false);
+  useEffect(() => {
+    if (!pages.length) past.current = [];
+    else if (undoing.current) undoing.current = false;
+    else if (prev.current.length && prev.current !== pages) past.current = [...past.current.slice(-49), prev.current];
+    prev.current = pages;
+    setCanUndo(past.current.length > 0);
+  }, [pages]);
+  const undo = () => {
+    const p = past.current.pop();
+    if (!p) return;
+    undoing.current = true;
+    setPages(p);
+  };
 
   useEffect(
     () => () => {
@@ -137,7 +155,7 @@ export function useWorkspace() {
     return out.save({ useObjectStreams: true });
   };
 
-  return { sources, pages, setPages, thumbs, sel, keys, addPdf, rotate, remove, duplicate, insertBlank, reorder, moveSelected, reverse, reset, build };
+  return { sources, pages, setPages, thumbs, sel, keys, undo, canUndo, addPdf, rotate, remove, duplicate, insertBlank, reorder, moveSelected, reverse, reset, build };
 }
 
 export type Workspace = ReturnType<typeof useWorkspace>;
@@ -146,6 +164,18 @@ export type Workspace = ReturnType<typeof useWorkspace>;
 export function WorkspaceView({ ws, t, showSource }: { ws: Workspace; t: Record<string, string>; showSource?: boolean }) {
   const { pages, sel } = ws;
   const n = sel.sel.size;
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (el?.closest("input, textarea, select, [contenteditable=true]")) return;
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && ws.canUndo) {
+        e.preventDefault();
+        ws.undo();
+      }
+    };
+    window.addEventListener("keydown", on);
+    return () => window.removeEventListener("keydown", on);
+  }, [ws]);
   const srcIndex = (id: string | null) => ws.sources.findIndex((s) => s.id === id);
   return (
     <div className="space-y-3">
@@ -155,6 +185,9 @@ export function WorkspaceView({ ws, t, showSource }: { ws: Workspace; t: Record<
         </Button>
         <span className="text-sm text-text-secondary tabular-nums">{fmt(t.selectedCount, { n, total: pages.length })}</span>
         <span className="mx-1 hidden h-6 w-px bg-border sm:block" />
+        <IconButton label={t.undo ?? "Undo"} variant="secondary" size="sm" disabled={!ws.canUndo} onClick={ws.undo}>
+          <Undo2 aria-hidden="true" />
+        </IconButton>
         <IconButton label={t.rotateLeft} variant="secondary" size="sm" onClick={() => ws.rotate(-90)}>
           <RotateCcw aria-hidden="true" />
         </IconButton>
