@@ -330,7 +330,6 @@
   },
   "split-pdf": {
     "name": "PDF teilen",
-    "desc": "Ein PDF nach Seitenbereichen, in Blöcke zu N Seiten oder in Einzelseiten teilen und als ZIP herunterladen.",
     "t": {
       "badPdf": "Dieses PDF konnte nicht geöffnet werden. Es ist möglicherweise beschädigt oder keine PDF-Datei.",
       "badRange": "Prüfe die Seitenzahlen. Verwende Angaben wie 1-3, 5, 8-.",
@@ -350,8 +349,30 @@
       "unlock": "Entsperren",
       "willCreate": "Es werden {n} PDF-Dateien erstellt:",
       "wrongPassword": "Das Passwort ist falsch.",
-      "fileN": "Datei {n}"
-    }
+      "fileN": "Datei {n}",
+      "byClick": "Per Klick teilen",
+      "bySize": "Nach Größe",
+      "byChapters": "Nach Kapiteln",
+      "maxSize": "Maximale Größe pro Datei",
+      "sizeHint": "Diese PDF ist {size} groß. Jeder Teil bleibt unter dem Limit, sofern es bei einer einzelnen Seite möglich ist.",
+      "measuring": "Teilgrößen werden berechnet...",
+      "chaptersFound": "Teilt an den {n} Lesezeichen der obersten Ebene in dieser PDF.",
+      "clickHint": "Klicke auf die Schere zwischen zwei Seiten, um dort zu teilen.",
+      "cutAll": "Jede Seite teilen",
+      "cutNone": "Teilungen entfernen",
+      "addCut": "Zwischen Seite {a} und {b} teilen",
+      "removeCut": "Teilung zwischen Seite {a} und {b} entfernen",
+      "splitN": "In {n} PDFs teilen",
+      "done": "{n} PDFs fertig",
+      "downloadZip": "Alle herunterladen (ZIP)"
+    },
+    "desc": "Teile eine PDF-Datei per Klick zwischen den Seiten, nach Seitenbereichen, alle N Seiten, nach Dateigröße oder Kapiteln und lade jeden Teil einzeln oder alle als ZIP herunter.",
+    "howto": [
+      "Ziehe eine PDF-Datei hierher oder wähle eine aus. Es wird nichts hochgeladen.",
+      "Klicke auf die Schere zwischen den Seiten oder teile nach Bereichen, alle N Seiten, einer maximalen Dateigröße oder nach den Kapiteln der PDF.",
+      "Prüfe die Teile in der Vorschau und klicke dann auf Teilen.",
+      "Lade jeden Teil einzeln herunter oder alle zusammen als ZIP."
+    ]
   },
   "pdf-compress": {
     "name": "PDF komprimieren",

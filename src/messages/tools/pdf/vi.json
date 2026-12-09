@@ -330,7 +330,6 @@
   },
   "split-pdf": {
     "name": "Tách PDF",
-    "desc": "Tách PDF theo khoảng trang, thành từng nhóm N trang hoặc từng trang riêng, rồi tải về dưới dạng ZIP.",
     "t": {
       "badPdf": "Không mở được PDF này. Tệp có thể bị hỏng hoặc không phải PDF.",
       "badRange": "Kiểm tra số trang. Nhập dạng như 1-3, 5, 8-.",
@@ -350,8 +349,30 @@
       "unlock": "Mở khóa",
       "willCreate": "Sẽ tạo {n} tệp PDF:",
       "wrongPassword": "Mật khẩu không đúng.",
-      "fileN": "Tệp {n}"
-    }
+      "fileN": "Tệp {n}",
+      "byClick": "Nhấp để tách",
+      "bySize": "Theo dung lượng",
+      "byChapters": "Theo chương",
+      "maxSize": "Dung lượng tối đa mỗi tệp",
+      "sizeHint": "PDF này có dung lượng {size}. Mỗi phần sẽ nằm trong giới hạn nếu một trang đơn lẻ cho phép.",
+      "measuring": "Đang đo dung lượng các phần...",
+      "chaptersFound": "Tách tại {n} dấu trang cấp cao nhất trong PDF này.",
+      "clickHint": "Nhấp vào biểu tượng cây kéo giữa hai trang để tách tại đó.",
+      "cutAll": "Tách từng trang",
+      "cutNone": "Xóa các điểm tách",
+      "addCut": "Tách giữa trang {a} và {b}",
+      "removeCut": "Bỏ điểm tách giữa trang {a} và {b}",
+      "splitN": "Tách thành {n} PDF",
+      "done": "{n} PDF đã sẵn sàng",
+      "downloadZip": "Tải tất cả (ZIP)"
+    },
+    "desc": "Tách PDF bằng cách nhấp giữa các trang, theo phạm vi trang, mỗi N trang, theo dung lượng tệp hoặc theo chương, rồi tải từng phần hoặc tất cả dưới dạng ZIP.",
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Nhấp vào biểu tượng cây kéo giữa các trang, hoặc tách theo phạm vi, mỗi N trang, dung lượng tệp tối đa hoặc các chương của PDF.",
+      "Kiểm tra các phần trong bản xem trước, rồi nhấn Tách.",
+      "Tải từng phần riêng lẻ, hoặc tải tất cả trong một tệp ZIP."
+    ]
   },
   "pdf-compress": {
     "name": "Nén PDF",

@@ -330,7 +330,6 @@
   },
   "split-pdf": {
     "name": "Dividir PDF",
-    "desc": "Divide un PDF por rangos de páginas, en bloques de N páginas o en páginas sueltas, y descárgalos en un ZIP.",
     "t": {
       "badPdf": "No se pudo abrir este PDF. Puede estar dañado o no ser un PDF.",
       "badRange": "Revisa los números de página. Usa números como 1-3, 5, 8-.",
@@ -350,8 +349,30 @@
       "unlock": "Desbloquear",
       "willCreate": "Se crearán {n} archivos PDF:",
       "wrongPassword": "Esa contraseña no es correcta.",
-      "fileN": "Archivo {n}"
-    }
+      "fileN": "Archivo {n}",
+      "byClick": "Clic para dividir",
+      "bySize": "Por tamaño",
+      "byChapters": "Por capítulos",
+      "maxSize": "Tamaño máximo por archivo",
+      "sizeHint": "Este PDF pesa {size}. Cada parte queda por debajo del límite siempre que una sola página lo permita.",
+      "measuring": "Calculando el tamaño de las partes...",
+      "chaptersFound": "Se divide en los {n} marcadores de nivel superior de este PDF.",
+      "clickHint": "Haz clic en las tijeras entre dos páginas para dividir ahí.",
+      "cutAll": "Dividir cada página",
+      "cutNone": "Quitar divisiones",
+      "addCut": "Dividir entre la página {a} y la {b}",
+      "removeCut": "Quitar división entre la página {a} y la {b}",
+      "splitN": "Dividir en {n} PDF",
+      "done": "{n} PDF listos",
+      "downloadZip": "Descargar todo (ZIP)"
+    },
+    "desc": "Divide un PDF haciendo clic entre páginas, por rangos de páginas, cada N páginas, por tamaño de archivo o por capítulos, y descarga cada parte o todas en un ZIP.",
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Haz clic en las tijeras entre páginas, o divide por rangos, cada N páginas, un tamaño máximo de archivo o los capítulos del PDF.",
+      "Revisa las partes en la vista previa y pulsa Dividir.",
+      "Descarga cada parte por separado, o todas juntas en un ZIP."
+    ]
   },
   "pdf-compress": {
     "name": "Comprimir PDF",

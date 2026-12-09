@@ -330,7 +330,6 @@
   },
   "split-pdf": {
     "name": "Diviser PDF",
-    "desc": "Divisez un PDF par plages de pages, en lots de N pages ou en pages individuelles, et téléchargez-les dans un ZIP.",
     "t": {
       "badPdf": "Impossible d'ouvrir ce PDF. Il est peut-être endommagé ou ce n'est pas un PDF.",
       "badRange": "Vérifiez les numéros de page. Utilisez des numéros comme 1-3, 5, 8-.",
@@ -350,8 +349,30 @@
       "unlock": "Déverrouiller",
       "willCreate": "Ceci crée {n} fichiers PDF :",
       "wrongPassword": "Ce mot de passe est incorrect.",
-      "fileN": "Fichier {n}"
-    }
+      "fileN": "Fichier {n}",
+      "byClick": "Cliquer pour diviser",
+      "bySize": "Par taille",
+      "byChapters": "Par chapitres",
+      "maxSize": "Taille max. par fichier",
+      "sizeHint": "Ce PDF fait {size}. Chaque partie reste sous la limite lorsqu'une seule page le permet.",
+      "measuring": "Mesure de la taille des parties...",
+      "chaptersFound": "Division selon les {n} signets de premier niveau de ce PDF.",
+      "clickHint": "Cliquez sur les ciseaux entre deux pages pour diviser à cet endroit.",
+      "cutAll": "Diviser chaque page",
+      "cutNone": "Effacer les divisions",
+      "addCut": "Diviser entre la page {a} et la page {b}",
+      "removeCut": "Supprimer la division entre la page {a} et la page {b}",
+      "splitN": "Diviser en {n} PDF",
+      "done": "{n} PDF prêts",
+      "downloadZip": "Tout télécharger (ZIP)"
+    },
+    "desc": "Divisez un PDF en cliquant entre les pages, par plages de pages, toutes les N pages, par taille de fichier ou par chapitres, puis téléchargez chaque partie ou tout en ZIP.",
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est envoyé.",
+      "Cliquez sur les ciseaux entre les pages, ou divisez par plages, toutes les N pages, par taille maximale de fichier ou par chapitres du PDF.",
+      "Vérifiez les parties dans l'aperçu, puis cliquez sur Diviser.",
+      "Téléchargez chaque partie séparément, ou toutes dans un seul ZIP."
+    ]
   },
   "pdf-compress": {
     "name": "Compresser PDF",

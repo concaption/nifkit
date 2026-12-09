@@ -330,7 +330,13 @@
   },
   "split-pdf": {
     "name": "Split PDF",
-    "desc": "Split a PDF by page ranges, into chunks of N pages, or into single pages, and download them as a ZIP.",
+    "desc": "Split a PDF by clicking between pages, by page ranges, every N pages, file size or chapters, and download each part or all as a ZIP.",
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Click the scissors between pages, or split by ranges, every N pages, a maximum file size or the PDF's chapters.",
+      "Check the parts in the preview, then press Split.",
+      "Download each part on its own, or all of them as one ZIP."
+    ],
     "t": {
       "badPdf": "Could not open this PDF. It may be damaged or not a PDF.",
       "badRange": "Check the page numbers. Use numbers like 1-3, 5, 8-.",
@@ -350,7 +356,22 @@
       "unlock": "Unlock",
       "willCreate": "This creates {n} PDF files:",
       "wrongPassword": "That password is not correct.",
-      "fileN": "File {n}"
+      "fileN": "File {n}",
+      "byClick": "Click to split",
+      "bySize": "By size",
+      "byChapters": "By chapters",
+      "maxSize": "Max size per file",
+      "sizeHint": "This PDF is {size}. Each part stays under the limit when a single page allows it.",
+      "measuring": "Measuring part sizes...",
+      "chaptersFound": "Splits at the {n} top-level bookmarks in this PDF.",
+      "clickHint": "Click the scissors between two pages to split there.",
+      "cutAll": "Split every page",
+      "cutNone": "Clear splits",
+      "addCut": "Split between page {a} and {b}",
+      "removeCut": "Remove split between page {a} and {b}",
+      "splitN": "Split into {n} PDFs",
+      "done": "{n} PDFs ready",
+      "downloadZip": "Download all (ZIP)"
     }
   },
   "pdf-compress": {

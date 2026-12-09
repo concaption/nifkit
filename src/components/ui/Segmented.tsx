@@ -98,8 +98,8 @@ export function Segmented<T extends string>({
               size === 'field'
                 ? 'h-9 flex-1 justify-center whitespace-nowrap rounded-lg px-3 text-sm touch:h-[38px] touch:px-3.5'
                 : size === 'md'
-                  ? 'h-[26px] rounded-md px-2.5 text-[13px] touch:h-9 touch:px-3.5 touch:text-sm'
-                  : 'h-6 rounded-md px-2 text-xs touch:h-8 touch:px-3',
+                  ? 'h-[26px] whitespace-nowrap rounded-md px-2.5 text-[13px] touch:h-9 touch:px-3.5 touch:text-sm'
+                  : 'h-6 whitespace-nowrap rounded-md px-2 text-xs touch:h-8 touch:px-3',
               active ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary',
               // Before the first measurement there is no thumb; paint the
               // selected option itself so the control never renders blank.

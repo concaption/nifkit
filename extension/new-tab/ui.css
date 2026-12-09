@@ -1,0 +1,28 @@
+/* Shared look for the popup and the settings page. Brand tokens mirror nifkit.com (globals.css). */
+:root{--bg:#fff;--bg2:#fafafa;--fg:#0a0a0a;--mut:#6b6b6b;--line:rgba(0,0,0,.1);--hov:rgba(0,0,0,.05);--brand:#ea580c;--brand-strong:#c2410c;--brand-ink:#9a3412;--brand-soft:#fde4d3;color-scheme:light}
+:root[data-theme="dark"]{--bg:#121212;--bg2:#0b0b0b;--fg:#f4f4f4;--mut:#9a9a9a;--line:rgba(255,255,255,.12);--hov:rgba(255,255,255,.07);--brand-ink:#fdba8c;--brand-soft:rgba(234,88,12,.18);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--bg2:#0b0b0b;--fg:#f4f4f4;--mut:#9a9a9a;--line:rgba(255,255,255,.12);--hov:rgba(255,255,255,.07);--brand-ink:#fdba8c;--brand-soft:rgba(234,88,12,.18);color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--brand-ink)}
+.mark .ink{fill:var(--fg)} .mark .brand{fill:var(--brand)}
+kbd{font:inherit;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 4px;background:var(--bg)}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:13px}
+.btn:hover{background:var(--hov)}
+.btn.primary{background:var(--brand);border-color:var(--brand-strong);color:#fff}
+.btn.primary:hover{background:var(--brand-strong)}
+.row{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;cursor:pointer}
+.row:hover,.row.sel{background:var(--hov)}
+.row .t{flex:1;min-width:0}
+.row .n{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .d{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .tag{font-size:10.5px;font-weight:600;color:var(--brand-ink);background:var(--brand-soft);padding:2px 6px;border-radius:6px;flex:none}
+.row .fav{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;opacity:0;flex:none;border:0;background:none;cursor:pointer}
+.row:hover .fav,.row .fav.on,.row.sel .fav{opacity:1}
+.row .fav svg{width:15px;height:15px;fill:none;stroke:var(--mut);stroke-width:1.8}
+.row .fav.on svg{fill:var(--brand);stroke:var(--brand)}
+.row .fav:hover{background:var(--line)}
+.ico{width:30px;height:30px;border-radius:9px;background:var(--brand-soft);color:var(--brand-ink);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none;text-transform:uppercase}
+.sec{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding:10px 8px 4px;display:flex;justify-content:space-between;align-items:center}
+.sec em{font-style:normal;text-transform:none;letter-spacing:0;color:var(--brand-ink);background:var(--brand-soft);padding:1px 7px;border-radius:6px}

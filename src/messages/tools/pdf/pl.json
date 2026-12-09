@@ -330,7 +330,6 @@
   },
   "split-pdf": {
     "name": "Podziel PDF",
-    "desc": "Podziel PDF według zakresów stron, na części po N stron lub na pojedyncze strony i pobierz je jako ZIP.",
     "t": {
       "badPdf": "Nie udało się otworzyć tego PDF. Może być uszkodzony lub nie jest plikiem PDF.",
       "badRange": "Sprawdź numery stron. Użyj zapisu typu 1-3, 5, 8-.",
@@ -350,8 +349,30 @@
       "unlock": "Odblokuj",
       "willCreate": "Liczba plików PDF do utworzenia: {n}",
       "wrongPassword": "To hasło jest nieprawidłowe.",
-      "fileN": "Plik {n}"
-    }
+      "fileN": "Plik {n}",
+      "byClick": "Podziel kliknięciem",
+      "bySize": "Według rozmiaru",
+      "byChapters": "Według rozdziałów",
+      "maxSize": "Maksymalny rozmiar pliku",
+      "sizeHint": "Ten PDF ma {size}. Każda część mieści się w limicie, o ile pozwala na to pojedyncza strona.",
+      "measuring": "Mierzenie rozmiarów części...",
+      "chaptersFound": "Podział w {n} zakładkach najwyższego poziomu w tym PDF.",
+      "clickHint": "Kliknij nożyczki między dwiema stronami, aby podzielić w tym miejscu.",
+      "cutAll": "Podziel każdą stronę",
+      "cutNone": "Wyczyść podziały",
+      "addCut": "Podziel między stroną {a} a {b}",
+      "removeCut": "Usuń podział między stroną {a} a {b}",
+      "splitN": "Podziel na {n} plików PDF",
+      "done": "Gotowe pliki PDF: {n}",
+      "downloadZip": "Pobierz wszystkie (ZIP)"
+    },
+    "desc": "Podziel plik PDF, klikając między stronami, według zakresów stron, co N stron, rozmiaru pliku lub rozdziałów, a następnie pobierz każdą część osobno albo wszystkie jako ZIP.",
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest przesyłane.",
+      "Kliknij nożyczki między stronami albo podziel według zakresów, co N stron, maksymalnego rozmiaru pliku lub rozdziałów PDF.",
+      "Sprawdź części w podglądzie, a następnie naciśnij Podziel.",
+      "Pobierz każdą część osobno albo wszystkie razem jako jeden ZIP."
+    ]
   },
   "pdf-compress": {
     "name": "Kompresuj PDF",

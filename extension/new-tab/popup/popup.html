@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nifkit</title>
+<link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="popup.css">
+<script src="../theme.js"></script>
+</head>
+<body>
+<header>
+  <svg class="mark" viewBox="3 3 42 42" aria-hidden="true"><path class="ink" d="M9 7h5a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4Z"/><path class="brand" d="M20.5 7H29A14 14 0 0 1 43 21H20.5Z"/><path class="ink" d="M34 23.5h5a4 4 0 0 1 4 4v9.5a4 4 0 0 1-4 4h-5a4 4 0 0 1-4-4v-9.5a4 4 0 0 1 4-4Z"/></svg>
+  <input id="q" type="search" placeholder="Search 1,600+ tools" autocomplete="off" spellcheck="false" autofocus>
+  <button id="settings" class="icon" title="Settings" aria-label="Settings">⚙</button>
+</header>
+<div id="cats" class="cats" hidden></div>
+<main id="list"></main>
+<div id="note" class="note" hidden></div>
+<footer>
+  <label class="switch" id="siteSwitch" hidden><input type="checkbox" id="siteToggle"><span>Button on <b id="siteName"></b></span></label>
+  <span class="grow"></span>
+  <a href="https://nifkit.com/" target="_blank" id="siteLink">nifkit.com ↗</a>
+</footer>
+<script type="module" src="popup.js"></script>
+</body>
+</html>
