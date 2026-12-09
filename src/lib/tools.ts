@@ -87,6 +87,15 @@ import vision_sc from "./registry/vision-sc";
 import party_sc from "./registry/party-sc";
 import games_sc from "./registry/games-sc";
 import arcade_sc from "./registry/arcade-sc";
+import kit_audio from "./registry/kit-audio";
+import kit_calc from "./registry/kit-calc";
+import kit_sim from "./registry/kit-sim";
+import kit_3d from "./registry/kit-3d";
+import kit_diagram from "./registry/kit-diagram";
+import kit_canvas from "./registry/kit-canvas";
+import kit_math from "./registry/kit-math";
+import kit_docs from "./registry/kit-docs";
+import kit_ai_image from "./registry/kit-ai-image";
 import sky_calendar from "./registry/sky-calendar";
 import christian from "./registry/christian";
 import jewish from "./registry/jewish";
@@ -229,6 +238,15 @@ export const PACKS: { pack: string; category: Category; tools: string[] }[] = [
   { pack: "party-sc", category: "utilities", tools: party_sc },
   { pack: "games-sc", category: "utilities", tools: games_sc },
   { pack: "arcade-sc", category: "utilities", tools: arcade_sc },
+  { pack: "kit-audio", category: "media", tools: kit_audio },
+  { pack: "kit-calc", category: "utilities", tools: kit_calc },
+  { pack: "kit-sim", category: "utilities", tools: kit_sim },
+  { pack: "kit-3d", category: "design", tools: kit_3d },
+  { pack: "kit-diagram", category: "data", tools: kit_diagram },
+  { pack: "kit-canvas", category: "design", tools: kit_canvas },
+  { pack: "kit-math", category: "utilities", tools: kit_math },
+  { pack: "kit-docs", category: "pdf", tools: kit_docs },
+  { pack: "kit-ai-image", category: "image", tools: kit_ai_image },
   { pack: "sky-calendar", category: "utilities", tools: sky_calendar },
   { pack: "christian", category: "faith", tools: christian },
   { pack: "jewish", category: "faith", tools: jewish },
