@@ -6,7 +6,7 @@
       "Search for your city, or press Use my location. You can also enter coordinates.",
       "Check the calculation method and the Asr method, Standard or Hanafi, used in your area.",
       "Read today's Fajr, Sunrise, Dhuhr, Asr, Maghrib and Isha times with a countdown to the next prayer.",
-      "Open the monthly timetable to print it. Your city is saved, and the times work offline."
+      "Open the monthly timetable to print it or add it to your calendar. Turn on alerts for a chime at each prayer. Your city is saved, and the times work offline."
     ],
     "t": {
       "city": "City",
@@ -106,7 +106,13 @@
       "monthTable": "Monthly timetable",
       "date": "Date",
       "hijri": "Hijri",
-      "print": "Print"
+      "print": "Print",
+      "calendar": "Calendar (.ics)",
+      "calendarHint": "Add this month's five daily prayers to Google Calendar, Apple Calendar or Outlook",
+      "notify": "Alert me at prayer time",
+      "notifyHint": "Plays a chime and shows a notification while this page is open",
+      "notifyTitle": "Time for {prayer}",
+      "notifyDenied": "Notifications are blocked in your browser settings. The chime still plays while this page is open."
     }
   },
   "qibla-finder": {

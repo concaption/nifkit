@@ -100,13 +100,19 @@
       "monthTable": "Tabela mensal",
       "date": "Data",
       "hijri": "Hijri",
-      "print": "Imprimir"
+      "print": "Imprimir",
+      "calendar": "Calendário (.ics)",
+      "calendarHint": "Adicione as cinco orações diárias deste mês ao Google Agenda, ao Apple Calendar ou ao Outlook",
+      "notify": "Avisar na hora da oração",
+      "notifyHint": "Toca um sinal sonoro e mostra uma notificação enquanto esta página estiver aberta",
+      "notifyTitle": "Hora de {prayer}",
+      "notifyDenied": "As notificações estão bloqueadas nas configurações do seu navegador. O sinal sonoro continua tocando enquanto esta página estiver aberta."
     },
     "howto": [
       "Pesquise sua cidade ou toque em Usar minha localização. Você também pode inserir as coordenadas.",
       "Confira o método de cálculo e o método do Asr, Padrão ou Hanafi, usado na sua região.",
-      "Veja os horários de hoje do Fajr, Nascer do sol, Dhuhr, Asr, Maghrib e Isha, com contagem regressiva para a próxima oração.",
-      "Abra a tabela mensal para imprimir. Sua cidade fica salva, e os horários funcionam offline."
+      "Veja os horários de hoje do Fajr, Nascer do sol, Dhuhr, Asr, Maghrib e Isha, com uma contagem regressiva para a próxima oração.",
+      "Abra a tabela mensal para imprimir ou adicionar à sua agenda. Ative os alertas para ouvir um sinal sonoro em cada oração. Sua cidade fica salva e os horários funcionam offline."
     ]
   },
   "qibla-finder": {

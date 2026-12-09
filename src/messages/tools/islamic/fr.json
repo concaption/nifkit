@@ -100,13 +100,19 @@
       "monthTable": "Calendrier mensuel",
       "date": "Date",
       "hijri": "Hégire",
-      "print": "Imprimer"
+      "print": "Imprimer",
+      "calendar": "Calendrier (.ics)",
+      "calendarHint": "Ajoutez les cinq prières quotidiennes de ce mois à Google Agenda, Apple Calendar ou Outlook",
+      "notify": "M'alerter à l'heure de la prière",
+      "notifyHint": "Joue une sonnerie et affiche une notification tant que cette page est ouverte",
+      "notifyTitle": "C'est l'heure de {prayer}",
+      "notifyDenied": "Les notifications sont bloquées dans les paramètres de votre navigateur. La sonnerie retentit tout de même tant que cette page est ouverte."
     },
     "howto": [
       "Recherchez votre ville ou appuyez sur Utiliser ma position. Vous pouvez aussi saisir des coordonnées.",
-      "Vérifiez la méthode de calcul et la méthode de l'Asr, Standard ou Hanafi, utilisée dans votre région.",
-      "Consultez les horaires du jour : Fajr, lever du soleil, Dhuhr, Asr, Maghrib et Isha, avec un compte à rebours jusqu'à la prochaine prière.",
-      "Ouvrez le calendrier mensuel pour l'imprimer. Votre ville est enregistrée et les horaires fonctionnent hors ligne."
+      "Vérifiez la méthode de calcul et la méthode d'Asr, Standard ou Hanafi, utilisée dans votre région.",
+      "Consultez les horaires d'aujourd'hui : Fajr, Lever du soleil, Dhuhr, Asr, Maghrib et Isha, avec un compte à rebours jusqu'à la prochaine prière.",
+      "Ouvrez le calendrier mensuel pour l'imprimer ou l'ajouter à votre agenda. Activez les alertes pour entendre une sonnerie à chaque prière. Votre ville est enregistrée et les horaires fonctionnent hors ligne."
     ]
   },
   "qibla-finder": {

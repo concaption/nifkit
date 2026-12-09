@@ -100,13 +100,19 @@
       "monthTable": "Monatsplan",
       "date": "Datum",
       "hijri": "Hidschri",
-      "print": "Drucken"
+      "print": "Drucken",
+      "calendar": "Kalender (.ics)",
+      "calendarHint": "Die fünf täglichen Gebete dieses Monats zu Google Kalender, Apple Kalender oder Outlook hinzufügen",
+      "notify": "Zur Gebetszeit benachrichtigen",
+      "notifyHint": "Spielt einen Signalton ab und zeigt eine Benachrichtigung, solange diese Seite geöffnet ist",
+      "notifyTitle": "Zeit für {prayer}",
+      "notifyDenied": "Benachrichtigungen sind in deinen Browsereinstellungen blockiert. Der Signalton wird weiterhin abgespielt, solange diese Seite geöffnet ist."
     },
     "howto": [
       "Suche nach deiner Stadt oder tippe auf „Meinen Standort verwenden“. Du kannst auch Koordinaten eingeben.",
       "Prüfe die Berechnungsmethode und die Asr-Methode (Standard oder Hanafi), die in deiner Region verwendet wird.",
       "Lies die heutigen Zeiten für Fajr, Sonnenaufgang, Dhuhr, Asr, Maghrib und Isha ab, mit Countdown bis zum nächsten Gebet.",
-      "Öffne den Monatsplan, um ihn zu drucken. Deine Stadt wird gespeichert, und die Zeiten funktionieren offline."
+      "Öffne den Monatsplan, um ihn zu drucken oder zu deinem Kalender hinzuzufügen. Aktiviere Benachrichtigungen für einen Signalton zu jedem Gebet. Deine Stadt wird gespeichert, und die Zeiten funktionieren offline."
     ]
   },
   "qibla-finder": {

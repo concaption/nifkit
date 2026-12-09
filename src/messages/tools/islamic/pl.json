@@ -100,13 +100,19 @@
       "monthTable": "Rozkład miesięczny",
       "date": "Data",
       "hijri": "Hidżra",
-      "print": "Drukuj"
+      "print": "Drukuj",
+      "calendar": "Kalendarz (.ics)",
+      "calendarHint": "Dodaj pięć codziennych modlitw z tego miesiąca do Kalendarza Google, Kalendarza Apple lub Outlooka",
+      "notify": "Powiadom mnie o czasie modlitwy",
+      "notifyHint": "Odtwarza dźwięk i wyświetla powiadomienie, gdy ta strona jest otwarta",
+      "notifyTitle": "Czas na {prayer}",
+      "notifyDenied": "Powiadomienia są zablokowane w ustawieniach przeglądarki. Dźwięk nadal będzie odtwarzany, gdy ta strona jest otwarta."
     },
     "howto": [
       "Wyszukaj swoje miasto lub naciśnij Użyj mojej lokalizacji. Możesz też wpisać współrzędne.",
-      "Sprawdź metodę obliczeń oraz metodę Asr, Standardową lub Hanafitzką, stosowaną w Twojej okolicy.",
+      "Sprawdź metodę obliczeń oraz metodę Asr (standardową lub hanaficką) stosowaną w Twojej okolicy.",
       "Zobacz dzisiejsze godziny Fajr, Wschodu słońca, Dhuhr, Asr, Maghrib i Isha wraz z odliczaniem do następnej modlitwy.",
-      "Otwórz miesięczny harmonogram, aby go wydrukować. Twoje miasto jest zapamiętywane, a godziny działają offline."
+      "Otwórz miesięczny harmonogram, aby go wydrukować lub dodać do kalendarza. Włącz powiadomienia, aby słyszeć dźwięk przy każdej modlitwie. Twoje miasto jest zapamiętywane, a godziny działają offline."
     ]
   },
   "qibla-finder": {

@@ -100,13 +100,19 @@
       "monthTable": "Horario mensual",
       "date": "Fecha",
       "hijri": "Hiyri",
-      "print": "Imprimir"
+      "print": "Imprimir",
+      "calendar": "Calendario (.ics)",
+      "calendarHint": "Añade las cinco oraciones diarias de este mes a Google Calendar, Apple Calendar o Outlook",
+      "notify": "Avisarme a la hora de la oración",
+      "notifyHint": "Reproduce un sonido y muestra una notificación mientras esta página esté abierta",
+      "notifyTitle": "Es hora de {prayer}",
+      "notifyDenied": "Las notificaciones están bloqueadas en la configuración de tu navegador. El sonido se seguirá reproduciendo mientras esta página esté abierta."
     },
     "howto": [
       "Busca tu ciudad o pulsa Usar mi ubicación. También puedes introducir las coordenadas.",
-      "Revisa el método de cálculo y el método de Asr, Estándar o Hanafi, que se usa en tu zona.",
+      "Revisa el método de cálculo y el método de Asr, Estándar o Hanafí, que se usa en tu zona.",
       "Consulta las horas de hoy de Fajr, Amanecer, Dhuhr, Asr, Maghrib e Isha, con una cuenta atrás hasta la próxima oración.",
-      "Abre el horario mensual para imprimirlo. Tu ciudad se guarda y las horas funcionan sin conexión."
+      "Abre el horario mensual para imprimirlo o añadirlo a tu calendario. Activa las alertas para oír un aviso en cada oración. Tu ciudad se guarda y las horas funcionan sin conexión."
     ]
   },
   "qibla-finder": {

@@ -100,13 +100,19 @@
       "monthTable": "Lịch tháng",
       "date": "Ngày",
       "hijri": "Hijri",
-      "print": "In"
+      "print": "In",
+      "calendar": "Lịch (.ics)",
+      "calendarHint": "Thêm năm lần cầu nguyện hằng ngày của tháng này vào Google Calendar, Apple Calendar hoặc Outlook",
+      "notify": "Nhắc tôi khi đến giờ cầu nguyện",
+      "notifyHint": "Phát âm báo và hiển thị thông báo khi trang này đang mở",
+      "notifyTitle": "Đã đến giờ {prayer}",
+      "notifyDenied": "Thông báo đang bị chặn trong cài đặt trình duyệt của bạn. Âm báo vẫn phát khi trang này đang mở."
     },
     "howto": [
-      "Tìm kiếm thành phố của bạn hoặc nhấn Dùng vị trí của tôi. Bạn cũng có thể nhập tọa độ.",
-      "Kiểm tra phương pháp tính và phương pháp tính giờ Asr, Standard hoặc Hanafi, được dùng ở khu vực của bạn.",
-      "Xem giờ Fajr, Sunrise, Dhuhr, Asr, Maghrib và Isha hôm nay kèm đồng hồ đếm ngược đến giờ cầu nguyện tiếp theo.",
-      "Mở bảng giờ theo tháng để in. Thành phố của bạn được lưu lại và các giờ vẫn hiển thị khi không có mạng."
+      "Tìm thành phố của bạn hoặc nhấn Dùng vị trí của tôi. Bạn cũng có thể nhập tọa độ.",
+      "Kiểm tra phương pháp tính và phương pháp giờ Asr, Tiêu chuẩn hoặc Hanafi, được dùng ở khu vực của bạn.",
+      "Xem giờ Fajr, Bình minh, Dhuhr, Asr, Maghrib và Isha của hôm nay, kèm đếm ngược đến giờ cầu nguyện tiếp theo.",
+      "Mở lịch giờ theo tháng để in hoặc thêm vào lịch của bạn. Bật thông báo để nghe chuông báo mỗi giờ cầu nguyện. Thành phố của bạn sẽ được lưu và các giờ này hoạt động cả khi offline."
     ]
   },
   "qibla-finder": {
