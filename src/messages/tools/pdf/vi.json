@@ -1003,8 +1003,15 @@
       "pBook": "Sách",
       "pBookHint": "Số trang ở góc ngoài, đối xứng giữa trang trái và phải để in hai mặt.",
       "pRoman": "Phần đầu sách",
-      "pRomanHint": "Số La Mã (i, ii, iii) cho lời nói đầu hoặc trang mục lục."
-    }
+      "pRomanHint": "Số La Mã (i, ii, iii) cho lời nói đầu hoặc trang mục lục.",
+      "skipCover": "Không đánh số trang bìa"
+    },
+    "howto": [
+      "Kéo thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Chọn vị trí đặt số trang và định dạng, như Trang 1 trên 10 hoặc số La Mã.",
+      "Tùy chọn: bỏ qua trang bìa, bắt đầu từ số khác hoặc chỉ đánh số một số trang.",
+      "Kiểm tra bản xem trước, nhấn Lưu PDF đã đánh số rồi tải xuống."
+    ]
   },
   "pdf-header-footer": {
     "name": "Đầu trang và chân trang PDF",

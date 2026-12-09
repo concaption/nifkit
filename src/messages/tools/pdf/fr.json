@@ -1003,8 +1003,15 @@
       "pBook": "Livre",
       "pBookHint": "Numéros dans le coin extérieur, en miroir sur les pages de gauche et de droite pour une impression recto verso.",
       "pRoman": "Pages liminaires",
-      "pRomanHint": "Chiffres romains (i, ii, iii) pour une préface ou une table des matières."
-    }
+      "pRomanHint": "Chiffres romains (i, ii, iii) pour une préface ou une table des matières.",
+      "skipCover": "Ne pas numéroter la page de couverture"
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est envoyé.",
+      "Choisissez l'emplacement du numéro et un format, comme Page 1 sur 10 ou chiffres romains.",
+      "Facultatif : ignorez la page de couverture, commencez à un autre numéro ou numérotez seulement certaines pages.",
+      "Vérifiez l'aperçu, cliquez sur Enregistrer le PDF numéroté et téléchargez-le."
+    ]
   },
   "pdf-header-footer": {
     "name": "En-tête et pied de page PDF",

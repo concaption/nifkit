@@ -138,13 +138,13 @@ export function Thumbs({ t, pages, sources, current, edits, onPick, onMove, onRo
         })}
       </div>
       <div className="space-y-2 border-t border-border p-3">
-        <Button size="sm" variant="secondary" className="w-full gap-1.5" onClick={onBlank}>
+        <Button size="sm" variant="secondary" className="w-full min-w-0 gap-1.5 px-2" title={t.insertBlank} onClick={onBlank}>
           <FilePlus size={15} aria-hidden="true" />
-          {t.insertBlank}
+          <span className="min-w-0 truncate">{t.insertBlank}</span>
         </Button>
-        <Button size="sm" variant="secondary" className="w-full gap-1.5" onClick={onAddPdf}>
+        <Button size="sm" variant="secondary" className="w-full min-w-0 gap-1.5 px-2" title={t.addFromPdf} onClick={onAddPdf}>
           <Import size={15} aria-hidden="true" />
-          {t.addFromPdf}
+          <span className="min-w-0 truncate">{t.addFromPdf}</span>
         </Button>
       </div>
     </div>

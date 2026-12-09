@@ -1003,8 +1003,15 @@
       "pBook": "Libro",
       "pBookHint": "Números en la esquina exterior, en espejo en las páginas izquierda y derecha para imprimir a doble cara.",
       "pRoman": "Páginas preliminares",
-      "pRomanHint": "Números romanos (i, ii, iii) para un prefacio o páginas de índice."
-    }
+      "pRomanHint": "Números romanos (i, ii, iii) para un prefacio o páginas de índice.",
+      "skipCover": "No numerar la portada"
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Elige dónde va el número y un formato, como Página 1 de 10 o números romanos.",
+      "Opcional: omite la portada, empieza en otro número o numera solo algunas páginas.",
+      "Revisa la vista previa, pulsa Guardar PDF numerado y descárgalo."
+    ]
   },
   "pdf-header-footer": {
     "name": "Encabezado y pie de página en PDF",

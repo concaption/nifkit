@@ -1003,8 +1003,15 @@
       "pBook": "Buch",
       "pBookHint": "Zahlen an der äußeren Ecke, auf linken und rechten Seiten gespiegelt, für beidseitigen Druck.",
       "pRoman": "Vorspann",
-      "pRomanHint": "Römische Ziffern (i, ii, iii) für ein Vorwort oder Inhaltsseiten."
-    }
+      "pRomanHint": "Römische Ziffern (i, ii, iii) für ein Vorwort oder Inhaltsseiten.",
+      "skipCover": "Deckblatt nicht nummerieren"
+    },
+    "howto": [
+      "Ziehe eine PDF-Datei hierher oder wähle eine aus. Es wird nichts hochgeladen.",
+      "Wähle die Position der Seitenzahl und ein Format, z. B. Seite 1 von 10 oder römische Ziffern.",
+      "Optional: Deckblatt überspringen, bei einer anderen Zahl beginnen oder nur einige Seiten nummerieren.",
+      "Prüfe die Vorschau, klicke auf „Nummeriertes PDF speichern“ und lade die Datei herunter."
+    ]
   },
   "pdf-header-footer": {
     "name": "PDF-Kopf- und Fußzeile",

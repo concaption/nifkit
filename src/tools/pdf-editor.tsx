@@ -119,6 +119,22 @@ export default function PdfEditor({ t, c }: ToolProps) {
   const [defaults, setDefaultsRaw] = useState<Defaults>(DEF0);
   const [left, setLeft] = useState(true);
   const [right, setRight] = useState(true);
+  // Phones: the side panels are drawers over the page. Start with both closed, open one at a time, tap outside to close.
+  const narrow = () => window.innerWidth < 768;
+  useEffect(() => {
+    if (narrow()) {
+      setLeft(false);
+      setRight(false);
+    }
+  }, []);
+  const toggleLeft = () => {
+    if (!left && narrow()) setRight(false);
+    setLeft(!left);
+  };
+  const toggleRight = () => {
+    if (!right && narrow()) setLeft(false);
+    setRight(!right);
+  };
   const [full, setFull] = useState(false);
   const [busy, setBusy] = useState<string>("");
   const [err, setErr] = useState("");
@@ -812,8 +828,8 @@ export default function PdfEditor({ t, c }: ToolProps) {
         { label: t.fitPage, onClick: () => setFit("page"), checked: fit === "page" },
         { label: t.actualSize, onClick: () => zoomTo(1), checked: !fit && zoom === 1 },
         "sep",
-        { label: t.pagesPanel, onClick: () => setLeft(!left), checked: left },
-        { label: t.propsPanel, onClick: () => setRight(!right), checked: right },
+        { label: t.pagesPanel, onClick: toggleLeft, checked: left },
+        { label: t.propsPanel, onClick: toggleRight, checked: right },
         { label: full ? t.exitFull : t.fullScreen, onClick: () => setFull(!full) },
       ],
     },
@@ -1003,10 +1019,10 @@ export default function PdfEditor({ t, c }: ToolProps) {
           <Search aria-hidden="true" />
         </IconButton>
         <span className="flex-1" />
-        <IconButton size="sm" label={t.pagesPanel} active={left} onClick={() => setLeft(!left)}>
+        <IconButton size="sm" label={t.pagesPanel} active={left} onClick={toggleLeft}>
           <PanelLeft aria-hidden="true" />
         </IconButton>
-        <IconButton size="sm" label={t.propsPanel} active={right} onClick={() => setRight(!right)}>
+        <IconButton size="sm" label={t.propsPanel} active={right} onClick={toggleRight}>
           <PanelRight aria-hidden="true" />
         </IconButton>
       </div>
@@ -1069,6 +1085,16 @@ export default function PdfEditor({ t, c }: ToolProps) {
 
       {/* Body */}
       <div className="relative flex min-h-0 flex-1">
+        {(left || right) && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 z-10 bg-black/25 md:hidden"
+            onClick={() => {
+              setLeft(false);
+              setRight(false);
+            }}
+          />
+        )}
         {left && (
           <aside aria-label={t.pagesPanel} className="absolute inset-y-0 start-0 z-20 w-52 border-e border-border bg-surface-card shadow-elevated md:static md:shadow-none">
             <Thumbs t={t} pages={s.pages} sources={sources} current={current} edits={editCount} onPick={(i) => (scrollToPage(i), window.innerWidth < 768 && setLeft(false))} onMove={(a, b) => (movePage(a, b), setCurrent(b))} onRotate={(d) => rotatePage(d)} onDelete={() => deletePage()} onBlank={insertBlank} onAddPdf={() => addIn.current?.click()} />

@@ -1003,8 +1003,15 @@
       "pBook": "Livro",
       "pBookHint": "Números no canto externo, espelhados nas páginas esquerda e direita para impressão frente e verso.",
       "pRoman": "Pré-textuais",
-      "pRomanHint": "Algarismos romanos (i, ii, iii) para prefácio ou páginas de sumário."
-    }
+      "pRomanHint": "Algarismos romanos (i, ii, iii) para prefácio ou páginas de sumário.",
+      "skipCover": "Não numerar a capa"
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um arquivo. Nada é enviado.",
+      "Escolha onde o número fica e o formato, como Página 1 de 10 ou algarismos romanos.",
+      "Opcional: pule a capa, comece em outro número ou numere apenas algumas páginas.",
+      "Confira a prévia, clique em Salvar PDF numerado e baixe o arquivo."
+    ]
   },
   "pdf-header-footer": {
     "name": "Cabeçalho e rodapé em PDF",

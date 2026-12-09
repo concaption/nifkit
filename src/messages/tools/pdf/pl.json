@@ -1003,8 +1003,15 @@
       "pBook": "Książka",
       "pBookHint": "Numery w zewnętrznym rogu, lustrzanie na lewych i prawych stronach, do druku dwustronnego.",
       "pRoman": "Część wstępna",
-      "pRomanHint": "Cyfry rzymskie (i, ii, iii) do przedmowy lub spisu treści."
-    }
+      "pRomanHint": "Cyfry rzymskie (i, ii, iii) do przedmowy lub spisu treści.",
+      "skipCover": "Nie numeruj strony tytułowej"
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub wybierz go z dysku. Nic nie jest przesyłane.",
+      "Wybierz miejsce numeru i format, np. Strona 1 z 10 lub cyfry rzymskie.",
+      "Opcjonalnie: pomiń stronę tytułową, zacznij od innego numeru lub ponumeruj tylko wybrane strony.",
+      "Sprawdź podgląd, kliknij Zapisz PDF z numeracją i pobierz plik."
+    ]
   },
   "pdf-header-footer": {
     "name": "Nagłówek i stopka PDF",

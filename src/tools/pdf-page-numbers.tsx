@@ -1,11 +1,13 @@
 "use client";
-import { useState } from "react";
+// Page numbers: position, format (localized "Page n of total", roman, letters, custom), start number, page range,
+// skip the cover page, mirrored outer corners for double-sided printing.
+import { useEffect, useRef, useState } from "react";
 import type { PDFDocument } from "pdf-lib";
 import { Download } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { NumberField } from "@/components/ui/NumberField";
 import { Select } from "@/components/ui/Select";
-import { Check, MoreOptions, Controls, ErrorText, Presets, baseName, download, usePresets, type ToolProps } from "./kit";
+import { Check, MoreOptions, Controls, ErrorText, FileResult, Presets, baseName, usePresets, type ToolProps } from "./kit";
 import { openPdfLib, pdfBlob, tryRanges } from "./_pdf/core";
 import { PdfInput, usePdfFile } from "./_pdf/PdfFile";
 import { PositionPicker, RangeField, StampLayout, StampPreview, StyleControls, defaultStyle, stampPages, type Pos, type Style } from "./_pdf/stamp";
@@ -33,6 +35,9 @@ export default function PdfPageNumbers({ t, c }: ToolProps) {
   const [range, setRange] = useState("");
   const [mirror, setMirror] = useState(false);
   const [countAll, setCountAll] = useState(false);
+  const [skipCover, setSkipCover] = useState(false);
+  const [result, setResult] = useState<Blob | null>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
   const [style, setStyle] = useState<Style>({ ...defaultStyle, size: 10 });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -46,7 +51,15 @@ export default function PdfPageNumbers({ t, c }: ToolProps) {
     { pos: [pos, setPos], format: [format, setFormat], mirror: [mirror, setMirror] },
   );
 
-  const targets = tryRanges(range, pdf.pages);
+  // "Skip the cover" drops page 1 from whatever range is set; numbering then starts on page 2 (unless counting all).
+  const targets = (() => {
+    const r = tryRanges(range, pdf.pages);
+    return r && skipCover ? r.filter((i) => i > 0) : r;
+  })();
+  useEffect(() => setResult(null), [pdf.version, pos, format, custom, start, range, mirror, countAll, skipCover, style]);
+  useEffect(() => {
+    if (result) resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [result]);
   // "Page {n}" and "Page {n} of {total}" are whole-sentence templates per locale (fmtPage, fmtPageOf), so word
   // order follows the language (zh: 第 {n} 页，共 {total} 页). Until a locale has them, the English template is
   // merged in; then the older pageWord / ofWord pair still gives a translated label.
@@ -87,7 +100,7 @@ export default function PdfPageNumbers({ t, c }: ToolProps) {
         (pi) => pi,
         (j) => j,
       );
-      download(pdfBlob(await doc.save({ useObjectStreams: true })), `${baseName(pdf.file.name)}-numbered.pdf`);
+      setResult(pdfBlob(await doc.save({ useObjectStreams: true })));
     } catch {
       setErr(t.failed);
     }
@@ -105,7 +118,7 @@ export default function PdfPageNumbers({ t, c }: ToolProps) {
             bytes={pdf.bytes}
             pageIndex={first}
             label={t.preview}
-            deps={[pos, tpl, start, mirror, countAll, style, range]}
+            deps={[pos, tpl, start, mirror, countAll, skipCover, style, range]}
             apply={(doc, orig) =>
               apply(
                 doc,
@@ -144,6 +157,7 @@ export default function PdfPageNumbers({ t, c }: ToolProps) {
               )}
               <NumberField label={t.startAt} value={start} onChange={setStart} min={0} max={99999} step={1} className="w-28" />
               <RangeField value={range} onChange={setRange} t={t} ok={!!targets} />
+              {pdf.pages > 1 && <Check label={t.skipCover} v={skipCover} set={setSkipCover} />}
               <MoreOptions c={c} className="w-full">
                 <StyleControls style={style} set={setStyle} t={t} />
                 <Check label={t.mirror} v={mirror} set={setMirror} />
@@ -152,6 +166,7 @@ export default function PdfPageNumbers({ t, c }: ToolProps) {
             </Controls>
           </StampLayout>
           <ErrorText msg={err} />
+          <div ref={resultRef}>{result && pdf.file && <FileResult c={c} blob={result} filename={`${baseName(pdf.file.name)}-numbered.pdf`} />}</div>
         </>
       )}
     </div>

@@ -1003,8 +1003,15 @@
       "pBook": "Book",
       "pBookHint": "Numbers on the outer corner, mirrored on left and right pages for printing both sides.",
       "pRoman": "Front matter",
-      "pRomanHint": "Roman numerals (i, ii, iii) for a preface or contents pages."
-    }
+      "pRomanHint": "Roman numerals (i, ii, iii) for a preface or contents pages.",
+      "skipCover": "Don't number the cover page"
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Pick where the number goes and a format, like Page 1 of 10 or roman numerals.",
+      "Optional: skip the cover page, start at another number, or number only some pages.",
+      "Check the preview, press Save numbered PDF and download it."
+    ]
   },
   "pdf-header-footer": {
     "name": "PDF Header and Footer",
