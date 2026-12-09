@@ -425,16 +425,29 @@ body {
 [data-zen] .zen-hide {
   display: none !important;
 }
+/* Edge to edge: no page padding, and the tool's own frames lose their borders, corners and shadows. App-style
+   tools (.tool-frame: AI chat, EditorLayout editors) fill the window; stacked panels keep only their gap. The ZenBar floats at the top centre, clear of the tools' corner controls. */
 [data-zen] .zen-main {
-  max-width: 88rem;
-  /* Room for the corner buttons (ZenBar), so they never sit on the tool's own top-row controls. */
-  padding-top: 3.25rem;
+  max-width: none;
+  padding: 0 !important;
 }
-@media (pointer: coarse) {
-  /* The corner buttons are 40px on touch screens. */
-  [data-zen] .zen-main {
-    padding-top: 4rem;
-  }
+[data-zen] [data-tool-panel] .panel,
+[data-zen] [data-tool-panel] .tool-frame,
+[data-zen] [data-tool-panel] .file-drop {
+  border-width: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-zen] [data-tool-panel] .file-drop {
+  background-color: var(--color-surface-card);
+  min-height: 50dvh;
+}
+/* EditorLayout reads --ed-h from md up (set inline, hence !important); single-box apps opt in with .tool-frame-fill. */
+[data-zen] [data-tool-panel] .tool-frame {
+  --ed-h: 100dvh !important;
+}
+[data-zen] [data-tool-panel] .tool-frame-fill {
+  height: 100dvh;
 }
 [data-zen] .zen-main .code-field {
   min-height: max(16rem, calc(100dvh - 15rem));

@@ -27,7 +27,7 @@ export function ZenToggle({ slug, ui }: { slug: string; ui: Ui }) {
   );
 }
 
-/** In zen mode: two small icon buttons pinned to the top corner (full screen, leave zen). Quiet until hovered. */
+/** In zen mode: two small icon buttons floating at the top centre (full screen, leave zen), clear of the tool's corner controls. Quiet until hovered. */
 export function ZenBar({ slug, ui }: { slug: string; name?: string; ui: Ui }) {
   const [on, setZen] = useZen(slug);
   const [full, setFull] = useState(false);
@@ -48,7 +48,7 @@ export function ZenBar({ slug, ui }: { slug: string; name?: string; ui: Ui }) {
     "grid h-8 w-8 place-items-center rounded-lg text-text-secondary transition-colors hover:bg-surface-section hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none active:scale-90 touch:h-10 touch:w-10";
   // Portalled to <body>: an animated (transformed) ancestor would otherwise turn "fixed" into "inside the page".
   return createPortal(
-    <div className="zen-bar animate-fade-in fixed end-3 top-3 z-40 flex items-center gap-0.5 rounded-xl border border-border bg-surface-page/80 p-0.5 opacity-60 shadow-sm backdrop-blur transition-opacity duration-200 hover:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100">
+    <div className="zen-bar animate-fade-in fixed start-1/2 top-2 z-40 -translate-x-1/2 rtl:translate-x-1/2 flex items-center gap-0.5 rounded-xl border border-border bg-surface-page/80 p-0.5 opacity-60 shadow-sm backdrop-blur transition-opacity duration-200 hover:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100">
       {"requestFullscreen" in document.documentElement && (
         <button
           type="button"

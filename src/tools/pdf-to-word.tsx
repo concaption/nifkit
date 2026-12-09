@@ -12,7 +12,7 @@ import { PdfPicker, pickerText, usePdfFile } from "./_pdf-2/file";
 import { extractText, type PageText } from "./_pdf-2/text";
 import { HtmlPreview, Progress } from "./_pdf-2/ui";
 import { canvasBlob, formatRanges, openPdfjs, parseRanges, renderPage, tryRanges, type PdfjsDoc } from "./_pdf/core";
-import { PagePicker } from "./_pdf/PagePicker";
+import { PickPagesModal } from "./_pdf/PickPagesModal";
 import { usePdfjs, useThumbs } from "./_pdf/pages";
 import { DEFAULT_LAYOUT, layout, type LayoutOpts } from "./_pdf-3/layout";
 import { buildDocx } from "./_pdf-3/docx";
@@ -251,7 +251,7 @@ export default function PdfToWord({ t, c }: ToolProps) {
         </Group>
       </SettingsPanel>
       {picking && pdf.bytes && (
-        <PickPages
+        <PickPagesModal
           bytes={pdf.bytes}
           total={text.length}
           range={range}
@@ -284,38 +284,3 @@ function Original({ bytes, pages, t }: { bytes: Uint8Array | null; pages: number
     </div>
   );
 }
-
-function PickPages({ bytes, total, range, t, onClose, onSave }: { bytes: Uint8Array; total: number; range: string; t: Record<string, string>; onClose: () => void; onSave: (r: string) => void }) {
-  const { doc } = usePdfjs(bytes);
-  const thumbs = useThumbs(doc, 140);
-  const [sel, setSel] = useState(() => new Set(tryRanges(range, total) ?? []));
-  return (
-    <Modal
-      open
-      wide
-      onClose={onClose}
-      title={t.choosePages}
-      closeLabel={t.close}
-      footer={
-        <>
-          <span className="me-auto text-sm tabular-nums text-text-secondary">{fmt(t.selectedCount, { n: sel.size, total })}</span>
-          <Button variant="ghost" onClick={onClose}>
-            {t.cancel}
-          </Button>
-          <Button
-            disabled={!sel.size}
-            onClick={() => {
-              onSave(sel.size === total ? "" : formatRanges([...sel]));
-              onClose();
-            }}
-          >
-            {t.done}
-          </Button>
-        </>
-      }
-    >
-      <PagePicker total={total} thumbs={thumbs} selected={sel} onChange={setSel} t={{ ...t, page: t.pageN, pagesLabel: t.pageRange }} label={t.pageRange} />
-    </Modal>
-  );
-}
-

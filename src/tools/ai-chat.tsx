@@ -775,7 +775,7 @@ export default function AiChat({ t, c }: ToolProps) {
   return (
     <div
       data-ai-chat=""
-      className="relative flex h-[clamp(36rem,calc(100dvh-8rem),62rem)] overflow-hidden rounded-2xl border border-border bg-surface-card shadow-card"
+      className="tool-frame tool-frame-fill relative flex h-[clamp(36rem,calc(100dvh-8rem),62rem)] overflow-hidden rounded-2xl border border-border bg-surface-card shadow-card"
       onDragOver={(e) => e.dataTransfer.types.includes("Files") && e.preventDefault()}
       onDrop={(e) => {
         if (!e.dataTransfer.files.length) return;

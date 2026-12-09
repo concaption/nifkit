@@ -273,7 +273,7 @@ export function EditorLayout({
 }) {
   return (
     <div
-      className={cn("overflow-clip rounded-2xl border border-border bg-surface-card shadow-card md:grid md:h-[var(--ed-h)] md:grid-cols-[minmax(0,1fr)_320px] lg:grid-cols-[minmax(0,1fr)_336px]", className)}
+      className={cn("tool-frame overflow-clip rounded-2xl border border-border bg-surface-card shadow-card md:grid md:h-[var(--ed-h)] md:grid-cols-[minmax(0,1fr)_320px] lg:grid-cols-[minmax(0,1fr)_336px]", className)}
       style={{ "--ed-h": height ?? "min(720px, calc(100dvh - 8rem))" } as CSSProperties}
     >
       <div

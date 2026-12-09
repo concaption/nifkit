@@ -406,7 +406,7 @@ export function FileDrop({
         take(e.dataTransfer.files);
       }}
       className={cn(
-        "group flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed text-center transition-[background-color,border-color,box-shadow] duration-150 focus-visible:shadow-focus focus-visible:outline-none",
+        "file-drop group flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed text-center transition-[background-color,border-color,box-shadow] duration-150 focus-visible:shadow-focus focus-visible:outline-none",
         compact ? "px-4 py-5" : "px-6 py-10 sm:py-14",
         over ? "border-brand-primary bg-brand-primary-light/60" : "border-border bg-surface-card hover:border-brand-primary/50 hover:bg-brand-primary-light/25",
       )}
