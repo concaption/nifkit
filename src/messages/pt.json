@@ -1584,7 +1584,9 @@
     "webNote_key": "IA opcional: esta ferramenta pode rodar no seu dispositivo, com a IA integrada do Chrome ou um modelo de código aberto gratuito que é baixado uma única vez neste navegador, ou no Gemini do Google com a sua própria chave de API. Somente se você escolher o Gemini, o que você envia a ele (seu texto ou o arquivo que escolher) é enviado ao Google com a sua própria chave, nunca ao Nifkit. A chave fica neste navegador, criptografada.",
     "faqWebA_key": "Você decide. O {tool} roda no seu dispositivo, com a IA integrada do Chrome ou um modelo de código aberto gratuito no seu navegador, sempre que possível. Se você adicionar sua própria chave de API do Gemini e usá-la, o que você envia vai do seu navegador direto para o Google com a sua chave. Isso nunca passa pelo Nifkit, e você pode remover a chave nas Configurações a qualquer momento.",
     "setSound": "Sons da interface",
-    "setSoundDesc": "Cliques e sinos discretos ao copiar, baixar ou soltar um arquivo. Gerados no seu navegador, desativados por padrão."
+    "soundMute": "Silenciar sons da interface",
+    "soundTurnOn": "Ativar sons da interface",
+    "setSoundDesc": "Cliques e sons suaves ao copiar, baixar ou soltar um arquivo. Gerados no seu navegador. Ativados por padrão; o botão de alto-falante no cabeçalho os desativa."
   },
   "common": {
     "input": "Entrada",

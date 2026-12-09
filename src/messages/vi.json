@@ -1584,7 +1584,9 @@
     "webNote_key": "AI tùy chọn: công cụ này có thể chạy ngay trên thiết bị của bạn, bằng AI tích hợp sẵn của Chrome hoặc một mô hình mã nguồn mở miễn phí chỉ tải về một lần vào trình duyệt này, hoặc chạy trên Gemini của Google bằng khóa API của riêng bạn. Chỉ khi bạn chọn Gemini thì nội dung bạn gửi (văn bản hoặc tệp bạn chọn) mới được gửi đến Google bằng khóa của bạn, không bao giờ gửi đến Nifkit. Khóa được lưu mã hóa trong trình duyệt này.",
     "faqWebA_key": "Tùy bạn chọn. {tool} chạy ngay trên thiết bị của bạn bằng AI tích hợp sẵn của Chrome hoặc một mô hình mã nguồn mở miễn phí trong trình duyệt khi có thể. Nếu bạn thêm khóa API Gemini của riêng mình và sử dụng, nội dung bạn gửi sẽ được gửi từ trình duyệt của bạn thẳng đến Google bằng khóa của bạn. Nội dung đó không bao giờ đi qua Nifkit, và bạn có thể xóa khóa trong Cài đặt bất cứ lúc nào.",
     "setSound": "Âm thanh giao diện",
-    "setSoundDesc": "Tiếng click và chuông nhẹ khi bạn sao chép, tải xuống hoặc thả tệp. Được tạo ngay trong trình duyệt của bạn, mặc định tắt."
+    "soundMute": "Tắt âm thanh giao diện",
+    "soundTurnOn": "Bật âm thanh giao diện",
+    "setSoundDesc": "Tiếng click và chuông nhẹ khi bạn sao chép, tải xuống hoặc thả tệp. Được tạo ngay trong trình duyệt của bạn. Mặc định là bật; nút loa trên đầu trang sẽ tắt chúng."
   },
   "common": {
     "input": "Đầu vào",

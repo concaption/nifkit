@@ -1584,7 +1584,9 @@
     "webNote_key": "Opcjonalne AI: to narzędzie może działać na Twoim urządzeniu, z wbudowaną sztuczną inteligencją Chrome lub darmowym modelem open source, który pobiera się raz do tej przeglądarki, albo w Google Gemini z Twoim własnym kluczem API. Tylko jeśli wybierzesz Gemini, to, co do niego wysyłasz (Twój tekst lub wybrany plik), trafia do Google z Twoim kluczem, nigdy do Nifkit. Klucz pozostaje w tej przeglądarce, zaszyfrowany.",
     "faqWebA_key": "Decyzja należy do Ciebie. {tool} działa na Twoim urządzeniu z wbudowaną sztuczną inteligencją Chrome lub darmowym modelem open source w przeglądarce, o ile to możliwe. Jeśli dodasz własny klucz API Gemini i z niego skorzystasz, to, co wysyłasz, trafia z Twojej przeglądarki prosto do Google wraz z Twoim kluczem. Nigdy nie przechodzi przez Nifkit, a klucz możesz w każdej chwili usunąć w Ustawieniach.",
     "setSound": "Dźwięki interfejsu",
-    "setSoundDesc": "Ciche kliknięcia i dzwonki przy kopiowaniu, pobieraniu lub upuszczeniu pliku. Generowane w przeglądarce, domyślnie wyłączone."
+    "soundMute": "Wycisz dźwięki interfejsu",
+    "soundTurnOn": "Włącz dźwięki interfejsu",
+    "setSoundDesc": "Ciche kliknięcia i dźwięki, gdy kopiujesz, pobierasz lub upuszczasz plik. Generowane w przeglądarce. Domyślnie włączone; przycisk głośnika w nagłówku je wyłącza."
   },
   "common": {
     "input": "Dane wejściowe",

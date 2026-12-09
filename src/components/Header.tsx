@@ -7,6 +7,7 @@ import { paletteUi } from "@/lib/palette-ui";
 import { OfflineBadge } from "./OfflineNotice";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemePicker from "./ThemePicker";
+import SoundToggle from "./SoundToggle";
 import MARK from "@/lib/brand-mark.json";
 import { Settings } from "@/components/icons";
 
@@ -22,6 +23,7 @@ export default function Header({ locale, ui }: { locale: Locale; ui: Messages["u
           <OfflineBadge label={ui.offlineBadge} tip={ui.offlineBadgeTip} />
           <PaletteTrigger locale={locale} ui={paletteUi(ui)} />
           <LanguageSwitcher locale={locale} label={ui.language} />
+          <SoundToggle onLabel={ui.soundTurnOn} offLabel={ui.soundMute} />
           <ThemePicker
             ui={{ label: ui.lookTheme, mode: ui.setTheme, modes: { system: ui.themeSystem, light: ui.themeLight, dark: ui.themeDark }, style: ui.setStyle, font: ui.setFont, colour: ui.setPalette, monoNote: ui.styleMonoNote, sound: ui.setSound, palettes: ui.palettes, styles: ui.styles, fonts: ui.fonts }}
           />

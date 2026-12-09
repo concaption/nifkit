@@ -1,0 +1,108 @@
+# Build nifkit.com and publish it. Runs only when the owner starts it (Actions tab > Deploy > Run workflow),
+# and the deploy job waits in the "production" environment, which holds every secret and requires approval.
+#
+# Public repo, public logs: nothing here names a server, path or account. All of that lives in encrypted
+# secrets, which GitHub masks in logs and never gives to workflows started from forks. Steps run quietly.
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      cpus:
+        description: "Page-generation workers (memory bound, 16 GB runner)"
+        default: "3"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'concaption/nifkit' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
+        with:
+          version: 10
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile --reporter=silent
+
+      - name: Official build settings
+        env:
+          ENV_PRODUCTION: ${{ secrets.ENV_PRODUCTION }}
+        run: printf '%s\n' "$ENV_PRODUCTION" > .env.production
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Build
+        env:
+          NIFKIT_BUILD_CPUS: ${{ inputs.cpus }}
+          NODE_OPTIONS: --max-old-space-size=4096
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          pnpm build > build.log 2>&1 || { tail -60 build.log; exit 1; }
+          grep -E "Compiled|Generating static pages \(0|✓ Generating" build.log || true
+          node scripts/perf-budget.mjs out
+          echo "Pages: $(find out -name index.html | wc -l)"
+
+      - name: Refuse a build with fewer tools than the live site
+        run: |
+          new=$(node -e 'console.log(require("./out/en/search.json").tools.length)')
+          live=$(curl -fsS "https://nifkit.com/en/search.json?ts=$(date +%s)" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).tools.length))' || echo 0)
+          echo "tools: build $new, live $live"
+          test "$new" -ge "$live"
+
+      - name: Upload
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          TARGET: ${{ secrets.DEPLOY_TARGET }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          export RSYNC_RSH="ssh -i $HOME/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes -o LogLevel=ERROR"
+          printf '%s' "$INDEXNOW_KEY" > "out/$INDEXNOW_KEY.txt"
+          # 1) new hashed code, 2) everything but HTML, 3) HTML, 4) remove files the build no longer has, except old
+          # hashed code: open tabs from the previous build still load it (the server prunes it after 14 days).
+          # TARGET is user@host: and the server pins this key to the site folder, so paths are relative to it.
+          rsync -azq out/_next/ "${TARGET}_next/"
+          rsync -azq --exclude '*.html' out/ "${TARGET}"
+          rsync -azq out/ "${TARGET}"
+          rsync -azq --delete --exclude '/_next/static/' out/ "${TARGET}"
+          rm -f ~/.ssh/deploy
+          echo "Uploaded"
+
+      - name: Purge Cloudflare cache
+        env:
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          curl -fsS -X POST "https://api.cloudflare.com/client/v4/zones/$CF_ZONE_ID/purge_cache" \
+            -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{if(!JSON.parse(s).success){console.log("purge failed");process.exit(1)}console.log("Cache purged")})'
+
+      - name: Live check
+        run: |
+          sleep 5
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://nifkit.com/en/)
+          echo "nifkit.com/en/ -> $code"
+          test "$code" = 200

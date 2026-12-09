@@ -1,6 +1,7 @@
-// Optional interface sounds. Off by default; turned on in the theme popover or Settings.
+// Interface sounds. On by default (quiet, and only after the first click, as browsers require); the speaker
+// button in the header, the theme popover and Settings turn them off. Stored as nifkit:sound = "off".
 // Every sound is synthesized with Web Audio (no files to download), kept short and quiet,
-// and throttled so fast clicking never stacks into noise. Nothing plays until the user opts in.
+// and throttled so fast clicking never stacks into noise.
 import { useSyncExternalStore } from "react";
 
 export type UiSound = "tap" | "toggle-on" | "toggle-off" | "copy" | "done" | "drop" | "error";
@@ -14,16 +15,16 @@ let last = 0;
 
 export function soundOn(): boolean {
   try {
-    return localStorage.getItem(SOUND_KEY) === "on";
+    return localStorage.getItem(SOUND_KEY) !== "off";
   } catch {
-    return false;
+    return true;
   }
 }
 
 export function setSoundOn(on: boolean) {
   try {
-    if (on) localStorage.setItem(SOUND_KEY, "on");
-    else localStorage.removeItem(SOUND_KEY);
+    if (on) localStorage.removeItem(SOUND_KEY);
+    else localStorage.setItem(SOUND_KEY, "off");
   } catch {}
   window.dispatchEvent(new Event(EVENT));
   if (on) play("toggle-on", true);
@@ -142,4 +143,4 @@ export function wireClickSounds() {
 }
 
 /** Live on/off state for a settings switch. */
-export const useSoundOn = () => useSyncExternalStore(subscribeSound, soundOn, () => false);
+export const useSoundOn = () => useSyncExternalStore(subscribeSound, soundOn, () => true);

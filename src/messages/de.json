@@ -1585,7 +1585,9 @@
     "webNote_key": "Optionale KI: Dieses Tool kann auf deinem Gerät laufen, mit der integrierten KI von Chrome oder einem kostenlosen Open-Source-Modell, das einmalig in diesen Browser heruntergeladen wird, oder mit Gemini von Google und deinem eigenen API-Schlüssel. Nur wenn du Gemini wählst, wird das, was du sendest (dein Text oder die ausgewählte Datei), mit deinem eigenen Schlüssel an Google gesendet, niemals an Nifkit. Der Schlüssel bleibt verschlüsselt in diesem Browser.",
     "faqWebA_key": "Du entscheidest. {tool} läuft, wo möglich, auf deinem Gerät, mit der integrierten KI von Chrome oder einem kostenlosen Open-Source-Modell in deinem Browser. Wenn du deinen eigenen Gemini-API-Schlüssel hinzufügst und verwendest, wird das, was du sendest, direkt aus deinem Browser mit deinem Schlüssel an Google gesendet. Es läuft nie über Nifkit, und du kannst den Schlüssel jederzeit in den Einstellungen entfernen.",
     "setSound": "Oberflächensounds",
-    "setSoundDesc": "Leise Klicks und Signaltöne beim Kopieren, Herunterladen oder Ablegen einer Datei. Wird in deinem Browser erzeugt und ist standardmäßig deaktiviert."
+    "soundMute": "Oberflächensounds stummschalten",
+    "soundTurnOn": "Oberflächensounds einschalten",
+    "setSoundDesc": "Leise Klicks und Signaltöne beim Kopieren, Herunterladen oder Ablegen einer Datei. Werden in deinem Browser erzeugt. Standardmäßig aktiviert; mit der Lautsprecher-Schaltfläche in der Kopfzeile kannst du sie ausschalten."
   },
   "common": {
     "input": "Eingabe",

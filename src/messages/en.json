@@ -228,7 +228,9 @@
     "setStyle": "Style",
     "setStyleDesc": "Changes the typeface, corners, shadows and surfaces, not just the colour.",
     "setSound": "Interface sounds",
-    "setSoundDesc": "Quiet clicks and chimes when you copy, download or drop a file. Made in your browser, off by default.",
+    "soundMute": "Mute interface sounds",
+    "soundTurnOn": "Turn on interface sounds",
+    "setSoundDesc": "Quiet clicks and chimes when you copy, download or drop a file. Made in your browser. On by default; the speaker button in the header turns them off.",
     "styles": {
       "default": "Default",
       "studio": "Studio",

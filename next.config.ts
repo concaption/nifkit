@@ -5,7 +5,12 @@ const config: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,
-  experimental: { globalNotFound: true }, // src/app/global-not-found.tsx -> out/404.html (no top-level root layout)
+  // globalNotFound: src/app/global-not-found.tsx -> out/404.html (no top-level root layout).
+  // NIFKIT_BUILD_CPUS sets how many workers generate the ~38k static pages (memory bound: about 2-3 GB each).
+  experimental: {
+    globalNotFound: true,
+    ...(process.env.NIFKIT_BUILD_CPUS ? { cpus: Number(process.env.NIFKIT_BUILD_CPUS), webpackMemoryOptimizations: true } : {}),
+  },
   webpack(cfg, { isServer, webpack }) {
     if (!isServer) {
       // Some browser libraries (e.g. pptxgenjs) carry Node-only branches that import "node:fs" and friends.

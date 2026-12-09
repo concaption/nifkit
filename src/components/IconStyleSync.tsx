@@ -11,6 +11,7 @@ import { iconStyleServerSnapshot, iconStyleSnapshot, subscribeIconStyle } from "
 import { drawGlyph } from "@/components/icons/draw-glyph";
 import type { IconGlyph } from "@/components/icons";
 import { wireClickSounds } from "@/lib/ui-sound";
+import { wireChunkReload } from "@/lib/chunk-reload";
 
 const drawn = new WeakMap<SVGSVGElement, IconGlyph>();
 
@@ -54,8 +55,9 @@ function restyleSymbol(sym: SVGSymbolElement, styled: Readonly<Record<string, Ic
 }
 
 export default function IconStyleSync() {
-  // Also the one place-wide client hook: installs the (opt-in) interface click sounds.
-  useEffect(wireClickSounds, []);
+  // Also the one site-wide client hook: interface click sounds, and a one-time reload when a tab from an older
+  // build asks for a code file the new deploy removed.
+  useEffect(() => (wireClickSounds(), wireChunkReload()), []);
   const styled = useSyncExternalStore(subscribeIconStyle, iconStyleSnapshot, iconStyleServerSnapshot);
   const path = usePathname();
   useEffect(() => {
