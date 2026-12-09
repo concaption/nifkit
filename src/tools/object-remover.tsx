@@ -376,8 +376,8 @@ export default function ObjectRemover({ t, c }: ToolProps) {
             <p className="text-sm text-text-secondary" aria-live="polite">
               {model.phase === "loading" ? t.modelLoading : fmt(t.modelProgress, { loaded: formatBytes(model.loaded), total: formatBytes(model.total) })}
             </p>
-            <div className="h-1.5 overflow-hidden rounded-full bg-surface-tertiary" aria-hidden="true">
-              <div className="h-full rounded-full bg-accent-primary transition-[width] motion-reduce:transition-none" style={{ width: `${model.phase === "loading" ? 100 : pct(model.loaded / (model.total || 1))}%` }} />
+            <div className="h-1.5 overflow-hidden rounded-full bg-surface-section" aria-hidden="true">
+              <div className="h-full rounded-full bg-brand-primary transition-[width] motion-reduce:transition-none" style={{ width: `${model.phase === "loading" ? 100 : pct(model.loaded / (model.total || 1))}%` }} />
             </div>
             {model.phase === "downloading" && (
               <Button type="button" size="sm" variant="secondary" onClick={() => inp.current?.cancel()}>
@@ -492,7 +492,7 @@ export default function ObjectRemover({ t, c }: ToolProps) {
             )}
             {busy !== null && (
               <div className="absolute inset-x-0 bottom-0 h-1 overflow-hidden rounded-b-lg bg-black/20" aria-hidden="true">
-                <div className="h-full bg-accent-primary transition-[width] motion-reduce:transition-none" style={{ width: `${pct(busy)}%` }} />
+                <div className="h-full bg-brand-primary transition-[width] motion-reduce:transition-none" style={{ width: `${pct(busy)}%` }} />
               </div>
             )}
           </div>

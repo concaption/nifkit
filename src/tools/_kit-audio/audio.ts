@@ -46,11 +46,22 @@ export type MicSession = {
 /**
  * Open the microphone with the browser's voice processing turned off (echo cancellation, noise suppression and
  * auto gain all bend pitch and level readings) and start collecting samples into a ring buffer.
+ * `voice` keeps that processing on instead (better for speech recognition). `stream` captures a stream the caller
+ * already has (for example shared tab audio); the session owns it from then on and stops its tracks on `stop()`.
  */
-export async function openMic({ ring = 16384, keep = false, deviceId, onBlock }: { ring?: number; keep?: boolean; deviceId?: string; onBlock?: (block: Float32Array) => void } = {}): Promise<MicSession> {
-  const stream = await navigator.mediaDevices.getUserMedia({
-    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, deviceId: deviceId ? { exact: deviceId } : undefined },
-  });
+export async function openMic({
+  ring = 16384,
+  keep = false,
+  deviceId,
+  onBlock,
+  voice = false,
+  stream: given,
+}: { ring?: number; keep?: boolean; deviceId?: string; onBlock?: (block: Float32Array) => void; voice?: boolean; stream?: MediaStream } = {}): Promise<MicSession> {
+  const stream =
+    given ??
+    (await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: voice, noiseSuppression: voice, autoGainControl: voice, deviceId: deviceId ? { exact: deviceId } : undefined },
+    }));
   const ctx = getCtx();
   const src = ctx.createMediaStreamSource(stream);
   const buf = new Float32Array(ring);

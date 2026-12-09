@@ -6,6 +6,7 @@ const tools: string[] = [
   "beat-maker",
   "bpm-detector",
   "teleprompter",
+  "live-captions",
 ];
 
 export default tools;

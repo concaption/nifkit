@@ -60,9 +60,9 @@ const WEB = [
 /** Optional AI with the user's own Gemini key (opt-in; text goes to Google, never to Nifkit). Also web, note "key". */
 const KEY = ["speech-to-text", "ai-writer", "paragraph-rewriter", "text-summarizer", "chat-with-pdf", "ask-your-csv", "ai-data-extractor", "image-describer", "screenshot-to-html", "ai-meeting-notes", "ai-subject-line-generator", "ai-headline-generator", "ai-blog-outline-generator", "ai-meta-description-generator", "ai-regex-generator", "ai-sql-generator", "ai-formula-generator", "ai-cron-generator"];
 /** Bring-your-own-key tools (key vault, src/lib/key-vault.ts): requests go straight to the provider the user picks. Web note "byok". */
-const BYOK: string[] = ["ai-chat", "ai-image-generator", "gif-search", "stock-photo-search", "link-shortener", "discord-webhook-sender", "stock-quotes", "webpage-to-markdown", "ai-web-search"];
+const BYOK: string[] = ["ai-chat", "gif-search", "stock-photo-search", "link-shortener", "discord-webhook-sender", "stock-quotes", "webpage-to-markdown", "ai-web-search"];
 /** Local tools with an optional engine on the user's own key (key vault). Web note "byokopt". */
-const BYOK_OPT: string[] = ["text-to-speech"];
+const BYOK_OPT: string[] = ["text-to-speech", "ai-image-generator"];
 /** Every tool that can use a key from the key vault: their pages get the strict security policy (scripts/gen-csp.mjs) and no analytics. */
 export const KEY_TOOLS: readonly string[] = [...KEY, ...BYOK, ...BYOK_OPT];
 const OVERRIDES: Record<string, { runtime?: Runtime; pricing?: Pricing }> = {
