@@ -260,6 +260,12 @@
       "password": "Mot de passe",
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est envoyé en ligne.",
+      "Choisissez la taille maximale, par exemple 200 KB ou 1 MB, ou saisissez la vôtre dans Autre taille.",
+      "Patientez pendant que l'outil essaie différents niveaux de qualité et garde le meilleur qui respecte la limite. Vérifiez l'aperçu de la page 1.",
+      "Téléchargez le fichier. S'il est encore trop lourd, essayez Noir et blanc ou Autoriser les pages en images."
+    ]
   }
 }

@@ -94,7 +94,13 @@
       "preview": "Preview",
       "limits": "Text, pictures, shapes, tables, backgrounds and theme colors are converted. Charts, SmartArt, video, animations and some effects are not, and fonts you do not have installed are replaced, so check the preview before saving.",
       "skippedNote": "{n} item(s) could not be shown (charts, diagrams or EMF/WMF images)."
-    }
+    },
+    "howto": [
+      "Drop a .pptx presentation here or choose one. Nothing is uploaded.",
+      "Check the preview. Turn on Include hidden slides if you want them too.",
+      "Press Save as PDF. Your browser's print window opens.",
+      "Choose Save as PDF as the printer, turn on Background graphics and save."
+    ]
   },
   "pdf-to-png": {
     "name": "PDF to PNG",
@@ -202,7 +208,13 @@
       "fitInfo": "Every page becomes {size}. Content is scaled up or down to fit and centered, keeping its proportions. Links and form fields are kept.",
       "noScaleInfo": "Every page becomes {size}. Content keeps its size and is centered, so larger pages get cropped and smaller ones get white borders.",
       "failed": "Could not resize this PDF."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Pick the new page size, such as A4 or Letter, or set a custom width and height.",
+      "Choose Scale to fit to shrink or grow the content, or Keep original scale.",
+      "Press Resize PDF, then download the new file."
+    ]
   },
   "pdf-flatten": {
     "name": "Flatten PDF Form",
@@ -236,7 +248,13 @@
       "typeButton": "Button",
       "typeSignature": "Signature",
       "typeOther": "Other"
-    }
+    },
+    "howto": [
+      "Drop a PDF with filled-in forms or comments here. Nothing is uploaded.",
+      "Check the list of form fields and comments the tool found.",
+      "Choose whether to flatten form fields, comments or both.",
+      "Press Flatten PDF, then download the file. The answers can no longer be changed."
+    ]
   },
   "pdf-page-counter": {
     "name": "PDF Page Counter",
@@ -255,7 +273,13 @@
       "portrait": "Portrait",
       "landscape": "Landscape",
       "orient": "{p} portrait, {l} landscape"
-    }
+    },
+    "howto": [
+      "Drop one or many PDFs here. Protected files work too.",
+      "Wait a moment while each file is counted on your device.",
+      "Read the total pages, the average and each file's paper size and orientation.",
+      "Copy the numbers or download them as a CSV file."
+    ]
   },
   "markdown-to-pdf": {
     "name": "Markdown to PDF",
@@ -274,7 +298,13 @@
       "loadFile": "Opens a .md or .txt file in the editor",
       "print": "Save as PDF",
       "printHint": "Opens your browser's print dialog: choose \"Save as PDF\" as the printer. Text stays selectable and every language works."
-    }
+    },
+    "howto": [
+      "Type or paste Markdown, or open a .md or .txt file.",
+      "Pick a style, text size, paper and margins, and check the preview.",
+      "Press Save as PDF. Your browser's print window opens.",
+      "Choose Save as PDF as the printer and save. The text stays selectable."
+    ]
   },
   "text-to-pdf": {
     "name": "Text to PDF",
@@ -297,7 +327,13 @@
       "pages": "{n} pages",
       "tryExample": "Try an example",
       "example": "Meeting notes - 4 December\n\nAttendees: Sam, Priya, Leo\n\n1. Launch date moved to 15 January.\n2. Priya will send the final price list by Friday.\n3. Leo is checking the print quotes for the brochure.\n\nNext meeting: Thursday at 10:00."
-    }
+    },
+    "howto": [
+      "Type or paste your text, or open a .txt file.",
+      "Pick the font, size, line spacing, paper, margins and page numbers.",
+      "Press Create PDF and download the file.",
+      "For languages the built-in fonts do not cover, use Print / Save as PDF instead."
+    ]
   },
   "pdf-to-webp": {
     "name": "PDF to WebP",
@@ -385,7 +421,13 @@
       "save": "Save with new password",
       "removeInfo": "Saves a copy with no password and no restrictions. Anyone with the file can then open and edit it.",
       "removeBtn": "Remove protection"
-    }
+    },
+    "howto": [
+      "Drop a protected PDF here and enter its current password. Nothing is uploaded.",
+      "Check the current protection, then choose Set new password or Remove protection.",
+      "For a new password, type it twice and set what people may print, copy or edit.",
+      "Press Save with new password or Remove protection, then download the file."
+    ]
   },
   "pdf-restrict": {
     "name": "Restrict PDF Permissions",
@@ -425,7 +467,13 @@
       "presetCustom": "Custom",
       "apply": "Apply restrictions",
       "info": "The PDF opens without a password. The restrictions are encrypted into the file (AES) and lifted only with the permissions password."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Pick a preset, such as Prevent copying and editing, or choose Custom.",
+      "Set a permissions password or let the tool generate one, and save it somewhere safe.",
+      "Press Apply restrictions, then download the file. Anyone can still open and read it."
+    ]
   },
   "pdf-extract-odd-even": {
     "name": "Extract Odd or Even Pages",
@@ -446,7 +494,13 @@
       "noEven": "This PDF has only one page, so there are no even pages.",
       "failed": "Could not extract the pages.",
       "pagesCount": "{n} pages"
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Choose Odd, Even or Both, as two files.",
+      "Turn on Reverse the order if you need the pages backwards for printing.",
+      "Download each new PDF from its card."
+    ]
   },
   "pdf-n-up": {
     "name": "N-up PDF (Pages per Sheet)",
@@ -477,7 +531,13 @@
       "create": "Create PDF",
       "summary": "{pages} pages fit on {sheets} sheets.",
       "note": "Links and form fields are not kept on the combined sheets. Text and graphics stay sharp and selectable."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Choose how many pages go on each sheet, and the sheet size and orientation.",
+      "Set the page order, margins, gap and borders if needed.",
+      "Press Create PDF, then download the file."
+    ]
   },
   "pdf-booklet": {
     "name": "PDF Booklet Maker",
@@ -517,7 +577,13 @@
       "back": "Back",
       "leftCol": "Left",
       "rightCol": "Right"
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Pick the sheet size, binding side and how many sheets go in each booklet.",
+      "Press Create booklet, then download the file.",
+      "Print double-sided, flip on the short edge, fold the stack in half and staple it."
+    ]
   },
   "pdf-margins": {
     "name": "Add Margins to PDF",
@@ -550,7 +616,13 @@
       "shrinkInfo": "The page keeps its size and the content is scaled down to make room.",
       "tooBig": "The margins are larger than the page.",
       "failed": "Could not change this PDF."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Set the top, bottom, left and right margins, or the same on all sides.",
+      "Choose Make pages bigger or Keep page size, shrink content, and which pages to change.",
+      "Press Add margins, then download the file."
+    ]
   },
   "pdf-interleave": {
     "name": "Merge Front & Back Scans",
@@ -576,7 +648,13 @@
       "merge": "Merge scans",
       "failed": "Could not merge these files.",
       "pagesCount": "{n} pages"
-    }
+    },
+    "howto": [
+      "Choose Two files, or One file if all the fronts come before all the backs.",
+      "Drop the front sides and the back sides of your scan. Nothing is uploaded.",
+      "Keep Backs are in reverse order on if you flipped the whole stack to scan the backs.",
+      "Press Merge scans, then download the correctly ordered PDF."
+    ]
   },
   "pdf-to-html": {
     "name": "PDF to HTML",
@@ -604,7 +682,13 @@
       "preview": "Preview",
       "note": "Only the text is converted: layout, images and tables become simple flowing HTML. Headings are guessed from font size and weight.",
       "pagesLabel": "Pages"
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Choose whether to detect headings, keep bold and italic, and mark page breaks.",
+      "Check the preview or the code, and pick a full HTML page or body only.",
+      "Press Download HTML to save the file."
+    ]
   },
   "pdf-word-counter": {
     "name": "PDF Word Counter",
@@ -637,7 +721,13 @@
       "page": "Page",
       "topWords": "Most used words",
       "count": "Count"
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Wait a moment while the text of every page is read on your device.",
+      "See the words, characters, sentences, reading time and the count for each page.",
+      "Download the text or a CSV of the counts per page."
+    ]
   },
   "pdf-presentation": {
     "name": "PDF Presentation Mode",
@@ -664,7 +754,13 @@
       "keyBlank": "black or white screen",
       "keyGoto": "go to slide",
       "keyEnds": "first or last"
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Press Present full screen to start the slideshow.",
+      "Move with the arrow keys, a click or a swipe. Press B or W for a black or white screen.",
+      "Press Start timer to time your talk, and Escape to leave full screen."
+    ]
   },
   "pdf-page-dimensions": {
     "name": "PDF Page Size & Orientation",
@@ -692,7 +788,13 @@
       "page": "Page",
       "custom": "Custom",
       "note": "Sizes are the visible area (CropBox) as shown on screen, with page rotation applied. 1 inch = 72 pt = 25.4 mm."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "See the size, paper name, orientation and rotation of every page.",
+      "Change the unit, or turn on Show all page boxes for the technical details.",
+      "Copy the table or download it as a CSV file."
+    ]
   },
   "pdf-version": {
     "name": "PDF Version Checker",
@@ -777,7 +879,13 @@
       "v16": "2004, Acrobat 7: AES encryption",
       "v17": "2006, Acrobat 8: ISO 32000-1",
       "v20": "2017, ISO 32000-2"
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "See the PDF version and what year and Acrobat release it belongs to.",
+      "Check encryption and permissions, tagging, PDF/A status and fast web view.",
+      "Unlock a protected file to see the details that need its password."
+    ]
   },
   "pdf-fonts": {
     "name": "PDF Font Inspector",
@@ -845,7 +953,13 @@
       "allGood": "Every font is embedded or is a standard PDF font. The text will look the same everywhere.",
       "warnUnicode": "Some fonts have no ToUnicode map, so copying or searching their text may give wrong characters.",
       "legend": "Subset: only the characters used are embedded (normal and fine). Standard: one of the 14 base PDF fonts every viewer provides."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "See every font the PDF uses and the pages it appears on.",
+      "Check which fonts are embedded, subset or not embedded and will be swapped.",
+      "Filter the list if needed, then copy it or download it as a text file."
+    ]
   },
   "pdf-attachments": {
     "name": "PDF Attachment Extractor",
@@ -871,7 +985,13 @@
       "document": "Document",
       "cannotExtract": "Compressed in a way the browser cannot read",
       "caution": "Attachments can contain anything, including programs. Only open files you trust."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "See every file embedded in the PDF, with its type, size and where it is attached.",
+      "Press the download button next to a file to save it.",
+      "Press Download all (ZIP) to save every attachment at once. Only open files you trust."
+    ]
   },
   "pdf-color-space": {
     "name": "PDF Color Space Inspector",
@@ -945,7 +1065,13 @@
       "kind": "Kind",
       "noPageSpaces": "No named color spaces in page resources (pages use the default device colors).",
       "standards": "Standards"
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "See the color space of every image: RGB, CMYK, grayscale or spot color.",
+      "Check the page color spaces, small images and the output intent for printing.",
+      "Use the result to decide whether the file is ready for print or screen."
+    ]
   },
   "pdf-structure": {
     "name": "PDF Structure Inspector",
@@ -1053,6 +1179,12 @@
       "portrait": "Portrait",
       "landscape": "Landscape",
       "square": "Square"
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Start with the overview: version, pages, file size, fonts, images and security.",
+      "Switch sections to see the document info, file structure, features and each page.",
+      "Press Download report (JSON) to keep the full report."
+    ]
   }
 }

@@ -94,7 +94,13 @@
       "preview": "Podgląd",
       "limits": "Konwertowane są teksty, zdjęcia, kształty, tabele, tła i kolory motywu. Wykresy, SmartArt, wideo, animacje i niektóre efekty nie są obsługiwane, a niezainstalowane czcionki są zastępowane, więc przed zapisaniem sprawdź podgląd.",
       "skippedNote": "Elementy, których nie udało się wyświetlić: {n} (wykresy, diagramy lub obrazy EMF/WMF)."
-    }
+    },
+    "howto": [
+      "Upuść tutaj prezentację .pptx lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Sprawdź podgląd. Włącz opcję Uwzględnij ukryte slajdy, jeśli też mają się znaleźć w pliku.",
+      "Naciśnij Zapisz jako PDF. Otworzy się okno drukowania przeglądarki.",
+      "Jako drukarkę wybierz Zapisz jako PDF, włącz Grafikę w tle i zapisz."
+    ]
   },
   "pdf-to-png": {
     "name": "PDF na PNG",
@@ -202,7 +208,13 @@
       "fitInfo": "Każda strona będzie mieć rozmiar {size}. Zawartość zostanie powiększona lub pomniejszona i wyśrodkowana z zachowaniem proporcji. Linki i pola formularzy zostaną zachowane.",
       "noScaleInfo": "Każda strona będzie mieć rozmiar {size}. Zawartość zachowa swój rozmiar i zostanie wyśrodkowana, więc większe strony zostaną przycięte, a mniejsze dostaną białe obramowanie.",
       "failed": "Nie udało się zmienić rozmiaru tego pliku PDF."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz nowy rozmiar strony, np. A4 lub Letter, albo ustaw własną szerokość i wysokość.",
+      "Wybierz Dopasuj do strony, aby zmniejszyć lub powiększyć zawartość, albo Zachowaj oryginalną skalę.",
+      "Naciśnij Zmień rozmiar PDF, a potem pobierz nowy plik."
+    ]
   },
   "pdf-flatten": {
     "name": "Spłaszcz formularz PDF",
@@ -236,7 +248,13 @@
       "typeButton": "Przycisk",
       "typeSignature": "Podpis",
       "typeOther": "Inne"
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF z wypełnionymi formularzami lub komentarzami. Nic nie jest wysyłane na serwer.",
+      "Sprawdź listę pól formularza i komentarzy znalezionych przez narzędzie.",
+      "Wybierz, czy spłaszczyć pola formularza, komentarze czy jedno i drugie.",
+      "Naciśnij Spłaszcz PDF, a potem pobierz plik. Odpowiedzi nie będzie już można zmienić."
+    ]
   },
   "pdf-page-counter": {
     "name": "Licznik stron PDF",
@@ -255,7 +273,13 @@
       "portrait": "Pionowa",
       "landscape": "Pozioma",
       "orient": "Pionowe: {p}, poziome: {l}"
-    }
+    },
+    "howto": [
+      "Upuść tutaj jeden lub wiele plików PDF. Zabezpieczone pliki też działają.",
+      "Poczekaj chwilę, aż strony w każdym pliku zostaną policzone na Twoim urządzeniu.",
+      "Sprawdź łączną liczbę stron, średnią oraz rozmiar papieru i orientację każdego pliku.",
+      "Skopiuj liczby lub pobierz je jako plik CSV."
+    ]
   },
   "markdown-to-pdf": {
     "name": "Markdown na PDF",
@@ -274,7 +298,13 @@
       "loadFile": "Otwiera plik .md lub .txt w edytorze",
       "print": "Zapisz jako PDF",
       "printHint": "Otwiera okno drukowania przeglądarki: jako drukarkę wybierz „Zapisz jako PDF”. Tekst pozostaje zaznaczalny i działa każdy język."
-    }
+    },
+    "howto": [
+      "Wpisz lub wklej Markdown albo otwórz plik .md lub .txt.",
+      "Wybierz styl, rozmiar tekstu, papier i marginesy, a potem sprawdź podgląd.",
+      "Naciśnij Zapisz jako PDF. Otworzy się okno drukowania przeglądarki.",
+      "Jako drukarkę wybierz Zapisz jako PDF i zapisz. Tekst nadal można zaznaczać."
+    ]
   },
   "text-to-pdf": {
     "name": "Tekst na PDF",
@@ -297,7 +327,13 @@
       "pages": "Strony: {n}",
       "tryExample": "Wypróbuj przykład",
       "example": "Notatki ze spotkania - 4 grudnia\n\nObecni: Sam, Priya, Leo\n\n1. Termin premiery przesunięto na 15 stycznia.\n2. Priya prześle ostateczny cennik do piątku.\n3. Leo sprawdza wyceny druku broszury.\n\nNastępne spotkanie: czwartek o 10:00."
-    }
+    },
+    "howto": [
+      "Wpisz lub wklej tekst albo otwórz plik .txt.",
+      "Wybierz czcionkę, rozmiar, interlinię, papier, marginesy i numery stron.",
+      "Naciśnij Utwórz PDF i pobierz plik.",
+      "Dla języków, których nie obsługują wbudowane czcionki, użyj opcji Drukuj / Zapisz jako PDF."
+    ]
   },
   "pdf-to-webp": {
     "name": "PDF na WebP",
@@ -385,7 +421,13 @@
       "save": "Zapisz z nowym hasłem",
       "removeInfo": "Zapisuje kopię bez hasła i ograniczeń. Każdy, kto ma plik, będzie mógł go otworzyć i edytować.",
       "removeBtn": "Usuń zabezpieczenie"
-    }
+    },
+    "howto": [
+      "Upuść tutaj zabezpieczony PDF i wpisz jego obecne hasło. Nic nie jest wysyłane na serwer.",
+      "Sprawdź obecne zabezpieczenia, a potem wybierz Ustaw nowe hasło lub Usuń zabezpieczenia.",
+      "Nowe hasło wpisz dwukrotnie i ustaw, czy można drukować, kopiować lub edytować.",
+      "Naciśnij Zapisz z nowym hasłem lub Usuń zabezpieczenia, a potem pobierz plik."
+    ]
   },
   "pdf-restrict": {
     "name": "Ogranicz uprawnienia PDF",
@@ -425,7 +467,13 @@
       "presetCustom": "Własne",
       "apply": "Zastosuj ograniczenia",
       "info": "PDF otwiera się bez hasła. Ograniczenia są zaszyfrowane w pliku (AES) i można je znieść tylko hasłem uprawnień."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz gotowe ustawienie, np. Zablokuj kopiowanie i edycję, albo wybierz Własne.",
+      "Ustaw hasło uprawnień lub pozwól narzędziu je wygenerować i zapisz je w bezpiecznym miejscu.",
+      "Naciśnij Zastosuj ograniczenia, a potem pobierz plik. Każdy nadal może go otworzyć i przeczytać."
+    ]
   },
   "pdf-extract-odd-even": {
     "name": "Wyodrębnij strony nieparzyste lub parzyste",
@@ -446,7 +494,13 @@
       "noEven": "Ten PDF ma tylko jedną stronę, więc nie ma stron parzystych.",
       "failed": "Nie udało się wyodrębnić stron.",
       "pagesCount": "Strony: {n}"
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz Nieparzyste, Parzyste lub Oba, jako dwa pliki.",
+      "Włącz Odwróć kolejność, jeśli do druku potrzebujesz stron od końca.",
+      "Pobierz każdy nowy PDF z jego karty."
+    ]
   },
   "pdf-n-up": {
     "name": "PDF N-up (kilka stron na arkuszu)",
@@ -477,7 +531,13 @@
       "create": "Utwórz PDF",
       "summary": "Liczba stron: {pages}, liczba arkuszy: {sheets}.",
       "note": "Linki i pola formularzy nie są zachowywane na połączonych arkuszach. Tekst i grafika pozostają ostre i zaznaczalne."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz, ile stron ma się zmieścić na arkuszu, a także rozmiar i orientację arkusza.",
+      "W razie potrzeby ustaw kolejność stron, marginesy, odstępy i obramowania.",
+      "Naciśnij Utwórz PDF, a potem pobierz plik."
+    ]
   },
   "pdf-booklet": {
     "name": "Tworzenie broszur z PDF",
@@ -517,7 +577,13 @@
       "back": "Tył",
       "leftCol": "Lewa",
       "rightCol": "Prawa"
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz rozmiar arkusza, stronę oprawy i liczbę arkuszy w każdej broszurze.",
+      "Naciśnij Utwórz broszurę, a potem pobierz plik.",
+      "Wydrukuj dwustronnie z obracaniem wzdłuż krótszej krawędzi, złóż stos na pół i zepnij zszywkami."
+    ]
   },
   "pdf-margins": {
     "name": "Dodaj marginesy do PDF",
@@ -550,7 +616,13 @@
       "shrinkInfo": "Strona zachowuje rozmiar, a zawartość jest pomniejszana, aby zrobić miejsce.",
       "tooBig": "Marginesy są większe niż strona.",
       "failed": "Nie można zmienić tego pliku PDF."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Ustaw marginesy: górny, dolny, lewy i prawy, albo taki sam ze wszystkich stron.",
+      "Wybierz Powiększ strony lub Zachowaj rozmiar strony i zmniejsz zawartość, a także strony do zmiany.",
+      "Naciśnij Dodaj marginesy, a potem pobierz plik."
+    ]
   },
   "pdf-interleave": {
     "name": "Łączenie skanów przodów i tyłów",
@@ -576,7 +648,13 @@
       "merge": "Połącz skany",
       "failed": "Nie można połączyć tych plików.",
       "pagesCount": "Liczba stron: {n}"
-    }
+    },
+    "howto": [
+      "Wybierz Dwa pliki albo Jeden plik, jeśli wszystkie przednie strony są przed wszystkimi tylnymi.",
+      "Upuść skany przednich i tylnych stron. Nic nie jest wysyłane na serwer.",
+      "Pozostaw włączoną opcję Tylne strony są w odwrotnej kolejności, jeśli do ich skanowania odwrócono cały stos.",
+      "Naciśnij Połącz skany, a potem pobierz PDF z właściwą kolejnością stron."
+    ]
   },
   "pdf-to-html": {
     "name": "PDF na HTML",
@@ -604,7 +682,13 @@
       "preview": "Podgląd",
       "note": "Konwertowany jest tylko tekst: układ, obrazy i tabele stają się prostym, ciągłym HTML. Nagłówki są rozpoznawane na podstawie rozmiaru i grubości czcionki.",
       "pagesLabel": "Strony"
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz, czy wykrywać nagłówki, zachować pogrubienie i kursywę oraz oznaczać podziały stron.",
+      "Sprawdź podgląd lub kod i wybierz pełną stronę HTML albo samą sekcję body.",
+      "Naciśnij Pobierz HTML, aby zapisać plik."
+    ]
   },
   "pdf-word-counter": {
     "name": "Licznik słów w PDF",
@@ -637,7 +721,13 @@
       "page": "Strona",
       "topWords": "Najczęstsze słowa",
       "count": "Liczba"
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Poczekaj chwilę, aż tekst ze wszystkich stron zostanie odczytany na Twoim urządzeniu.",
+      "Sprawdź liczbę słów, znaków i zdań, czas czytania oraz wyniki dla każdej strony.",
+      "Pobierz tekst lub plik CSV z liczbami dla poszczególnych stron."
+    ]
   },
   "pdf-presentation": {
     "name": "Tryb prezentacji PDF",
@@ -664,7 +754,13 @@
       "keyBlank": "czarny lub biały ekran",
       "keyGoto": "przejdź do slajdu",
       "keyEnds": "pierwszy lub ostatni"
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Naciśnij Prezentuj na pełnym ekranie, aby rozpocząć pokaz slajdów.",
+      "Przełączaj slajdy strzałkami, kliknięciem lub przesunięciem palcem. Naciśnij B lub W, aby wyświetlić czarny lub biały ekran.",
+      "Naciśnij Włącz stoper, aby mierzyć czas wystąpienia, a Escape, aby wyjść z pełnego ekranu."
+    ]
   },
   "pdf-page-dimensions": {
     "name": "Rozmiar i orientacja stron PDF",
@@ -692,7 +788,13 @@
       "page": "Strona",
       "custom": "Niestandardowy",
       "note": "Rozmiary dotyczą obszaru widocznego na ekranie (CropBox), z uwzględnieniem obrotu strony. 1 cal = 72 pt = 25.4 mm."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Sprawdź rozmiar, nazwę formatu, orientację i obrót każdej strony.",
+      "Zmień jednostkę lub włącz Pokaż wszystkie ramki strony, aby zobaczyć szczegóły techniczne.",
+      "Skopiuj tabelę lub pobierz ją jako plik CSV."
+    ]
   },
   "pdf-version": {
     "name": "Sprawdzanie wersji PDF",
@@ -777,7 +879,13 @@
       "v16": "2004, Acrobat 7: szyfrowanie AES",
       "v17": "2006, Acrobat 8: ISO 32000-1",
       "v20": "2017, ISO 32000-2"
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Sprawdź wersję PDF oraz rok i wydanie programu Acrobat, którym odpowiada.",
+      "Sprawdź szyfrowanie i uprawnienia, tagowanie, status PDF/A i szybkie wyświetlanie w sieci.",
+      "Odblokuj zabezpieczony plik, aby zobaczyć szczegóły wymagające hasła."
+    ]
   },
   "pdf-fonts": {
     "name": "Inspektor czcionek PDF",
@@ -845,7 +953,13 @@
       "allGood": "Każda czcionka jest osadzona lub jest standardową czcionką PDF. Tekst wszędzie będzie wyglądać tak samo.",
       "warnUnicode": "Niektóre czcionki nie mają mapy ToUnicode, więc kopiowanie lub wyszukiwanie tekstu może dawać błędne znaki.",
       "legend": "Podzbiór: osadzone są tylko użyte znaki (to normalne i w porządku). Standardowa: jedna z 14 podstawowych czcionek PDF dostępnych w każdej przeglądarce PDF."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Zobacz wszystkie czcionki użyte w pliku PDF i strony, na których występują.",
+      "Sprawdź, które czcionki są osadzone, osadzone jako podzbiór lub nieosadzone i zostaną zastąpione.",
+      "W razie potrzeby przefiltruj listę, a potem skopiuj ją lub pobierz jako plik tekstowy."
+    ]
   },
   "pdf-attachments": {
     "name": "Wyodrębnianie załączników z PDF",
@@ -871,7 +985,13 @@
       "document": "Dokument",
       "cannotExtract": "Skompresowany w sposób, którego przeglądarka nie obsługuje",
       "caution": "Załączniki mogą zawierać cokolwiek, także programy. Otwieraj tylko zaufane pliki."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Zobacz wszystkie pliki osadzone w PDF wraz z typem, rozmiarem i miejscem dołączenia.",
+      "Naciśnij przycisk pobierania obok pliku, aby go zapisać.",
+      "Naciśnij Pobierz wszystko (ZIP), aby zapisać wszystkie załączniki naraz. Otwieraj tylko zaufane pliki."
+    ]
   },
   "pdf-color-space": {
     "name": "Inspektor przestrzeni barw PDF",
@@ -945,7 +1065,13 @@
       "kind": "Rodzaj",
       "noPageSpaces": "Brak nazwanych przestrzeni barw w zasobach stron (strony używają domyślnych kolorów urządzenia).",
       "standards": "Standardy"
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Sprawdź przestrzeń kolorów każdego obrazu: RGB, CMYK, skala szarości lub kolor dodatkowy.",
+      "Sprawdź przestrzenie kolorów stron, małe obrazy i docelowy profil wyjściowy do druku.",
+      "Na podstawie wyników oceń, czy plik jest gotowy do druku, czy do wyświetlania na ekranie."
+    ]
   },
   "pdf-structure": {
     "name": "Inspektor struktury PDF",
@@ -1053,6 +1179,12 @@
       "portrait": "Pionowa",
       "landscape": "Pozioma",
       "square": "Kwadrat"
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Zacznij od przeglądu: wersja, strony, rozmiar pliku, czcionki, obrazy i zabezpieczenia.",
+      "Przełączaj sekcje, aby zobaczyć informacje o dokumencie, strukturę pliku, funkcje i każdą stronę.",
+      "Naciśnij Pobierz raport (JSON), aby zachować pełny raport."
+    ]
   }
 }

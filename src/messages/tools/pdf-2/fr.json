@@ -94,7 +94,13 @@
       "preview": "Aperçu",
       "limits": "Le texte, les images, les formes, les tableaux, les arrière-plans et les couleurs du thème sont convertis. Les graphiques, SmartArt, vidéos, animations et certains effets ne le sont pas, et les polices non installées sont remplacées : vérifiez donc l'aperçu avant d'enregistrer.",
       "skippedNote": "{n} élément(s) n'ont pas pu être affichés (graphiques, diagrammes ou images EMF/WMF)."
-    }
+    },
+    "howto": [
+      "Déposez une présentation .pptx ici ou choisissez-en une. Rien n'est mis en ligne.",
+      "Vérifiez l'aperçu. Activez « Inclure les diapositives masquées » si vous les voulez aussi.",
+      "Cliquez sur « Enregistrer en PDF ». La fenêtre d'impression de votre navigateur s'ouvre.",
+      "Choisissez « Enregistrer au format PDF » comme imprimante, activez « Graphiques d'arrière-plan » et enregistrez."
+    ]
   },
   "pdf-to-png": {
     "name": "PDF en PNG",
@@ -202,7 +208,13 @@
       "fitInfo": "Chaque page devient {size}. Le contenu est agrandi ou réduit pour tenir et centré, en conservant ses proportions. Les liens et champs de formulaire sont conservés.",
       "noScaleInfo": "Chaque page devient {size}. Le contenu garde sa taille et est centré : les pages plus grandes sont donc rognées et les plus petites reçoivent des bordures blanches.",
       "failed": "Impossible de redimensionner ce PDF."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est mis en ligne.",
+      "Choisissez le nouveau format de page, comme A4 ou Letter, ou définissez une largeur et une hauteur personnalisées.",
+      "Choisissez « Ajuster à la page » pour réduire ou agrandir le contenu, ou « Conserver l'échelle d'origine ».",
+      "Cliquez sur « Redimensionner le PDF », puis téléchargez le nouveau fichier."
+    ]
   },
   "pdf-flatten": {
     "name": "Aplatir un formulaire PDF",
@@ -236,7 +248,13 @@
       "typeButton": "Bouton",
       "typeSignature": "Signature",
       "typeOther": "Autre"
-    }
+    },
+    "howto": [
+      "Déposez ici un PDF contenant des formulaires remplis ou des commentaires. Rien n'est mis en ligne.",
+      "Consultez la liste des champs de formulaire et des commentaires trouvés par l'outil.",
+      "Choisissez d'aplatir les champs de formulaire, les commentaires ou les deux.",
+      "Cliquez sur « Aplatir le PDF », puis téléchargez le fichier. Les réponses ne pourront plus être modifiées."
+    ]
   },
   "pdf-page-counter": {
     "name": "Compteur de pages PDF",
@@ -255,7 +273,13 @@
       "portrait": "Portrait",
       "landscape": "Paysage",
       "orient": "{p} portrait, {l} paysage"
-    }
+    },
+    "howto": [
+      "Déposez un ou plusieurs PDF ici. Les fichiers protégés fonctionnent aussi.",
+      "Patientez pendant que chaque fichier est analysé sur votre appareil.",
+      "Consultez le nombre total de pages, la moyenne, ainsi que le format et l'orientation de chaque fichier.",
+      "Copiez les chiffres ou téléchargez-les dans un fichier CSV."
+    ]
   },
   "markdown-to-pdf": {
     "name": "Markdown en PDF",
@@ -274,7 +298,13 @@
       "loadFile": "Ouvre un fichier .md ou .txt dans l'éditeur",
       "print": "Enregistrer en PDF",
       "printHint": "Ouvre la boîte de dialogue d'impression de votre navigateur : choisissez « Enregistrer au format PDF » comme imprimante. Le texte reste sélectionnable et toutes les langues fonctionnent."
-    }
+    },
+    "howto": [
+      "Saisissez ou collez du Markdown, ou ouvrez un fichier .md ou .txt.",
+      "Choisissez un style, la taille du texte, le papier et les marges, puis vérifiez l'aperçu.",
+      "Cliquez sur « Enregistrer en PDF ». La fenêtre d'impression de votre navigateur s'ouvre.",
+      "Choisissez « Enregistrer au format PDF » comme imprimante et enregistrez. Le texte reste sélectionnable."
+    ]
   },
   "text-to-pdf": {
     "name": "Texte en PDF",
@@ -297,7 +327,13 @@
       "pages": "{n} pages",
       "tryExample": "Essayer un exemple",
       "example": "Notes de réunion - 4 décembre\n\nParticipants : Sam, Priya, Leo\n\n1. La date de lancement passe au 15 janvier.\n2. Priya enverra la liste de prix finale vendredi.\n3. Leo vérifie les devis d'impression de la brochure.\n\nProchaine réunion : jeudi à 10h00."
-    }
+    },
+    "howto": [
+      "Saisissez ou collez votre texte, ou ouvrez un fichier .txt.",
+      "Choisissez la police, la taille, l'interligne, le papier, les marges et les numéros de page.",
+      "Cliquez sur « Créer le PDF » et téléchargez le fichier.",
+      "Pour les langues non prises en charge par les polices intégrées, utilisez plutôt « Imprimer / Enregistrer en PDF »."
+    ]
   },
   "pdf-to-webp": {
     "name": "PDF en WebP",
@@ -385,7 +421,13 @@
       "save": "Enregistrer avec le nouveau mot de passe",
       "removeInfo": "Enregistre une copie sans mot de passe ni restriction. Toute personne disposant du fichier peut alors l'ouvrir et le modifier.",
       "removeBtn": "Supprimer la protection"
-    }
+    },
+    "howto": [
+      "Déposez ici un PDF protégé et saisissez son mot de passe actuel. Rien n'est mis en ligne.",
+      "Vérifiez la protection actuelle, puis choisissez « Définir un nouveau mot de passe » ou « Retirer la protection ».",
+      "Pour un nouveau mot de passe, saisissez-le deux fois et indiquez ce que les utilisateurs peuvent imprimer, copier ou modifier.",
+      "Cliquez sur « Enregistrer avec le nouveau mot de passe » ou « Retirer la protection », puis téléchargez le fichier."
+    ]
   },
   "pdf-restrict": {
     "name": "Restreindre les autorisations d'un PDF",
@@ -425,7 +467,13 @@
       "presetCustom": "Personnalisé",
       "apply": "Appliquer les restrictions",
       "info": "Le PDF s'ouvre sans mot de passe. Les restrictions sont chiffrées dans le fichier (AES) et levées uniquement avec le mot de passe des autorisations."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est mis en ligne.",
+      "Choisissez un préréglage, comme « Empêcher la copie et la modification », ou « Personnalisé ».",
+      "Définissez un mot de passe d'autorisations ou laissez l'outil en générer un, puis conservez-le en lieu sûr.",
+      "Cliquez sur « Appliquer les restrictions », puis téléchargez le fichier. Tout le monde peut toujours l'ouvrir et le lire."
+    ]
   },
   "pdf-extract-odd-even": {
     "name": "Extraire les pages paires ou impaires",
@@ -446,7 +494,13 @@
       "noEven": "Ce PDF n'a qu'une page : il n'y a donc pas de pages paires.",
       "failed": "Impossible d'extraire les pages.",
       "pagesCount": "{n} pages"
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est mis en ligne.",
+      "Choisissez « Impaires », « Paires » ou « Les deux, en deux fichiers ».",
+      "Activez « Inverser l'ordre » s'il vous faut les pages à l'envers pour l'impression.",
+      "Téléchargez chaque nouveau PDF depuis sa carte."
+    ]
   },
   "pdf-n-up": {
     "name": "PDF N-up (pages par feuille)",
@@ -477,7 +531,13 @@
       "create": "Créer le PDF",
       "summary": "{pages} pages tiennent sur {sheets} feuilles.",
       "note": "Les liens et champs de formulaire ne sont pas conservés sur les feuilles combinées. Le texte et les graphismes restent nets et sélectionnables."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est mis en ligne.",
+      "Choisissez le nombre de pages par feuille, ainsi que le format et l'orientation de la feuille.",
+      "Réglez au besoin l'ordre des pages, les marges, l'espacement et les bordures.",
+      "Cliquez sur « Créer le PDF », puis téléchargez le fichier."
+    ]
   },
   "pdf-booklet": {
     "name": "Créateur de livret PDF",
@@ -517,7 +577,13 @@
       "back": "Verso",
       "leftCol": "Gauche",
       "rightCol": "Droite"
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est mis en ligne.",
+      "Choisissez le format de la feuille, le côté de reliure et le nombre de feuilles par livret.",
+      "Cliquez sur « Créer le livret », puis téléchargez le fichier.",
+      "Imprimez en recto verso avec retournement sur le bord court, pliez la pile en deux et agrafez."
+    ]
   },
   "pdf-margins": {
     "name": "Ajouter des marges à un PDF",
@@ -550,7 +616,13 @@
       "shrinkInfo": "La page garde sa taille et le contenu est réduit pour faire de la place.",
       "tooBig": "Les marges sont plus grandes que la page.",
       "failed": "Impossible de modifier ce PDF."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est mis en ligne.",
+      "Réglez les marges haute, basse, gauche et droite, ou la même marge sur tous les côtés.",
+      "Choisissez « Agrandir les pages » ou « Garder le format, réduire le contenu », puis les pages à modifier.",
+      "Cliquez sur « Ajouter des marges », puis téléchargez le fichier."
+    ]
   },
   "pdf-interleave": {
     "name": "Fusionner les scans recto et verso",
@@ -576,7 +648,13 @@
       "merge": "Fusionner les scans",
       "failed": "Impossible de fusionner ces fichiers.",
       "pagesCount": "{n} pages"
-    }
+    },
+    "howto": [
+      "Choisissez « Deux fichiers », ou « Un fichier » si tous les rectos précèdent tous les versos.",
+      "Déposez les rectos et les versos de votre numérisation. Rien n'est mis en ligne.",
+      "Laissez « Versos dans l'ordre inverse » activé si vous avez retourné toute la pile pour numériser les versos.",
+      "Cliquez sur « Fusionner les numérisations », puis téléchargez le PDF remis dans le bon ordre."
+    ]
   },
   "pdf-to-html": {
     "name": "PDF en HTML",
@@ -604,7 +682,13 @@
       "preview": "Aperçu",
       "note": "Seul le texte est converti : la mise en page, les images et les tableaux deviennent du HTML simple et continu. Les titres sont déduits de la taille et de la graisse de la police.",
       "pagesLabel": "Pages"
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est mis en ligne.",
+      "Choisissez s'il faut détecter les titres, conserver le gras et l'italique et marquer les sauts de page.",
+      "Vérifiez l'aperçu ou le code, et choisissez une page HTML complète ou seulement le contenu de la balise body.",
+      "Cliquez sur « Télécharger le HTML » pour enregistrer le fichier."
+    ]
   },
   "pdf-word-counter": {
     "name": "Compteur de mots PDF",
@@ -637,7 +721,13 @@
       "page": "Page",
       "topWords": "Mots les plus utilisés",
       "count": "Nombre"
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est mis en ligne.",
+      "Patientez pendant que le texte de chaque page est lu sur votre appareil.",
+      "Consultez le nombre de mots, de caractères et de phrases, le temps de lecture et le décompte par page.",
+      "Téléchargez le texte ou un fichier CSV du décompte par page."
+    ]
   },
   "pdf-presentation": {
     "name": "Mode présentation PDF",
@@ -664,7 +754,13 @@
       "keyBlank": "écran noir ou blanc",
       "keyGoto": "aller à la diapositive",
       "keyEnds": "première ou dernière"
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est mis en ligne.",
+      "Cliquez sur « Présenter en plein écran » pour lancer le diaporama.",
+      "Naviguez avec les flèches du clavier, un clic ou un balayage. Appuyez sur B ou W pour un écran noir ou blanc.",
+      "Cliquez sur « Lancer le minuteur » pour chronométrer votre exposé, et appuyez sur Escape pour quitter le plein écran."
+    ]
   },
   "pdf-page-dimensions": {
     "name": "Format et orientation des pages PDF",
@@ -692,7 +788,13 @@
       "page": "Page",
       "custom": "Personnalisé",
       "note": "Les tailles correspondent à la zone visible (CropBox) affichée à l'écran, rotation de page appliquée. 1 pouce = 72 pt = 25,4 mm."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est mis en ligne.",
+      "Consultez les dimensions, le nom du format, l'orientation et la rotation de chaque page.",
+      "Changez d'unité, ou activez « Afficher toutes les boîtes de page » pour les détails techniques.",
+      "Copiez le tableau ou téléchargez-le dans un fichier CSV."
+    ]
   },
   "pdf-version": {
     "name": "Vérificateur de version PDF",
@@ -777,7 +879,13 @@
       "v16": "2004, Acrobat 7 : chiffrement AES",
       "v17": "2006, Acrobat 8 : ISO 32000-1",
       "v20": "2017, ISO 32000-2"
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est mis en ligne.",
+      "Consultez la version du PDF, ainsi que l'année et la version d'Acrobat correspondantes.",
+      "Vérifiez le chiffrement et les autorisations, le balisage, la conformité PDF/A et l'affichage rapide des pages Web.",
+      "Déverrouillez un fichier protégé pour voir les détails qui nécessitent son mot de passe."
+    ]
   },
   "pdf-fonts": {
     "name": "Inspecteur de polices PDF",
@@ -845,7 +953,13 @@
       "allGood": "Toutes les polices sont intégrées ou sont des polices PDF standard. Le texte aura le même aspect partout.",
       "warnUnicode": "Certaines polices n'ont pas de table ToUnicode : copier ou rechercher leur texte peut donc donner des caractères erronés.",
       "legend": "Sous-ensemble : seuls les caractères utilisés sont intégrés (normal et correct). Standard : l'une des 14 polices PDF de base fournies par toutes les visionneuses."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est mis en ligne.",
+      "Consultez toutes les polices utilisées par le PDF et les pages où elles apparaissent.",
+      "Vérifiez quelles polices sont intégrées, en sous-ensemble, ou non intégrées et donc remplacées.",
+      "Filtrez la liste au besoin, puis copiez-la ou téléchargez-la dans un fichier texte."
+    ]
   },
   "pdf-attachments": {
     "name": "Extracteur de pièces jointes PDF",
@@ -871,7 +985,13 @@
       "document": "Document",
       "cannotExtract": "Compressé d'une manière que le navigateur ne peut pas lire",
       "caution": "Les pièces jointes peuvent contenir n'importe quoi, y compris des programmes. N'ouvrez que des fichiers de confiance."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est mis en ligne.",
+      "Consultez tous les fichiers intégrés au PDF, avec leur type, leur taille et leur emplacement.",
+      "Cliquez sur le bouton de téléchargement à côté d'un fichier pour l'enregistrer.",
+      "Cliquez sur « Tout télécharger (ZIP) » pour enregistrer toutes les pièces jointes d'un coup. N'ouvrez que les fichiers de confiance."
+    ]
   },
   "pdf-color-space": {
     "name": "Inspecteur d'espaces colorimétriques PDF",
@@ -945,7 +1065,13 @@
       "kind": "Nature",
       "noPageSpaces": "Aucun espace colorimétrique nommé dans les ressources des pages (les pages utilisent les couleurs par défaut de l'appareil).",
       "standards": "Normes"
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est mis en ligne.",
+      "Consultez l'espace colorimétrique de chaque image : RGB, CMYK, niveaux de gris ou ton direct.",
+      "Vérifiez les espaces colorimétriques des pages, les petites images et le profil de sortie pour l'impression.",
+      "Utilisez le résultat pour savoir si le fichier est prêt pour l'impression ou pour l'écran."
+    ]
   },
   "pdf-structure": {
     "name": "Inspecteur de structure PDF",
@@ -1053,6 +1179,12 @@
       "portrait": "Portrait",
       "landscape": "Paysage",
       "square": "Carré"
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est mis en ligne.",
+      "Commencez par la vue d'ensemble : version, pages, taille du fichier, polices, images et sécurité.",
+      "Changez de section pour voir les informations du document, la structure du fichier, les fonctionnalités et chaque page.",
+      "Cliquez sur « Télécharger le rapport (JSON) » pour conserver le rapport complet."
+    ]
   }
 }

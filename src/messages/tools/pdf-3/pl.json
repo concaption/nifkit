@@ -260,6 +260,12 @@
       "password": "Hasło",
       "unlock": "Odblokuj",
       "wrongPassword": "To hasło jest nieprawidłowe."
-    }
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest wysyłane na serwer.",
+      "Wybierz limit rozmiaru, np. 200 KB lub 1 MB, albo wpisz własny w polu Inny rozmiar.",
+      "Poczekaj, aż narzędzie sprawdzi różne poziomy jakości i zachowa najlepszy, który mieści się w limicie. Sprawdź podgląd strony 1.",
+      "Pobierz plik. Jeśli nadal się nie mieści, spróbuj opcji Czarno-białe lub Zezwól na strony jako obrazy."
+    ]
   }
 }

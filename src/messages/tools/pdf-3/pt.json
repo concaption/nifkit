@@ -260,6 +260,12 @@
       "password": "Senha",
       "unlock": "Desbloquear",
       "wrongPassword": "Essa senha não está correta."
-    }
+    },
+    "howto": [
+      "Arraste um PDF para cá ou escolha um. Nada é enviado.",
+      "Escolha o limite de tamanho, como 200 KB ou 1 MB, ou digite o seu em Outro tamanho.",
+      "Aguarde enquanto a ferramenta testa níveis de qualidade e mantém o melhor que couber no limite. Confira a prévia da página 1.",
+      "Baixe o arquivo. Se ainda não couber, tente Preto e branco ou Permitir páginas como imagens."
+    ]
   }
 }

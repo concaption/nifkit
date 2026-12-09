@@ -260,6 +260,12 @@
       "password": "Password",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Pick the size limit, such as 200 KB or 1 MB, or type your own in Other size.",
+      "Wait while the tool tries quality levels and keeps the best one that fits. Check the page 1 preview.",
+      "Download the file. If it still does not fit, try Black and white or Allow pages as images."
+    ]
   }
 }

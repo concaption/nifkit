@@ -260,6 +260,12 @@
       "password": "Passwort",
       "unlock": "Entsperren",
       "wrongPassword": "Dieses Passwort ist nicht richtig."
-    }
+    },
+    "howto": [
+      "Zieh eine PDF hierher oder wähle eine aus. Nichts wird hochgeladen.",
+      "Wähle das Größenlimit, z. B. 200 KB oder 1 MB, oder gib unter „Andere Größe“ ein eigenes ein.",
+      "Warte, während das Tool verschiedene Qualitätsstufen testet und die beste passende behält. Prüfe die Vorschau von Seite 1.",
+      "Lade die Datei herunter. Passt sie immer noch nicht, probiere „Schwarz-Weiß“ oder „Seiten als Bilder erlauben“."
+    ]
   }
 }

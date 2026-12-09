@@ -94,7 +94,13 @@
       "preview": "Pré-visualização",
       "limits": "Texto, imagens, formas, tabelas, planos de fundo e cores do tema são convertidos. Gráficos, SmartArt, vídeos, animações e alguns efeitos não são, e fontes que você não tem instaladas são substituídas, então confira a pré-visualização antes de salvar.",
       "skippedNote": "{n} item(ns) não puderam ser exibidos (gráficos, diagramas ou imagens EMF/WMF)."
-    }
+    },
+    "howto": [
+      "Solte uma apresentação .pptx aqui ou escolha uma. Nada é enviado.",
+      "Confira a pré-visualização. Ative Incluir slides ocultos se quiser incluí-los também.",
+      "Clique em Salvar como PDF. A janela de impressão do navegador será aberta.",
+      "Escolha Salvar como PDF como impressora, ative Gráficos de plano de fundo e salve."
+    ]
   },
   "pdf-to-png": {
     "name": "PDF para PNG",
@@ -202,7 +208,13 @@
       "fitInfo": "Todas as páginas ficarão em {size}. O conteúdo é ampliado ou reduzido para caber e centralizado, mantendo as proporções. Links e campos de formulário são mantidos.",
       "noScaleInfo": "Todas as páginas ficarão em {size}. O conteúdo mantém o tamanho e é centralizado, então páginas maiores são cortadas e as menores ganham bordas brancas.",
       "failed": "Não foi possível redimensionar este PDF."
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Escolha o novo tamanho de página, como A4 ou Carta, ou defina largura e altura personalizadas.",
+      "Escolha Ajustar à página para reduzir ou ampliar o conteúdo, ou Manter escala original.",
+      "Clique em Redimensionar PDF e baixe o novo arquivo."
+    ]
   },
   "pdf-flatten": {
     "name": "Achatar formulário PDF",
@@ -236,7 +248,13 @@
       "typeButton": "Botão",
       "typeSignature": "Assinatura",
       "typeOther": "Outro"
-    }
+    },
+    "howto": [
+      "Solte aqui um PDF com formulários preenchidos ou comentários. Nada é enviado.",
+      "Confira a lista de campos de formulário e comentários que a ferramenta encontrou.",
+      "Escolha se quer achatar os campos de formulário, os comentários ou ambos.",
+      "Clique em Achatar PDF e baixe o arquivo. As respostas não poderão mais ser alteradas."
+    ]
   },
   "pdf-page-counter": {
     "name": "Contador de páginas PDF",
@@ -255,7 +273,13 @@
       "portrait": "Retrato",
       "landscape": "Paisagem",
       "orient": "{p} em retrato, {l} em paisagem"
-    }
+    },
+    "howto": [
+      "Solte um ou vários PDFs aqui. Arquivos protegidos também funcionam.",
+      "Aguarde um instante enquanto cada arquivo é contado no seu dispositivo.",
+      "Veja o total de páginas, a média e o tamanho de papel e a orientação de cada arquivo.",
+      "Copie os números ou baixe-os como arquivo CSV."
+    ]
   },
   "markdown-to-pdf": {
     "name": "Markdown para PDF",
@@ -274,7 +298,13 @@
       "loadFile": "Abre um arquivo .md ou .txt no editor",
       "print": "Salvar como PDF",
       "printHint": "Abre a janela de impressão do navegador: escolha \"Salvar como PDF\" como impressora. O texto continua selecionável e todos os idiomas funcionam."
-    }
+    },
+    "howto": [
+      "Digite ou cole Markdown, ou abra um arquivo .md ou .txt.",
+      "Escolha o estilo, o tamanho do texto, o papel e as margens, e confira a pré-visualização.",
+      "Clique em Salvar como PDF. A janela de impressão do navegador será aberta.",
+      "Escolha Salvar como PDF como impressora e salve. O texto continua selecionável."
+    ]
   },
   "text-to-pdf": {
     "name": "Texto para PDF",
@@ -297,7 +327,13 @@
       "pages": "{n} páginas",
       "tryExample": "Testar um exemplo",
       "example": "Anotações da reunião - 4 de dezembro\n\nParticipantes: Sam, Priya, Leo\n\n1. Data de lançamento adiada para 15 de janeiro.\n2. Priya vai enviar a lista de preços final até sexta-feira.\n3. Leo está vendo os orçamentos de impressão do folheto.\n\nPróxima reunião: quinta-feira às 10:00."
-    }
+    },
+    "howto": [
+      "Digite ou cole seu texto, ou abra um arquivo .txt.",
+      "Escolha a fonte, o tamanho, o espaçamento entre linhas, o papel, as margens e a numeração de páginas.",
+      "Clique em Criar PDF e baixe o arquivo.",
+      "Para idiomas que as fontes integradas não suportam, use Imprimir / Salvar como PDF."
+    ]
   },
   "pdf-to-webp": {
     "name": "PDF para WebP",
@@ -385,7 +421,13 @@
       "save": "Salvar com nova senha",
       "removeInfo": "Salva uma cópia sem senha e sem restrições. Qualquer pessoa com o arquivo poderá abri-lo e editá-lo.",
       "removeBtn": "Remover proteção"
-    }
+    },
+    "howto": [
+      "Solte um PDF protegido aqui e digite a senha atual. Nada é enviado.",
+      "Confira a proteção atual e escolha Definir nova senha ou Remover proteção.",
+      "Para uma nova senha, digite-a duas vezes e defina o que se pode imprimir, copiar ou editar.",
+      "Clique em Salvar com nova senha ou Remover proteção e baixe o arquivo."
+    ]
   },
   "pdf-restrict": {
     "name": "Restringir permissões de PDF",
@@ -425,7 +467,13 @@
       "presetCustom": "Personalizado",
       "apply": "Aplicar restrições",
       "info": "O PDF abre sem senha. As restrições são criptografadas no arquivo (AES) e só podem ser removidas com a senha de permissões."
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Escolha uma predefinição, como Impedir cópia e edição, ou escolha Personalizado.",
+      "Defina uma senha de permissões ou deixe a ferramenta gerar uma, e guarde-a em um lugar seguro.",
+      "Clique em Aplicar restrições e baixe o arquivo. Qualquer pessoa ainda poderá abri-lo e lê-lo."
+    ]
   },
   "pdf-extract-odd-even": {
     "name": "Extrair páginas ímpares ou pares",
@@ -446,7 +494,13 @@
       "noEven": "Este PDF tem apenas uma página, então não há páginas pares.",
       "failed": "Não foi possível extrair as páginas.",
       "pagesCount": "{n} páginas"
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Escolha Ímpares, Pares ou Ambas, em dois arquivos.",
+      "Ative Inverter a ordem se precisar das páginas de trás para frente para imprimir.",
+      "Baixe cada novo PDF no respectivo cartão."
+    ]
   },
   "pdf-n-up": {
     "name": "PDF N-up (páginas por folha)",
@@ -477,7 +531,13 @@
       "create": "Criar PDF",
       "summary": "{pages} páginas cabem em {sheets} folhas.",
       "note": "Links e campos de formulário não são mantidos nas folhas combinadas. Textos e gráficos continuam nítidos e selecionáveis."
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Escolha quantas páginas vão em cada folha, além do tamanho e da orientação da folha.",
+      "Defina a ordem das páginas, as margens, o espaçamento e as bordas, se precisar.",
+      "Clique em Criar PDF e baixe o arquivo."
+    ]
   },
   "pdf-booklet": {
     "name": "Criador de Livreto em PDF",
@@ -517,7 +577,13 @@
       "back": "Verso",
       "leftCol": "Esquerda",
       "rightCol": "Direita"
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Escolha o tamanho da folha, o lado da encadernação e quantas folhas vão em cada livreto.",
+      "Clique em Criar livreto e baixe o arquivo.",
+      "Imprima em frente e verso, virando na borda curta, dobre a pilha ao meio e grampeie."
+    ]
   },
   "pdf-margins": {
     "name": "Adicionar Margens ao PDF",
@@ -550,7 +616,13 @@
       "shrinkInfo": "A página mantém o tamanho e o conteúdo é reduzido para abrir espaço.",
       "tooBig": "As margens são maiores que a página.",
       "failed": "Não foi possível alterar este PDF."
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Defina as margens superior, inferior, esquerda e direita, ou a mesma em todos os lados.",
+      "Escolha Aumentar as páginas ou Manter o tamanho e reduzir o conteúdo, e quais páginas alterar.",
+      "Clique em Adicionar margens e baixe o arquivo."
+    ]
   },
   "pdf-interleave": {
     "name": "Juntar Digitalizações de Frente e Verso",
@@ -576,7 +648,13 @@
       "merge": "Juntar digitalizações",
       "failed": "Não foi possível juntar estes arquivos.",
       "pagesCount": "{n} páginas"
-    }
+    },
+    "howto": [
+      "Escolha Dois arquivos, ou Um arquivo se todas as frentes vierem antes de todos os versos.",
+      "Solte as frentes e os versos da sua digitalização. Nada é enviado.",
+      "Mantenha Os versos estão em ordem inversa ativado se você virou a pilha inteira para digitalizar os versos.",
+      "Clique em Juntar digitalizações e baixe o PDF na ordem correta."
+    ]
   },
   "pdf-to-html": {
     "name": "PDF para HTML",
@@ -604,7 +682,13 @@
       "preview": "Prévia",
       "note": "Apenas o texto é convertido: layout, imagens e tabelas viram um HTML simples e corrido. Os títulos são deduzidos pelo tamanho e peso da fonte.",
       "pagesLabel": "Páginas"
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Escolha se quer detectar títulos, manter negrito e itálico e marcar quebras de página.",
+      "Confira a pré-visualização ou o código e escolha uma página HTML completa ou só o body.",
+      "Clique em Baixar HTML para salvar o arquivo."
+    ]
   },
   "pdf-word-counter": {
     "name": "Contador de Palavras em PDF",
@@ -637,7 +721,13 @@
       "page": "Página",
       "topWords": "Palavras mais usadas",
       "count": "Quantidade"
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Aguarde um instante enquanto o texto de cada página é lido no seu dispositivo.",
+      "Veja as palavras, os caracteres, as frases, o tempo de leitura e a contagem de cada página.",
+      "Baixe o texto ou um CSV com as contagens por página."
+    ]
   },
   "pdf-presentation": {
     "name": "Modo de Apresentação de PDF",
@@ -664,7 +754,13 @@
       "keyBlank": "tela preta ou branca",
       "keyGoto": "ir para o slide",
       "keyEnds": "primeiro ou último"
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Clique em Apresentar em tela cheia para iniciar a apresentação.",
+      "Navegue com as setas, um clique ou deslizando o dedo. Pressione B ou W para uma tela preta ou branca.",
+      "Clique em Iniciar cronômetro para marcar o tempo da sua fala e pressione Escape para sair da tela cheia."
+    ]
   },
   "pdf-page-dimensions": {
     "name": "Tamanho e Orientação de Páginas PDF",
@@ -692,7 +788,13 @@
       "page": "Página",
       "custom": "Personalizado",
       "note": "Os tamanhos são da área visível (CropBox) exibida na tela, com a rotação da página aplicada. 1 polegada = 72 pt = 25.4 mm."
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Veja o tamanho, o nome do papel, a orientação e a rotação de cada página.",
+      "Mude a unidade ou ative Mostrar todas as caixas de página para ver os detalhes técnicos.",
+      "Copie a tabela ou baixe-a como arquivo CSV."
+    ]
   },
   "pdf-version": {
     "name": "Verificador de Versão de PDF",
@@ -777,7 +879,13 @@
       "v16": "2004, Acrobat 7: criptografia AES",
       "v17": "2006, Acrobat 8: ISO 32000-1",
       "v20": "2017, ISO 32000-2"
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Veja a versão do PDF e a qual ano e versão do Acrobat ela corresponde.",
+      "Confira a criptografia e as permissões, as tags, o status PDF/A e a visualização rápida na Web.",
+      "Desbloqueie um arquivo protegido para ver os detalhes que exigem a senha."
+    ]
   },
   "pdf-fonts": {
     "name": "Inspetor de Fontes de PDF",
@@ -845,7 +953,13 @@
       "allGood": "Todas as fontes estão incorporadas ou são fontes padrão do PDF. O texto terá a mesma aparência em qualquer lugar.",
       "warnUnicode": "Algumas fontes não têm mapa ToUnicode, então copiar ou pesquisar o texto delas pode resultar em caracteres errados.",
       "legend": "Subconjunto: apenas os caracteres usados são incorporados (normal e sem problemas). Padrão: uma das 14 fontes básicas do PDF que todo leitor oferece."
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Veja todas as fontes usadas no PDF e as páginas em que aparecem.",
+      "Confira quais fontes estão incorporadas, em subconjunto ou não incorporadas e serão substituídas.",
+      "Filtre a lista se precisar e depois copie-a ou baixe-a como arquivo de texto."
+    ]
   },
   "pdf-attachments": {
     "name": "Extrator de Anexos de PDF",
@@ -871,7 +985,13 @@
       "document": "Documento",
       "cannotExtract": "Compactado de um modo que o navegador não consegue ler",
       "caution": "Anexos podem conter qualquer coisa, inclusive programas. Abra apenas arquivos em que você confia."
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Veja todos os arquivos incorporados no PDF, com o tipo, o tamanho e onde estão anexados.",
+      "Clique no botão de download ao lado de um arquivo para salvá-lo.",
+      "Clique em Baixar tudo (ZIP) para salvar todos os anexos de uma vez. Só abra arquivos em que você confia."
+    ]
   },
   "pdf-color-space": {
     "name": "Inspetor de Espaço de Cor de PDF",
@@ -945,7 +1065,13 @@
       "kind": "Categoria",
       "noPageSpaces": "Nenhum espaço de cor nomeado nos recursos da página (as páginas usam as cores padrão do dispositivo).",
       "standards": "Padrões"
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Veja o espaço de cor de cada imagem: RGB, CMYK, escala de cinza ou cor especial.",
+      "Confira os espaços de cor das páginas, as imagens pequenas e o output intent para impressão.",
+      "Use o resultado para decidir se o arquivo está pronto para impressão ou para tela."
+    ]
   },
   "pdf-structure": {
     "name": "Inspetor de estrutura de PDF",
@@ -1053,6 +1179,12 @@
       "portrait": "Retrato",
       "landscape": "Paisagem",
       "square": "Quadrado"
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Comece pela visão geral: versão, páginas, tamanho do arquivo, fontes, imagens e segurança.",
+      "Alterne entre as seções para ver as informações do documento, a estrutura do arquivo, os recursos e cada página.",
+      "Clique em Baixar relatório (JSON) para guardar o relatório completo."
+    ]
   }
 }

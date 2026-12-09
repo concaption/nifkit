@@ -260,6 +260,12 @@
       "password": "Mật khẩu",
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả một tệp PDF vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Chọn giới hạn dung lượng, ví dụ 200 KB hoặc 1 MB, hoặc tự nhập trong mục Kích thước khác.",
+      "Chờ công cụ thử các mức chất lượng và giữ lại mức tốt nhất vừa giới hạn. Kiểm tra bản xem trước trang 1.",
+      "Tải tệp xuống. Nếu vẫn chưa vừa, hãy thử Đen trắng hoặc Cho phép trang dạng hình ảnh."
+    ]
   }
 }

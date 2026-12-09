@@ -94,7 +94,13 @@
       "preview": "Vorschau",
       "limits": "Text, Bilder, Formen, Tabellen, Hintergründe und Designfarben werden umgewandelt. Diagramme, SmartArt, Videos, Animationen und manche Effekte nicht, und nicht installierte Schriftarten werden ersetzt. Prüfe daher vor dem Speichern die Vorschau.",
       "skippedNote": "{n} Element(e) konnten nicht angezeigt werden (Diagramme, Schaubilder oder EMF/WMF-Bilder)."
-    }
+    },
+    "howto": [
+      "Ziehe eine .pptx-Präsentation hierher oder wähle sie aus. Nichts wird hochgeladen.",
+      "Prüfe die Vorschau. Aktiviere „Ausgeblendete Folien einschließen“, wenn du diese auch haben möchtest.",
+      "Drücke „Als PDF speichern“. Das Druckfenster deines Browsers öffnet sich.",
+      "Wähle „Als PDF speichern“ als Drucker, aktiviere „Hintergrundgrafiken“ und speichere."
+    ]
   },
   "pdf-to-png": {
     "name": "PDF in PNG",
@@ -202,7 +208,13 @@
       "fitInfo": "Jede Seite wird {size}. Der Inhalt wird passend vergrößert oder verkleinert und zentriert, die Proportionen bleiben erhalten. Links und Formularfelder bleiben erhalten.",
       "noScaleInfo": "Jede Seite wird {size}. Der Inhalt behält seine Größe und wird zentriert, daher werden größere Seiten beschnitten und kleinere erhalten weiße Ränder.",
       "failed": "Die Größe dieses PDF konnte nicht geändert werden."
-    }
+    },
+    "howto": [
+      "Ziehe ein PDF hierher oder wähle eines aus. Nichts wird hochgeladen.",
+      "Wähle das neue Seitenformat, z. B. A4 oder Letter, oder lege Breite und Höhe selbst fest.",
+      "Wähle „An Seite anpassen“, um den Inhalt zu verkleinern oder zu vergrößern, oder „Originalgröße beibehalten“.",
+      "Drücke „PDF-Größe ändern“ und lade dann die neue Datei herunter."
+    ]
   },
   "pdf-flatten": {
     "name": "PDF-Formular reduzieren",
@@ -236,7 +248,13 @@
       "typeButton": "Schaltfläche",
       "typeSignature": "Unterschrift",
       "typeOther": "Sonstiges"
-    }
+    },
+    "howto": [
+      "Ziehe ein PDF mit ausgefüllten Formularen oder Kommentaren hierher. Nichts wird hochgeladen.",
+      "Prüfe die Liste der gefundenen Formularfelder und Kommentare.",
+      "Wähle, ob Formularfelder, Kommentare oder beides reduziert werden sollen.",
+      "Drücke „PDF reduzieren“ und lade die Datei herunter. Die Antworten können nicht mehr geändert werden."
+    ]
   },
   "pdf-page-counter": {
     "name": "PDF-Seitenzähler",
@@ -255,7 +273,13 @@
       "portrait": "Hochformat",
       "landscape": "Querformat",
       "orient": "{p} Hochformat, {l} Querformat"
-    }
+    },
+    "howto": [
+      "Ziehe ein oder mehrere PDFs hierher. Geschützte Dateien funktionieren auch.",
+      "Warte kurz, während jede Datei auf deinem Gerät gezählt wird.",
+      "Sieh dir die Gesamtseitenzahl, den Durchschnitt sowie Papierformat und Ausrichtung jeder Datei an.",
+      "Kopiere die Zahlen oder lade sie als CSV-Datei herunter."
+    ]
   },
   "markdown-to-pdf": {
     "name": "Markdown in PDF",
@@ -274,7 +298,13 @@
       "loadFile": "Öffnet eine .md- oder .txt-Datei im Editor",
       "print": "Als PDF speichern",
       "printHint": "Öffnet den Druckdialog deines Browsers: Wähle „Als PDF speichern“ als Drucker. Der Text bleibt markierbar und jede Sprache funktioniert."
-    }
+    },
+    "howto": [
+      "Tippe Markdown ein oder füge es ein, oder öffne eine .md- oder .txt-Datei.",
+      "Wähle Stil, Textgröße, Papier und Ränder und prüfe die Vorschau.",
+      "Drücke „Als PDF speichern“. Das Druckfenster deines Browsers öffnet sich.",
+      "Wähle „Als PDF speichern“ als Drucker und speichere. Der Text bleibt markierbar."
+    ]
   },
   "text-to-pdf": {
     "name": "Text in PDF",
@@ -297,7 +327,13 @@
       "pages": "{n} Seiten",
       "tryExample": "Beispiel ausprobieren",
       "example": "Besprechungsnotizen - 4. Dezember\n\nTeilnehmende: Sam, Priya, Leo\n\n1. Der Starttermin wurde auf den 15. Januar verschoben.\n2. Priya schickt bis Freitag die endgültige Preisliste.\n3. Leo prüft die Druckangebote für die Broschüre.\n\nNächstes Treffen: Donnerstag um 10:00 Uhr."
-    }
+    },
+    "howto": [
+      "Tippe deinen Text ein oder füge ihn ein, oder öffne eine .txt-Datei.",
+      "Wähle Schriftart, Größe, Zeilenabstand, Papier, Ränder und Seitenzahlen.",
+      "Drücke „PDF erstellen“ und lade die Datei herunter.",
+      "Für Sprachen, die die integrierten Schriften nicht abdecken, nutze stattdessen „Drucken / Als PDF speichern“."
+    ]
   },
   "pdf-to-webp": {
     "name": "PDF in WebP",
@@ -385,7 +421,13 @@
       "save": "Mit neuem Passwort speichern",
       "removeInfo": "Speichert eine Kopie ohne Passwort und ohne Einschränkungen. Jeder mit der Datei kann sie dann öffnen und bearbeiten.",
       "removeBtn": "Schutz entfernen"
-    }
+    },
+    "howto": [
+      "Ziehe ein geschütztes PDF hierher und gib das aktuelle Passwort ein. Nichts wird hochgeladen.",
+      "Prüfe den aktuellen Schutz und wähle dann „Neues Passwort festlegen“ oder „Schutz entfernen“.",
+      "Gib ein neues Passwort zweimal ein und lege fest, was gedruckt, kopiert oder bearbeitet werden darf.",
+      "Drücke „Mit neuem Passwort speichern“ oder „Schutz entfernen“ und lade die Datei herunter."
+    ]
   },
   "pdf-restrict": {
     "name": "PDF-Berechtigungen einschränken",
@@ -425,7 +467,13 @@
       "presetCustom": "Benutzerdefiniert",
       "apply": "Einschränkungen anwenden",
       "info": "Das PDF lässt sich ohne Passwort öffnen. Die Einschränkungen werden verschlüsselt (AES) in der Datei gespeichert und nur mit dem Berechtigungspasswort aufgehoben."
-    }
+    },
+    "howto": [
+      "Ziehe ein PDF hierher oder wähle eines aus. Nichts wird hochgeladen.",
+      "Wähle eine Vorlage, z. B. „Kopieren und Bearbeiten verhindern“, oder „Benutzerdefiniert“.",
+      "Lege ein Berechtigungspasswort fest oder lass eines erzeugen und bewahre es sicher auf.",
+      "Drücke „Einschränkungen anwenden“ und lade die Datei herunter. Jeder kann sie weiterhin öffnen und lesen."
+    ]
   },
   "pdf-extract-odd-even": {
     "name": "Ungerade oder gerade Seiten extrahieren",
@@ -446,7 +494,13 @@
       "noEven": "Dieses PDF hat nur eine Seite, also gibt es keine geraden Seiten.",
       "failed": "Die Seiten konnten nicht extrahiert werden.",
       "pagesCount": "{n} Seiten"
-    }
+    },
+    "howto": [
+      "Ziehe ein PDF hierher oder wähle eines aus. Nichts wird hochgeladen.",
+      "Wähle „Ungerade“, „Gerade“ oder „Beide“ als zwei Dateien.",
+      "Aktiviere „Reihenfolge umkehren“, wenn du die Seiten zum Drucken rückwärts brauchst.",
+      "Lade jedes neue PDF über seine Karte herunter."
+    ]
   },
   "pdf-n-up": {
     "name": "N-up-PDF (Seiten pro Blatt)",
@@ -477,7 +531,13 @@
       "create": "PDF erstellen",
       "summary": "{pages} Seiten passen auf {sheets} Blätter.",
       "note": "Links und Formularfelder bleiben auf den kombinierten Blättern nicht erhalten. Text und Grafiken bleiben scharf und markierbar."
-    }
+    },
+    "howto": [
+      "Ziehe ein PDF hierher oder wähle eines aus. Nichts wird hochgeladen.",
+      "Wähle, wie viele Seiten auf jedes Blatt kommen, sowie Blattformat und Ausrichtung.",
+      "Lege bei Bedarf Seitenreihenfolge, Ränder, Abstand und Rahmen fest.",
+      "Drücke „PDF erstellen“ und lade die Datei herunter."
+    ]
   },
   "pdf-booklet": {
     "name": "PDF-Broschüre erstellen",
@@ -517,7 +577,13 @@
       "back": "Rückseite",
       "leftCol": "Links",
       "rightCol": "Rechts"
-    }
+    },
+    "howto": [
+      "Ziehe ein PDF hierher oder wähle eines aus. Nichts wird hochgeladen.",
+      "Wähle Blattformat, Bindeseite und die Anzahl der Blätter pro Broschüre.",
+      "Drücke „Broschüre erstellen“ und lade die Datei herunter.",
+      "Drucke beidseitig mit Spiegelung an der kurzen Seite, falte den Stapel in der Mitte und hefte ihn."
+    ]
   },
   "pdf-margins": {
     "name": "Ränder zu PDF hinzufügen",
@@ -550,7 +616,13 @@
       "shrinkInfo": "Die Seite behält ihre Größe, der Inhalt wird verkleinert, um Platz zu schaffen.",
       "tooBig": "Die Ränder sind größer als die Seite.",
       "failed": "Diese PDF konnte nicht geändert werden."
-    }
+    },
+    "howto": [
+      "Ziehe ein PDF hierher oder wähle eines aus. Nichts wird hochgeladen.",
+      "Lege die Ränder oben, unten, links und rechts fest oder denselben Rand für alle Seiten.",
+      "Wähle „Seiten vergrößern“ oder „Seitenformat beibehalten, Inhalt verkleinern“ und die zu ändernden Seiten.",
+      "Drücke „Ränder hinzufügen“ und lade die Datei herunter."
+    ]
   },
   "pdf-interleave": {
     "name": "Vorder- und Rückseiten-Scans zusammenführen",
@@ -576,7 +648,13 @@
       "merge": "Scans zusammenführen",
       "failed": "Diese Dateien konnten nicht zusammengeführt werden.",
       "pagesCount": "{n} Seiten"
-    }
+    },
+    "howto": [
+      "Wähle „Zwei Dateien“ oder „Eine Datei“, wenn alle Vorderseiten vor allen Rückseiten kommen.",
+      "Ziehe die Vorderseiten und die Rückseiten deines Scans hierher. Nichts wird hochgeladen.",
+      "Lass „Rückseiten sind in umgekehrter Reihenfolge“ aktiviert, wenn du zum Scannen der Rückseiten den ganzen Stapel umgedreht hast.",
+      "Drücke „Scans zusammenführen“ und lade das richtig sortierte PDF herunter."
+    ]
   },
   "pdf-to-html": {
     "name": "PDF in HTML",
@@ -604,7 +682,13 @@
       "preview": "Vorschau",
       "note": "Nur der Text wird umgewandelt: Layout, Bilder und Tabellen werden zu einfachem, fließendem HTML. Überschriften werden anhand von Schriftgröße und -stärke geschätzt.",
       "pagesLabel": "Seiten"
-    }
+    },
+    "howto": [
+      "Ziehe ein PDF hierher oder wähle eines aus. Nichts wird hochgeladen.",
+      "Wähle, ob Überschriften erkannt, Fett und Kursiv beibehalten und Seitenumbrüche markiert werden sollen.",
+      "Prüfe die Vorschau oder den Code und wähle eine vollständige HTML-Seite oder nur den Body.",
+      "Drücke „HTML herunterladen“, um die Datei zu speichern."
+    ]
   },
   "pdf-word-counter": {
     "name": "PDF-Wortzähler",
@@ -637,7 +721,13 @@
       "page": "Seite",
       "topWords": "Häufigste Wörter",
       "count": "Anzahl"
-    }
+    },
+    "howto": [
+      "Ziehe ein PDF hierher oder wähle eines aus. Nichts wird hochgeladen.",
+      "Warte kurz, während der Text jeder Seite auf deinem Gerät gelesen wird.",
+      "Sieh dir Wörter, Zeichen, Sätze, Lesezeit und die Anzahl pro Seite an.",
+      "Lade den Text oder eine CSV-Datei mit den Werten pro Seite herunter."
+    ]
   },
   "pdf-presentation": {
     "name": "PDF-Präsentationsmodus",
@@ -664,7 +754,13 @@
       "keyBlank": "schwarzer oder weißer Bildschirm",
       "keyGoto": "zu Folie springen",
       "keyEnds": "erste oder letzte"
-    }
+    },
+    "howto": [
+      "Ziehe ein PDF hierher oder wähle eines aus. Nichts wird hochgeladen.",
+      "Drücke „Im Vollbild präsentieren“, um die Diashow zu starten.",
+      "Blättere mit den Pfeiltasten, per Klick oder Wischen. Drücke B oder W für einen schwarzen oder weißen Bildschirm.",
+      "Drücke „Timer starten“, um die Zeit deines Vortrags zu messen, und Escape, um das Vollbild zu beenden."
+    ]
   },
   "pdf-page-dimensions": {
     "name": "PDF-Seitengröße und -Ausrichtung",
@@ -692,7 +788,13 @@
       "page": "Seite",
       "custom": "Benutzerdefiniert",
       "note": "Die Größen entsprechen dem am Bildschirm sichtbaren Bereich (CropBox), mit angewendeter Seitendrehung. 1 Zoll = 72 pt = 25.4 mm."
-    }
+    },
+    "howto": [
+      "Ziehe ein PDF hierher oder wähle eines aus. Nichts wird hochgeladen.",
+      "Sieh dir Größe, Papierformat, Ausrichtung und Drehung jeder Seite an.",
+      "Ändere die Einheit oder aktiviere „Alle Seitenrahmen anzeigen“ für die technischen Details.",
+      "Kopiere die Tabelle oder lade sie als CSV-Datei herunter."
+    ]
   },
   "pdf-version": {
     "name": "PDF-Version prüfen",
@@ -777,7 +879,13 @@
       "v16": "2004, Acrobat 7: AES-Verschlüsselung",
       "v17": "2006, Acrobat 8: ISO 32000-1",
       "v20": "2017, ISO 32000-2"
-    }
+    },
+    "howto": [
+      "Ziehe ein PDF hierher oder wähle eines aus. Nichts wird hochgeladen.",
+      "Sieh die PDF-Version und zu welchem Jahr und Acrobat-Release sie gehört.",
+      "Prüfe Verschlüsselung und Berechtigungen, Tagging, PDF/A-Status und schnelle Webanzeige.",
+      "Entsperre eine geschützte Datei, um die Details zu sehen, für die ihr Passwort nötig ist."
+    ]
   },
   "pdf-fonts": {
     "name": "PDF-Schriftarten prüfen",
@@ -845,7 +953,13 @@
       "allGood": "Jede Schrift ist eingebettet oder eine PDF-Standardschrift. Der Text sieht überall gleich aus.",
       "warnUnicode": "Einige Schriften haben keine ToUnicode-Zuordnung, daher kann beim Kopieren oder Suchen von Text falsche Zeichen erscheinen.",
       "legend": "Teilmenge: Nur die verwendeten Zeichen sind eingebettet (normal und in Ordnung). Standard: eine der 14 PDF-Basisschriften, die jeder Viewer mitbringt."
-    }
+    },
+    "howto": [
+      "Ziehe ein PDF hierher oder wähle eines aus. Nichts wird hochgeladen.",
+      "Sieh alle Schriften, die das PDF verwendet, und auf welchen Seiten sie vorkommen.",
+      "Prüfe, welche Schriften eingebettet, als Untergruppe eingebettet oder nicht eingebettet sind und ersetzt werden.",
+      "Filtere bei Bedarf die Liste, dann kopiere sie oder lade sie als Textdatei herunter."
+    ]
   },
   "pdf-attachments": {
     "name": "PDF-Anhänge extrahieren",
@@ -871,7 +985,13 @@
       "document": "Dokument",
       "cannotExtract": "Auf eine Weise komprimiert, die der Browser nicht lesen kann",
       "caution": "Anhänge können alles enthalten, auch Programme. Öffne nur Dateien, denen du vertraust."
-    }
+    },
+    "howto": [
+      "Ziehe ein PDF hierher oder wähle eines aus. Nichts wird hochgeladen.",
+      "Sieh jede im PDF eingebettete Datei mit Typ, Größe und der Stelle, an der sie angehängt ist.",
+      "Drücke den Download-Button neben einer Datei, um sie zu speichern.",
+      "Drücke „Alle herunterladen (ZIP)“, um alle Anhänge auf einmal zu speichern. Öffne nur Dateien, denen du vertraust."
+    ]
   },
   "pdf-color-space": {
     "name": "PDF-Farbraum prüfen",
@@ -945,7 +1065,13 @@
       "kind": "Art",
       "noPageSpaces": "Keine benannten Farbräume in den Seitenressourcen (die Seiten nutzen die Standard-Gerätefarben).",
       "standards": "Standards"
-    }
+    },
+    "howto": [
+      "Ziehe ein PDF hierher oder wähle eines aus. Nichts wird hochgeladen.",
+      "Sieh den Farbraum jedes Bildes: RGB, CMYK, Graustufen oder Sonderfarbe.",
+      "Prüfe die Farbräume der Seiten, kleine Bilder und den Output Intent für den Druck.",
+      "Entscheide anhand des Ergebnisses, ob die Datei für Druck oder Bildschirm bereit ist."
+    ]
   },
   "pdf-structure": {
     "name": "PDF-Strukturanalyse",
@@ -1053,6 +1179,12 @@
       "portrait": "Hochformat",
       "landscape": "Querformat",
       "square": "Quadratisch"
-    }
+    },
+    "howto": [
+      "Ziehe ein PDF hierher oder wähle eines aus. Nichts wird hochgeladen.",
+      "Beginne mit der Übersicht: Version, Seiten, Dateigröße, Schriften, Bilder und Sicherheit.",
+      "Wechsle die Bereiche, um Dokumentinfos, Dateistruktur, Funktionen und jede Seite zu sehen.",
+      "Drücke „Bericht herunterladen (JSON)“, um den vollständigen Bericht zu speichern."
+    ]
   }
 }

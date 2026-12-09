@@ -15,6 +15,7 @@ import { Group, Note, SettingsPanel, Toggle } from "./_pdf-3/ui";
 import { compressToSize, targetBytes, type SizeResult, type Step } from "./_pdf-3/tosize";
 
 const PRESETS: { v: number; u: "kb" | "mb" }[] = [
+  { v: 50, u: "kb" },
   { v: 100, u: "kb" },
   { v: 200, u: "kb" },
   { v: 300, u: "kb" },

@@ -94,7 +94,13 @@
       "preview": "Xem trước",
       "limits": "Văn bản, ảnh, hình khối, bảng, nền và màu chủ đề được chuyển đổi. Biểu đồ, SmartArt, video, hoạt ảnh và một số hiệu ứng thì không, còn phông chữ bạn chưa cài sẽ bị thay thế, vì vậy hãy xem trước khi lưu.",
       "skippedNote": "Không hiển thị được {n} mục (biểu đồ, sơ đồ hoặc ảnh EMF/WMF)."
-    }
+    },
+    "howto": [
+      "Thả bản trình chiếu .pptx vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Kiểm tra bản xem trước. Bật Bao gồm slide ẩn nếu bạn cũng muốn có chúng.",
+      "Nhấn Lưu dưới dạng PDF. Cửa sổ in của trình duyệt sẽ mở ra.",
+      "Chọn Lưu dưới dạng PDF làm máy in, bật Đồ họa nền rồi lưu."
+    ]
   },
   "pdf-to-png": {
     "name": "PDF sang PNG",
@@ -202,7 +208,13 @@
       "fitInfo": "Mọi trang sẽ thành {size}. Nội dung được phóng to hoặc thu nhỏ cho vừa và căn giữa, giữ nguyên tỷ lệ. Liên kết và trường biểu mẫu được giữ lại.",
       "noScaleInfo": "Mọi trang sẽ thành {size}. Nội dung giữ nguyên kích thước và được căn giữa, nên trang lớn hơn sẽ bị cắt còn trang nhỏ hơn sẽ có viền trắng.",
       "failed": "Không đổi khổ được PDF này."
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Chọn khổ trang mới, chẳng hạn A4 hoặc Letter, hoặc đặt chiều rộng và chiều cao tùy chỉnh.",
+      "Chọn Co giãn cho vừa để thu nhỏ hoặc phóng to nội dung, hoặc Giữ tỷ lệ gốc.",
+      "Nhấn Đổi khổ PDF, rồi tải tệp mới về."
+    ]
   },
   "pdf-flatten": {
     "name": "Làm phẳng biểu mẫu PDF",
@@ -236,7 +248,13 @@
       "typeButton": "Nút",
       "typeSignature": "Chữ ký",
       "typeOther": "Khác"
-    }
+    },
+    "howto": [
+      "Thả tệp PDF có biểu mẫu đã điền hoặc có nhận xét vào đây. Không có gì được tải lên.",
+      "Kiểm tra danh sách trường biểu mẫu và nhận xét mà công cụ tìm thấy.",
+      "Chọn làm phẳng trường biểu mẫu, nhận xét hoặc cả hai.",
+      "Nhấn Làm phẳng PDF, rồi tải tệp về. Các câu trả lời sẽ không thể thay đổi nữa."
+    ]
   },
   "pdf-page-counter": {
     "name": "Đếm trang PDF",
@@ -255,7 +273,13 @@
       "portrait": "Dọc",
       "landscape": "Ngang",
       "orient": "{p} trang dọc, {l} trang ngang"
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều tệp PDF vào đây. Tệp được bảo vệ cũng dùng được.",
+      "Đợi một chút trong khi từng tệp được đếm trên thiết bị của bạn.",
+      "Xem tổng số trang, số trung bình, khổ giấy và hướng trang của từng tệp.",
+      "Sao chép các số liệu hoặc tải về dưới dạng tệp CSV."
+    ]
   },
   "markdown-to-pdf": {
     "name": "Markdown sang PDF",
@@ -274,7 +298,13 @@
       "loadFile": "Mở tệp .md hoặc .txt trong trình soạn thảo",
       "print": "Lưu thành PDF",
       "printHint": "Mở hộp thoại in của trình duyệt: chọn máy in là \"Lưu dưới dạng PDF\". Văn bản vẫn chọn được và mọi ngôn ngữ đều hiển thị."
-    }
+    },
+    "howto": [
+      "Gõ hoặc dán Markdown, hoặc mở tệp .md hay .txt.",
+      "Chọn kiểu, cỡ chữ, khổ giấy và lề, rồi kiểm tra bản xem trước.",
+      "Nhấn Lưu dưới dạng PDF. Cửa sổ in của trình duyệt sẽ mở ra.",
+      "Chọn Lưu dưới dạng PDF làm máy in rồi lưu. Văn bản vẫn có thể chọn được."
+    ]
   },
   "text-to-pdf": {
     "name": "Văn bản sang PDF",
@@ -297,7 +327,13 @@
       "pages": "{n} trang",
       "tryExample": "Thử ví dụ",
       "example": "Biên bản họp - 4 tháng 12\n\nNgười tham dự: Sam, Priya, Leo\n\n1. Ngày ra mắt dời sang 15 tháng 1.\n2. Priya sẽ gửi bảng giá cuối cùng trước thứ Sáu.\n3. Leo đang kiểm tra báo giá in tờ giới thiệu.\n\nCuộc họp tiếp theo: thứ Năm lúc 10:00."
-    }
+    },
+    "howto": [
+      "Gõ hoặc dán văn bản, hoặc mở tệp .txt.",
+      "Chọn phông chữ, cỡ chữ, giãn dòng, khổ giấy, lề và số trang.",
+      "Nhấn Tạo PDF rồi tải tệp về.",
+      "Với những ngôn ngữ mà phông chữ có sẵn không hỗ trợ, hãy dùng In / Lưu dưới dạng PDF."
+    ]
   },
   "pdf-to-webp": {
     "name": "PDF sang WebP",
@@ -385,7 +421,13 @@
       "save": "Lưu với mật khẩu mới",
       "removeInfo": "Lưu một bản sao không có mật khẩu và hạn chế nào. Bất kỳ ai có tệp đều có thể mở và chỉnh sửa.",
       "removeBtn": "Gỡ bảo vệ"
-    }
+    },
+    "howto": [
+      "Thả tệp PDF được bảo vệ vào đây và nhập mật khẩu hiện tại. Không có gì được tải lên.",
+      "Kiểm tra chế độ bảo vệ hiện tại, rồi chọn Đặt mật khẩu mới hoặc Gỡ bảo vệ.",
+      "Nếu đặt mật khẩu mới, hãy nhập hai lần và chọn những gì người khác được in, sao chép hoặc chỉnh sửa.",
+      "Nhấn Lưu với mật khẩu mới hoặc Gỡ bảo vệ, rồi tải tệp về."
+    ]
   },
   "pdf-restrict": {
     "name": "Hạn chế quyền PDF",
@@ -425,7 +467,13 @@
       "presetCustom": "Tùy chỉnh",
       "apply": "Áp dụng hạn chế",
       "info": "PDF mở được mà không cần mật khẩu. Các hạn chế được mã hóa vào tệp (AES) và chỉ gỡ được bằng mật khẩu phân quyền."
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Chọn một thiết lập sẵn, chẳng hạn Chặn sao chép và chỉnh sửa, hoặc chọn Tùy chỉnh.",
+      "Đặt mật khẩu quyền hạn hoặc để công cụ tạo giúp, và lưu ở nơi an toàn.",
+      "Nhấn Áp dụng hạn chế, rồi tải tệp về. Ai cũng vẫn mở và đọc được tệp."
+    ]
   },
   "pdf-extract-odd-even": {
     "name": "Trích trang lẻ hoặc chẵn",
@@ -446,7 +494,13 @@
       "noEven": "PDF này chỉ có một trang nên không có trang chẵn.",
       "failed": "Không trích được các trang.",
       "pagesCount": "{n} trang"
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Chọn Lẻ, Chẵn hoặc Cả hai, thành hai tệp.",
+      "Bật Đảo ngược thứ tự nếu bạn cần các trang xếp ngược để in.",
+      "Tải từng tệp PDF mới từ thẻ tương ứng."
+    ]
   },
   "pdf-n-up": {
     "name": "PDF N-up (nhiều trang trên một tờ)",
@@ -477,7 +531,13 @@
       "create": "Tạo PDF",
       "summary": "{pages} trang vừa trên {sheets} tờ.",
       "note": "Liên kết và trường biểu mẫu không được giữ lại trên các tờ đã ghép. Văn bản và đồ họa vẫn sắc nét và chọn được."
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Chọn số trang trên mỗi tờ, cùng khổ giấy và hướng giấy.",
+      "Đặt thứ tự trang, lề, khoảng cách và đường viền nếu cần.",
+      "Nhấn Tạo PDF, rồi tải tệp về."
+    ]
   },
   "pdf-booklet": {
     "name": "Tạo sách nhỏ từ PDF",
@@ -517,7 +577,13 @@
       "back": "Mặt sau",
       "leftCol": "Trái",
       "rightCol": "Phải"
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Chọn khổ giấy, cạnh đóng gáy và số tờ trong mỗi tập.",
+      "Nhấn Tạo tập sách, rồi tải tệp về.",
+      "In hai mặt, lật theo cạnh ngắn, gấp đôi xấp giấy và bấm ghim."
+    ]
   },
   "pdf-margins": {
     "name": "Thêm lề cho PDF",
@@ -550,7 +616,13 @@
       "shrinkInfo": "Trang giữ nguyên khổ, nội dung được thu nhỏ để chừa chỗ.",
       "tooBig": "Lề lớn hơn cả trang.",
       "failed": "Không thay đổi được PDF này."
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Đặt lề trên, dưới, trái và phải, hoặc dùng chung một mức cho cả bốn phía.",
+      "Chọn Mở rộng trang hoặc Giữ khổ trang, thu nhỏ nội dung, và chọn các trang cần thay đổi.",
+      "Nhấn Thêm lề, rồi tải tệp về."
+    ]
   },
   "pdf-interleave": {
     "name": "Ghép bản quét mặt trước và sau",
@@ -576,7 +648,13 @@
       "merge": "Ghép bản quét",
       "failed": "Không ghép được các tệp này.",
       "pagesCount": "{n} trang"
-    }
+    },
+    "howto": [
+      "Chọn Hai tệp, hoặc Một tệp nếu tất cả mặt trước nằm trước tất cả mặt sau.",
+      "Thả bản quét mặt trước và mặt sau vào. Không có gì được tải lên.",
+      "Giữ bật Mặt sau theo thứ tự ngược nếu bạn đã lật cả xấp giấy để quét mặt sau.",
+      "Nhấn Ghép bản quét, rồi tải tệp PDF đã xếp đúng thứ tự."
+    ]
   },
   "pdf-to-html": {
     "name": "PDF sang HTML",
@@ -604,7 +682,13 @@
       "preview": "Xem trước",
       "note": "Chỉ văn bản được chuyển đổi: bố cục, hình ảnh và bảng sẽ thành HTML đơn giản, nối tiếp nhau. Tiêu đề được đoán theo cỡ chữ và độ đậm.",
       "pagesLabel": "Trang"
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Chọn có nhận diện tiêu đề, giữ chữ đậm và nghiêng, đánh dấu ngắt trang hay không.",
+      "Kiểm tra bản xem trước hoặc mã, rồi chọn trang HTML đầy đủ hoặc chỉ phần body.",
+      "Nhấn Tải HTML để lưu tệp."
+    ]
   },
   "pdf-word-counter": {
     "name": "Đếm từ trong PDF",
@@ -637,7 +721,13 @@
       "page": "Trang",
       "topWords": "Từ dùng nhiều nhất",
       "count": "Số lần"
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Đợi một chút trong khi văn bản của từng trang được đọc trên thiết bị của bạn.",
+      "Xem số từ, ký tự, câu, thời gian đọc và số liệu của từng trang.",
+      "Tải văn bản hoặc tệp CSV chứa số liệu theo từng trang."
+    ]
   },
   "pdf-presentation": {
     "name": "Trình chiếu PDF",
@@ -664,7 +754,13 @@
       "keyBlank": "màn hình đen hoặc trắng",
       "keyGoto": "đến slide",
       "keyEnds": "đầu hoặc cuối"
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Nhấn Trình chiếu toàn màn hình để bắt đầu.",
+      "Chuyển trang bằng phím mũi tên, nhấp chuột hoặc vuốt. Nhấn B hoặc W để hiện màn hình đen hoặc trắng.",
+      "Nhấn Bắt đầu bấm giờ để canh thời gian nói, và Escape để thoát toàn màn hình."
+    ]
   },
   "pdf-page-dimensions": {
     "name": "Kích thước và hướng trang PDF",
@@ -692,7 +788,13 @@
       "page": "Trang",
       "custom": "Tùy chỉnh",
       "note": "Kích thước là vùng nhìn thấy (CropBox) như hiển thị trên màn hình, đã áp dụng góc xoay trang. 1 inch = 72 pt = 25.4 mm."
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Xem kích thước, tên khổ giấy, hướng và góc xoay của từng trang.",
+      "Đổi đơn vị, hoặc bật Hiện tất cả khung trang để xem chi tiết kỹ thuật.",
+      "Sao chép bảng hoặc tải về dưới dạng tệp CSV."
+    ]
   },
   "pdf-version": {
     "name": "Kiểm tra phiên bản PDF",
@@ -777,7 +879,13 @@
       "v16": "2004, Acrobat 7: mã hóa AES",
       "v17": "2006, Acrobat 8: ISO 32000-1",
       "v20": "2017, ISO 32000-2"
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Xem phiên bản PDF, năm ra đời và bản Acrobat tương ứng.",
+      "Kiểm tra mã hóa và quyền hạn, gắn thẻ, trạng thái PDF/A và chế độ xem web nhanh.",
+      "Mở khóa tệp được bảo vệ để xem các chi tiết cần mật khẩu."
+    ]
   },
   "pdf-fonts": {
     "name": "Kiểm tra phông chữ PDF",
@@ -845,7 +953,13 @@
       "allGood": "Mọi phông chữ đều được nhúng hoặc là phông PDF chuẩn. Chữ sẽ hiển thị giống nhau ở mọi nơi.",
       "warnUnicode": "Một số phông không có bảng ánh xạ ToUnicode, nên khi sao chép hoặc tìm kiếm chữ có thể ra sai ký tự.",
       "legend": "Tập con: chỉ nhúng các ký tự được dùng (bình thường, không sao). Chuẩn: một trong 14 phông PDF cơ bản mà mọi trình xem đều có."
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Xem mọi phông chữ mà tệp PDF dùng và các trang có phông đó.",
+      "Kiểm tra phông nào được nhúng, nhúng một phần, hoặc không được nhúng và sẽ bị thay thế.",
+      "Lọc danh sách nếu cần, rồi sao chép hoặc tải về dưới dạng tệp văn bản."
+    ]
   },
   "pdf-attachments": {
     "name": "Trích xuất tệp đính kèm PDF",
@@ -871,7 +985,13 @@
       "document": "Tài liệu",
       "cannotExtract": "Được nén theo cách trình duyệt không đọc được",
       "caution": "Tệp đính kèm có thể chứa bất cứ thứ gì, kể cả chương trình. Chỉ mở những tệp bạn tin tưởng."
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Xem mọi tệp được nhúng trong PDF, kèm loại, dung lượng và vị trí đính kèm.",
+      "Nhấn nút tải xuống cạnh một tệp để lưu tệp đó.",
+      "Nhấn Tải tất cả (ZIP) để lưu mọi tệp đính kèm cùng lúc. Chỉ mở những tệp bạn tin tưởng."
+    ]
   },
   "pdf-color-space": {
     "name": "Kiểm tra không gian màu PDF",
@@ -945,7 +1065,13 @@
       "kind": "Loại",
       "noPageSpaces": "Không có không gian màu được đặt tên trong tài nguyên trang (trang dùng màu mặc định của thiết bị).",
       "standards": "Tiêu chuẩn"
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Xem không gian màu của từng ảnh: RGB, CMYK, thang độ xám hoặc màu pha.",
+      "Kiểm tra không gian màu của trang, ảnh nhỏ và output intent dùng cho in ấn.",
+      "Dựa vào kết quả để biết tệp đã sẵn sàng để in hay hiển thị trên màn hình chưa."
+    ]
   },
   "pdf-structure": {
     "name": "Trình kiểm tra cấu trúc PDF",
@@ -1053,6 +1179,12 @@
       "portrait": "Dọc",
       "landscape": "Ngang",
       "square": "Vuông"
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Bắt đầu với phần tổng quan: phiên bản, số trang, dung lượng, phông chữ, ảnh và bảo mật.",
+      "Chuyển giữa các mục để xem thông tin tài liệu, cấu trúc tệp, tính năng và từng trang.",
+      "Nhấn Tải báo cáo (JSON) để lưu báo cáo đầy đủ."
+    ]
   }
 }
