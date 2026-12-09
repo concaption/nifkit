@@ -36,7 +36,13 @@
       "takeB": "Pages de B par tour",
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez le premier PDF (A) et le second PDF (B). Rien n’est envoyé en ligne.",
+      "Réglez le nombre de pages de A et de B prises à chaque tour et choisissez par lequel commencer.",
+      "Activez Inverser B si les versos ont été numérisés du dernier au premier, et choisissez quoi faire quand l’un des fichiers est épuisé.",
+      "Cliquez sur Mélanger les PDF et téléchargez le fichier combiné."
+    ]
   },
   "split-pdf-pages-in-half": {
     "name": "Diviser les pages PDF en deux",
@@ -77,7 +83,13 @@
       "unlock": "Déverrouiller",
       "vertical": "Gauche | Droite",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Choisissez la coupe : Gauche | Droite pour les doubles pages ou Haut / Bas, et déplacez la position de coupe si besoin.",
+      "Choisissez les pages à diviser, puis cliquez sur Diviser les pages.",
+      "Vérifiez l’aperçu et téléchargez le PDF."
+    ]
   },
   "pdf-poster": {
     "name": "Créateur de poster PDF",
@@ -123,7 +135,13 @@
       "tooMany": "Cela ferait plus de 400 feuilles. Réduisez l'échelle.",
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Choisissez la page, puis définissez la taille du poster par échelle ou par feuilles (colonnes et lignes).",
+      "Réglez le format de feuille, le chevauchement et les repères de coupe, puis cliquez sur Créer le poster.",
+      "Téléchargez le PDF, imprimez chaque feuille à 100 % et assemblez-les avec du ruban adhésif."
+    ]
   },
   "pdf-overlay": {
     "name": "Superposition PDF",
@@ -168,7 +186,13 @@
       "unlock": "Déverrouiller",
       "whichPage": "Pages de superposition",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez votre PDF, puis le PDF de papier à en-tête ou de superposition. Rien n’est envoyé en ligne.",
+      "Choisissez Sous le contenu ou Sur le contenu, la taille et l’opacité.",
+      "Indiquez quelles pages de superposition vont où et les pages concernées, puis cliquez sur Appliquer la superposition.",
+      "Vérifiez l’aperçu et téléchargez le PDF."
+    ]
   },
   "normalize-pdf-page-size": {
     "name": "Uniformiser la taille des pages PDF",
@@ -216,7 +240,13 @@
       "unlock": "Déverrouiller",
       "width": "Largeur",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Choisissez le format cible, comme A4, Letter ou Personnalisé, et l’orientation.",
+      "Choisissez Ajuster, Remplir ou Étirer, et une couleur pour les zones vides. Cliquez sur Redimensionner les pages.",
+      "Vérifiez l’aperçu et téléchargez le PDF."
+    ]
   },
   "stitch-pdf-pages": {
     "name": "Assembler des pages PDF",
@@ -263,7 +293,13 @@
       "unlock": "Déverrouiller",
       "vertical": "De haut en bas",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Choisissez le sens : De haut en bas ou Côte à côte.",
+      "Réunissez Tout en une page ou Par groupes, et réglez l’espacement, la marge et l’alignement. Cliquez sur Assembler les pages.",
+      "Vérifiez l’aperçu et téléchargez le PDF."
+    ]
   },
   "grayscale-pdf": {
     "name": "PDF en niveaux de gris",
@@ -302,7 +338,13 @@
       "vector": "Convertir les couleurs (garde le texte)",
       "vectorInfo": "Réécrit les opérateurs de couleur, les images RVB et CMJN et les palettes de couleurs en gris. Le texte reste sélectionnable et le fichier reste net. Les dégradés, motifs et tons directs ne peuvent pas être convertis ainsi et sont signalés ci-dessous.",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Choisissez une méthode : Convertir les couleurs garde le texte sélectionnable, Restituer en images donne toujours un gris intégral.",
+      "Choisissez les pages, ou laissez le champ vide pour toutes les prendre, puis cliquez sur Convertir en niveaux de gris.",
+      "Vérifiez l’aperçu et téléchargez le PDF en noir et blanc."
+    ]
   },
   "invert-pdf-colors": {
     "name": "Inverser les couleurs d'un PDF",
@@ -337,7 +379,13 @@
       "vector": "Fusion (garde le texte)",
       "vectorInfo": "Ajoute un calque de fusion inverseur par-dessus chaque page, ce qui garde le texte sélectionnable et le fichier léger. Les commentaires et champs de formulaire placés au-dessus ne sont pas inversés.",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Choisissez une méthode : Fusion garde le texte sélectionnable, Restituer en images fonctionne avec tous les lecteurs.",
+      "Activez Garder les couleurs reconnaissables pour les photos et les graphiques, puis cliquez sur Inverser les couleurs.",
+      "Vérifiez l’aperçu sombre et téléchargez le PDF."
+    ]
   },
   "pdf-background-color": {
     "name": "Couleur de fond d'un PDF",
@@ -371,7 +419,13 @@
       "tintInfo": "Multiplie la couleur sur la page : les zones blanches prennent la couleur et le texte sombre reste sombre. Fonctionne aussi sur les numérisations et les photos.",
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Choisissez une couleur parmi les préréglages ou définissez la vôtre.",
+      "Choisissez une méthode : Derrière le contenu préserve la netteté des pages, Teinte fonctionne sur les scans. Cliquez sur Appliquer le fond.",
+      "Vérifiez l’aperçu et téléchargez le PDF."
+    ]
   },
   "pdf-page-labels": {
     "name": "Étiquettes de pages PDF",
@@ -416,7 +470,13 @@
       "unlock": "Déverrouiller",
       "viewerNote": "Les étiquettes modifient ce qu'affiche la zone de page du lecteur (Acrobat, Aperçu, Chrome, Firefox) ; elles n'impriment pas de numéros sur les pages.",
       "wrongPassword": "Ce mot de passe est incorrect."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne. Les étiquettes existantes sont chargées.",
+      "Partez d’un préréglage, comme les pages liminaires en chiffres romains, puis 1, 2, 3.",
+      "Utilisez Ajouter une plage pour définir où commence chaque numérotation, son style et un préfixe facultatif.",
+      "Cliquez sur Enregistrer les étiquettes et téléchargez le PDF."
+    ]
   },
   "remove-pdf-annotations": {
     "name": "Supprimer les annotations d'un PDF",
@@ -471,7 +531,13 @@
       "typeWidget": "Champs de formulaire",
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe n'est pas correct."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Sous Supprimer, cochez les types à retirer, comme les notes, les surlignages, les dessins ou les liens.",
+      "L’option Conserver les champs de formulaire reste activée pour préserver les champs à remplir. Cliquez sur Supprimer les annotations.",
+      "Vérifiez l’aperçu et téléchargez le PDF nettoyé."
+    ]
   },
   "repair-pdf": {
     "name": "Réparer un PDF",
@@ -529,7 +595,13 @@
       "unlock": "Déverrouiller",
       "unrecoverable": "Ce fichier n'a pas pu être lu du tout. Il est peut-être trop tronqué ou ce n'est pas un PDF.",
       "wrongPassword": "Ce mot de passe n'est pas correct."
-    }
+    },
+    "howto": [
+      "Déposez un PDF qui ne s’ouvre pas ou affiche des erreurs. Rien n’est envoyé en ligne.",
+      "La réparation démarre aussitôt. Consultez le problème détecté et les corrections effectuées.",
+      "S’il manque des pages, réglez la méthode sur Récupérer en images et cliquez à nouveau sur Lancer.",
+      "Téléchargez le PDF réparé."
+    ]
   },
   "extract-pdf-images": {
     "name": "Extraire les images d'un PDF",
@@ -570,7 +642,13 @@
       "skipped": "{n} images n'ont pas pu être décodées et ont été ignorées.",
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe n'est pas correct."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Réglez Masquer les images plus petites que pour ignorer les icônes, et choisissez les pages si vous n’en voulez que certaines.",
+      "Activez Convertir les JPEG en PNG si vous voulez toutes les images en PNG.",
+      "Téléchargez une image, ou Tout télécharger en ZIP."
+    ]
   },
   "rotate-pdf-custom-angle": {
     "name": "Faire pivoter un PDF selon un angle libre",
@@ -611,6 +689,12 @@
       "shrinkInfo": "La page conserve sa taille et le contenu est réduit pour y tenir. Les angles positifs tournent dans le sens horaire.",
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe n'est pas correct."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n’est envoyé en ligne.",
+      "Saisissez un angle. Les angles positifs tournent dans le sens horaire, et les décimales permettent de corriger les légers décalages.",
+      "Choisissez Agrandir pour ajuster ou Garder la taille, rogner les coins, puis appliquez l’angle à toutes les pages ou aux pages sélectionnées.",
+      "Cliquez sur Enregistrer le PDF pivoté et téléchargez-le."
+    ]
   }
 }

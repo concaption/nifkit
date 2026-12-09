@@ -36,7 +36,13 @@
       "unlock": "Desbloquear",
       "wrongPassword": "Essa senha está incorreta.",
       "undo": "Desfazer"
-    }
+    },
+    "howto": [
+      "Adicione PDFs e imagens aqui. Tudo fica no seu dispositivo.",
+      "Arraste as páginas para reordenar ou use os botões de seta. Shift+clique seleciona um intervalo.",
+      "Use Girar, Duplicar, Excluir ou Inserir página em branco nas páginas selecionadas.",
+      "Clique em Salvar PDF, ou em Salvar páginas selecionadas para salvar só as que você escolheu."
+    ]
   },
   "pdf-editor": {
     "name": "Editor de PDF",
@@ -271,7 +277,13 @@
       "zoomIn": "Aumentar zoom",
       "zoomN": "Zoom {n}%",
       "zoomOut": "Diminuir zoom"
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um arquivo. Nada é enviado.",
+      "Escolha uma ferramenta na barra: Editar texto existente, Adicionar texto, Destacar texto, Adicionar assinatura, Ocultar, formas ou Adicionar imagem.",
+      "Clique ou arraste na página para posicionar sua alteração. Use o painel de páginas para reordenar, girar ou adicionar páginas.",
+      "Clique em Exportar PDF para baixar o arquivo editado."
+    ]
   },
   "merge-pdf": {
     "name": "Juntar PDF",

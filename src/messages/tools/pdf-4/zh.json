@@ -31,7 +31,13 @@
       "signatureField": "签名字段:下载后请在 PDF 阅读器中签名。",
       "buttonField": "按钮:没有可填写的值。",
       "maxLength": "最多 {n} 个字符"
-    }
+    },
+    "howto": [
+      "拖入或选择带可填写字段的 PDF。文件不会上传。",
+      "填写文本框、复选框、单选按钮和下拉菜单。点“Load values”可载入之前保存的一组值。",
+      "如果希望答案成为页面内容的一部分，请开启“Flatten”。",
+      "点击“Fill PDF”并下载。点“Save values”可保存答案，下次再用。"
+    ]
   },
   "pdf-add-blank-page": {
     "name": "为 PDF 添加空白页",
@@ -63,7 +69,13 @@
       "outOfRange": "“{part}”超出了 1 到 {n} 的范围。",
       "result": "{before} 页 → {after} 页",
       "blank": "空白页"
-    }
+    },
+    "howto": [
+      "将 PDF 拖到这里或选择文件。文件不会上传。",
+      "在“Where”中选择：“At positions”（开头、结尾或指定页之后）或“After every N pages”（每 N 页之后）。",
+      "设置每处插入几页空白页，页面尺寸可与前一页一致，也可自定义。",
+      "点击“Add page(s)”并下载新的 PDF。"
+    ]
   },
   "pdf-redaction-checker": {
     "name": "PDF 涂黑检查器",
@@ -99,6 +111,12 @@
       "cropCaption": "页面显示的内容",
       "exposed": "仍可被复制的文字",
       "limits": "仅检查文字层。以矢量轮廓绘制或位于图片内的文字无法在此读取,旋转的文字为近似判断。"
-    }
+    },
+    "howto": [
+      "将 PDF 拖到这里或选择文件。文件不会上传。",
+      "开启“Also check light boxes”可查出用白色涂盖的内容；如有需要，还可开启“Report other invisible text”。",
+      "点击“Check PDF”。每条结果都会将仍可复制的文字与页面显示的内容并排列出。",
+      "复制或下载报告。"
+    ]
   }
 }

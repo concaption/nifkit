@@ -31,7 +31,13 @@
       "signatureField": "Trường chữ ký: hãy ký bằng trình đọc PDF sau khi tải về.",
       "buttonField": "Nút: không có giá trị để điền.",
       "maxLength": "Tối đa {n} ký tự"
-    }
+    },
+    "howto": [
+      "Thả vào hoặc chọn một file PDF có các trường điền được. Không có gì bị tải lên.",
+      "Điền vào ô văn bản, ô đánh dấu, nút chọn và danh sách thả xuống. Tải giá trị sẽ khôi phục bộ giá trị đã lưu.",
+      "Bật Làm phẳng nếu muốn câu trả lời trở thành một phần của trang.",
+      "Nhấn Điền PDF rồi tải file xuống. Lưu giá trị sẽ giữ lại câu trả lời cho lần sau."
+    ]
   },
   "pdf-add-blank-page": {
     "name": "Thêm trang trống vào PDF",
@@ -63,7 +69,13 @@
       "outOfRange": "\"{part}\" nằm ngoài phạm vi từ 1 đến {n}.",
       "result": "{before} trang → {after} trang",
       "blank": "Trang trống"
-    }
+    },
+    "howto": [
+      "Thả file PDF vào đây hoặc chọn một file. Không có gì bị tải lên.",
+      "Chọn Vị trí chèn: Tại vị trí (đầu, cuối hoặc sau các trang đã chọn) hoặc Sau mỗi N trang.",
+      "Đặt số trang trống cho mỗi lần chèn và khổ giấy: giống trang liền trước hoặc tùy chỉnh.",
+      "Nhấn Thêm trang rồi tải file PDF mới xuống."
+    ]
   },
   "pdf-redaction-checker": {
     "name": "Kiểm tra che thông tin PDF",
@@ -99,6 +111,12 @@
       "cropCaption": "Nội dung trang hiển thị",
       "exposed": "Văn bản vẫn có thể sao chép",
       "limits": "Chỉ kiểm tra lớp văn bản. Văn bản vẽ dạng đường viền vector hoặc nằm trong hình ảnh không thể đọc được ở đây, và văn bản xoay chỉ được ước lượng."
-    }
+    },
+    "howto": [
+      "Thả file PDF vào đây hoặc chọn một file. Không có gì bị tải lên.",
+      "Bật Kiểm tra cả ô màu sáng để phát hiện chỗ bị che bằng màu trắng, và Báo cáo văn bản ẩn khác nếu cần.",
+      "Nhấn Kiểm tra PDF. Mỗi phát hiện cho thấy văn bản vẫn sao chép được, đặt cạnh những gì hiển thị trên trang.",
+      "Sao chép hoặc tải báo cáo xuống."
+    ]
   }
 }

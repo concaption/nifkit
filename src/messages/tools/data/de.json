@@ -16,7 +16,13 @@
       "lines": "Zeilen",
       "example": "Beispiel ausprobieren",
       "autoFix": "Automatisch reparieren"
-    }
+    },
+    "howto": [
+      "Füge dein JSON ein, klicke auf „Datei öffnen“ oder auf „Beispiel ausprobieren“. Nichts wird hochgeladen.",
+      "Wähle die Einrückung oder „Minimieren“ und aktiviere bei Bedarf „Schlüssel sortieren“ oder „Nicht-ASCII escapen“.",
+      "Wenn das JSON fehlerhaft ist, sieh dir Zeile und Spalte des Fehlers an oder klicke auf „Für mich reparieren“.",
+      "Kopiere das formatierte JSON oder lade es als .json-Datei herunter."
+    ]
   },
   "json-studio": {
     "name": "JSON Studio",
@@ -81,7 +87,13 @@
       "comment": "Kommentare sind in JSON nicht erlaubt.",
       "singleQuote": "Strings und Schlüssel brauchen doppelte, keine einfachen Anführungszeichen.",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Füge JSON ein oder zieh eine .json-Datei hierher. Nichts wird hochgeladen.",
+      "Lege im Tab „Formatieren“ die Einrückung oder „Schlüssel sortieren“ fest und klicke auf „Eingabe formatieren“, um den Text aufzuräumen.",
+      "Wechsle zu „Baum“, um zu stöbern und Pfade zu kopieren, zu „Validieren“, um Fehler zu finden, oder zu „Abfragen“, um Werte herauszusuchen.",
+      "Wandle das JSON im Tab „Konvertieren“ in ein anderes Format um und kopiere oder lade dann das Ergebnis herunter."
+    ]
   },
   "csv-to-json": {
     "name": "CSV zu JSON",
@@ -106,7 +118,13 @@
       "example": "Beispiel ausprobieren",
       "moreOptions": "Mehr Optionen",
       "fewerOptions": "Weniger Optionen"
-    }
+    },
+    "howto": [
+      "Füge CSV ein, klicke auf „Datei öffnen“ oder auf „Beispiel ausprobieren“. Nichts wird hochgeladen.",
+      "Prüfe „Trennzeichen“ und „Erste Zeile ist Kopfzeile“ und aktiviere „Zahlen und Boolesche Werte erkennen“, wenn du echte Datentypen möchtest.",
+      "Wähle die Ausgabeform: Array aus Objekten, Array aus Arrays, Objekt aus Spalten oder JSON Lines.",
+      "Kopiere das JSON oder lade es als Datei herunter."
+    ]
   },
   "json-to-csv": {
     "name": "JSON zu CSV",
@@ -133,7 +151,13 @@
       "fewerOptions": "Weniger Optionen",
       "preview": "Vorschau",
       "rowsShown": "{shown} von {total} Zeilen angezeigt"
-    }
+    },
+    "howto": [
+      "Füge ein JSON-Array aus Objekten ein, klicke auf „Datei öffnen“ oder auf „Beispiel ausprobieren“. Nichts wird hochgeladen.",
+      "Wähle das Trennzeichen und lass „Verschachtelte Objekte abflachen“ aktiviert, damit verschachtelte Schlüssel zu Spalten werden.",
+      "Lege unter „Weitere Optionen“ fest, wie Arrays und Anführungszeichen behandelt werden, und prüfe die Vorschautabelle.",
+      "Kopiere das CSV oder lade es als Datei herunter."
+    ]
   },
   "csv-studio": {
     "name": "CSV Studio",
@@ -169,7 +193,13 @@
       "onlyVisible": "Nur Zeilen, die zur Suche passen",
       "export": "Exportieren",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Füge CSV ein oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Bearbeite Zellen in der Tabelle, füge eine Zeile oder Spalte hinzu und klicke auf einen Spaltennamen, um danach zu sortieren.",
+      "Nutze „Leerzeichen kürzen“, „Leere Zeilen entfernen“ oder „Duplikate entfernen“ und „Zeilen durchsuchen“, um Daten zu finden. Bei Bedarf hilft „Rückgängig“.",
+      "Kopiere das bearbeitete CSV oder lade es herunter."
+    ]
   },
   "json-validator": {
     "name": "JSON-Validator",
@@ -216,7 +246,13 @@
       "example": "Beispiel ausprobieren",
       "autoFix": "Automatisch reparieren",
       "autoFixHint": "Entfernt Kommentare und überzählige Kommas, setzt Schlüssel in Anführungszeichen und wandelt einfache in doppelte Anführungszeichen um. Prüfen Sie das Ergebnis vor der Verwendung."
-    }
+    },
+    "howto": [
+      "Füge JSON ein, zieh eine .json-Datei hierher oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Du siehst sofort „Gültiges JSON“ oder „Ungültiges JSON“, mit Zeile und Spalte des Problems.",
+      "Klicke auf „In Eingabe zeigen“, um zum Fehler zu springen, und lass „Vor doppelten Schlüsseln warnen“ aktiviert, um wiederholte Schlüssel zu finden.",
+      "Ist das JSON gültig, prüfe Wurzeltyp, Größe, Schlüssel und Tiefe oder klicke auf „Formatieren“, um es aufzuräumen."
+    ]
   },
   "json-viewer": {
     "name": "JSON-Viewer",
@@ -244,7 +280,13 @@
       "nKeys": "{n} Schlüssel",
       "showMore": "{n} weitere anzeigen ({left} übrig)",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Füge JSON ein, zieh eine .json-Datei hierher oder klicke auf „Beispiel ausprobieren“. Nichts wird hochgeladen.",
+      "Klappe Zweige im Baum auf und zu oder wähle, wie viele Ebenen aufgeklappt werden.",
+      "Gib etwas in „Schlüssel und Werte suchen“ ein, um Treffer in großen Dateien zu finden.",
+      "Klicke auf einen Schlüssel, um seinen Pfad zur Verwendung im Code zu kopieren."
+    ]
   },
   "yaml-to-json": {
     "name": "YAML ⇄ JSON",
@@ -260,7 +302,13 @@
       "sortKeys": "Schlüssel sortieren",
       "multiDoc": "Mehrere Dokumente (---)",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Füge YAML oder JSON ein, klicke auf „Datei öffnen“ oder auf „Beispiel ausprobieren“. Nichts wird hochgeladen.",
+      "Wähle die Richtung: YAML zu JSON oder JSON zu YAML.",
+      "Lege Einrückung, „Minimieren“ oder „Schlüssel sortieren“ fest und aktiviere „Mehrere Dokumente (---)“ für Dateien mit mehreren Dokumenten.",
+      "Kopiere das Ergebnis oder lade es als Datei herunter."
+    ]
   },
   "csv-analyzer": {
     "name": "CSV-Analyse",
@@ -301,7 +349,13 @@
       "histogramOf": "Verteilung von {name}",
       "example": "Beispiel ausprobieren",
       "downloadReport": "Bericht herunterladen"
-    }
+    },
+    "howto": [
+      "Füge CSV ein, klicke auf „Datei öffnen“ oder auf „Beispiel ausprobieren“. Nichts wird hochgeladen.",
+      "Prüfe „Trennzeichen“ und „Erste Zeile ist Kopfzeile“.",
+      "Sieh dir Zeilen, Spalten, fehlende Zellen und Duplikate an, danach für jede Spalte Typ, Statistiken, häufigste Werte und Ausreißer.",
+      "Klicke auf „Bericht herunterladen“, um das Profil als CSV-Datei zu speichern."
+    ]
   },
   "csv-cleaner": {
     "name": "CSV-Bereiniger",
@@ -359,7 +413,13 @@
       "statEmptyCols": "Entfernte leere Spalten",
       "result": "Bereinigte Daten",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Füge CSV ein, klicke auf „Datei öffnen“ oder auf „Beispiel ausprobieren“. Nichts wird hochgeladen.",
+      "Wähle unter „Bereinigung“, was korrigiert werden soll: Leerzeichen kürzen, unsichtbare Zeichen entfernen sowie leere oder doppelte Zeilen und Spalten löschen.",
+      "Wähle einen Kopfzeilenstil und wie Datumsangaben gelesen werden, und füge bei Bedarf Regeln für „Suchen und Ersetzen“ hinzu.",
+      "Prüfe die bereinigte Tabelle, dann kopiere das CSV oder lade es herunter."
+    ]
   },
   "csv-chart": {
     "name": "CSV-Diagramme",
@@ -413,7 +473,13 @@
       "titleHist": "Verteilung von {col}",
       "titleScatter": "{y} vs. {x}",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Füge CSV ein, klicke auf „Datei öffnen“ oder auf „Beispiel ausprobieren“. Nichts wird hochgeladen.",
+      "Wähle einen Diagrammtyp: Balken, Linie, Histogramm, Streudiagramm oder Kreis.",
+      "Wähle die darzustellenden Spalten, wie Werte zusammengefasst werden, die Reihenfolge und einen Titel.",
+      "Lade das Diagramm als SVG oder PNG herunter."
+    ]
   },
   "mock-data-generator": {
     "name": "Testdaten-Generator",
@@ -495,7 +561,13 @@
       "loc_zh-CN": "Chinesisch",
       "loc_hi-IN": "Indisch",
       "loc_ar-SA": "Arabisch (Saudi-Arabien)"
-    }
+    },
+    "howto": [
+      "Wähle eine Vorlage wie Nutzer, Bestellungen oder Produkte oder füge mit „Feld hinzufügen“ eigene Felder hinzu.",
+      "Lege die Anzahl der Zeilen, das Format (JSON, CSV, SQL oder TypeScript) und die Sprache für Namen und Orte fest.",
+      "Behalte denselben Seed, um wieder dieselben Daten zu erhalten, und klicke bei großen Mengen auf „Generieren“.",
+      "Kopiere die Daten oder lade sie als Datei herunter."
+    ]
   },
   "json-minifier": {
     "name": "JSON-Minimierer",
@@ -510,7 +582,13 @@
       "reduction": "Verkleinerung",
       "example": "Beispiel ausprobieren",
       "autoFix": "Automatisch reparieren"
-    }
+    },
+    "howto": [
+      "Füge JSON ein, klicke auf „Datei öffnen“ oder auf „Beispiel ausprobieren“. Nichts wird hochgeladen.",
+      "Aktiviere „Null-Werte entfernen“, wenn auch leere Felder wegfallen sollen.",
+      "Sieh dir Originalgröße, minimierte Größe und Ersparnis an. Klicke auf „Für mich reparieren“, wenn das JSON fehlerhaft ist.",
+      "Kopiere das minimierte JSON oder lade es herunter."
+    ]
   },
   "json-diff": {
     "name": "JSON-Vergleich",
@@ -532,7 +610,13 @@
       "patchLabel": "JSON Patch (RFC 6902)",
       "more": "{n} weitere Änderungen nicht angezeigt",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Füge das ursprüngliche JSON auf der einen und das geänderte auf der anderen Seite ein oder klicke auf „Beispiel ausprobieren“. Nichts wird hochgeladen.",
+      "Aktiviere „Array-Reihenfolge ignorieren“, wenn die Reihenfolge der Listeneinträge keine Rolle spielt. Klicke auf „Tauschen“, um die Seiten zu wechseln.",
+      "Sieh dir in der Ansicht „Änderungen“ jeden hinzugefügten, entfernten und geänderten Wert an.",
+      "Stelle die Ansicht auf „JSON Patch“, um die Änderungen als Patch-Datei zu kopieren oder herunterzuladen."
+    ]
   },
   "json-to-typescript": {
     "name": "JSON zu TypeScript",
@@ -547,7 +631,13 @@
       "optional": "Optional, wenn bei manchen Elementen fehlend",
       "unknown": "unknown für leere Arrays verwenden",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Füge ein JSON-Beispiel ein, klicke auf „Datei öffnen“ oder auf „Beispiel ausprobieren“. Nichts wird hochgeladen.",
+      "Lege den Namen des Wurzeltyps fest und wähle Interfaces oder Types.",
+      "Aktiviere nach Bedarf „Export“, „Readonly-Eigenschaften“ oder „Optional, wenn in einigen Einträgen fehlend“.",
+      "Kopiere das TypeScript oder lade es als Datei herunter."
+    ]
   },
   "json-schema": {
     "name": "JSON-Schema-Generator",
@@ -564,7 +654,13 @@
       "formats": "Formate erkennen (email, date-time, uri, uuid, ipv4)",
       "noExtra": "Zusätzliche Eigenschaften verbieten",
       "example": "Beispiel testen"
-    }
+    },
+    "howto": [
+      "Füge Beispiel-JSON ein, klicke auf „Datei öffnen“ oder auf „Beispiel ausprobieren“. Nichts wird hochgeladen.",
+      "Wähle die Schema-Version und gib einen Titel ein.",
+      "Lege fest, ob Schlüssel als erforderlich markiert, Formate wie E-Mail und Datum erkannt und zusätzliche Eigenschaften verboten werden.",
+      "Kopiere das JSON Schema oder lade es herunter."
+    ]
   },
   "json-path": {
     "name": "JSONPath-Tester",
@@ -582,7 +678,13 @@
       "badPath": "Ungültiger Ausdruck bei Zeichen {pos}.",
       "badPathGeneric": "Ungültiger Ausdruck.",
       "example": "Beispiel testen"
-    }
+    },
+    "howto": [
+      "Füge dein JSON-Dokument ein, klicke auf „Datei öffnen“ oder auf „Beispiel ausprobieren“. Nichts wird hochgeladen.",
+      "Gib einen JSONPath-Ausdruck ein oder klicke auf eines der Beispiele als Ausgangspunkt.",
+      "Die Treffer aktualisieren sich beim Tippen. Aktiviere bei Bedarf „Pfad jedes Treffers einschließen“.",
+      "Kopiere die Ergebnisse oder lade sie als result.json herunter."
+    ]
   },
   "csv-to-sql": {
     "name": "CSV zu SQL",
@@ -617,7 +719,13 @@
       "sql": "SQL",
       "summary": "{rows} Zeilen in {n} INSERT-Anweisung(en).",
       "example": "Beispiel testen"
-    }
+    },
+    "howto": [
+      "Füge CSV ein, klicke auf „Datei öffnen“ oder auf „Beispiel ausprobieren“. Nichts wird hochgeladen.",
+      "Lege den Tabellennamen fest und wähle die Datenbank: MySQL, PostgreSQL, SQLite oder SQL Server.",
+      "Prüfe Spaltennamen und -typen und wähle Optionen wie „Zuerst DROP TABLE“ oder „In Transaktion einschließen“.",
+      "Kopiere das SQL oder lade es als .sql-Datei herunter."
+    ]
   },
   "json-to-sql": {
     "name": "JSON zu SQL",
@@ -651,7 +759,13 @@
       "flatten": "Verschachtelte Objekte in Spalten auflösen (Arrays werden als JSON gespeichert)",
       "notArray": "Füge ein Array von Objekten, ein einzelnes Objekt oder ein JSON-Objekt pro Zeile ein.",
       "example": "Beispiel testen"
-    }
+    },
+    "howto": [
+      "Füge ein Array aus JSON-Objekten ein, klicke auf „Datei öffnen“ oder auf „Beispiel ausprobieren“. Nichts wird hochgeladen.",
+      "Lege den Tabellennamen fest und wähle die Datenbank: MySQL, PostgreSQL, SQLite oder SQL Server.",
+      "Prüfe Spalten und Typen und wähle, ob verschachtelte Objekte in Spalten abgeflacht werden sollen.",
+      "Kopiere das SQL oder lade es als .sql-Datei herunter."
+    ]
   },
   "csv-sort-filter": {
     "name": "CSV sortieren und filtern",
@@ -701,7 +815,13 @@
       "matched": "{count} von {total} Zeilen",
       "result": "Ergebnis",
       "example": "Beispiel testen"
-    }
+    },
+    "howto": [
+      "Füge dein CSV ein oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Klicke auf „Sortierung hinzufügen“ und wähle Spalte, Richtung und „Vergleichen als“. Füge für Gleichstände weitere Sortierungen hinzu.",
+      "Klicke auf „Filter hinzufügen“, wähle Spalte, Bedingung und Wert und dann „Alle Regeln“ oder „Beliebige Regel“.",
+      "Prüfe die passenden Zeilen im Ergebnis, dann lade das CSV herunter oder kopiere es."
+    ]
   },
   "csv-duplicates": {
     "name": "Doppelte Zeilen finden",
@@ -740,7 +860,13 @@
       "result": "Ergebnis",
       "example": "Beispiel testen",
       "downloadDeduped": "Ohne Duplikate herunterladen"
-    }
+    },
+    "howto": [
+      "Füge dein CSV ein oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Vergleiche „Alle Spalten“ oder „Ausgewählte Spalten“ und hake die an, die übereinstimmen müssen. Aktiviere bei Bedarf „Groß-/Kleinschreibung ignorieren“ oder „Zusätzliche Leerzeichen ignorieren“.",
+      "Wähle unter „Behalten“, welche Kopie bleibt: Erste, Letzte oder Keine, und wechsle unter „Anzeigen“ zwischen „Gruppen“, „Ohne Duplikate“ und „Entfernte Zeilen“.",
+      "Klicke auf „Ohne Duplikate herunterladen“ oder lade bzw. kopiere die angezeigte Tabelle."
+    ]
   },
   "csv-missing": {
     "name": "Analyse fehlender Werte",
@@ -778,7 +904,13 @@
       "result": "Ergebnis",
       "example": "Beispiel testen",
       "gapRowsTitle": "Zeilen mit Lücken: {count}"
-    }
+    },
+    "howto": [
+      "Füge dein CSV ein oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Trage unter „Weitere Marker“ Werte wie N/A oder null ein, die als fehlend zählen sollen. Leere Zellen zählen immer.",
+      "Sieh dir die Anzahl fehlender Werte je Spalte an und wähle dann eine Korrektur: Lücken füllen, unvollständige Zeilen entfernen oder nur unvollständige Zeilen behalten.",
+      "Wähle bei „Lücken füllen“, womit gefüllt wird. Dann lade das Ergebnis herunter oder kopiere es."
+    ]
   },
   "csv-split-column": {
     "name": "Spalte aufteilen",
@@ -806,7 +938,13 @@
       "badRegex": "Ungültiges Muster",
       "result": "Ergebnis",
       "example": "Beispiel testen"
-    }
+    },
+    "howto": [
+      "Füge dein CSV ein oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Wähle die zu teilende Spalte und die Art der Teilung: Trennzeichen, Regex oder feste Breite.",
+      "Lege optional „Max. Teile“ und „Neue Spaltennamen“ fest und aktiviere „Originalspalte behalten“ oder „Teile kürzen“.",
+      "Prüfe die neuen Spalten im Ergebnis, dann lade das CSV herunter oder kopiere es."
+    ]
   },
   "csv-merge-columns": {
     "name": "Spalten zusammenführen",
@@ -832,7 +970,13 @@
       "pickTwo": "Wähle mindestens eine Spalte zum Zusammenführen.",
       "result": "Ergebnis",
       "example": "Beispiel testen"
-    }
+    },
+    "howto": [
+      "Füge dein CSV ein oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Hake die zusammenzuführenden Spalten an und lege mit den Pfeilen ihre Reihenfolge fest.",
+      "Lege „Trennzeichen“, „Neuer Spaltenname“ und die Position fest. Aktiviere nach Bedarf „Leere Werte überspringen“, „Werte kürzen“ oder „Zusammengeführte Spalten entfernen“.",
+      "Prüfe die zusammengeführte Spalte im Ergebnis, dann lade das CSV herunter oder kopiere es."
+    ]
   },
   "csv-validator": {
     "name": "CSV-Validator",
@@ -875,7 +1019,13 @@
       "k_bom": "Byte-Reihenfolge-Markierung",
       "k_mixedEol": "Gemischte Zeilenenden",
       "example": "Beispiel testen"
-    }
+    },
+    "howto": [
+      "Füge dein CSV ein oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Lege das Trennzeichen fest oder lass es auf „Automatisch erkennen“ und gib an, ob die erste Zeile die Kopfzeile ist.",
+      "Lies die Zusammenfassung zu Zeilen, Spalten, Fehlern und Warnungen.",
+      "Filtere die Liste mit „Anzeigen“ nach Problemtyp und korrigiere dann jede genannte Zeile."
+    ]
   },
   "csv-formatter": {
     "name": "CSV-Formatierer",
@@ -907,7 +1057,13 @@
       "moreOptions": "Mehr Optionen",
       "fewerOptions": "Weniger Optionen",
       "preview": "Vorschau"
-    }
+    },
+    "howto": [
+      "Füge dein CSV ein oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Wähle Eingabe-Trennzeichen und Anführungszeichen und aktiviere „Zellen kürzen“, „Leere Zeilen entfernen“ oder „Kurze Zeilen auffüllen“.",
+      "Unter „Weitere Optionen“ findest du Ausgabe-Trennzeichen, Zeilenenden, „Mehrfache Leerzeichen zusammenfassen“ und „BOM für Excel hinzufügen“.",
+      "Prüfe die Vorschau, dann kopiere oder lade das bereinigte CSV herunter."
+    ]
   },
   "csv-delimiter-converter": {
     "name": "CSV-Trennzeichen-Konverter",
@@ -932,7 +1088,13 @@
       "fewerOptions": "Weniger Optionen",
       "preview": "Vorschau",
       "rowsShown": "{shown} von {total} Zeilen angezeigt"
-    }
+    },
+    "howto": [
+      "Füge deine Daten ein oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Wähle „Von“ (oder „Automatisch erkennen“) und „Nach“. Mit „Benutzerdefiniert“ kannst du ein beliebiges Trennzeichen eingeben.",
+      "Lege unter „Weitere Optionen“ Anführungszeichen und Zeilenenden fest.",
+      "Prüfe die Vorschau, dann kopiere oder lade die konvertierte Datei herunter."
+    ]
   },
   "tsv-to-csv": {
     "name": "TSV zu CSV",
@@ -957,7 +1119,13 @@
       "fewerOptions": "Weniger Optionen",
       "preview": "Vorschau",
       "rowsShown": "{shown} von {total} Zeilen angezeigt"
-    }
+    },
+    "howto": [
+      "Füge deine tabulatorgetrennten Daten ein oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Beim Tippen werden sie in kommagetrennte Werte umgewandelt.",
+      "Lege unter „Weitere Optionen“ Anführungszeichen und Zeilenenden fest.",
+      "Prüfe die Vorschau, dann kopiere oder lade das CSV herunter."
+    ]
   },
   "csv-to-tsv": {
     "name": "CSV zu TSV",
@@ -982,7 +1150,13 @@
       "fewerOptions": "Weniger Optionen",
       "preview": "Vorschau",
       "rowsShown": "{shown} von {total} Zeilen angezeigt"
-    }
+    },
+    "howto": [
+      "Füge dein CSV ein oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Beim Tippen wird es in tabulatorgetrennte Werte umgewandelt.",
+      "Lege unter „Weitere Optionen“ Anführungszeichen und Zeilenenden fest.",
+      "Prüfe die Vorschau, dann kopiere oder lade das TSV herunter."
+    ]
   },
   "json-sort-keys": {
     "name": "JSON-Schlüssel sortieren",
@@ -1002,7 +1176,13 @@
       "ignoreCase": "Groß-/Kleinschreibung ignorieren",
       "sortArrays": "Auch Arrays mit einfachen Werten sortieren",
       "example": "Beispiel testen"
-    }
+    },
+    "howto": [
+      "Füge dein JSON ein oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Wähle die Reihenfolge, A bis Z oder Z bis A, und die Einrückung.",
+      "Aktiviere bei Bedarf „Natürliche Reihenfolge“, „Groß-/Kleinschreibung ignorieren“ oder „Auch Arrays mit einfachen Werten sortieren“.",
+      "Kopiere oder lade das sortierte JSON herunter."
+    ]
   },
   "json-flatten": {
     "name": "JSON abflachen",
@@ -1016,7 +1196,13 @@
       "brackets": "Array-Indizes als [0]",
       "keepEmpty": "Leere Objekte und Arrays behalten",
       "example": "Beispiel testen"
-    }
+    },
+    "howto": [
+      "Füge dein JSON ein oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Lege „Trennzeichen“ und „Max. Tiefe“ fest.",
+      "Aktiviere bei Bedarf „Array-Indizes als [0]“ oder „Leere Objekte und Arrays behalten“.",
+      "Kopiere oder lade das flache JSON mit einem Schlüssel pro Pfad herunter."
+    ]
   },
   "json-unflatten": {
     "name": "JSON entflachen",
@@ -1028,7 +1214,13 @@
       "arrays": "Numerische Schlüssel in Arrays umwandeln",
       "needObject": "Füge ein JSON-Objekt ein, dessen Schlüssel Pfade sind, z. B. {\"user.name\": \"Ada\"}.",
       "example": "Beispiel testen"
-    }
+    },
+    "howto": [
+      "Füge ein JSON-Objekt ein, dessen Schlüssel Pfade sind, z. B. user.name, oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Lege das Trennzeichen fest, das deine Schlüssel verwenden.",
+      "Aktiviere „Numerische Schlüssel in Arrays umwandeln“, um Listen wiederherzustellen.",
+      "Kopiere oder lade das verschachtelte JSON herunter."
+    ]
   },
   "json-escape": {
     "name": "JSON escapen",
@@ -1039,7 +1231,13 @@
       "ascii": "Nicht-ASCII-Zeichen als \\uXXXX escapen",
       "slash": "Schrägstriche escapen",
       "example": "Beispiel testen"
-    }
+    },
+    "howto": [
+      "Füge den zu escapenden Text ein oder tippe ihn, oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Aktiviere „In doppelte Anführungszeichen setzen“, um einen fertigen JSON-String zu erhalten.",
+      "Aktiviere „Nicht-ASCII als \\uXXXX escapen“ oder „Schrägstriche escapen“, wenn dein Ziel das erfordert.",
+      "Kopiere oder lade den escapten String herunter."
+    ]
   },
   "json-unescape": {
     "name": "JSON unescapen",
@@ -1048,7 +1246,13 @@
       "openFile": "Datei öffnen",
       "invalid": "Das ist kein gültiger JSON-String. Prüfe auf einen überzähligen Backslash oder eine fehlerhafte \\u-Escape-Sequenz.",
       "example": "Beispiel testen"
-    }
+    },
+    "howto": [
+      "Füge einen escapten JSON-String ein, mit oder ohne äußere Anführungszeichen, oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Der Klartext erscheint beim Tippen.",
+      "Bei einem Fehler suche nach einem einzelnen Backslash oder einer fehlerhaften \\u-Escape-Sequenz.",
+      "Kopiere oder lade den unescapten Text herunter."
+    ]
   },
   "statistics-calculator": {
     "name": "Statistikrechner",
@@ -1093,7 +1297,13 @@
       "sorted": "Sortierte Werte",
       "report": "Bericht",
       "example": "Beispiel testen"
-    }
+    },
+    "howto": [
+      "Füge deine Zahlen ein oder tippe sie, getrennt durch Kommas, Leerzeichen oder Zeilenumbrüche, oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Wähle die Quartilmethode, die zu deinem Kurs oder deiner Software passt.",
+      "Lies die Ergebnisse: Mittelwert, Median, Modus, Streuung, Quartile, Ausreißer und das Verteilungsdiagramm.",
+      "Kopiere oder lade den Bericht herunter."
+    ]
   },
   "standard-deviation": {
     "name": "Standardabweichung berechnen",
@@ -1124,7 +1334,13 @@
       "step3p": "Teile durch N: {ss} / {d} = {v}. Das ist die Varianz.",
       "step4": "Ziehe die Quadratwurzel: √{v} = {sd}.",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Füge deine Zahlen ein oder tippe sie, getrennt durch Kommas, Leerzeichen oder Zeilenumbrüche, oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Wähle für den Datensatz „Stichprobe“ oder „Grundgesamtheit“.",
+      "Lies Standardabweichung, Varianz, Mittelwert und Anzahl ab.",
+      "Anhand von Formel, Arbeitstabelle und Rechenschritten siehst du, wie gerechnet wurde."
+    ]
   },
   "percentile-calculator": {
     "name": "Perzentilrechner",
@@ -1158,7 +1374,13 @@
       "value": "Wert",
       "export": "CSV",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Füge deine Zahlen ein oder tippe sie, getrennt durch Kommas, Leerzeichen oder Zeilenumbrüche, oder klicke auf „Datei öffnen“. Nichts wird hochgeladen.",
+      "Wähle die Methode, zum Beispiel Excel PERCENTILE.INC oder „Nächster Rang“.",
+      "Lies Q1, Median, Q3 und IQR ab, gib ein Perzentil ein, um seinen Wert zu erhalten, oder einen Wert, um seinen Prozentrang zu erhalten.",
+      "Kopiere oder lade die Perzentiltabelle als CSV herunter."
+    ]
   },
   "mock-csv": {
     "name": "Mock-CSV-Generator",
@@ -1237,6 +1459,12 @@
       "preview": "Vorschau",
       "moreOptions": "Mehr Optionen",
       "fewerOptions": "Weniger Optionen"
-    }
+    },
+    "howto": [
+      "Wähle eine Vorlage wie Nutzer, Bestellungen oder Produkte oder bearbeite die Felder selbst.",
+      "Lege für jedes Feld Typ und Optionen fest, dann die Anzahl der Zeilen und den Seed. Derselbe Seed ergibt dieselben Daten.",
+      "Wähle „Trennzeichen“ und „Kopfzeile einfügen“. Unter „Weitere Optionen“ findest du Anführungszeichen und Zeilenenden.",
+      "Prüfe die Vorschau, dann lade das CSV herunter oder kopiere es. Klicke bei sehr großen Dateien zuerst auf „Generieren“."
+    ]
   }
 }

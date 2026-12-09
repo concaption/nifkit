@@ -16,7 +16,13 @@
       "lines": "Số dòng",
       "example": "Thử ví dụ",
       "autoFix": "Sửa giúp tôi"
-    }
+    },
+    "howto": [
+      "Dán JSON của bạn, nhấn Mở tệp hoặc nhấn Thử ví dụ. Không có gì được tải lên.",
+      "Chọn Thụt lề hoặc Thu gọn, và bật Sắp xếp khóa hoặc Escape ký tự ngoài ASCII nếu cần.",
+      "Nếu JSON bị lỗi, hãy xem dòng và cột báo lỗi, hoặc nhấn Sửa giúp tôi.",
+      "Sao chép JSON đã định dạng hoặc tải về dưới dạng tệp .json."
+    ]
   },
   "json-studio": {
     "name": "JSON Studio",
@@ -81,7 +87,13 @@
       "comment": "JSON không cho phép chú thích.",
       "singleQuote": "Chuỗi và khóa phải dùng dấu nháy kép, không dùng dấu nháy đơn.",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán JSON hoặc thả tệp .json vào. Không có gì được tải lên.",
+      "Dùng thẻ Định dạng để đặt thụt lề hoặc Sắp xếp khóa, rồi nhấn Định dạng đầu vào để làm gọn văn bản.",
+      "Chuyển sang Cây để duyệt và sao chép đường dẫn, Kiểm tra để tìm lỗi, hoặc Truy vấn để lọc ra giá trị.",
+      "Dùng thẻ Chuyển đổi để đổi sang định dạng khác, rồi sao chép hoặc tải kết quả về."
+    ]
   },
   "csv-to-json": {
     "name": "CSV sang JSON",
@@ -106,7 +118,13 @@
       "example": "Thử ví dụ",
       "moreOptions": "Thêm tùy chọn",
       "fewerOptions": "Ẩn bớt tùy chọn"
-    }
+    },
+    "howto": [
+      "Dán CSV, nhấn Mở tệp hoặc nhấn Thử ví dụ. Không có gì được tải lên.",
+      "Kiểm tra Dấu phân cách và Hàng đầu là tiêu đề, và bật Nhận diện số và boolean nếu muốn giữ đúng kiểu dữ liệu.",
+      "Chọn Dạng đầu ra: Mảng đối tượng, Mảng của mảng, Đối tượng theo cột hoặc JSON Lines.",
+      "Sao chép JSON hoặc tải về dưới dạng tệp."
+    ]
   },
   "json-to-csv": {
     "name": "JSON sang CSV",
@@ -133,7 +151,13 @@
       "fewerOptions": "Ẩn bớt tùy chọn",
       "preview": "Xem trước",
       "rowsShown": "Đang hiện {shown} trên {total} dòng"
-    }
+    },
+    "howto": [
+      "Dán một mảng đối tượng JSON, nhấn Mở tệp hoặc nhấn Thử ví dụ. Không có gì được tải lên.",
+      "Chọn Dấu phân cách, và bật Làm phẳng đối tượng lồng nhau để tách các khóa lồng nhau thành cột.",
+      "Trong Tùy chọn khác, chọn cách xử lý Mảng và Dấu ngoặc kép, rồi kiểm tra bảng Xem trước.",
+      "Sao chép CSV hoặc tải về dưới dạng tệp."
+    ]
   },
   "csv-studio": {
     "name": "CSV Studio",
@@ -169,7 +193,13 @@
       "onlyVisible": "Chỉ các dòng khớp tìm kiếm",
       "export": "Xuất",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán CSV hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Sửa ô trong bảng, thêm Hàng hoặc Cột, và nhấp vào tên cột để sắp xếp theo cột đó.",
+      "Dùng Cắt khoảng trắng, Xóa hàng trống hoặc Xóa trùng lặp, và Tìm hàng để tra dữ liệu. Có thể Hoàn tác khi cần.",
+      "Sao chép CSV đã sửa hoặc tải về."
+    ]
   },
   "json-validator": {
     "name": "Kiểm tra JSON",
@@ -216,7 +246,13 @@
       "example": "Thử ví dụ",
       "autoFix": "Sửa giúp tôi",
       "autoFixHint": "Xóa chú thích và dấu phẩy thừa, đặt khóa trong dấu nháy và đổi nháy đơn thành nháy kép. Hãy kiểm tra kết quả trước khi dùng."
-    }
+    },
+    "howto": [
+      "Dán JSON, thả tệp .json vào hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Biết ngay JSON hợp lệ hay JSON không hợp lệ, kèm dòng và cột bị lỗi.",
+      "Nhấn Hiện trong đầu vào để nhảy đến chỗ lỗi, và bật Cảnh báo khóa trùng lặp để phát hiện khóa lặp lại.",
+      "Khi hợp lệ, hãy xem kiểu gốc, kích thước, số khóa và độ sâu, hoặc nhấn Định dạng để làm gọn."
+    ]
   },
   "json-viewer": {
     "name": "Trình xem JSON",
@@ -244,7 +280,13 @@
       "nKeys": "{n} khóa",
       "showMore": "Hiện thêm {n} (còn {left})",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán JSON, thả tệp .json vào hoặc nhấn Thử ví dụ. Không có gì được tải lên.",
+      "Mở và đóng các nhánh trong cây, hoặc chọn số cấp muốn Mở rộng.",
+      "Gõ vào ô Tìm khóa và giá trị để tìm kết quả khớp trong tệp lớn.",
+      "Nhấp vào một khóa để sao chép đường dẫn của nó và dùng trong code."
+    ]
   },
   "yaml-to-json": {
     "name": "YAML ⇄ JSON",
@@ -260,7 +302,13 @@
       "sortKeys": "Sắp xếp khóa",
       "multiDoc": "Nhiều tài liệu (---)",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán YAML hoặc JSON, nhấn Mở tệp hoặc nhấn Thử ví dụ. Không có gì được tải lên.",
+      "Chọn Chiều chuyển đổi: YAML sang JSON hoặc JSON sang YAML.",
+      "Đặt Thụt lề, Thu gọn hoặc Sắp xếp khóa, và bật Nhiều tài liệu (---) cho tệp chứa nhiều tài liệu.",
+      "Sao chép kết quả hoặc tải về dưới dạng tệp."
+    ]
   },
   "csv-analyzer": {
     "name": "Phân tích CSV",
@@ -301,7 +349,13 @@
       "histogramOf": "Phân bố của {name}",
       "example": "Thử ví dụ",
       "downloadReport": "Tải báo cáo"
-    }
+    },
+    "howto": [
+      "Dán CSV, nhấn Mở tệp hoặc nhấn Thử ví dụ. Không có gì được tải lên.",
+      "Kiểm tra Dấu phân cách và Hàng đầu là tiêu đề.",
+      "Xem số hàng, cột, ô thiếu và dòng trùng lặp, rồi đến kiểu, số liệu thống kê, giá trị phổ biến nhất và giá trị ngoại lai của từng cột.",
+      "Nhấn Tải báo cáo để lưu hồ sơ dữ liệu dưới dạng tệp CSV."
+    ]
   },
   "csv-cleaner": {
     "name": "Làm sạch CSV",
@@ -359,7 +413,13 @@
       "statEmptyCols": "Cột trống đã xóa",
       "result": "Dữ liệu đã làm sạch",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán CSV, nhấn Mở tệp hoặc nhấn Thử ví dụ. Không có gì được tải lên.",
+      "Trong mục Dọn dẹp, chọn việc cần xử lý: cắt khoảng trắng, xóa ký tự ẩn, và bỏ các hàng, cột trống hoặc trùng lặp.",
+      "Chọn Kiểu tiêu đề, cách đọc ngày tháng, và thêm quy tắc Tìm và thay thế nếu cần.",
+      "Kiểm tra bảng đã làm sạch, rồi sao chép CSV hoặc tải về."
+    ]
   },
   "csv-chart": {
     "name": "Biểu đồ CSV",
@@ -413,7 +473,13 @@
       "titleHist": "Phân bố của {col}",
       "titleScatter": "{y} theo {x}",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán CSV, nhấn Mở tệp hoặc nhấn Thử ví dụ. Không có gì được tải lên.",
+      "Chọn Loại biểu đồ: Cột, Đường, Histogram, Phân tán hoặc Tròn.",
+      "Chọn các cột cần vẽ, cách gộp giá trị, thứ tự và tiêu đề.",
+      "Tải biểu đồ về dưới dạng SVG hoặc PNG."
+    ]
   },
   "mock-data-generator": {
     "name": "Tạo dữ liệu giả",
@@ -495,7 +561,13 @@
       "loc_zh-CN": "Tiếng Trung",
       "loc_hi-IN": "Tiếng Ấn Độ",
       "loc_ar-SA": "Tiếng Ả Rập (Ả Rập Xê Út)"
-    }
+    },
+    "howto": [
+      "Chọn một Mẫu như người dùng, đơn hàng hoặc sản phẩm, hoặc tự thêm trường bằng Thêm trường.",
+      "Đặt số hàng, Định dạng (JSON, CSV, SQL hoặc TypeScript) và ngôn ngữ cho tên và địa danh.",
+      "Giữ nguyên Seed để nhận lại đúng dữ liệu đó, và nhấn Tạo cho bộ dữ liệu lớn.",
+      "Sao chép dữ liệu hoặc tải về dưới dạng tệp."
+    ]
   },
   "json-minifier": {
     "name": "Nén JSON",
@@ -510,7 +582,13 @@
       "reduction": "Mức giảm",
       "example": "Thử ví dụ",
       "autoFix": "Sửa giúp tôi"
-    }
+    },
+    "howto": [
+      "Dán JSON, nhấn Mở tệp hoặc nhấn Thử ví dụ. Không có gì được tải lên.",
+      "Bật Xóa giá trị null nếu muốn bỏ cả các trường rỗng.",
+      "Xem kích thước gốc, kích thước sau khi thu gọn và phần đã tiết kiệm. Nhấn Sửa giúp tôi nếu JSON bị lỗi.",
+      "Sao chép JSON đã thu gọn hoặc tải về."
+    ]
   },
   "json-diff": {
     "name": "So sánh JSON",
@@ -532,7 +610,13 @@
       "patchLabel": "JSON Patch (RFC 6902)",
       "more": "Còn {n} thay đổi chưa hiển thị",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán JSON gốc vào một bên và JSON đã sửa vào bên kia, hoặc nhấn Thử ví dụ. Không có gì được tải lên.",
+      "Bật Bỏ qua thứ tự mảng nếu thứ tự các phần tử trong danh sách không quan trọng. Nhấn Hoán đổi để đổi hai bên.",
+      "Xem mọi giá trị được thêm, bị xóa và bị thay đổi trong chế độ xem Thay đổi.",
+      "Chuyển Chế độ xem sang JSON Patch để sao chép hoặc tải các thay đổi dưới dạng tệp patch."
+    ]
   },
   "json-to-typescript": {
     "name": "JSON sang TypeScript",
@@ -547,7 +631,13 @@
       "optional": "Tùy chọn nếu thiếu ở một số phần tử",
       "unknown": "Dùng unknown cho mảng rỗng",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán JSON mẫu, nhấn Mở tệp hoặc nhấn Thử ví dụ. Không có gì được tải lên.",
+      "Đặt Tên kiểu gốc và chọn interface hoặc type.",
+      "Bật Export, Thuộc tính chỉ đọc hoặc Tùy chọn nếu một số phần tử bị thiếu tùy theo nhu cầu.",
+      "Sao chép TypeScript hoặc tải về dưới dạng tệp."
+    ]
   },
   "json-schema": {
     "name": "Trình tạo JSON Schema",
@@ -564,7 +654,13 @@
       "formats": "Nhận diện định dạng (email, date-time, uri, uuid, ipv4)",
       "noExtra": "Không cho phép thuộc tính thừa",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán JSON mẫu, nhấn Mở tệp hoặc nhấn Thử ví dụ. Không có gì được tải lên.",
+      "Chọn Phiên bản schema và đặt Tiêu đề cho nó.",
+      "Chọn có đánh dấu khóa là bắt buộc, nhận diện định dạng như email và ngày tháng, và không cho phép thuộc tính thừa hay không.",
+      "Sao chép JSON Schema hoặc tải về."
+    ]
   },
   "json-path": {
     "name": "Kiểm tra JSONPath",
@@ -582,7 +678,13 @@
       "badPath": "Biểu thức không hợp lệ gần ký tự {pos}.",
       "badPathGeneric": "Biểu thức không hợp lệ.",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán tài liệu JSON của bạn, nhấn Mở tệp hoặc nhấn Thử ví dụ. Không có gì được tải lên.",
+      "Gõ một biểu thức JSONPath, hoặc nhấn một trong các Ví dụ để bắt đầu.",
+      "Kết quả khớp cập nhật ngay khi bạn gõ, và bật Kèm đường dẫn của mỗi kết quả nếu cần.",
+      "Sao chép kết quả hoặc tải về dưới tên result.json."
+    ]
   },
   "csv-to-sql": {
     "name": "CSV sang SQL",
@@ -617,7 +719,13 @@
       "sql": "SQL",
       "summary": "{rows} dòng trong {n} câu lệnh INSERT.",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán CSV, nhấn Mở tệp hoặc nhấn Thử ví dụ. Không có gì được tải lên.",
+      "Đặt Tên bảng và chọn Cơ sở dữ liệu: MySQL, PostgreSQL, SQLite hoặc SQL Server.",
+      "Kiểm tra tên và kiểu cột, rồi chọn các tùy chọn như DROP TABLE trước hoặc Gói trong một transaction.",
+      "Sao chép SQL hoặc tải về dưới dạng tệp .sql."
+    ]
   },
   "json-to-sql": {
     "name": "JSON sang SQL",
@@ -651,7 +759,13 @@
       "flatten": "Làm phẳng đối tượng lồng nhau thành cột (mảng được lưu dạng JSON)",
       "notArray": "Dán một mảng đối tượng, một đối tượng, hoặc mỗi dòng một đối tượng JSON.",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán một mảng đối tượng JSON, nhấn Mở tệp hoặc nhấn Thử ví dụ. Không có gì được tải lên.",
+      "Đặt Tên bảng và chọn Cơ sở dữ liệu: MySQL, PostgreSQL, SQLite hoặc SQL Server.",
+      "Kiểm tra cột và kiểu, và chọn có làm phẳng đối tượng lồng nhau thành cột hay không.",
+      "Sao chép SQL hoặc tải về dưới dạng tệp .sql."
+    ]
   },
   "csv-sort-filter": {
     "name": "Sắp xếp và lọc CSV",
@@ -701,7 +815,13 @@
       "matched": "{count}/{total} dòng",
       "result": "Kết quả",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán CSV của bạn hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Nhấn Thêm sắp xếp và chọn cột, chiều và So sánh theo. Thêm các mức sắp xếp khác khi có giá trị bằng nhau.",
+      "Nhấn Thêm bộ lọc, chọn cột, điều kiện và giá trị, rồi chọn Tất cả quy tắc hoặc Bất kỳ quy tắc nào.",
+      "Kiểm tra các hàng khớp trong kết quả, rồi tải về hoặc sao chép CSV."
+    ]
   },
   "csv-duplicates": {
     "name": "Tìm dòng trùng lặp",
@@ -740,7 +860,13 @@
       "result": "Kết quả",
       "example": "Thử ví dụ",
       "downloadDeduped": "Tải xuống bản không trùng lặp"
-    }
+    },
+    "howto": [
+      "Dán CSV của bạn hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "So sánh Tất cả cột, hoặc Cột đã chọn rồi đánh dấu những cột phải trùng khớp. Bật Không phân biệt hoa thường hoặc Bỏ qua khoảng trắng thừa nếu cần.",
+      "Chọn bản sao cần Giữ: Đầu tiên, Cuối cùng hoặc Không giữ, và đổi mục Hiển thị giữa Nhóm, Không có trùng lặp và Hàng đã xóa.",
+      "Nhấn Tải bản không trùng lặp, hoặc tải về hay sao chép bảng bạn đang xem."
+    ]
   },
   "csv-missing": {
     "name": "Phân tích giá trị thiếu",
@@ -778,7 +904,13 @@
       "result": "Kết quả",
       "example": "Thử ví dụ",
       "gapRowsTitle": "Dòng bị thiếu: {count}"
-    }
+    },
+    "howto": [
+      "Dán CSV của bạn hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Thêm Ký hiệu khác như N/A hoặc null để tính là thiếu. Ô trống luôn được tính.",
+      "Xem số giá trị thiếu theo từng cột, rồi chọn Cách xử lý: điền chỗ trống, bỏ hàng không đầy đủ hoặc chỉ giữ hàng không đầy đủ.",
+      "Với Điền chỗ trống, chọn giá trị để điền. Sau đó tải về hoặc sao chép kết quả."
+    ]
   },
   "csv-split-column": {
     "name": "Tách cột",
@@ -806,7 +938,13 @@
       "badRegex": "Mẫu không hợp lệ",
       "result": "Kết quả",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán CSV của bạn hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Chọn Cột cần tách và cách tách: Dấu phân cách, Regex hoặc Độ rộng cố định.",
+      "Có thể đặt Số phần tối đa và Tên cột mới, và bật Giữ cột gốc hoặc Cắt khoảng trắng các phần.",
+      "Kiểm tra các cột mới trong kết quả, rồi tải về hoặc sao chép CSV."
+    ]
   },
   "csv-merge-columns": {
     "name": "Gộp cột",
@@ -832,7 +970,13 @@
       "pickTwo": "Chọn ít nhất một cột để gộp.",
       "result": "Kết quả",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán CSV của bạn hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Đánh dấu Các cột cần gộp và dùng mũi tên để sắp thứ tự.",
+      "Đặt Dấu phân cách, Tên cột mới và vị trí đặt cột. Bật Bỏ qua giá trị trống, Cắt khoảng trắng giá trị hoặc Xóa các cột đã gộp nếu cần.",
+      "Kiểm tra cột đã gộp trong kết quả, rồi tải về hoặc sao chép CSV."
+    ]
   },
   "csv-validator": {
     "name": "Kiểm tra CSV",
@@ -875,7 +1019,13 @@
       "k_bom": "Dấu thứ tự byte",
       "k_mixedEol": "Xuống dòng không đồng nhất",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán CSV của bạn hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Đặt Dấu phân cách, hoặc để Tự nhận diện, và cho biết hàng đầu có phải là tiêu đề không.",
+      "Xem tóm tắt số hàng, cột, lỗi và cảnh báo.",
+      "Dùng Hiển thị để lọc danh sách theo loại vấn đề, rồi sửa từng dòng được nêu."
+    ]
   },
   "csv-formatter": {
     "name": "Định dạng CSV",
@@ -907,7 +1057,13 @@
       "moreOptions": "Thêm tùy chọn",
       "fewerOptions": "Ẩn bớt tùy chọn",
       "preview": "Xem trước"
-    }
+    },
+    "howto": [
+      "Dán CSV của bạn hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Chọn Dấu phân cách đầu vào và Dấu ngoặc kép, rồi bật Cắt khoảng trắng trong ô, Xóa hàng trống hoặc Bù hàng bị thiếu ô.",
+      "Mở Tùy chọn khác để chỉnh Dấu phân cách đầu ra, Ký tự xuống dòng, Gộp khoảng trắng lặp lại và Thêm BOM cho Excel.",
+      "Kiểm tra bản xem trước, rồi sao chép hoặc tải CSV đã làm sạch."
+    ]
   },
   "csv-delimiter-converter": {
     "name": "Đổi dấu phân cách CSV",
@@ -932,7 +1088,13 @@
       "fewerOptions": "Ẩn bớt tùy chọn",
       "preview": "Xem trước",
       "rowsShown": "Đang hiện {shown}/{total} dòng"
-    }
+    },
+    "howto": [
+      "Dán dữ liệu của bạn hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Chọn Từ (hoặc Tự nhận diện) và Sang. Chọn Tùy chỉnh để gõ dấu phân cách bất kỳ.",
+      "Mở Tùy chọn khác để đặt Dấu ngoặc kép và Ký tự xuống dòng.",
+      "Kiểm tra bản xem trước, rồi sao chép hoặc tải tệp đã chuyển đổi."
+    ]
   },
   "tsv-to-csv": {
     "name": "TSV sang CSV",
@@ -957,7 +1119,13 @@
       "fewerOptions": "Ẩn bớt tùy chọn",
       "preview": "Xem trước",
       "rowsShown": "Đang hiện {shown}/{total} dòng"
-    }
+    },
+    "howto": [
+      "Dán dữ liệu phân cách bằng tab hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Dữ liệu được chuyển sang dạng phân cách bằng dấu phẩy ngay khi bạn gõ.",
+      "Mở Tùy chọn khác để đặt Dấu ngoặc kép và Ký tự xuống dòng.",
+      "Kiểm tra bản xem trước, rồi sao chép hoặc tải CSV về."
+    ]
   },
   "csv-to-tsv": {
     "name": "CSV sang TSV",
@@ -982,7 +1150,13 @@
       "fewerOptions": "Ẩn bớt tùy chọn",
       "preview": "Xem trước",
       "rowsShown": "Đang hiện {shown}/{total} dòng"
-    }
+    },
+    "howto": [
+      "Dán CSV của bạn hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Dữ liệu được chuyển sang dạng phân cách bằng tab ngay khi bạn gõ.",
+      "Mở Tùy chọn khác để đặt Dấu ngoặc kép và Ký tự xuống dòng.",
+      "Kiểm tra bản xem trước, rồi sao chép hoặc tải TSV về."
+    ]
   },
   "json-sort-keys": {
     "name": "Sắp xếp khóa JSON",
@@ -1002,7 +1176,13 @@
       "ignoreCase": "Bỏ qua hoa thường",
       "sortArrays": "Sắp xếp cả mảng giá trị đơn",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán JSON của bạn hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Chọn Thứ tự, A đến Z hoặc Z đến A, và Thụt lề.",
+      "Bật Thứ tự tự nhiên, Không phân biệt hoa thường hoặc Sắp xếp cả mảng giá trị đơn nếu cần.",
+      "Sao chép hoặc tải JSON đã sắp xếp."
+    ]
   },
   "json-flatten": {
     "name": "Làm phẳng JSON",
@@ -1016,7 +1196,13 @@
       "brackets": "Chỉ số mảng dạng [0]",
       "keepEmpty": "Giữ đối tượng và mảng rỗng",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán JSON của bạn hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Đặt Dấu phân cách và Độ sâu tối đa.",
+      "Bật Chỉ số mảng dạng [0] hoặc Giữ đối tượng và mảng rỗng nếu cần.",
+      "Sao chép hoặc tải JSON phẳng với mỗi đường dẫn là một khóa."
+    ]
   },
   "json-unflatten": {
     "name": "Khôi phục JSON lồng nhau",
@@ -1028,7 +1214,13 @@
       "arrays": "Chuyển khóa số thành mảng",
       "needObject": "Dán một đối tượng JSON có khóa là đường dẫn, ví dụ {\"user.name\": \"Ada\"}.",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán một đối tượng JSON có khóa là đường dẫn, như user.name, hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Đặt Dấu phân cách mà các khóa của bạn đang dùng.",
+      "Bật Chuyển khóa dạng số thành mảng để dựng lại danh sách.",
+      "Sao chép hoặc tải JSON lồng nhau."
+    ]
   },
   "json-escape": {
     "name": "Escape JSON",
@@ -1039,7 +1231,13 @@
       "ascii": "Escape ký tự ngoài ASCII thành \\uXXXX",
       "slash": "Escape dấu gạch chéo xuôi",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán hoặc gõ văn bản cần escape, hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Bật Bao bằng dấu ngoặc kép để có ngay chuỗi JSON dùng được.",
+      "Bật Escape ký tự ngoài ASCII thành \\uXXXX hoặc Escape dấu gạch chéo / nếu nơi sử dụng yêu cầu.",
+      "Sao chép hoặc tải chuỗi đã escape."
+    ]
   },
   "json-unescape": {
     "name": "Unescape JSON",
@@ -1048,7 +1246,13 @@
       "openFile": "Mở tệp",
       "invalid": "Đây không phải chuỗi JSON hợp lệ. Hãy kiểm tra dấu gạch chéo ngược thừa hoặc mã \\u bị sai.",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán chuỗi JSON đã escape, có hoặc không có dấu ngoặc kép bao ngoài, hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Văn bản thuần hiện ra ngay khi bạn gõ.",
+      "Nếu thấy lỗi, hãy tìm dấu gạch chéo ngược bị thừa hoặc chuỗi escape \\u sai.",
+      "Sao chép hoặc tải văn bản đã unescape."
+    ]
   },
   "statistics-calculator": {
     "name": "Máy tính thống kê",
@@ -1093,7 +1297,13 @@
       "sorted": "Giá trị đã sắp xếp",
       "report": "Báo cáo",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán hoặc gõ các số, cách nhau bằng dấu phẩy, dấu cách hoặc xuống dòng, hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Chọn Phương pháp tứ phân vị khớp với bài học hoặc phần mềm của bạn.",
+      "Xem kết quả: trung bình, trung vị, mốt, độ phân tán, tứ phân vị, giá trị ngoại lai và biểu đồ phân phối.",
+      "Sao chép hoặc tải báo cáo."
+    ]
   },
   "standard-deviation": {
     "name": "Máy tính độ lệch chuẩn",
@@ -1124,7 +1334,13 @@
       "step3p": "Chia cho N: {ss} / {d} = {v}. Đây là phương sai.",
       "step4": "Lấy căn bậc hai: √{v} = {sd}.",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán hoặc gõ các số, cách nhau bằng dấu phẩy, dấu cách hoặc xuống dòng, hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Chọn Mẫu hoặc Tổng thể cho Tập dữ liệu.",
+      "Xem độ lệch chuẩn, phương sai, trung bình và số lượng.",
+      "Theo dõi công thức, Bảng tính và Các bước để biết cách tính ra kết quả."
+    ]
   },
   "percentile-calculator": {
     "name": "Máy tính phân vị",
@@ -1158,7 +1374,13 @@
       "value": "Giá trị",
       "export": "CSV",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán hoặc gõ các số, cách nhau bằng dấu phẩy, dấu cách hoặc xuống dòng, hoặc nhấn Mở tệp. Không có gì được tải lên.",
+      "Chọn Phương pháp, ví dụ Excel PERCENTILE.INC hoặc Thứ hạng gần nhất.",
+      "Xem Q1, trung vị, Q3 và IQR, gõ một Bách phân vị để lấy giá trị của nó, hoặc gõ một giá trị để lấy Hạng bách phân vị.",
+      "Sao chép hoặc tải bảng bách phân vị dưới dạng CSV."
+    ]
   },
   "mock-csv": {
     "name": "Trình tạo CSV giả lập",
@@ -1237,6 +1459,12 @@
       "preview": "Xem trước",
       "moreOptions": "Thêm tùy chọn",
       "fewerOptions": "Ẩn bớt tùy chọn"
-    }
+    },
+    "howto": [
+      "Chọn một Mẫu như Người dùng, Đơn hàng hoặc Sản phẩm, hoặc tự sửa các Trường.",
+      "Đặt Kiểu và Tùy chọn cho từng trường, rồi đến số Hàng và Seed. Cùng seed sẽ cho cùng dữ liệu.",
+      "Chọn Dấu phân cách và Kèm hàng tiêu đề. Mở Tùy chọn khác để chỉnh Dấu ngoặc kép và Ký tự xuống dòng.",
+      "Kiểm tra bản xem trước, rồi tải về hoặc sao chép CSV. Với tệp rất lớn, hãy nhấn Tạo trước."
+    ]
   }
 }

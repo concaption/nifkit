@@ -24,7 +24,13 @@
       "noText": "Nie znaleziono tekstu. Ten plik PDF to prawdopodobnie skan (obrazy stron). Najpierw użyj narzędzia OCR PDF, a potem przekonwertuj go tutaj.",
       "markdown": "Markdown",
       "note": "Struktura jest ustalana na podstawie rozmiaru tekstu, czcionek i położenia, więc sprawdź wynik: układy wielokolumnowe, przypisy i złożone tabele mogą wymagać drobnych poprawek. Obrazy nie są uwzględniane."
-    }
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub wybierz go z dysku. Nic nie jest przesyłane.",
+      "Wskaż strony albo zostaw pole puste, aby uwzględnić wszystkie.",
+      "Włącz lub wyłącz opcje, np. usuwanie powtarzających się nagłówków, wykrywanie tabel i linię między stronami.",
+      "Przełączaj między Markdown a podglądem, a potem skopiuj lub pobierz plik .md."
+    ]
   },
   "ocr-pdf": {
     "name": "OCR PDF",
@@ -103,6 +109,12 @@
       "print": "Drukuj do PDF (dowolny język)",
       "printHint": "Otwiera okno drukowania przeglądarki z tą samą tabelą. Wybierz Zapisz jako PDF; obsługuje wszystkie pisma i zachowuje nagłówek na każdej stronie.",
       "note": "Komórki używają sformatowanych wartości (daty, waluty, procenty) tak, jak w arkuszu. Formuły pokazują ostatnio zapisane wyniki. Wykresy, obrazy i kolory komórek nie są uwzględniane."
-    }
+    },
+    "howto": [
+      "Upuść tutaj plik Excel, ODS, Numbers lub CSV. Nic nie jest przesyłane.",
+      "Zaznacz arkusze do uwzględnienia i wybierz papier oraz orientację.",
+      "Ustaw linie siatki, powtarzany wiersz nagłówka, cieniowanie wierszy i numery stron. Podgląd aktualizuje się na bieżąco.",
+      "Pobierz PDF lub użyj drukowania do PDF w przypadku języków, których wbudowana czcionka nie obsługuje."
+    ]
   }
 }

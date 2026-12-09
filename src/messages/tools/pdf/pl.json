@@ -36,7 +36,13 @@
       "unlock": "Odblokuj",
       "wrongPassword": "To hasło jest nieprawidłowe.",
       "undo": "Cofnij"
-    }
+    },
+    "howto": [
+      "Dodaj tutaj pliki PDF i obrazy. Wszystko zostaje na Twoim urządzeniu.",
+      "Przeciągaj strony, aby zmienić ich kolejność, albo użyj przycisków ze strzałkami. Shift i kliknięcie zaznacza zakres.",
+      "Użyj opcji Obróć, Duplikuj, Usuń lub Wstaw pustą stronę na zaznaczonych stronach.",
+      "Naciśnij Zapisz PDF albo Zapisz zaznaczone strony, jeśli chcesz zapisać tylko wybrane."
+    ]
   },
   "pdf-editor": {
     "name": "Edytor PDF",
@@ -271,7 +277,13 @@
       "zoomIn": "Powiększ",
       "zoomN": "Powiększenie {n}%",
       "zoomOut": "Pomniejsz"
-    }
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest przesyłane na serwer.",
+      "Wybierz narzędzie z paska narzędzi: Edytuj istniejący tekst, Dodaj tekst, Zakreśl tekst, Dodaj podpis, Zaczerń, kształty lub Dodaj obraz.",
+      "Kliknij lub przeciągnij na stronie, aby wstawić zmianę. W panelu stron możesz zmieniać ich kolejność, obracać je lub dodawać nowe.",
+      "Naciśnij Eksportuj PDF, aby pobrać edytowany plik."
+    ]
   },
   "merge-pdf": {
     "name": "Połącz PDF",

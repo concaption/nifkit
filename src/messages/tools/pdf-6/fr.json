@@ -24,7 +24,13 @@
       "noText": "Aucun texte n'a été trouvé. Ce PDF est probablement un scan (images de pages). Passez-le d'abord dans OCR PDF, puis convertissez-le ici.",
       "markdown": "Markdown",
       "note": "La structure est déduite de la taille du texte, des polices et des positions : vérifiez donc le résultat. Les mises en page à plusieurs colonnes, les notes de bas de page et les tableaux complexes peuvent nécessiter une petite retouche. Les images ne sont pas incluses."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est envoyé en ligne.",
+      "Indiquez les Pages, ou laissez le champ vide pour toutes les prendre.",
+      "Activez ou désactivez des options, comme Supprimer les en-têtes répétés, Détecter les tableaux et Ligne entre les pages.",
+      "Passez de Markdown à Aperçu, puis copiez ou téléchargez le fichier .md."
+    ]
   },
   "ocr-pdf": {
     "name": "OCR PDF",
@@ -103,6 +109,12 @@
       "print": "Imprimer en PDF (toutes les langues)",
       "printHint": "Ouvre la boîte de dialogue d'impression de votre navigateur avec le même tableau. Choisissez Enregistrer au format PDF ; cette option prend en charge toutes les écritures et conserve l'en-tête sur chaque page.",
       "note": "Les cellules utilisent leurs valeurs mises en forme (dates, devises, pourcentages) telles qu'elles apparaissent dans la feuille de calcul. Les formules affichent leurs derniers résultats enregistrés. Les graphiques, les images et les couleurs de cellule ne sont pas inclus."
-    }
+    },
+    "howto": [
+      "Déposez ici un fichier Excel, ODS, Numbers ou CSV. Rien n'est envoyé en ligne.",
+      "Cochez les Feuilles à inclure et choisissez le Papier et l'Orientation.",
+      "Réglez le Quadrillage, une ligne d'en-tête répétée, les lignes ombrées et les Numéros de page. L'aperçu se met à jour en direct.",
+      "Téléchargez le PDF, ou utilisez Imprimer en PDF pour les langues que la police intégrée ne peut pas afficher."
+    ]
   }
 }

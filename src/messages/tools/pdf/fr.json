@@ -36,7 +36,13 @@
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe est incorrect.",
       "undo": "Annuler"
-    }
+    },
+    "howto": [
+      "Ajoutez vos PDF et images ici. Tout reste sur votre appareil.",
+      "Faites glisser les pages pour les réorganiser, ou utilisez les boutons fléchés. Maj+clic sélectionne une plage.",
+      "Utilisez Faire pivoter, Dupliquer, Supprimer ou Insérer une page vierge sur les pages sélectionnées.",
+      "Cliquez sur Enregistrer le PDF, ou sur Enregistrer les pages sélectionnées pour ne garder que votre sélection."
+    ]
   },
   "pdf-editor": {
     "name": "Éditeur PDF",
@@ -271,7 +277,13 @@
       "zoomIn": "Zoom avant",
       "zoomN": "Zoom {n} %",
       "zoomOut": "Zoom arrière"
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est envoyé en ligne.",
+      "Choisissez un outil dans la barre d'outils : Modifier le texte existant, Ajouter du texte, Surligner du texte, Ajouter une signature, Caviarder, formes ou Ajouter une image.",
+      "Cliquez ou faites glisser sur la page pour placer votre modification. Utilisez le panneau des pages pour les réorganiser, les faire pivoter ou en ajouter.",
+      "Cliquez sur Exporter le PDF pour télécharger le fichier modifié."
+    ]
   },
   "merge-pdf": {
     "name": "Fusionner PDF",

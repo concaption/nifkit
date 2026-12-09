@@ -16,7 +16,13 @@
       "lines": "Wiersze",
       "example": "Wypróbuj przykład",
       "autoFix": "Napraw automatycznie"
-    }
+    },
+    "howto": [
+      "Wklej JSON, naciśnij Otwórz plik lub Wypróbuj przykład. Nic nie jest wysyłane na serwer.",
+      "Wybierz Wcięcie albo Minifikuj, a w razie potrzeby włącz Sortuj klucze lub Zamieniaj znaki spoza ASCII.",
+      "Jeśli JSON jest błędny, sprawdź wiersz i kolumnę błędu lub naciśnij Napraw za mnie.",
+      "Skopiuj sformatowany JSON lub pobierz go jako plik .json."
+    ]
   },
   "json-studio": {
     "name": "JSON Studio",
@@ -81,7 +87,13 @@
       "comment": "Komentarze nie są dozwolone w JSON.",
       "singleQuote": "Ciągi i klucze muszą być w cudzysłowie podwójnym, nie pojedynczym.",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej JSON lub upuść plik .json. Nic nie jest wysyłane na serwer.",
+      "Na karcie Formatuj ustaw wcięcie lub Sortuj klucze i naciśnij Formatuj dane wejściowe, aby uporządkować tekst.",
+      "Przełącz na Drzewo, aby przeglądać i kopiować ścieżki, na Waliduj, aby znaleźć błędy, lub na Zapytanie, aby wybrać wartości.",
+      "Na karcie Konwertuj zmień dane na inny format, a potem skopiuj lub pobierz wynik."
+    ]
   },
   "csv-to-json": {
     "name": "CSV na JSON",
@@ -106,7 +118,13 @@
       "example": "Wypróbuj przykład",
       "moreOptions": "Więcej opcji",
       "fewerOptions": "Mniej opcji"
-    }
+    },
+    "howto": [
+      "Wklej CSV, naciśnij Otwórz plik lub Wypróbuj przykład. Nic nie jest wysyłane na serwer.",
+      "Sprawdź Separator i opcję Pierwszy wiersz to nagłówek, a jeśli chcesz właściwe typy danych, włącz Wykrywaj liczby i wartości logiczne.",
+      "Wybierz Kształt wyniku: Tablica obiektów, Tablica tablic, Obiekt kolumn lub JSON Lines.",
+      "Skopiuj JSON lub pobierz go jako plik."
+    ]
   },
   "json-to-csv": {
     "name": "JSON na CSV",
@@ -133,7 +151,13 @@
       "fewerOptions": "Mniej opcji",
       "preview": "Podgląd",
       "rowsShown": "Wyświetlane wiersze: {shown} z {total}"
-    }
+    },
+    "howto": [
+      "Wklej tablicę obiektów JSON, naciśnij Otwórz plik lub Wypróbuj przykład. Nic nie jest wysyłane na serwer.",
+      "Wybierz Separator i zostaw włączone Spłaszczaj zagnieżdżone obiekty, aby zagnieżdżone klucze stały się kolumnami.",
+      "W sekcji Więcej opcji wybierz sposób obsługi tablic (Tablice) i cudzysłowów (Cudzysłowy), a potem sprawdź tabelę Podgląd.",
+      "Skopiuj CSV lub pobierz go jako plik."
+    ]
   },
   "csv-studio": {
     "name": "CSV Studio",
@@ -169,7 +193,13 @@
       "onlyVisible": "Tylko wiersze pasujące do wyszukiwania",
       "export": "Eksportuj",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej CSV lub naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Edytuj komórki w tabeli, dodaj Wiersz lub Kolumnę i kliknij nazwę kolumny, aby według niej posortować.",
+      "Użyj opcji Przytnij spacje, Usuń puste wiersze lub Usuń duplikaty, a dane znajdziesz przez Szukaj w wierszach. W razie potrzeby jest też Cofnij.",
+      "Skopiuj edytowany CSV lub go pobierz."
+    ]
   },
   "json-validator": {
     "name": "Walidator JSON",
@@ -216,7 +246,13 @@
       "example": "Wypróbuj przykład",
       "autoFix": "Napraw automatycznie",
       "autoFixHint": "Usuwa komentarze i zbędne przecinki, dodaje cudzysłowy do kluczy i zamienia cudzysłowy pojedyncze na podwójne. Sprawdź wynik przed użyciem."
-    }
+    },
+    "howto": [
+      "Wklej JSON, upuść plik .json lub naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Od razu zobaczysz Poprawny JSON lub Niepoprawny JSON wraz z wierszem i kolumną problemu.",
+      "Naciśnij Pokaż w danych wejściowych, aby przejść do błędu, i zostaw włączone Ostrzegaj o powtórzonych kluczach, aby je wychwycić.",
+      "Gdy JSON jest poprawny, sprawdź typ główny, rozmiar, klucze i głębokość lub naciśnij Formatuj, aby go uporządkować."
+    ]
   },
   "json-viewer": {
     "name": "Przeglądarka JSON",
@@ -244,7 +280,13 @@
       "nKeys": "klucze: {n}",
       "showMore": "Pokaż więcej: {n} (pozostało: {left})",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej JSON, upuść plik .json lub naciśnij Wypróbuj przykład. Nic nie jest wysyłane na serwer.",
+      "Otwieraj i zamykaj gałęzie w drzewie lub wybierz, ile poziomów Rozwinąć.",
+      "Wpisz tekst w polu Szukaj kluczy i wartości, aby znaleźć dopasowania w dużych plikach.",
+      "Kliknij klucz, aby skopiować jego ścieżkę do użycia w kodzie."
+    ]
   },
   "yaml-to-json": {
     "name": "YAML ⇄ JSON",
@@ -260,7 +302,13 @@
       "sortKeys": "Sortuj klucze",
       "multiDoc": "Wiele dokumentów (---)",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej YAML lub JSON, naciśnij Otwórz plik lub Wypróbuj przykład. Nic nie jest wysyłane na serwer.",
+      "Wybierz Kierunek: YAML na JSON lub JSON na YAML.",
+      "Ustaw Wcięcie, Minifikuj lub Sortuj klucze, a dla plików z kilkoma dokumentami włącz Wiele dokumentów (---).",
+      "Skopiuj wynik lub pobierz go jako plik."
+    ]
   },
   "csv-analyzer": {
     "name": "Analizator CSV",
@@ -301,7 +349,13 @@
       "histogramOf": "Rozkład: {name}",
       "example": "Wypróbuj przykład",
       "downloadReport": "Pobierz raport"
-    }
+    },
+    "howto": [
+      "Wklej CSV, naciśnij Otwórz plik lub Wypróbuj przykład. Nic nie jest wysyłane na serwer.",
+      "Sprawdź Separator i opcję Pierwszy wiersz to nagłówek.",
+      "Zobacz liczbę wierszy, kolumn, brakujących komórek i duplikatów, a potem typ, statystyki, najczęstsze wartości i wartości odstające każdej kolumny.",
+      "Naciśnij Pobierz raport, aby zapisać profil jako plik CSV."
+    ]
   },
   "csv-cleaner": {
     "name": "Czyszczenie CSV",
@@ -359,7 +413,13 @@
       "statEmptyCols": "Usunięte puste kolumny",
       "result": "Oczyszczone dane",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej CSV, naciśnij Otwórz plik lub Wypróbuj przykład. Nic nie jest wysyłane na serwer.",
+      "W sekcji Czyszczenie wybierz, co poprawić: przyciąć spacje, usunąć niewidoczne znaki oraz puste lub zduplikowane wiersze i kolumny.",
+      "Wybierz Styl nagłówków i sposób odczytu dat, a w razie potrzeby dodaj reguły Znajdź i zamień.",
+      "Sprawdź oczyszczoną tabelę, a potem skopiuj CSV lub go pobierz."
+    ]
   },
   "csv-chart": {
     "name": "Wykresy CSV",
@@ -413,7 +473,13 @@
       "titleHist": "Rozkład: {col}",
       "titleScatter": "{y} a {x}",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej CSV, naciśnij Otwórz plik lub Wypróbuj przykład. Nic nie jest wysyłane na serwer.",
+      "Wybierz Typ wykresu: Słupkowy, Liniowy, Histogram, Punktowy lub Kołowy.",
+      "Wybierz kolumny na wykres, sposób łączenia wartości, kolejność i tytuł.",
+      "Pobierz wykres jako SVG lub PNG."
+    ]
   },
   "mock-data-generator": {
     "name": "Generator danych testowych",
@@ -495,7 +561,13 @@
       "loc_zh-CN": "chiński",
       "loc_hi-IN": "indyjski",
       "loc_ar-SA": "arabski (Arabia Saudyjska)"
-    }
+    },
+    "howto": [
+      "Wybierz Szablon, np. użytkownicy, zamówienia lub produkty, albo dodaj własne pola przyciskiem Dodaj pole.",
+      "Ustaw liczbę wierszy, Format (JSON, CSV, SQL lub TypeScript) i język nazw oraz miejsc.",
+      "Zachowaj to samo Ziarno, aby znów otrzymać te same dane, a przy dużych zestawach naciśnij Generuj.",
+      "Skopiuj dane lub pobierz je jako plik."
+    ]
   },
   "json-minifier": {
     "name": "Minifikator JSON",
@@ -510,7 +582,13 @@
       "reduction": "Redukcja",
       "example": "Wypróbuj przykład",
       "autoFix": "Napraw automatycznie"
-    }
+    },
+    "howto": [
+      "Wklej JSON, naciśnij Otwórz plik lub Wypróbuj przykład. Nic nie jest wysyłane na serwer.",
+      "Włącz Usuń wartości null, jeśli chcesz też pozbyć się pustych pól.",
+      "Zobacz rozmiar oryginału, rozmiar po minifikacji i ile udało się zaoszczędzić. Jeśli JSON jest błędny, naciśnij Napraw za mnie.",
+      "Skopiuj zminifikowany JSON lub go pobierz."
+    ]
   },
   "json-diff": {
     "name": "Porównywarka JSON",
@@ -532,7 +610,13 @@
       "patchLabel": "JSON Patch (RFC 6902)",
       "more": "Niewyświetlone pozostałe zmiany: {n}",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej oryginalny JSON po jednej stronie, a zmieniony po drugiej, lub naciśnij Wypróbuj przykład. Nic nie jest wysyłane na serwer.",
+      "Włącz Ignoruj kolejność w tablicach, jeśli kolejność elementów list nie ma znaczenia. Naciśnij Zamień, aby zamienić strony miejscami.",
+      "W widoku Zmiany zobacz każdą dodaną, usuniętą i zmienioną wartość.",
+      "Przełącz Widok na JSON Patch, aby skopiować lub pobrać zmiany jako plik patch."
+    ]
   },
   "json-to-typescript": {
     "name": "JSON na TypeScript",
@@ -547,7 +631,13 @@
       "optional": "Opcjonalne, gdy brak w części elementów",
       "unknown": "Użyj unknown dla pustych tablic",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej przykładowy JSON, naciśnij Otwórz plik lub Wypróbuj przykład. Nic nie jest wysyłane na serwer.",
+      "Ustaw Nazwę typu głównego i wybierz interfejsy lub typy.",
+      "W razie potrzeby włącz Eksportuj, Właściwości tylko do odczytu lub Opcjonalne, gdy brak w części elementów.",
+      "Skopiuj TypeScript lub pobierz go jako plik."
+    ]
   },
   "json-schema": {
     "name": "Generator JSON Schema",
@@ -564,7 +654,13 @@
       "formats": "Wykrywaj formaty (email, date-time, uri, uuid, ipv4)",
       "noExtra": "Nie zezwalaj na dodatkowe właściwości",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej przykładowy JSON, naciśnij Otwórz plik lub Wypróbuj przykład. Nic nie jest wysyłane na serwer.",
+      "Wybierz Wersję schematu i nadaj mu Tytuł.",
+      "Zdecyduj, czy oznaczać klucze jako wymagane, wykrywać formaty, np. e-mail i daty, oraz zabronić dodatkowych właściwości.",
+      "Skopiuj JSON Schema lub go pobierz."
+    ]
   },
   "json-path": {
     "name": "Tester JSONPath",
@@ -582,7 +678,13 @@
       "badPath": "Nieprawidłowe wyrażenie w pobliżu znaku {pos}.",
       "badPathGeneric": "Nieprawidłowe wyrażenie.",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej dokument JSON, naciśnij Otwórz plik lub Wypróbuj przykład. Nic nie jest wysyłane na serwer.",
+      "Wpisz wyrażenie JSONPath lub wybierz jeden z Przykładów na początek.",
+      "Dopasowania aktualizują się w trakcie pisania, a w razie potrzeby włącz Dołącz ścieżkę każdego dopasowania.",
+      "Skopiuj wyniki lub pobierz je jako result.json."
+    ]
   },
   "csv-to-sql": {
     "name": "CSV na SQL",
@@ -617,7 +719,13 @@
       "sql": "SQL",
       "summary": "Wiersze: {rows}, instrukcje INSERT: {n}.",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej CSV, naciśnij Otwórz plik lub Wypróbuj przykład. Nic nie jest wysyłane na serwer.",
+      "Ustaw Nazwę tabeli i wybierz Bazę danych: MySQL, PostgreSQL, SQLite lub SQL Server.",
+      "Sprawdź nazwy i typy kolumn i wybierz opcje, np. Najpierw DROP TABLE lub Umieść w transakcji.",
+      "Skopiuj SQL lub pobierz go jako plik .sql."
+    ]
   },
   "json-to-sql": {
     "name": "JSON na SQL",
@@ -651,7 +759,13 @@
       "flatten": "Spłaszcz zagnieżdżone obiekty do kolumn (tablice są zapisywane jako JSON)",
       "notArray": "Wklej tablicę obiektów, jeden obiekt lub po jednym obiekcie JSON w wierszu.",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej tablicę obiektów JSON, naciśnij Otwórz plik lub Wypróbuj przykład. Nic nie jest wysyłane na serwer.",
+      "Ustaw Nazwę tabeli i wybierz Bazę danych: MySQL, PostgreSQL, SQLite lub SQL Server.",
+      "Sprawdź kolumny i typy i zdecyduj, czy spłaszczać zagnieżdżone obiekty do kolumn.",
+      "Skopiuj SQL lub pobierz go jako plik .sql."
+    ]
   },
   "csv-sort-filter": {
     "name": "Sortowanie i filtrowanie CSV",
@@ -701,7 +815,13 @@
       "matched": "Wiersze: {count} z {total}",
       "result": "Wynik",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej CSV lub naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Naciśnij Dodaj sortowanie i wybierz kolumnę, kierunek oraz Porównuj jako. Dodaj kolejne sortowania na wypadek remisów.",
+      "Naciśnij Dodaj filtr, wybierz kolumnę, warunek i wartość, a potem Wszystkie reguły lub Dowolna reguła.",
+      "Sprawdź pasujące wiersze w wyniku, a potem pobierz lub skopiuj CSV."
+    ]
   },
   "csv-duplicates": {
     "name": "Wyszukiwarka zduplikowanych wierszy",
@@ -740,7 +860,13 @@
       "result": "Wynik",
       "example": "Wypróbuj przykład",
       "downloadDeduped": "Pobierz bez duplikatów"
-    }
+    },
+    "howto": [
+      "Wklej CSV lub naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Porównuj Wszystkie kolumny lub Wybrane kolumny i zaznacz te, które muszą się zgadzać. W razie potrzeby włącz Ignoruj wielkość liter lub Ignoruj dodatkowe spacje.",
+      "Wybierz, którą kopię Zachować: Pierwszą, Ostatnią lub Żadną, i przełączaj opcję Pokaż między Grupy, Bez duplikatów i Usunięte wiersze.",
+      "Naciśnij Pobierz bez duplikatów lub pobierz albo skopiuj oglądaną tabelę."
+    ]
   },
   "csv-missing": {
     "name": "Analizator brakujących wartości",
@@ -778,7 +904,13 @@
       "result": "Wynik",
       "example": "Wypróbuj przykład",
       "gapRowsTitle": "Wiersze z lukami: {count}"
-    }
+    },
+    "howto": [
+      "Wklej CSV lub naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Dodaj Inne oznaczenia, np. N/A lub null, które mają się liczyć jako braki. Puste komórki liczą się zawsze.",
+      "Sprawdź liczbę braków w każdej kolumnie i wybierz Naprawę: uzupełnij luki, usuń niepełne wiersze lub zostaw tylko niepełne wiersze.",
+      "Przy opcji Uzupełnij luki wybierz, czym je wypełnić. Potem pobierz lub skopiuj wynik."
+    ]
   },
   "csv-split-column": {
     "name": "Dzielenie kolumn",
@@ -806,7 +938,13 @@
       "badRegex": "Nieprawidłowy wzorzec",
       "result": "Wynik",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej CSV lub naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz Kolumnę do podziału i sposób podziału: Separator, Regex lub Stała szerokość.",
+      "Opcjonalnie ustaw Maks. liczbę części i Nazwy nowych kolumn oraz włącz Zachowaj oryginalną kolumnę lub Przytnij części.",
+      "Sprawdź nowe kolumny w wyniku, a potem pobierz lub skopiuj CSV."
+    ]
   },
   "csv-merge-columns": {
     "name": "Łączenie kolumn",
@@ -832,7 +970,13 @@
       "pickTwo": "Wybierz co najmniej jedną kolumnę do połączenia.",
       "result": "Wynik",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej CSV lub naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Zaznacz Kolumny do połączenia i ustaw ich kolejność strzałkami.",
+      "Ustaw Separator, Nazwę nowej kolumny i jej położenie. W razie potrzeby włącz Pomijaj puste wartości, Przytnij wartości lub Usuń połączone kolumny.",
+      "Sprawdź połączoną kolumnę w wyniku, a potem pobierz lub skopiuj CSV."
+    ]
   },
   "csv-validator": {
     "name": "Walidator CSV",
@@ -875,7 +1019,13 @@
       "k_bom": "Znacznik kolejności bajtów",
       "k_mixedEol": "Mieszane zakończenia linii",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej CSV lub naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Ustaw Separator lub zostaw Wykryj automatycznie i określ, czy pierwszy wiersz to nagłówek.",
+      "Zobacz podsumowanie wierszy, kolumn, błędów i ostrzeżeń.",
+      "Użyj opcji Pokaż, aby filtrować listę według typu problemu, a potem popraw każdy wskazany wiersz."
+    ]
   },
   "csv-formatter": {
     "name": "Formatowanie CSV",
@@ -907,7 +1057,13 @@
       "moreOptions": "Więcej opcji",
       "fewerOptions": "Mniej opcji",
       "preview": "Podgląd"
-    }
+    },
+    "howto": [
+      "Wklej CSV lub naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz Separator wejściowy i Cudzysłowy oraz włącz Przytnij komórki, Usuń puste wiersze lub Uzupełnij krótkie wiersze.",
+      "Otwórz Więcej opcji, aby ustawić Separator wyjściowy, Zakończenia wierszy, Scalaj powtórzone spacje i Dodaj BOM dla Excel.",
+      "Sprawdź podgląd, a potem skopiuj lub pobierz oczyszczony CSV."
+    ]
   },
   "csv-delimiter-converter": {
     "name": "Konwerter separatorów CSV",
@@ -932,7 +1088,13 @@
       "fewerOptions": "Mniej opcji",
       "preview": "Podgląd",
       "rowsShown": "Wyświetlono {shown} z {total} wierszy"
-    }
+    },
+    "howto": [
+      "Wklej dane lub naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz Z (lub Wykryj automatycznie) i Na. Wybierz Własny, aby wpisać dowolny separator.",
+      "Otwórz Więcej opcji, aby ustawić Cudzysłowy i Zakończenia wierszy.",
+      "Sprawdź podgląd, a potem skopiuj lub pobierz przekonwertowany plik."
+    ]
   },
   "tsv-to-csv": {
     "name": "TSV na CSV",
@@ -957,7 +1119,13 @@
       "fewerOptions": "Mniej opcji",
       "preview": "Podgląd",
       "rowsShown": "Wyświetlono {shown} z {total} wierszy"
-    }
+    },
+    "howto": [
+      "Wklej dane rozdzielone tabulatorami lub naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Dane są zamieniane na wartości rozdzielone przecinkami w trakcie pisania.",
+      "Otwórz Więcej opcji, aby ustawić Cudzysłowy i Zakończenia wierszy.",
+      "Sprawdź podgląd, a potem skopiuj lub pobierz CSV."
+    ]
   },
   "csv-to-tsv": {
     "name": "CSV na TSV",
@@ -982,7 +1150,13 @@
       "fewerOptions": "Mniej opcji",
       "preview": "Podgląd",
       "rowsShown": "Wyświetlono {shown} z {total} wierszy"
-    }
+    },
+    "howto": [
+      "Wklej CSV lub naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Dane są zamieniane na wartości rozdzielone tabulatorami w trakcie pisania.",
+      "Otwórz Więcej opcji, aby ustawić Cudzysłowy i Zakończenia wierszy.",
+      "Sprawdź podgląd, a potem skopiuj lub pobierz TSV."
+    ]
   },
   "json-sort-keys": {
     "name": "Sortowanie kluczy JSON",
@@ -1002,7 +1176,13 @@
       "ignoreCase": "Ignoruj wielkość liter",
       "sortArrays": "Sortuj też tablice prostych wartości",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej JSON lub naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz Kolejność, od A do Z lub od Z do A, oraz Wcięcie.",
+      "W razie potrzeby włącz Kolejność naturalna, Ignoruj wielkość liter lub Sortuj też tablice prostych wartości.",
+      "Skopiuj lub pobierz posortowany JSON."
+    ]
   },
   "json-flatten": {
     "name": "Spłaszczanie JSON",
@@ -1016,7 +1196,13 @@
       "brackets": "Indeksy tablic jako [0]",
       "keepEmpty": "Zachowaj puste obiekty i tablice",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej JSON lub naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Ustaw Separator i Maks. głębokość.",
+      "W razie potrzeby włącz Indeksy tablic jako [0] lub Zachowaj puste obiekty i tablice.",
+      "Skopiuj lub pobierz płaski JSON z jednym kluczem na każdą ścieżkę."
+    ]
   },
   "json-unflatten": {
     "name": "Odtwarzanie struktury JSON",
@@ -1028,7 +1214,13 @@
       "arrays": "Zamień klucze liczbowe na tablice",
       "needObject": "Wklej obiekt JSON, którego klucze są ścieżkami, np. {\"user.name\": \"Ada\"}.",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej obiekt JSON, którego klucze to ścieżki, np. user.name, lub naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Ustaw Separator używany w kluczach.",
+      "Włącz Zamieniaj klucze liczbowe na tablice, aby odtworzyć listy.",
+      "Skopiuj lub pobierz zagnieżdżony JSON."
+    ]
   },
   "json-escape": {
     "name": "Escapowanie JSON",
@@ -1039,7 +1231,13 @@
       "ascii": "Escapuj znaki spoza ASCII jako \\uXXXX",
       "slash": "Escapuj ukośniki",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej lub wpisz tekst do escapowania albo naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Włącz Ujmij w cudzysłów, aby otrzymać gotowy ciąg JSON.",
+      "Włącz Escapuj znaki spoza ASCII jako \\uXXXX lub Escapuj ukośniki, jeśli wymaga tego miejsce docelowe.",
+      "Skopiuj lub pobierz escapowany ciąg."
+    ]
   },
   "json-unescape": {
     "name": "Odkodowanie JSON",
@@ -1048,7 +1246,13 @@
       "openFile": "Otwórz plik",
       "invalid": "To nie jest prawidłowy ciąg JSON. Sprawdź, czy nie ma zbędnego ukośnika wstecznego lub błędnej sekwencji \\u.",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej escapowany ciąg JSON, z zewnętrznymi cudzysłowami lub bez, albo naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Zwykły tekst pojawia się w trakcie pisania.",
+      "Jeśli widzisz błąd, poszukaj zbędnego ukośnika odwrotnego lub błędnej sekwencji \\u.",
+      "Skopiuj lub pobierz odescapowany tekst."
+    ]
   },
   "statistics-calculator": {
     "name": "Kalkulator statystyczny",
@@ -1093,7 +1297,13 @@
       "sorted": "Posortowane wartości",
       "report": "Raport",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej lub wpisz liczby rozdzielone przecinkami, spacjami lub nowymi wierszami albo naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz Metodę kwartyli zgodną z Twoimi zajęciami lub programem.",
+      "Zobacz wyniki: średnią, medianę, modę, rozrzut, kwartyle, wartości odstające i wykres rozkładu.",
+      "Skopiuj lub pobierz raport."
+    ]
   },
   "standard-deviation": {
     "name": "Kalkulator odchylenia standardowego",
@@ -1124,7 +1334,13 @@
       "step3p": "Podziel przez N: {ss} / {d} = {v}. To jest wariancja.",
       "step4": "Oblicz pierwiastek kwadratowy: √{v} = {sd}.",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej lub wpisz liczby rozdzielone przecinkami, spacjami lub nowymi wierszami albo naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "W polu Zbiór danych wybierz Próba lub Populacja.",
+      "Zobacz odchylenie standardowe, wariancję, średnią i liczbę wartości.",
+      "Przejrzyj wzór, tabelę Obliczenia i Kroki, aby zobaczyć, jak wyliczono wynik."
+    ]
   },
   "percentile-calculator": {
     "name": "Kalkulator percentyli",
@@ -1158,7 +1374,13 @@
       "value": "Wartość",
       "export": "CSV",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej lub wpisz liczby rozdzielone przecinkami, spacjami lub nowymi wierszami albo naciśnij Otwórz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz Metodę, np. Excel PERCENTILE.INC lub Najbliższa ranga.",
+      "Odczytaj Q1, medianę, Q3 i IQR, wpisz Percentyl, aby poznać jego wartość, lub wartość, aby poznać jej Rangę percentylową.",
+      "Skopiuj lub pobierz tabelę percentyli jako CSV."
+    ]
   },
   "mock-csv": {
     "name": "Generator testowych plików CSV",
@@ -1237,6 +1459,12 @@
       "preview": "Podgląd",
       "moreOptions": "Więcej opcji",
       "fewerOptions": "Mniej opcji"
-    }
+    },
+    "howto": [
+      "Wybierz Szablon, np. Użytkownicy, Zamówienia lub Produkty, albo sam edytuj Pola.",
+      "Ustaw Typ i Opcje każdego pola, a potem liczbę Wierszy i Ziarno. To samo ziarno daje te same dane.",
+      "Wybierz Separator i Dołącz wiersz nagłówka. Otwórz Więcej opcji, aby ustawić Cudzysłowy i Zakończenia wierszy.",
+      "Sprawdź podgląd, a potem pobierz lub skopiuj CSV. Przy bardzo dużych plikach najpierw naciśnij Generuj."
+    ]
   }
 }

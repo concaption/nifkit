@@ -31,7 +31,13 @@
       "signatureField": "Campo de assinatura: assine em um leitor de PDF depois de baixar.",
       "buttonField": "Botão: não tem valor para preencher.",
       "maxLength": "Até {n} caracteres"
-    }
+    },
+    "howto": [
+      "Solte um PDF com campos preenchíveis ou escolha um. Nada é enviado.",
+      "Preencha os campos de texto, caixas de seleção, botões de opção e listas suspensas. Carregar valores traz de volta um conjunto salvo.",
+      "Ative Achatar se as respostas devem virar parte da página.",
+      "Clique em Preencher PDF e baixe o arquivo. Salvar valores guarda suas respostas para a próxima vez."
+    ]
   },
   "pdf-add-blank-page": {
     "name": "Adicionar Páginas em Branco ao PDF",
@@ -63,7 +69,13 @@
       "outOfRange": "\"{part}\" está fora do intervalo de 1 a {n}.",
       "result": "{before} páginas → {after} páginas",
       "blank": "Página em branco"
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Escolha Onde: Em posições (início, fim ou após páginas escolhidas) ou A cada N páginas.",
+      "Defina quantas páginas em branco inserir em cada ponto e um tamanho de página igual ao da anterior ou personalizado.",
+      "Clique em Adicionar página(s) e baixe o novo PDF."
+    ]
   },
   "pdf-redaction-checker": {
     "name": "Verificador de Tarjas em PDF",
@@ -99,6 +111,12 @@
       "cropCaption": "O que a página mostra",
       "exposed": "Texto que ainda pode ser copiado",
       "limits": "Verifica apenas camadas de texto. Texto desenhado como contornos vetoriais ou dentro de imagens não pode ser lido aqui, e texto girado é aproximado."
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Ative Verificar também caixas claras para detectar trechos cobertos de branco, e Informar outros textos invisíveis, se quiser.",
+      "Clique em Verificar PDF. Cada resultado mostra o texto que ainda pode ser copiado ao lado do que a página exibe.",
+      "Copie ou baixe o relatório."
+    ]
   }
 }

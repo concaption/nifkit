@@ -31,7 +31,13 @@
       "signatureField": "Pole podpisu: podpisz je w czytniku PDF po pobraniu.",
       "buttonField": "Przycisk: nie ma wartości do wypełnienia.",
       "maxLength": "Do {n} znaków"
-    }
+    },
+    "howto": [
+      "Upuść PDF z polami do wypełnienia lub wybierz plik. Nic nie jest przesyłane na serwer.",
+      "Wypełnij pola tekstowe, pola wyboru, przyciski opcji i listy rozwijane. Wczytaj wartości przywraca zapisany zestaw.",
+      "Włącz Spłaszcz, jeśli odpowiedzi mają stać się częścią strony.",
+      "Naciśnij Wypełnij PDF i pobierz plik. Zapisz wartości zachowuje odpowiedzi na następny raz."
+    ]
   },
   "pdf-add-blank-page": {
     "name": "Dodawanie pustych stron do PDF",
@@ -63,7 +69,13 @@
       "outOfRange": "„{part}” jest poza zakresem od 1 do {n}.",
       "result": "Stron było: {before} → jest: {after}",
       "blank": "Pusta strona"
-    }
+    },
+    "howto": [
+      "Upuść PDF tutaj lub wybierz plik. Nic nie jest przesyłane na serwer.",
+      "Wybierz opcję Gdzie: Na pozycjach (na początku, na końcu lub po wybranych stronach) albo Co N stron.",
+      "Ustaw liczbę pustych stron w każdym miejscu oraz rozmiar strony: taki jak strony poprzedniej lub własny.",
+      "Naciśnij Dodaj strony i pobierz nowy PDF."
+    ]
   },
   "pdf-redaction-checker": {
     "name": "Kontrola redakcji PDF",
@@ -99,6 +111,12 @@
       "cropCaption": "Co pokazuje strona",
       "exposed": "Tekst, który nadal można skopiować",
       "limits": "Sprawdza tylko warstwy tekstowe. Tekstu narysowanego jako kontury wektorowe lub wewnątrz obrazów nie można tu odczytać, a tekst obrócony jest odczytywany w przybliżeniu."
-    }
+    },
+    "howto": [
+      "Upuść PDF tutaj lub wybierz plik. Nic nie jest przesyłane na serwer.",
+      "Włącz Sprawdzaj też jasne prostokąty, aby wykryć białe zamazania, oraz Zgłaszaj inny niewidoczny tekst, jeśli tego potrzebujesz.",
+      "Naciśnij Sprawdź PDF. Każdy wynik pokazuje tekst, który nadal można skopiować, obok tego, co widać na stronie.",
+      "Skopiuj lub pobierz raport."
+    ]
   }
 }

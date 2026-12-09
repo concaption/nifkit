@@ -36,7 +36,13 @@
       "takeB": "Pages from B per turn",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop the First PDF (A) and the Second PDF (B). Nothing is uploaded.",
+      "Set Pages from A and B per turn and which one to Start with.",
+      "Turn on Reverse B for back pages scanned last to first, and choose what happens When one runs out.",
+      "Press Mix PDFs and download the combined file."
+    ]
   },
   "split-pdf-pages-in-half": {
     "name": "Split PDF Pages in Half",
@@ -77,7 +83,13 @@
       "unlock": "Unlock",
       "vertical": "Left | Right",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Choose the Cut: Left | Right for spreads or Top / Bottom, and move the Cut position if needed.",
+      "Pick the Pages to split, then press Split pages.",
+      "Check the preview and download the PDF."
+    ]
   },
   "pdf-poster": {
     "name": "PDF Poster Maker",
@@ -123,7 +135,13 @@
       "tooMany": "That would be more than 400 sheets. Lower the scale.",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Pick the Page, then size the poster by Scale or by Sheets (columns and rows).",
+      "Set the Sheet size, Overlap and Crop marks, then press Make poster.",
+      "Download the PDF, print every sheet at 100 percent and tape them together."
+    ]
   },
   "pdf-overlay": {
     "name": "PDF Overlay",
@@ -168,7 +186,13 @@
       "unlock": "Unlock",
       "whichPage": "Overlay pages",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop Your PDF, then the letterhead or overlay PDF. Nothing is uploaded.",
+      "Choose Under the content or Over the content, the Size and the Opacity.",
+      "Pick which overlay pages go where and the pages to apply to, then press Apply overlay.",
+      "Check the preview and download the PDF."
+    ]
   },
   "normalize-pdf-page-size": {
     "name": "Normalize PDF Page Size",
@@ -216,7 +240,13 @@
       "unlock": "Unlock",
       "width": "Width",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Choose the Target size, such as A4, Letter or Custom, and the orientation.",
+      "Pick Fit, Fill or Stretch, and a colour for any empty space. Press Resize pages.",
+      "Check the preview and download the PDF."
+    ]
   },
   "stitch-pdf-pages": {
     "name": "Stitch PDF Pages",
@@ -263,7 +293,13 @@
       "unlock": "Unlock",
       "vertical": "Top to bottom",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Choose the Direction: Top to bottom or Side by side.",
+      "Combine All into one page or In groups, and set the Gap, Margin and Align. Press Stitch pages.",
+      "Check the preview and download the PDF."
+    ]
   },
   "grayscale-pdf": {
     "name": "Grayscale PDF",
@@ -302,7 +338,13 @@
       "vector": "Convert colours (keeps text)",
       "vectorInfo": "Rewrites colour operators, RGB and CMYK images and colour palettes to gray. Text stays selectable and the file stays sharp. Gradients, patterns and spot colours cannot be converted this way and are reported below.",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Choose a Method: Convert colours keeps the text selectable, Render as images is always fully gray.",
+      "Pick the Pages, or leave the box empty for all of them, then press Convert to grayscale.",
+      "Check the preview and download the black and white PDF."
+    ]
   },
   "invert-pdf-colors": {
     "name": "Invert PDF Colors",
@@ -337,7 +379,13 @@
       "vector": "Blend (keeps text)",
       "vectorInfo": "Adds an inverting blend layer on top of each page, so text stays selectable and the file stays small. Comments and form fields on top are not inverted.",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Choose a Method: Blend keeps the text selectable, Render as images works in every viewer.",
+      "Turn on Keep colours recognisable for photos and charts, then press Invert colours.",
+      "Check the dark preview and download the PDF."
+    ]
   },
   "pdf-background-color": {
     "name": "PDF Background Color",
@@ -371,7 +419,13 @@
       "tintInfo": "Multiplies the colour over the page, so white areas take the colour and dark text stays dark. Works on scans and photos too.",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Pick a colour from Presets or choose your own.",
+      "Choose a Method: Behind content keeps pages sharp, Tint works on scans. Press Apply background.",
+      "Check the preview and download the PDF."
+    ]
   },
   "pdf-page-labels": {
     "name": "PDF Page Labels",
@@ -416,7 +470,13 @@
       "unlock": "Unlock",
       "viewerNote": "Labels change what the viewer's page box shows (Acrobat, Preview, Chrome, Firefox); they do not print numbers on the pages.",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded. Any labels it already has are loaded.",
+      "Start from a preset such as Roman front matter, then 1, 2, 3.",
+      "Use Add range to set where each numbering starts, its Style and an optional Prefix.",
+      "Press Save labels and download the PDF."
+    ]
   },
   "remove-pdf-annotations": {
     "name": "Remove PDF Annotations",
@@ -471,7 +531,13 @@
       "typeWidget": "Form fields",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Under Remove, tick the kinds to strip, such as Sticky notes, highlights, drawings or links.",
+      "Keep form fields stays on so fillable fields survive. Press Remove annotations.",
+      "Check the preview and download the clean PDF."
+    ]
   },
   "repair-pdf": {
     "name": "Repair PDF",
@@ -529,7 +595,13 @@
       "unlock": "Unlock",
       "unrecoverable": "This file could not be read at all. It may be cut off too early or not be a PDF.",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF that will not open or shows errors. Nothing is uploaded.",
+      "The repair starts at once. See what was wrong and what was done.",
+      "If pages are missing, switch Method to Rescue as images and press Run again.",
+      "Download the repaired PDF."
+    ]
   },
   "extract-pdf-images": {
     "name": "Extract PDF Images",
@@ -570,7 +642,13 @@
       "skipped": "{n} images could not be decoded and were skipped.",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Set Hide images smaller than to skip icons, and pick the pages if you only need some.",
+      "Turn on Convert JPEGs to PNG if you want every image as PNG.",
+      "Download one image, or Download all as a ZIP."
+    ]
   },
   "rotate-pdf-custom-angle": {
     "name": "Rotate PDF by Any Angle",
@@ -611,6 +689,12 @@
       "shrinkInfo": "The page keeps its size and the content shrinks to fit. Positive angles turn clockwise.",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Type an Angle. Positive angles turn clockwise, and decimals work for small tilts.",
+      "Choose Grow to fit or Keep size, crop corners, then Set the angle on all pages or the selected ones.",
+      "Press Save rotated PDF and download it."
+    ]
   }
 }

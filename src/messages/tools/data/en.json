@@ -16,7 +16,13 @@
       "lines": "Lines",
       "example": "Try an example",
       "autoFix": "Fix it for me"
-    }
+    },
+    "howto": [
+      "Paste your JSON, press Open file, or press Try an example. Nothing is uploaded.",
+      "Choose the Indentation, or Minify, and turn on Sort keys or Escape non-ASCII if you need them.",
+      "If the JSON is broken, read the line and column of the error, or press Fix it for me.",
+      "Copy the formatted JSON or download it as a .json file."
+    ]
   },
   "json-studio": {
     "name": "JSON Studio",
@@ -81,7 +87,13 @@
       "comment": "Comments are not allowed in JSON.",
       "singleQuote": "Strings and keys must use double quotes, not single quotes.",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste JSON or drop a .json file. Nothing is uploaded.",
+      "Use the Format tab to set the indentation or Sort keys, and press Format input to tidy the text.",
+      "Switch to Tree to browse and copy paths, Validate to find errors, or Query to pick out values.",
+      "Use the Convert tab to turn it into another format, then copy or download the result."
+    ]
   },
   "csv-to-json": {
     "name": "CSV to JSON",
@@ -106,7 +118,13 @@
       "example": "Try an example",
       "moreOptions": "More options",
       "fewerOptions": "Fewer options"
-    }
+    },
+    "howto": [
+      "Paste CSV, press Open file, or press Try an example. Nothing is uploaded.",
+      "Check the Delimiter and First row is the header, and turn on Detect numbers and booleans if you want real types.",
+      "Pick the Output shape: Array of objects, Array of arrays, Object of columns or JSON Lines.",
+      "Copy the JSON or download it as a file."
+    ]
   },
   "json-to-csv": {
     "name": "JSON to CSV",
@@ -133,7 +151,13 @@
       "fewerOptions": "Fewer options",
       "preview": "Preview",
       "rowsShown": "Showing {shown} of {total} rows"
-    }
+    },
+    "howto": [
+      "Paste a JSON array of objects, press Open file, or press Try an example. Nothing is uploaded.",
+      "Choose the Delimiter, and keep Flatten nested objects on to turn nested keys into columns.",
+      "Under More options, choose how Arrays and Quoting are handled, and check the Preview table.",
+      "Copy the CSV or download it as a file."
+    ]
   },
   "csv-studio": {
     "name": "CSV Studio",
@@ -169,7 +193,13 @@
       "onlyVisible": "Only rows that match the search",
       "export": "Export",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste CSV or press Open file. Nothing is uploaded.",
+      "Edit cells in the table, add a Row or Column, and click a column name to sort by it.",
+      "Use Trim spaces, Remove empty rows or Remove duplicates, and Search rows to find data. Undo is there if you need it.",
+      "Copy the edited CSV or download it."
+    ]
   },
   "json-validator": {
     "name": "JSON Validator",
@@ -216,7 +246,13 @@
       "example": "Try an example",
       "autoFix": "Fix it for me",
       "autoFixHint": "Removes comments and trailing commas, quotes keys, and turns single quotes into double quotes. Check the result before you use it."
-    }
+    },
+    "howto": [
+      "Paste JSON, drop a .json file, or press Open file. Nothing is uploaded.",
+      "See Valid JSON or Invalid JSON right away, with the line and column of the problem.",
+      "Press Show in input to jump to the error, and keep Warn about duplicate keys on to catch repeated keys.",
+      "When it is valid, check the root type, size, keys and depth, or press Format to tidy it."
+    ]
   },
   "json-viewer": {
     "name": "JSON Viewer",
@@ -244,7 +280,13 @@
       "nKeys": "{n} keys",
       "showMore": "Show {n} more ({left} left)",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste JSON, drop a .json file, or press Try an example. Nothing is uploaded.",
+      "Open and close branches in the tree, or choose how many levels to Expand.",
+      "Type in Search keys and values to find matches in large files.",
+      "Click a key to copy its path for use in code."
+    ]
   },
   "yaml-to-json": {
     "name": "YAML ⇄ JSON",
@@ -260,7 +302,13 @@
       "sortKeys": "Sort keys",
       "multiDoc": "Multiple documents (---)",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste YAML or JSON, press Open file, or press Try an example. Nothing is uploaded.",
+      "Choose the Direction: YAML to JSON or JSON to YAML.",
+      "Set the Indentation, Minify or Sort keys, and turn on Multiple documents (---) for files with several documents.",
+      "Copy the result or download it as a file."
+    ]
   },
   "csv-analyzer": {
     "name": "CSV Analyzer",
@@ -301,7 +349,13 @@
       "histogramOf": "Distribution of {name}",
       "example": "Try an example",
       "downloadReport": "Download report"
-    }
+    },
+    "howto": [
+      "Paste CSV, press Open file, or press Try an example. Nothing is uploaded.",
+      "Check the Delimiter and First row is the header.",
+      "Read the rows, columns, missing cells and duplicates, then each column's type, statistics, most common values and outliers.",
+      "Press Download report to save the profile as a CSV file."
+    ]
   },
   "csv-cleaner": {
     "name": "CSV Cleaner",
@@ -359,7 +413,13 @@
       "statEmptyCols": "Empty columns removed",
       "result": "Cleaned data",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste CSV, press Open file, or press Try an example. Nothing is uploaded.",
+      "Under Cleanup, pick what to fix: trim spaces, remove invisible characters, and drop empty or duplicate rows and columns.",
+      "Choose a Header style, how dates are read, and add Find and replace rules if you need them.",
+      "Check the cleaned table, then copy the CSV or download it."
+    ]
   },
   "csv-chart": {
     "name": "CSV Charts",
@@ -413,7 +473,13 @@
       "titleHist": "Distribution of {col}",
       "titleScatter": "{y} vs {x}",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste CSV, press Open file, or press Try an example. Nothing is uploaded.",
+      "Choose a Chart type: Bar, Line, Histogram, Scatter or Pie.",
+      "Pick the columns to plot, how to combine values, the order and a title.",
+      "Download the chart as SVG or PNG."
+    ]
   },
   "mock-data-generator": {
     "name": "Mock Data Generator",
@@ -495,7 +561,13 @@
       "loc_zh-CN": "Chinese",
       "loc_hi-IN": "Indian",
       "loc_ar-SA": "Arabic (Saudi Arabia)"
-    }
+    },
+    "howto": [
+      "Pick a Template such as users, orders or products, or add your own fields with Add field.",
+      "Set the number of rows, the Format (JSON, CSV, SQL or TypeScript) and the language for names and places.",
+      "Keep the same Seed to get the same data again, and press Generate for large sets.",
+      "Copy the data or download it as a file."
+    ]
   },
   "json-minifier": {
     "name": "JSON Minifier",
@@ -510,7 +582,13 @@
       "reduction": "Reduction",
       "example": "Try an example",
       "autoFix": "Fix it for me"
-    }
+    },
+    "howto": [
+      "Paste JSON, press Open file, or press Try an example. Nothing is uploaded.",
+      "Turn on Remove null values if you want to drop empty fields too.",
+      "See the original size, the minified size and how much you saved. Press Fix it for me if the JSON is broken.",
+      "Copy the minified JSON or download it."
+    ]
   },
   "json-diff": {
     "name": "JSON Diff",
@@ -532,7 +610,13 @@
       "patchLabel": "JSON Patch (RFC 6902)",
       "more": "{n} more changes not shown",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste the original JSON on one side and the modified JSON on the other, or press Try an example. Nothing is uploaded.",
+      "Turn on Ignore array order if the order of list items does not matter. Press Swap to flip the sides.",
+      "Read every added, removed and changed value in the Changes view.",
+      "Switch the View to JSON Patch to copy or download the changes as a patch file."
+    ]
   },
   "json-to-typescript": {
     "name": "JSON to TypeScript",
@@ -547,7 +631,13 @@
       "optional": "Optional when missing from some items",
       "unknown": "Use unknown for empty arrays",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste a JSON sample, press Open file, or press Try an example. Nothing is uploaded.",
+      "Set the Root type name and choose interfaces or types.",
+      "Turn on Export, Readonly properties or Optional when missing from some items as you need.",
+      "Copy the TypeScript or download it as a file."
+    ]
   },
   "json-schema": {
     "name": "JSON Schema Generator",
@@ -564,7 +654,13 @@
       "formats": "Detect formats (email, date-time, uri, uuid, ipv4)",
       "noExtra": "Disallow extra properties",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste sample JSON, press Open file, or press Try an example. Nothing is uploaded.",
+      "Choose the Schema version and give it a Title.",
+      "Choose whether to mark keys as required, detect formats like email and dates, and disallow extra properties.",
+      "Copy the JSON Schema or download it."
+    ]
   },
   "json-path": {
     "name": "JSONPath Tester",
@@ -582,7 +678,13 @@
       "badPath": "Invalid expression near character {pos}.",
       "badPathGeneric": "Invalid expression.",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste your JSON document, press Open file, or press Try an example. Nothing is uploaded.",
+      "Type a JSONPath expression, or press one of the Examples to start from it.",
+      "See the matches update as you type, and turn on Include the path of each match if you need it.",
+      "Copy the results or download them as result.json."
+    ]
   },
   "csv-to-sql": {
     "name": "CSV to SQL",
@@ -617,7 +719,13 @@
       "sql": "SQL",
       "summary": "{rows} rows in {n} INSERT statement(s).",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste CSV, press Open file, or press Try an example. Nothing is uploaded.",
+      "Set the Table name and pick the Database: MySQL, PostgreSQL, SQLite or SQL Server.",
+      "Check the column names and types, and choose options like DROP TABLE first or Wrap in a transaction.",
+      "Copy the SQL or download it as a .sql file."
+    ]
   },
   "json-to-sql": {
     "name": "JSON to SQL",
@@ -651,7 +759,13 @@
       "flatten": "Flatten nested objects into columns (arrays are stored as JSON)",
       "notArray": "Paste an array of objects, one object, or one JSON object per line.",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste an array of JSON objects, press Open file, or press Try an example. Nothing is uploaded.",
+      "Set the Table name and pick the Database: MySQL, PostgreSQL, SQLite or SQL Server.",
+      "Check the columns and types, and choose whether to flatten nested objects into columns.",
+      "Copy the SQL or download it as a .sql file."
+    ]
   },
   "csv-sort-filter": {
     "name": "Sort and Filter CSV",
@@ -701,7 +815,13 @@
       "matched": "{count} of {total} rows",
       "result": "Result",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste your CSV or press Open file. Nothing is uploaded.",
+      "Press Add sort and pick a column, direction and Compare as. Add more sorts for ties.",
+      "Press Add filter, pick a column, a condition and a value, then choose All rules or Any rule.",
+      "Check the matching rows in the result, then download or copy the CSV."
+    ]
   },
   "csv-duplicates": {
     "name": "Duplicate Row Finder",
@@ -740,7 +860,13 @@
       "result": "Result",
       "example": "Try an example",
       "downloadDeduped": "Download without duplicates"
-    }
+    },
+    "howto": [
+      "Paste your CSV or press Open file. Nothing is uploaded.",
+      "Compare All columns, or Chosen columns and tick the ones that must match. Turn on Ignore case or Ignore extra spaces if needed.",
+      "Choose which copy to Keep: First, Last or None, and switch Show between Groups, Without duplicates and Removed rows.",
+      "Press Download without duplicates, or download or copy the table you are viewing."
+    ]
   },
   "csv-missing": {
     "name": "Missing Value Analyzer",
@@ -778,7 +904,13 @@
       "result": "Result",
       "example": "Try an example",
       "gapRowsTitle": "Rows with gaps: {count}"
-    }
+    },
+    "howto": [
+      "Paste your CSV or press Open file. Nothing is uploaded.",
+      "Add Other markers such as N/A or null to count as missing. Empty cells always count.",
+      "Read the missing count per column, then pick a Fix: fill gaps, drop incomplete rows or keep only incomplete rows.",
+      "For Fill gaps, choose what to fill with. Then download or copy the result."
+    ]
   },
   "csv-split-column": {
     "name": "Column Splitter",
@@ -806,7 +938,13 @@
       "badRegex": "Invalid pattern",
       "result": "Result",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste your CSV or press Open file. Nothing is uploaded.",
+      "Pick the Column to split and how to split it: Separator, Regex or Fixed width.",
+      "Optionally set Max parts and New column names, and turn on Keep original column or Trim parts.",
+      "Check the new columns in the result, then download or copy the CSV."
+    ]
   },
   "csv-merge-columns": {
     "name": "Column Merger",
@@ -832,7 +970,13 @@
       "pickTwo": "Pick at least one column to merge.",
       "result": "Result",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste your CSV or press Open file. Nothing is uploaded.",
+      "Tick the Columns to merge and use the arrows to set their order.",
+      "Set the Separator, the New column name and where to place it. Turn on Skip empty values, Trim values or Remove merged columns as needed.",
+      "Check the merged column in the result, then download or copy the CSV."
+    ]
   },
   "csv-validator": {
     "name": "CSV Validator",
@@ -875,7 +1019,13 @@
       "k_bom": "Byte order mark",
       "k_mixedEol": "Mixed line endings",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste your CSV or press Open file. Nothing is uploaded.",
+      "Set the Delimiter, or leave it on Auto-detect, and say whether the first row is the header.",
+      "Read the summary of rows, columns, errors and warnings.",
+      "Use Show to filter the list by problem type, then fix each line it names."
+    ]
   },
   "csv-formatter": {
     "name": "CSV Formatter",
@@ -907,7 +1057,13 @@
       "moreOptions": "More options",
       "fewerOptions": "Fewer options",
       "preview": "Preview"
-    }
+    },
+    "howto": [
+      "Paste your CSV or press Open file. Nothing is uploaded.",
+      "Choose the Input delimiter and Quoting, and turn on Trim cells, Remove empty rows or Pad short rows.",
+      "Open More options for the Output delimiter, Line endings, Collapse repeated spaces and Add BOM for Excel.",
+      "Check the preview, then copy or download the cleaned CSV."
+    ]
   },
   "csv-delimiter-converter": {
     "name": "CSV Delimiter Converter",
@@ -932,7 +1088,13 @@
       "fewerOptions": "Fewer options",
       "preview": "Preview",
       "rowsShown": "Showing {shown} of {total} rows"
-    }
+    },
+    "howto": [
+      "Paste your data or press Open file. Nothing is uploaded.",
+      "Choose From (or Auto-detect) and To. Pick Custom to type any delimiter.",
+      "Open More options to set Quoting and Line endings.",
+      "Check the preview, then copy or download the converted file."
+    ]
   },
   "tsv-to-csv": {
     "name": "TSV to CSV",
@@ -957,7 +1119,13 @@
       "fewerOptions": "Fewer options",
       "preview": "Preview",
       "rowsShown": "Showing {shown} of {total} rows"
-    }
+    },
+    "howto": [
+      "Paste your tab-separated data or press Open file. Nothing is uploaded.",
+      "It converts to comma-separated values as you type.",
+      "Open More options to set Quoting and Line endings.",
+      "Check the preview, then copy or download the CSV."
+    ]
   },
   "csv-to-tsv": {
     "name": "CSV to TSV",
@@ -982,7 +1150,13 @@
       "fewerOptions": "Fewer options",
       "preview": "Preview",
       "rowsShown": "Showing {shown} of {total} rows"
-    }
+    },
+    "howto": [
+      "Paste your CSV or press Open file. Nothing is uploaded.",
+      "It converts to tab-separated values as you type.",
+      "Open More options to set Quoting and Line endings.",
+      "Check the preview, then copy or download the TSV."
+    ]
   },
   "json-sort-keys": {
     "name": "JSON Sort Keys",
@@ -1002,7 +1176,13 @@
       "ignoreCase": "Ignore case",
       "sortArrays": "Also sort arrays of plain values",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste your JSON or press Open file. Nothing is uploaded.",
+      "Choose the Order, A to Z or Z to A, and the Indentation.",
+      "Turn on Natural order, Ignore case or Also sort arrays of plain values if you need them.",
+      "Copy or download the sorted JSON."
+    ]
   },
   "json-flatten": {
     "name": "JSON Flatten",
@@ -1016,7 +1196,13 @@
       "brackets": "Array indexes as [0]",
       "keepEmpty": "Keep empty objects and arrays",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste your JSON or press Open file. Nothing is uploaded.",
+      "Set the Separator and the Max depth.",
+      "Turn on Array indexes as [0] or Keep empty objects and arrays if you need them.",
+      "Copy or download the flat JSON with one key per path."
+    ]
   },
   "json-unflatten": {
     "name": "JSON Unflatten",
@@ -1028,7 +1214,13 @@
       "arrays": "Turn numeric keys into arrays",
       "needObject": "Paste a JSON object whose keys are paths, like {\"user.name\": \"Ada\"}.",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste a JSON object whose keys are paths, like user.name, or press Open file. Nothing is uploaded.",
+      "Set the Separator your keys use.",
+      "Turn on Turn numeric keys into arrays to rebuild lists.",
+      "Copy or download the nested JSON."
+    ]
   },
   "json-escape": {
     "name": "JSON Escape",
@@ -1039,7 +1231,13 @@
       "ascii": "Escape non-ASCII as \\uXXXX",
       "slash": "Escape forward slashes",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste or type the text to escape, or press Open file. Nothing is uploaded.",
+      "Turn on Wrap in double quotes to get a ready JSON string.",
+      "Turn on Escape non-ASCII as \\uXXXX or Escape forward slashes if your target needs them.",
+      "Copy or download the escaped string."
+    ]
   },
   "json-unescape": {
     "name": "JSON Unescape",
@@ -1048,7 +1246,13 @@
       "openFile": "Open file",
       "invalid": "This is not a valid JSON string. Check for a stray backslash or a bad \\u escape.",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste an escaped JSON string, with or without the outer quotes, or press Open file. Nothing is uploaded.",
+      "The plain text appears as you type.",
+      "If you see an error, look for a stray backslash or a bad \\u escape.",
+      "Copy or download the unescaped text."
+    ]
   },
   "statistics-calculator": {
     "name": "Statistics Calculator",
@@ -1093,7 +1297,13 @@
       "sorted": "Sorted values",
       "report": "Report",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste or type your numbers, separated by commas, spaces or new lines, or press Open file. Nothing is uploaded.",
+      "Choose the Quartile method that matches your class or software.",
+      "Read the results: mean, median, mode, spread, quartiles, outliers and the distribution chart.",
+      "Copy or download the report."
+    ]
   },
   "standard-deviation": {
     "name": "Standard Deviation and Variance Calculator",
@@ -1124,7 +1334,13 @@
       "step3p": "Divide by N: {ss} / {d} = {v}. This is the variance.",
       "step4": "Take the square root: √{v} = {sd}.",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste or type your numbers, separated by commas, spaces or new lines, or press Open file. Nothing is uploaded.",
+      "Choose Sample or Population for the Data set.",
+      "Read the standard deviation, variance, mean and count.",
+      "Follow the formula, the Working table and the Steps to see how it was calculated."
+    ]
   },
   "percentile-calculator": {
     "name": "Percentile Calculator",
@@ -1158,7 +1374,13 @@
       "value": "Value",
       "export": "CSV",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste or type your numbers, separated by commas, spaces or new lines, or press Open file. Nothing is uploaded.",
+      "Choose the Method, for example Excel PERCENTILE.INC or Nearest rank.",
+      "Read Q1, the median, Q3 and the IQR, type a Percentile to get its value, or a value to get its Percentile rank.",
+      "Copy or download the percentile table as CSV."
+    ]
   },
   "mock-csv": {
     "name": "Mock CSV Generator",
@@ -1237,6 +1459,12 @@
       "preview": "Preview",
       "moreOptions": "More options",
       "fewerOptions": "Fewer options"
-    }
+    },
+    "howto": [
+      "Pick a Template such as Users, Orders or Products, or edit the Fields yourself.",
+      "Set each field's Type and Options, then the number of Rows and the Seed. The same seed gives the same data.",
+      "Choose the Delimiter and Include header row. Open More options for Quoting and Line endings.",
+      "Check the preview, then download or copy the CSV. For very large files press Generate first."
+    ]
   }
 }

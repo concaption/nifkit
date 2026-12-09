@@ -31,7 +31,13 @@
       "signatureField": "Signature field: sign it in a PDF reader after downloading.",
       "buttonField": "Button: has no value to fill.",
       "maxLength": "Up to {n} characters"
-    }
+    },
+    "howto": [
+      "Drop a PDF with fillable fields or choose one. Nothing is uploaded.",
+      "Fill in the text fields, checkboxes, radio buttons and dropdowns. Load values brings back a saved set.",
+      "Turn on Flatten if the answers should become part of the page.",
+      "Press Fill PDF and download it. Save values keeps your answers for next time."
+    ]
   },
   "pdf-add-blank-page": {
     "name": "Add Blank Pages to PDF",
@@ -63,7 +69,13 @@
       "outOfRange": "\"{part}\" is outside 1 to {n}.",
       "result": "{before} pages → {after} pages",
       "blank": "Blank page"
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Choose Where: At positions (start, end or after chosen pages) or After every N pages.",
+      "Set how many blank pages each, and a page size that matches the page before or a custom one.",
+      "Press Add page(s) and download the new PDF."
+    ]
   },
   "pdf-redaction-checker": {
     "name": "PDF Redaction Checker",
@@ -99,6 +111,12 @@
       "cropCaption": "What the page shows",
       "exposed": "Text that can still be copied",
       "limits": "Checks text layers only. Text drawn as vector outlines or inside images cannot be read here, and rotated text is approximated."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Turn on Also check light boxes to catch white-out, and Report other invisible text if you want it.",
+      "Press Check PDF. Each finding shows the text that can still be copied next to what the page shows.",
+      "Copy or download the report."
+    ]
   }
 }

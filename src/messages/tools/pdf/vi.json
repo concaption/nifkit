@@ -36,7 +36,13 @@
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng.",
       "undo": "Hoàn tác"
-    }
+    },
+    "howto": [
+      "Thêm PDF và ảnh vào đây. Mọi thứ đều nằm trên thiết bị của bạn.",
+      "Kéo các trang để sắp xếp lại, hoặc dùng nút mũi tên. Shift-click để chọn một dãy trang.",
+      "Xoay, Nhân bản, Xóa hoặc Chèn trang trống cho các trang đã chọn.",
+      "Nhấn Lưu PDF, hoặc Lưu trang đã chọn nếu chỉ muốn lưu những trang bạn chọn."
+    ]
   },
   "pdf-editor": {
     "name": "Trình chỉnh sửa PDF",
@@ -271,7 +277,13 @@
       "zoomIn": "Phóng to",
       "zoomN": "Thu phóng {n}%",
       "zoomOut": "Thu nhỏ"
-    }
+    },
+    "howto": [
+      "Thả PDF vào đây hoặc chọn tệp. Không có gì bị tải lên.",
+      "Chọn công cụ trên thanh công cụ: Sửa văn bản có sẵn, Thêm văn bản, Tô sáng văn bản, Thêm chữ ký, Che thông tin, hình khối hoặc Thêm ảnh.",
+      "Nhấp hoặc kéo trên trang để đặt nội dung chỉnh sửa. Dùng bảng trang để sắp xếp lại, xoay hoặc thêm trang.",
+      "Nhấn Xuất PDF để tải tệp đã chỉnh sửa về."
+    ]
   },
   "merge-pdf": {
     "name": "Ghép PDF",

@@ -16,7 +16,13 @@
       "lines": "Lignes",
       "example": "Essayer un exemple",
       "autoFix": "Corriger automatiquement"
-    }
+    },
+    "howto": [
+      "Collez votre JSON, cliquez sur Ouvrir un fichier ou sur Essayer un exemple. Rien n'est envoyé.",
+      "Choisissez l'Indentation ou Minifier, et activez Trier les clés ou Échapper les caractères non ASCII si besoin.",
+      "Si le JSON est invalide, consultez la ligne et la colonne de l'erreur, ou cliquez sur Corriger pour moi.",
+      "Copiez le JSON formaté ou téléchargez-le en fichier .json."
+    ]
   },
   "json-studio": {
     "name": "JSON Studio",
@@ -81,7 +87,13 @@
       "comment": "Les commentaires ne sont pas autorisés en JSON.",
       "singleQuote": "Les chaînes et les clés doivent utiliser des guillemets doubles, pas des guillemets simples.",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez du JSON ou déposez un fichier .json. Rien n'est envoyé.",
+      "Dans l'onglet Formater, réglez l'indentation ou Trier les clés, puis cliquez sur Formater la saisie pour remettre le texte au propre.",
+      "Passez à Arbre pour parcourir et copier les chemins, à Valider pour trouver les erreurs ou à Requête pour extraire des valeurs.",
+      "Utilisez l'onglet Convertir pour changer de format, puis copiez ou téléchargez le résultat."
+    ]
   },
   "csv-to-json": {
     "name": "CSV en JSON",
@@ -106,7 +118,13 @@
       "example": "Essayer un exemple",
       "moreOptions": "Plus d'options",
       "fewerOptions": "Moins d'options"
-    }
+    },
+    "howto": [
+      "Collez du CSV, cliquez sur Ouvrir un fichier ou sur Essayer un exemple. Rien n'est envoyé.",
+      "Vérifiez le Délimiteur et La première ligne est l'en-tête, et activez Détecter les nombres et les booléens pour obtenir de vrais types.",
+      "Choisissez la Forme du résultat : Tableau d'objets, Tableau de tableaux, Objet de colonnes ou JSON Lines.",
+      "Copiez le JSON ou téléchargez-le en fichier."
+    ]
   },
   "json-to-csv": {
     "name": "JSON en CSV",
@@ -133,7 +151,13 @@
       "fewerOptions": "Moins d'options",
       "preview": "Aperçu",
       "rowsShown": "Affichage de {shown} lignes sur {total}"
-    }
+    },
+    "howto": [
+      "Collez un tableau JSON d'objets, cliquez sur Ouvrir un fichier ou sur Essayer un exemple. Rien n'est envoyé.",
+      "Choisissez le Délimiteur et laissez Aplatir les objets imbriqués activé pour transformer les clés imbriquées en colonnes.",
+      "Dans Plus d'options, choisissez le traitement des Tableaux et des Guillemets, puis vérifiez le tableau d'Aperçu.",
+      "Copiez le CSV ou téléchargez-le en fichier."
+    ]
   },
   "csv-studio": {
     "name": "CSV Studio",
@@ -169,7 +193,13 @@
       "onlyVisible": "Uniquement les lignes correspondant à la recherche",
       "export": "Exporter",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez du CSV ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "Modifiez les cellules du tableau, ajoutez une Ligne ou une Colonne, et cliquez sur un nom de colonne pour trier.",
+      "Utilisez Supprimer les espaces superflus, Supprimer les lignes vides ou Supprimer les doublons, et Rechercher dans les lignes pour trouver des données. Annuler est là au besoin.",
+      "Copiez le CSV modifié ou téléchargez-le."
+    ]
   },
   "json-validator": {
     "name": "Validateur JSON",
@@ -216,7 +246,13 @@
       "example": "Essayer un exemple",
       "autoFix": "Corriger automatiquement",
       "autoFixHint": "Supprime les commentaires et les virgules finales, met les clés entre guillemets et remplace les apostrophes par des guillemets doubles. Vérifiez le résultat avant de l'utiliser."
-    }
+    },
+    "howto": [
+      "Collez du JSON, déposez un fichier .json ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "Le résultat JSON valide ou JSON non valide s'affiche aussitôt, avec la ligne et la colonne du problème.",
+      "Cliquez sur Afficher dans la saisie pour aller à l'erreur, et laissez Signaler les clés en double activé pour repérer les clés répétées.",
+      "Si le JSON est valide, consultez le type racine, la taille, les clés et la profondeur, ou cliquez sur Formater pour le mettre au propre."
+    ]
   },
   "json-viewer": {
     "name": "Visionneuse JSON",
@@ -244,7 +280,13 @@
       "nKeys": "{n} clés",
       "showMore": "Afficher {n} de plus ({left} restants)",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez du JSON, déposez un fichier .json ou cliquez sur Essayer un exemple. Rien n'est envoyé.",
+      "Ouvrez et fermez les branches de l'arbre, ou choisissez le nombre de niveaux à Développer.",
+      "Saisissez un terme dans Rechercher des clés et des valeurs pour le trouver dans les gros fichiers.",
+      "Cliquez sur une clé pour copier son chemin et l'utiliser dans du code."
+    ]
   },
   "yaml-to-json": {
     "name": "YAML ⇄ JSON",
@@ -260,7 +302,13 @@
       "sortKeys": "Trier les clés",
       "multiDoc": "Documents multiples (---)",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez du YAML ou du JSON, cliquez sur Ouvrir un fichier ou sur Essayer un exemple. Rien n'est envoyé.",
+      "Choisissez le Sens : YAML vers JSON ou JSON vers YAML.",
+      "Réglez l'Indentation, Minifier ou Trier les clés, et activez Documents multiples (---) pour les fichiers contenant plusieurs documents.",
+      "Copiez le résultat ou téléchargez-le en fichier."
+    ]
   },
   "csv-analyzer": {
     "name": "Analyseur CSV",
@@ -301,7 +349,13 @@
       "histogramOf": "Distribution de {name}",
       "example": "Essayer un exemple",
       "downloadReport": "Télécharger le rapport"
-    }
+    },
+    "howto": [
+      "Collez du CSV, cliquez sur Ouvrir un fichier ou sur Essayer un exemple. Rien n'est envoyé.",
+      "Vérifiez le Délimiteur et La première ligne est l'en-tête.",
+      "Consultez les lignes, les colonnes, les cellules manquantes et les doublons, puis le type de chaque colonne, ses statistiques, ses valeurs les plus fréquentes et ses valeurs aberrantes.",
+      "Cliquez sur Télécharger le rapport pour enregistrer le profil en fichier CSV."
+    ]
   },
   "csv-cleaner": {
     "name": "Nettoyeur CSV",
@@ -359,7 +413,13 @@
       "statEmptyCols": "Colonnes vides supprimées",
       "result": "Données nettoyées",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez du CSV, cliquez sur Ouvrir un fichier ou sur Essayer un exemple. Rien n'est envoyé.",
+      "Dans Nettoyage, choisissez quoi corriger : supprimer les espaces superflus et les caractères invisibles, et retirer les lignes et colonnes vides ou en double.",
+      "Choisissez un Style d'en-tête et la façon de lire les dates, et ajoutez des règles Rechercher et remplacer si besoin.",
+      "Vérifiez le tableau nettoyé, puis copiez le CSV ou téléchargez-le."
+    ]
   },
   "csv-chart": {
     "name": "Graphiques CSV",
@@ -413,7 +473,13 @@
       "titleHist": "Distribution de {col}",
       "titleScatter": "{y} en fonction de {x}",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez du CSV, cliquez sur Ouvrir un fichier ou sur Essayer un exemple. Rien n'est envoyé.",
+      "Choisissez un Type de graphique : Barres, Courbe, Histogramme, Nuage de points ou Secteurs.",
+      "Choisissez les colonnes à tracer, la façon de combiner les valeurs, l'ordre et un titre.",
+      "Téléchargez le graphique en SVG ou PNG."
+    ]
   },
   "mock-data-generator": {
     "name": "Générateur de données fictives",
@@ -495,7 +561,13 @@
       "loc_zh-CN": "Chinois",
       "loc_hi-IN": "Indien",
       "loc_ar-SA": "Arabe (Arabie saoudite)"
-    }
+    },
+    "howto": [
+      "Choisissez un Modèle, comme utilisateurs, commandes ou produits, ou ajoutez vos propres champs avec Ajouter un champ.",
+      "Réglez le nombre de lignes, le Format (JSON, CSV, SQL ou TypeScript) et la langue des noms et des lieux.",
+      "Gardez la même Graine pour retrouver les mêmes données, et cliquez sur Générer pour les grands volumes.",
+      "Copiez les données ou téléchargez-les en fichier."
+    ]
   },
   "json-minifier": {
     "name": "Minificateur JSON",
@@ -510,7 +582,13 @@
       "reduction": "Réduction",
       "example": "Essayer un exemple",
       "autoFix": "Corriger automatiquement"
-    }
+    },
+    "howto": [
+      "Collez du JSON, cliquez sur Ouvrir un fichier ou sur Essayer un exemple. Rien n'est envoyé.",
+      "Activez Supprimer les valeurs null pour retirer aussi les champs vides.",
+      "Consultez la taille d'origine, la taille minifiée et le gain obtenu. Cliquez sur Corriger pour moi si le JSON est invalide.",
+      "Copiez le JSON minifié ou téléchargez-le."
+    ]
   },
   "json-diff": {
     "name": "Comparer du JSON",
@@ -532,7 +610,13 @@
       "patchLabel": "JSON Patch (RFC 6902)",
       "more": "{n} autres modifications non affichées",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez le JSON d'origine d'un côté et le JSON modifié de l'autre, ou cliquez sur Essayer un exemple. Rien n'est envoyé.",
+      "Activez Ignorer l'ordre des tableaux si l'ordre des éléments des listes ne compte pas. Cliquez sur Inverser pour permuter les côtés.",
+      "Consultez chaque valeur ajoutée, supprimée et modifiée dans la vue Modifications.",
+      "Passez la Vue sur JSON Patch pour copier ou télécharger les modifications en fichier patch."
+    ]
   },
   "json-to-typescript": {
     "name": "JSON en TypeScript",
@@ -547,7 +631,13 @@
       "optional": "Facultatives si absentes de certains éléments",
       "unknown": "Utiliser unknown pour les tableaux vides",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez un exemple de JSON, cliquez sur Ouvrir un fichier ou sur Essayer un exemple. Rien n'est envoyé.",
+      "Définissez le Nom du type racine et choisissez interfaces ou types.",
+      "Activez Export, Propriétés readonly ou Facultatif si absent de certains éléments selon vos besoins.",
+      "Copiez le TypeScript ou téléchargez-le en fichier."
+    ]
   },
   "json-schema": {
     "name": "Générateur de JSON Schema",
@@ -564,7 +654,13 @@
       "formats": "Détecter les formats (email, date-time, uri, uuid, ipv4)",
       "noExtra": "Interdire les propriétés supplémentaires",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez un exemple de JSON, cliquez sur Ouvrir un fichier ou sur Essayer un exemple. Rien n'est envoyé.",
+      "Choisissez la Version du schéma et donnez-lui un Titre.",
+      "Choisissez s'il faut marquer les clés comme obligatoires, détecter les formats comme les e-mails et les dates, et interdire les propriétés supplémentaires.",
+      "Copiez le JSON Schema ou téléchargez-le."
+    ]
   },
   "json-path": {
     "name": "Testeur JSONPath",
@@ -582,7 +678,13 @@
       "badPath": "Expression invalide près du caractère {pos}.",
       "badPathGeneric": "Expression invalide.",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez votre document JSON, cliquez sur Ouvrir un fichier ou sur Essayer un exemple. Rien n'est envoyé.",
+      "Saisissez une expression JSONPath, ou cliquez sur l'un des Exemples pour partir de celui-ci.",
+      "Les correspondances se mettent à jour pendant la saisie. Activez Inclure le chemin de chaque correspondance si besoin.",
+      "Copiez les résultats ou téléchargez-les sous le nom result.json."
+    ]
   },
   "csv-to-sql": {
     "name": "CSV en SQL",
@@ -617,7 +719,13 @@
       "sql": "SQL",
       "summary": "{rows} lignes dans {n} instruction(s) INSERT.",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez du CSV, cliquez sur Ouvrir un fichier ou sur Essayer un exemple. Rien n'est envoyé.",
+      "Définissez le Nom de la table et choisissez la Base de données : MySQL, PostgreSQL, SQLite ou SQL Server.",
+      "Vérifiez les noms et les types des colonnes, et choisissez des options comme DROP TABLE au début ou Englober dans une transaction.",
+      "Copiez le SQL ou téléchargez-le en fichier .sql."
+    ]
   },
   "json-to-sql": {
     "name": "JSON en SQL",
@@ -651,7 +759,13 @@
       "flatten": "Aplatir les objets imbriqués en colonnes (les tableaux sont stockés en JSON)",
       "notArray": "Collez un tableau d'objets, un objet, ou un objet JSON par ligne.",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez un tableau d'objets JSON, cliquez sur Ouvrir un fichier ou sur Essayer un exemple. Rien n'est envoyé.",
+      "Définissez le Nom de la table et choisissez la Base de données : MySQL, PostgreSQL, SQLite ou SQL Server.",
+      "Vérifiez les colonnes et les types, et choisissez s'il faut aplatir les objets imbriqués en colonnes.",
+      "Copiez le SQL ou téléchargez-le en fichier .sql."
+    ]
   },
   "csv-sort-filter": {
     "name": "Trier et filtrer un CSV",
@@ -701,7 +815,13 @@
       "matched": "{count} lignes sur {total}",
       "result": "Résultat",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez votre CSV ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "Cliquez sur Ajouter un tri et choisissez une colonne, un sens et Comparer comme. Ajoutez d'autres tris pour départager les égalités.",
+      "Cliquez sur Ajouter un filtre, choisissez une colonne, une condition et une valeur, puis Toutes les règles ou Au moins une règle.",
+      "Vérifiez les lignes retenues dans le résultat, puis téléchargez ou copiez le CSV."
+    ]
   },
   "csv-duplicates": {
     "name": "Détecteur de lignes en double",
@@ -740,7 +860,13 @@
       "result": "Résultat",
       "example": "Essayer un exemple",
       "downloadDeduped": "Télécharger sans doublons"
-    }
+    },
+    "howto": [
+      "Collez votre CSV ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "Comparez Toutes les colonnes, ou Colonnes choisies et cochez celles qui doivent correspondre. Activez Ignorer la casse ou Ignorer les espaces superflus si besoin.",
+      "Choisissez la copie à Conserver : La première, La dernière ou Aucune, et basculez l'affichage entre Groupes, Sans doublons et Lignes supprimées.",
+      "Cliquez sur Télécharger sans doublons, ou téléchargez ou copiez le tableau affiché."
+    ]
   },
   "csv-missing": {
     "name": "Analyseur de valeurs manquantes",
@@ -778,7 +904,13 @@
       "result": "Résultat",
       "example": "Essayer un exemple",
       "gapRowsTitle": "Lignes incomplètes : {count}"
-    }
+    },
+    "howto": [
+      "Collez votre CSV ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "Ajoutez d'Autres marqueurs, comme N/A ou null, à compter comme manquants. Les cellules vides comptent toujours.",
+      "Consultez le nombre de valeurs manquantes par colonne, puis choisissez une Correction : remplir les vides, retirer les lignes incomplètes ou ne garder qu'elles.",
+      "Pour Remplir les vides, choisissez la valeur de remplissage. Puis téléchargez ou copiez le résultat."
+    ]
   },
   "csv-split-column": {
     "name": "Diviser une colonne",
@@ -806,7 +938,13 @@
       "badRegex": "Motif invalide",
       "result": "Résultat",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez votre CSV ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "Choisissez la Colonne à diviser et la méthode : Séparateur, Regex ou Largeur fixe.",
+      "Si vous le souhaitez, définissez Nombre maximal de parties et Noms des nouvelles colonnes, et activez Conserver la colonne d'origine ou Nettoyer les parties.",
+      "Vérifiez les nouvelles colonnes dans le résultat, puis téléchargez ou copiez le CSV."
+    ]
   },
   "csv-merge-columns": {
     "name": "Fusionner des colonnes",
@@ -832,7 +970,13 @@
       "pickTwo": "Choisissez au moins une colonne à fusionner.",
       "result": "Résultat",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez votre CSV ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "Cochez les Colonnes à fusionner et définissez leur ordre avec les flèches.",
+      "Définissez le Séparateur, le Nom de la nouvelle colonne et son emplacement. Activez Ignorer les valeurs vides, Nettoyer les valeurs ou Supprimer les colonnes fusionnées selon vos besoins.",
+      "Vérifiez la colonne fusionnée dans le résultat, puis téléchargez ou copiez le CSV."
+    ]
   },
   "csv-validator": {
     "name": "Validateur CSV",
@@ -875,7 +1019,13 @@
       "k_bom": "Marque d'ordre des octets",
       "k_mixedEol": "Fins de ligne mélangées",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez votre CSV ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "Définissez le Délimiteur ou laissez Détection automatique, et indiquez si la première ligne est l'en-tête.",
+      "Consultez le résumé des lignes, des colonnes, des erreurs et des avertissements.",
+      "Utilisez Afficher pour filtrer la liste par type de problème, puis corrigez chaque ligne indiquée."
+    ]
   },
   "csv-formatter": {
     "name": "Formateur CSV",
@@ -907,7 +1057,13 @@
       "moreOptions": "Plus d'options",
       "fewerOptions": "Moins d'options",
       "preview": "Aperçu"
-    }
+    },
+    "howto": [
+      "Collez votre CSV ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "Choisissez le Délimiteur d'entrée et les Guillemets, et activez Nettoyer les cellules, Supprimer les lignes vides ou Compléter les lignes courtes.",
+      "Ouvrez Plus d'options pour le Délimiteur de sortie, les Fins de ligne, Réduire les espaces répétés et Ajouter un BOM pour Excel.",
+      "Vérifiez l'aperçu, puis copiez ou téléchargez le CSV nettoyé."
+    ]
   },
   "csv-delimiter-converter": {
     "name": "Convertisseur de délimiteur CSV",
@@ -932,7 +1088,13 @@
       "fewerOptions": "Moins d'options",
       "preview": "Aperçu",
       "rowsShown": "Affichage de {shown} lignes sur {total}"
-    }
+    },
+    "howto": [
+      "Collez vos données ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "Choisissez De (ou Détection automatique) et Vers. Sélectionnez Personnalisé pour saisir n'importe quel délimiteur.",
+      "Ouvrez Plus d'options pour régler les Guillemets et les Fins de ligne.",
+      "Vérifiez l'aperçu, puis copiez ou téléchargez le fichier converti."
+    ]
   },
   "tsv-to-csv": {
     "name": "TSV en CSV",
@@ -957,7 +1119,13 @@
       "fewerOptions": "Moins d'options",
       "preview": "Aperçu",
       "rowsShown": "Affichage de {shown} lignes sur {total}"
-    }
+    },
+    "howto": [
+      "Collez vos données séparées par des tabulations ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "La conversion en valeurs séparées par des virgules se fait pendant la saisie.",
+      "Ouvrez Plus d'options pour régler les Guillemets et les Fins de ligne.",
+      "Vérifiez l'aperçu, puis copiez ou téléchargez le CSV."
+    ]
   },
   "csv-to-tsv": {
     "name": "CSV en TSV",
@@ -982,7 +1150,13 @@
       "fewerOptions": "Moins d'options",
       "preview": "Aperçu",
       "rowsShown": "Affichage de {shown} lignes sur {total}"
-    }
+    },
+    "howto": [
+      "Collez votre CSV ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "La conversion en valeurs séparées par des tabulations se fait pendant la saisie.",
+      "Ouvrez Plus d'options pour régler les Guillemets et les Fins de ligne.",
+      "Vérifiez l'aperçu, puis copiez ou téléchargez le TSV."
+    ]
   },
   "json-sort-keys": {
     "name": "Trier les clés JSON",
@@ -1002,7 +1176,13 @@
       "ignoreCase": "Ignorer la casse",
       "sortArrays": "Trier aussi les tableaux de valeurs simples",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez votre JSON ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "Choisissez l'Ordre, de A à Z ou de Z à A, et l'Indentation.",
+      "Activez Ordre naturel, Ignorer la casse ou Trier aussi les tableaux de valeurs simples si besoin.",
+      "Copiez ou téléchargez le JSON trié."
+    ]
   },
   "json-flatten": {
     "name": "Aplatir un JSON",
@@ -1016,7 +1196,13 @@
       "brackets": "Index de tableau sous la forme [0]",
       "keepEmpty": "Conserver les objets et tableaux vides",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez votre JSON ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "Définissez le Séparateur et la Profondeur maximale.",
+      "Activez Index de tableau au format [0] ou Conserver les objets et tableaux vides si besoin.",
+      "Copiez ou téléchargez le JSON à plat, avec une clé par chemin."
+    ]
   },
   "json-unflatten": {
     "name": "Désaplatir un JSON",
@@ -1028,7 +1214,13 @@
       "arrays": "Transformer les clés numériques en tableaux",
       "needObject": "Collez un objet JSON dont les clés sont des chemins, comme {\"user.name\": \"Ada\"}.",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez un objet JSON dont les clés sont des chemins, comme user.name, ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "Définissez le Séparateur utilisé par vos clés.",
+      "Activez Transformer les clés numériques en tableaux pour reconstituer les listes.",
+      "Copiez ou téléchargez le JSON imbriqué."
+    ]
   },
   "json-escape": {
     "name": "Échapper du JSON",
@@ -1039,7 +1231,13 @@
       "ascii": "Échapper les caractères non ASCII en \\uXXXX",
       "slash": "Échapper les barres obliques",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez ou saisissez le texte à échapper, ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "Activez Entourer de guillemets doubles pour obtenir une chaîne JSON prête à l'emploi.",
+      "Activez Échapper les caractères non ASCII en \\uXXXX ou Échapper les barres obliques si votre destination l'exige.",
+      "Copiez ou téléchargez la chaîne échappée."
+    ]
   },
   "json-unescape": {
     "name": "Déséchapper du JSON",
@@ -1048,7 +1246,13 @@
       "openFile": "Ouvrir un fichier",
       "invalid": "Ce n'est pas une chaîne JSON valide. Cherchez une barre oblique inverse isolée ou un échappement \\u incorrect.",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez une chaîne JSON échappée, avec ou sans les guillemets extérieurs, ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "Le texte brut apparaît pendant la saisie.",
+      "En cas d'erreur, cherchez une barre oblique inverse isolée ou une séquence \\u incorrecte.",
+      "Copiez ou téléchargez le texte déséchappé."
+    ]
   },
   "statistics-calculator": {
     "name": "Calculateur de statistiques",
@@ -1093,7 +1297,13 @@
       "sorted": "Valeurs triées",
       "report": "Rapport",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez ou saisissez vos nombres, séparés par des virgules, des espaces ou des retours à la ligne, ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "Choisissez la Méthode des quartiles qui correspond à votre cours ou à votre logiciel.",
+      "Consultez les résultats : moyenne, médiane, mode, dispersion, quartiles, valeurs aberrantes et graphique de distribution.",
+      "Copiez ou téléchargez le rapport."
+    ]
   },
   "standard-deviation": {
     "name": "Calculateur d'écart type",
@@ -1124,7 +1334,13 @@
       "step3p": "Divisez par N : {ss} / {d} = {v}. C'est la variance.",
       "step4": "Prenez la racine carrée : √{v} = {sd}.",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez ou saisissez vos nombres, séparés par des virgules, des espaces ou des retours à la ligne, ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "Choisissez Échantillon ou Population pour le Jeu de données.",
+      "Consultez l'écart type, la variance, la moyenne et l'effectif.",
+      "Suivez la formule, le Tableau de calcul et les Étapes pour voir comment le résultat a été obtenu."
+    ]
   },
   "percentile-calculator": {
     "name": "Calculateur de percentile",
@@ -1158,7 +1374,13 @@
       "value": "Valeur",
       "export": "CSV",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez ou saisissez vos nombres, séparés par des virgules, des espaces ou des retours à la ligne, ou cliquez sur Ouvrir un fichier. Rien n'est envoyé.",
+      "Choisissez la Méthode, par exemple Excel PERCENTILE.INC ou Rang le plus proche.",
+      "Consultez Q1, la médiane, Q3 et l'IQR, saisissez un Centile pour obtenir sa valeur, ou une valeur pour obtenir son Rang centile.",
+      "Copiez ou téléchargez le tableau des centiles en CSV."
+    ]
   },
   "mock-csv": {
     "name": "Générateur de CSV fictif",
@@ -1237,6 +1459,12 @@
       "preview": "Aperçu",
       "moreOptions": "Plus d'options",
       "fewerOptions": "Moins d'options"
-    }
+    },
+    "howto": [
+      "Choisissez un Modèle, comme Utilisateurs, Commandes ou Produits, ou modifiez vous-même les Champs.",
+      "Réglez le Type et les Options de chaque champ, puis le nombre de Lignes et la Graine. Une même graine donne les mêmes données.",
+      "Choisissez le Délimiteur et Inclure la ligne d'en-tête. Ouvrez Plus d'options pour les Guillemets et les Fins de ligne.",
+      "Vérifiez l'aperçu, puis téléchargez ou copiez le CSV. Pour les très gros fichiers, cliquez d'abord sur Générer."
+    ]
   }
 }

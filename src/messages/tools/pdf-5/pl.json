@@ -36,7 +36,13 @@
       "takeB": "Stron z B na turę",
       "unlock": "Odblokuj",
       "wrongPassword": "Nieprawidłowe hasło."
-    }
+    },
+    "howto": [
+      "Upuść pierwszy PDF (A) i drugi PDF (B). Nic nie jest wysyłane na serwer.",
+      "Ustaw, ile stron z A i B brać na zmianę i od którego zacząć.",
+      "Włącz odwracanie B, jeśli tylne strony zeskanowano od ostatniej do pierwszej, i wybierz, co zrobić, gdy w jednym pliku skończą się strony.",
+      "Naciśnij przycisk mieszania PDF-ów i pobierz połączony plik."
+    ]
   },
   "split-pdf-pages-in-half": {
     "name": "Dzielenie stron PDF na pół",
@@ -77,7 +83,13 @@
       "unlock": "Odblokuj",
       "vertical": "Lewa | Prawa",
       "wrongPassword": "Nieprawidłowe hasło."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz cięcie: lewa | prawa dla rozkładówek albo góra / dół, i w razie potrzeby przesuń linię cięcia.",
+      "Wybierz strony do podziału i naciśnij przycisk dzielenia stron.",
+      "Sprawdź podgląd i pobierz PDF."
+    ]
   },
   "pdf-poster": {
     "name": "Kreator plakatów PDF",
@@ -123,7 +135,13 @@
       "tooMany": "Dałoby to ponad 400 arkuszy. Zmniejsz skalę.",
       "unlock": "Odblokuj",
       "wrongPassword": "Nieprawidłowe hasło."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz stronę, a potem ustaw rozmiar plakatu według skali lub liczby arkuszy (kolumny i wiersze).",
+      "Ustaw rozmiar arkusza, zakładkę i znaczniki cięcia, a potem naciśnij przycisk tworzenia plakatu.",
+      "Pobierz PDF, wydrukuj wszystkie arkusze w skali 100 procent i sklej je taśmą."
+    ]
   },
   "pdf-overlay": {
     "name": "Nakładka PDF",
@@ -168,7 +186,13 @@
       "unlock": "Odblokuj",
       "whichPage": "Strony nakładki",
       "wrongPassword": "Nieprawidłowe hasło."
-    }
+    },
+    "howto": [
+      "Upuść swój PDF, a potem PDF z papierem firmowym lub nakładką. Nic nie jest wysyłane na serwer.",
+      "Wybierz położenie pod treścią lub nad treścią, rozmiar i krycie.",
+      "Wybierz, które strony nakładki mają trafić gdzie i na które strony je nałożyć, a potem naciśnij przycisk nakładania.",
+      "Sprawdź podgląd i pobierz PDF."
+    ]
   },
   "normalize-pdf-page-size": {
     "name": "Ujednolicanie rozmiaru stron PDF",
@@ -216,7 +240,13 @@
       "unlock": "Odblokuj",
       "width": "Szerokość",
       "wrongPassword": "Nieprawidłowe hasło."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz docelowy rozmiar, np. A4, Letter lub własny, oraz orientację.",
+      "Wybierz dopasowanie, wypełnienie lub rozciągnięcie oraz kolor pustych miejsc. Naciśnij przycisk zmiany rozmiaru stron.",
+      "Sprawdź podgląd i pobierz PDF."
+    ]
   },
   "stitch-pdf-pages": {
     "name": "Zszywanie stron PDF",
@@ -263,7 +293,13 @@
       "unlock": "Odblokuj",
       "vertical": "Od góry do dołu",
       "wrongPassword": "Nieprawidłowe hasło."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz kierunek: od góry do dołu lub obok siebie.",
+      "Połącz wszystko w jedną stronę lub w grupy i ustaw odstęp, margines oraz wyrównanie. Naciśnij przycisk łączenia stron.",
+      "Sprawdź podgląd i pobierz PDF."
+    ]
   },
   "grayscale-pdf": {
     "name": "PDF w skali szarości",
@@ -302,7 +338,13 @@
       "vector": "Konwertuj kolory (zachowuje tekst)",
       "vectorInfo": "Przepisuje operatory kolorów, obrazy RGB i CMYK oraz palety kolorów na odcienie szarości. Tekst można nadal zaznaczać, a plik pozostaje ostry. Gradientów, wzorów i kolorów dodatkowych nie da się w ten sposób przekonwertować i są wymienione poniżej.",
       "wrongPassword": "Nieprawidłowe hasło."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz metodę: konwersja kolorów zachowuje możliwość zaznaczania tekstu, a renderowanie jako obrazy zawsze daje pełną skalę szarości.",
+      "Wybierz strony lub zostaw pole puste, aby objąć wszystkie, a potem naciśnij przycisk konwersji do skali szarości.",
+      "Sprawdź podgląd i pobierz czarno-biały PDF."
+    ]
   },
   "invert-pdf-colors": {
     "name": "Odwracanie kolorów PDF",
@@ -337,7 +379,13 @@
       "vector": "Mieszanie (zachowuje tekst)",
       "vectorInfo": "Dodaje odwracającą warstwę mieszania na wierzchu każdej strony, dzięki czemu tekst można zaznaczać, a plik pozostaje mały. Komentarze i pola formularzy na wierzchu nie są odwracane.",
       "wrongPassword": "Nieprawidłowe hasło."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz metodę: mieszanie zachowuje możliwość zaznaczania tekstu, a renderowanie jako obrazy działa w każdej przeglądarce PDF.",
+      "Włącz zachowywanie rozpoznawalnych kolorów dla zdjęć i wykresów, a potem naciśnij przycisk odwracania kolorów.",
+      "Sprawdź ciemny podgląd i pobierz PDF."
+    ]
   },
   "pdf-background-color": {
     "name": "Kolor tła PDF",
@@ -371,7 +419,13 @@
       "tintInfo": "Mnoży kolor na stronie, więc białe obszary przyjmują ten kolor, a ciemny tekst pozostaje ciemny. Działa też na skanach i zdjęciach.",
       "unlock": "Odblokuj",
       "wrongPassword": "Nieprawidłowe hasło."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Wybierz kolor z gotowych ustawień lub ustaw własny.",
+      "Wybierz metodę: tło pod treścią zachowuje ostrość stron, a zabarwienie działa na skanach. Naciśnij przycisk dodawania tła.",
+      "Sprawdź podgląd i pobierz PDF."
+    ]
   },
   "pdf-page-labels": {
     "name": "Etykiety stron PDF",
@@ -416,7 +470,13 @@
       "unlock": "Odblokuj",
       "viewerNote": "Etykiety zmieniają to, co pokazuje pole numeru strony w przeglądarce (Acrobat, Podgląd, Chrome, Firefox); nie drukują numerów na stronach.",
       "wrongPassword": "Nieprawidłowe hasło."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer. Istniejące etykiety zostaną wczytane.",
+      "Zacznij od gotowego ustawienia, np. cyfry rzymskie dla stron wstępnych, a potem 1, 2, 3.",
+      "Dodaj zakresy, aby ustawić, gdzie zaczyna się każda numeracja, jej styl i opcjonalny prefiks.",
+      "Zapisz etykiety i pobierz PDF."
+    ]
   },
   "remove-pdf-annotations": {
     "name": "Usuń adnotacje z PDF",
@@ -471,7 +531,13 @@
       "typeWidget": "Pola formularza",
       "unlock": "Odblokuj",
       "wrongPassword": "To hasło jest nieprawidłowe."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "W sekcji usuwania zaznacz, co usunąć, np. notatki, wyróżnienia, rysunki lub linki.",
+      "Opcja zachowywania pól formularza pozostaje włączona, więc pola do wypełniania nie znikną. Naciśnij przycisk usuwania adnotacji.",
+      "Sprawdź podgląd i pobierz oczyszczony PDF."
+    ]
   },
   "repair-pdf": {
     "name": "Napraw PDF",
@@ -529,7 +595,13 @@
       "unlock": "Odblokuj",
       "unrecoverable": "Nie udało się w ogóle odczytać tego pliku. Może być zbyt wcześnie ucięty lub nie jest plikiem PDF.",
       "wrongPassword": "To hasło jest nieprawidłowe."
-    }
+    },
+    "howto": [
+      "Upuść PDF, który się nie otwiera lub pokazuje błędy. Nic nie jest wysyłane na serwer.",
+      "Naprawa zaczyna się od razu. Zobacz, co było nie tak i co zrobiono.",
+      "Jeśli brakuje stron, przełącz metodę na ratowanie jako obrazy i uruchom ponownie.",
+      "Pobierz naprawiony PDF."
+    ]
   },
   "extract-pdf-images": {
     "name": "Wyodrębnij obrazy z PDF",
@@ -570,7 +642,13 @@
       "skipped": "Nie udało się zdekodować obrazów: {n}. Zostały pominięte.",
       "unlock": "Odblokuj",
       "wrongPassword": "To hasło jest nieprawidłowe."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Ustaw ukrywanie obrazów mniejszych niż podana wartość, aby pominąć ikony, i wybierz strony, jeśli potrzebujesz tylko niektórych.",
+      "Włącz konwersję JPEG na PNG, jeśli chcesz mieć wszystkie obrazy w formacie PNG.",
+      "Pobierz pojedynczy obraz lub wszystkie jako ZIP."
+    ]
   },
   "rotate-pdf-custom-angle": {
     "name": "Obróć PDF o dowolny kąt",
@@ -611,6 +689,12 @@
       "shrinkInfo": "Strona zachowuje swój rozmiar, a zawartość jest zmniejszana, aby się zmieściła. Kąty dodatnie obracają zgodnie z ruchem wskazówek zegara.",
       "unlock": "Odblokuj",
       "wrongPassword": "To hasło jest nieprawidłowe."
-    }
+    },
+    "howto": [
+      "Upuść tutaj PDF lub wybierz plik. Nic nie jest wysyłane na serwer.",
+      "Wpisz kąt. Dodatnie wartości obracają zgodnie z ruchem wskazówek zegara, a przy małych przechyleniach możesz użyć ułamków.",
+      "Wybierz powiększenie strony do zawartości lub zachowanie rozmiaru z przycięciem rogów, a potem ustaw kąt dla wszystkich lub wybranych stron.",
+      "Zapisz obrócony PDF i pobierz go."
+    ]
   }
 }

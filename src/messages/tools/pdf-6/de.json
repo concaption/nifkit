@@ -24,7 +24,13 @@
       "noText": "Es wurde kein Text gefunden. Dieses PDF ist wahrscheinlich ein Scan (Bilder von Seiten). Führe es zuerst durch OCR PDF und konvertiere es dann hier.",
       "markdown": "Markdown",
       "note": "Die Struktur wird aus Textgröße, Schriftarten und Positionen abgeleitet. Prüfe das Ergebnis daher: Mehrspaltige Layouts, Fußnoten und komplexe Tabellen müssen eventuell kurz nachbearbeitet werden. Bilder sind nicht enthalten."
-    }
+    },
+    "howto": [
+      "Zieh eine PDF hierher oder wähle eine aus. Es wird nichts hochgeladen.",
+      "Wähle die Seiten aus oder lass das Feld leer, um alle zu verwenden.",
+      "Schalte Optionen ein oder aus, etwa Wiederholte Kopfzeilen entfernen, Tabellen erkennen und Linie zwischen den Seiten.",
+      "Wechsle zwischen Markdown und Vorschau, dann kopiere die .md-Datei oder lade sie herunter."
+    ]
   },
   "ocr-pdf": {
     "name": "OCR PDF",
@@ -103,6 +109,12 @@
       "print": "Als PDF drucken (jede Sprache)",
       "printHint": "Öffnet den Druckdialog deines Browsers mit derselben Tabelle. Wähle „Als PDF speichern“; das unterstützt alle Schriftsysteme und behält die Kopfzeile auf jeder Seite bei.",
       "note": "Zellen verwenden ihre formatierten Werte (Datum, Währung, Prozent) so, wie sie in der Tabelle angezeigt werden. Formeln zeigen ihre zuletzt gespeicherten Ergebnisse. Diagramme, Bilder und Zellfarben sind nicht enthalten."
-    }
+    },
+    "howto": [
+      "Zieh eine Excel-, ODS-, Numbers- oder CSV-Datei hierher. Es wird nichts hochgeladen.",
+      "Hake die Blätter an, die enthalten sein sollen, und wähle Papierformat und Ausrichtung.",
+      "Lege Gitternetzlinien, eine wiederholte Kopfzeile, schattierte Zeilen und Seitenzahlen fest. Die Vorschau wird laufend aktualisiert.",
+      "Lade die PDF herunter oder nutze Als PDF drucken für Sprachen, die die integrierte Schrift nicht darstellen kann."
+    ]
   }
 }

@@ -24,7 +24,13 @@
       "noText": "No text was found. This PDF is probably a scan (pictures of pages). Run it through OCR PDF first, then convert it here.",
       "markdown": "Markdown",
       "note": "Structure is worked out from text size, fonts and positions, so check the result: multi-column layouts, footnotes and complex tables may need a quick tidy up. Images are not included."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Pick the Pages, or leave the box empty for all of them.",
+      "Turn options on or off, such as Remove running headers, Detect tables and Line between pages.",
+      "Switch between Markdown and Preview, then copy or download the .md file."
+    ]
   },
   "ocr-pdf": {
     "name": "OCR PDF",
@@ -103,6 +109,12 @@
       "print": "Print to PDF (any language)",
       "printHint": "Opens your browser's print dialog with the same table. Choose Save as PDF; it supports every script and keeps the header on each page.",
       "note": "Cells use their formatted values (dates, currency, percentages) as shown in the spreadsheet. Formulas show their last saved results. Charts, images and cell colours are not included."
-    }
+    },
+    "howto": [
+      "Drop an Excel, ODS, Numbers or CSV file here. Nothing is uploaded.",
+      "Tick the Sheets to include and choose the Paper and Orientation.",
+      "Set Gridlines, a repeated header row, shaded rows and Page numbers. The preview updates as you go.",
+      "Download the PDF, or use Print to PDF for languages the built-in font cannot draw."
+    ]
   }
 }

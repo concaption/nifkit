@@ -31,7 +31,13 @@
       "signatureField": "Champ de signature : signez-le dans un lecteur PDF après le téléchargement.",
       "buttonField": "Bouton : aucune valeur à remplir.",
       "maxLength": "{n} caractères maximum"
-    }
+    },
+    "howto": [
+      "Déposez un PDF avec des champs à remplir ou choisissez-en un. Rien n'est envoyé en ligne.",
+      "Remplissez les champs de texte, les cases à cocher, les boutons radio et les listes déroulantes. « Charger les valeurs » restaure un jeu enregistré.",
+      "Activez « Aplatir » si les réponses doivent être intégrées à la page.",
+      "Appuyez sur « Remplir le PDF » et téléchargez-le. « Enregistrer les valeurs » conserve vos réponses pour la prochaine fois."
+    ]
   },
   "pdf-add-blank-page": {
     "name": "Ajouter des pages blanches à un PDF",
@@ -63,7 +69,13 @@
       "outOfRange": "\"{part}\" est hors de l'intervalle 1 à {n}.",
       "result": "{before} pages → {after} pages",
       "blank": "Page blanche"
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est envoyé en ligne.",
+      "Choisissez l'emplacement : à des positions précises (début, fin ou après les pages choisies) ou toutes les N pages.",
+      "Indiquez le nombre de pages blanches à insérer à chaque fois, et un format de page identique à la page précédente ou personnalisé.",
+      "Appuyez sur « Ajouter la ou les pages » et téléchargez le nouveau PDF."
+    ]
   },
   "pdf-redaction-checker": {
     "name": "Vérificateur de caviardage PDF",
@@ -99,6 +111,12 @@
       "cropCaption": "Ce que la page affiche",
       "exposed": "Texte encore copiable",
       "limits": "Seules les couches de texte sont vérifiées. Le texte dessiné en contours vectoriels ou dans des images ne peut pas être lu ici, et le texte pivoté est traité de façon approximative."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est envoyé en ligne.",
+      "Activez « Vérifier aussi les cadres clairs » pour détecter le texte masqué en blanc, et « Signaler les autres textes invisibles » si vous le souhaitez.",
+      "Appuyez sur « Vérifier le PDF ». Chaque résultat montre le texte encore copiable à côté de ce que la page affiche.",
+      "Copiez ou téléchargez le rapport."
+    ]
   }
 }

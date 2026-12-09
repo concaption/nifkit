@@ -24,7 +24,13 @@
       "noText": "No se encontró texto. Es probable que este PDF sea un escaneo (imágenes de páginas). Pásalo primero por OCR PDF y luego conviértelo aquí.",
       "markdown": "Markdown",
       "note": "La estructura se deduce del tamaño del texto, las fuentes y las posiciones, así que revisa el resultado: los diseños de varias columnas, las notas al pie y las tablas complejas pueden necesitar un pequeño retoque. Las imágenes no se incluyen."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Elige las páginas o deja la casilla vacía para incluirlas todas.",
+      "Activa o desactiva opciones como quitar encabezados repetidos, detectar tablas y línea entre páginas.",
+      "Cambia entre Markdown y Vista previa y luego copia o descarga el archivo .md."
+    ]
   },
   "ocr-pdf": {
     "name": "OCR PDF",
@@ -103,6 +109,12 @@
       "print": "Imprimir en PDF (cualquier idioma)",
       "printHint": "Abre el cuadro de impresión de tu navegador con la misma tabla. Elige Guardar como PDF; admite todos los alfabetos y mantiene el encabezado en cada página.",
       "note": "Las celdas usan sus valores con formato (fechas, moneda, porcentajes) tal como se ven en la hoja de cálculo. Las fórmulas muestran sus últimos resultados guardados. Los gráficos, las imágenes y los colores de las celdas no se incluyen."
-    }
+    },
+    "howto": [
+      "Suelta aquí un archivo Excel, ODS, Numbers o CSV. No se sube nada.",
+      "Marca las hojas que quieras incluir y elige el papel y la orientación.",
+      "Configura las líneas de cuadrícula, la fila de encabezado repetida, las filas sombreadas y los números de página. La vista previa se actualiza al momento.",
+      "Descarga el PDF o usa Imprimir a PDF para los idiomas que la fuente integrada no puede mostrar."
+    ]
   }
 }

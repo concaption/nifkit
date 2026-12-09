@@ -36,7 +36,13 @@
       "takeB": "Số trang từ B mỗi lượt",
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả PDF thứ nhất (A) và PDF thứ hai (B) vào. Không có gì được tải lên.",
+      "Đặt số trang lấy từ A và B mỗi lượt, và chọn file bắt đầu trước.",
+      "Bật Đảo ngược B nếu mặt sau được quét từ trang cuối lên đầu, rồi chọn cách xử lý khi một file hết trang.",
+      "Nhấn Trộn PDF và tải file đã ghép về."
+    ]
   },
   "split-pdf-pages-in-half": {
     "name": "Chia đôi trang PDF",
@@ -77,7 +83,13 @@
       "unlock": "Mở khóa",
       "vertical": "Trái | Phải",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả PDF vào đây hoặc chọn file. Không có gì được tải lên.",
+      "Chọn kiểu cắt: Trái | Phải cho trang đôi, hoặc Trên / Dưới, rồi chỉnh vị trí cắt nếu cần.",
+      "Chọn các trang cần chia, rồi nhấn Chia trang.",
+      "Kiểm tra bản xem trước và tải PDF về."
+    ]
   },
   "pdf-poster": {
     "name": "Tạo poster từ PDF",
@@ -123,7 +135,13 @@
       "tooMany": "Như vậy sẽ vượt quá 400 tờ. Hãy giảm tỷ lệ.",
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả PDF vào đây hoặc chọn file. Không có gì được tải lên.",
+      "Chọn trang, rồi đặt cỡ poster theo Tỷ lệ hoặc theo Số tờ (cột và hàng).",
+      "Đặt Khổ giấy, Phần chồng mép và Dấu cắt, rồi nhấn Tạo poster.",
+      "Tải PDF về, in tất cả các tờ ở tỷ lệ 100 phần trăm rồi dán chúng lại với nhau."
+    ]
   },
   "pdf-overlay": {
     "name": "Chồng lớp PDF",
@@ -168,7 +186,13 @@
       "unlock": "Mở khóa",
       "whichPage": "Trang lớp phủ",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả PDF của bạn, rồi đến PDF tiêu đề thư hoặc lớp phủ. Không có gì được tải lên.",
+      "Chọn Dưới nội dung hoặc Trên nội dung, Kích thước và Độ mờ.",
+      "Chọn trang lớp phủ nào đặt vào đâu và các trang cần áp dụng, rồi nhấn Áp dụng lớp phủ.",
+      "Kiểm tra bản xem trước và tải PDF về."
+    ]
   },
   "normalize-pdf-page-size": {
     "name": "Chuẩn hóa khổ trang PDF",
@@ -216,7 +240,13 @@
       "unlock": "Mở khóa",
       "width": "Chiều rộng",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả PDF vào đây hoặc chọn file. Không có gì được tải lên.",
+      "Chọn khổ đích, như A4, Letter hoặc Tùy chỉnh, và hướng giấy.",
+      "Chọn Vừa khít, Lấp đầy hoặc Kéo giãn, và màu cho phần trống. Nhấn Đổi cỡ trang.",
+      "Kiểm tra bản xem trước và tải PDF về."
+    ]
   },
   "stitch-pdf-pages": {
     "name": "Ghép trang PDF",
@@ -263,7 +293,13 @@
       "unlock": "Mở khóa",
       "vertical": "Từ trên xuống dưới",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả PDF vào đây hoặc chọn file. Không có gì được tải lên.",
+      "Chọn hướng ghép: Từ trên xuống dưới hoặc Cạnh nhau.",
+      "Ghép Tất cả thành một trang hoặc Theo nhóm, rồi đặt Khoảng cách, Lề và Căn chỉnh. Nhấn Ghép trang.",
+      "Kiểm tra bản xem trước và tải PDF về."
+    ]
   },
   "grayscale-pdf": {
     "name": "PDF thang độ xám",
@@ -302,7 +338,13 @@
       "vector": "Chuyển đổi màu (giữ văn bản)",
       "vectorInfo": "Ghi lại các lệnh màu, ảnh RGB và CMYK cùng bảng màu sang màu xám. Văn bản vẫn chọn được và tệp vẫn sắc nét. Dải màu chuyển sắc, mẫu và màu pha riêng không thể chuyển theo cách này và được báo cáo bên dưới.",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả PDF vào đây hoặc chọn file. Không có gì được tải lên.",
+      "Chọn phương pháp: Chuyển đổi màu giữ nguyên khả năng chọn chữ, Kết xuất thành ảnh luôn cho ra màu xám hoàn toàn.",
+      "Chọn các trang, hoặc để trống ô để chọn tất cả, rồi nhấn Chuyển sang thang xám.",
+      "Kiểm tra bản xem trước và tải PDF đen trắng về."
+    ]
   },
   "invert-pdf-colors": {
     "name": "Đảo màu PDF",
@@ -337,7 +379,13 @@
       "vector": "Hòa trộn (giữ văn bản)",
       "vectorInfo": "Thêm một lớp hòa trộn đảo màu lên trên mỗi trang, nên văn bản vẫn chọn được và tệp vẫn nhẹ. Chú thích và trường biểu mẫu nằm phía trên sẽ không bị đảo màu.",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả PDF vào đây hoặc chọn file. Không có gì được tải lên.",
+      "Chọn phương pháp: Hòa trộn giữ nguyên khả năng chọn chữ, Kết xuất thành ảnh dùng được trên mọi trình xem.",
+      "Bật Giữ màu dễ nhận biết cho ảnh và biểu đồ, rồi nhấn Đảo màu.",
+      "Kiểm tra bản xem trước nền tối và tải PDF về."
+    ]
   },
   "pdf-background-color": {
     "name": "Màu nền PDF",
@@ -371,7 +419,13 @@
       "tintInfo": "Nhân màu lên trang, nên vùng trắng nhận màu còn chữ tối vẫn tối. Dùng được cả cho bản quét và ảnh.",
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả PDF vào đây hoặc chọn file. Không có gì được tải lên.",
+      "Chọn một màu trong Mẫu có sẵn hoặc tự chọn màu.",
+      "Chọn phương pháp: Đặt sau nội dung giữ trang sắc nét, Phủ màu dùng được cho bản quét. Nhấn Áp dụng nền.",
+      "Kiểm tra bản xem trước và tải PDF về."
+    ]
   },
   "pdf-page-labels": {
     "name": "Nhãn trang PDF",
@@ -416,7 +470,13 @@
       "unlock": "Mở khóa",
       "viewerNote": "Nhãn thay đổi nội dung hiển thị trong ô số trang của trình xem (Acrobat, Preview, Chrome, Firefox); chúng không in số lên các trang.",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả PDF vào đây hoặc chọn file. Không có gì được tải lên. Các nhãn có sẵn trong file sẽ được nạp.",
+      "Bắt đầu từ một mẫu có sẵn, chẳng hạn phần đầu sách đánh số La Mã, rồi đến 1, 2, 3.",
+      "Dùng Thêm khoảng để đặt vị trí bắt đầu của mỗi cách đánh số, Kiểu và Tiền tố (không bắt buộc).",
+      "Nhấn Lưu nhãn và tải PDF về."
+    ]
   },
   "remove-pdf-annotations": {
     "name": "Xóa chú thích PDF",
@@ -471,7 +531,13 @@
       "typeWidget": "Trường biểu mẫu",
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả PDF vào đây hoặc chọn file. Không có gì được tải lên.",
+      "Trong mục Xóa, đánh dấu các loại cần gỡ, như ghi chú dán, phần tô sáng, hình vẽ hoặc liên kết.",
+      "Tùy chọn Giữ trường biểu mẫu vẫn bật để các ô điền được không bị mất. Nhấn Xóa chú thích.",
+      "Kiểm tra bản xem trước và tải PDF sạch về."
+    ]
   },
   "repair-pdf": {
     "name": "Sửa chữa PDF",
@@ -529,7 +595,13 @@
       "unlock": "Mở khóa",
       "unrecoverable": "Hoàn toàn không đọc được tệp này. Tệp có thể bị cắt cụt quá sớm hoặc không phải PDF.",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả vào một PDF không mở được hoặc báo lỗi. Không có gì được tải lên.",
+      "Việc sửa bắt đầu ngay. Xem file bị lỗi gì và đã được xử lý ra sao.",
+      "Nếu bị thiếu trang, chuyển Phương pháp sang Cứu dưới dạng ảnh rồi nhấn Chạy lại.",
+      "Tải PDF đã sửa về."
+    ]
   },
   "extract-pdf-images": {
     "name": "Trích xuất ảnh từ PDF",
@@ -570,7 +642,13 @@
       "skipped": "Không thể giải mã {n} ảnh nên đã bỏ qua.",
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả PDF vào đây hoặc chọn file. Không có gì được tải lên.",
+      "Đặt Ẩn ảnh nhỏ hơn để bỏ qua các biểu tượng, và chọn trang nếu bạn chỉ cần một số trang.",
+      "Bật Chuyển JPEG sang PNG nếu muốn mọi ảnh đều ở dạng PNG.",
+      "Tải từng ảnh, hoặc Tải tất cả dưới dạng ZIP."
+    ]
   },
   "rotate-pdf-custom-angle": {
     "name": "Xoay PDF theo góc bất kỳ",
@@ -611,6 +689,12 @@
       "shrinkInfo": "Trang giữ nguyên kích thước và nội dung được thu nhỏ cho vừa. Góc dương xoay theo chiều kim đồng hồ.",
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng."
-    }
+    },
+    "howto": [
+      "Thả PDF vào đây hoặc chọn file. Không có gì được tải lên.",
+      "Nhập Góc xoay. Góc dương xoay theo chiều kim đồng hồ, và có thể dùng số thập phân để chỉnh độ nghiêng nhỏ.",
+      "Chọn Mở rộng cho vừa hoặc Giữ kích thước, cắt góc, rồi đặt góc cho tất cả trang hoặc các trang đã chọn.",
+      "Nhấn Lưu PDF đã xoay và tải về."
+    ]
   }
 }

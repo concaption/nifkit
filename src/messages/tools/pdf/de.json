@@ -36,7 +36,13 @@
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist falsch.",
       "undo": "Rückgängig"
-    }
+    },
+    "howto": [
+      "Füge hier PDFs und Bilder hinzu. Alles bleibt auf deinem Gerät.",
+      "Ziehe die Seiten, um sie neu anzuordnen, oder nutze die Pfeiltasten. Mit Shift-Klick wählst du einen Bereich aus.",
+      "Wende „Drehen“, „Duplizieren“, „Löschen“ oder „Leere Seite einfügen“ auf die ausgewählten Seiten an.",
+      "Klicke auf „PDF speichern“ oder auf „Ausgewählte Seiten speichern“, wenn du nur deine Auswahl willst."
+    ]
   },
   "pdf-editor": {
     "name": "PDF-Editor",
@@ -271,7 +277,13 @@
       "zoomIn": "Vergrößern",
       "zoomN": "Zoom {n}%",
       "zoomOut": "Verkleinern"
-    }
+    },
+    "howto": [
+      "Zieh ein PDF hierher oder wähle eines aus. Nichts wird hochgeladen.",
+      "Wähle ein Werkzeug in der Symbolleiste: Vorhandenen Text bearbeiten, Text hinzufügen, Text markieren, Unterschrift hinzufügen, Schwärzen, Formen oder Bild hinzufügen.",
+      "Klicke oder ziehe auf der Seite, um deine Änderung zu platzieren. Im Seitenbereich kannst du Seiten neu anordnen, drehen oder hinzufügen.",
+      "Klicke auf „PDF exportieren“, um die bearbeitete Datei herunterzuladen."
+    ]
   },
   "merge-pdf": {
     "name": "PDF zusammenfügen",

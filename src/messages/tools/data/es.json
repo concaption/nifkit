@@ -16,7 +16,13 @@
       "lines": "Líneas",
       "example": "Probar un ejemplo",
       "autoFix": "Corregirlo por mí"
-    }
+    },
+    "howto": [
+      "Pega tu JSON, pulsa Abrir archivo o pulsa Probar un ejemplo. No se sube nada.",
+      "Elige la Sangría o Minificar, y activa Ordenar claves o Escapar caracteres no ASCII si lo necesitas.",
+      "Si el JSON tiene errores, consulta la línea y la columna del error o pulsa Arreglarlo.",
+      "Copia el JSON formateado o descárgalo como archivo .json."
+    ]
   },
   "json-studio": {
     "name": "JSON Studio",
@@ -81,7 +87,13 @@
       "comment": "JSON no admite comentarios.",
       "singleQuote": "Las cadenas y las claves deben usar comillas dobles, no simples.",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega JSON o suelta un archivo .json. No se sube nada.",
+      "Usa la pestaña Formatear para ajustar la sangría u Ordenar claves, y pulsa Formatear entrada para ordenar el texto.",
+      "Cambia a Árbol para explorar y copiar rutas, a Validar para encontrar errores o a Consulta para extraer valores.",
+      "Usa la pestaña Convertir para pasarlo a otro formato y luego copia o descarga el resultado."
+    ]
   },
   "csv-to-json": {
     "name": "CSV a JSON",
@@ -106,7 +118,13 @@
       "example": "Probar un ejemplo",
       "moreOptions": "Más opciones",
       "fewerOptions": "Menos opciones"
-    }
+    },
+    "howto": [
+      "Pega CSV, pulsa Abrir archivo o pulsa Probar un ejemplo. No se sube nada.",
+      "Revisa el Delimitador y La primera fila es el encabezado, y activa Detectar números y booleanos si quieres tipos reales.",
+      "Elige la Forma de salida: Array de objetos, Array de arrays, Objeto de columnas o JSON Lines.",
+      "Copia el JSON o descárgalo como archivo."
+    ]
   },
   "json-to-csv": {
     "name": "JSON a CSV",
@@ -133,7 +151,13 @@
       "fewerOptions": "Menos opciones",
       "preview": "Vista previa",
       "rowsShown": "Mostrando {shown} de {total} filas"
-    }
+    },
+    "howto": [
+      "Pega un array JSON de objetos, pulsa Abrir archivo o pulsa Probar un ejemplo. No se sube nada.",
+      "Elige el Delimitador y deja activado Aplanar objetos anidados para convertir las claves anidadas en columnas.",
+      "En Más opciones, elige cómo tratar los Arrays y las Comillas, y revisa la tabla de Vista previa.",
+      "Copia el CSV o descárgalo como archivo."
+    ]
   },
   "csv-studio": {
     "name": "CSV Studio",
@@ -169,7 +193,13 @@
       "onlyVisible": "Solo las filas que coinciden con la búsqueda",
       "export": "Exportar",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega CSV o pulsa Abrir archivo. No se sube nada.",
+      "Edita celdas en la tabla, añade una Fila o Columna y haz clic en el nombre de una columna para ordenar por ella.",
+      "Usa Recortar espacios, Eliminar filas vacías o Eliminar duplicados, y Buscar filas para encontrar datos. Tienes Deshacer si lo necesitas.",
+      "Copia el CSV editado o descárgalo."
+    ]
   },
   "json-validator": {
     "name": "Validador JSON",
@@ -216,7 +246,13 @@
       "example": "Probar un ejemplo",
       "autoFix": "Corregirlo por mí",
       "autoFixHint": "Quita comentarios y comas finales, pone comillas a las claves y cambia comillas simples por dobles. Revisa el resultado antes de usarlo."
-    }
+    },
+    "howto": [
+      "Pega JSON, suelta un archivo .json o pulsa Abrir archivo. No se sube nada.",
+      "Verás al instante JSON válido o JSON no válido, con la línea y la columna del problema.",
+      "Pulsa Mostrar en la entrada para ir al error, y deja activado Avisar de claves duplicadas para detectar claves repetidas.",
+      "Si es válido, consulta el tipo raíz, el tamaño, las claves y la profundidad, o pulsa Formatear para ordenarlo."
+    ]
   },
   "json-viewer": {
     "name": "Visor JSON",
@@ -244,7 +280,13 @@
       "nKeys": "{n} claves",
       "showMore": "Mostrar {n} más (quedan {left})",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega JSON, suelta un archivo .json o pulsa Probar un ejemplo. No se sube nada.",
+      "Abre y cierra ramas en el árbol, o elige cuántos niveles Expandir.",
+      "Escribe en Buscar claves y valores para encontrar coincidencias en archivos grandes.",
+      "Haz clic en una clave para copiar su ruta y usarla en tu código."
+    ]
   },
   "yaml-to-json": {
     "name": "YAML ⇄ JSON",
@@ -260,7 +302,13 @@
       "sortKeys": "Ordenar claves",
       "multiDoc": "Varios documentos (---)",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega YAML o JSON, pulsa Abrir archivo o pulsa Probar un ejemplo. No se sube nada.",
+      "Elige la Dirección: YAML a JSON o JSON a YAML.",
+      "Ajusta la Sangría, Minificar u Ordenar claves, y activa Varios documentos (---) para archivos con varios documentos.",
+      "Copia el resultado o descárgalo como archivo."
+    ]
   },
   "csv-analyzer": {
     "name": "Analizador CSV",
@@ -301,7 +349,13 @@
       "histogramOf": "Distribución de {name}",
       "example": "Probar un ejemplo",
       "downloadReport": "Descargar informe"
-    }
+    },
+    "howto": [
+      "Pega CSV, pulsa Abrir archivo o pulsa Probar un ejemplo. No se sube nada.",
+      "Revisa el Delimitador y La primera fila es el encabezado.",
+      "Consulta las filas, columnas, celdas vacías y duplicados, y luego el tipo, las estadísticas, los valores más frecuentes y los valores atípicos de cada columna.",
+      "Pulsa Descargar informe para guardar el perfil como archivo CSV."
+    ]
   },
   "csv-cleaner": {
     "name": "Limpiador de CSV",
@@ -359,7 +413,13 @@
       "statEmptyCols": "Columnas vacías eliminadas",
       "result": "Datos limpios",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega CSV, pulsa Abrir archivo o pulsa Probar un ejemplo. No se sube nada.",
+      "En Limpieza, elige qué corregir: recortar espacios, quitar caracteres invisibles y eliminar filas y columnas vacías o duplicadas.",
+      "Elige un Estilo de encabezado y cómo se leen las fechas, y añade reglas de Buscar y reemplazar si las necesitas.",
+      "Revisa la tabla limpia y luego copia el CSV o descárgalo."
+    ]
   },
   "csv-chart": {
     "name": "Gráficos desde CSV",
@@ -413,7 +473,13 @@
       "titleHist": "Distribución de {col}",
       "titleScatter": "{y} frente a {x}",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega CSV, pulsa Abrir archivo o pulsa Probar un ejemplo. No se sube nada.",
+      "Elige un Tipo de gráfico: Barras, Líneas, Histograma, Dispersión o Circular.",
+      "Elige las columnas que quieres representar, cómo combinar los valores, el orden y un título.",
+      "Descarga el gráfico como SVG o PNG."
+    ]
   },
   "mock-data-generator": {
     "name": "Generador de datos de prueba",
@@ -495,7 +561,13 @@
       "loc_zh-CN": "Chino",
       "loc_hi-IN": "Indio",
       "loc_ar-SA": "Árabe (Arabia Saudí)"
-    }
+    },
+    "howto": [
+      "Elige una Plantilla, como usuarios, pedidos o productos, o añade tus propios campos con Añadir campo.",
+      "Ajusta el número de filas, el Formato (JSON, CSV, SQL o TypeScript) y el idioma de los nombres y lugares.",
+      "Usa la misma Semilla para obtener otra vez los mismos datos, y pulsa Generar para conjuntos grandes.",
+      "Copia los datos o descárgalos como archivo."
+    ]
   },
   "json-minifier": {
     "name": "Minificador JSON",
@@ -510,7 +582,13 @@
       "reduction": "Reducción",
       "example": "Probar un ejemplo",
       "autoFix": "Corregirlo por mí"
-    }
+    },
+    "howto": [
+      "Pega JSON, pulsa Abrir archivo o pulsa Probar un ejemplo. No se sube nada.",
+      "Activa Eliminar valores null si también quieres quitar los campos vacíos.",
+      "Consulta el tamaño original, el tamaño minificado y cuánto has ahorrado. Pulsa Arreglarlo si el JSON tiene errores.",
+      "Copia el JSON minificado o descárgalo."
+    ]
   },
   "json-diff": {
     "name": "Comparar JSON",
@@ -532,7 +610,13 @@
       "patchLabel": "JSON Patch (RFC 6902)",
       "more": "{n} cambios más sin mostrar",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega el JSON original en un lado y el JSON modificado en el otro, o pulsa Probar un ejemplo. No se sube nada.",
+      "Activa Ignorar el orden de los arrays si el orden de los elementos de las listas no importa. Pulsa Intercambiar para invertir los lados.",
+      "Consulta cada valor añadido, eliminado y modificado en la vista Cambios.",
+      "Cambia la Vista a JSON Patch para copiar o descargar los cambios como archivo de parche."
+    ]
   },
   "json-to-typescript": {
     "name": "JSON a TypeScript",
@@ -547,7 +631,13 @@
       "optional": "Opcional si falta en algunos elementos",
       "unknown": "Usar unknown para arrays vacíos",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega un JSON de ejemplo, pulsa Abrir archivo o pulsa Probar un ejemplo. No se sube nada.",
+      "Pon el Nombre del tipo raíz y elige entre interfaces o tipos.",
+      "Activa Exportar, Propiedades de solo lectura u Opcional si falta en algunos elementos según lo necesites.",
+      "Copia el TypeScript o descárgalo como archivo."
+    ]
   },
   "json-schema": {
     "name": "Generador de JSON Schema",
@@ -564,7 +654,13 @@
       "formats": "Detectar formatos (email, date-time, uri, uuid, ipv4)",
       "noExtra": "No permitir propiedades adicionales",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega un JSON de muestra, pulsa Abrir archivo o pulsa Probar un ejemplo. No se sube nada.",
+      "Elige la Versión del esquema y ponle un Título.",
+      "Elige si quieres marcar las claves como obligatorias, detectar formatos como correos y fechas, y no permitir propiedades adicionales.",
+      "Copia el JSON Schema o descárgalo."
+    ]
   },
   "json-path": {
     "name": "Probador de JSONPath",
@@ -582,7 +678,13 @@
       "badPath": "Expresión no válida cerca del carácter {pos}.",
       "badPathGeneric": "Expresión no válida.",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega tu documento JSON, pulsa Abrir archivo o pulsa Probar un ejemplo. No se sube nada.",
+      "Escribe una expresión JSONPath o pulsa uno de los Ejemplos para partir de él.",
+      "Las coincidencias se actualizan mientras escribes; activa Incluir la ruta de cada coincidencia si la necesitas.",
+      "Copia los resultados o descárgalos como result.json."
+    ]
   },
   "csv-to-sql": {
     "name": "CSV a SQL",
@@ -617,7 +719,13 @@
       "sql": "SQL",
       "summary": "{rows} filas en {n} sentencia(s) INSERT.",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega CSV, pulsa Abrir archivo o pulsa Probar un ejemplo. No se sube nada.",
+      "Pon el Nombre de la tabla y elige la Base de datos: MySQL, PostgreSQL, SQLite o SQL Server.",
+      "Revisa los nombres y tipos de las columnas, y elige opciones como DROP TABLE primero o Envolver en una transacción.",
+      "Copia el SQL o descárgalo como archivo .sql."
+    ]
   },
   "json-to-sql": {
     "name": "JSON a SQL",
@@ -651,7 +759,13 @@
       "flatten": "Aplanar objetos anidados en columnas (los arrays se guardan como JSON)",
       "notArray": "Pega un array de objetos, un solo objeto o un objeto JSON por línea.",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega un array de objetos JSON, pulsa Abrir archivo o pulsa Probar un ejemplo. No se sube nada.",
+      "Pon el Nombre de la tabla y elige la Base de datos: MySQL, PostgreSQL, SQLite o SQL Server.",
+      "Revisa las columnas y los tipos, y elige si quieres aplanar los objetos anidados en columnas.",
+      "Copia el SQL o descárgalo como archivo .sql."
+    ]
   },
   "csv-sort-filter": {
     "name": "Ordenar y filtrar CSV",
@@ -701,7 +815,13 @@
       "matched": "{count} de {total} filas",
       "result": "Resultado",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega tu CSV o pulsa Abrir archivo. No se sube nada.",
+      "Pulsa Añadir orden y elige una columna, la dirección y Comparar como. Añade más órdenes para los empates.",
+      "Pulsa Añadir filtro, elige una columna, una condición y un valor, y luego elige Todas las reglas o Cualquier regla.",
+      "Revisa las filas coincidentes en el resultado y luego descarga o copia el CSV."
+    ]
   },
   "csv-duplicates": {
     "name": "Buscador de filas duplicadas",
@@ -740,7 +860,13 @@
       "result": "Resultado",
       "example": "Probar un ejemplo",
       "downloadDeduped": "Descargar sin duplicados"
-    }
+    },
+    "howto": [
+      "Pega tu CSV o pulsa Abrir archivo. No se sube nada.",
+      "Compara Todas las columnas, o Columnas elegidas y marca las que deben coincidir. Activa Ignorar mayúsculas o Ignorar espacios de más si hace falta.",
+      "Elige qué copia Conservar: Primera, Última o Ninguna, y cambia Mostrar entre Grupos, Sin duplicados y Filas eliminadas.",
+      "Pulsa Descargar sin duplicados, o descarga o copia la tabla que estás viendo."
+    ]
   },
   "csv-missing": {
     "name": "Analizador de valores faltantes",
@@ -778,7 +904,13 @@
       "result": "Resultado",
       "example": "Probar un ejemplo",
       "gapRowsTitle": "Filas con huecos: {count}"
-    }
+    },
+    "howto": [
+      "Pega tu CSV o pulsa Abrir archivo. No se sube nada.",
+      "Añade Otros marcadores, como N/A o null, para que cuenten como valores faltantes. Las celdas vacías siempre cuentan.",
+      "Consulta cuántos valores faltan en cada columna y elige una Solución: rellenar huecos, eliminar filas incompletas o conservar solo las filas incompletas.",
+      "Con Rellenar huecos, elige con qué rellenar. Después descarga o copia el resultado."
+    ]
   },
   "csv-split-column": {
     "name": "Dividir columnas",
@@ -806,7 +938,13 @@
       "badRegex": "Patrón no válido",
       "result": "Resultado",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega tu CSV o pulsa Abrir archivo. No se sube nada.",
+      "Elige la Columna que quieres dividir y cómo dividirla: Separador, Regex o Ancho fijo.",
+      "Si quieres, define el Máximo de partes y los Nombres de las columnas nuevas, y activa Conservar la columna original o Recortar partes.",
+      "Revisa las columnas nuevas en el resultado y luego descarga o copia el CSV."
+    ]
   },
   "csv-merge-columns": {
     "name": "Unir columnas",
@@ -832,7 +970,13 @@
       "pickTwo": "Elige al menos una columna para unir.",
       "result": "Resultado",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega tu CSV o pulsa Abrir archivo. No se sube nada.",
+      "Marca las Columnas que quieres combinar y usa las flechas para ordenarlas.",
+      "Define el Separador, el Nombre de la columna nueva y dónde colocarla. Activa Omitir valores vacíos, Recortar valores o Quitar columnas combinadas según necesites.",
+      "Revisa la columna combinada en el resultado y luego descarga o copia el CSV."
+    ]
   },
   "csv-validator": {
     "name": "Validador CSV",
@@ -875,7 +1019,13 @@
       "k_bom": "Marca de orden de bytes",
       "k_mixedEol": "Finales de línea mezclados",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega tu CSV o pulsa Abrir archivo. No se sube nada.",
+      "Elige el Delimitador o déjalo en Detección automática, e indica si la primera fila es el encabezado.",
+      "Consulta el resumen de filas, columnas, errores y advertencias.",
+      "Usa Mostrar para filtrar la lista por tipo de problema y corrige cada línea que indica."
+    ]
   },
   "csv-formatter": {
     "name": "Formateador CSV",
@@ -907,7 +1057,13 @@
       "moreOptions": "Más opciones",
       "fewerOptions": "Menos opciones",
       "preview": "Vista previa"
-    }
+    },
+    "howto": [
+      "Pega tu CSV o pulsa Abrir archivo. No se sube nada.",
+      "Elige el Delimitador de entrada y las Comillas, y activa Recortar celdas, Eliminar filas vacías o Completar filas cortas.",
+      "Abre Más opciones para el Delimitador de salida, los Finales de línea, Contraer espacios repetidos y Añadir BOM para Excel.",
+      "Revisa la vista previa y luego copia o descarga el CSV limpio."
+    ]
   },
   "csv-delimiter-converter": {
     "name": "Cambiar delimitador CSV",
@@ -932,7 +1088,13 @@
       "fewerOptions": "Menos opciones",
       "preview": "Vista previa",
       "rowsShown": "Mostrando {shown} de {total} filas"
-    }
+    },
+    "howto": [
+      "Pega tus datos o pulsa Abrir archivo. No se sube nada.",
+      "Elige De (o Detección automática) y A. Elige Personalizado para escribir cualquier delimitador.",
+      "Abre Más opciones para ajustar las Comillas y los Finales de línea.",
+      "Revisa la vista previa y luego copia o descarga el archivo convertido."
+    ]
   },
   "tsv-to-csv": {
     "name": "TSV a CSV",
@@ -957,7 +1119,13 @@
       "fewerOptions": "Menos opciones",
       "preview": "Vista previa",
       "rowsShown": "Mostrando {shown} de {total} filas"
-    }
+    },
+    "howto": [
+      "Pega tus datos separados por tabulaciones o pulsa Abrir archivo. No se sube nada.",
+      "Se convierten a valores separados por comas mientras escribes.",
+      "Abre Más opciones para ajustar las Comillas y los Finales de línea.",
+      "Revisa la vista previa y luego copia o descarga el CSV."
+    ]
   },
   "csv-to-tsv": {
     "name": "CSV a TSV",
@@ -982,7 +1150,13 @@
       "fewerOptions": "Menos opciones",
       "preview": "Vista previa",
       "rowsShown": "Mostrando {shown} de {total} filas"
-    }
+    },
+    "howto": [
+      "Pega tu CSV o pulsa Abrir archivo. No se sube nada.",
+      "Se convierte a valores separados por tabulaciones mientras escribes.",
+      "Abre Más opciones para ajustar las Comillas y los Finales de línea.",
+      "Revisa la vista previa y luego copia o descarga el TSV."
+    ]
   },
   "json-sort-keys": {
     "name": "Ordenar claves JSON",
@@ -1002,7 +1176,13 @@
       "ignoreCase": "Ignorar mayúsculas y minúsculas",
       "sortArrays": "Ordenar también arrays de valores simples",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega tu JSON o pulsa Abrir archivo. No se sube nada.",
+      "Elige el Orden, de la A a la Z o de la Z a la A, y la Sangría.",
+      "Activa Orden natural, Ignorar mayúsculas u Ordenar también los arrays de valores simples si lo necesitas.",
+      "Copia o descarga el JSON ordenado."
+    ]
   },
   "json-flatten": {
     "name": "Aplanar JSON",
@@ -1016,7 +1196,13 @@
       "brackets": "Índices de array como [0]",
       "keepEmpty": "Conservar objetos y arrays vacíos",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega tu JSON o pulsa Abrir archivo. No se sube nada.",
+      "Define el Separador y la Profundidad máxima.",
+      "Activa Índices de array como [0] o Conservar objetos y arrays vacíos si lo necesitas.",
+      "Copia o descarga el JSON plano con una clave por ruta."
+    ]
   },
   "json-unflatten": {
     "name": "Desaplanar JSON",
@@ -1028,7 +1214,13 @@
       "arrays": "Convertir claves numéricas en arrays",
       "needObject": "Pega un objeto JSON cuyas claves sean rutas, como {\"user.name\": \"Ada\"}.",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega un objeto JSON cuyas claves sean rutas, como user.name, o pulsa Abrir archivo. No se sube nada.",
+      "Indica el Separador que usan tus claves.",
+      "Activa Convertir claves numéricas en arrays para reconstruir las listas.",
+      "Copia o descarga el JSON anidado."
+    ]
   },
   "json-escape": {
     "name": "Escapar JSON",
@@ -1039,7 +1231,13 @@
       "ascii": "Escapar caracteres no ASCII como \\uXXXX",
       "slash": "Escapar barras diagonales",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega o escribe el texto que quieres escapar, o pulsa Abrir archivo. No se sube nada.",
+      "Activa Envolver en comillas dobles para obtener una cadena JSON lista para usar.",
+      "Activa Escapar caracteres no ASCII como \\uXXXX o Escapar barras diagonales si tu destino lo requiere.",
+      "Copia o descarga la cadena escapada."
+    ]
   },
   "json-unescape": {
     "name": "Desescapar JSON",
@@ -1048,7 +1246,13 @@
       "openFile": "Abrir archivo",
       "invalid": "No es una cadena JSON válida. Revisa si hay una barra invertida suelta o un escape \\u incorrecto.",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega una cadena JSON escapada, con o sin las comillas exteriores, o pulsa Abrir archivo. No se sube nada.",
+      "El texto sin formato aparece mientras escribes.",
+      "Si ves un error, busca una barra invertida suelta o un escape \\u incorrecto.",
+      "Copia o descarga el texto sin escapar."
+    ]
   },
   "statistics-calculator": {
     "name": "Calculadora de estadística",
@@ -1093,7 +1297,13 @@
       "sorted": "Valores ordenados",
       "report": "Informe",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega o escribe tus números, separados por comas, espacios o saltos de línea, o pulsa Abrir archivo. No se sube nada.",
+      "Elige el Método de cuartiles que coincida con tu clase o programa.",
+      "Consulta los resultados: media, mediana, moda, dispersión, cuartiles, valores atípicos y el gráfico de distribución.",
+      "Copia o descarga el informe."
+    ]
   },
   "standard-deviation": {
     "name": "Calculadora de desviación estándar",
@@ -1124,7 +1334,13 @@
       "step3p": "Divide entre N: {ss} / {d} = {v}. Esta es la varianza.",
       "step4": "Calcula la raíz cuadrada: √{v} = {sd}.",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega o escribe tus números, separados por comas, espacios o saltos de línea, o pulsa Abrir archivo. No se sube nada.",
+      "En Conjunto de datos, elige Muestra o Población.",
+      "Consulta la desviación estándar, la varianza, la media y el recuento.",
+      "Sigue la fórmula, la tabla de Cálculos y los Pasos para ver cómo se ha calculado."
+    ]
   },
   "percentile-calculator": {
     "name": "Calculadora de percentiles",
@@ -1158,7 +1374,13 @@
       "value": "Valor",
       "export": "CSV",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega o escribe tus números, separados por comas, espacios o saltos de línea, o pulsa Abrir archivo. No se sube nada.",
+      "Elige el Método, por ejemplo Excel PERCENTILE.INC o Rango más cercano.",
+      "Consulta Q1, la mediana, Q3 y el IQR, y escribe un Percentil para obtener su valor, o un valor para obtener su Rango percentil.",
+      "Copia o descarga la tabla de percentiles como CSV."
+    ]
   },
   "mock-csv": {
     "name": "Generador de CSV de prueba",
@@ -1237,6 +1459,12 @@
       "preview": "Vista previa",
       "moreOptions": "Más opciones",
       "fewerOptions": "Menos opciones"
-    }
+    },
+    "howto": [
+      "Elige una Plantilla, como Usuarios, Pedidos o Productos, o edita tú los Campos.",
+      "Define el Tipo y las Opciones de cada campo, y luego el número de Filas y la Semilla. La misma semilla genera los mismos datos.",
+      "Elige el Delimitador e Incluir fila de encabezado. Abre Más opciones para las Comillas y los Finales de línea.",
+      "Revisa la vista previa y luego descarga o copia el CSV. Para archivos muy grandes, pulsa primero Generar."
+    ]
   }
 }

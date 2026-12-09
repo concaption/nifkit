@@ -24,7 +24,13 @@
       "noText": "Không tìm thấy văn bản. PDF này có thể là bản quét (ảnh của các trang). Hãy chạy OCR PDF trước, rồi chuyển đổi tại đây.",
       "markdown": "Markdown",
       "note": "Cấu trúc được suy ra từ cỡ chữ, phông chữ và vị trí văn bản, nên hãy kiểm tra kết quả: bố cục nhiều cột, chú thích cuối trang và bảng phức tạp có thể cần chỉnh lại một chút. Hình ảnh không được đưa vào."
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Chọn Trang, hoặc để trống ô này để lấy tất cả.",
+      "Bật hoặc tắt các tùy chọn, chẳng hạn như Xóa tiêu đề lặp lại, Nhận diện bảng và Đường kẻ giữa các trang.",
+      "Chuyển giữa Markdown và Xem trước, rồi sao chép hoặc tải xuống tệp .md."
+    ]
   },
   "ocr-pdf": {
     "name": "OCR PDF",
@@ -103,6 +109,12 @@
       "print": "In sang PDF (mọi ngôn ngữ)",
       "printHint": "Mở hộp thoại in của trình duyệt với cùng bảng này. Chọn Lưu dưới dạng PDF; cách này hỗ trợ mọi hệ chữ viết và giữ tiêu đề ở mỗi trang.",
       "note": "Các ô dùng giá trị đã định dạng (ngày, tiền tệ, phần trăm) như hiển thị trong bảng tính. Công thức hiển thị kết quả đã lưu gần nhất. Biểu đồ, hình ảnh và màu ô không được đưa vào."
-    }
+    },
+    "howto": [
+      "Thả tệp Excel, ODS, Numbers hoặc CSV vào đây. Không có gì được tải lên.",
+      "Đánh dấu các Trang tính cần đưa vào, rồi chọn Khổ giấy và Hướng giấy.",
+      "Thiết lập Đường lưới, hàng tiêu đề lặp lại, hàng tô nền và Số trang. Bản xem trước cập nhật ngay khi bạn chỉnh.",
+      "Tải xuống PDF, hoặc dùng In ra PDF cho các ngôn ngữ mà phông chữ tích hợp không hiển thị được."
+    ]
   }
 }

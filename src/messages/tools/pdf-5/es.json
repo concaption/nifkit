@@ -36,7 +36,13 @@
       "takeB": "Páginas de B por turno",
       "unlock": "Desbloquear",
       "wrongPassword": "La contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta el primer PDF (A) y el segundo PDF (B). No se sube nada.",
+      "Indica las páginas de A y de B por turno y con cuál empezar.",
+      "Activa Invertir B si los reversos se escanearon del último al primero, y elige qué hacer cuando uno se acabe.",
+      "Pulsa Mezclar PDF y descarga el archivo combinado."
+    ]
   },
   "split-pdf-pages-in-half": {
     "name": "Dividir páginas de PDF por la mitad",
@@ -77,7 +83,13 @@
       "unlock": "Desbloquear",
       "vertical": "Izquierda | Derecha",
       "wrongPassword": "La contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Elige el corte: Izquierda | Derecha para páginas dobles o Arriba / Abajo, y mueve la posición del corte si hace falta.",
+      "Elige las páginas que quieres dividir y pulsa Dividir páginas.",
+      "Revisa la vista previa y descarga el PDF."
+    ]
   },
   "pdf-poster": {
     "name": "Creador de pósteres PDF",
@@ -123,7 +135,13 @@
       "tooMany": "Serían más de 400 hojas. Reduce la escala.",
       "unlock": "Desbloquear",
       "wrongPassword": "La contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Elige la página y define el tamaño del póster por escala o por hojas (columnas y filas).",
+      "Ajusta el tamaño de hoja, el solapamiento y las marcas de corte, y pulsa Crear póster.",
+      "Descarga el PDF, imprime todas las hojas al 100 por ciento y únelas con cinta adhesiva."
+    ]
   },
   "pdf-overlay": {
     "name": "Superponer PDF",
@@ -168,7 +186,13 @@
       "unlock": "Desbloquear",
       "whichPage": "Páginas de superposición",
       "wrongPassword": "La contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta tu PDF y después el PDF del membrete o de superposición. No se sube nada.",
+      "Elige Debajo del contenido o Encima del contenido, el tamaño y la opacidad.",
+      "Elige qué páginas superpuestas van en cada sitio y a qué páginas aplicarlas, y pulsa Aplicar superposición.",
+      "Revisa la vista previa y descarga el PDF."
+    ]
   },
   "normalize-pdf-page-size": {
     "name": "Normalizar tamaño de página del PDF",
@@ -216,7 +240,13 @@
       "unlock": "Desbloquear",
       "width": "Ancho",
       "wrongPassword": "La contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Elige el tamaño de destino, como A4, Carta o Personalizado, y la orientación.",
+      "Elige Ajustar, Rellenar o Estirar, y un color para el espacio vacío. Pulsa Cambiar tamaño de páginas.",
+      "Revisa la vista previa y descarga el PDF."
+    ]
   },
   "stitch-pdf-pages": {
     "name": "Unir páginas de PDF",
@@ -263,7 +293,13 @@
       "unlock": "Desbloquear",
       "vertical": "De arriba abajo",
       "wrongPassword": "La contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Elige la dirección: De arriba abajo o Una al lado de otra.",
+      "Combina Todas en una página o En grupos, y ajusta el espaciado, el margen y la alineación. Pulsa Unir páginas.",
+      "Revisa la vista previa y descarga el PDF."
+    ]
   },
   "grayscale-pdf": {
     "name": "PDF en escala de grises",
@@ -302,7 +338,13 @@
       "vector": "Convertir colores (conserva el texto)",
       "vectorInfo": "Reescribe los operadores de color, las imágenes RGB y CMYK y las paletas de color a grises. El texto sigue siendo seleccionable y el archivo se mantiene nítido. Los degradados, patrones y colores planos no se pueden convertir de este modo y se indican abajo.",
       "wrongPassword": "La contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Elige un método: Convertir colores mantiene el texto seleccionable; Renderizar como imágenes lo deja siempre todo en gris.",
+      "Elige las páginas, o deja el campo vacío para todas, y pulsa Convertir a escala de grises.",
+      "Revisa la vista previa y descarga el PDF en blanco y negro."
+    ]
   },
   "invert-pdf-colors": {
     "name": "Invertir colores del PDF",
@@ -337,7 +379,13 @@
       "vector": "Fusión (conserva el texto)",
       "vectorInfo": "Añade una capa de fusión inversora sobre cada página, de modo que el texto sigue siendo seleccionable y el archivo se mantiene ligero. Los comentarios y campos de formulario que están encima no se invierten.",
       "wrongPassword": "La contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Elige un método: Fusión mantiene el texto seleccionable; Renderizar como imágenes funciona en todos los visores.",
+      "Activa Mantener colores reconocibles para fotos y gráficos, y pulsa Invertir colores.",
+      "Revisa la vista previa en oscuro y descarga el PDF."
+    ]
   },
   "pdf-background-color": {
     "name": "Color de fondo del PDF",
@@ -371,7 +419,13 @@
       "tintInfo": "Multiplica el color sobre la página, de modo que las zonas blancas adoptan el color y el texto oscuro sigue oscuro. También funciona con escaneos y fotos.",
       "unlock": "Desbloquear",
       "wrongPassword": "La contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Elige un color de los preajustes o escoge el tuyo.",
+      "Elige un método: Detrás del contenido mantiene las páginas nítidas; Teñir sirve para escaneos. Pulsa Aplicar fondo.",
+      "Revisa la vista previa y descarga el PDF."
+    ]
   },
   "pdf-page-labels": {
     "name": "Etiquetas de página del PDF",
@@ -416,7 +470,13 @@
       "unlock": "Desbloquear",
       "viewerNote": "Las etiquetas cambian lo que muestra el cuadro de página del visor (Acrobat, Vista previa, Chrome, Firefox); no imprimen números en las páginas.",
       "wrongPassword": "La contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada. Si ya tiene etiquetas, se cargan.",
+      "Empieza con un preajuste, como preliminares en números romanos y después 1, 2, 3.",
+      "Usa Añadir rango para indicar dónde empieza cada numeración, su estilo y un prefijo opcional.",
+      "Pulsa Guardar etiquetas y descarga el PDF."
+    ]
   },
   "remove-pdf-annotations": {
     "name": "Quitar anotaciones de PDF",
@@ -471,7 +531,13 @@
       "typeWidget": "Campos de formulario",
       "unlock": "Desbloquear",
       "wrongPassword": "La contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "En Eliminar, marca los tipos que quieras quitar, como notas adhesivas, resaltados, dibujos o enlaces.",
+      "Conservar campos de formulario permanece activado para que los campos rellenables no se pierdan. Pulsa Eliminar anotaciones.",
+      "Revisa la vista previa y descarga el PDF limpio."
+    ]
   },
   "repair-pdf": {
     "name": "Reparar PDF",
@@ -529,7 +595,13 @@
       "unlock": "Desbloquear",
       "unrecoverable": "No se pudo leer este archivo. Puede estar cortado demasiado pronto o no ser un PDF.",
       "wrongPassword": "La contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF que no se abra o muestre errores. No se sube nada.",
+      "La reparación empieza enseguida. Consulta qué fallaba y qué se hizo.",
+      "Si faltan páginas, cambia el método a Recuperar como imágenes y pulsa Ejecutar de nuevo.",
+      "Descarga el PDF reparado."
+    ]
   },
   "extract-pdf-images": {
     "name": "Extraer imágenes de PDF",
@@ -570,7 +642,13 @@
       "skipped": "No se pudieron decodificar {n} imágenes y se omitieron.",
       "unlock": "Desbloquear",
       "wrongPassword": "La contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Ajusta Ocultar imágenes menores de para omitir iconos, y elige las páginas si solo necesitas algunas.",
+      "Activa Convertir JPEG a PNG si quieres todas las imágenes en PNG.",
+      "Descarga una imagen, o Descargar todo en un ZIP."
+    ]
   },
   "rotate-pdf-custom-angle": {
     "name": "Girar PDF en cualquier ángulo",
@@ -611,6 +689,12 @@
       "shrinkInfo": "La página mantiene su tamaño y el contenido se reduce para ajustarse. Los ángulos positivos giran en sentido horario.",
       "unlock": "Desbloquear",
       "wrongPassword": "La contraseña no es correcta."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Escribe un ángulo. Los ángulos positivos giran en sentido horario, y se admiten decimales para pequeñas inclinaciones.",
+      "Elige Ampliar para ajustar o Mantener tamaño, recortar esquinas, y después Aplicar el ángulo a todas las páginas o a las seleccionadas.",
+      "Pulsa Guardar PDF girado y descárgalo."
+    ]
   }
 }

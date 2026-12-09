@@ -36,7 +36,13 @@
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct.",
       "undo": "Undo"
-    }
+    },
+    "howto": [
+      "Add PDFs and images here. Everything stays on your device.",
+      "Drag pages to reorder them, or use the arrow buttons. Shift-click selects a range.",
+      "Rotate, Duplicate, Delete or Insert blank page on the selected pages.",
+      "Press Save PDF, or Save selected pages for just the ones you picked."
+    ]
   },
   "pdf-editor": {
     "name": "PDF Editor",
@@ -271,7 +277,13 @@
       "zoomIn": "Zoom in",
       "zoomN": "Zoom {n}%",
       "zoomOut": "Zoom out"
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Pick a tool from the toolbar: Edit existing text, Add text, Highlight text, Add signature, Redact, shapes or Add image.",
+      "Click or drag on the page to place your change. Use the page panel to reorder, rotate or add pages.",
+      "Press Export PDF to download the edited file."
+    ]
   },
   "merge-pdf": {
     "name": "Merge PDF",

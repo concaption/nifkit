@@ -31,7 +31,13 @@
       "signatureField": "Campo de firma: fírmalo en un lector de PDF después de descargarlo.",
       "buttonField": "Botón: no tiene ningún valor que rellenar.",
       "maxLength": "Hasta {n} caracteres"
-    }
+    },
+    "howto": [
+      "Arrastra un PDF con campos rellenables o elige uno. No se sube nada.",
+      "Rellena los campos de texto, casillas, botones de opción y listas desplegables. Con Load values recuperas un conjunto guardado.",
+      "Activa Flatten si las respuestas deben quedar como parte de la página.",
+      "Pulsa Fill PDF y descárgalo. Save values guarda tus respuestas para la próxima vez."
+    ]
   },
   "pdf-add-blank-page": {
     "name": "Añadir páginas en blanco a un PDF",
@@ -63,7 +69,13 @@
       "outOfRange": "\"{part}\" está fuera del intervalo de 1 a {n}.",
       "result": "{before} páginas → {after} páginas",
       "blank": "Página en blanco"
-    }
+    },
+    "howto": [
+      "Arrastra un PDF aquí o elige uno. No se sube nada.",
+      "Elige Where: At positions (al principio, al final o después de las páginas elegidas) o After every N pages.",
+      "Indica cuántas páginas en blanco añadir cada vez y un tamaño de página igual al de la anterior o personalizado.",
+      "Pulsa Add page(s) y descarga el nuevo PDF."
+    ]
   },
   "pdf-redaction-checker": {
     "name": "Verificador de censura en PDF",
@@ -99,6 +111,12 @@
       "cropCaption": "Lo que muestra la página",
       "exposed": "Texto que aún se puede copiar",
       "limits": "Solo comprueba capas de texto. El texto dibujado como contornos vectoriales o dentro de imágenes no se puede leer aquí, y el texto girado se calcula de forma aproximada."
-    }
+    },
+    "howto": [
+      "Arrastra un PDF aquí o elige uno. No se sube nada.",
+      "Activa Also check light boxes para detectar texto tapado en blanco y Report other invisible text si lo quieres.",
+      "Pulsa Check PDF. Cada hallazgo muestra el texto que aún se puede copiar junto a lo que se ve en la página.",
+      "Copia o descarga el informe."
+    ]
   }
 }

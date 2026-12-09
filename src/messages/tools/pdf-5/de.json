@@ -36,7 +36,13 @@
       "takeB": "Seiten aus B pro Durchgang",
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist nicht korrekt."
-    }
+    },
+    "howto": [
+      "Lege das erste PDF (A) und das zweite PDF (B) ab. Nichts wird hochgeladen.",
+      "Lege die Seiten von A und B pro Durchgang fest und womit begonnen wird.",
+      "Aktiviere „B umkehren“ für Rückseiten, die von hinten nach vorne gescannt wurden, und wähle, was passiert, wenn eines zu Ende ist.",
+      "Klicke auf „PDFs mischen“ und lade die kombinierte Datei herunter."
+    ]
   },
   "split-pdf-pages-in-half": {
     "name": "PDF-Seiten halbieren",
@@ -77,7 +83,13 @@
       "unlock": "Entsperren",
       "vertical": "Links | Rechts",
       "wrongPassword": "Das Passwort ist nicht korrekt."
-    }
+    },
+    "howto": [
+      "Lege hier ein PDF ab oder wähle eines aus. Nichts wird hochgeladen.",
+      "Wähle den Schnitt: Links | Rechts für Doppelseiten oder Oben / Unten, und verschiebe bei Bedarf die Schnittposition.",
+      "Wähle die Seiten zum Teilen aus und klicke auf „Seiten teilen“.",
+      "Prüfe die Vorschau und lade das PDF herunter."
+    ]
   },
   "pdf-poster": {
     "name": "PDF-Poster erstellen",
@@ -123,7 +135,13 @@
       "tooMany": "Das wären mehr als 400 Blätter. Verringern Sie den Maßstab.",
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist nicht korrekt."
-    }
+    },
+    "howto": [
+      "Lege hier ein PDF ab oder wähle eines aus. Nichts wird hochgeladen.",
+      "Wähle die Seite und lege dann die Postergröße über Skalierung oder Blätter (Spalten und Zeilen) fest.",
+      "Stelle Blattgröße, Überlappung und Schnittmarken ein und klicke auf „Poster erstellen“.",
+      "Lade das PDF herunter, drucke alle Blätter in 100 Prozent und klebe sie zusammen."
+    ]
   },
   "pdf-overlay": {
     "name": "PDF-Overlay",
@@ -168,7 +186,13 @@
       "unlock": "Entsperren",
       "whichPage": "Overlay-Seiten",
       "wrongPassword": "Das Passwort ist nicht korrekt."
-    }
+    },
+    "howto": [
+      "Lege dein PDF ab, dann das Briefpapier- oder Overlay-PDF. Nichts wird hochgeladen.",
+      "Wähle „Unter dem Inhalt“ oder „Über dem Inhalt“, die Größe und die Deckkraft.",
+      "Lege fest, welche Overlay-Seiten wohin kommen und auf welche Seiten sie angewendet werden, und klicke auf „Overlay anwenden“.",
+      "Prüfe die Vorschau und lade das PDF herunter."
+    ]
   },
   "normalize-pdf-page-size": {
     "name": "PDF-Seitengröße vereinheitlichen",
@@ -216,7 +240,13 @@
       "unlock": "Entsperren",
       "width": "Breite",
       "wrongPassword": "Das Passwort ist nicht korrekt."
-    }
+    },
+    "howto": [
+      "Lege hier ein PDF ab oder wähle eines aus. Nichts wird hochgeladen.",
+      "Wähle die Zielgröße, z. B. A4, Letter oder Benutzerdefiniert, und die Ausrichtung.",
+      "Wähle Einpassen, Ausfüllen oder Strecken sowie eine Farbe für leere Flächen. Klicke auf „Seitengröße ändern“.",
+      "Prüfe die Vorschau und lade das PDF herunter."
+    ]
   },
   "stitch-pdf-pages": {
     "name": "PDF-Seiten zusammenfügen",
@@ -263,7 +293,13 @@
       "unlock": "Entsperren",
       "vertical": "Von oben nach unten",
       "wrongPassword": "Das Passwort ist nicht korrekt."
-    }
+    },
+    "howto": [
+      "Lege hier ein PDF ab oder wähle eines aus. Nichts wird hochgeladen.",
+      "Wähle die Richtung: Von oben nach unten oder Nebeneinander.",
+      "Füge Alle auf einer Seite oder In Gruppen zusammen und stelle Abstand, Rand und Ausrichtung ein. Klicke auf „Seiten zusammenfügen“.",
+      "Prüfe die Vorschau und lade das PDF herunter."
+    ]
   },
   "grayscale-pdf": {
     "name": "PDF in Graustufen",
@@ -302,7 +338,13 @@
       "vector": "Farben umwandeln (Text bleibt erhalten)",
       "vectorInfo": "Schreibt Farboperatoren, RGB- und CMYK-Bilder sowie Farbpaletten in Grau um. Der Text bleibt auswählbar und die Datei bleibt scharf. Farbverläufe, Muster und Sonderfarben können so nicht umgewandelt werden und werden unten aufgeführt.",
       "wrongPassword": "Das Passwort ist nicht korrekt."
-    }
+    },
+    "howto": [
+      "Lege hier ein PDF ab oder wähle eines aus. Nichts wird hochgeladen.",
+      "Wähle eine Methode: Bei „Farben umwandeln“ bleibt der Text markierbar, „Als Bilder rendern“ ist immer vollständig grau.",
+      "Wähle die Seiten aus oder lass das Feld für alle leer, und klicke auf „In Graustufen umwandeln“.",
+      "Prüfe die Vorschau und lade das Schwarz-Weiß-PDF herunter."
+    ]
   },
   "invert-pdf-colors": {
     "name": "PDF-Farben invertieren",
@@ -337,7 +379,13 @@
       "vector": "Überblenden (Text bleibt erhalten)",
       "vectorInfo": "Legt eine invertierende Überblendungsebene über jede Seite, sodass der Text auswählbar und die Datei klein bleibt. Kommentare und Formularfelder darüber werden nicht invertiert.",
       "wrongPassword": "Das Passwort ist nicht korrekt."
-    }
+    },
+    "howto": [
+      "Lege hier ein PDF ab oder wähle eines aus. Nichts wird hochgeladen.",
+      "Wähle eine Methode: Bei „Überblenden“ bleibt der Text markierbar, „Als Bilder rendern“ funktioniert in jedem Viewer.",
+      "Aktiviere „Farben erkennbar lassen“ für Fotos und Diagramme und klicke auf „Farben invertieren“.",
+      "Prüfe die dunkle Vorschau und lade das PDF herunter."
+    ]
   },
   "pdf-background-color": {
     "name": "PDF-Hintergrundfarbe",
@@ -371,7 +419,13 @@
       "tintInfo": "Multipliziert die Farbe mit der Seite, sodass weiße Bereiche die Farbe annehmen und dunkler Text dunkel bleibt. Funktioniert auch bei Scans und Fotos.",
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist nicht korrekt."
-    }
+    },
+    "howto": [
+      "Lege hier ein PDF ab oder wähle eines aus. Nichts wird hochgeladen.",
+      "Wähle eine Farbe aus den Vorlagen oder eine eigene.",
+      "Wähle eine Methode: „Hinter dem Inhalt“ hält die Seiten scharf, „Tönung“ funktioniert bei Scans. Klicke auf „Hintergrund anwenden“.",
+      "Prüfe die Vorschau und lade das PDF herunter."
+    ]
   },
   "pdf-page-labels": {
     "name": "PDF-Seitenbeschriftungen",
@@ -416,7 +470,13 @@
       "unlock": "Entsperren",
       "viewerNote": "Beschriftungen ändern, was das Seitenfeld des Viewers anzeigt (Acrobat, Vorschau, Chrome, Firefox); sie drucken keine Nummern auf die Seiten.",
       "wrongPassword": "Das Passwort ist nicht korrekt."
-    }
+    },
+    "howto": [
+      "Lege hier ein PDF ab oder wähle eines aus. Nichts wird hochgeladen. Vorhandene Seitenbezeichnungen werden geladen.",
+      "Starte mit einer Vorlage, z. B. römisch nummerierter Vorspann, dann 1, 2, 3.",
+      "Lege mit „Bereich hinzufügen“ fest, wo jede Nummerierung beginnt, sowie ihren Stil und ein optionales Präfix.",
+      "Klicke auf „Bezeichnungen speichern“ und lade das PDF herunter."
+    ]
   },
   "remove-pdf-annotations": {
     "name": "PDF-Anmerkungen entfernen",
@@ -471,7 +531,13 @@
       "typeWidget": "Formularfelder",
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist nicht korrekt."
-    }
+    },
+    "howto": [
+      "Lege hier ein PDF ab oder wähle eines aus. Nichts wird hochgeladen.",
+      "Hake unter „Entfernen“ an, was gelöscht werden soll, z. B. Notizzettel, Hervorhebungen, Zeichnungen oder Links.",
+      "„Formularfelder behalten“ bleibt aktiviert, damit ausfüllbare Felder erhalten bleiben. Klicke auf „Anmerkungen entfernen“.",
+      "Prüfe die Vorschau und lade das bereinigte PDF herunter."
+    ]
   },
   "repair-pdf": {
     "name": "PDF reparieren",
@@ -529,7 +595,13 @@
       "unlock": "Entsperren",
       "unrecoverable": "Diese Datei konnte überhaupt nicht gelesen werden. Sie ist möglicherweise zu früh abgeschnitten oder keine PDF.",
       "wrongPassword": "Das Passwort ist nicht korrekt."
-    }
+    },
+    "howto": [
+      "Lege ein PDF ab, das sich nicht öffnen lässt oder Fehler anzeigt. Nichts wird hochgeladen.",
+      "Die Reparatur startet sofort. Du siehst, was fehlerhaft war und was getan wurde.",
+      "Falls Seiten fehlen, stelle die Methode auf „Als Bilder retten“ und klicke erneut auf „Ausführen“.",
+      "Lade das reparierte PDF herunter."
+    ]
   },
   "extract-pdf-images": {
     "name": "PDF-Bilder extrahieren",
@@ -570,7 +642,13 @@
       "skipped": "{n} Bilder konnten nicht dekodiert werden und wurden übersprungen.",
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist nicht korrekt."
-    }
+    },
+    "howto": [
+      "Lege hier ein PDF ab oder wähle eines aus. Nichts wird hochgeladen.",
+      "Stelle „Bilder ausblenden, die kleiner sind als“ ein, um Symbole zu überspringen, und wähle die Seiten aus, falls du nur einige brauchst.",
+      "Aktiviere „JPEGs in PNG umwandeln“, wenn du alle Bilder als PNG möchtest.",
+      "Lade ein einzelnes Bild herunter oder alle als ZIP."
+    ]
   },
   "rotate-pdf-custom-angle": {
     "name": "PDF um beliebigen Winkel drehen",
@@ -611,6 +689,12 @@
       "shrinkInfo": "Die Seite behält ihre Größe, und der Inhalt wird verkleinert, damit er passt. Positive Winkel drehen im Uhrzeigersinn.",
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist nicht korrekt."
-    }
+    },
+    "howto": [
+      "Lege hier ein PDF ab oder wähle eines aus. Nichts wird hochgeladen.",
+      "Gib einen Winkel ein. Positive Winkel drehen im Uhrzeigersinn, und Dezimalzahlen eignen sich für leichte Schräglagen.",
+      "Wähle „Vergrößern zum Einpassen“ oder „Größe beibehalten, Ecken beschneiden“ und wende den Winkel auf alle oder die ausgewählten Seiten an.",
+      "Klicke auf „Gedrehtes PDF speichern“ und lade es herunter."
+    ]
   }
 }

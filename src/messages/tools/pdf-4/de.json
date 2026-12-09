@@ -31,7 +31,13 @@
       "signatureField": "Signaturfeld: Unterschreibe es nach dem Herunterladen in einem PDF-Reader.",
       "buttonField": "Schaltfläche: hat keinen Wert zum Ausfüllen.",
       "maxLength": "Bis zu {n} Zeichen"
-    }
+    },
+    "howto": [
+      "Zieh eine PDF mit ausfüllbaren Feldern hierher oder wähle eine aus. Nichts wird hochgeladen.",
+      "Fülle Textfelder, Kontrollkästchen, Optionsfelder und Dropdown-Listen aus. Mit „Load values“ lädst du einen gespeicherten Satz.",
+      "Aktiviere „Flatten“, wenn die Antworten fest in die Seite übernommen werden sollen.",
+      "Klicke auf „Fill PDF“ und lade die Datei herunter. „Save values“ speichert deine Antworten für das nächste Mal."
+    ]
   },
   "pdf-add-blank-page": {
     "name": "Leere Seiten in PDF einfügen",
@@ -63,7 +69,13 @@
       "outOfRange": "„{part}“ liegt außerhalb von 1 bis {n}.",
       "result": "{before} Seiten → {after} Seiten",
       "blank": "Leere Seite"
-    }
+    },
+    "howto": [
+      "Zieh eine PDF hierher oder wähle eine aus. Nichts wird hochgeladen.",
+      "Wähle unter „Where“ eine Option: „At positions“ (am Anfang, am Ende oder nach ausgewählten Seiten) oder „After every N pages“.",
+      "Lege fest, wie viele leere Seiten jeweils eingefügt werden, und eine Seitengröße wie die der vorherigen Seite oder eine eigene.",
+      "Klicke auf „Add page(s)“ und lade die neue PDF herunter."
+    ]
   },
   "pdf-redaction-checker": {
     "name": "PDF-Schwärzungen prüfen",
@@ -99,6 +111,12 @@
       "cropCaption": "Was die Seite zeigt",
       "exposed": "Text, der noch kopiert werden kann",
       "limits": "Prüft nur Textebenen. Als Vektorumrisse gezeichneter oder in Bildern enthaltener Text kann hier nicht gelesen werden, und gedrehter Text wird nur angenähert."
-    }
+    },
+    "howto": [
+      "Zieh eine PDF hierher oder wähle eine aus. Nichts wird hochgeladen.",
+      "Aktiviere „Also check light boxes“, um auch weiße Abdeckungen zu finden, und bei Bedarf „Report other invisible text“.",
+      "Klicke auf „Check PDF“. Jeder Fund zeigt den noch kopierbaren Text neben dem, was auf der Seite zu sehen ist.",
+      "Kopiere den Bericht oder lade ihn herunter."
+    ]
   }
 }

@@ -24,7 +24,13 @@
       "noText": "Nenhum texto encontrado. Este PDF provavelmente é um documento escaneado (imagens das páginas). Passe-o primeiro pelo OCR PDF e depois converta aqui.",
       "markdown": "Markdown",
       "note": "A estrutura é deduzida pelo tamanho do texto, pelas fontes e pelas posições, então confira o resultado: layouts com várias colunas, notas de rodapé e tabelas complexas podem precisar de um pequeno ajuste. As imagens não são incluídas."
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado para a internet.",
+      "Escolha as Páginas ou deixe o campo vazio para usar todas.",
+      "Ative ou desative opções como Remover cabeçalhos repetidos, Detectar tabelas e Linha entre páginas.",
+      "Alterne entre Markdown e Visualização e depois copie ou baixe o arquivo .md."
+    ]
   },
   "ocr-pdf": {
     "name": "OCR PDF",
@@ -103,6 +109,12 @@
       "print": "Imprimir em PDF (qualquer idioma)",
       "printHint": "Abre a caixa de impressão do navegador com a mesma tabela. Escolha Salvar como PDF; ela aceita todos os alfabetos e mantém o cabeçalho em cada página.",
       "note": "As células usam os valores formatados (datas, moeda, porcentagens) como aparecem na planilha. As fórmulas mostram os últimos resultados salvos. Gráficos, imagens e cores das células não são incluídos."
-    }
+    },
+    "howto": [
+      "Solte aqui um arquivo Excel, ODS, Numbers ou CSV. Nada é enviado para a internet.",
+      "Marque as Planilhas que quer incluir e escolha o Papel e a Orientação.",
+      "Defina as Linhas de grade, uma linha de cabeçalho repetida, linhas sombreadas e os Números de página. A prévia é atualizada na hora.",
+      "Baixe o PDF ou use Imprimir em PDF para idiomas que a fonte integrada não consegue exibir."
+    ]
   }
 }
