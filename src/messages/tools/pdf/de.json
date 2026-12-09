@@ -822,12 +822,32 @@
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist falsch.",
       "pScreen": "Bildschirm",
-      "pScreenHint": "JPG mit 144 DPI, klar am Bildschirm und leicht zu teilen.",
       "pPrint": "Druck",
-      "pPrintHint": "JPG mit 288 DPI in hoher Qualität, nahe an der Druckauflösung.",
       "pThumbs": "Miniaturansichten",
-      "pThumbsHint": "Kleine Vorschauen jeder Seite mit 72 DPI."
-    }
+      "pThumbsHint": "Kleine Vorschauen jeder Seite mit 72 DPI.",
+      "pScreenHint": "JPG mit 150 DPI, klar auf Bildschirmen und leicht zu teilen.",
+      "pPrintHint": "JPG mit 300 DPI in hoher Qualität, Druckauflösung.",
+      "pagesPicked": "{n} von {total} Seiten",
+      "downloadN": "{n} Bilder herunterladen (ZIP)",
+      "downloadPage": "Seite {n} herunterladen",
+      "choosePages": "Seiten auswählen",
+      "close": "Schließen",
+      "cancel": "Abbrechen",
+      "done": "Fertig",
+      "selectedCount": "{n} von {total} ausgewählt",
+      "pageN": "Seite {n}",
+      "pageRange": "Seiten",
+      "selectAll": "Alle",
+      "selectNone": "Keine",
+      "odd": "Ungerade",
+      "even": "Gerade"
+    },
+    "howto": [
+      "Ziehe eine PDF-Datei hierher. Sie wird in deinem Browser umgewandelt und nie hochgeladen.",
+      "Wähle JPG, PNG oder WebP und eine Auflösung: 150 DPI für Bildschirme, 300 DPI für den Druck.",
+      "Wähle Seiten aus, um nur einige davon umzuwandeln. Die Bilder werden aktualisiert, sobald du Optionen änderst.",
+      "Klicke auf ein Bild, um es herunterzuladen, oder lade alle als ZIP herunter."
+    ]
   },
   "pdf-watermark": {
     "name": "Wasserzeichen in PDF einfügen",

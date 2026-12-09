@@ -803,6 +803,12 @@
   "pdf-to-jpg": {
     "name": "PDF to JPG",
     "desc": "Convert PDF pages into JPG, PNG or WebP images at the resolution you choose.",
+    "howto": [
+      "Drop a PDF here. It is converted in your browser and never uploaded.",
+      "Pick JPG, PNG or WebP and a resolution: 150 DPI for screens, 300 DPI for print.",
+      "Choose pages to convert only some of them. The images update as you change options.",
+      "Click an image to download it, or download them all as a ZIP."
+    ],
     "t": {
       "allPages": "All pages",
       "badPdf": "Could not open this PDF. It may be damaged or not a PDF.",
@@ -822,11 +828,25 @@
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct.",
       "pScreen": "Screen",
-      "pScreenHint": "144 DPI JPG, clear on screens and light to share.",
+      "pScreenHint": "150 DPI JPG, clear on screens and light to share.",
       "pPrint": "Print",
-      "pPrintHint": "288 DPI JPG at high quality, close to print resolution.",
+      "pPrintHint": "300 DPI JPG at high quality, print resolution.",
       "pThumbs": "Thumbnails",
-      "pThumbsHint": "Small 72 DPI previews of each page."
+      "pThumbsHint": "Small 72 DPI previews of each page.",
+      "pagesPicked": "{n} of {total} pages",
+      "downloadN": "Download {n} images (ZIP)",
+      "downloadPage": "Download page {n}",
+      "choosePages": "Choose pages",
+      "close": "Close",
+      "cancel": "Cancel",
+      "done": "Done",
+      "selectedCount": "{n} of {total} selected",
+      "pageN": "Page {n}",
+      "pageRange": "Pages",
+      "selectAll": "All",
+      "selectNone": "None",
+      "odd": "Odd",
+      "even": "Even"
     }
   },
   "pdf-watermark": {

@@ -822,12 +822,32 @@
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng.",
       "pScreen": "Màn hình",
-      "pScreenHint": "JPG 144 DPI, rõ nét trên màn hình và nhẹ để chia sẻ.",
       "pPrint": "In ấn",
-      "pPrintHint": "JPG 288 DPI chất lượng cao, gần với độ phân giải in.",
       "pThumbs": "Ảnh thu nhỏ",
-      "pThumbsHint": "Bản xem trước nhỏ 72 DPI cho từng trang."
-    }
+      "pThumbsHint": "Bản xem trước nhỏ 72 DPI cho từng trang.",
+      "pScreenHint": "JPG 150 DPI, rõ nét trên màn hình và nhẹ để chia sẻ.",
+      "pPrintHint": "JPG 300 DPI chất lượng cao, độ phân giải để in.",
+      "pagesPicked": "{n} trên {total} trang",
+      "downloadN": "Tải xuống {n} hình ảnh (ZIP)",
+      "downloadPage": "Tải xuống trang {n}",
+      "choosePages": "Chọn trang",
+      "close": "Đóng",
+      "cancel": "Hủy",
+      "done": "Xong",
+      "selectedCount": "Đã chọn {n} trên {total}",
+      "pageN": "Trang {n}",
+      "pageRange": "Trang",
+      "selectAll": "Tất cả",
+      "selectNone": "Không chọn",
+      "odd": "Lẻ",
+      "even": "Chẵn"
+    },
+    "howto": [
+      "Thả tệp PDF vào đây. Tệp được chuyển đổi ngay trong trình duyệt của bạn và không bao giờ được tải lên.",
+      "Chọn JPG, PNG hoặc WebP và độ phân giải: 150 DPI cho màn hình, 300 DPI để in.",
+      "Chọn trang nếu chỉ muốn chuyển đổi một số trang. Hình ảnh sẽ cập nhật khi bạn thay đổi tùy chọn.",
+      "Nhấp vào một hình ảnh để tải xuống, hoặc tải xuống tất cả dưới dạng tệp ZIP."
+    ]
   },
   "pdf-watermark": {
     "name": "Thêm watermark vào PDF",

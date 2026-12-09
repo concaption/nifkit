@@ -822,12 +822,32 @@
       "unlock": "ロック解除",
       "wrongPassword": "パスワードが正しくありません。",
       "pScreen": "画面表示",
-      "pScreenHint": "144 DPIのJPG。画面で見やすく、共有しやすい軽さです。",
       "pPrint": "印刷",
-      "pPrintHint": "288 DPIの高画質JPG。印刷解像度に近い品質です。",
       "pThumbs": "サムネイル",
-      "pThumbsHint": "各ページの小さな72 DPIプレビューです。"
-    }
+      "pThumbsHint": "各ページの小さな72 DPIプレビューです。",
+      "pScreenHint": "150 DPIのJPG。画面で見やすく、共有しやすい軽さです。",
+      "pPrintHint": "300 DPIの高画質JPG。印刷向けの解像度です。",
+      "pagesPicked": "{total}ページ中{n}ページ",
+      "downloadN": "{n}枚の画像をダウンロード(ZIP)",
+      "downloadPage": "{n}ページ目をダウンロード",
+      "choosePages": "ページを選択",
+      "close": "閉じる",
+      "cancel": "キャンセル",
+      "done": "完了",
+      "selectedCount": "{total}件中{n}件を選択",
+      "pageN": "{n}ページ目",
+      "pageRange": "ページ",
+      "selectAll": "すべて",
+      "selectNone": "なし",
+      "odd": "奇数",
+      "even": "偶数"
+    },
+    "howto": [
+      "ここにPDFをドロップします。変換はブラウザ内で行われ、アップロードされることはありません。",
+      "JPG、PNG、WebPのいずれかと解像度を選択します。画面用は150 DPI、印刷用は300 DPIです。",
+      "ページを選択すると、一部のページだけを変換できます。オプションを変更すると画像も更新されます。",
+      "画像をクリックするとダウンロードできます。すべてをZIPでまとめてダウンロードすることもできます。"
+    ]
   },
   "pdf-watermark": {
     "name": "PDFに透かしを追加",

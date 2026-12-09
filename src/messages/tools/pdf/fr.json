@@ -822,12 +822,32 @@
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe est incorrect.",
       "pScreen": "Écran",
-      "pScreenHint": "JPG en 144 DPI, net sur écran et léger à partager.",
       "pPrint": "Impression",
-      "pPrintHint": "JPG en 288 DPI haute qualité, proche de la résolution d'impression.",
       "pThumbs": "Miniatures",
-      "pThumbsHint": "Petits aperçus de chaque page en 72 DPI."
-    }
+      "pThumbsHint": "Petits aperçus de chaque page en 72 DPI.",
+      "pScreenHint": "JPG en 150 DPI, net sur les écrans et léger à partager.",
+      "pPrintHint": "JPG en 300 DPI haute qualité, résolution d'impression.",
+      "pagesPicked": "{n} pages sur {total}",
+      "downloadN": "Télécharger {n} images (ZIP)",
+      "downloadPage": "Télécharger la page {n}",
+      "choosePages": "Choisir les pages",
+      "close": "Fermer",
+      "cancel": "Annuler",
+      "done": "Terminé",
+      "selectedCount": "{n} sur {total} sélectionnées",
+      "pageN": "Page {n}",
+      "pageRange": "Pages",
+      "selectAll": "Toutes",
+      "selectNone": "Aucune",
+      "odd": "Impaires",
+      "even": "Paires"
+    },
+    "howto": [
+      "Déposez un PDF ici. Il est converti dans votre navigateur et n'est jamais envoyé.",
+      "Choisissez JPG, PNG ou WebP et une résolution : 150 DPI pour les écrans, 300 DPI pour l'impression.",
+      "Sélectionnez des pages pour n'en convertir que certaines. Les images se mettent à jour quand vous changez les options.",
+      "Cliquez sur une image pour la télécharger, ou téléchargez-les toutes en ZIP."
+    ]
   },
   "pdf-watermark": {
     "name": "Ajouter un filigrane à un PDF",

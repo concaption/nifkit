@@ -822,12 +822,32 @@
       "unlock": "Odblokuj",
       "wrongPassword": "Nieprawidłowe hasło.",
       "pScreen": "Ekran",
-      "pScreenHint": "JPG 144 DPI, wyraźny na ekranach i lekki do udostępniania.",
       "pPrint": "Druk",
-      "pPrintHint": "JPG 288 DPI w wysokiej jakości, zbliżony do rozdzielczości druku.",
       "pThumbs": "Miniatury",
-      "pThumbsHint": "Małe podglądy każdej strony w 72 DPI."
-    }
+      "pThumbsHint": "Małe podglądy każdej strony w 72 DPI.",
+      "pScreenHint": "JPG 150 DPI, wyraźny na ekranach i lekki do udostępniania.",
+      "pPrintHint": "JPG 300 DPI w wysokiej jakości, rozdzielczość do druku.",
+      "pagesPicked": "{n} z {total} stron",
+      "downloadN": "Pobierz obrazy: {n} (ZIP)",
+      "downloadPage": "Pobierz stronę {n}",
+      "choosePages": "Wybierz strony",
+      "close": "Zamknij",
+      "cancel": "Anuluj",
+      "done": "Gotowe",
+      "selectedCount": "Wybrano {n} z {total}",
+      "pageN": "Strona {n}",
+      "pageRange": "Strony",
+      "selectAll": "Wszystkie",
+      "selectNone": "Żadna",
+      "odd": "Nieparzyste",
+      "even": "Parzyste"
+    },
+    "howto": [
+      "Upuść tutaj plik PDF. Jest konwertowany w przeglądarce i nigdy nie jest przesyłany.",
+      "Wybierz JPG, PNG lub WebP oraz rozdzielczość: 150 DPI na ekran, 300 DPI do druku.",
+      "Wybierz strony, aby przekonwertować tylko niektóre z nich. Obrazy aktualizują się po zmianie opcji.",
+      "Kliknij obraz, aby go pobrać, lub pobierz wszystkie jako ZIP."
+    ]
   },
   "pdf-watermark": {
     "name": "Dodaj znak wodny do PDF",

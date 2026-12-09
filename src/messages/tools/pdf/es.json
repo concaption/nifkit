@@ -822,12 +822,32 @@
       "unlock": "Desbloquear",
       "wrongPassword": "Esa contraseña no es correcta.",
       "pScreen": "Pantalla",
-      "pScreenHint": "JPG a 144 DPI, nítido en pantallas y ligero para compartir.",
       "pPrint": "Impresión",
-      "pPrintHint": "JPG a 288 DPI en alta calidad, cercano a la resolución de impresión.",
       "pThumbs": "Miniaturas",
-      "pThumbsHint": "Vistas previas pequeñas a 72 DPI de cada página."
-    }
+      "pThumbsHint": "Vistas previas pequeñas a 72 DPI de cada página.",
+      "pScreenHint": "JPG a 150 DPI, nítido en pantallas y ligero para compartir.",
+      "pPrintHint": "JPG a 300 DPI en alta calidad, resolución de impresión.",
+      "pagesPicked": "{n} de {total} páginas",
+      "downloadN": "Descargar {n} imágenes (ZIP)",
+      "downloadPage": "Descargar página {n}",
+      "choosePages": "Elegir páginas",
+      "close": "Cerrar",
+      "cancel": "Cancelar",
+      "done": "Listo",
+      "selectedCount": "{n} de {total} seleccionadas",
+      "pageN": "Página {n}",
+      "pageRange": "Páginas",
+      "selectAll": "Todas",
+      "selectNone": "Ninguna",
+      "odd": "Impares",
+      "even": "Pares"
+    },
+    "howto": [
+      "Suelta un PDF aquí. Se convierte en tu navegador y nunca se sube.",
+      "Elige JPG, PNG o WebP y una resolución: 150 DPI para pantallas, 300 DPI para imprimir.",
+      "Elige páginas para convertir solo algunas. Las imágenes se actualizan al cambiar las opciones.",
+      "Haz clic en una imagen para descargarla, o descárgalas todas en un ZIP."
+    ]
   },
   "pdf-watermark": {
     "name": "Añadir marca de agua a PDF",

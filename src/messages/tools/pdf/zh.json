@@ -822,12 +822,32 @@
       "unlock": "解锁",
       "wrongPassword": "密码不正确。",
       "pScreen": "屏幕",
-      "pScreenHint": "144 DPI 的 JPG，屏幕上清晰，分享时体积小。",
       "pPrint": "打印",
-      "pPrintHint": "288 DPI 高质量 JPG，接近打印分辨率。",
       "pThumbs": "缩略图",
-      "pThumbsHint": "每页生成 72 DPI 的小尺寸预览图。"
-    }
+      "pThumbsHint": "每页生成 72 DPI 的小尺寸预览图。",
+      "pScreenHint": "150 DPI 的 JPG，屏幕显示清晰，分享时文件小巧。",
+      "pPrintHint": "300 DPI 高质量 JPG，适合打印的分辨率。",
+      "pagesPicked": "第 {n} 页，共 {total} 页",
+      "downloadN": "下载 {n} 张图片 (ZIP)",
+      "downloadPage": "下载第 {n} 页",
+      "choosePages": "选择页面",
+      "close": "关闭",
+      "cancel": "取消",
+      "done": "完成",
+      "selectedCount": "已选 {n} / {total}",
+      "pageN": "第 {n} 页",
+      "pageRange": "页面",
+      "selectAll": "全选",
+      "selectNone": "全不选",
+      "odd": "奇数页",
+      "even": "偶数页"
+    },
+    "howto": [
+      "将 PDF 拖放到此处。转换在浏览器中完成，文件不会被上传。",
+      "选择 JPG、PNG 或 WebP 格式及分辨率：屏幕查看选 150 DPI，打印选 300 DPI。",
+      "选择页面可仅转换部分页面。更改选项时，图片会同步更新。",
+      "点击图片即可下载，也可以将全部图片打包为 ZIP 下载。"
+    ]
   },
   "pdf-watermark": {
     "name": "PDF加水印",
