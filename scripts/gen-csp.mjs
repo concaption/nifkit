@@ -95,7 +95,8 @@ const MEDIA = [
 const LOCAL = ["http://localhost:*", "http://127.0.0.1:*"];
 // Hosts the key tools fetch from on the page itself (workers fetch under their own, header-less policy):
 //   cdn.jsdelivr.net   sql.js WASM (src/tools/_database/sqljs.ts) for ask-your-csv and ai-sql-generator
-const FETCH = ["https://cdn.jsdelivr.net"];
+//   huggingface.co, *.hf.co  open-model weights (src/tools/_open-model): files redirect to the hf.co CDN
+const FETCH = ["https://cdn.jsdelivr.net", "https://huggingface.co", "https://*.hf.co"];
 // Scripts from other hosts:
 //   challenges.cloudflare.com  Turnstile in the Feedback dialog, which is on every page (src/lib/turnstile.ts)
 //   cdn.tailwindcss.com        screenshot-to-html's sandboxed srcdoc preview, which inherits the page policy

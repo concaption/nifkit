@@ -11,6 +11,8 @@ export const SITE = {
   mail: ["concaption", "gmail", "com"] as const,
   /** Public source code (MIT). Every tool is `src/tools/<slug>.tsx` there. */
   repo: "https://github.com/concaption/nifkit",
+  /** Nifkit New Tab on the Chrome Web Store (also installs in Edge and Brave). Source: extension/new-tab/. */
+  chromeExtension: "https://chromewebstore.google.com/detail/cgdaakaaipddolemjenblmaddglbnchd",
   /** Footer profile links. Add a row per account (icon = any brand logo in @/components/icons). */
   social: [
     { name: "Nifkit on GitHub", href: "https://github.com/concaption/nifkit", icon: "Github" },

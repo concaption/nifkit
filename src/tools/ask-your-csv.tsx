@@ -143,7 +143,7 @@ export default function AskYourCsv({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4" ref={ref}>
-      <AiEngine ai={ai} t={t} />
+      <AiEngine ai={ai} t={t} c={c} />
       {!table ? (
         <>
           <FileDrop accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" onFiles={open} c={c} sample={() => [new File([SAMPLE_CSV], "coffee-sales.csv", { type: "text/csv" })]} sampleLabel={c.trySample} />

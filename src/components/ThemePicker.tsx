@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { Check } from "@/components/icons";
 import { IconButton } from "@/components/ui/IconButton";
 import { Segmented } from "@/components/ui/Segmented";
+import { Switch } from "@/components/ui/Switch";
+import { setSoundOn, useSoundOn } from "@/lib/ui-sound";
 import { cn } from "@/lib/utils";
 import { track } from "@/lib/analytics";
 import { DEFAULT_PALETTE, PALETTES, type PaletteId } from "@/lib/palettes";
@@ -16,6 +18,7 @@ export type ThemePickerUi = {
   font: string;
   colour: string;
   monoNote: string;
+  sound: string;
   palettes: Record<string, string>;
   styles: Record<string, string>;
   fonts: Record<string, string>;
@@ -46,6 +49,7 @@ export default function ThemePicker({ ui }: { ui: ThemePickerUi }) {
   const [current, setCurrent] = useState<PaletteId>(DEFAULT_PALETTE);
   const [style, setStyle] = useState<StyleId>("default");
   const [font, setFont] = useState<FontId>("auto");
+  const sound = useSoundOn();
   const [mode, setMode] = useState<Mode>("system");
   const root = useRef<HTMLDivElement>(null);
 
@@ -142,18 +146,21 @@ export default function ThemePicker({ ui }: { ui: ThemePickerUi }) {
               );
             })}
           </div>
+          <div className="mt-2 border-t border-border px-2 pb-1 pt-2.5">
+            <Switch size="sm" checked={sound} onChange={setSoundOn} label={ui.sound} />
+          </div>
         </div>
       )}
     </div>
   );
 }
 
-/** Five style cards, each previewing its own typeface and corner. Shared with the Settings page. */
+/** Six style cards, each previewing its own typeface and corner. Shared with the Settings page. */
 export function StyleGrid({ label, names, value, onPick, showLabel = true }: { label: string; names: Record<string, string>; value: StyleId; onPick: (id: StyleId) => void; showLabel?: boolean }) {
   return (
     <div>
       {showLabel && <div className="px-2 pb-1.5 pt-1 text-xs font-medium text-text-tertiary">{label}</div>}
-      <div role="radiogroup" aria-label={label} className="grid grid-cols-5 gap-1.5">
+      <div role="radiogroup" aria-label={label} className="grid grid-cols-3 gap-1.5">
         {STYLES.map((id) => {
           const on = id === value;
           const pv = STYLE_PREVIEW[id];
@@ -174,6 +181,7 @@ export function StyleGrid({ label, names, value, onPick, showLabel = true }: { l
                 aria-hidden="true"
                 className={cn(
                   "grid h-10 w-full place-items-center border text-[15px] font-semibold",
+                  id === "studio" && "border-[#2b2b2b] bg-[#161616] tracking-tight text-[#f5f5f5] shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]",
                   id === "paper" && "border-[#d9ccb4] bg-[#faf6ee] text-[#29241f]",
                   id === "mono" && "border-neutral-900 bg-white text-neutral-900",
                   id === "soft" && "border-transparent bg-[#f3f4f7] text-neutral-800 shadow-[0_4px_12px_-4px_rgb(var(--fx-brand-primary)/0.45)]",

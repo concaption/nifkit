@@ -24,7 +24,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
  type={type}
  ref={ref}
  className={cn(
- 'w-full px-4 py-2.5 text-sm touch:text-base touch:min-h-11 bg-surface-card border border-border rounded-xl shadow-xs transition-[border-color,box-shadow] duration-150 hover:border-border-hover',
+ 'w-full px-4 py-2.5 text-sm touch:text-base touch:min-h-11 bg-surface-card border border-border rounded-xl shadow-field transition-[border-color,box-shadow] duration-150 hover:border-border-hover hover:shadow-field-hover',
  'placeholder:text-text-muted',
  'focus:outline-none focus:border-brand-primary focus:shadow-focus',
  'disabled:opacity-50 disabled:cursor-not-allowed',

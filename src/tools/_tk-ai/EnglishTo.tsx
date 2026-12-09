@@ -81,7 +81,7 @@ export function EnglishTo({ kind, t, c, samples }: { kind: EnglishKind; t: T; c:
 
   return (
     <div className="space-y-4" ref={ref}>
-      <AiEngine ai={ai} t={t} />
+      <AiEngine ai={ai} t={t} c={c} />
       {(kind === "sql" || kind === "cron" || kind === "formula") && (
         <div className="flex flex-wrap items-end gap-4">
           {kind === "sql" && <Select label={t.dialect} value={dialect} onChange={setDialect} options={DIALECTS.map((d) => ({ value: d, label: d }))} containerClassName="w-48" size="sm" />}

@@ -1,5 +1,6 @@
 "use client";
-// AI chat on the user's own key: 12 providers (hosted + Ollama / LM Studio / any OpenAI-compatible server),
+// AI chat: a free open model that runs in this browser (no key, see _open-model), or the user's own key on
+// 12 providers (hosted + Ollama / LM Studio / any OpenAI-compatible server),
 // streaming, Markdown with code cards, encrypted local history, system prompts, model list with price hints.
 // Research and spec: memory/discovery/tool-research/ai-chat.md. Keys: src/lib/key-vault.ts (vaultFetch only).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -19,9 +20,17 @@ import { Markdown } from "./_tk-byok/Markdown";
 import { getSaveMode, listItems, newId, putItem, removeItem, clearItems, setSaveMode, type SaveMode } from "./_tk-byok/store";
 import { byokErrorText, KeyGate, useKeyReady } from "./_tk-byok/ui";
 import { LocalSetup } from "./_tk-byok/LocalSetup";
+import { chooseModel, generate as openGenerate, initOpenModel, useOpenModel } from "./_open-model/client";
+import { errText as openErrText, OpenModelPanel } from "./_open-model/OpenModelPanel";
+import { modelById, OPEN_MODELS, type OpenModelId } from "./_open-model/models";
+
+/** "browser" = the free open model running on this device; the others are key-based providers. */
+type Prov = ChatProvider | "browser";
+const PROVS: Prov[] = ["browser", ...CHAT_PROVIDERS];
+const keyProv = (p: Prov): ChatProvider => (p === "browser" ? "openai" : p);
 
 type Msg = ChatMsg & { model?: string; usage?: { input?: number; output?: number }; citations?: string[] };
-type Conv = { id: string; title: string; system: string; provider: ChatProvider; model: string; messages: Msg[]; updated: number };
+type Conv = { id: string; title: string; system: string; provider: Prov; model: string; messages: Msg[]; updated: number };
 const COLL = "ai-chat";
 const HANDOFF = "nifkit:chat:handoff";
 const SYSTEM_PRESETS = ["sysHelpful", "sysCode", "sysTranslate", "sysSimple", "sysEditor"] as const;
@@ -30,24 +39,32 @@ const usd = (n: number) => (n === 0 ? "$0" : n < 0.01 ? "<$0.01" : `$${n.toFixed
 const per1m = (p: Price) => `$${+p.in.toFixed(3)} / $${+p.out.toFixed(3)}`;
 
 function toMarkdown(cv: Conv, t: Record<string, string>): string {
-  const head = `# ${cv.title}\n\n${PROVIDERS[cv.provider]?.name ?? cv.provider} · ${cv.model} · ${new Date(cv.updated).toISOString().slice(0, 16).replace("T", " ")}\n`;
+  const head = `# ${cv.title}\n\n${cv.provider === "browser" ? (modelById(cv.model)?.name ?? cv.model) : (PROVIDERS[cv.provider]?.name ?? cv.provider)} · ${cv.model} · ${new Date(cv.updated).toISOString().slice(0, 16).replace("T", " ")}\n`;
   const sys = cv.system ? `\n> ${t.system}: ${cv.system.replace(/\n/g, "\n> ")}\n` : "";
   return head + sys + cv.messages.map((m) => `\n## ${m.role === "user" ? t.you : t.assistant}\n\n${m.content}\n`).join("");
 }
 
 export default function AiChat({ t, c }: ToolProps) {
-  const [provider, setProvider] = useState<ChatProvider>("openai");
-  const [model, setModel] = useState(DEFAULT_MODELS.openai);
+  const [provider, setProvider] = useState<Prov>("browser");
+  const om = useOpenModel();
+  useEffect(initOpenModel, []);
+  const [model, setModelState] = useState<string>("");
+  const browser = provider === "browser";
+  // In browser mode the model is the open model chosen in the panel (shared with the other AI tools).
+  const shownModel = browser ? om.model : model;
+  const setModel = useCallback((m: string) => (provider === "browser" ? modelById(m) && chooseModel(m as OpenModelId) : setModelState(m)), [provider]);
   useUrlState({
-    p: { value: provider, set: (v) => (CHAT_PROVIDERS as readonly string[]).includes(v) && setProvider(v as ChatProvider), default: "openai" },
-    m: { value: model, set: setModel, default: DEFAULT_MODELS[provider], maxLen: 120 },
+    p: { value: provider, set: (v) => (PROVS as readonly string[]).includes(v) && setProvider(v as Prov), default: "browser" },
+    m: { value: browser ? "" : model, set: setModelState, default: browser ? "" : DEFAULT_MODELS[provider as ChatProvider], maxLen: 120 },
   });
-  const key = useKeyReady(provider);
+  const keyState = useKeyReady(keyProv(provider));
+  const omReady = om.saved.includes(om.model) || om.phase === "ready";
+  const key = browser ? { ...keyState, ready: omReady } : keyState;
 
   // conversations
   const [convs, setConvs] = useState<Conv[]>([]);
   const [lockedCount, setLockedCount] = useState(0);
-  const [cur, setCur] = useState<Conv>(() => ({ id: newId(), title: "", system: "", provider: "openai", model: DEFAULT_MODELS.openai, messages: [], updated: 0 }));
+  const [cur, setCur] = useState<Conv>(() => ({ id: newId(), title: "", system: "", provider: "browser", model: "", messages: [], updated: 0 }));
   const [saveMode, setSaveModeState] = useState<SaveMode>("device");
   const [q, setQ] = useState("");
   const reload = useCallback(async () => {
@@ -77,7 +94,7 @@ export default function AiChat({ t, c }: ToolProps) {
   const [models, setModels] = useState<Record<string, string[]>>({});
   const [prices, setPrices] = useState<Map<string, Price>>(new Map());
   useEffect(() => {
-    if (!key.ready) return;
+    if (!key.ready || provider === "browser") return;
     const ac = new AbortController();
     if (!models[provider])
       listModels(provider, provider, ac.signal)
@@ -91,6 +108,7 @@ export default function AiChat({ t, c }: ToolProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [provider, key.ready]);
   const modelOptions = useMemo(() => {
+    if (provider === "browser") return OPEN_MODELS.map((m) => ({ value: m.id, label: m.name, description: m.licence }));
     const list = models[provider] ?? [];
     const all = [...new Set([model, DEFAULT_MODELS[provider], ...list].filter(Boolean))];
     return all.map((m) => {
@@ -98,7 +116,7 @@ export default function AiChat({ t, c }: ToolProps) {
       return { value: m, label: m, description: p ? (isLocal(provider) ? t.free : fmt(t.priceHint, { price: per1m(p) })) : undefined };
     });
   }, [models, provider, model, prices, t]);
-  const price = priceOf(prices, provider, model);
+  const price = provider === "browser" ? null : priceOf(prices, provider, model);
 
   // composer + run
   const [draft, setDraft] = useState("");
@@ -127,6 +145,7 @@ export default function AiChat({ t, c }: ToolProps) {
     if (!content || busy) return;
     setErr(null);
     const msgs: Msg[] = [...base, { role: "user", content }];
+    const model = shownModel;
     const cv: Conv = { ...cur, title: cur.title || content.replace(/\s+/g, " ").slice(0, 60), provider, model, messages: [...msgs, { role: "assistant", content: "", model }], updated: Date.now() };
     setCur(cv);
     setDraft("");
@@ -135,7 +154,24 @@ export default function AiChat({ t, c }: ToolProps) {
     abort.current = ac;
     let partial = "";
     try {
-      const res = await chat({
+      const onText = (s: string) => {
+        partial = s;
+        setCur((x) => (x.id === cv.id ? { ...x, messages: [...msgs, { role: "assistant", content: s, model }] } : x));
+      };
+      const res =
+        provider === "browser"
+          ? {
+              text: await openGenerate({
+                messages: [...(cur.system ? [{ role: "system" as const, content: cur.system }] : []), ...trimHistory(msgs.map(({ role, content }) => ({ role, content })), ctxN)],
+                temperature: temp,
+                maxNew: maxTok || 1024,
+                signal: ac.signal,
+                onText,
+              }),
+              usage: undefined,
+              citations: undefined,
+            }
+          : await chat({
         provider,
         model,
         system: cur.system || undefined,
@@ -152,7 +188,13 @@ export default function AiChat({ t, c }: ToolProps) {
       setCur((x) => (x.id === cv.id ? done : x));
       persist(done);
     } catch (e) {
-      const m = byokErrorText(e, c, provider, { model: t.errModel, tooLong: t.errTooLong, blocked: t.errBlocked });
+      const ek = (e as { kind?: string; name?: string })?.kind;
+      const m =
+        provider === "browser"
+          ? (e as { name?: string })?.name === "AbortError" || ac.signal.aborted
+            ? null
+            : openErrText(ek, c, undefined, (e as Error)?.message ?? "")
+          : byokErrorText(e, c, provider, { model: t.errModel, tooLong: t.errTooLong, blocked: t.errBlocked });
       const kept: Conv = { ...cv, messages: partial ? [...msgs, { role: "assistant", content: partial, model }] : msgs, updated: Date.now() };
       setCur((x) => (x.id === cv.id ? kept : x));
       if (partial) persist(kept);
@@ -194,8 +236,8 @@ export default function AiChat({ t, c }: ToolProps) {
   function openConv(cv: Conv) {
     stop();
     setCur(cv);
-    if ((CHAT_PROVIDERS as readonly string[]).includes(cv.provider)) setProvider(cv.provider);
-    if (cv.model) setModel(cv.model);
+    if ((PROVS as readonly string[]).includes(cv.provider)) setProvider(cv.provider);
+    if (cv.model) cv.provider === "browser" ? modelById(cv.model) && chooseModel(cv.model as OpenModelId) : setModelState(cv.model);
     setErr(null);
   }
   const lastUser = [...cur.messages].reverse().findIndex((m) => m.role === "user");
@@ -224,21 +266,27 @@ export default function AiChat({ t, c }: ToolProps) {
           label={t.provider}
           value={provider}
           onChange={(v) => {
-            setProvider(v as ChatProvider);
-            setModel(DEFAULT_MODELS[v as ChatProvider]);
+            setProvider(v as Prov);
+            if (v !== "browser") setModelState(DEFAULT_MODELS[v as ChatProvider]);
           }}
-          options={CHAT_PROVIDERS.map((p) => ({ value: p, label: PROVIDERS[p].name, description: isLocal(p) ? t.localHint : undefined }))}
+          options={PROVS.map((p) => (p === "browser" ? { value: p, label: c.omEngine, description: c.omEngineShort } : { value: p, label: PROVIDERS[p].name, description: isLocal(p) ? t.localHint : undefined }))}
           containerClassName="w-48"
           searchable={false}
         />
-        <Select size="sm" label={t.model} value={model} onChange={setModel} options={modelOptions} containerClassName="w-72 max-w-full" placeholder={t.modelPick} />
+        {!browser && <Select size="sm" label={t.model} value={model} onChange={setModel} options={modelOptions} containerClassName="w-72 max-w-full" placeholder={t.modelPick} />}
         {price && !isLocal(provider) && <p className="pb-2 text-xs text-text-tertiary">{fmt(t.priceHint, { price: per1m(price) })}</p>}
       </div>
 
-      <KeyGate c={c} providers={[provider]} value={provider}>
-        {(isLocal(provider) || provider === "custom") && <LocalSetup provider={provider} t={t} c={c} />}
-      </KeyGate>
-      {isLocal(provider) && key.ready && !models[provider]?.length && <LocalSetup provider={provider} t={t} c={c} compact />}
+      {provider === "browser" ? (
+        <OpenModelPanel c={c} />
+      ) : (
+        <>
+          <KeyGate c={c} providers={[provider]} value={provider}>
+            {(isLocal(provider) || provider === "custom") && <LocalSetup provider={provider} t={t} c={c} />}
+          </KeyGate>
+          {isLocal(provider) && key.ready && !models[provider]?.length && <LocalSetup provider={provider} t={t} c={c} compact />}
+        </>
+      )}
 
       <div className="grid gap-4 lg:grid-cols-[15rem_minmax(0,1fr)]">
         <aside className="order-2 space-y-2 lg:order-1">
@@ -295,7 +343,7 @@ export default function AiChat({ t, c }: ToolProps) {
                     reload();
                     setErr(null);
                   } catch (e) {
-                    setErr(byokErrorText(e, c, provider));
+                    setErr(byokErrorText(e, c, keyProv(provider)));
                   }
                 }}
                 options={[
@@ -329,7 +377,7 @@ export default function AiChat({ t, c }: ToolProps) {
           <div className="min-h-48 space-y-4 rounded-2xl border border-border bg-surface-card p-3 sm:p-4" aria-live="polite" aria-busy={busy}>
             {!cur.messages.length && (
               <div className="space-y-3 py-6 text-center">
-                <p className="text-sm text-text-secondary">{key.ready ? t.empty : t.emptyNoKey}</p>
+                <p className="text-sm text-text-secondary">{browser ? (key.ready ? t.emptyOpen : t.emptyOpenNoModel) : key.ready ? t.empty : t.emptyNoKey}</p>
                 <div className="flex justify-center">
                   <ChipGroup label={t.suggestions} size="sm" onPick={(k: string) => setDraft(t[k])} options={["sug1", "sug2", "sug3"].map((k) => ({ value: k, label: t[k] }))} />
                 </div>
@@ -395,7 +443,7 @@ export default function AiChat({ t, c }: ToolProps) {
               rows={2}
               dir="auto"
               value={draft}
-              placeholder={key.ready ? t.messagePh : t.messagePhNoKey}
+              placeholder={key.ready ? t.messagePh : browser ? t.messagePhNoModel : t.messagePhNoKey}
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -422,7 +470,7 @@ export default function AiChat({ t, c }: ToolProps) {
                     {t.stop}
                   </Button>
                 ) : (
-                  <Button type="submit" size="sm" variant="primary" className="gap-1.5" disabled={!draft.trim() || !key.ready || !model}>
+                  <Button type="submit" size="sm" variant="primary" className="gap-1.5" disabled={!draft.trim() || !key.ready || !shownModel}>
                     <Send size={14} aria-hidden="true" />
                     {t.send}
                   </Button>
@@ -461,7 +509,7 @@ export default function AiChat({ t, c }: ToolProps) {
 
           <MoreOptions c={c}>
             <div className="grid gap-4 sm:grid-cols-2">
-              {!isReasoning(provider, model) && <Slider label={t.temperature} min={0} max={2} step={0.1} value={temp} onChange={setTemp} showValue formatValue={(v: number) => v.toFixed(1)} />}
+              {(provider === "browser" || !isReasoning(provider, model)) && <Slider label={t.temperature} min={0} max={2} step={0.1} value={temp} onChange={setTemp} showValue formatValue={(v: number) => v.toFixed(1)} />}
               <Slider label={t.context} min={2} max={60} step={2} value={ctxN} onChange={setCtxN} showValue formatValue={(v: number) => fmt(t.contextN, { n: v })} />
               <NumberField label={t.maxTokens} min={0} max={200000} step={256} value={maxTok || null} allowEmpty placeholder={t.maxTokensAuto} onChange={(v) => setMaxTok(v ?? 0)} />
               <Input label={t.customModel} dir="ltr" spellCheck={false} value={model} onChange={(e) => setModel(e.target.value.trim())} />

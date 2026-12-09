@@ -88,7 +88,10 @@
       "localLm2": "在服务器设置中,开启 Enable CORS。",
       "localLm3": "加载一个模型,然后在模型列表中选择它。",
       "localBrowsers": "请使用 Chrome、Edge 或 Firefox。Chrome 可能会询问是否允许访问本地网络中的设备:请选择允许。Safari 会阻止 https 页面调用 http://localhost。",
-      "localCustom": "输入以 /v1 结尾的服务器基础 URL(https,或 localhost 上的 http)。服务器必须允许来自 https://nifkit.com 的请求(CORS)。API 密钥为可选项。"
+      "localCustom": "输入以 /v1 结尾的服务器基础 URL(https,或 localhost 上的 http)。服务器必须允许来自 https://nifkit.com 的请求(CORS)。API 密钥为可选项。",
+      "emptyOpen": "随便问点什么吧。开源模型直接在此浏览器中运行,您的消息不会离开您的设备。",
+      "emptyOpenNoModel": "请先下载上方的模型再开始使用。模型直接在此浏览器中运行,您的消息不会离开您的设备。",
+      "messagePhNoModel": "请先下载上方的模型"
     }
   },
   "ai-web-search": {

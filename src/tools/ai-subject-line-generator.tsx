@@ -52,7 +52,7 @@ export default function AiSubjectLineGenerator({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4" ref={ref}>
-      <AiEngine ai={ai} t={t} />
+      <AiEngine ai={ai} t={t} c={c} />
       <Field label={t.about} htmlFor="sl-about" hint={t.aboutHint}>
         <textarea id="sl-about" className="field min-h-20 resize-y [field-sizing:content]" dir="auto" rows={3} value={about} onChange={(e) => setAbout(e.target.value)} placeholder={t.aboutPh} />
       </Field>

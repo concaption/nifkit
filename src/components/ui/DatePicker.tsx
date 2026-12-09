@@ -76,7 +76,7 @@ function Field({
         className={cn(
           "relative flex w-full items-center rounded-xl border bg-surface-card text-sm transition-[border-color,box-shadow]",
           size === "sm" ? "h-8 touch:min-h-10" : "h-[42px] touch:min-h-11",
-          open ? "border-brand-primary shadow-focus" : "border-border shadow-xs hover:border-border-hover",
+          open ? "border-brand-primary shadow-focus" : "border-border bg-[image:var(--fx-sheen)] shadow-raised hover:border-border-hover hover:shadow-raised-hover",
           disabled && "pointer-events-none opacity-50",
         )}
       >
@@ -224,7 +224,7 @@ function TimeSpinners({ value, onChange, seconds, step = 1 }: { value: string; o
   const h12 = uses12h(locale);
   const pm = p.h >= 12;
   const emit = (h: number, m: number, s: number) => onChange(joinTime(((h % 24) + 24) % 24, ((m % 60) + 60) % 60, seconds ? ((s % 60) + 60) % 60 : undefined));
-  const box = "h-9 w-11 rounded-lg border border-border bg-surface-card text-center text-sm tabular-nums text-text-primary shadow-xs focus:border-brand-primary focus:shadow-focus focus:outline-none";
+  const box = "h-9 w-11 rounded-lg border border-border bg-surface-card text-center text-sm tabular-nums text-text-primary shadow-field focus:border-brand-primary focus:shadow-focus focus:outline-none";
   const unit = (label: string, shown: number, set: (n: number) => void, inc: (d: number) => void, max: number) => (
     <input
       type="text"
@@ -258,7 +258,7 @@ function TimeSpinners({ value, onChange, seconds, step = 1 }: { value: string; o
         </>
       )}
       {h12 && (
-        <button type="button" onClick={() => emit(p.h + 12, p.m, p.s)} className="ms-1 h-9 rounded-lg border border-border bg-surface-card px-2.5 text-sm font-medium text-text-primary shadow-xs hover:border-border-hover focus-visible:shadow-focus focus-visible:outline-none">
+        <button type="button" onClick={() => emit(p.h + 12, p.m, p.s)} className="ms-1 h-9 rounded-lg border border-border bg-surface-card px-2.5 text-sm font-medium text-text-primary shadow-raised hover:border-border-hover focus-visible:shadow-focus focus-visible:outline-none">
           {pm ? t.pm : t.am}
         </button>
       )}

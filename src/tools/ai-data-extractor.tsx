@@ -92,7 +92,7 @@ export default function AiDataExtractor({ t, c }: ToolProps) {
     const props = Object.fromEntries(valid.map((f) => [f.name.trim(), propOf(f)]));
     return { type: "object", properties: { records: { type: "array", items: { type: "object", properties: props } } }, required: ["records"] };
   }, [valid]);
-  const needsGemini = !!file && ai.engine === "device";
+  const needsGemini = !!file && ai.engine !== "gemini";
 
   async function go() {
     if ((!text.trim() && !file) || !valid.length || needsGemini) return;
@@ -126,7 +126,7 @@ export default function AiDataExtractor({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4" ref={ref}>
-      <AiEngine ai={ai} t={t} />
+      <AiEngine ai={ai} t={t} c={c} />
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="min-w-0 space-y-3">
           {file ? (

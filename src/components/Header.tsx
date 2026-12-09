@@ -23,7 +23,7 @@ export default function Header({ locale, ui }: { locale: Locale; ui: Messages["u
           <PaletteTrigger locale={locale} ui={paletteUi(ui)} />
           <LanguageSwitcher locale={locale} label={ui.language} />
           <ThemePicker
-            ui={{ label: ui.lookTheme, mode: ui.setTheme, modes: { system: ui.themeSystem, light: ui.themeLight, dark: ui.themeDark }, style: ui.setStyle, font: ui.setFont, colour: ui.setPalette, monoNote: ui.styleMonoNote, palettes: ui.palettes, styles: ui.styles, fonts: ui.fonts }}
+            ui={{ label: ui.lookTheme, mode: ui.setTheme, modes: { system: ui.themeSystem, light: ui.themeLight, dark: ui.themeDark }, style: ui.setStyle, font: ui.setFont, colour: ui.setPalette, monoNote: ui.styleMonoNote, sound: ui.setSound, palettes: ui.palettes, styles: ui.styles, fonts: ui.fonts }}
           />
           <Link
             href={`/${locale}/settings/`}

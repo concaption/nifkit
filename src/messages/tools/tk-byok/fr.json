@@ -88,7 +88,10 @@
       "localLm2": "Dans les paramètres du serveur, activez Enable CORS.",
       "localLm3": "Chargez un modèle, puis choisissez-le dans la liste Modèle.",
       "localBrowsers": "Utilisez Chrome, Edge ou Firefox. Chrome peut demander l'autorisation d'accéder aux appareils de votre réseau local : acceptez. Safari empêche les pages en https d'appeler http://localhost.",
-      "localCustom": "Saisissez l'URL de base du serveur se terminant par /v1 (https, ou http sur localhost). Le serveur doit autoriser les requêtes depuis https://nifkit.com (CORS). Une clé API est facultative."
+      "localCustom": "Saisissez l'URL de base du serveur se terminant par /v1 (https, ou http sur localhost). Le serveur doit autoriser les requêtes depuis https://nifkit.com (CORS). Une clé API est facultative.",
+      "emptyOpen": "Posez n'importe quelle question. Le modèle ouvert s'exécute dans ce navigateur : vos messages ne quittent jamais votre appareil.",
+      "emptyOpenNoModel": "Téléchargez d'abord le modèle ci-dessus pour commencer. Il s'exécute dans ce navigateur : vos messages ne quittent jamais votre appareil.",
+      "messagePhNoModel": "Téléchargez d'abord le modèle ci-dessus"
     }
   },
   "ai-web-search": {

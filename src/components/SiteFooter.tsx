@@ -122,6 +122,11 @@ export default function SiteFooter({ locale, m }: { locale: Locale; m: Messages 
                   </a>
                 </li>
               ))}
+              <li>
+                <a href={SITE.chromeExtension} target="_blank" rel="noopener noreferrer" className={`inline-block ${link}`}>
+                  {ui.chromeExtension}
+                </a>
+              </li>
               {/* Open the feedback dialog on the right type; on a tool page it is filed against that tool. */}
               <li>
                 <Feedback variant="link" kind="bug" label={ui.contactBug} className={`inline-block text-start ${link}`} locale={locale} ui={fb} />

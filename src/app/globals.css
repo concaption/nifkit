@@ -17,8 +17,8 @@
   --fx-brand-primary-strong: 194 65 12;
   --fx-brand-on-primary: 255 255 255;
   --fx-brand-primary-ink: 154 52 18;
-  --fx-surface-page: 255 255 255;
-  --fx-surface-section: 247 247 247;
+  --fx-surface-page: 250 250 249;
+  --fx-surface-section: 245 245 244;
   --fx-surface-card: 255 255 255;
   --fx-surface-elevated: 235 235 235;
   --fx-surface-muted: 235 235 235;
@@ -68,8 +68,18 @@
   --fx-shadow-md: 0 2px 4px -1px rgb(0 0 0 / 0.06), 0 6px 10px -3px rgb(0 0 0 / 0.08);
   --fx-shadow-elevated: 0 0 0 1px rgb(0 0 0 / 0.06), 0 4px 12px -2px rgb(0 0 0 / 0.10), 0 12px 24px -8px rgb(0 0 0 / 0.08);
   --fx-shadow-overlay: 0 0 0 1px rgb(0 0 0 / 0.06), 0 8px 24px -4px rgb(0 0 0 / 0.12), 0 28px 56px -14px rgb(0 0 0 / 0.20);
-  --fx-shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 0 0 1px rgb(var(--fx-brand-primary-strong) / 0.9), 0 1px 2px rgb(var(--fx-brand-primary-strong) / 0.30), 0 3px 8px -2px rgb(var(--fx-brand-primary) / 0.30);
+  --fx-shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -1px 0 rgb(0 0 0 / 0.12), 0 0 0 1px rgb(var(--fx-brand-primary-strong) / 0.9), 0 1px 2px rgb(var(--fx-brand-primary-strong) / 0.30), 0 3px 8px -2px rgb(var(--fx-brand-primary) / 0.30);
   --fx-shadow-focus: 0 0 0 3px rgb(var(--fx-brand-primary) / 0.18);
+  /* Control depth (2026-12-09). Fields sit IN the surface (recessed), buttons and thumbs sit ON it (raised,
+     with a lit top edge), the segmented track is a shallow well. --fx-sheen is a faint top-down light on
+     raised controls. Each style theme retunes these so every control family matches its look. */
+  --fx-shadow-field: inset 0 1px 2px rgb(0 0 0 / 0.045);
+  --fx-shadow-field-hover: inset 0 1px 2px rgb(0 0 0 / 0.06);
+  --fx-shadow-raised: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 1px rgb(0 0 0 / 0.04), 0 1px 3px rgb(0 0 0 / 0.06);
+  --fx-shadow-raised-hover: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 0 0 / 0.06), 0 3px 8px -2px rgb(0 0 0 / 0.10);
+  --fx-shadow-track: inset 0 1px 2px rgb(0 0 0 / 0.06), inset 0 0 0 1px rgb(0 0 0 / 0.035);
+  --fx-shadow-thumb: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.08), 0 2px 6px -2px rgb(0 0 0 / 0.10);
+  --fx-sheen: linear-gradient(180deg, rgb(255 255 255 / 0) 40%, rgb(0 0 0 / 0.025));
   color-scheme: light;
 }
 .dark {
@@ -101,12 +111,19 @@
   --fx-border-hover: 58 54 52;
   --fx-border-strong: 94 89 86;
   --fx-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.30);
-  --fx-shadow-card: 0 0 0 1px rgb(255 255 255 / 0.04), 0 1px 3px rgb(0 0 0 / 0.40);
+  --fx-shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.035), 0 0 0 1px rgb(255 255 255 / 0.04), 0 1px 3px rgb(0 0 0 / 0.40);
   --fx-shadow-md: 0 0 0 1px rgb(255 255 255 / 0.05), 0 6px 12px -3px rgb(0 0 0 / 0.50);
   --fx-shadow-elevated: 0 0 0 1px rgb(255 255 255 / 0.07), 0 6px 16px -2px rgb(0 0 0 / 0.55), 0 14px 28px -8px rgb(0 0 0 / 0.45);
   --fx-shadow-overlay: 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 28px -4px rgb(0 0 0 / 0.60), 0 30px 60px -14px rgb(0 0 0 / 0.70);
-  --fx-shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 0 0 1px rgb(194 65 12 / 0.9), 0 1px 2px rgb(0 0 0 / 0.40), 0 3px 10px -2px rgb(var(--fx-brand-primary) / 0.35);
+  --fx-shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -1px 0 rgb(0 0 0 / 0.18), 0 0 0 1px rgb(194 65 12 / 0.9), 0 1px 2px rgb(0 0 0 / 0.40), 0 3px 10px -2px rgb(var(--fx-brand-primary) / 0.35);
   --fx-shadow-focus: 0 0 0 3px rgb(var(--fx-brand-primary) / 0.30);
+  --fx-shadow-field: inset 0 1px 2px rgb(0 0 0 / 0.35);
+  --fx-shadow-field-hover: inset 0 1px 3px rgb(0 0 0 / 0.42);
+  --fx-shadow-raised: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.45);
+  --fx-shadow-raised-hover: inset 0 1px 0 rgb(255 255 255 / 0.09), 0 2px 6px -1px rgb(0 0 0 / 0.55);
+  --fx-shadow-track: inset 0 1px 3px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(0 0 0 / 0.25);
+  --fx-shadow-thumb: inset 0 1px 0 rgb(255 255 255 / 0.09), 0 0 0 1px rgb(255 255 255 / 0.05), 0 1px 3px rgb(0 0 0 / 0.55);
+  --fx-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0) 70%);
   --fx-star: 251 191 36;
   color-scheme: dark;
 }
@@ -157,6 +174,12 @@
   --shadow-overlay: var(--fx-shadow-overlay);
   --shadow-button: var(--fx-shadow-button);
   --shadow-focus: var(--fx-shadow-focus);
+  --shadow-field: var(--fx-shadow-field);
+  --shadow-field-hover: var(--fx-shadow-field-hover);
+  --shadow-raised: var(--fx-shadow-raised);
+  --shadow-raised-hover: var(--fx-shadow-raised-hover);
+  --shadow-track: var(--fx-shadow-track);
+  --shadow-thumb: var(--fx-shadow-thumb);
   --radius-lg: var(--fx-radius-lg);
   --radius-xl: var(--fx-radius-xl);
   --radius-2xl: var(--fx-radius-2xl);
@@ -194,7 +217,7 @@ body {
 /* Plain-element styles matching FoxReach's Input/Textarea/Card, for places
    where a native element is simpler than a component. */
 @utility field {
-  @apply w-full rounded-xl border border-border bg-surface-card px-4 py-2.5 text-sm text-text-primary shadow-xs transition-[border-color,box-shadow] duration-150 placeholder:text-text-muted hover:border-border-hover focus:border-brand-primary focus:shadow-focus focus:outline-none disabled:cursor-not-allowed disabled:opacity-50;
+  @apply w-full rounded-xl border border-border bg-surface-card px-4 py-2.5 text-sm text-text-primary shadow-field transition-[border-color,box-shadow] duration-150 placeholder:text-text-muted hover:border-border-hover hover:shadow-field-hover focus:border-brand-primary focus:shadow-focus focus:outline-none disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility code-field {
   @apply field min-h-44 max-h-[70vh] resize-y font-mono text-[13px] leading-5;
@@ -210,7 +233,7 @@ body {
 /* Same 42 px as Input / Select / NumberField (44 on touch), so it lines up in a field row. The swatch
    radius follows the style theme: the control's corner minus its 4 px inset. */
 @utility color-input {
-  @apply h-[42px] cursor-pointer rounded-xl border border-border bg-surface-card p-1 shadow-xs hover:border-border-hover;
+  @apply h-[42px] cursor-pointer rounded-xl border border-border bg-surface-card p-1 shadow-raised hover:border-border-hover;
   @media (pointer: coarse) { height: 2.75rem; }
   &::-webkit-color-swatch-wrapper { padding: 0; }
   &::-webkit-color-swatch { border: 0; border-radius: max(0px, calc(var(--fx-radius-xl) - 4px)); }
@@ -289,6 +312,16 @@ body {
 .dark[data-palette="teal"] { --fx-brand-primary: 45 212 191; --fx-brand-primary-hover: 94 234 212; --fx-brand-primary-light: 4 47 46; --fx-brand-primary-strong: 94 234 212; --fx-brand-primary-ink: 94 234 212; --fx-brand-on-primary: 26 23 22; }
 [data-palette="graphite"] { --fx-brand-primary: 23 23 23; --fx-brand-primary-hover: 64 64 64; --fx-brand-primary-light: 229 229 229; --fx-brand-primary-strong: 0 0 0; --fx-brand-primary-ink: 23 23 23; --fx-brand-on-primary: 255 255 255; }
 .dark[data-palette="graphite"] { --fx-brand-primary: 245 245 245; --fx-brand-primary-hover: 212 212 212; --fx-brand-primary-light: 38 38 38; --fx-brand-primary-strong: 229 229 229; --fx-brand-primary-ink: 229 229 229; --fx-brand-on-primary: 10 10 10; }
+
+/* Control depth for hand-built controls (2026-12-09). Tools draw many small bordered buttons and fields
+   with `shadow-xs`; on interactive elements that class means "raised control" or "field", so they pick up
+   the style theme's depth without editing every tool. Lives in the utilities layer at (0,1,1), so state
+   variants (hover:, focus:, focus-visible:, active:, all (0,2,0)) still win, and plain divs keep shadow-xs. */
+@layer utilities {
+  :is(button, a, label, summary).shadow-xs { box-shadow: var(--fx-shadow-raised); }
+  :is(button, a, label, summary).shadow-xs.bg-surface-card { background-image: var(--fx-sheen); }
+  :is(input, textarea, select).shadow-xs { box-shadow: var(--fx-shadow-field); }
+}
 
 /* Grid children may shrink below their content width, so one wide control
    (a long number, a segmented switch) cannot push a 390 px page sideways.
@@ -534,6 +567,108 @@ body:has([data-workspace]) .zen-main {
 }
 :root[data-style="sharp"] .tool-tile { background-image: none; background-color: var(--c1); box-shadow: inset 0 0 0 1.5px rgb(0 0 0 / 0.55); }
 :root[data-style="sharp"] .tool-card:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 rgb(var(--fx-brand-black) / 0.9); }
+
+/* Studio: a neutral graphite workspace. Cool greys with no warm cast, hairline borders, layered
+   elevation (a 1px top highlight on dark surfaces), tight display headings and icon chips that keep
+   the tool colour on a dark tile instead of a full gradient. */
+:root[data-style="studio"] {
+  --fx-surface-page: 241 241 241; --fx-surface-section: 234 234 234; --fx-surface-card: 255 255 255;
+  --fx-surface-elevated: 226 226 226; --fx-surface-muted: 230 230 230;
+  --fx-text-primary: 20 20 20; --fx-text-secondary: 78 78 78; --fx-text-tertiary: 96 96 96; --fx-text-muted: 104 104 104;
+  --fx-border-alpha: 0.11;
+  --fx-radius-sm: 0.3125rem; --fx-radius-md: 0.4375rem; --fx-radius-lg: 0.5rem; --fx-radius-xl: 0.75rem; --fx-radius-2xl: 0.875rem; --fx-radius-3xl: 1.125rem;
+  --fx-shadow-xs: 0 1px 1px rgb(0 0 0 / 0.04);
+  --fx-shadow-card: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 1px 2px rgb(0 0 0 / 0.05);
+  --fx-shadow-md: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 2px 4px rgb(0 0 0 / 0.05), 0 8px 16px -8px rgb(0 0 0 / 0.10);
+  --fx-shadow-elevated: 0 0 0 1px rgb(0 0 0 / 0.07), 0 8px 20px -6px rgb(0 0 0 / 0.14);
+  --fx-shadow-overlay: 0 0 0 1px rgb(0 0 0 / 0.08), 0 16px 40px -12px rgb(0 0 0 / 0.24);
+  --fx-gloss: none;
+}
+:root.dark[data-style="studio"] {
+  --fx-surface-page: 13 13 13; --fx-surface-section: 19 19 19; --fx-surface-card: 22 22 22;
+  --fx-surface-elevated: 41 41 41; --fx-surface-muted: 31 31 31;
+  --fx-text-primary: 245 245 245; --fx-text-secondary: 178 178 178; --fx-text-tertiary: 150 150 150; --fx-text-muted: 138 138 138;
+  --fx-border-hover: 58 58 58; --fx-border-strong: 92 92 92; --fx-border-alpha: 0.09;
+  --fx-shadow-xs: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --fx-shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.5);
+  --fx-shadow-md: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 8px 18px -8px rgb(0 0 0 / 0.7);
+  --fx-shadow-elevated: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 0 0 1px rgb(255 255 255 / 0.06), 0 14px 32px -10px rgb(0 0 0 / 0.8);
+  --fx-shadow-overlay: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px rgb(255 255 255 / 0.07), 0 26px 56px -16px rgb(0 0 0 / 0.85);
+}
+:root[data-style="studio"] h1, :root[data-style="studio"] h2 { letter-spacing: -0.035em; }
+:root[data-style="studio"] .tool-tile {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 70%);
+  background-color: rgb(236 236 236); color: color-mix(in oklab, var(--c1) 80%, black);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 1px rgb(0 0 0 / 0.04);
+}
+:root.dark[data-style="studio"] .tool-tile {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.10), rgb(255 255 255 / 0) 60%);
+  background-color: rgb(30 30 30); color: color-mix(in oklab, var(--c1) 55%, white);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.10), inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+:root[data-style="studio"] .tool-card:hover { box-shadow: var(--fx-shadow-md); border-color: rgb(var(--fx-border-strong) / 0.6); }
+:root[data-style="studio"] .home-hero-bg { background: radial-gradient(55% 60% at 50% 0%, rgb(var(--fx-brand-primary) / 0.07), transparent 70%); }
+
+/* Control depth per style. */
+:root[data-style="paper"] {
+  --fx-shadow-field: inset 0 1px 0 rgb(80 60 30 / 0.06); --fx-shadow-field-hover: inset 0 1px 0 rgb(80 60 30 / 0.09);
+  --fx-shadow-raised: 0 1px 0 rgb(80 60 30 / 0.12); --fx-shadow-raised-hover: 0 1px 0 rgb(80 60 30 / 0.16), 0 3px 6px -3px rgb(80 60 30 / 0.20);
+  --fx-shadow-track: inset 0 0 0 1px rgb(80 60 30 / 0.07);
+  --fx-shadow-thumb: 0 0 0 1px rgb(80 60 30 / 0.14), 0 1px 0 rgb(80 60 30 / 0.12);
+  --fx-sheen: none;
+}
+:root.dark[data-style="paper"] {
+  --fx-shadow-field: inset 0 1px 0 rgb(0 0 0 / 0.35); --fx-shadow-field-hover: inset 0 1px 0 rgb(0 0 0 / 0.45);
+  --fx-shadow-raised: 0 1px 0 rgb(0 0 0 / 0.45); --fx-shadow-raised-hover: 0 1px 0 rgb(0 0 0 / 0.5), 0 4px 8px -4px rgb(0 0 0 / 0.6);
+  --fx-shadow-track: inset 0 0 0 1px rgb(0 0 0 / 0.3);
+  --fx-shadow-thumb: 0 0 0 1px rgb(255 240 220 / 0.08), 0 1px 0 rgb(0 0 0 / 0.45);
+}
+:root[data-style="mono"] {
+  --fx-shadow-field: none; --fx-shadow-field-hover: none;
+  --fx-shadow-raised: 0 1px 0 rgb(var(--fx-brand-black) / 0.14); --fx-shadow-raised-hover: 0 1px 0 rgb(var(--fx-brand-black) / 0.3);
+  --fx-shadow-track: inset 0 0 0 1px rgb(var(--fx-brand-black) / 0.08);
+  --fx-shadow-thumb: 0 0 0 1px rgb(var(--fx-brand-black) / 0.35);
+  --fx-sheen: none;
+}
+:root[data-style="soft"] {
+  --fx-shadow-field: inset 0 1px 3px rgb(30 30 60 / 0.05); --fx-shadow-field-hover: inset 0 1px 3px rgb(30 30 60 / 0.07), 0 0 0 3px rgb(var(--fx-brand-primary) / 0.06);
+  --fx-shadow-raised: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 1px 2px rgb(30 30 60 / 0.05), 0 4px 10px -4px rgb(30 30 60 / 0.10);
+  --fx-shadow-raised-hover: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 2px 4px rgb(30 30 60 / 0.06), 0 8px 18px -6px rgb(var(--fx-brand-primary) / 0.20);
+  --fx-shadow-track: inset 0 1px 3px rgb(30 30 60 / 0.07);
+  --fx-shadow-thumb: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 2px 8px -2px rgb(var(--fx-brand-primary) / 0.25), 0 0 0 1px rgb(30 30 60 / 0.04);
+  --fx-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0) 60%);
+}
+:root.dark[data-style="soft"] {
+  --fx-shadow-field: inset 0 1px 3px rgb(0 0 0 / 0.4); --fx-shadow-field-hover: inset 0 1px 3px rgb(0 0 0 / 0.45), 0 0 0 3px rgb(var(--fx-brand-primary) / 0.10);
+  --fx-shadow-raised: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 4px 12px -4px rgb(0 0 0 / 0.6);
+  --fx-shadow-raised-hover: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 8px 20px -6px rgb(var(--fx-brand-primary) / 0.25);
+  --fx-shadow-track: inset 0 1px 3px rgb(0 0 0 / 0.5);
+  --fx-shadow-thumb: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 2px 10px -2px rgb(var(--fx-brand-primary) / 0.35);
+  --fx-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0) 60%);
+}
+:root[data-style="sharp"] {
+  --fx-shadow-field: inset 2px 2px 0 rgb(var(--fx-brand-black) / 0.06); --fx-shadow-field-hover: inset 2px 2px 0 rgb(var(--fx-brand-black) / 0.1);
+  --fx-shadow-raised: 2px 2px 0 rgb(var(--fx-brand-black) / 0.9); --fx-shadow-raised-hover: 3px 3px 0 rgb(var(--fx-brand-black) / 0.9);
+  --fx-shadow-track: inset 0 0 0 1.5px rgb(var(--fx-brand-black) / 0.85);
+  --fx-shadow-thumb: 0 0 0 1.5px rgb(var(--fx-brand-black)), 2px 2px 0 rgb(var(--fx-brand-black));
+  --fx-sheen: none;
+}
+:root[data-style="studio"] {
+  --fx-shadow-field: inset 0 1px 2px rgb(0 0 0 / 0.05); --fx-shadow-field-hover: inset 0 1px 2px rgb(0 0 0 / 0.07);
+  --fx-shadow-raised: inset 0 1px 0 rgb(255 255 255 / 1), 0 0 0 0.5px rgb(0 0 0 / 0.04), 0 1px 2px rgb(0 0 0 / 0.07);
+  --fx-shadow-raised-hover: inset 0 1px 0 rgb(255 255 255 / 1), 0 1px 2px rgb(0 0 0 / 0.08), 0 4px 10px -3px rgb(0 0 0 / 0.12);
+  --fx-shadow-track: inset 0 1px 2px rgb(0 0 0 / 0.07), inset 0 0 0 1px rgb(0 0 0 / 0.05);
+  --fx-shadow-thumb: inset 0 1px 0 rgb(255 255 255 / 1), 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.10);
+  --fx-sheen: linear-gradient(180deg, rgb(255 255 255 / 0) 30%, rgb(0 0 0 / 0.03));
+}
+:root.dark[data-style="studio"] {
+  --fx-shadow-field: inset 0 1px 2px rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(0 0 0 / 0.2); --fx-shadow-field-hover: inset 0 1px 3px rgb(0 0 0 / 0.7);
+  --fx-shadow-raised: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 1px 2px rgb(0 0 0 / 0.6);
+  --fx-shadow-raised-hover: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 3px 8px -2px rgb(0 0 0 / 0.7);
+  --fx-shadow-track: inset 0 1px 3px rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.03);
+  --fx-shadow-thumb: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 0 0 1px rgb(255 255 255 / 0.06), 0 2px 4px rgb(0 0 0 / 0.6);
+  --fx-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0) 70%);
+}
 
 /* Font override, on top of any style. */
 :root[data-font="sans"] { --fx-font-sans: var(--fx-stack-sans); }

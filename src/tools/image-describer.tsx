@@ -57,7 +57,7 @@ export default function ImageDescriber({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4" ref={ref}>
-      <AiEngine ai={ai} t={t} />
+      <AiEngine ai={ai} t={t} c={c} />
       {!file ? (
         <FileDrop
           accept="image/png,image/jpeg,image/webp,image/gif,image/heic,image/heif,image/avif"

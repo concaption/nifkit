@@ -88,7 +88,10 @@
       "localLm2": "W ustawieniach serwera włącz Enable CORS.",
       "localLm3": "Załaduj model, a potem wybierz go na liście Model.",
       "localBrowsers": "Użyj Chrome, Edge lub Firefox. Chrome może poprosić o zgodę na dostęp do urządzeń w Twojej sieci lokalnej: zezwól. Safari blokuje wywoływanie http://localhost ze stron https.",
-      "localCustom": "Podaj bazowy adres URL serwera kończący się na /v1 (https lub http na localhost). Serwer musi zezwalać na żądania z https://nifkit.com (CORS). Klucz API jest opcjonalny."
+      "localCustom": "Podaj bazowy adres URL serwera kończący się na /v1 (https lub http na localhost). Serwer musi zezwalać na żądania z https://nifkit.com (CORS). Klucz API jest opcjonalny.",
+      "emptyOpen": "Zapytaj o cokolwiek. Otwarty model działa w tej przeglądarce, więc Twoje wiadomości nigdy nie opuszczają Twojego urządzenia.",
+      "emptyOpenNoModel": "Aby zacząć, pobierz model powyżej. Działa w tej przeglądarce, więc Twoje wiadomości nigdy nie opuszczają Twojego urządzenia.",
+      "messagePhNoModel": "Najpierw pobierz model powyżej"
     }
   },
   "ai-web-search": {

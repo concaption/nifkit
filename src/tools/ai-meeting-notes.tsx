@@ -80,7 +80,7 @@ export default function AiMeetingNotes({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4" ref={ref}>
-      <AiEngine ai={ai} t={t} />
+      <AiEngine ai={ai} t={t} c={c} />
       <TextInput value={text} set={setText} c={c} label={t.input} openLabel={t.open} placeholder={t.inputPh} accept=".txt,.md,.vtt,.srt,text/*" example={t.sample} exampleLabel={t.example} rows={8} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Segmented

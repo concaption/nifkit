@@ -88,7 +88,10 @@
       "localLm2": "サーバー設定で「Enable CORS」をオンにします。",
       "localLm3": "モデルを読み込み、モデル一覧から選びます。",
       "localBrowsers": "Chrome、Edge、Firefoxを使用してください。Chromeではローカルネットワーク上のデバイスへのアクセス許可を求められることがあります。その場合は許可してください。Safariでは、httpsのページからhttp://localhostを呼び出せません。",
-      "localCustom": "サーバーのベースURLを/v1で終わる形で入力してください(https、またはlocalhostならhttp)。サーバーはhttps://nifkit.comからのリクエストを許可する(CORS)必要があります。APIキーは任意です。"
+      "localCustom": "サーバーのベースURLを/v1で終わる形で入力してください(https、またはlocalhostならhttp)。サーバーはhttps://nifkit.comからのリクエストを許可する(CORS)必要があります。APIキーは任意です。",
+      "emptyOpen": "何でも聞いてください。オープンモデルはこのブラウザ内で動作するため、メッセージがデバイスの外に送信されることはありません。",
+      "emptyOpenNoModel": "まず上のモデルをダウンロードしてください。モデルはこのブラウザ内で動作するため、メッセージがデバイスの外に送信されることはありません。",
+      "messagePhNoModel": "まず上のモデルをダウンロードしてください"
     }
   },
   "ai-web-search": {

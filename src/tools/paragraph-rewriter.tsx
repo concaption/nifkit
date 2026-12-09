@@ -31,7 +31,7 @@ export default function ParagraphRewriter({ t, c }: ToolProps) {
   const opts = useMemo(() => ({ tone, length: len, format: "plain-text", outputLanguage: pageLang() }), [tone, len]);
   const ai = useAiWithFallback("Rewriter", opts, SYSTEM);
   // Optional second engine: Gemini with the user's own key (more capable, any browser; text goes to Google).
-  const g = useGeminiChoice(!!ai.active, ai.checking);
+  const g = useGeminiChoice(!!ai.active, ai.checking, true);
 
   const presets = [t.presetClear, t.presetSimple, t.presetPersuasive, t.presetFriendly, t.presetFlow];
 
@@ -110,7 +110,7 @@ export default function ParagraphRewriter({ t, c }: ToolProps) {
         </div>
       </Controls>
 
-      <GeminiSwitch g={g} t={t}>
+      <GeminiSwitch g={g} t={t} c={c}>
         <FallbackStatus t={t} primary="Rewriter" ai={ai} onDownload={() => (ai.active === "lm" ? ai.lm : ai.p).get().catch(() => {})} />
       </GeminiSwitch>
 

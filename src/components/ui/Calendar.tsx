@@ -249,7 +249,7 @@ function NavButton({ label, onClick, disabled, children }: { label: string; onCl
       title={label}
       onClick={onClick}
       disabled={disabled}
-      className="pointer-events-auto inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface-card text-text-secondary shadow-xs transition-[border-color,background-color,color] hover:border-border-hover hover:text-text-primary active:bg-surface-section disabled:cursor-not-allowed disabled:opacity-40"
+      className="pointer-events-auto inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface-card bg-[image:var(--fx-sheen)] text-text-secondary shadow-raised transition-[border-color,background-color,color] hover:border-border-hover hover:text-text-primary active:bg-surface-section disabled:cursor-not-allowed disabled:opacity-40"
     >
       {children}
     </button>

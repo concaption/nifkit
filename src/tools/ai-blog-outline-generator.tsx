@@ -72,7 +72,7 @@ export default function AiBlogOutlineGenerator({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4" ref={ref}>
-      <AiEngine ai={ai} t={t} />
+      <AiEngine ai={ai} t={t} c={c} />
       <Field label={t.topic} htmlFor="bo-topic">
         <Input id="bo-topic" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder={t.topicPh} dir="auto" />
       </Field>

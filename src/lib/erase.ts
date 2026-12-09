@@ -1,5 +1,5 @@
 "use client";
-// "Erase everything": wipes every kind of storage this origin uses (localStorage, sessionStorage, IndexedDB, Cache Storage).
+// "Erase everything": wipes every kind of storage this origin uses (localStorage, sessionStorage, IndexedDB, Cache Storage, the private file system).
 // Used by the Settings and Privacy pages. The caller reloads the page afterwards.
 // Every database the site or a tool opens. Only used where indexedDB.databases() is missing (older Firefox);
 // keep it in sync when a tool adds a store. "keyval-store" is the OCR library's own language cache.
@@ -33,5 +33,10 @@ export async function eraseAllLocalData() {
   } catch {}
   try {
     for (const k of await caches.keys()) await caches.delete(k);
+  } catch {}
+  try {
+    // The private file system: downloaded AI models (nifkit-models) and anything else a tool saved there.
+    const root = await navigator.storage.getDirectory();
+    for await (const name of (root as unknown as { keys(): AsyncIterable<string> }).keys()) await root.removeEntry(name, { recursive: true }).catch(() => {});
   } catch {}
 }

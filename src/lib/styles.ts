@@ -4,7 +4,7 @@ import { track } from "@/lib/analytics";
 import { setIconStyle } from "@/components/icons/icon-style";
 import { ICON_STYLE_OF, type PaletteId } from "@/lib/palettes";
 
-export const STYLES = ["default", "paper", "mono", "soft", "sharp"] as const;
+export const STYLES = ["default", "studio", "paper", "mono", "soft", "sharp"] as const;
 export type StyleId = (typeof STYLES)[number];
 export const FONTS = ["auto", "sans", "serif", "mono", "rounded"] as const;
 export type FontId = (typeof FONTS)[number];
@@ -15,6 +15,7 @@ export const FONT_KEY = "nifkit:font";
 /** Picker previews: the typeface and corner each style uses. */
 export const STYLE_PREVIEW: Record<StyleId, { font: string; radius: string }> = {
   default: { font: "var(--fx-stack-sans)", radius: "10px" },
+  studio: { font: "var(--fx-stack-sans)", radius: "7px" },
   paper: { font: "var(--fx-stack-serif)", radius: "4px" },
   mono: { font: "var(--fx-stack-mono)", radius: "3px" },
   soft: { font: "var(--fx-stack-rounded)", radius: "16px" },

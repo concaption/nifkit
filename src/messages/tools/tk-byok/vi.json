@@ -88,7 +88,10 @@
       "localLm2": "Trong cài đặt máy chủ, bật Enable CORS.",
       "localLm3": "Tải một mô hình, sau đó chọn nó trong danh sách Mô hình.",
       "localBrowsers": "Hãy dùng Chrome, Edge hoặc Firefox. Chrome có thể hỏi cho phép truy cập các thiết bị trong mạng cục bộ của bạn: hãy cho phép. Safari chặn các trang https gọi đến http://localhost.",
-      "localCustom": "Nhập URL gốc của máy chủ kết thúc bằng /v1 (https, hoặc http trên localhost). Máy chủ phải cho phép yêu cầu từ https://nifkit.com (CORS). Khóa API là tùy chọn."
+      "localCustom": "Nhập URL gốc của máy chủ kết thúc bằng /v1 (https, hoặc http trên localhost). Máy chủ phải cho phép yêu cầu từ https://nifkit.com (CORS). Khóa API là tùy chọn.",
+      "emptyOpen": "Hỏi bất cứ điều gì. Mô hình mở chạy ngay trong trình duyệt này, nên tin nhắn của bạn không bao giờ rời khỏi thiết bị.",
+      "emptyOpenNoModel": "Hãy tải mô hình ở trên để bắt đầu. Mô hình chạy ngay trong trình duyệt này, nên tin nhắn của bạn không bao giờ rời khỏi thiết bị.",
+      "messagePhNoModel": "Hãy tải mô hình ở trên trước"
     }
   },
   "ai-web-search": {

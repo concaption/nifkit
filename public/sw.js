@@ -30,7 +30,9 @@ self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => ![STATIC, PAGES, META].includes(k)).map((k) => caches.delete(k))))
+      // Only this worker's own old versions: other caches (e.g. "transformers-cache" with downloaded AI models)
+      // belong to the pages and must survive a service worker update.
+      .then((keys) => Promise.all(keys.filter((k) => /^(?:static|pages)-v\d+$/.test(k) && ![STATIC, PAGES].includes(k)).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
       .then(async () => {
         // A version bump emptied the caches: put offline mode's files back.

@@ -17,7 +17,7 @@ export function RadioDot({ checked, className }: { checked: boolean; className?:
         'group-focus-visible:border-brand-primary group-focus-visible:shadow-focus',
         checked
           ? 'bg-brand-primary border-brand-primary-strong shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_1px_2px_rgb(var(--fx-brand-primary-strong)/0.3)]'
-          : 'bg-surface-card border-border-hover shadow-xs group-hover:border-border-strong',
+          : 'bg-surface-card border-border-hover shadow-field group-hover:border-border-strong',
         className
       )}
     >

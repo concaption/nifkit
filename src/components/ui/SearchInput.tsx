@@ -92,11 +92,11 @@ export function SearchInput({
  className={cn(
  'w-full [&::-webkit-search-cancel-button]:appearance-none',
  // sm: 32 px compact control; md: 42 px field, same height and radius as Input.
- sm ? 'h-8 rounded-lg ps-8 pe-8 text-[13px] touch:text-base' : 'rounded-xl ps-9 pe-9 py-2.5 text-sm shadow-xs touch:text-base touch:min-h-11',
+ sm ? 'h-8 rounded-lg ps-8 pe-8 text-[13px] touch:text-base' : 'rounded-xl ps-9 pe-9 py-2.5 text-sm shadow-field touch:text-base touch:min-h-11',
  end != null && (internalValue ? (sm ? 'pe-16' : 'pe-20') : (sm ? 'pe-10' : 'pe-12')),
  'bg-surface-card border border-border',
  'text-text-primary placeholder:text-text-muted',
- 'focus:outline-none focus:border-brand-primary focus:shadow-focus transition-[border-color,box-shadow] duration-150 hover:border-border-hover',
+ 'focus:outline-none focus:border-brand-primary focus:shadow-focus transition-[border-color,box-shadow] duration-150 hover:border-border-hover hover:shadow-field-hover',
  'transition-colors'
  )}
  />

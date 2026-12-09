@@ -64,7 +64,7 @@ export function Checkbox({
  'peer-focus-visible:border-brand-primary peer-focus-visible:shadow-focus',
  checked || indeterminate
  ? 'bg-brand-primary border-brand-primary-strong text-brand-on-primary shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_1px_2px_rgb(var(--fx-brand-primary-strong)/0.3)] motion-safe:animate-check-pop'
- : 'bg-surface-card border-border-hover shadow-xs hover:border-border-strong',
+ : 'bg-surface-card border-border-hover shadow-field hover:border-border-strong',
  disabled && 'hover:border-border-hover'
  )}
  >

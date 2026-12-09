@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Check, Trash2 } from "@/components/icons";
 import { Segmented } from "@/components/ui/Segmented";
 import { Switch } from "@/components/ui/Switch";
+import { setSoundOn, useSoundOn } from "@/lib/ui-sound";
 import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
 import { applyPalette, FontChips, StyleGrid } from "@/components/ThemePicker";
@@ -265,6 +266,7 @@ export default function SettingsPanel({ ui, clearLabel, locale, paletteNames }: 
     document.documentElement.classList.toggle("dark", dark);
   };
 
+  const sound = useSoundOn();
   const onOff = (v: boolean) => <span className="text-[13px] text-text-secondary">{v ? ui.on : ui.off}</span>;
   const copies = files.filter((f) => f.stored);
 
@@ -326,6 +328,10 @@ export default function SettingsPanel({ ui, clearLabel, locale, paletteNames }: 
               );
             })}
           </div>
+        </Row>
+        <Row id="s-sound" title={ui.setSound} desc={ui.setSoundDesc}>
+          {onOff(sound)}
+          <Switch checked={sound} onChange={setSoundOn} aria-label={ui.setSound} />
         </Row>
         <Row id="s-lang" title={ui.language} desc={ui.setLanguageDesc}>
           {/* Same width as the Start page selects in this card (StartSettings), so the column lines up. */}

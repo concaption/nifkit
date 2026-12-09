@@ -28,7 +28,7 @@ const SIZES = {
 
 const VARIANTS = {
   ghost: 'text-text-tertiary hover:bg-surface-section hover:text-text-primary active:bg-surface-elevated',
-  secondary: 'border border-border bg-surface-card text-text-secondary shadow-xs hover:border-border-hover hover:text-text-primary active:bg-surface-section',
+  secondary: 'border border-border bg-surface-card bg-[image:var(--fx-sheen)] text-text-secondary shadow-raised hover:border-border-hover hover:shadow-raised-hover hover:text-text-primary active:bg-surface-section',
   danger: 'text-text-tertiary hover:bg-semantic-error/10 hover:text-semantic-error active:bg-semantic-error/15',
 }
 
@@ -49,7 +49,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       aria-pressed={active}
       title={title ?? label}
       className={cn(
-        'inline-grid flex-shrink-0 place-items-center rounded-xl transition-[background-color,color,border-color,transform] duration-150',
+        'inline-grid flex-shrink-0 place-items-center rounded-xl transition-[background-color,color,border-color,box-shadow,transform] duration-150',
         'focus-visible:outline-none focus-visible:shadow-focus active:scale-[0.96] disabled:pointer-events-none disabled:opacity-50',
         SIZES[size],
         VARIANTS[variant],

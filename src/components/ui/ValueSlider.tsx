@@ -219,7 +219,7 @@ export function ValueSlider({
       onLostPointerCapture={endDrag}
       onKeyDown={onKeyDown}
       className={cn(
-        'group/vs relative flex w-full min-w-0 select-none items-center overflow-hidden rounded-xl border border-border bg-surface-card shadow-xs outline-none transition-colors',
+        'group/vs relative flex w-full min-w-0 select-none items-center overflow-hidden rounded-xl border border-border bg-surface-card shadow-field outline-none transition-colors',
         'touch-pan-y focus-visible:border-brand-primary focus-visible:shadow-focus',
         disabled ? 'cursor-not-allowed opacity-50' : dragging ? 'cursor-grabbing' : 'cursor-ew-resize hover:border-border-hover',
         h,

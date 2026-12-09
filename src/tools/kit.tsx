@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { accepts, getCopy, recordFiles, restorableFiles, useRecentFiles } from "@/lib/recent-files";
 import { saveBlob } from "@/lib/save-file";
 import { getPrefs } from "@/lib/prefs";
+import { play } from "@/lib/ui-sound";
 import { repairJson } from "./kit-json";
 
 // Shared parts added by the UI consistency pass (2026-12-06). Split out to keep this file readable; import them
@@ -100,6 +101,7 @@ export function download(data: Blob | string, filename: string, type = "text/pla
   saveBlob(blob, filename, tool)
     .then((saved) => {
       // Only the tool and the file extension: never the name or contents.
+      if (saved) play("done");
       if (saved) track("Result Downloaded", { tool, format: /\.([a-z0-9]{1,8})$/i.exec(filename)?.[1]?.toLowerCase() });
     })
     .catch(() => {});
@@ -111,6 +113,7 @@ export function baseName(name: string) {
 
 export async function copyText(text: string) {
   track("Result Copied", { tool: currentTool() });
+  play("copy");
   try {
     await navigator.clipboard.writeText(text);
   } catch {
@@ -231,6 +234,7 @@ export function FileDrop({
       if (!list?.length) return;
       const files = Array.from(list);
       const chosen = multiple ? files : files.slice(0, 1);
+      play("drop");
       onFiles(chosen);
       recordFiles(chosen, tool).catch(() => {});
     },

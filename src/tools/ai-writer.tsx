@@ -50,7 +50,7 @@ export default function AiWriter({ t, c }: ToolProps) {
   const opts = useMemo(() => ({ tone, length: len, format, sharedContext: KIND_CONTEXT[kind] || undefined, outputLanguage: pageLang() }), [tone, len, format, kind]);
   const ai = useAiWithFallback("Writer", opts, SYSTEM);
   // Optional second engine: Gemini with the user's own key (more capable, any browser; text goes to Google).
-  const g = useGeminiChoice(!!ai.active, ai.checking);
+  const g = useGeminiChoice(!!ai.active, ai.checking, true);
 
   async function run() {
     setErr(null);
@@ -146,7 +146,7 @@ export default function AiWriter({ t, c }: ToolProps) {
         />
       </Controls>
 
-      <GeminiSwitch g={g} t={t}>
+      <GeminiSwitch g={g} t={t} c={c}>
         <FallbackStatus t={t} primary="Writer" ai={ai} onDownload={() => (ai.active === "lm" ? ai.lm : ai.p).get().catch(() => {})} />
       </GeminiSwitch>
 

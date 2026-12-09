@@ -54,7 +54,8 @@ export function badgeClass({ variant = 'default', size = 'sm', bordered = false 
  'inline-flex items-center gap-1 rounded-md font-medium',
  SIZES[size],
  VARIANTS[variant],
- bordered && cn('border', BORDERS[variant]),
+ // A hairline in the text's own hue gives flat chips a crisp edge (no box change, so heights stay).
+ bordered ? cn('border', BORDERS[variant]) : 'shadow-[inset_0_0_0_1px_color-mix(in_oklab,currentColor_14%,transparent)]',
  )
 }
 

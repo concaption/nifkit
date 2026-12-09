@@ -1,5 +1,5 @@
 "use client";
-import { useDeferredValue, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
@@ -12,9 +12,11 @@ import { ARTICLE } from "./_ai-writing/samples";
 import { words } from "./_ai-writing/text";
 import { extractiveSummary, type SumLength, type SumType } from "./_ai-writing/textrank";
 import { TextInput } from "./_ai-writing/TextInput";
-import { aiErrorText, KeyPanel, useGeminiChoice } from "./_tk-ai/engine";
+import { aiErrorText, KeyPanel, runOpen, useGeminiChoice } from "./_tk-ai/engine";
+import { initOpenModel, useOpenModel } from "./_open-model/client";
+import { OpenModelPanel } from "./_open-model/OpenModelPanel";
 
-type Engine = "auto" | "ai" | "offline" | "gemini";
+type Engine = "auto" | "ai" | "offline" | "gemini" | "open";
 const KIND_ASK: Record<SumType, string> = { "key-points": "the key points as a short bulleted list (use - bullets)", tldr: "a TL;DR", teaser: "a teaser that makes people want to read the full text", headline: "a single headline" };
 const LEN_ASK: Record<SumLength, string> = { short: "short", medium: "medium length", long: "fairly detailed" };
 
@@ -35,7 +37,11 @@ export default function TextSummarizer({ t, c }: ToolProps) {
   const aiOk = isReady(ai.state);
   // Gemini with the user's own key is a third, opt-in engine (any browser, long text; the text goes to Google).
   const g = useGeminiChoice(false);
-  const eff: "ai" | "offline" | "gemini" = engine === "gemini" ? "gemini" : engine === "auto" ? (aiOk ? "ai" : "offline") : engine === "ai" && aiOk ? "ai" : "offline";
+  // The free open model is a fourth engine: any browser, downloaded once (see _open-model).
+  const om = useOpenModel();
+  useEffect(initOpenModel, []);
+  const omSaved = om.saved.includes(om.model) || om.phase === "ready";
+  const eff: "ai" | "offline" | "gemini" | "open" = engine === "gemini" ? "gemini" : engine === "open" ? "open" : engine === "auto" ? (aiOk ? "ai" : omSaved ? "open" : "offline") : engine === "ai" && aiOk ? "ai" : "offline";
 
   async function run() {
     setErr(null);
@@ -46,6 +52,31 @@ export default function TextSummarizer({ t, c }: ToolProps) {
     setBusy(true);
     setOut("");
     try {
+      if (eff === "open") {
+        const ctx = context.trim();
+        const ask = (body: string, final: boolean, onText?: (s: string) => void) =>
+          runOpen({
+            system: "You summarize text accurately, in the same language as the text. Reply with only the summary.",
+            prompt: `Write ${final ? KIND_ASK[type] : "a concise summary"}, ${final ? LEN_ASK[length] : "keeping every key fact"}, of the text below.${ctx ? ` Context: ${ctx}.` : ""}\n\n${body}`,
+            temperature: 0.3,
+            signal: ac.signal,
+            onText,
+          });
+        // Small models read about 8k tokens: long text is summarised in pieces, then the pieces together.
+        const pieces = text.length > 12_000 ? chunkText(text, 10_000) : [text];
+        if (pieces.length === 1) {
+          await ask(text, true, setOut);
+          return;
+        }
+        const parts: string[] = [];
+        for (let i = 0; i < pieces.length; i++) {
+          setJob(i / (pieces.length + 1));
+          parts.push(await ask(pieces[i], false));
+        }
+        setJob(pieces.length / (pieces.length + 1));
+        await ask(parts.join("\n\n"), true, setOut);
+        return;
+      }
       if (eff === "gemini") {
         const ctx = context.trim();
         await g.run({
@@ -77,7 +108,7 @@ export default function TextSummarizer({ t, c }: ToolProps) {
     } catch (e) {
       const k = classifyError(e);
       if (k.kind === "aborted" || ac.signal.aborted) return;
-      if (eff === "gemini") return setErr(aiErrorText(e, t));
+      if (eff === "gemini" || eff === "open") return setErr(aiErrorText(e, t));
       setErr(k.kind === "activation" ? t.aiNeedsClick : k.kind === "quota" ? t.aiTooLong : fmt(t.aiFailed, { msg: k.message }));
     } finally {
       setBusy(false);
@@ -126,6 +157,7 @@ export default function TextSummarizer({ t, c }: ToolProps) {
           onChange={(v) => setEngine(v)}
           options={[
             { value: "ai", label: t.engineAi },
+            { value: "open", label: c.omEngine },
             { value: "gemini", label: t.engGemini },
             { value: "offline", label: t.engineOffline },
           ]}
@@ -138,14 +170,15 @@ export default function TextSummarizer({ t, c }: ToolProps) {
       </Controls>
 
       {eff === "gemini" && <KeyPanel t={t} />}
-      {eff !== "gemini" && (engine !== "offline" || eff === "ai") && <AiStatus t={t} apis={["Summarizer"]} state={ai.state} progress={ai.progress} onDownload={() => ai.get().catch(() => {})} fallback />}
+      {eff === "open" && <OpenModelPanel c={c} />}
+      {eff !== "gemini" && eff !== "open" && (engine !== "offline" || eff === "ai") && <AiStatus t={t} apis={["Summarizer"]} state={ai.state} progress={ai.progress} onDownload={() => ai.get().catch(() => {})} fallback />}
       {eff === "offline" && <p className="text-[13px] text-text-secondary">{t.offlineNote}</p>}
 
       <TextInput value={text} set={setText} c={c} openLabel={t.openFile} placeholder={t.placeholder} example={ARTICLE} exampleLabel={t.example} />
 
       {eff !== "offline" && (
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" variant="primary" className="gap-1.5" isLoading={busy} disabled={!text.trim() || busy || (eff === "gemini" && !g.has)} onClick={run}>
+        <Button type="button" variant="primary" className="gap-1.5" isLoading={busy} disabled={!text.trim() || busy || (eff === "gemini" && !g.has) || (eff === "open" && !omSaved)} onClick={run}>
           <Sparkles size={15} aria-hidden="true" />
           {t.summarize}
         </Button>

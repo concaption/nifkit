@@ -85,8 +85,8 @@ export function NumberField({
       )}
       <div
         className={cn(
-          'flex items-center gap-1 rounded-xl border border-border bg-surface-card ps-4 pe-1.5 shadow-xs transition-[border-color,box-shadow] duration-150',
-          'hover:border-border-hover focus-within:border-brand-primary focus-within:shadow-focus',
+          'flex items-center gap-1 rounded-xl border border-border bg-surface-card ps-4 pe-1.5 shadow-field transition-[border-color,box-shadow] duration-150',
+          'hover:border-border-hover hover:shadow-field-hover focus-within:border-brand-primary focus-within:shadow-focus',
           error && 'border-semantic-error hover:border-semantic-error focus-within:border-semantic-error focus-within:shadow-[0_0_0_3px_rgb(var(--fx-error)/0.18)]',
           disabled && 'pointer-events-none opacity-60',
         )}

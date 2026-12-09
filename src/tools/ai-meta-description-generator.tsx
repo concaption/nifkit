@@ -64,7 +64,7 @@ export default function AiMetaDescriptionGenerator({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4" ref={ref}>
-      <AiEngine ai={ai} t={t} />
+      <AiEngine ai={ai} t={t} c={c} />
       <Field label={t.page} htmlFor="md-page" hint={t.pageHint}>
         <textarea id="md-page" className="field min-h-24 resize-y [field-sizing:content]" dir="auto" rows={4} value={page} onChange={(e) => setPage(e.target.value)} placeholder={t.pagePh} />
       </Field>

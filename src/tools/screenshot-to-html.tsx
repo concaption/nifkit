@@ -56,7 +56,7 @@ export default function ScreenshotToHtml({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4" ref={ref}>
-      <AiEngine ai={ai} t={t} />
+      <AiEngine ai={ai} t={t} c={c} />
       {!file ? (
         <FileDrop accept="image/png,image/jpeg,image/webp" onFiles={(f) => setFile(f[0])} c={c} sample={async () => [await sampleScreenshot()]} sampleLabel={c.trySample} />
       ) : (

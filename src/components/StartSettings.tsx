@@ -2,9 +2,10 @@
 // Settings > Start: which page Nifkit opens to (the root URL) and what the New Tab extension shows.
 // The values are read by the inline script in src/app/(root)/page.tsx.
 import { useEffect, useState, type ReactNode } from "react";
-import { Check, Copy, Download } from "@/components/icons";
+import { Check, Copy, Download, ExternalLink } from "@/components/icons";
+import { SITE } from "@/lib/site";
 import { Select } from "@/components/ui/Select";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClass } from "@/components/ui/Button";
 import { loadIndex } from "@/lib/palette";
 import { TARGETS, setStart, useStart, type StartPrefs, type Target } from "@/lib/start";
 
@@ -71,6 +72,8 @@ export default function StartSettings({ ui, locale, Row }: { ui: Ui; locale: str
           <>
             {ui.startHelpDesc}
             <span className="mt-2 block font-medium text-text-primary">{ui.startExtTitle}</span>
+            <span className="mt-1 block">{ui.startExtStoreDesc}</span>
+            <span className="mt-2 block font-medium text-text-primary">{ui.startExtManualTitle}</span>
             <span className="mt-1 block">1. {ui.startExtStep1}</span>
             <span className="block">
               2. {ui.startExtStep2.split("chrome://extensions")[0]}
@@ -83,6 +86,15 @@ export default function StartSettings({ ui, locale, Row }: { ui: Ui; locale: str
           </>
         }
       >
+        <a
+          href={SITE.chromeExtension}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={buttonClass({ variant: "primary", size: "sm", className: "gap-1.5" })}
+        >
+          <ExternalLink size={14} aria-hidden="true" />
+          {ui.startAddToChrome}
+        </a>
         <a
           href={EXTENSION_ZIP}
           download

@@ -68,14 +68,14 @@ export function Segmented<T extends string>({
       ref={groupRef}
       role="radiogroup"
       aria-label={label}
-      className={cn('relative inline-flex gap-0.5 bg-surface-muted p-[3px]', size === 'field' ? 'rounded-xl' : 'rounded-lg', className)}
+      className={cn('relative inline-flex gap-0.5 bg-surface-muted p-[3px] shadow-track', size === 'field' ? 'rounded-xl' : 'rounded-lg', className)}
     >
       {thumb && (
         <span
           aria-hidden="true"
           className={cn(
             // Physical left + offsetLeft is correct in RTL too (offsetLeft is always from the left edge).
-            'absolute top-[3px] left-0 bg-surface-card shadow-card',
+            'absolute top-[3px] left-0 bg-surface-card shadow-thumb',
             size === 'field' ? 'h-9 touch:h-[38px] rounded-lg' : size === 'md' ? 'h-[26px] touch:h-9 rounded-md' : 'h-6 touch:h-8 rounded-md',
             ready && 'motion-safe:transition-[transform,width] motion-safe:duration-[240ms] motion-safe:ease-out-quint'
           )}
@@ -103,7 +103,7 @@ export function Segmented<T extends string>({
               active ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary',
               // Before the first measurement there is no thumb; paint the
               // selected option itself so the control never renders blank.
-              active && !thumb && 'bg-surface-card shadow-card'
+              active && !thumb && 'bg-surface-card shadow-thumb'
             )}
           >
             {opt.label}

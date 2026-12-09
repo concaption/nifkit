@@ -72,7 +72,7 @@ export function DateRangePicker({
           className={cn(
             "inline-flex w-full items-center gap-2 rounded-xl border bg-surface-card pe-2.5 ps-3 text-start text-sm transition-[border-color,box-shadow]",
             size === "sm" ? "h-8 touch:min-h-10" : "h-[42px] touch:min-h-11",
-            open ? "border-brand-primary shadow-focus" : "border-border shadow-xs hover:border-border-hover",
+            open ? "border-brand-primary shadow-focus" : "border-border bg-[image:var(--fx-sheen)] shadow-raised hover:border-border-hover hover:shadow-raised-hover",
           )}
         >
           <CalendarDays size={16} aria-hidden="true" className="shrink-0 text-text-tertiary" />
@@ -185,7 +185,7 @@ function RangePanel({ value, presets, min, max, maxSpanDays, clearable, twoMonth
               {t.clear}
             </button>
           )}
-          <button type="button" onClick={onCancel} className="h-8 rounded-lg border border-border bg-surface-card px-3 text-sm text-text-primary shadow-xs transition-[border-color,background-color] hover:border-border-hover active:bg-surface-section">
+          <button type="button" onClick={onCancel} className="h-8 rounded-lg border border-border bg-surface-card px-3 text-sm text-text-primary shadow-raised transition-[border-color,background-color] hover:border-border-hover active:bg-surface-section">
             {t.cancel}
           </button>
           <button

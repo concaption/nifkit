@@ -13,6 +13,8 @@ import { useRunner } from "./_tk-ai/ui";
 const GEMINI_FULL = 600_000;
 const GEMINI_BUDGET = 200_000;
 const DEVICE_BUDGET = 3_500;
+/** The open models read about 8k tokens; keep room for the question, history and answer. */
+const OPEN_BUDGET = 12_000;
 
 type Doc = { name: string; size: number; pages: number; words: number; chunks: Chunk[]; full: string };
 
@@ -57,7 +59,7 @@ export default function ChatWithPdf({ t, c }: ToolProps) {
     const history = msgs.slice(-6);
     setMsgs((m) => [...m, { role: "user", text: q }]);
     setPending("");
-    const context = sent === "all" ? doc.full : withPages(topChunks(doc.chunks, q + " " + history.map((h) => h.text).join(" ").slice(0, 300), ai.engine === "gemini" ? GEMINI_BUDGET : DEVICE_BUDGET));
+    const context = sent === "all" ? doc.full : withPages(topChunks(doc.chunks, q + " " + history.map((h) => h.text).join(" ").slice(0, 300), ai.engine === "gemini" ? GEMINI_BUDGET : ai.engine === "open" ? OPEN_BUDGET : DEVICE_BUDGET));
     const r = await run.go((signal) =>
       ai.run({
         system:
@@ -76,7 +78,7 @@ export default function ChatWithPdf({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
-      <AiEngine ai={ai} t={t} />
+      <AiEngine ai={ai} t={t} c={c} />
       {!doc ? (
         <>
           <FileDrop accept="application/pdf,.pdf" onFiles={open} c={c} sample={pdfSample({ pages: 3 })} sampleLabel={c.trySample} />

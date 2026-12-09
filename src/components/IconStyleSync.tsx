@@ -10,6 +10,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { iconStyleServerSnapshot, iconStyleSnapshot, subscribeIconStyle } from "@/components/icons/icon-style";
 import { drawGlyph } from "@/components/icons/draw-glyph";
 import type { IconGlyph } from "@/components/icons";
+import { wireClickSounds } from "@/lib/ui-sound";
 
 const drawn = new WeakMap<SVGSVGElement, IconGlyph>();
 
@@ -53,6 +54,8 @@ function restyleSymbol(sym: SVGSymbolElement, styled: Readonly<Record<string, Ic
 }
 
 export default function IconStyleSync() {
+  // Also the one place-wide client hook: installs the (opt-in) interface click sounds.
+  useEffect(wireClickSounds, []);
   const styled = useSyncExternalStore(subscribeIconStyle, iconStyleSnapshot, iconStyleServerSnapshot);
   const path = usePathname();
   useEffect(() => {

@@ -88,7 +88,10 @@
       "localLm2": "في إعدادات الخادم، فعّل Enable CORS.",
       "localLm3": "حمّل نموذجًا، ثم اخترته من قائمة النماذج.",
       "localBrowsers": "استخدم Chrome أو Edge أو Firefox. قد يطلب Chrome السماح بالوصول إلى الأجهزة على شبكتك المحلية: اسمح بذلك. يمنع Safari الصفحات على https من استدعاء http://localhost.",
-      "localCustom": "أدخل عنوان URL الأساسي للخادم منتهيًا بـ /v1 (‏https، أو http على localhost). يجب أن يسمح الخادم بالطلبات من https://nifkit.com (CORS). مفتاح API اختياري."
+      "localCustom": "أدخل عنوان URL الأساسي للخادم منتهيًا بـ /v1 (‏https، أو http على localhost). يجب أن يسمح الخادم بالطلبات من https://nifkit.com (CORS). مفتاح API اختياري.",
+      "emptyOpen": "اسأل عن أي شيء. يعمل النموذج المفتوح داخل هذا المتصفح، لذا لا تغادر رسائلك جهازك أبدًا.",
+      "emptyOpenNoModel": "نزّل النموذج أعلاه للبدء. يعمل داخل هذا المتصفح، لذا لا تغادر رسائلك جهازك أبدًا.",
+      "messagePhNoModel": "نزّل النموذج أعلاه أولًا"
     }
   },
   "ai-web-search": {

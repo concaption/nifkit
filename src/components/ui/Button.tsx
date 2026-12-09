@@ -19,7 +19,7 @@ const baseStyles = 'relative inline-flex items-center justify-center font-medium
 
 const variants = {
  primary: cn('bg-brand-primary text-brand-on-primary font-semibold shadow-button hover:bg-brand-primary-strong active:shadow-[inset_0_1px_2px_rgb(0_0_0/0.25)]', GLOSS),
- secondary: 'bg-surface-card border-border text-text-primary shadow-xs hover:border-border-hover active:border-border-strong active:bg-surface-section active:shadow-none',
+ secondary: 'bg-surface-card bg-[image:var(--fx-sheen)] border-border text-text-primary shadow-raised hover:border-border-hover hover:shadow-raised-hover active:border-border-strong active:bg-surface-section active:shadow-none',
  accent: cn('bg-brand-primary text-brand-on-primary font-semibold shadow-button hover:bg-brand-primary-strong active:shadow-[inset_0_1px_2px_rgb(0_0_0/0.25)]', GLOSS),
  ghost: 'text-text-secondary hover:bg-surface-section hover:text-text-primary active:bg-surface-elevated',
  // Inline text action ("Test link", "Show all"): no box, brand ink, underline on hover. Sizes only set the text size.

@@ -52,7 +52,7 @@ export default function AiHeadlineGenerator({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4" ref={ref}>
-      <AiEngine ai={ai} t={t} />
+      <AiEngine ai={ai} t={t} c={c} />
       <Field label={t.topic} htmlFor="hl-topic" hint={t.topicHint}>
         <textarea id="hl-topic" className="field min-h-20 resize-y [field-sizing:content]" dir="auto" rows={3} value={topic} onChange={(e) => setTopic(e.target.value)} placeholder={t.topicPh} />
       </Field>

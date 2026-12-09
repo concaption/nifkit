@@ -321,7 +321,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         onFocus={onFocus}
         className={cn(
           'flex items-center justify-between gap-2 text-start bg-surface-card border border-border text-text-primary',
-          'shadow-xs transition-[border-color,box-shadow,background-color] duration-150 hover:border-border-hover focus:outline-none focus:border-brand-primary focus:shadow-focus',
+          'bg-[image:var(--fx-sheen)] shadow-raised transition-[border-color,box-shadow,background-color] duration-150 hover:border-border-hover hover:shadow-raised-hover focus:outline-none focus:border-brand-primary focus:shadow-focus',
           'disabled:opacity-60 disabled:cursor-not-allowed',
           sm ? 'h-8 touch:h-10 w-auto rounded-lg px-2.5 text-sm' : 'w-full rounded-xl px-4 py-2.5 text-sm touch:min-h-11 touch:text-base',
           open && 'border-brand-primary ring-2 ring-brand-primary/10',
