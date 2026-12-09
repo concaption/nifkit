@@ -506,11 +506,9 @@
   },
   "delete-pdf-pages": {
     "name": "PDF-Seiten löschen",
-    "desc": "Nicht benötigte Seiten aus einem PDF entfernen, durch Anklicken der Miniaturen oder Eingeben der Seitenzahlen.",
     "t": {
       "badPdf": "Dieses PDF konnte nicht geöffnet werden. Es ist möglicherweise beschädigt oder keine PDF-Datei.",
       "badRange": "Prüfe die Seitenzahlen. Verwende Angaben wie 1-3, 5, 8-.",
-      "delete": "Seiten löschen und herunterladen",
       "even": "Gerade",
       "failed": "Beim Verarbeiten dieses PDFs ist ein Fehler aufgetreten.",
       "keepOne": "Behalte mindestens eine Seite.",
@@ -527,8 +525,26 @@
       "summary": "{del} Seiten entfernt, {keep} behalten",
       "unlock": "Entsperren",
       "wrongPassword": "Das Passwort ist falsch.",
-      "pickHint": "Klicke auf die Seiten, die du löschen möchtest."
-    }
+      "pickHint": "Klicke auf die Seiten, die du löschen möchtest.",
+      "delete": "Seiten löschen",
+      "keepAction": "Diese Seiten behalten",
+      "mode": "Was soll mit den ausgewählten Seiten passieren?",
+      "modeDelete": "Ausgewählte Seiten löschen",
+      "modeKeep": "Nur ausgewählte Seiten behalten",
+      "pagesToKeep": "Zu behaltende Seiten",
+      "pickHintKeep": "Klicke auf die Seiten, die du behalten möchtest.",
+      "selectBlank": "Leere Seiten auswählen",
+      "scanning": "Seiten werden geprüft {p}",
+      "noBlank": "Keine leeren Seiten gefunden.",
+      "blankFound": "{n} leere Seiten ausgewählt."
+    },
+    "desc": "Entferne die Seiten, die du nicht brauchst, oder behalte nur die ausgewählten. Klicke auf Vorschaubilder, gib Seitenzahlen ein oder finde leere Seiten.",
+    "howto": [
+      "Ziehe eine PDF hierher oder wähle eine aus. Es wird nichts hochgeladen.",
+      "Wähle „Ausgewählte Seiten löschen“ oder „Nur ausgewählte Seiten behalten“, um einzelne Seiten herauszuziehen.",
+      "Tippe auf Vorschaubilder, gib Seitenzahlen wie 2-4, 9 ein oder klicke auf „Leere Seiten auswählen“.",
+      "Klicke unten auf die Schaltfläche und lade die neue PDF herunter. Die Originaldatei bleibt unverändert."
+    ]
   },
   "pdf-extract": {
     "name": "PDF-Seiten extrahieren",
@@ -736,14 +752,28 @@
       "badPdf": "Diese PDF konnte nicht geöffnet werden. Sie ist möglicherweise beschädigt oder keine PDF.",
       "legal": "Entsperre nur Dateien, die dir gehören oder die du ändern darfst. PDFs mit reinen Einschränkungen werden ohne Passwort entsperrt; bei einem Öffnungspasswort brauchst du das Passwort.",
       "needPassword": "Diese PDF ist passwortgeschützt. Gib das Passwort ein, um sie zu öffnen.",
-      "notProtected": "Diese PDF hat weder Passwort noch Einschränkungen.",
       "password": "Passwort",
       "unlock": "Entsperren",
       "unlocked": "Entsperrt",
       "unlockedHint": "Die neue Kopie öffnet sich ohne Passwort und hat keine Einschränkungen.",
       "unsupported": "Diese PDF nutzt eine Sicherheitsart, die sich im Browser nicht entfernen lässt (zum Beispiel ein Zertifikat).",
-      "wrongPassword": "Das Passwort ist falsch."
-    }
+      "wrongPassword": "Das Passwort ist falsch.",
+      "notProtected": "Kein Passwort und keine Einschränkungen",
+      "dropHint": "Eine PDF oder mehrere mit demselben Passwort",
+      "needsPassword": "Passwort erforderlich",
+      "needPasswordN": "{n} Dateien sind passwortgeschützt. Gib das Passwort ein, um sie zu öffnen.",
+      "showPassword": "Passwort anzeigen",
+      "hidePassword": "Passwort verbergen",
+      "remove": "{name} entfernen",
+      "unlockedN": "{n} Dateien entsperrt",
+      "downloadZip": "Alle herunterladen (ZIP)"
+    },
+    "howto": [
+      "Ziehe eine oder mehrere PDFs hierher. Es wird nichts hochgeladen.",
+      "Dateien, die nur Beschränkungen für Drucken, Kopieren oder Bearbeiten haben, werden sofort entsperrt.",
+      "Bei passwortgeschützten Dateien gibst du das Passwort nur einmal ein. Es wird bei jeder gesperrten Datei ausprobiert.",
+      "Lade die entsperrte Kopie herunter oder alle zusammen als ZIP."
+    ]
   },
   "pdf-viewer": {
     "name": "PDF-Viewer",

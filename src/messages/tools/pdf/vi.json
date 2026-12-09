@@ -506,11 +506,9 @@
   },
   "delete-pdf-pages": {
     "name": "Xóa trang PDF",
-    "desc": "Loại bỏ những trang không cần khỏi PDF bằng cách nhấp vào ảnh thu nhỏ hoặc nhập số trang.",
     "t": {
       "badPdf": "Không mở được PDF này. Tệp có thể bị hỏng hoặc không phải PDF.",
       "badRange": "Kiểm tra số trang. Nhập dạng như 1-3, 5, 8-.",
-      "delete": "Xóa trang và tải về",
       "even": "Trang chẵn",
       "failed": "Đã xảy ra lỗi khi xử lý PDF này.",
       "keepOne": "Giữ lại ít nhất một trang.",
@@ -527,8 +525,26 @@
       "summary": "Xóa {del} trang, giữ {keep} trang",
       "unlock": "Mở khóa",
       "wrongPassword": "Mật khẩu không đúng.",
-      "pickHint": "Nhấp vào những trang bạn muốn xóa."
-    }
+      "pickHint": "Nhấp vào những trang bạn muốn xóa.",
+      "delete": "Xóa trang",
+      "keepAction": "Giữ các trang này",
+      "mode": "Làm gì với các trang đã chọn",
+      "modeDelete": "Xóa các trang đã chọn",
+      "modeKeep": "Chỉ giữ các trang đã chọn",
+      "pagesToKeep": "Các trang cần giữ",
+      "pickHintKeep": "Nhấp vào các trang bạn muốn giữ.",
+      "selectBlank": "Chọn các trang trống",
+      "scanning": "Đang kiểm tra các trang {p}",
+      "noBlank": "Không tìm thấy trang trống nào.",
+      "blankFound": "Đã chọn {n} trang trống."
+    },
+    "desc": "Xóa những trang bạn không cần, hoặc chỉ giữ lại những trang bạn chọn. Nhấp vào ảnh thu nhỏ, nhập số trang hoặc tìm các trang trống.",
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Chọn Xóa các trang đã chọn, hoặc Chỉ giữ các trang đã chọn để tách ra một vài trang.",
+      "Nhấn vào ảnh thu nhỏ, nhập số trang như 2-4, 9, hoặc nhấn Chọn các trang trống.",
+      "Nhấn nút ở cuối trang và tải xuống tệp PDF mới. Tệp gốc không bị thay đổi."
+    ]
   },
   "pdf-extract": {
     "name": "Trích xuất trang PDF",
@@ -736,14 +752,28 @@
       "badPdf": "Không mở được PDF này. Tệp có thể bị hỏng hoặc không phải PDF.",
       "legal": "Chỉ mở khóa tệp bạn sở hữu hoặc được phép thay đổi. PDF chỉ bị hạn chế quyền có thể mở khóa không cần mật khẩu; PDF có mật khẩu mở tệp thì cần mật khẩu.",
       "needPassword": "PDF này được bảo vệ bằng mật khẩu. Nhập mật khẩu để mở.",
-      "notProtected": "PDF này không có mật khẩu hay hạn chế nào.",
       "password": "Mật khẩu",
       "unlock": "Mở khóa",
       "unlocked": "Đã mở khóa",
       "unlockedHint": "Bản sao mới mở được không cần mật khẩu và không bị hạn chế.",
       "unsupported": "PDF này dùng kiểu bảo mật không thể gỡ trong trình duyệt (ví dụ như chứng chỉ).",
-      "wrongPassword": "Mật khẩu không đúng."
-    }
+      "wrongPassword": "Mật khẩu không đúng.",
+      "notProtected": "Không có mật khẩu hay hạn chế",
+      "dropHint": "Một PDF hoặc nhiều PDF dùng chung mật khẩu",
+      "needsPassword": "Cần mật khẩu",
+      "needPasswordN": "{n} tệp được bảo vệ bằng mật khẩu. Nhập mật khẩu để mở.",
+      "showPassword": "Hiện mật khẩu",
+      "hidePassword": "Ẩn mật khẩu",
+      "remove": "Xóa {name}",
+      "unlockedN": "Đã mở khóa {n} tệp",
+      "downloadZip": "Tải xuống tất cả (ZIP)"
+    },
+    "howto": [
+      "Thả một hoặc nhiều tệp PDF vào đây. Không có gì được tải lên.",
+      "Các tệp chỉ bị hạn chế in, sao chép hoặc chỉnh sửa sẽ được mở khóa ngay.",
+      "Với tệp có mật khẩu, chỉ cần nhập mật khẩu một lần. Mật khẩu sẽ được thử trên mọi tệp bị khóa.",
+      "Tải xuống bản đã mở khóa, hoặc tải tất cả trong một tệp ZIP."
+    ]
   },
   "pdf-viewer": {
     "name": "Trình xem PDF",

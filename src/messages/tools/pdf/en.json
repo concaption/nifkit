@@ -506,11 +506,11 @@
   },
   "delete-pdf-pages": {
     "name": "Delete PDF Pages",
-    "desc": "Remove the pages you don't need from a PDF by clicking thumbnails or typing page numbers.",
+    "desc": "Remove the pages you don't need, or keep only the ones you pick. Click thumbnails, type page numbers or find blank pages.",
     "t": {
       "badPdf": "Could not open this PDF. It may be damaged or not a PDF.",
       "badRange": "Check the page numbers. Use numbers like 1-3, 5, 8-.",
-      "delete": "Delete pages and download",
+      "delete": "Delete pages",
       "even": "Even",
       "failed": "Something went wrong while processing this PDF.",
       "keepOne": "Keep at least one page.",
@@ -527,8 +527,24 @@
       "summary": "{del} pages removed, {keep} kept",
       "unlock": "Unlock",
       "wrongPassword": "That password is not correct.",
-      "pickHint": "Click the pages you want to delete."
-    }
+      "pickHint": "Click the pages you want to delete.",
+      "keepAction": "Keep these pages",
+      "mode": "What to do with the selected pages",
+      "modeDelete": "Delete selected pages",
+      "modeKeep": "Keep only selected pages",
+      "pagesToKeep": "Pages to keep",
+      "pickHintKeep": "Click the pages you want to keep.",
+      "selectBlank": "Select blank pages",
+      "scanning": "Checking pages {p}",
+      "noBlank": "No blank pages found.",
+      "blankFound": "{n} blank pages selected."
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Choose Delete selected pages, or Keep only selected pages to pull a few pages out.",
+      "Tap thumbnails, type page numbers like 2-4, 9, or press Select blank pages.",
+      "Press the button at the bottom and download the new PDF. The original file is not changed."
+    ]
   },
   "pdf-extract": {
     "name": "Extract PDF Pages",
@@ -736,14 +752,28 @@
       "badPdf": "Could not open this PDF. It may be damaged or not a PDF.",
       "legal": "Only unlock files you own or have permission to change. Restriction-only PDFs unlock without a password; for open passwords you need the password.",
       "needPassword": "This PDF is password-protected. Enter its password to open it.",
-      "notProtected": "This PDF has no password or restrictions.",
+      "notProtected": "No password or restrictions",
       "password": "Password",
       "unlock": "Unlock",
       "unlocked": "Unlocked",
       "unlockedHint": "The new copy opens without a password and has no restrictions.",
       "unsupported": "This PDF uses a security type that can't be removed in the browser (for example a certificate).",
-      "wrongPassword": "That password is not correct."
-    }
+      "wrongPassword": "That password is not correct.",
+      "dropHint": "One PDF or several that share a password",
+      "needsPassword": "Needs password",
+      "needPasswordN": "{n} files are password-protected. Enter the password to open them.",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "remove": "Remove {name}",
+      "unlockedN": "{n} files unlocked",
+      "downloadZip": "Download all (ZIP)"
+    },
+    "howto": [
+      "Drop one PDF or several. Nothing is uploaded.",
+      "Files with only print, copy or edit restrictions unlock straight away.",
+      "For password-protected files, type the password once. It is tried on every locked file.",
+      "Download the unlocked copy, or all of them as one ZIP."
+    ]
   },
   "pdf-viewer": {
     "name": "PDF Viewer",

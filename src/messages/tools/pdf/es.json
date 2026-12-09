@@ -506,11 +506,9 @@
   },
   "delete-pdf-pages": {
     "name": "Eliminar páginas de PDF",
-    "desc": "Quita de un PDF las páginas que no necesitas haciendo clic en las miniaturas o escribiendo los números de página.",
     "t": {
       "badPdf": "No se pudo abrir este PDF. Puede estar dañado o no ser un PDF.",
       "badRange": "Revisa los números de página. Usa números como 1-3, 5, 8-.",
-      "delete": "Eliminar páginas y descargar",
       "even": "Pares",
       "failed": "Algo salió mal al procesar este PDF.",
       "keepOne": "Conserva al menos una página.",
@@ -527,8 +525,26 @@
       "summary": "{del} páginas eliminadas, {keep} conservadas",
       "unlock": "Desbloquear",
       "wrongPassword": "Esa contraseña no es correcta.",
-      "pickHint": "Haz clic en las páginas que quieres eliminar."
-    }
+      "pickHint": "Haz clic en las páginas que quieres eliminar.",
+      "delete": "Eliminar páginas",
+      "keepAction": "Conservar estas páginas",
+      "mode": "Qué hacer con las páginas seleccionadas",
+      "modeDelete": "Eliminar páginas seleccionadas",
+      "modeKeep": "Conservar solo las páginas seleccionadas",
+      "pagesToKeep": "Páginas que conservar",
+      "pickHintKeep": "Haz clic en las páginas que quieres conservar.",
+      "selectBlank": "Seleccionar páginas en blanco",
+      "scanning": "Revisando páginas {p}",
+      "noBlank": "No se encontraron páginas en blanco.",
+      "blankFound": "{n} páginas en blanco seleccionadas."
+    },
+    "desc": "Elimina las páginas que no necesitas o conserva solo las que elijas. Haz clic en las miniaturas, escribe números de página o detecta páginas en blanco.",
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Elige Eliminar páginas seleccionadas, o Conservar solo las páginas seleccionadas para extraer unas pocas páginas.",
+      "Toca las miniaturas, escribe números de página como 2-4, 9, o pulsa Seleccionar páginas en blanco.",
+      "Pulsa el botón de la parte inferior y descarga el nuevo PDF. El archivo original no se modifica."
+    ]
   },
   "pdf-extract": {
     "name": "Extraer páginas de PDF",
@@ -736,14 +752,28 @@
       "badPdf": "No se pudo abrir este PDF. Puede estar dañado o no ser un PDF.",
       "legal": "Desbloquea solo archivos que sean tuyos o que tengas permiso para modificar. Los PDF que solo tienen restricciones se desbloquean sin contraseña; para las contraseñas de apertura necesitas la contraseña.",
       "needPassword": "Este PDF está protegido con contraseña. Escribe la contraseña para abrirlo.",
-      "notProtected": "Este PDF no tiene contraseña ni restricciones.",
       "password": "Contraseña",
       "unlock": "Desbloquear",
       "unlocked": "Desbloqueado",
       "unlockedHint": "La nueva copia se abre sin contraseña y no tiene restricciones.",
       "unsupported": "Este PDF usa un tipo de seguridad que no se puede quitar en el navegador (por ejemplo, un certificado).",
-      "wrongPassword": "Esa contraseña no es correcta."
-    }
+      "wrongPassword": "Esa contraseña no es correcta.",
+      "notProtected": "Sin contraseña ni restricciones",
+      "dropHint": "Un PDF o varios que compartan la misma contraseña",
+      "needsPassword": "Requiere contraseña",
+      "needPasswordN": "{n} archivos están protegidos con contraseña. Introduce la contraseña para abrirlos.",
+      "showPassword": "Mostrar contraseña",
+      "hidePassword": "Ocultar contraseña",
+      "remove": "Quitar {name}",
+      "unlockedN": "{n} archivos desbloqueados",
+      "downloadZip": "Descargar todo (ZIP)"
+    },
+    "howto": [
+      "Suelta un PDF o varios. No se sube nada.",
+      "Los archivos que solo tienen restricciones de impresión, copia o edición se desbloquean al instante.",
+      "Para los archivos protegidos con contraseña, escríbela una sola vez. Se probará en cada archivo bloqueado.",
+      "Descarga la copia desbloqueada, o todas juntas en un único ZIP."
+    ]
   },
   "pdf-viewer": {
     "name": "Visor de PDF",

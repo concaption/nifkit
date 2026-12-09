@@ -506,11 +506,9 @@
   },
   "delete-pdf-pages": {
     "name": "Usuń strony z PDF",
-    "desc": "Usuń niepotrzebne strony z PDF, klikając miniatury lub wpisując numery stron.",
     "t": {
       "badPdf": "Nie udało się otworzyć tego PDF. Może być uszkodzony lub nie jest plikiem PDF.",
       "badRange": "Sprawdź numery stron. Użyj zapisu typu 1-3, 5, 8-.",
-      "delete": "Usuń strony i pobierz",
       "even": "Parzyste",
       "failed": "Coś poszło nie tak podczas przetwarzania tego PDF.",
       "keepOne": "Zostaw co najmniej jedną stronę.",
@@ -527,8 +525,26 @@
       "summary": "Usunięte strony: {del}, zachowane: {keep}",
       "unlock": "Odblokuj",
       "wrongPassword": "To hasło jest nieprawidłowe.",
-      "pickHint": "Kliknij strony, które chcesz usunąć."
-    }
+      "pickHint": "Kliknij strony, które chcesz usunąć.",
+      "delete": "Usuń strony",
+      "keepAction": "Zachowaj te strony",
+      "mode": "Co zrobić z zaznaczonymi stronami",
+      "modeDelete": "Usuń zaznaczone strony",
+      "modeKeep": "Zachowaj tylko zaznaczone strony",
+      "pagesToKeep": "Strony do zachowania",
+      "pickHintKeep": "Kliknij strony, które chcesz zachować.",
+      "selectBlank": "Zaznacz puste strony",
+      "scanning": "Sprawdzanie stron {p}",
+      "noBlank": "Nie znaleziono pustych stron.",
+      "blankFound": "Zaznaczono puste strony: {n}."
+    },
+    "desc": "Usuń zbędne strony albo zachowaj tylko wybrane. Klikaj miniatury, wpisz numery stron lub znajdź puste strony.",
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest przesyłane.",
+      "Wybierz Usuń zaznaczone strony albo Zachowaj tylko zaznaczone strony, aby wyciąć kilka stron.",
+      "Stuknij miniatury, wpisz numery stron, np. 2-4, 9, lub naciśnij Zaznacz puste strony.",
+      "Naciśnij przycisk na dole i pobierz nowy plik PDF. Oryginalny plik nie zostanie zmieniony."
+    ]
   },
   "pdf-extract": {
     "name": "Wyodrębnij strony z PDF",
@@ -736,14 +752,28 @@
       "badPdf": "Nie można otworzyć tego PDF. Plik może być uszkodzony lub nie jest plikiem PDF.",
       "legal": "Odblokowuj tylko pliki, które należą do Ciebie lub które wolno Ci zmieniać. PDF-y z samymi ograniczeniami odblokujesz bez hasła; do plików z hasłem otwierania potrzebne jest hasło.",
       "needPassword": "Ten PDF jest chroniony hasłem. Wpisz hasło, aby go otworzyć.",
-      "notProtected": "Ten PDF nie ma hasła ani ograniczeń.",
       "password": "Hasło",
       "unlock": "Odblokuj",
       "unlocked": "Odblokowano",
       "unlockedHint": "Nowa kopia otwiera się bez hasła i nie ma żadnych ograniczeń.",
       "unsupported": "Ten PDF używa rodzaju zabezpieczenia, którego nie da się usunąć w przeglądarce (np. certyfikatu).",
-      "wrongPassword": "Nieprawidłowe hasło."
-    }
+      "wrongPassword": "Nieprawidłowe hasło.",
+      "notProtected": "Brak hasła i ograniczeń",
+      "dropHint": "Jeden plik PDF lub kilka z tym samym hasłem",
+      "needsPassword": "Wymaga hasła",
+      "needPasswordN": "Liczba plików chronionych hasłem: {n}. Wpisz hasło, aby je otworzyć.",
+      "showPassword": "Pokaż hasło",
+      "hidePassword": "Ukryj hasło",
+      "remove": "Usuń {name}",
+      "unlockedN": "Odblokowane pliki: {n}",
+      "downloadZip": "Pobierz wszystkie (ZIP)"
+    },
+    "howto": [
+      "Upuść jeden plik PDF lub kilka. Nic nie jest przesyłane.",
+      "Pliki z ograniczeniami tylko dla drukowania, kopiowania lub edycji są odblokowywane od razu.",
+      "W przypadku plików chronionych hasłem wpisz hasło raz. Zostanie sprawdzone na każdym zablokowanym pliku.",
+      "Pobierz odblokowaną kopię albo wszystkie jako jeden plik ZIP."
+    ]
   },
   "pdf-viewer": {
     "name": "Przeglądarka PDF",

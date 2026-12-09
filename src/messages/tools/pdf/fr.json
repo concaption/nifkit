@@ -506,11 +506,9 @@
   },
   "delete-pdf-pages": {
     "name": "Supprimer des pages PDF",
-    "desc": "Retirez d'un PDF les pages inutiles en cliquant sur les miniatures ou en saisissant les numéros de page.",
     "t": {
       "badPdf": "Impossible d'ouvrir ce PDF. Il est peut-être endommagé ou ce n'est pas un PDF.",
       "badRange": "Vérifiez les numéros de page. Utilisez des numéros comme 1-3, 5, 8-.",
-      "delete": "Supprimer les pages et télécharger",
       "even": "Paires",
       "failed": "Une erreur s'est produite lors du traitement de ce PDF.",
       "keepOne": "Conservez au moins une page.",
@@ -527,8 +525,26 @@
       "summary": "{del} pages supprimées, {keep} conservées",
       "unlock": "Déverrouiller",
       "wrongPassword": "Ce mot de passe est incorrect.",
-      "pickHint": "Cliquez sur les pages à supprimer."
-    }
+      "pickHint": "Cliquez sur les pages à supprimer.",
+      "delete": "Supprimer les pages",
+      "keepAction": "Conserver ces pages",
+      "mode": "Que faire des pages sélectionnées",
+      "modeDelete": "Supprimer les pages sélectionnées",
+      "modeKeep": "Conserver uniquement les pages sélectionnées",
+      "pagesToKeep": "Pages à conserver",
+      "pickHintKeep": "Cliquez sur les pages que vous souhaitez conserver.",
+      "selectBlank": "Sélectionner les pages blanches",
+      "scanning": "Vérification des pages {p}",
+      "noBlank": "Aucune page blanche trouvée.",
+      "blankFound": "{n} pages blanches sélectionnées."
+    },
+    "desc": "Supprimez les pages inutiles ou ne conservez que celles que vous choisissez. Cliquez sur les miniatures, saisissez des numéros de page ou détectez les pages blanches.",
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est envoyé.",
+      "Choisissez Supprimer les pages sélectionnées, ou Conserver uniquement les pages sélectionnées pour extraire quelques pages.",
+      "Touchez les miniatures, saisissez des numéros de page comme 2-4, 9, ou appuyez sur Sélectionner les pages blanches.",
+      "Appuyez sur le bouton en bas et téléchargez le nouveau PDF. Le fichier d'origine n'est pas modifié."
+    ]
   },
   "pdf-extract": {
     "name": "Extraire des pages PDF",
@@ -736,14 +752,28 @@
       "badPdf": "Impossible d'ouvrir ce PDF. Il est peut-être endommagé ou ce n'est pas un PDF.",
       "legal": "Ne déverrouillez que des fichiers qui vous appartiennent ou que vous êtes autorisé à modifier. Les PDF avec seulement des restrictions se déverrouillent sans mot de passe ; pour un mot de passe d'ouverture, il vous faut le mot de passe.",
       "needPassword": "Ce PDF est protégé par mot de passe. Saisissez son mot de passe pour l'ouvrir.",
-      "notProtected": "Ce PDF n'a ni mot de passe ni restrictions.",
       "password": "Mot de passe",
       "unlock": "Déverrouiller",
       "unlocked": "Déverrouillé",
       "unlockedHint": "La nouvelle copie s'ouvre sans mot de passe et n'a aucune restriction.",
       "unsupported": "Ce PDF utilise un type de sécurité qui ne peut pas être supprimé dans le navigateur (par exemple un certificat).",
-      "wrongPassword": "Ce mot de passe est incorrect."
-    }
+      "wrongPassword": "Ce mot de passe est incorrect.",
+      "notProtected": "Aucun mot de passe ni restriction",
+      "dropHint": "Un ou plusieurs PDF partageant le même mot de passe",
+      "needsPassword": "Mot de passe requis",
+      "needPasswordN": "{n} fichiers sont protégés par mot de passe. Saisissez le mot de passe pour les ouvrir.",
+      "showPassword": "Afficher le mot de passe",
+      "hidePassword": "Masquer le mot de passe",
+      "remove": "Retirer {name}",
+      "unlockedN": "{n} fichiers déverrouillés",
+      "downloadZip": "Tout télécharger (ZIP)"
+    },
+    "howto": [
+      "Déposez un ou plusieurs PDF. Rien n'est envoyé.",
+      "Les fichiers soumis uniquement à des restrictions d'impression, de copie ou de modification sont déverrouillés immédiatement.",
+      "Pour les fichiers protégés par mot de passe, saisissez-le une seule fois. Il est essayé sur chaque fichier verrouillé.",
+      "Téléchargez la copie déverrouillée, ou toutes les copies dans un seul ZIP."
+    ]
   },
   "pdf-viewer": {
     "name": "Lecteur PDF",
