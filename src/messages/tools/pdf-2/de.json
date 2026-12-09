@@ -122,7 +122,13 @@
       "pThumbsHint": "Kleine 72-DPI-Vorschaubilder jeder Seite.",
       "pTransparent": "Transparent",
       "pTransparentHint": "PNG mit 300 DPI ohne weißen Seitenhintergrund, für Overlays und Folien."
-    }
+    },
+    "howto": [
+      "Ziehen Sie eine PDF-Datei hierher oder wählen Sie eine aus. Es wird nichts hochgeladen.",
+      "Jede Seite wird sofort in ein PNG-Bild umgewandelt.",
+      "Ändern Sie die DPI, wählen Sie Seiten aus oder nutzen Sie eine Vorlage. Die Bilder werden automatisch aktualisiert.",
+      "Laden Sie ein einzelnes Bild oder alle zusammen als ZIP-Datei herunter."
+    ]
   },
   "pdf-crop": {
     "name": "PDF zuschneiden",
@@ -155,8 +161,15 @@
       "badRange": "Prüfe die Seitenzahlen. Verwende Angaben wie 1-3, 5.",
       "tooBig": "Der Zuschnitt ist größer als die Seite.",
       "failed": "Dieses PDF konnte nicht zugeschnitten werden.",
-      "note": "Beim Zuschneiden wird der abgeschnittene Bereich in jedem Viewer ausgeblendet; der verborgene Inhalt bleibt aber in der Datei."
-    }
+      "note": "Beim Zuschneiden wird der abgeschnittene Bereich in jedem Viewer ausgeblendet; der verborgene Inhalt bleibt aber in der Datei.",
+      "dragHint": "Ziehe die Kanten, Ecken oder das gesamte Feld, um den Zuschnitt festzulegen."
+    },
+    "howto": [
+      "Ziehe eine PDF hierher oder wähle eine aus. Es wird nichts hochgeladen.",
+      "Ziehe die Kanten oder Ecken des Rahmens auf der Seite oder gib die Ränder in mm ein.",
+      "Oder klicke auf „Leerraum erkennen“, um die leeren Ränder auf jeder Seite zu finden.",
+      "Klicke auf „PDF zuschneiden“ und lade die Datei herunter. Beim Zuschneiden werden die Ränder ausgeblendet, ohne dass die Qualität leidet."
+    ]
   },
   "pdf-resize": {
     "name": "PDF-Seitengröße ändern",
@@ -310,7 +323,13 @@
       "pPrintHint": "300 DPI, die übliche Auflösung für den Druck.",
       "pThumbs": "Miniaturansichten",
       "pThumbsHint": "Kleine 72-DPI-Vorschaubilder jeder Seite."
-    }
+    },
+    "howto": [
+      "Ziehen Sie eine PDF-Datei hierher oder wählen Sie eine aus. Es wird nichts hochgeladen.",
+      "Jede Seite wird sofort in ein WebP-Bild umgewandelt.",
+      "Ändern Sie die DPI, wählen Sie Seiten aus oder nutzen Sie eine Vorlage. Die Bilder werden automatisch aktualisiert.",
+      "Laden Sie ein einzelnes Bild oder alle zusammen als ZIP-Datei herunter."
+    ]
   },
   "pdf-change-password": {
     "name": "PDF-Passwort ändern",

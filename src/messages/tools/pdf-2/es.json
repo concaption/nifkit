@@ -122,7 +122,13 @@
       "pThumbsHint": "Vistas previas pequeñas de 72 DPI de cada página.",
       "pTransparent": "Transparente",
       "pTransparentHint": "PNG de 300 DPI sin fondo blanco de página, para superposiciones y presentaciones."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Cada página se convierte en una imagen PNG al instante.",
+      "Cambia los DPI, elige las páginas o usa un ajuste predefinido. Las imágenes se actualizan solas.",
+      "Descarga una imagen o todas juntas en un archivo ZIP."
+    ]
   },
   "pdf-crop": {
     "name": "Recortar PDF",
@@ -155,8 +161,15 @@
       "badRange": "Revisa los números de página. Usa números como 1-3, 5.",
       "tooBig": "El recorte es más grande que la página.",
       "failed": "No se pudo recortar este PDF.",
-      "note": "El recorte oculta la zona recortada en todos los visores; el contenido oculto sigue en el archivo."
-    }
+      "note": "El recorte oculta la zona recortada en todos los visores; el contenido oculto sigue en el archivo.",
+      "dragHint": "Arrastra los bordes, las esquinas o todo el recuadro para ajustar el recorte."
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Arrastra los bordes o las esquinas del recuadro en la página, o escribe los márgenes en mm.",
+      "O pulsa Detectar espacio en blanco para encontrar los márgenes vacíos de cada página.",
+      "Pulsa Recortar PDF y luego descarga. Recortar oculta los bordes sin perder calidad."
+    ]
   },
   "pdf-resize": {
     "name": "Redimensionar páginas PDF",
@@ -310,7 +323,13 @@
       "pPrintHint": "300 DPI, la resolución habitual para imprimir.",
       "pThumbs": "Miniaturas",
       "pThumbsHint": "Vistas previas pequeñas de 72 DPI de cada página."
-    }
+    },
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Cada página se convierte en una imagen WebP al instante.",
+      "Cambia los DPI, elige las páginas o usa un ajuste predefinido. Las imágenes se actualizan solas.",
+      "Descarga una imagen o todas juntas en un archivo ZIP."
+    ]
   },
   "pdf-change-password": {
     "name": "Cambiar contraseña de PDF",

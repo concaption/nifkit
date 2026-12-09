@@ -122,7 +122,13 @@
       "pThumbsHint": "Małe podglądy każdej strony w 72 DPI.",
       "pTransparent": "Przezroczyste",
       "pTransparentHint": "PNG 300 DPI bez białego tła strony, do nakładek i slajdów."
-    }
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub wybierz go z dysku. Nic nie jest przesyłane.",
+      "Każda strona od razu zamienia się w obraz PNG.",
+      "Zmień DPI, wybierz strony lub użyj gotowego ustawienia. Obrazy aktualizują się automatycznie.",
+      "Pobierz jeden obraz albo wszystkie razem w jednym pliku ZIP."
+    ]
   },
   "pdf-crop": {
     "name": "Przytnij PDF",
@@ -155,8 +161,15 @@
       "badRange": "Sprawdź numery stron. Użyj zapisu typu 1-3, 5.",
       "tooBig": "Przycięcie jest większe niż strona.",
       "failed": "Nie udało się przyciąć tego pliku PDF.",
-      "note": "Przycięcie ukrywa odcięty obszar w każdej przeglądarce PDF, ale ukryta treść nadal jest w pliku."
-    }
+      "note": "Przycięcie ukrywa odcięty obszar w każdej przeglądarce PDF, ale ukryta treść nadal jest w pliku.",
+      "dragHint": "Przeciągnij krawędzie, rogi lub całe pole, aby ustawić obszar przycięcia."
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest przesyłane.",
+      "Przeciągnij krawędzie lub rogi pola na stronie albo wpisz marginesy w mm.",
+      "Możesz też kliknąć Wykryj białe znaki, aby znaleźć puste marginesy na każdej stronie.",
+      "Kliknij Przytnij PDF, a następnie pobierz plik. Przycięcie ukrywa krawędzie bez utraty jakości."
+    ]
   },
   "pdf-resize": {
     "name": "Zmień rozmiar stron PDF",
@@ -310,7 +323,13 @@
       "pPrintHint": "300 DPI, standardowa rozdzielczość do druku.",
       "pThumbs": "Miniatury",
       "pThumbsHint": "Małe podglądy każdej strony w 72 DPI."
-    }
+    },
+    "howto": [
+      "Upuść tutaj plik PDF lub wybierz go z dysku. Nic nie jest przesyłane.",
+      "Każda strona od razu zamienia się w obraz WebP.",
+      "Zmień DPI, wybierz strony lub użyj gotowego ustawienia. Obrazy aktualizują się automatycznie.",
+      "Pobierz jeden obraz albo wszystkie razem w jednym pliku ZIP."
+    ]
   },
   "pdf-change-password": {
     "name": "Zmień hasło PDF",

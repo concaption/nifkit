@@ -122,7 +122,13 @@
       "pThumbsHint": "Bản xem trước nhỏ 72 DPI của từng trang.",
       "pTransparent": "Trong suốt",
       "pTransparentHint": "PNG 300 DPI không có nền trang trắng, dùng cho lớp phủ và trang trình chiếu."
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Mỗi trang sẽ được chuyển ngay thành ảnh PNG.",
+      "Thay đổi DPI, chọn trang hoặc dùng cài đặt sẵn. Ảnh sẽ tự động cập nhật.",
+      "Tải xuống từng ảnh hoặc tất cả trong một tệp ZIP."
+    ]
   },
   "pdf-crop": {
     "name": "Cắt lề PDF",
@@ -155,8 +161,15 @@
       "badRange": "Hãy kiểm tra số trang. Nhập dạng như 1-3, 5.",
       "tooBig": "Phần cắt lớn hơn trang.",
       "failed": "Không cắt được PDF này.",
-      "note": "Thao tác cắt sẽ ẩn phần bị cắt trong mọi trình xem; nội dung bị ẩn vẫn còn trong tệp."
-    }
+      "note": "Thao tác cắt sẽ ẩn phần bị cắt trong mọi trình xem; nội dung bị ẩn vẫn còn trong tệp.",
+      "dragHint": "Kéo các cạnh, góc hoặc cả khung để đặt vùng cắt."
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Kéo các cạnh hoặc góc của khung trên trang, hoặc nhập lề theo mm.",
+      "Hoặc nhấn Phát hiện khoảng trắng để tìm các lề trống trên mọi trang.",
+      "Nhấn Cắt PDF, rồi tải xuống. Việc cắt chỉ ẩn phần mép mà không làm giảm chất lượng."
+    ]
   },
   "pdf-resize": {
     "name": "Đổi khổ trang PDF",
@@ -310,7 +323,13 @@
       "pPrintHint": "300 DPI, độ phân giải thông dụng để in.",
       "pThumbs": "Ảnh thu nhỏ",
       "pThumbsHint": "Bản xem trước nhỏ 72 DPI của từng trang."
-    }
+    },
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Mỗi trang sẽ được chuyển ngay thành ảnh WebP.",
+      "Thay đổi DPI, chọn trang hoặc dùng cài đặt sẵn. Ảnh sẽ tự động cập nhật.",
+      "Tải xuống từng ảnh hoặc tất cả trong một tệp ZIP."
+    ]
   },
   "pdf-change-password": {
     "name": "Đổi mật khẩu PDF",

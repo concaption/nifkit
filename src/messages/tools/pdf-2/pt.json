@@ -122,7 +122,13 @@
       "pThumbsHint": "Pequenas prévias de 72 DPI de cada página.",
       "pTransparent": "Transparente",
       "pTransparentHint": "PNG de 300 DPI sem o fundo branco da página, para sobreposições e slides."
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um arquivo. Nada é enviado.",
+      "Cada página vira uma imagem PNG na hora.",
+      "Altere o DPI, escolha as páginas ou use uma predefinição. As imagens são atualizadas automaticamente.",
+      "Baixe uma imagem ou todas elas em um único ZIP."
+    ]
   },
   "pdf-crop": {
     "name": "Recortar PDF",
@@ -155,8 +161,15 @@
       "badRange": "Verifique os números das páginas. Use números como 1-3, 5.",
       "tooBig": "O recorte é maior que a página.",
       "failed": "Não foi possível recortar este PDF.",
-      "note": "O recorte oculta a área cortada em qualquer leitor; o conteúdo oculto continua no arquivo."
-    }
+      "note": "O recorte oculta a área cortada em qualquer leitor; o conteúdo oculto continua no arquivo.",
+      "dragHint": "Arraste as bordas, os cantos ou a caixa inteira para definir o corte."
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um. Nada é enviado.",
+      "Arraste as bordas ou os cantos da caixa na página, ou digite as margens em mm.",
+      "Ou clique em Detectar espaço em branco para encontrar as margens vazias em todas as páginas.",
+      "Clique em Cortar PDF e depois baixe. O corte oculta as bordas sem perder qualidade."
+    ]
   },
   "pdf-resize": {
     "name": "Redimensionar páginas do PDF",
@@ -310,7 +323,13 @@
       "pPrintHint": "300 DPI, a resolução usual para impressão.",
       "pThumbs": "Miniaturas",
       "pThumbsHint": "Pequenas prévias de 72 DPI de cada página."
-    }
+    },
+    "howto": [
+      "Solte um PDF aqui ou escolha um arquivo. Nada é enviado.",
+      "Cada página vira uma imagem WebP na hora.",
+      "Altere o DPI, escolha as páginas ou use uma predefinição. As imagens são atualizadas automaticamente.",
+      "Baixe uma imagem ou todas elas em um único ZIP."
+    ]
   },
   "pdf-change-password": {
     "name": "Alterar senha de PDF",

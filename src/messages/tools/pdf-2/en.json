@@ -122,7 +122,13 @@
       "pThumbsHint": "Small 72 DPI previews of each page.",
       "pTransparent": "Transparent",
       "pTransparentHint": "300 DPI PNG with no white page background, for overlays and slides."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Every page turns into a PNG image right away.",
+      "Change the DPI, pick pages or use a preset. The images update on their own.",
+      "Download one image, or all of them as one ZIP."
+    ]
   },
   "pdf-crop": {
     "name": "Crop PDF",
@@ -155,8 +161,15 @@
       "badRange": "Check the page numbers. Use numbers like 1-3, 5.",
       "tooBig": "The crop is larger than the page.",
       "failed": "Could not crop this PDF.",
-      "note": "Cropping hides the trimmed area in every viewer; the hidden content is still in the file."
-    }
+      "note": "Cropping hides the trimmed area in every viewer; the hidden content is still in the file.",
+      "dragHint": "Drag the edges, corners or the whole box to set the crop."
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Drag the edges or corners of the box on the page, or type the margins in mm.",
+      "Or press Detect white space to find the empty margins on every page.",
+      "Press Crop PDF, then download. Cropping hides the edges without losing quality."
+    ]
   },
   "pdf-resize": {
     "name": "Resize PDF Pages",
@@ -310,7 +323,13 @@
       "pPrintHint": "300 DPI, the usual resolution for printing.",
       "pThumbs": "Thumbnails",
       "pThumbsHint": "Small 72 DPI previews of each page."
-    }
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Every page turns into a WebP image right away.",
+      "Change the DPI, pick pages or use a preset. The images update on their own.",
+      "Download one image, or all of them as one ZIP."
+    ]
   },
   "pdf-change-password": {
     "name": "Change PDF Password",

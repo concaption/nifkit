@@ -122,7 +122,13 @@
       "pThumbsHint": "Petits aperçus en 72 DPI de chaque page.",
       "pTransparent": "Transparent",
       "pTransparentHint": "PNG en 300 DPI sans fond blanc de page, pour les superpositions et les diapositives."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est envoyé.",
+      "Chaque page est aussitôt convertie en image PNG.",
+      "Modifiez le DPI, choisissez des pages ou utilisez un préréglage. Les images se mettent à jour automatiquement.",
+      "Téléchargez une image, ou toutes les images dans un seul ZIP."
+    ]
   },
   "pdf-crop": {
     "name": "Rogner PDF",
@@ -155,8 +161,15 @@
       "badRange": "Vérifiez les numéros de page. Utilisez des numéros comme 1-3, 5.",
       "tooBig": "Le rognage est plus grand que la page.",
       "failed": "Impossible de rogner ce PDF.",
-      "note": "Le rognage masque la zone coupée dans toutes les visionneuses ; le contenu masqué reste dans le fichier."
-    }
+      "note": "Le rognage masque la zone coupée dans toutes les visionneuses ; le contenu masqué reste dans le fichier.",
+      "dragHint": "Faites glisser les bords, les coins ou tout le cadre pour définir le recadrage."
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est envoyé.",
+      "Faites glisser les bords ou les coins du cadre sur la page, ou saisissez les marges en mm.",
+      "Ou appuyez sur Détecter les espaces blancs pour trouver les marges vides de chaque page.",
+      "Appuyez sur Recadrer le PDF, puis téléchargez. Le recadrage masque les bords sans perte de qualité."
+    ]
   },
   "pdf-resize": {
     "name": "Redimensionner les pages PDF",
@@ -310,7 +323,13 @@
       "pPrintHint": "300 DPI, la résolution habituelle pour l'impression.",
       "pThumbs": "Miniatures",
       "pThumbsHint": "Petits aperçus en 72 DPI de chaque page."
-    }
+    },
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est envoyé.",
+      "Chaque page est aussitôt convertie en image WebP.",
+      "Modifiez le DPI, choisissez des pages ou utilisez un préréglage. Les images se mettent à jour automatiquement.",
+      "Téléchargez une image, ou toutes les images dans un seul ZIP."
+    ]
   },
   "pdf-change-password": {
     "name": "Changer le mot de passe d'un PDF",

@@ -1,4 +1,6 @@
 "use client";
+// Crop PDF: drag the crop box on the page preview (edges, corners or the whole box) or type margins in mm, detect
+// white margins automatically (same for all pages or per page), then apply to all or some pages. Lossless (CropBox).
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ScanSearch } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
@@ -58,6 +60,8 @@ export default function PdfCrop({ t, c }: ToolProps) {
   const [err, setErr] = useState("");
   const canvas = useRef<HTMLCanvasElement>(null);
   const [view, setView] = useState({ w: 0, h: 0, s: 1 });
+  const stage = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ sides: (keyof Sides)[]; x: number; y: number; m: Record<keyof Sides, number> } | null>(null);
 
   useEffect(() => {
     setDoc(null);
@@ -161,6 +165,56 @@ export default function PdfCrop({ t, c }: ToolProps) {
     }
   };
 
+  // Dragging a handle moves its side(s); dragging inside the box moves the whole box. Margins are kept >= 0 and the
+  // crop at least 10 mm wide and tall.
+  const startDrag = (sides: (keyof Sides)[]) => (e: React.PointerEvent) => {
+    if (busy) return;
+    e.preventDefault();
+    e.stopPropagation();
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    const c0 = marginsFor(n - 1);
+    drag.current = { sides, x: e.clientX, y: e.clientY, m: { top: c0.top / MM, right: c0.right / MM, bottom: c0.bottom / MM, left: c0.left / MM } };
+  };
+  const onDrag = (e: React.PointerEvent) => {
+    const d = drag.current;
+    const box = stage.current?.getBoundingClientRect();
+    if (!d || !box || !pageSize.w) return;
+    const dx = ((e.clientX - d.x) * pageSize.w) / box.width / MM,
+      dy = ((e.clientY - d.y) * pageSize.h) / box.height / MM;
+    const W = pageSize.w / MM,
+      H = pageSize.h / MM,
+      min = 10;
+    const nm = { ...d.m };
+    const move = d.sides.length === 4;
+    if (move) {
+      const ddx = Math.max(-d.m.left, Math.min(d.m.right, dx)),
+        ddy = Math.max(-d.m.top, Math.min(d.m.bottom, dy));
+      nm.left += ddx;
+      nm.right -= ddx;
+      nm.top += ddy;
+      nm.bottom -= ddy;
+    } else {
+      if (d.sides.includes("left")) nm.left = Math.max(0, Math.min(W - d.m.right - min, d.m.left + dx));
+      if (d.sides.includes("right")) nm.right = Math.max(0, Math.min(W - d.m.left - min, d.m.right - dx));
+      if (d.sides.includes("top")) nm.top = Math.max(0, Math.min(H - d.m.bottom - min, d.m.top + dy));
+      if (d.sides.includes("bottom")) nm.bottom = Math.max(0, Math.min(H - d.m.top - min, d.m.bottom - dy));
+    }
+    setMode("same");
+    setM({ top: round(nm.top, 1), right: round(nm.right, 1), bottom: round(nm.bottom, 1), left: round(nm.left, 1) });
+  };
+  const endDrag = () => (drag.current = null);
+  const pct = (v: number, of: number) => `${of ? (v / of) * 100 : 0}%`;
+  const HANDLES: { sides: (keyof Sides)[]; x: "l" | "c" | "r"; y: "t" | "c" | "b"; cursor: string }[] = [
+    { sides: ["top", "left"], x: "l", y: "t", cursor: "nwse-resize" },
+    { sides: ["top"], x: "c", y: "t", cursor: "ns-resize" },
+    { sides: ["top", "right"], x: "r", y: "t", cursor: "nesw-resize" },
+    { sides: ["left"], x: "l", y: "c", cursor: "ew-resize" },
+    { sides: ["right"], x: "r", y: "c", cursor: "ew-resize" },
+    { sides: ["bottom", "left"], x: "l", y: "b", cursor: "nesw-resize" },
+    { sides: ["bottom"], x: "c", y: "b", cursor: "ns-resize" },
+    { sides: ["bottom", "right"], x: "r", y: "b", cursor: "nwse-resize" },
+  ];
+
   const k = view.s;
   const r = { x: cur.left * k, y: cur.top * k, w: view.w - (cur.left + cur.right) * k, h: view.h - (cur.top + cur.bottom) * k };
   const sides: [keyof Sides, string][] = [
@@ -198,7 +252,7 @@ export default function PdfCrop({ t, c }: ToolProps) {
           {mode === "each" && !auto && <p className="text-sm text-text-secondary">{t.eachNeedsDetect}</p>}
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
             <div className="panel flex min-w-0 flex-col items-center">
-              <div className="relative w-full" style={{ maxWidth: view.w || undefined, aspectRatio: view.w ? `${view.w} / ${view.h}` : undefined }}>
+              <div ref={stage} className="relative w-full touch-none select-none" style={{ maxWidth: view.w || undefined, aspectRatio: view.w ? `${view.w} / ${view.h}` : undefined }} onPointerMove={onDrag} onPointerUp={endDrag} onPointerCancel={endDrag}>
                 <canvas ref={canvas} className="block h-full w-full" />
                 {view.w > 0 && (
                   <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox={`0 0 ${view.w} ${view.h}`} preserveAspectRatio="none" aria-hidden="true">
@@ -206,7 +260,27 @@ export default function PdfCrop({ t, c }: ToolProps) {
                     <rect x={r.x} y={r.y} width={Math.max(0, r.w)} height={Math.max(0, r.h)} fill="none" className="stroke-brand-primary" strokeWidth={2} strokeDasharray="6 4" />
                   </svg>
                 )}
+                {view.w > 0 && pageSize.w > 0 && (
+                  <div
+                    className="absolute cursor-move"
+                    style={{ left: pct(cur.left, pageSize.w), top: pct(cur.top, pageSize.h), right: pct(cur.right, pageSize.w), bottom: pct(cur.bottom, pageSize.h) }}
+                    onPointerDown={startDrag(["top", "right", "bottom", "left"])}
+                    aria-hidden="true"
+                  >
+                    {HANDLES.map((h) => (
+                      <span
+                        key={h.sides.join("-")}
+                        className="absolute grid h-6 w-6 -translate-x-1/2 -translate-y-1/2 place-items-center touch:h-11 touch:w-11"
+                        style={{ left: h.x === "l" ? "0%" : h.x === "c" ? "50%" : "100%", top: h.y === "t" ? "0%" : h.y === "c" ? "50%" : "100%", cursor: h.cursor }}
+                        onPointerDown={startDrag(h.sides)}
+                      >
+                        <span className="h-3 w-3 rounded-sm border-2 border-brand-primary bg-surface-card shadow-xs" />
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
+              <p className="mt-2 text-xs text-text-tertiary">{t.dragHint}</p>
               <div className="mt-3 flex items-center gap-2 text-sm text-text-secondary">
                 <IconButton variant="secondary" label={t.prevPage} onClick={() => setN(Math.max(1, n - 1))} disabled={n <= 1}>
                   <ChevronLeft size={16} aria-hidden="true" />
