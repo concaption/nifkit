@@ -588,8 +588,6 @@
       "pageCount": "{n} trang",
       "pageOf": "Trang {n}/{total}",
       "password": "Mật khẩu",
-      "placeHint": "Nhấp vào chữ ký để đặt lên trang, sau đó kéo để di chuyển và dùng góc để đổi kích thước.",
-      "placeSignature": "Đặt chữ ký này lên trang hiện tại",
       "placedCount": "Đã đặt {n} mục",
       "prevPage": "Trang trước",
       "removeBackground": "Xóa nền trắng",
@@ -606,8 +604,22 @@
       "uploadHint": "Ảnh chụp hoặc bản quét chữ ký của bạn trên giấy trắng",
       "useSignature": "Dùng chữ ký này",
       "wrongPassword": "Mật khẩu không đúng.",
-      "yourName": "Họ tên của bạn"
-    }
+      "yourName": "Họ tên của bạn",
+      "placeHint": "Chọn một chữ ký, rồi nhấp vào vị trí trên trang nơi bạn muốn đặt. Kéo để di chuyển và dùng góc để đổi kích thước. Nhấp đúp vào chữ ký để đặt vào giữa trang.",
+      "placeSignature": "Chọn chữ ký này để đặt lên trang",
+      "deleteSignature": "Xóa chữ ký đã lưu này",
+      "remember": "Ghi nhớ chữ ký của tôi",
+      "rememberHint": "Chỉ được lưu trong trình duyệt này trên thiết bị này. Hãy tắt tùy chọn này trên máy tính dùng chung.",
+      "clickToPlace": "Nhấp vào vị trí trên trang nơi bạn muốn đặt chữ ký.",
+      "clickToPlaceText": "Nhấp vào trang để đặt \"{text}\".",
+      "cancel": "Hủy"
+    },
+    "howto": [
+      "Kéo thả tệp PDF cần ký vào đây. Tệp vẫn nằm trên thiết bị của bạn.",
+      "Vẽ, nhập hoặc tải lên chữ ký của bạn, rồi nhấp vào vị trí trên trang nơi bạn muốn đặt chữ ký.",
+      "Kéo để di chuyển, dùng góc để đổi kích thước, và thêm tên hoặc ngày hôm nay theo cách tương tự.",
+      "Nhấn Lưu PDF đã ký rồi tải tệp xuống. Chữ ký của bạn sẽ được ghi nhớ cho lần sau nếu bạn muốn."
+    ]
   },
   "pdf-annotate": {
     "name": "Chú thích PDF",

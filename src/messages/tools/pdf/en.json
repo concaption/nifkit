@@ -573,6 +573,12 @@
   "pdf-sign": {
     "name": "Sign PDF",
     "desc": "Draw, type or upload your signature and place it anywhere on a PDF, with an optional date.",
+    "howto": [
+      "Drop the PDF you need to sign. It stays on your device.",
+      "Draw, type or upload your signature, then click on the page where it goes.",
+      "Drag to move it, use the corner to resize, and add your name or today's date the same way.",
+      "Press Save signed PDF and download the file. Your signatures are remembered for next time if you want."
+    ],
     "t": {
       "addDate": "Add today's date",
       "addText": "Add text",
@@ -588,8 +594,8 @@
       "pageCount": "{n} pages",
       "pageOf": "Page {n} of {total}",
       "password": "Password",
-      "placeHint": "Click a signature to place it on the page, then drag to move it and use the corner to resize.",
-      "placeSignature": "Place this signature on the current page",
+      "placeHint": "Pick a signature, then click on the page where it goes. Drag to move it and use the corner to resize. Double-click a signature to drop it in the middle.",
+      "placeSignature": "Pick this signature to place it",
       "placedCount": "{n} items placed",
       "prevPage": "Previous page",
       "removeBackground": "Remove white background",
@@ -606,7 +612,13 @@
       "uploadHint": "A photo or scan of your signature on white paper",
       "useSignature": "Use this signature",
       "wrongPassword": "That password is not correct.",
-      "yourName": "Your name"
+      "yourName": "Your name",
+      "deleteSignature": "Delete this saved signature",
+      "remember": "Remember my signatures",
+      "rememberHint": "Saved only in this browser on this device. Turn off on a shared computer.",
+      "clickToPlace": "Click on the page where your signature should go.",
+      "clickToPlaceText": "Click on the page to place \"{text}\".",
+      "cancel": "Cancel"
     }
   },
   "pdf-annotate": {

@@ -53,6 +53,8 @@ async function buildMenus() {
 
   root("nk:img", "Nifkit image tools", ["image"]);
   for (const [slug, t] of IMAGE_TOOLS) if (has(slug)) item("nk:img", `nk:img:${slug}`, t, ["image"]);
+  item("nk:img", "nk:img-sep", "", ["image"], { type: "separator" });
+  item("nk:img", "nk:img:*", "All image tools…", ["image"]);
 
   const pdfLinks = ["*://*/*.pdf", "*://*/*.pdf?*", "*://*/*.PDF", "file:///*.pdf"];
   root("nk:pdf", "Nifkit PDF tools", ["link"], { targetUrlPatterns: pdfLinks });
@@ -75,6 +77,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     if (slug === "*") return openPicker({ text: info.selectionText });
     return openTool({ slug, text: info.selectionText, tab });
   }
+  if (group === "img" && slug === "*") return openPicker({ image: info.srcUrl });
   if (group === "img") return openTool({ slug, fileUrl: info.srcUrl, tab, fallbackText: info.srcUrl });
   if (group === "pdf") return openTool({ slug, fileUrl: info.linkUrl, tab });
   if (group === "link") return openTool({ slug, text: info.linkUrl, tab });
@@ -150,7 +153,28 @@ async function fetchFile(url) {
   const buf = await res.arrayBuffer();
   if (buf.byteLength > MAX_BYTES) throw new Error("too-large");
   const type = (res.headers.get("content-type") || "").split(";")[0].trim();
+  if (type === "text/html" && !/\.html?($|[?#])/i.test(url)) throw new Error("HTTP html");
   return { buf, type };
+}
+
+async function fetchInTab(tabId, url) {
+  try {
+    const [r] = await chrome.scripting.executeScript({
+      target: { tabId },
+      args: [url, MAX_BYTES],
+      func: async (u, max) => {
+        const res = await fetch(u, { credentials: "include" });
+        if (!res.ok) return null;
+        const blob = await res.blob();
+        if (blob.size > max) return null;
+        const b64 = await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(",")[1] || ""); fr.readAsDataURL(blob); });
+        return { type: blob.type, size: blob.size, b64 };
+      },
+    });
+    return r?.result || null;
+  } catch {
+    return null;
+  }
 }
 
 function stash(entry) {
@@ -185,8 +209,14 @@ async function openTool({ slug, text, fileUrl, fileData, tab, fallbackText }) {
         const { buf, type } = await fetchFile(fileUrl);
         t = stash({ name: nameFor(fileUrl, type), type, size: buf.byteLength, parts: chunk(toBase64(buf)) });
       } catch (e) {
+        // Bot protection or cookies can block our own request; the tab itself can usually read it (same origin).
+        const viaTab = e.message !== "too-large" && tab?.id ? await fetchInTab(tab.id, fileUrl) : null;
+        if (viaTab) {
+          t = stash({ name: nameFor(fileUrl, viaTab.type), type: viaTab.type, size: viaTab.size, parts: chunk(viaTab.b64) });
+        } else {
         error = e.message === "too-large" ? "too-large" : (await chrome.permissions.contains(ALL_SITES)) ? "fetch" : "access";
         if (fallbackText) t = stash({ text: fallbackText });
+        }
       }
     }
   } else if (text != null) t = stash({ text: String(text).slice(0, 20_000_000) });

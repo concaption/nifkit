@@ -588,8 +588,6 @@
       "pageCount": "共 {n} 页",
       "pageOf": "第 {n} 页，共 {total} 页",
       "password": "密码",
-      "placeHint": "点击签名将其放到页面上，然后拖动来移动它，拖动角落来调整大小。",
-      "placeSignature": "将此签名放到当前页",
       "placedCount": "已放置 {n} 项",
       "prevPage": "上一页",
       "removeBackground": "移除白色背景",
@@ -606,8 +604,22 @@
       "uploadHint": "在白纸上签名后拍照或扫描的图片",
       "useSignature": "使用此签名",
       "wrongPassword": "密码不正确。",
-      "yourName": "你的姓名"
-    }
+      "yourName": "你的姓名",
+      "placeHint": "选择一个签名，然后在页面上点击要放置的位置。拖动可移动，拖动角落可调整大小。双击签名可将其放在页面中间。",
+      "placeSignature": "选择此签名以放置",
+      "deleteSignature": "删除此已保存的签名",
+      "remember": "记住我的签名",
+      "rememberHint": "仅保存在此设备的当前浏览器中。在公用电脑上请关闭此选项。",
+      "clickToPlace": "请在页面上点击要放置签名的位置。",
+      "clickToPlaceText": "在页面上点击以放置“{text}”。",
+      "cancel": "取消"
+    },
+    "howto": [
+      "拖入需要签名的 PDF。文件只会保留在你的设备上。",
+      "手写、输入或上传你的签名，然后在页面上点击要放置签名的位置。",
+      "拖动可移动签名，拖动角落可调整大小，姓名或今天的日期也可以用同样的方法添加。",
+      "点击“保存已签名的 PDF”并下载文件。如果需要，你的签名会被保存，方便下次使用。"
+    ]
   },
   "pdf-annotate": {
     "name": "PDF批注",

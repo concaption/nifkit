@@ -82,7 +82,7 @@
   <button class="fab" part="fab" title="Nifkit tools (Alt+Shift+N)" aria-label="Nifkit tools">${MARK}<span class="dot"></span><span class="x" title="Hide on this site">×</span></button>
   <button class="pill"><span class="pl"></span><span class="close" aria-label="Dismiss">×</span></button>
   <div class="panel" role="dialog" aria-label="Nifkit tools">
-    <div class="head">${MARK}<input type="search" placeholder="Search 1,600+ tools" autocomplete="off" spellcheck="false"><button class="iconbtn set" title="Settings">⚙</button><button class="iconbtn cls" title="Close (Esc)">×</button></div>
+    <div class="head">${MARK}<input type="text" placeholder="Search 1,600+ tools" autocomplete="off" spellcheck="false"><button class="iconbtn set" title="Settings">⚙</button><button class="iconbtn cls" title="Close (Esc)">×</button></div>
     <div class="body"></div>
     <div class="foot"><span><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></span><a class="site">nifkit.com ↗</a></div>
   </div>
@@ -306,6 +306,7 @@
 
   function openPanel() {
     pill.classList.remove("show");
+    hideMenu();
     fab.classList.add("open");
     panel.classList.add("open");
     place();
@@ -372,7 +373,11 @@
     if (now - lastMove < 40) return;
     lastMove = now;
     const path = e.composedPath();
-    if (path.includes(host)) return;
+    if (path.includes(host)) {
+      if (!path.includes(hoverBtn) && !path.includes(menu)) hideHover();
+      return;
+    }
+    if (panel.classList.contains("open")) return;
     const t = targetFor(e.target);
     if (t) showHover(t);
     else if (hoverTarget && !path.includes(hoverTarget.el)) hideHover();

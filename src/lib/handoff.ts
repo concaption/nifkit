@@ -187,3 +187,51 @@ export function takeHandoff(slug: string): Pending | null {
 }
 
 export const toolInput = (slug: string): Entry | undefined => IN[slug];
+
+// ---- input handed over by the Nifkit browser extension ------------------------------------------------------
+// The extension opens /<locale>/<slug>/#nk=<token>&nkx=<extension id> and keeps the input (a page address,
+// selected text, or the PDF / image the user was looking at) under that one-time token. We ask for it with
+// chrome.runtime.sendMessage, which only works because the extension lists nifkit.com in externally_connectable.
+// Files come in base64 parts so a large PDF fits the 64 MB message limit. Nothing touches a server.
+type ExtReply = { ok: boolean; text?: string; name?: string; type?: string; size?: number; parts?: number; part?: number; data?: string };
+type ChromeRuntime = { sendMessage: (id: string, msg: unknown, cb: (r: ExtReply | undefined) => void) => void; lastError?: unknown };
+
+/** Reads and clears #nk=... from the address. */
+export function extensionHandoffRequest(): { token: string; ext: string } | null {
+  if (typeof location === "undefined" || !location.hash.startsWith("#nk=")) return null;
+  const h = new URLSearchParams(location.hash.slice(1));
+  const token = h.get("nk") || "";
+  const ext = h.get("nkx") || "";
+  history.replaceState(history.state, "", location.pathname + location.search);
+  return /^[0-9a-f]{32}$/.test(token) && /^[a-p]{32}$/.test(ext) ? { token, ext } : null;
+}
+
+export async function takeExtensionHandoff(slug: string, req: { token: string; ext: string }): Promise<Pending | null> {
+  const rt = (globalThis as { chrome?: { runtime?: ChromeRuntime } }).chrome?.runtime;
+  if (!rt?.sendMessage) return null;
+  const ask = (part: number) =>
+    new Promise<ExtReply | undefined>((resolve) => {
+      try {
+        rt.sendMessage(req.ext, { type: "nifkit:take", token: req.token, part }, (r) => {
+          void rt.lastError;
+          resolve(r);
+        });
+      } catch {
+        resolve(undefined);
+      }
+    });
+  const first = await ask(0);
+  if (!first?.ok) return null;
+  if (first.text != null) return { slug, text: first.text, at: Date.now() };
+  const chunks: Uint8Array[] = [];
+  for (let i = 0; i < (first.parts || 1); i++) {
+    const r = i === 0 ? first : await ask(i);
+    if (!r?.ok || r.data == null) return null;
+    const bin = atob(r.data);
+    const bytes = new Uint8Array(bin.length);
+    for (let j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
+    chunks.push(bytes);
+  }
+  const file = new File(chunks as BlobPart[], first.name || "file", { type: first.type || "" });
+  return { slug, files: [file], at: Date.now() };
+}

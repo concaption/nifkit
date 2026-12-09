@@ -588,8 +588,6 @@
       "pageCount": "{n} páginas",
       "pageOf": "Página {n} de {total}",
       "password": "Contraseña",
-      "placeHint": "Haz clic en una firma para colocarla en la página; luego arrástrala para moverla y usa la esquina para cambiar su tamaño.",
-      "placeSignature": "Colocar esta firma en la página actual",
       "placedCount": "{n} elementos colocados",
       "prevPage": "Página anterior",
       "removeBackground": "Quitar el fondo blanco",
@@ -606,8 +604,22 @@
       "uploadHint": "Una foto o un escaneo de tu firma sobre papel blanco",
       "useSignature": "Usar esta firma",
       "wrongPassword": "Esa contraseña no es correcta.",
-      "yourName": "Tu nombre"
-    }
+      "yourName": "Tu nombre",
+      "placeHint": "Elige una firma y luego haz clic en la página donde quieres colocarla. Arrastra para moverla y usa la esquina para cambiar el tamaño. Haz doble clic en una firma para colocarla en el centro.",
+      "placeSignature": "Elige esta firma para colocarla",
+      "deleteSignature": "Eliminar esta firma guardada",
+      "remember": "Recordar mis firmas",
+      "rememberHint": "Se guardan solo en este navegador y en este dispositivo. Desactívalo en un ordenador compartido.",
+      "clickToPlace": "Haz clic en la página donde quieres colocar tu firma.",
+      "clickToPlaceText": "Haz clic en la página para colocar \"{text}\".",
+      "cancel": "Cancelar"
+    },
+    "howto": [
+      "Suelta el PDF que necesitas firmar. Se queda en tu dispositivo.",
+      "Dibuja, escribe o sube tu firma y luego haz clic en la página donde quieres colocarla.",
+      "Arrastra para moverla, usa la esquina para cambiar el tamaño y añade tu nombre o la fecha de hoy de la misma forma.",
+      "Pulsa Guardar PDF firmado y descarga el archivo. Si quieres, tus firmas se recordarán para la próxima vez."
+    ]
   },
   "pdf-annotate": {
     "name": "Anotar PDF",

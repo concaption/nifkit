@@ -588,8 +588,6 @@
       "pageCount": "{n} Seiten",
       "pageOf": "Seite {n} von {total}",
       "password": "Passwort",
-      "placeHint": "Klicke auf eine Unterschrift, um sie auf der Seite zu platzieren. Dann ziehen zum Verschieben, an der Ecke die Größe ändern.",
-      "placeSignature": "Diese Unterschrift auf der aktuellen Seite platzieren",
       "placedCount": "{n} Elemente platziert",
       "prevPage": "Vorherige Seite",
       "removeBackground": "Weißen Hintergrund entfernen",
@@ -606,8 +604,22 @@
       "uploadHint": "Ein Foto oder Scan deiner Unterschrift auf weißem Papier",
       "useSignature": "Diese Unterschrift verwenden",
       "wrongPassword": "Das Passwort ist falsch.",
-      "yourName": "Dein Name"
-    }
+      "yourName": "Dein Name",
+      "placeHint": "Wähle eine Unterschrift und klicke dann auf die Stelle der Seite, an der sie stehen soll. Zum Verschieben ziehen, über die Ecke die Größe ändern. Doppelklicke auf eine Unterschrift, um sie in der Mitte einzufügen.",
+      "placeSignature": "Diese Unterschrift auswählen und platzieren",
+      "deleteSignature": "Diese gespeicherte Unterschrift löschen",
+      "remember": "Meine Unterschriften merken",
+      "rememberHint": "Wird nur in diesem Browser auf diesem Gerät gespeichert. Auf einem gemeinsam genutzten Computer ausschalten.",
+      "clickToPlace": "Klicke auf die Stelle der Seite, an der deine Unterschrift stehen soll.",
+      "clickToPlaceText": "Klicke auf die Seite, um „{text}“ zu platzieren.",
+      "cancel": "Abbrechen"
+    },
+    "howto": [
+      "Ziehe das PDF, das du unterschreiben möchtest, hierher. Es bleibt auf deinem Gerät.",
+      "Zeichne, tippe oder lade deine Unterschrift hoch und klicke dann auf die Stelle der Seite, an der sie stehen soll.",
+      "Zum Verschieben ziehen, über die Ecke die Größe ändern. Deinen Namen oder das heutige Datum fügst du auf dieselbe Weise hinzu.",
+      "Klicke auf „Signiertes PDF speichern“ und lade die Datei herunter. Auf Wunsch werden deine Unterschriften für das nächste Mal gespeichert."
+    ]
   },
   "pdf-annotate": {
     "name": "PDF kommentieren",

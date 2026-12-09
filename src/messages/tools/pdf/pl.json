@@ -588,8 +588,6 @@
       "pageCount": "Liczba stron: {n}",
       "pageOf": "Strona {n} z {total}",
       "password": "Hasło",
-      "placeHint": "Kliknij podpis, aby umieścić go na stronie, potem przeciągnij go w wybrane miejsce i zmień rozmiar za róg.",
-      "placeSignature": "Umieść ten podpis na bieżącej stronie",
       "placedCount": "Umieszczone elementy: {n}",
       "prevPage": "Poprzednia strona",
       "removeBackground": "Usuń białe tło",
@@ -606,8 +604,22 @@
       "uploadHint": "Zdjęcie lub skan podpisu na białym papierze",
       "useSignature": "Użyj tego podpisu",
       "wrongPassword": "Nieprawidłowe hasło.",
-      "yourName": "Imię i nazwisko"
-    }
+      "yourName": "Imię i nazwisko",
+      "placeHint": "Wybierz podpis, a następnie kliknij miejsce na stronie, w którym ma się znaleźć. Przeciągnij, aby go przesunąć, i użyj rogu, aby zmienić rozmiar. Kliknij podpis dwukrotnie, aby wstawić go na środku.",
+      "placeSignature": "Wybierz ten podpis, aby go umieścić",
+      "deleteSignature": "Usuń ten zapisany podpis",
+      "remember": "Zapamiętaj moje podpisy",
+      "rememberHint": "Zapisane tylko w tej przeglądarce na tym urządzeniu. Wyłącz na wspólnym komputerze.",
+      "clickToPlace": "Kliknij miejsce na stronie, w którym ma się znaleźć Twój podpis.",
+      "clickToPlaceText": "Kliknij na stronie, aby umieścić „{text}”.",
+      "cancel": "Anuluj"
+    },
+    "howto": [
+      "Upuść plik PDF, który chcesz podpisać. Pozostaje na Twoim urządzeniu.",
+      "Narysuj, wpisz lub prześlij swój podpis, a następnie kliknij miejsce na stronie, w którym ma się znaleźć.",
+      "Przeciągnij, aby go przesunąć, użyj rogu, aby zmienić rozmiar, i w ten sam sposób dodaj swoje imię i nazwisko lub dzisiejszą datę.",
+      "Kliknij Zapisz podpisany PDF i pobierz plik. Twoje podpisy zostaną zapamiętane na następny raz, jeśli tego chcesz."
+    ]
   },
   "pdf-annotate": {
     "name": "Adnotacje w PDF",

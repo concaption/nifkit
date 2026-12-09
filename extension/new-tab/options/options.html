@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nifkit settings</title>
+<link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="options.css">
+<script src="../theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <svg class="mark" viewBox="3 3 42 42" aria-hidden="true"><path class="ink" d="M9 7h5a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4Z"/><path class="brand" d="M20.5 7H29A14 14 0 0 1 43 21H20.5Z"/><path class="ink" d="M34 23.5h5a4 4 0 0 1 4 4v9.5a4 4 0 0 1-4 4h-5a4 4 0 0 1-4-4v-9.5a4 4 0 0 1 4-4Z"/></svg>
+    <div><h1>Nifkit settings</h1><p class="sub">Version <span id="ver"></span> · saved automatically <span id="saved" class="saved">Saved</span></p></div>
+  </header>
+
+  <section id="welcome" class="card hero" hidden>
+    <h2>Welcome to Nifkit 2</h2>
+    <p>Nifkit now goes with you as you browse. Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> on any page to search all tools, click the Nifkit icon in the toolbar, or right-click text, images and PDF links. Your new tab works the same as before.</p>
+  </section>
+
+  <nav class="tabs" id="nav">
+    <a href="#page">On pages</a><a href="#suggest">Suggestions</a><a href="#open">Opening tools</a><a href="#menus">Menus &amp; shortcuts</a><a href="#newtab">New tab</a><a href="#privacy">Privacy &amp; data</a>
+  </nav>
+
+  <section class="card" id="access">
+    <div class="line">
+      <div class="grow"><h3>Site access</h3><p id="accessText">Needed for the floating button, the buttons on images and videos, and suggestions while you browse. Nifkit never sends page content anywhere: it only reads a page when you open a tool with it.</p></div>
+      <button class="btn primary" id="grant">Allow on all sites</button>
+      <button class="btn" id="revoke" hidden>Turn off</button>
+    </div>
+    <div class="line sub-line" id="fileLine">
+      <div class="grow"><h4>PDFs and images on your computer (file://)</h4><p id="fileText"></p></div>
+      <button class="btn" id="fileBtn">Open extension details</button>
+    </div>
+  </section>
+
+  <section class="card" id="page">
+    <h2>On pages</h2>
+    <label class="opt"><span><b>Floating Nifkit button</b><small>A small button at the edge of every page. Click it to search all tools; drag it to move it.</small></span><input type="checkbox" data-k="floating"></label>
+    <div class="opt sub-opt"><span><b>Side</b></span><div class="seg" data-k="floatingSide"><button value="left">Left</button><button value="right">Right</button></div></div>
+    <div class="opt sub-opt"><span><b>Height on screen</b><small><span id="yval"></span>% from the top</small></span><input type="range" min="5" max="92" data-k="floatingY" data-num></div>
+    <label class="opt sub-opt"><span><b>Tuck it into the edge</b><small>Half hidden until you point at it.</small></span><input type="checkbox" data-k="floatingCompact"></label>
+    <label class="opt"><span><b>Button on images</b><small>Point at a large image to compress, resize, convert, crop or read text from it.</small></span><input type="checkbox" data-k="imageButtons"></label>
+    <label class="opt"><span><b>Button on YouTube videos</b><small>Point at the player to grab the thumbnail, link to the current time or get the embed code.</small></span><input type="checkbox" data-k="videoButtons"></label>
+    <div class="opt col">
+      <span><b>Hidden on these sites</b><small>Nothing from Nifkit shows on these sites. <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> still opens search there.</small></span>
+      <div class="chips" id="blocked"></div>
+      <form id="blockForm" class="inline"><input id="blockInput" placeholder="example.com" autocomplete="off"><button class="btn">Add</button></form>
+    </div>
+  </section>
+
+  <section class="card" id="suggest">
+    <h2>Suggestions</h2>
+    <label class="opt"><span><b>Suggest tools for the page you are on</b><small>Shown at the top of the search panel and the toolbar popup.</small></span><input type="checkbox" data-k="suggest"></label>
+    <label class="opt sub-opt"><span><b>Show a hint next to the button</b><small>For example “Edit this PDF” when you open a PDF. Once per page.</small></span><input type="checkbox" data-k="suggestPill"></label>
+    <label class="opt sub-opt"><span><b>Label on the toolbar icon</b><small>PDF, YT, IMG or the number of matching tools.</small></span><input type="checkbox" data-k="badge"></label>
+    <div class="opt col sub-opt"><span><b>Suggest for</b></span><div class="grid" id="contexts"></div></div>
+  </section>
+
+  <section class="card" id="open">
+    <h2>Opening tools</h2>
+    <div class="opt"><span><b>Open tools in</b></span><div class="seg" data-k="openIn"><button value="tab">New tab</button><button value="current">This tab</button><button value="window">New window</button></div></div>
+    <div class="opt"><span><b>Tool language</b><small>The language of nifkit.com pages opened from here.</small></span><select data-k="locale" id="locale"></select></div>
+    <div class="opt"><span><b>Appearance</b><small>Popup, search panel and buttons.</small></span><div class="seg" data-k="theme"><button value="auto">System</button><button value="light">Light</button><button value="dark">Dark</button></div></div>
+  </section>
+
+  <section class="card" id="menus">
+    <h2>Menus &amp; shortcuts</h2>
+    <label class="opt"><span><b>Right-click menus</b><small>Selected text, images, links, PDF links and pages get a Nifkit entry.</small></span><input type="checkbox" data-k="contextMenus"></label>
+    <div class="opt col"><span><b>Keyboard shortcuts</b></span><div id="shortcuts" class="kbds"></div><p class="hint">Change them at <a href="#" id="shortcutLink">chrome://extensions/shortcuts</a>.</p></div>
+  </section>
+
+  <section class="card" id="newtab">
+    <h2>New tab</h2>
+    <p>Every new tab opens Nifkit. Choose what it shows (Start page, bookmarks, favourites, the last page or a tool) in nifkit.com <b>Settings &gt; Start</b>. Bookmarks and Start page settings live on nifkit.com, so they are the same in every tab.</p>
+    <p><a class="btn" id="startLink" href="https://nifkit.com/en/settings/#s-start" target="_blank">Open Start page settings ↗</a></p>
+    <p class="hint">To get Chrome's own new tab back, remove the extension or turn it off at chrome://extensions. Chrome does not let an extension switch its new tab off by itself.</p>
+  </section>
+
+  <section class="card" id="privacy">
+    <h2>Privacy &amp; data</h2>
+    <ul class="plain">
+      <li>All 1,600+ tools run in your browser on nifkit.com. Files are not uploaded.</li>
+      <li>The extension reads a page only when you open a tool with it (the address, the selected text, or the PDF or image), and hands it straight to the tool page in your browser.</li>
+      <li>Search works offline from a tool list built into the extension. No analytics, no tracking in the extension.</li>
+      <li>Settings sync with your browser account; favourites and recent tools stay on this device.</li>
+    </ul>
+    <div class="line"><div class="grow"><h4>Favourites and recent tools</h4><p id="listInfo"></p></div><button class="btn" id="clearLists">Clear</button></div>
+    <div class="line"><div class="grow"><h4>Reset all settings</h4><p>Back to the defaults. Does not touch your nifkit.com bookmarks.</p></div><button class="btn" id="reset">Reset</button></div>
+  </section>
+  <footer class="foot"><a href="https://nifkit.com/" target="_blank">nifkit.com</a> · <a href="https://github.com/concaption/nifkit" target="_blank">Source code</a> · <a href="https://nifkit.com/privacy/" target="_blank">Privacy</a></footer>
+</div>
+<script type="module" src="options.js"></script>
+</body>
+</html>

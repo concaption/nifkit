@@ -1,8 +1,9 @@
 "use client";
-// On a tool page opened from the home page's "paste or drop anything" panel: fill the tool's own file
-// input (as if the user picked the file) or its main text box with what was handed over.
-import { useEffect, useRef } from "react";
-import { accepts, takeHandoff } from "@/lib/handoff";
+// On a tool page opened from the home page's "paste or drop anything" panel, or from the Nifkit browser
+// extension (#nk=<token>): fill the tool's own file input (as if the user picked the file) or its main text
+// box with what was handed over.
+import { useEffect, useRef, useState } from "react";
+import { accepts, extensionHandoffRequest, takeExtensionHandoff, takeHandoff } from "@/lib/handoff";
 
 const setNative = (el: HTMLTextAreaElement | HTMLInputElement, value: string) => {
   const proto = el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
@@ -35,8 +36,19 @@ const currentText = (el: HTMLElement) => (el instanceof HTMLTextAreaElement || e
 export default function HandoffReceiver({ slug }: { slug: string }) {
   // Taken once per mount; the ref keeps it across React's development double-run of effects.
   const got = useRef<ReturnType<typeof takeHandoff> | undefined>(undefined);
+  const [fromExt, setFromExt] = useState<ReturnType<typeof takeHandoff>>(null);
+  useEffect(() => {
+    const req = extensionHandoffRequest();
+    if (!req) return;
+    let live = true;
+    takeExtensionHandoff(slug, req).then((p) => live && p && setFromExt(p));
+    return () => {
+      live = false;
+    };
+  }, [slug]);
   useEffect(() => {
     if (got.current === undefined) got.current = takeHandoff(slug);
+    if (fromExt) got.current = fromExt;
     const p = got.current;
     const panel = document.querySelector("[data-tool-panel]");
     if (!p || !panel) return;
@@ -76,6 +88,6 @@ export default function HandoffReceiver({ slug }: { slug: string }) {
       clearTimeout(stop);
       clearTimeout(timer);
     };
-  }, [slug]);
+  }, [slug, fromExt]);
   return null;
 }

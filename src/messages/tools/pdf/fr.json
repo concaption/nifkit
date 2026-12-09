@@ -588,8 +588,6 @@
       "pageCount": "{n} pages",
       "pageOf": "Page {n} sur {total}",
       "password": "Mot de passe",
-      "placeHint": "Cliquez sur une signature pour la placer sur la page, puis faites-la glisser pour la déplacer et utilisez le coin pour la redimensionner.",
-      "placeSignature": "Placer cette signature sur la page actuelle",
       "placedCount": "{n} éléments placés",
       "prevPage": "Page précédente",
       "removeBackground": "Supprimer le fond blanc",
@@ -606,8 +604,22 @@
       "uploadHint": "Une photo ou un scan de votre signature sur papier blanc",
       "useSignature": "Utiliser cette signature",
       "wrongPassword": "Ce mot de passe est incorrect.",
-      "yourName": "Votre nom"
-    }
+      "yourName": "Votre nom",
+      "placeHint": "Choisissez une signature, puis cliquez sur la page à l'endroit où elle doit apparaître. Faites-la glisser pour la déplacer et utilisez le coin pour la redimensionner. Double-cliquez sur une signature pour la placer au centre.",
+      "placeSignature": "Choisir cette signature pour la placer",
+      "deleteSignature": "Supprimer cette signature enregistrée",
+      "remember": "Mémoriser mes signatures",
+      "rememberHint": "Enregistrées uniquement dans ce navigateur, sur cet appareil. Désactivez cette option sur un ordinateur partagé.",
+      "clickToPlace": "Cliquez sur la page à l'endroit où votre signature doit apparaître.",
+      "clickToPlaceText": "Cliquez sur la page pour placer « {text} ».",
+      "cancel": "Annuler"
+    },
+    "howto": [
+      "Déposez le PDF à signer. Il reste sur votre appareil.",
+      "Dessinez, saisissez ou importez votre signature, puis cliquez sur la page à l'endroit où elle doit apparaître.",
+      "Faites-la glisser pour la déplacer, utilisez le coin pour la redimensionner, et ajoutez votre nom ou la date du jour de la même façon.",
+      "Cliquez sur Enregistrer le PDF signé et téléchargez le fichier. Vos signatures sont mémorisées pour la prochaine fois si vous le souhaitez."
+    ]
   },
   "pdf-annotate": {
     "name": "Annoter PDF",

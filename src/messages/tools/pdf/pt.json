@@ -588,8 +588,6 @@
       "pageCount": "{n} páginas",
       "pageOf": "Página {n} de {total}",
       "password": "Senha",
-      "placeHint": "Clique em uma assinatura para colocá-la na página, arraste para mover e use o canto para redimensionar.",
-      "placeSignature": "Colocar esta assinatura na página atual",
       "placedCount": "{n} itens inseridos",
       "prevPage": "Página anterior",
       "removeBackground": "Remover fundo branco",
@@ -606,8 +604,22 @@
       "uploadHint": "Uma foto ou digitalização da sua assinatura em papel branco",
       "useSignature": "Usar esta assinatura",
       "wrongPassword": "Senha incorreta.",
-      "yourName": "Seu nome"
-    }
+      "yourName": "Seu nome",
+      "placeHint": "Escolha uma assinatura e clique na página onde ela deve ficar. Arraste para mover e use o canto para redimensionar. Clique duas vezes em uma assinatura para colocá-la no centro.",
+      "placeSignature": "Escolha esta assinatura para posicioná-la",
+      "deleteSignature": "Excluir esta assinatura salva",
+      "remember": "Lembrar minhas assinaturas",
+      "rememberHint": "Salvas apenas neste navegador, neste dispositivo. Desative em um computador compartilhado.",
+      "clickToPlace": "Clique na página onde sua assinatura deve ficar.",
+      "clickToPlaceText": "Clique na página para posicionar \"{text}\".",
+      "cancel": "Cancelar"
+    },
+    "howto": [
+      "Solte o PDF que você precisa assinar. Ele permanece no seu dispositivo.",
+      "Desenhe, digite ou envie sua assinatura e depois clique na página onde ela deve ficar.",
+      "Arraste para mover, use o canto para redimensionar e adicione seu nome ou a data de hoje da mesma forma.",
+      "Clique em Salvar PDF assinado e baixe o arquivo. Se quiser, suas assinaturas ficam salvas para a próxima vez."
+    ]
   },
   "pdf-annotate": {
     "name": "Anotar PDF",
