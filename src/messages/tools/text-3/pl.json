@@ -9,7 +9,13 @@
       "eachWord": "Każde słowo",
       "perLine": "Wiersz po wierszu",
       "placeholder": "Wpisz lub wklej tekst do odwrócenia"
-    }
+    },
+    "howto": [
+      "Wpisz lub wklej tekst, który chcesz odwrócić.",
+      "Wybierz Znaki, Kolejność słów lub Każde słowo.",
+      "Opcja Linia po linii jest włączona, więc każda linia jest odwracana osobno. Wyłącz ją, aby odwrócić cały tekst.",
+      "Skopiuj odwrócony tekst lub pobierz go jako plik tekstowy."
+    ]
   },
   "remove-punctuation": {
     "name": "Usuwanie interpunkcji",
@@ -23,7 +29,13 @@
       "collapse": "Usuń zbędne spacje",
       "keep": "Zawsze zachowaj te znaki",
       "removed": "Usunięto znaków: {n}"
-    }
+    },
+    "howto": [
+      "Wklej lub wpisz tekst albo otwórz plik tekstowy.",
+      "Wybierz, czy zachować apostrofy i łączniki wewnątrz słów, czy usunąć też symbole.",
+      "Dodaj znaki, które mają zawsze zostać, i włącz opcję Usuń zbędne spacje.",
+      "Skopiuj oczyszczony tekst lub pobierz go jako plik tekstowy."
+    ]
   },
   "text-truncate": {
     "name": "Skracanie tekstu",
@@ -44,7 +56,13 @@
       "wordBoundary": "Nie ucinaj słów",
       "countEllipsis": "Wielokropek wlicza się do limitu",
       "summary": "Skrócono wierszy: {cut} z {total}"
-    }
+    },
+    "howto": [
+      "Wklej lub wpisz tekst albo otwórz plik tekstowy.",
+      "Wybierz Znaki lub Słowa i ustaw Maksimum.",
+      "Wybierz Wielokropek, miejsce cięcia oraz czy przycinać każdą linię osobno.",
+      "Skopiuj skrócony tekst lub pobierz go jako plik tekstowy."
+    ]
   },
   "letter-frequency": {
     "name": "Licznik częstotliwości liter",
@@ -72,7 +90,13 @@
       "icMixed": "Indeks koincydencji leży między wartością dla angielskiego a tekstem losowym. Im więcej tekstu, tym wyraźniejszy wynik.",
       "shiftGuess": "Najlepsze przesunięcie Cezara: {n}. Tekst odszyfrowany z tym przesunięciem:",
       "noShift": "Litery najlepiej pasują do angielskiego bez przesunięcia, więc to nie jest szyfr Cezara."
-    }
+    },
+    "howto": [
+      "Wklej dowolny tekst lub szyfrogram albo otwórz plik tekstowy.",
+      "Wybierz Tylko od A do Z lub Rozróżniaj wielkie i małe litery oraz sposób sortowania.",
+      "Porównaj swoje litery z typowym tekstem angielskim na wykresie i przeczytaj wskazówki dotyczące szyfru.",
+      "Skopiuj wyniki zliczania lub pobierz je jako CSV."
+    ]
   },
   "palindrome-checker": {
     "name": "Sprawdzanie palindromów",
@@ -100,7 +124,13 @@
       "longestHint": "Szukany między słowami, z pominięciem spacji i interpunkcji.",
       "wordsTitle": "Słowa-palindromy (3+ liter)",
       "none": "Nie znaleziono"
-    }
+    },
+    "howto": [
+      "Wpisz słowa lub frazy, po jednej w linii, albo wklej dowolny tekst.",
+      "Wybierz Sprawdzaj: Każdą linię lub Cały tekst.",
+      "Ustaw opcje Ignoruj wielkość liter, Ignoruj spacje i interpunkcję oraz Ignoruj znaki diakrytyczne.",
+      "Zobacz, które linie są palindromami, i znajdź najdłuższy palindrom w tekście."
+    ]
   },
   "word-unscrambler": {
     "name": "Układanie słów z liter",
@@ -125,7 +155,13 @@
       "lettersGroup": "Liter: {n} ({count})",
       "more": "i {n} więcej",
       "note": "Korzysta z listy ok. 275 000 angielskich słów, także rzadkich i archaicznych. Punktacja opiera się na standardowych wartościach liter ze Scrabble; puste kostki dają 0."
-    }
+    },
+    "howto": [
+      "Wpisz swoje litery, używając ? lub * jako pustej płytki.",
+      "Ustaw Min. długość lub włącz Użyj wszystkich liter, aby znaleźć dokładne anagramy.",
+      "Zawęź wyniki za pomocą opcji Wzorzec, Zaczyna się od, Kończy się na lub Zawiera.",
+      "Posortuj według długości, punktów lub od A do Z, a potem skopiuj potrzebne słowa."
+    ]
   },
   "text-similarity-checker": {
     "name": "Porównywanie podobieństwa tekstów",
@@ -150,7 +186,13 @@
       "dice": "Pary znaków (Dice)",
       "diceHint": "Pokrycie sekwencji dwuliterowych. Odporne na literówki i końcówki wyrazów.",
       "wordEdits": "Odległość edycyjna na poziomie słów: dodano, usunięto lub zmieniono słów: {n}."
-    }
+    },
+    "howto": [
+      "Wklej lub otwórz pierwszy tekst jako Tekst A, a drugi jako Tekst B.",
+      "Ustaw opcje Ignoruj wielkość liter, Ignoruj interpunkcję i Ignoruj zbędne spacje.",
+      "Odczytaj ogólny procent podobieństwa.",
+      "Sprawdź cztery wyniki poniżej, aby zobaczyć, co jest podobne, a co się różni."
+    ]
   },
   "unicode-normalizer": {
     "name": "Normalizator Unicode",
@@ -176,7 +218,13 @@
       "noChanges": "W tej formie nic się nie zmienia.",
       "compareTitle": "Długość w każdej formie",
       "codePoints": "punkty kodowe"
-    }
+    },
+    "howto": [
+      "Wklej lub wpisz tekst albo otwórz plik tekstowy.",
+      "Wybierz Formę: NFC, NFD, NFKC lub NFKD.",
+      "Zobacz, które znaki się zmieniły, wraz z ich punktami kodowymi przed zmianą i po niej.",
+      "Skopiuj znormalizowany tekst lub pobierz go jako plik tekstowy."
+    ]
   },
   "json-array-to-text": {
     "name": "Tablica JSON na tekst",
@@ -200,7 +248,13 @@
       "badJson": "Nieprawidłowy JSON: {msg}",
       "notArray": "Nie znaleziono tablicy. Wklej tablicę JSON lub obiekt, który ją zawiera.",
       "count": "Pozycji: {n}"
-    }
+    },
+    "howto": [
+      "Wklej tablicę JSON lub otwórz plik JSON.",
+      "Wybierz opcję Połącz za pomocą, a jeśli elementy są obiektami, wskaż Pole z obiektów.",
+      "W razie potrzeby włącz Spłaszcz zagnieżdżone tablice, Pomiń puste elementy lub Usuń duplikaty.",
+      "Skopiuj zwykły tekst lub pobierz go jako plik tekstowy."
+    ]
   },
   "text-to-handwriting": {
     "name": "Tekst na pismo odręczne",
@@ -237,7 +291,13 @@
       "preview": "Podgląd strony pisanej ręcznie",
       "fontFail": "Nie udało się wczytać czcionki pisma odręcznego. Spróbuj innej czcionki lub opcji kursywy systemowej.",
       "fontNote": "Czcionki pisma odręcznego są pobierane z Google Fonts przy pierwszym użyciu; Twój tekst nigdy nie opuszcza urządzenia. Strony mają format A4 w 150 dpi."
-    }
+    },
+    "howto": [
+      "Wpisz lub wklej tekst, który ma zostać napisany ręcznie, albo otwórz plik tekstowy.",
+      "Wybierz Czcionkę odręczną, Kolor atramentu i Styl papieru.",
+      "Dostosuj Rozmiar liter, Odstęp między wierszami i Niedbałość, a następnie naciśnij Napisz od nowa, aby uzyskać inny wariant.",
+      "Pobierz strony jako PNG lub PDF."
+    ]
   },
   "leetspeak-converter": {
     "name": "Konwerter leetspeak",
@@ -254,7 +314,13 @@
       "keepNumbers": "Zachowaj samodzielne liczby (2026)",
       "placeholder": "Wpisz lub wklej tekst",
       "table": "Użyte zamienniki"
-    }
+    },
+    "howto": [
+      "Wpisz lub wklej tekst.",
+      "Wybierz Tekst na leet lub Leet na tekst.",
+      "Wybierz Alfabet i liczbę w opcji Zamieniane litery, a potem naciśnij Przetasuj, aby uzyskać nową mieszankę.",
+      "Skopiuj wynik lub pobierz go jako plik tekstowy."
+    ]
   },
   "old-english-text-generator": {
     "name": "Generator staroangielskiego tekstu",
@@ -268,6 +334,12 @@
       "changes": "Zmienione słowa: {n}",
       "blackletterHint": "Używa czcionki gotyckiej, jeśli jest na Twoim urządzeniu. Skopiowany tekst pozostaje zwykłymi literami.",
       "note": "To naśladuje wczesny nowoangielski dla zabawy, na podstawie słownika popularnych słów i zwrotów. To nie jest tłumaczenie na prawdziwy staroangielski (anglosaski)."
-    }
+    },
+    "howto": [
+      "Wpisz lub wklej współczesny tekst angielski albo otwórz plik tekstowy.",
+      "Jeśli chcesz, włącz opcję Używaj thou na początku zdań lub Pisownia w stylu Ye Olde.",
+      "Włącz Podgląd pismem gotyckim, aby zobaczyć tekst czcionką w stylu gotyckim.",
+      "Skopiuj tekst w dawnym stylu lub pobierz go jako plik tekstowy."
+    ]
   }
 }

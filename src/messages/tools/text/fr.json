@@ -82,7 +82,13 @@
       "link": "Lien",
       "linkPlaceholder": "Collez un lien",
       "linkApply": "Appliquer le lien"
-    }
+    },
+    "howto": [
+      "Commencez à écrire. Votre note s'enregistre dans ce navigateur au fur et à mesure et n'est jamais envoyée.",
+      "Tapez / pour ajouter des titres, des listes, des tâches et d'autres blocs.",
+      "Choisissez la police, la taille du texte et le thème du papier sous Apparence, et utilisez Historique pour restaurer une version précédente.",
+      "Copiez la note ou téléchargez-la en Markdown, en texte brut ou en page web."
+    ]
   },
   "word-counter": {
     "name": "Compteur de mots",
@@ -189,7 +195,13 @@
       "over": "{n} en trop",
       "left": "{n} restants",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Saisissez ou collez votre texte, ou ouvrez un fichier texte. Rien n'est envoyé.",
+      "Voyez les caractères, les caractères sans espaces, les octets et les lignes pendant la saisie.",
+      "Consultez le détail et les segments SMS pour les lettres, les chiffres, les emoji et l'encodage.",
+      "Voyez la place restante sous chaque limite de longueur, ou définissez une limite personnalisée."
+    ]
   },
   "case-converter": {
     "name": "Convertisseur de casse",
@@ -210,7 +222,13 @@
       "dot": "dot.case",
       "alternating": "aLtErNé",
       "inverse": "cASSE iNVERSÉE"
-    }
+    },
+    "howto": [
+      "Saisissez ou collez votre texte dans la zone de saisie.",
+      "Voyez-le aussitôt converti dans toutes les casses, de MAJUSCULES à camelCase et snake_case.",
+      "Appuyez sur Utiliser à côté d'une casse pour replacer ce résultat dans la zone de saisie.",
+      "Appuyez sur Copier à côté de la casse voulue."
+    ]
   },
   "text-diff": {
     "name": "Comparer deux textes",
@@ -234,7 +252,13 @@
       "removed": "supprimé",
       "identical": "Aucune différence",
       "openFile": "Ouvrir un fichier"
-    }
+    },
+    "howto": [
+      "Collez le texte original d'un côté et le texte modifié de l'autre, ou ouvrez des fichiers.",
+      "Choisissez de comparer par lignes, mots ou caractères, en vue côte à côte ou unifiée.",
+      "Activez Ignorer les espaces, Ignorer la casse ou Lignes modifiées seulement pour cibler les vrais changements.",
+      "Consultez les parties ajoutées et supprimées, ou téléchargez les changements dans un fichier .diff."
+    ]
   },
   "markdown-editor": {
     "name": "Éditeur Markdown",
@@ -269,7 +293,13 @@
       "stats": "{words} mots, {chars} caractères",
       "saved": "Brouillon enregistré dans ce navigateur",
       "openFile": "Ouvrir un fichier"
-    }
+    },
+    "howto": [
+      "Écrivez en Markdown ou ouvrez un fichier .md. Votre brouillon est enregistré dans ce navigateur.",
+      "Utilisez la barre d'outils pour les titres, le gras, les liens, les listes, les tableaux et les blocs de code.",
+      "Passez entre Écriture, Vue partagée et Aperçu pour voir la page mise en forme.",
+      "Téléchargez le résultat en .md ou .html, ou copiez le Markdown."
+    ]
   },
   "markdown-preview": {
     "name": "Visionneuse Markdown",
@@ -286,7 +316,13 @@
       "fullWidth": "Pleine largeur",
       "print": "Imprimer",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Déposez un fichier .md, .markdown ou .txt, ou collez du Markdown. Rien n'est envoyé.",
+      "Lisez-le mis en forme, avec un plan des titres pour y accéder rapidement.",
+      "Passez à Source, activez Pleine largeur ou traitez les sauts de ligne comme des <br>.",
+      "Imprimez-le, copiez le HTML ou téléchargez-le en fichier .html."
+    ]
   },
   "markdown-to-html": {
     "name": "Markdown en HTML",
@@ -300,7 +336,13 @@
       "newTab": "Ouvrir les liens dans un nouvel onglet",
       "fullDoc": "Document HTML complet",
       "sanitizedNote": "Les scripts, gestionnaires d'événements, iframes et liens dangereux sont retirés du résultat."
-    }
+    },
+    "howto": [
+      "Collez ou saisissez votre Markdown.",
+      "Choisissez des options comme les tableaux GitHub Flavored, les ancres de titre ou un document HTML complet.",
+      "Vérifiez l'aperçu en direct. Les scripts et les liens dangereux sont retirés du résultat.",
+      "Copiez le HTML ou téléchargez-le en fichier .html."
+    ]
   },
   "html-to-markdown": {
     "name": "HTML en Markdown",
@@ -319,7 +361,13 @@
       "inline": "En ligne",
       "reference": "Référence",
       "openFile": "Ouvrir un fichier"
-    }
+    },
+    "howto": [
+      "Collez votre HTML ou ouvrez un fichier HTML. Les scripts et le balisage dangereux sont d'abord retirés.",
+      "Lisez le Markdown au fil de la conversion.",
+      "Dans les options avancées, choisissez le style des titres, des puces, des blocs de code, de l'italique, du gras et des liens.",
+      "Copiez le Markdown ou téléchargez-le dans un fichier."
+    ]
   },
   "find-replace": {
     "name": "Rechercher et remplacer",
@@ -337,7 +385,13 @@
       "regexHint": "Utilisez $1, $2 pour les groupes, $& pour la correspondance entière, \\n pour un saut de ligne.",
       "openFile": "Ouvrir un fichier",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez ou saisissez votre texte, ou ouvrez un fichier.",
+      "Indiquez quoi rechercher et par quoi le remplacer, et voyez le nombre de correspondances.",
+      "Activez Ignorer la casse, Mots entiers ou Expression régulière si nécessaire.",
+      "Copiez ou téléchargez le résultat, ou appuyez sur Appliquer à la saisie pour continuer à modifier."
+    ]
   },
   "remove-duplicate-lines": {
     "name": "Supprimer les lignes en double",
@@ -353,7 +407,13 @@
       "openFile": "Ouvrir un fichier",
       "example": "Essayer un exemple",
       "summary": "{n} lignes supprimées"
-    }
+    },
+    "howto": [
+      "Collez vos lignes ou ouvrez un fichier texte.",
+      "Sous Conserver, choisissez Première occurrence, Dernière occurrence ou Lignes uniques seulement.",
+      "Activez Ignorer la casse, Supprimer les espaces en début et fin ou Supprimer les lignes vides si besoin, et voyez combien de lignes ont été retirées.",
+      "Copiez le résultat ou téléchargez-le en fichier texte."
+    ]
   },
   "sort-lines": {
     "name": "Trier des lignes",
@@ -375,7 +435,13 @@
       "openFile": "Ouvrir un fichier",
       "example": "Essayer un exemple",
       "summary": "{n} lignes"
-    }
+    },
+    "howto": [
+      "Collez vos lignes ou ouvrez un fichier texte.",
+      "Choisissez l'ordre : de A à Z, de Z à A, naturel, par longueur ou par nombre dans la ligne.",
+      "Activez Ignorer la casse, Supprimer les espaces en début et fin, Supprimer les doublons ou Supprimer les lignes vides si besoin.",
+      "Copiez les lignes triées ou téléchargez-les en fichier texte."
+    ]
   },
   "text-cleaner": {
     "name": "Nettoyeur de texte",
@@ -398,7 +464,13 @@
       "openFile": "Ouvrir un fichier",
       "summary": "{n} caractères supprimés",
       "reset": "Réinitialiser"
-    }
+    },
+    "howto": [
+      "Collez le texte à nettoyer ou ouvrez un fichier texte.",
+      "Cochez les corrections voulues : caractères invisibles, espaces inhabituelles, guillemets typographiques, lignes vides, etc.",
+      "Vérifiez le texte nettoyé et le nombre de caractères retirés. Appuyez sur Réinitialiser pour revenir aux réglages par défaut.",
+      "Copiez le texte propre ou téléchargez-le dans un fichier."
+    ]
   },
   "remove-extra-spaces": {
     "name": "Supprimer les espaces en trop",
@@ -412,7 +484,13 @@
       "join": "Rejoindre les lignes d'un paragraphe",
       "openFile": "Ouvrir un fichier",
       "summary": "{n} caractères supprimés"
-    }
+    },
+    "howto": [
+      "Collez votre texte ou ouvrez un fichier texte.",
+      "Les suites d'espaces sont réduites à une seule pendant la saisie.",
+      "Choisissez de conserver ou non l'indentation, de nettoyer les fins de ligne, de corriger les espaces avant la ponctuation ou de réduire les lignes vides.",
+      "Copiez le résultat ou téléchargez-le en fichier texte."
+    ]
   },
   "remove-empty-lines": {
     "name": "Supprimer les lignes vides",
@@ -425,7 +503,13 @@
       "trimEnds": "Nettoyer le début et la fin",
       "openFile": "Ouvrir un fichier",
       "summary": "{n} lignes supprimées"
-    }
+    },
+    "howto": [
+      "Collez votre texte ou ouvrez un fichier texte.",
+      "Choisissez Tout supprimer ou En garder une entre les blocs.",
+      "Décidez si les lignes ne contenant que des espaces comptent comme vides et s'il faut nettoyer le début et la fin.",
+      "Copiez le résultat ou téléchargez-le en fichier texte."
+    ]
   },
   "trim-whitespace": {
     "name": "Supprimer les espaces en début et fin",
@@ -440,7 +524,13 @@
       "removeBlank": "Supprimer les lignes vides",
       "openFile": "Ouvrir un fichier",
       "summary": "{n} caractères supprimés"
-    }
+    },
+    "howto": [
+      "Collez votre texte ou ouvrez un fichier texte.",
+      "Choisissez de supprimer les espaces des deux côtés, au début seulement ou à la fin seulement de chaque ligne.",
+      "Incluez les espaces insécables et autres espaces Unicode, et supprimez les lignes vides si besoin.",
+      "Copiez le texte nettoyé ou téléchargez-le dans un fichier."
+    ]
   },
   "lorem-ipsum": {
     "name": "Générateur de Lorem Ipsum",
@@ -464,7 +554,13 @@
       "pList": "Liste",
       "pListHint": "Six puces pour une liste de fonctionnalités.",
       "pHtmlHint": "Cinq paragraphes entourés de balises <p>, prêts à coller dans le code."
-    }
+    },
+    "howto": [
+      "Choisissez un préréglage, ou définissez la quantité et le type : paragraphes, phrases, mots ou éléments de liste.",
+      "Choisissez de commencer ou non par « Lorem ipsum ».",
+      "Activez les balises HTML pour obtenir le texte entouré de balises <p> ou <li>.",
+      "Copiez le texte ou téléchargez-le dans un fichier."
+    ]
   },
   "slug-generator": {
     "name": "Générateur de slug",
@@ -478,7 +574,13 @@
       "maxLength": "Longueur max.",
       "noLimit": "Sans limite",
       "openFile": "Ouvrir un fichier"
-    }
+    },
+    "howto": [
+      "Collez vos titres, un par ligne, ou ouvrez un fichier texte.",
+      "Choisissez le séparateur et laissez Minuscules et ASCII uniquement activés pour des URL propres.",
+      "Retirez les petits mots de liaison ou fixez une longueur maximale pour des slugs plus courts.",
+      "Copiez les slugs ou téléchargez-les en fichier texte."
+    ]
   },
   "text-analyzer": {
     "name": "Analyseur de texte",
@@ -522,7 +624,13 @@
       "veryHard": "Très difficile",
       "example": "Essayer un exemple",
       "charsNoSpaces": "Sans espaces"
-    }
+    },
+    "howto": [
+      "Collez un article, une dissertation ou tout autre texte, ou ouvrez un fichier texte. Rien n'est envoyé.",
+      "Consultez les totaux, les moyennes, le temps de lecture et le temps de parole.",
+      "Vérifiez les scores de lisibilité. Les formules sont conçues pour des textes en anglais.",
+      "Regardez les mots les plus fréquents, en ignorant si vous voulez les mots courants, ainsi que le mot et la phrase les plus longs."
+    ]
   },
   "reading-time": {
     "name": "Calculateur de temps de lecture",
@@ -548,7 +656,13 @@
       "min": "min",
       "s": "s",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez le texte à chronométrer, ou réglez Source sur Nombre de mots et saisissez un nombre.",
+      "Ajoutez le nombre d'images si le contenu en comporte.",
+      "Ajustez les vitesses de lecture et de parole si vous ou votre public lisez plus vite ou plus lentement.",
+      "Consultez les temps de lecture, de survol et de parole."
+    ]
   },
   "sentence-counter": {
     "name": "Compteur de phrases",
@@ -577,7 +691,13 @@
       "hard": "Difficile",
       "veryHard": "Très difficile",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez votre texte ou ouvrez un fichier texte.",
+      "Consultez le nombre de phrases, la longueur moyenne, la plus longue et la plus courte.",
+      "Réglez la longueur « Longue après » pour signaler les phrases trop longues.",
+      "Parcourez la liste de toutes les phrases, ou affichez seulement les longues pour les corriger."
+    ]
   },
   "paragraph-counter": {
     "name": "Compteur de paragraphes",
@@ -600,7 +720,13 @@
       "eachLine": "Chaque ligne",
       "skipShort": "Ignorer les titres et les lignes très courtes",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez ou saisissez votre texte, ou ouvrez un fichier. Rien n'est envoyé.",
+      "Choisissez si les paragraphes sont séparés par des lignes vides ou si chaque ligne en est un.",
+      "Cochez Ignorer les titres et les lignes très courtes pour ne compter que les vrais paragraphes.",
+      "Consultez les totaux et les moyennes, puis vérifiez les mots, phrases et caractères de chaque paragraphe dans le tableau."
+    ]
   },
   "line-counter": {
     "name": "Compteur de lignes",
@@ -624,7 +750,13 @@
       "repeatedLines": "Lignes répétées",
       "noRepeats": "Chaque ligne est unique.",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez du texte, du code ou une liste, ou ouvrez un fichier. Rien n'est envoyé.",
+      "Cochez Compter la ligne vide finale si la dernière ligne vide doit compter.",
+      "Cochez Ignorer les espaces à la comparaison pour traiter comme répétées les lignes qui ne diffèrent que par les espaces.",
+      "Consultez le nombre de lignes, puis les lignes les plus longues et les lignes répétées ci-dessous."
+    ]
   },
   "extract-emails": {
     "name": "Extraire des adresses e-mail",
@@ -649,7 +781,13 @@
       "uniqueCount": "Uniques",
       "placeholder": "Collez du texte, du HTML, un CSV ou un fichier journal",
       "openFile": "Ouvrir un fichier"
-    }
+    },
+    "howto": [
+      "Collez du texte, du HTML, du CSV ou un fichier journal, ou ouvrez-en un. Rien n'est envoyé.",
+      "Choisissez Supprimer les doublons, Trier et un séparateur pour la liste.",
+      "Ouvrez les options avancées pour repérer nom [at] site [dot] com, mettre en minuscules, ajouter mailto: ou ne garder que le domaine.",
+      "Copiez la liste ou téléchargez-la en fichier texte."
+    ]
   },
   "extract-urls": {
     "name": "Extraire des URL",
@@ -674,7 +812,13 @@
       "uniqueCount": "Uniques",
       "placeholder": "Collez du texte, du HTML, un CSV ou un fichier journal",
       "openFile": "Ouvrir un fichier"
-    }
+    },
+    "howto": [
+      "Collez du texte, du HTML, du CSV ou un fichier journal, ou ouvrez-en un. Rien n'est envoyé.",
+      "Choisissez Supprimer les doublons, Trier et un séparateur pour la liste.",
+      "Ouvrez les options avancées pour inclure les liens sans http, ajouter https://, retirer les paramètres de suivi ou ne garder que le domaine.",
+      "Copiez la liste ou téléchargez-la en fichier texte."
+    ]
   },
   "extract-phone-numbers": {
     "name": "Extraire des numéros de téléphone",
@@ -698,7 +842,13 @@
       "uniqueCount": "Uniques",
       "placeholder": "Collez du texte, du HTML, un CSV ou un fichier journal",
       "openFile": "Ouvrir un fichier"
-    }
+    },
+    "howto": [
+      "Collez du texte, du HTML, du CSV ou un fichier journal, ou ouvrez-en un. Rien n'est envoyé.",
+      "Choisissez Supprimer les doublons, Trier et un séparateur pour la liste.",
+      "Choisissez le format de sortie (tel quel ou chiffres seuls), un indicatif de pays par défaut et le nombre minimal de chiffres.",
+      "Copiez les numéros ou téléchargez-les en fichier texte."
+    ]
   },
   "extract-numbers": {
     "name": "Extraire des nombres",
@@ -728,7 +878,13 @@
       "uniqueCount": "Uniques",
       "placeholder": "Collez du texte, du HTML, un CSV ou un fichier journal",
       "openFile": "Ouvrir un fichier"
-    }
+    },
+    "howto": [
+      "Collez du texte, du HTML, du CSV ou un fichier journal, ou ouvrez-en un. Rien n'est envoyé.",
+      "Choisissez le format des nombres, point ou virgule décimale, et s'il faut garder les négatifs.",
+      "Choisissez Nombres entiers seulement, Normaliser, Supprimer les doublons, Trier et un séparateur selon vos besoins.",
+      "Consultez la somme, la moyenne, le minimum et le maximum, puis copiez ou téléchargez la liste."
+    ]
   },
   "strip-html-tags": {
     "name": "Supprimer les balises HTML",
@@ -740,7 +896,13 @@
       "images": "Conserver le texte alternatif des images",
       "collapse": "Réduire les espaces",
       "openFile": "Ouvrir un fichier"
-    }
+    },
+    "howto": [
+      "Collez du HTML ou ouvrez un fichier HTML. Rien n'est envoyé.",
+      "Choisissez Conserver les paragraphes et les sauts de ligne et Conserver les marqueurs de liste pour garder la mise en page.",
+      "Cochez Afficher les URL des liens, Conserver le texte alternatif des images ou Réduire les espaces si besoin.",
+      "Copiez le texte brut ou téléchargez-le en fichier texte."
+    ]
   },
   "smart-quotes": {
     "name": "Guillemets typographiques en droits",
@@ -754,7 +916,13 @@
       "ellipsisStraight": "Points de suspension en ...",
       "ellipsisCurly": "... en points de suspension",
       "openFile": "Ouvrir un fichier"
-    }
+    },
+    "howto": [
+      "Collez ou saisissez votre texte, ou ouvrez un fichier. Rien n'est envoyé.",
+      "Sous Convertir, choisissez Courbes vers droits ou Droits vers courbes.",
+      "Choisissez si les tirets et les points de suspension changent aussi.",
+      "Copiez le résultat ou téléchargez-le en fichier texte."
+    ]
   },
   "fancy-to-plain-text": {
     "name": "Texte stylisé en texte normal",
@@ -764,7 +932,13 @@
       "keepAccents": "Conserver les accents (é, ñ)",
       "flip": "Corriger le texte à l'envers",
       "openFile": "Ouvrir un fichier"
-    }
+    },
+    "howto": [
+      "Collez le texte Unicode stylisé, comme les lettres grasses ou cursives des publications sur les réseaux.",
+      "Cochez Retirer les barrés et les soulignements pour supprimer ces traits.",
+      "Choisissez Conserver les accents (é, ñ) et Remettre à l'endroit le texte retourné selon vos besoins.",
+      "Copiez le texte brut ou téléchargez-le en fichier texte."
+    ]
   },
   "line-numbers": {
     "name": "Numéroter les lignes",
@@ -784,7 +958,13 @@
       "spaces": "Espaces",
       "skipBlank": "Ignorer les lignes vides",
       "openFile": "Ouvrir un fichier"
-    }
+    },
+    "howto": [
+      "Collez ou saisissez votre texte, ou ouvrez un fichier. Rien n'est envoyé.",
+      "Choisissez le mode : ajouter des numéros ou retirer ceux existants.",
+      "Réglez Commencer à, Pas, Préfixe, le texte après le numéro, Remplissage et Ignorer les lignes vides.",
+      "Copiez le texte numéroté ou téléchargez-le en fichier texte."
+    ]
   },
   "reverse-lines": {
     "name": "Inverser des lignes",
@@ -798,7 +978,13 @@
       "keepHeader": "Garder la première ligne en haut",
       "removeBlank": "Supprimer les lignes vides",
       "openFile": "Ouvrir un fichier"
-    }
+    },
+    "howto": [
+      "Collez ou saisissez votre texte, ou ouvrez un fichier. Rien n'est envoyé.",
+      "Choisissez quoi inverser : l'ordre des lignes, les mots de chaque ligne, tous les mots ou les lettres.",
+      "Cochez Garder la première ligne en haut pour une ligne d'en-tête, ou Supprimer les lignes vides.",
+      "Copiez le résultat ou téléchargez-le en fichier texte."
+    ]
   },
   "shuffle-lines": {
     "name": "Mélanger des lignes",
@@ -814,7 +1000,13 @@
       "removeBlank": "Supprimer les lignes vides",
       "reshuffle": "Mélanger à nouveau",
       "openFile": "Ouvrir un fichier"
-    }
+    },
+    "howto": [
+      "Collez ou saisissez votre liste, ou ouvrez un fichier. Rien n'est envoyé.",
+      "Choisissez quoi mélanger : lignes, mots ou paragraphes, et combien en tirer.",
+      "Cochez Garder la première ligne en haut pour une ligne d'en-tête, ou Supprimer les lignes vides.",
+      "Appuyez de nouveau sur Mélanger pour un nouvel ordre, puis copiez ou téléchargez le résultat."
+    ]
   },
   "markdown-toc": {
     "name": "Générateur de table des matières Markdown",
@@ -833,7 +1025,13 @@
       "insert": "Insérer dans le document",
       "empty": "Aucun titre dans la plage sélectionnée",
       "note": "L'insertion place la table après le premier H1 entre des marqueurs <!-- toc -->, et la met à jour à cet endroit la fois suivante."
-    }
+    },
+    "howto": [
+      "Collez votre Markdown ou ouvrez un fichier .md. Rien n'est envoyé.",
+      "Choisissez les niveaux de titre, puces ou numéros, le marqueur, le retrait et Lier aux titres.",
+      "Appuyez sur Insérer dans le document pour placer la table après le premier H1, entre des marqueurs toc.",
+      "Copiez la table des matières ou téléchargez-la sous le nom toc.md."
+    ]
   },
   "markdown-formatter": {
     "name": "Formateur Markdown",
@@ -851,7 +1049,13 @@
       "tables": "Aligner les tableaux",
       "tabs": "Tabulations en espaces dans l'indentation",
       "openFile": "Ouvrir un fichier"
-    }
+    },
+    "howto": [
+      "Collez votre Markdown ou ouvrez un fichier .md. Rien n'est envoyé.",
+      "Choisissez le caractère de puce et la façon de numéroter les listes.",
+      "Choisissez les corrections : style des titres, mise en évidence, lignes vides, espaces en fin de ligne, alignement des tableaux et tabulations.",
+      "Copiez le Markdown remis au propre ou téléchargez-le en fichier .md."
+    ]
   },
   "markdown-link-extractor": {
     "name": "Extracteur de liens Markdown",
@@ -880,7 +1084,13 @@
       "kAutolink": "Lien automatique",
       "undefined": "Référence non définie",
       "unused": "Définition inutilisée"
-    }
+    },
+    "howto": [
+      "Collez votre Markdown ou ouvrez un fichier .md. Rien n'est envoyé.",
+      "Choisissez quoi afficher : Tout, Liens, Images ou Problèmes, et utilisez Filtrer pour affiner.",
+      "Cochez Inclure les URL nues ou URL uniques, et vérifiez les références non définies ou inutilisées.",
+      "Copiez les URL ou téléchargez la liste complète en fichier CSV."
+    ]
   },
   "markdown-diff": {
     "name": "Comparer du Markdown",
@@ -905,7 +1115,13 @@
       "removed": "supprimé",
       "identical": "Aucune différence",
       "openFile": "Ouvrir un fichier"
-    }
+    },
+    "howto": [
+      "Collez le Markdown original et le Markdown modifié, ou ouvrez un fichier pour chacun. Rien n'est envoyé.",
+      "Choisissez de comparer par lignes, mots ou caractères, en vue côte à côte ou unifiée.",
+      "Cochez Comparer le texte seul, Ignorer les espaces, Ignorer la casse ou Lignes modifiées seulement selon vos besoins.",
+      "Passez en revue les changements surlignés, puis appuyez sur Télécharger .diff pour enregistrer un correctif."
+    ]
   },
   "duplicate-word-finder": {
     "name": "Détecteur de mots en double",
@@ -928,7 +1144,13 @@
       "times": "{n} fois",
       "noOverused": "Aucun mot n'est répété aussi souvent.",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez votre brouillon ou ouvrez un fichier. Rien n'est envoyé.",
+      "Repérez les doublons involontaires comme « the the » et appuyez sur Tout corriger pour les supprimer.",
+      "Réglez Longueur minimale, Occurrences minimales et Ignorer les mots courants pour la liste des mots trop utilisés.",
+      "Consultez les mots les plus répétés pour trouver ceux à varier dans votre texte."
+    ]
   },
   "repeated-phrase-finder": {
     "name": "Détecteur d'expressions répétées",
@@ -948,6 +1170,12 @@
       "words": "Mots",
       "count": "Fois",
       "example": "Essayer un exemple"
-    }
+    },
+    "howto": [
+      "Collez votre texte ou ouvrez un fichier. Rien n'est envoyé.",
+      "Réglez la longueur des expressions en mots et le nombre minimal d'apparitions.",
+      "Choisissez Ignorer la casse, Ignorer les expressions faites uniquement de mots courants et Masquer les parties d'expressions plus longues.",
+      "Consultez le tableau des expressions répétées et téléchargez-le en fichier CSV."
+    ]
   }
 }

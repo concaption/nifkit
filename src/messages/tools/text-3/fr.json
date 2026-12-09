@@ -9,7 +9,13 @@
       "eachWord": "Chaque mot",
       "perLine": "Ligne par ligne",
       "placeholder": "Saisissez ou collez le texte à inverser"
-    }
+    },
+    "howto": [
+      "Saisissez ou collez le texte à inverser.",
+      "Choisissez Caractères, Ordre des mots ou Chaque mot.",
+      "L'option Ligne par ligne est activée : chaque ligne est inversée séparément. Désactivez-la pour inverser tout le texte.",
+      "Copiez le texte inversé ou téléchargez-le en fichier texte."
+    ]
   },
   "remove-punctuation": {
     "name": "Supprimer la ponctuation",
@@ -23,7 +29,13 @@
       "collapse": "Nettoyer les espaces en trop",
       "keep": "Toujours conserver ceux-ci",
       "removed": "{n} caractères supprimés"
-    }
+    },
+    "howto": [
+      "Collez ou saisissez votre texte, ou ouvrez un fichier texte.",
+      "Choisissez de conserver les apostrophes et traits d'union dans les mots, ou de supprimer aussi les symboles.",
+      "Ajoutez les caractères à toujours conserver et activez Nettoyer les espaces en trop.",
+      "Copiez le texte nettoyé ou téléchargez-le en fichier texte."
+    ]
   },
   "text-truncate": {
     "name": "Tronqueur de texte",
@@ -44,7 +56,13 @@
       "wordBoundary": "Ne pas couper les mots",
       "countEllipsis": "Les points de suspension comptent dans la limite",
       "summary": "{cut} lignes sur {total} raccourcies"
-    }
+    },
+    "howto": [
+      "Collez ou saisissez votre texte, ou ouvrez un fichier texte.",
+      "Choisissez Caractères ou Mots et définissez le Maximum.",
+      "Choisissez les Points de suspension, l'endroit où couper et s'il faut couper chaque ligne séparément.",
+      "Copiez le texte raccourci ou téléchargez-le en fichier texte."
+    ]
   },
   "letter-frequency": {
     "name": "Compteur de fréquence des lettres",
@@ -72,7 +90,13 @@
       "icMixed": "L'indice de coïncidence se situe entre celui de l'anglais et celui d'un texte aléatoire. Plus le texte est long, plus la lecture est claire.",
       "shiftGuess": "Meilleur décalage de César : {n}. Texte déchiffré avec ce décalage :",
       "noShift": "Les lettres correspondent déjà le mieux à l'anglais sans décalage : ce n'est donc pas un chiffre de César."
-    }
+    },
+    "howto": [
+      "Collez un texte ou un texte chiffré, ou ouvrez un fichier texte.",
+      "Choisissez Uniquement de A à Z ou Distinguer majuscules et minuscules, puis le mode de tri.",
+      "Comparez vos lettres à l'anglais courant dans le graphique et lisez les indices de déchiffrement.",
+      "Copiez les résultats ou téléchargez-les en CSV."
+    ]
   },
   "palindrome-checker": {
     "name": "Vérificateur de palindromes",
@@ -100,7 +124,13 @@
       "longestHint": "Trouvé à travers les mots, sans tenir compte des espaces et de la ponctuation.",
       "wordsTitle": "Mots palindromes (3 lettres ou plus)",
       "none": "Aucun trouvé"
-    }
+    },
+    "howto": [
+      "Saisissez des mots ou des phrases, un par ligne, ou collez un texte.",
+      "Choisissez Vérifier : Chaque ligne ou Texte entier.",
+      "Réglez Ignorer la casse, Ignorer les espaces et la ponctuation et Ignorer les accents.",
+      "Voyez quelles lignes sont des palindromes et quel est le plus long palindrome du texte."
+    ]
   },
   "word-unscrambler": {
     "name": "Déchiffreur de mots",
@@ -125,7 +155,13 @@
       "lettersGroup": "{n} lettres ({count})",
       "more": "et {n} de plus",
       "note": "Utilise une liste d'environ 275 000 mots anglais, y compris des mots rares et archaïques. Les scores utilisent les valeurs de lettres standard du Scrabble ; les jokers valent 0."
-    }
+    },
+    "howto": [
+      "Saisissez vos lettres, avec ? ou * pour un jeton blanc.",
+      "Définissez la Longueur min., ou activez Utiliser toutes les lettres pour les anagrammes exactes.",
+      "Affinez les résultats avec Motif, Commence par, Finit par ou Contient.",
+      "Triez par longueur, score ou de A à Z, puis copiez les mots voulus."
+    ]
   },
   "text-similarity-checker": {
     "name": "Comparateur de similarité de textes",
@@ -150,7 +186,13 @@
       "dice": "Paires de caractères (Dice)",
       "diceHint": "Recouvrement des séquences de deux lettres. Tolérant aux fautes de frappe et aux terminaisons de mots.",
       "wordEdits": "Distance d'édition au niveau des mots : {n} mots ajoutés, supprimés ou modifiés."
-    }
+    },
+    "howto": [
+      "Collez ou ouvrez le premier texte dans Texte A et le second dans Texte B.",
+      "Réglez Ignorer la casse, Ignorer la ponctuation et Ignorer les espaces en trop.",
+      "Lisez le pourcentage de similarité global.",
+      "Consultez les quatre scores en dessous pour voir les ressemblances et les différences."
+    ]
   },
   "unicode-normalizer": {
     "name": "Normalisateur Unicode",
@@ -176,7 +218,13 @@
       "noChanges": "Rien ne change avec cette forme.",
       "compareTitle": "Longueur dans chaque forme",
       "codePoints": "points de code"
-    }
+    },
+    "howto": [
+      "Collez ou saisissez votre texte, ou ouvrez un fichier texte.",
+      "Choisissez la Forme : NFC, NFD, NFKC ou NFKD.",
+      "Voyez les caractères modifiés, avec leurs points de code avant et après.",
+      "Copiez le texte normalisé ou téléchargez-le en fichier texte."
+    ]
   },
   "json-array-to-text": {
     "name": "Tableau JSON en texte",
@@ -200,7 +248,13 @@
       "badJson": "JSON non valide : {msg}",
       "notArray": "Aucun tableau trouvé. Collez un tableau JSON, ou un objet qui en contient un.",
       "count": "{n} éléments"
-    }
+    },
+    "howto": [
+      "Collez un tableau JSON ou ouvrez un fichier JSON.",
+      "Choisissez Joindre avec et, si les éléments sont des objets, un Champ des objets.",
+      "Activez au besoin Aplatir les tableaux imbriqués, Ignorer les éléments vides ou Supprimer les doublons.",
+      "Copiez le texte brut ou téléchargez-le en fichier texte."
+    ]
   },
   "text-to-handwriting": {
     "name": "Texte en écriture manuscrite",
@@ -237,7 +291,13 @@
       "preview": "Aperçu de la page manuscrite",
       "fontFail": "La police manuscrite n'a pas pu être chargée. Essayez une autre police ou l'option cursive de l'appareil.",
       "fontNote": "Les polices manuscrites sont téléchargées depuis Google Fonts la première fois ; votre texte ne quitte jamais votre appareil. Les pages sont au format A4 à 150 dpi."
-    }
+    },
+    "howto": [
+      "Saisissez ou collez le texte à écrire à la main, ou ouvrez un fichier texte.",
+      "Choisissez la Police manuscrite, la Couleur de l'encre et le Style de papier.",
+      "Ajustez la Taille des lettres, l'Interligne et le Désordre, puis appuyez sur Réécrire pour une nouvelle variante.",
+      "Téléchargez les pages en PNG ou en PDF."
+    ]
   },
   "leetspeak-converter": {
     "name": "Convertisseur Leetspeak",
@@ -254,7 +314,13 @@
       "keepNumbers": "Conserver les nombres seuls (2026)",
       "placeholder": "Saisissez ou collez du texte",
       "table": "Substitutions utilisées"
-    }
+    },
+    "howto": [
+      "Saisissez ou collez votre texte.",
+      "Choisissez Texte vers leet ou Leet vers texte.",
+      "Choisissez l'Alphabet et la quantité de Lettres remplacées, puis appuyez sur Mélanger pour une nouvelle combinaison.",
+      "Copiez le résultat ou téléchargez-le en fichier texte."
+    ]
   },
   "old-english-text-generator": {
     "name": "Générateur de texte en vieil anglais",
@@ -268,6 +334,12 @@
       "changes": "{n} mots modifiés",
       "blackletterHint": "Utilise une police gothique si votre appareil en possède une. Le texte copié reste en lettres ordinaires.",
       "note": "Ceci imite l'anglais de la Renaissance pour le plaisir, à partir d'un dictionnaire de mots et d'expressions courants. Ce n'est pas une traduction en véritable vieil anglais (anglo-saxon)."
-    }
+    },
+    "howto": [
+      "Saisissez ou collez de l'anglais moderne, ou ouvrez un fichier texte.",
+      "Activez si vous le souhaitez Utiliser thou en début de phrase ou Orthographe Ye Olde.",
+      "Activez l'Aperçu en lettres gothiques pour voir le texte dans une police de style gothique.",
+      "Copiez le texte à l'ancienne ou téléchargez-le en fichier texte."
+    ]
   }
 }

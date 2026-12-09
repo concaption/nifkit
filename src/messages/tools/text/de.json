@@ -82,7 +82,13 @@
       "link": "Link",
       "linkPlaceholder": "Link einfügen",
       "linkApply": "Link übernehmen"
-    }
+    },
+    "howto": [
+      "Einfach lostippen. Ihre Notiz wird beim Schreiben in diesem Browser gespeichert und nie hochgeladen.",
+      "Tippen Sie /, um Überschriften, Listen, To-dos und andere Blöcke einzufügen.",
+      "Wählen Sie unter „Aussehen“ Schriftart, Textgröße und Papierdesign, und stellen Sie über „Verlauf“ eine frühere Version wieder her.",
+      "Kopieren Sie die Notiz oder laden Sie sie als Markdown, reinen Text oder Webseite herunter."
+    ]
   },
   "word-counter": {
     "name": "Wörter zählen",
@@ -189,7 +195,13 @@
       "over": "{n} zu viel",
       "left": "{n} übrig",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Tippen Sie Ihren Text ein, fügen Sie ihn ein oder öffnen Sie eine Textdatei. Nichts wird hochgeladen.",
+      "Sehen Sie beim Tippen Zeichen, Zeichen ohne Leerzeichen, Bytes und Zeilen.",
+      "Prüfen Sie die Aufschlüsselung und die SMS-Segmente nach Buchstaben, Ziffern, Emojis und Kodierung.",
+      "Sehen Sie, wie viel Platz bis zu jedem Längenlimit bleibt, oder legen Sie ein eigenes Limit fest."
+    ]
   },
   "case-converter": {
     "name": "Groß-/Kleinschreibung ändern",
@@ -210,7 +222,13 @@
       "dot": "dot.case",
       "alternating": "aBwEcHsElNd",
       "inverse": "uMGEKEHRTE sCHREIBUNG"
-    }
+    },
+    "howto": [
+      "Tippen Sie Ihren Text in das Eingabefeld oder fügen Sie ihn ein.",
+      "Er wird sofort in jede Schreibweise umgewandelt, von UPPERCASE bis camelCase und snake_case.",
+      "Klicken Sie bei einer Schreibweise auf „Verwenden“, um das Ergebnis wieder in die Eingabe zu übernehmen.",
+      "Klicken Sie bei der gewünschten Schreibweise auf „Kopieren“."
+    ]
   },
   "text-diff": {
     "name": "Textvergleich",
@@ -234,7 +252,13 @@
       "removed": "entfernt",
       "identical": "Keine Unterschiede",
       "openFile": "Datei öffnen"
-    }
+    },
+    "howto": [
+      "Fügen Sie auf einer Seite den Originaltext und auf der anderen den geänderten Text ein, oder öffnen Sie Dateien.",
+      "Wählen Sie den Vergleich nach Zeilen, Wörtern oder Zeichen sowie die Ansicht „Nebeneinander“ oder „Vereint“.",
+      "Aktivieren Sie „Leerraum ignorieren“, „Groß-/Kleinschreibung ignorieren“ oder „Nur geänderte Zeilen“, um echte Änderungen zu sehen.",
+      "Sehen Sie sich Hinzugefügtes und Entferntes an oder laden Sie die Änderungen als .diff-Datei herunter."
+    ]
   },
   "markdown-editor": {
     "name": "Markdown-Editor",
@@ -269,7 +293,13 @@
       "stats": "{words} Wörter, {chars} Zeichen",
       "saved": "Entwurf in diesem Browser gespeichert",
       "openFile": "Datei öffnen"
-    }
+    },
+    "howto": [
+      "Schreiben Sie Markdown oder öffnen Sie eine .md-Datei. Ihr Entwurf wird in diesem Browser gespeichert.",
+      "Nutzen Sie die Symbolleiste für Überschriften, Fettdruck, Links, Listen, Tabellen und Codeblöcke.",
+      "Wechseln Sie zwischen „Schreiben“, „Geteilt“ und „Vorschau“, um die gerenderte Seite zu sehen.",
+      "Laden Sie das Ergebnis als .md oder .html herunter oder kopieren Sie das Markdown."
+    ]
   },
   "markdown-preview": {
     "name": "Markdown-Vorschau",
@@ -286,7 +316,13 @@
       "fullWidth": "Volle Breite",
       "print": "Drucken",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Ziehen Sie eine .md-, .markdown- oder .txt-Datei hierher oder fügen Sie Markdown ein. Nichts wird hochgeladen.",
+      "Lesen Sie den gerenderten Text mit einer Gliederung der Überschriften für schnelle Sprünge.",
+      "Wechseln Sie zum Quelltext, aktivieren Sie die volle Breite oder behandeln Sie Zeilenumbrüche als <br>.",
+      "Drucken Sie ihn, kopieren Sie das HTML oder laden Sie ihn als .html-Datei herunter."
+    ]
   },
   "markdown-to-html": {
     "name": "Markdown in HTML",
@@ -300,7 +336,13 @@
       "newTab": "Links in neuem Tab öffnen",
       "fullDoc": "Vollständiges HTML-Dokument",
       "sanitizedNote": "Skripte, Event-Handler, iFrames und unsichere Links werden aus der Ausgabe entfernt."
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihr Markdown ein oder tippen Sie es.",
+      "Wählen Sie Optionen wie Tabellen im GitHub-Flavored-Format, Überschriftenanker oder ein vollständiges HTML-Dokument.",
+      "Prüfen Sie die Live-Vorschau. Skripte und unsichere Links werden aus der Ausgabe entfernt.",
+      "Kopieren Sie das HTML oder laden Sie es als .html-Datei herunter."
+    ]
   },
   "html-to-markdown": {
     "name": "HTML in Markdown",
@@ -319,7 +361,13 @@
       "inline": "Inline",
       "reference": "Referenz",
       "openFile": "Datei öffnen"
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihr HTML ein oder öffnen Sie eine HTML-Datei. Skripte und unsicheres Markup werden zuerst entfernt.",
+      "Lesen Sie das Markdown, während es umgewandelt wird.",
+      "Wählen Sie unter den weiteren Optionen den Stil für Überschriften, Aufzählungszeichen, Codeblöcke, Kursiv, Fett und Links.",
+      "Kopieren Sie das Markdown oder laden Sie es als Datei herunter."
+    ]
   },
   "find-replace": {
     "name": "Suchen und Ersetzen",
@@ -337,7 +385,13 @@
       "regexHint": "Nutze $1, $2 für Gruppen, $& für den ganzen Treffer, \\n für eine neue Zeile.",
       "openFile": "Datei öffnen",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihren Text ein, tippen Sie ihn oder öffnen Sie eine Datei.",
+      "Geben Sie den Suchbegriff und die Ersetzung ein und sehen Sie die Anzahl der Treffer.",
+      "Aktivieren Sie bei Bedarf „Groß-/Kleinschreibung ignorieren“, „Ganze Wörter“ oder „Regulärer Ausdruck“.",
+      "Kopieren oder laden Sie das Ergebnis herunter, oder klicken Sie auf „In Eingabe übernehmen“, um weiterzubearbeiten."
+    ]
   },
   "remove-duplicate-lines": {
     "name": "Doppelte Zeilen entfernen",
@@ -353,7 +407,13 @@
       "openFile": "Datei öffnen",
       "example": "Beispiel ausprobieren",
       "summary": "{n} Zeilen entfernt"
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihre Zeilen ein oder öffnen Sie eine Textdatei.",
+      "Wählen Sie unter „Behalten“ das erste Vorkommen, das letzte Vorkommen oder nur einmalige Zeilen.",
+      "Aktivieren Sie bei Bedarf „Groß-/Kleinschreibung ignorieren“, „Leerzeichen trimmen“ oder „Leere Zeilen entfernen“ und sehen Sie, wie viele Zeilen entfernt wurden.",
+      "Kopieren Sie das Ergebnis oder laden Sie es als Textdatei herunter."
+    ]
   },
   "sort-lines": {
     "name": "Zeilen sortieren",
@@ -375,7 +435,13 @@
       "openFile": "Datei öffnen",
       "example": "Beispiel ausprobieren",
       "summary": "{n} Zeilen"
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihre Zeilen ein oder öffnen Sie eine Textdatei.",
+      "Wählen Sie die Reihenfolge: A bis Z, Z bis A, natürlich, nach Länge oder nach der Zahl in der Zeile.",
+      "Aktivieren Sie bei Bedarf „Groß-/Kleinschreibung ignorieren“, „Leerzeichen trimmen“, „Duplikate entfernen“ oder „Leere Zeilen entfernen“.",
+      "Kopieren Sie die sortierten Zeilen oder laden Sie sie als Textdatei herunter."
+    ]
   },
   "text-cleaner": {
     "name": "Text bereinigen",
@@ -398,7 +464,13 @@
       "openFile": "Datei öffnen",
       "summary": "{n} Zeichen entfernt",
       "reset": "Zurücksetzen"
-    }
+    },
+    "howto": [
+      "Fügen Sie den unsauberen Text ein oder öffnen Sie eine Textdatei.",
+      "Haken Sie die gewünschten Korrekturen an, etwa unsichtbare Zeichen, ungewöhnliche Leerzeichen, typografische Anführungszeichen und Leerzeilen.",
+      "Prüfen Sie den bereinigten Text und wie viele Zeichen entfernt wurden. „Zurücksetzen“ stellt die Standardwerte wieder her.",
+      "Kopieren Sie den sauberen Text oder laden Sie ihn als Datei herunter."
+    ]
   },
   "remove-extra-spaces": {
     "name": "Überflüssige Leerzeichen entfernen",
@@ -412,7 +484,13 @@
       "join": "Zeilen eines Absatzes verbinden",
       "openFile": "Datei öffnen",
       "summary": "{n} Zeichen entfernt"
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihren Text ein oder öffnen Sie eine Textdatei.",
+      "Mehrere Leerzeichen hintereinander werden beim Tippen zu einem zusammengefasst.",
+      "Wählen Sie, ob Einrückungen bleiben, Zeilenenden getrimmt, Leerzeichen vor Satzzeichen korrigiert oder Leerzeilen zusammengefasst werden.",
+      "Kopieren Sie das Ergebnis oder laden Sie es als Textdatei herunter."
+    ]
   },
   "remove-empty-lines": {
     "name": "Leere Zeilen entfernen",
@@ -425,7 +503,13 @@
       "trimEnds": "Anfang und Ende trimmen",
       "openFile": "Datei öffnen",
       "summary": "{n} Zeilen entfernt"
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihren Text ein oder öffnen Sie eine Textdatei.",
+      "Wählen Sie „Alle entfernen“ oder „Eine zwischen Blöcken behalten“.",
+      "Legen Sie fest, ob Zeilen nur mit Leerzeichen als leer gelten und ob Anfang und Ende getrimmt werden.",
+      "Kopieren Sie das Ergebnis oder laden Sie es als Textdatei herunter."
+    ]
   },
   "trim-whitespace": {
     "name": "Leerraum trimmen",
@@ -440,7 +524,13 @@
       "removeBlank": "Leere Zeilen entfernen",
       "openFile": "Datei öffnen",
       "summary": "{n} Zeichen entfernt"
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihren Text ein oder öffnen Sie eine Textdatei.",
+      "Wählen Sie, ob jede Zeile auf beiden Seiten, nur am Anfang oder nur am Ende getrimmt wird.",
+      "Beziehen Sie bei Bedarf geschützte und andere Unicode-Leerzeichen ein und entfernen Sie leere Zeilen.",
+      "Kopieren Sie den getrimmten Text oder laden Sie ihn als Datei herunter."
+    ]
   },
   "lorem-ipsum": {
     "name": "Lorem-Ipsum-Generator",
@@ -464,7 +554,13 @@
       "pList": "Liste",
       "pListHint": "Sechs Aufzählungspunkte für eine Funktionsliste.",
       "pHtmlHint": "Fünf Absätze in <p>-Tags, bereit zum Einfügen in den Code."
-    }
+    },
+    "howto": [
+      "Wählen Sie eine Vorlage oder legen Sie Menge und Art fest: Absätze, Sätze, Wörter oder Listenpunkte.",
+      "Wählen Sie, ob der Text mit „Lorem ipsum“ beginnen soll.",
+      "Aktivieren Sie HTML-Tags, um den Text in <p>- oder <li>-Tags zu setzen.",
+      "Kopieren Sie den Text oder laden Sie ihn als Datei herunter."
+    ]
   },
   "slug-generator": {
     "name": "Slug-Generator",
@@ -478,7 +574,13 @@
       "maxLength": "Max. Länge",
       "noLimit": "Kein Limit",
       "openFile": "Datei öffnen"
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihre Titel ein, einen pro Zeile, oder öffnen Sie eine Textdatei.",
+      "Wählen Sie das Trennzeichen und lassen Sie „Kleinbuchstaben“ und „Nur ASCII“ für saubere URLs aktiviert.",
+      "Für kürzere Slugs können Sie kurze Füllwörter entfernen oder eine maximale Länge festlegen.",
+      "Kopieren Sie die Slugs oder laden Sie sie als Textdatei herunter."
+    ]
   },
   "text-analyzer": {
     "name": "Textanalyse",
@@ -522,7 +624,13 @@
       "veryHard": "Sehr schwierig",
       "example": "Beispiel ausprobieren",
       "charsNoSpaces": "Ohne Leerzeichen"
-    }
+    },
+    "howto": [
+      "Fügen Sie einen Artikel, Aufsatz oder beliebigen Text ein oder öffnen Sie eine Textdatei. Nichts wird hochgeladen.",
+      "Sehen Sie Anzahlen, Durchschnittswerte, Lesezeit und Sprechzeit.",
+      "Prüfen Sie die Lesbarkeitswerte. Die Formeln sind für englische Texte ausgelegt.",
+      "Sehen Sie sich die häufigsten Wörter an, auf Wunsch ohne Füllwörter, sowie das längste Wort und den längsten Satz."
+    ]
   },
   "reading-time": {
     "name": "Lesezeit-Rechner",
@@ -548,7 +656,13 @@
       "min": "Min.",
       "s": "Sek.",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Fügen Sie den Text ein oder stellen Sie „Quelle“ auf „Wortanzahl“ und geben Sie eine Zahl ein.",
+      "Geben Sie die Anzahl der Bilder an, falls der Beitrag welche enthält.",
+      "Passen Sie Lese- und Sprechtempo an, wenn Sie oder Ihr Publikum schneller oder langsamer lesen.",
+      "Sehen Sie die Zeiten für Lesen, Überfliegen und Sprechen."
+    ]
   },
   "sentence-counter": {
     "name": "Sätze zählen",
@@ -577,7 +691,13 @@
       "hard": "Schwierig",
       "veryHard": "Sehr schwierig",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihren Text ein oder öffnen Sie eine Textdatei.",
+      "Sehen Sie die Anzahl der Sätze, die durchschnittliche Länge sowie den längsten und kürzesten Satz.",
+      "Legen Sie bei „Lang ab“ eine Länge fest, um zu lange Sätze zu markieren.",
+      "Scrollen Sie durch die Liste aller Sätze oder zeigen Sie nur die langen an, um sie zu überarbeiten."
+    ]
   },
   "paragraph-counter": {
     "name": "Absätze zählen",
@@ -600,7 +720,13 @@
       "eachLine": "Jede Zeile",
       "skipShort": "Überschriften und sehr kurze Zeilen ignorieren",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihren Text ein, tippen Sie ihn oder öffnen Sie eine Datei. Nichts wird hochgeladen.",
+      "Wählen Sie, ob Absätze durch Leerzeilen oder durch jede Zeile getrennt werden.",
+      "Haken Sie „Überschriften und sehr kurze Zeilen ignorieren“ an, um nur echte Absätze zu zählen.",
+      "Sehen Sie Summen und Durchschnittswerte und prüfen Sie dann in der Tabelle Wörter, Sätze und Zeichen jedes Absatzes."
+    ]
   },
   "line-counter": {
     "name": "Zeilen zählen",
@@ -624,7 +750,13 @@
       "repeatedLines": "Wiederholte Zeilen",
       "noRepeats": "Jede Zeile ist einmalig.",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Fügen Sie Text, Code oder eine Liste ein oder öffnen Sie eine Datei. Nichts wird hochgeladen.",
+      "Haken Sie „Letzte Leerzeile mitzählen“ an, wenn die letzte leere Zeile zählen soll.",
+      "Haken Sie „Leerzeichen beim Vergleich ignorieren“ an, damit Zeilen, die sich nur durch Leerzeichen unterscheiden, als Wiederholungen gelten.",
+      "Sehen Sie die Zeilenanzahl und prüfen Sie darunter die längsten und die wiederholten Zeilen."
+    ]
   },
   "extract-emails": {
     "name": "E-Mail-Adressen extrahieren",
@@ -649,7 +781,13 @@
       "uniqueCount": "Einmalig",
       "placeholder": "Text, HTML, CSV oder eine Logdatei einfügen",
       "openFile": "Datei öffnen"
-    }
+    },
+    "howto": [
+      "Fügen Sie Text, HTML, CSV oder eine Logdatei ein oder öffnen Sie eine Datei. Nichts wird hochgeladen.",
+      "Wählen Sie „Duplikate entfernen“, „Sortieren“ und ein Trennzeichen für die Liste.",
+      "Über weitere Optionen erfassen Sie auch name [at] site [dot] com, wandeln in Kleinbuchstaben um, fügen mailto: hinzu oder behalten nur die Domain.",
+      "Kopieren Sie die Liste oder laden Sie sie als Textdatei herunter."
+    ]
   },
   "extract-urls": {
     "name": "URLs extrahieren",
@@ -674,7 +812,13 @@
       "uniqueCount": "Einmalig",
       "placeholder": "Text, HTML, CSV oder eine Logdatei einfügen",
       "openFile": "Datei öffnen"
-    }
+    },
+    "howto": [
+      "Fügen Sie Text, HTML, CSV oder eine Logdatei ein oder öffnen Sie eine Datei. Nichts wird hochgeladen.",
+      "Wählen Sie „Duplikate entfernen“, „Sortieren“ und ein Trennzeichen für die Liste.",
+      "Über weitere Optionen erfassen Sie auch Links ohne http, ergänzen https://, entfernen Tracking-Parameter oder behalten nur die Domain.",
+      "Kopieren Sie die Liste oder laden Sie sie als Textdatei herunter."
+    ]
   },
   "extract-phone-numbers": {
     "name": "Telefonnummern extrahieren",
@@ -698,7 +842,13 @@
       "uniqueCount": "Einmalig",
       "placeholder": "Text, HTML, CSV oder eine Logdatei einfügen",
       "openFile": "Datei öffnen"
-    }
+    },
+    "howto": [
+      "Fügen Sie Text, HTML, CSV oder eine Logdatei ein oder öffnen Sie eine Datei. Nichts wird hochgeladen.",
+      "Wählen Sie „Duplikate entfernen“, „Sortieren“ und ein Trennzeichen für die Liste.",
+      "Wählen Sie die Ausgabe (wie geschrieben oder nur Ziffern), eine Standard-Ländervorwahl und die Mindestanzahl an Ziffern.",
+      "Kopieren Sie die Nummern oder laden Sie sie als Textdatei herunter."
+    ]
   },
   "extract-numbers": {
     "name": "Zahlen extrahieren",
@@ -728,7 +878,13 @@
       "uniqueCount": "Eindeutig",
       "placeholder": "Text, HTML, CSV oder Logdatei einfügen",
       "openFile": "Datei öffnen"
-    }
+    },
+    "howto": [
+      "Fügen Sie Text, HTML, CSV oder eine Logdatei ein oder öffnen Sie eine Datei. Nichts wird hochgeladen.",
+      "Wählen Sie das Zahlenformat, Dezimalpunkt oder Dezimalkomma, und ob negative Zahlen erhalten bleiben.",
+      "Wählen Sie bei Bedarf „Nur ganze Zahlen“, „Normalisieren“, „Duplikate entfernen“, „Sortieren“ und ein Trennzeichen.",
+      "Sehen Sie Summe, Durchschnitt, Minimum und Maximum und kopieren oder laden Sie dann die Liste herunter."
+    ]
   },
   "strip-html-tags": {
     "name": "HTML-Tags entfernen",
@@ -740,7 +896,13 @@
       "images": "Alt-Text von Bildern beibehalten",
       "collapse": "Mehrfache Leerzeichen zusammenfassen",
       "openFile": "Datei öffnen"
-    }
+    },
+    "howto": [
+      "Fügen Sie HTML ein oder öffnen Sie eine HTML-Datei. Nichts wird hochgeladen.",
+      "Wählen Sie „Absätze und Zeilenumbrüche behalten“ und „Listenzeichen behalten“, um das Layout zu erhalten.",
+      "Haken Sie bei Bedarf „Link-URLs anzeigen“, „Alt-Text von Bildern behalten“ oder „Leerzeichen zusammenfassen“ an.",
+      "Kopieren Sie den reinen Text oder laden Sie ihn als Textdatei herunter."
+    ]
   },
   "smart-quotes": {
     "name": "Typografische in gerade Anführungszeichen",
@@ -754,7 +916,13 @@
       "ellipsisStraight": "Auslassungszeichen zu ...",
       "ellipsisCurly": "... zu Auslassungszeichen",
       "openFile": "Datei öffnen"
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihren Text ein, tippen Sie ihn oder öffnen Sie eine Datei. Nichts wird hochgeladen.",
+      "Wählen Sie unter „Umwandeln“ entweder „Typografisch zu gerade“ oder „Gerade zu typografisch“.",
+      "Wählen Sie, ob auch Gedankenstriche und Auslassungspunkte geändert werden.",
+      "Kopieren Sie das Ergebnis oder laden Sie es als Textdatei herunter."
+    ]
   },
   "fancy-to-plain-text": {
     "name": "Zierschrift in normalen Text",
@@ -764,7 +932,13 @@
       "keepAccents": "Akzente beibehalten (é, ñ)",
       "flip": "Auf dem Kopf stehenden Text korrigieren",
       "openFile": "Datei öffnen"
-    }
+    },
+    "howto": [
+      "Fügen Sie den ausgefallenen Unicode-Text ein, etwa fette oder Schreibschrift-Buchstaben aus Social-Media-Beiträgen.",
+      "Haken Sie „Durchstreichungen und Unterstreichungen entfernen“ an, um diese Linien zu löschen.",
+      "Wählen Sie bei Bedarf „Akzente behalten (é, ñ)“ und „Auf dem Kopf stehenden Text korrigieren“.",
+      "Kopieren Sie den reinen Text oder laden Sie ihn als Textdatei herunter."
+    ]
   },
   "line-numbers": {
     "name": "Zeilennummern",
@@ -784,7 +958,13 @@
       "spaces": "Leerzeichen",
       "skipBlank": "Leere Zeilen überspringen",
       "openFile": "Datei öffnen"
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihren Text ein, tippen Sie ihn oder öffnen Sie eine Datei. Nichts wird hochgeladen.",
+      "Wählen Sie den Modus: Nummern hinzufügen oder vorhandene entfernen.",
+      "Legen Sie Startwert, Schrittweite, Präfix, Zeichen nach der Nummer, Auffüllen und das Überspringen leerer Zeilen fest.",
+      "Kopieren Sie den nummerierten Text oder laden Sie ihn als Textdatei herunter."
+    ]
   },
   "reverse-lines": {
     "name": "Zeilen umkehren",
@@ -798,7 +978,13 @@
       "keepHeader": "Erste Zeile oben lassen",
       "removeBlank": "Leere Zeilen entfernen",
       "openFile": "Datei öffnen"
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihren Text ein, tippen Sie ihn oder öffnen Sie eine Datei. Nichts wird hochgeladen.",
+      "Wählen Sie, was umgekehrt wird: Zeilenreihenfolge, Wörter in jeder Zeile, alle Wörter oder Buchstaben.",
+      "Haken Sie „Erste Zeile oben lassen“ für eine Kopfzeile oder „Leere Zeilen entfernen“ an.",
+      "Kopieren Sie das Ergebnis oder laden Sie es als Textdatei herunter."
+    ]
   },
   "shuffle-lines": {
     "name": "Zeilen mischen",
@@ -814,7 +1000,13 @@
       "removeBlank": "Leere Zeilen entfernen",
       "reshuffle": "Neu mischen",
       "openFile": "Datei öffnen"
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihre Liste ein, tippen Sie sie oder öffnen Sie eine Datei. Nichts wird hochgeladen.",
+      "Wählen Sie, was gemischt wird (Zeilen, Wörter oder Absätze) und wie viele ausgewählt werden.",
+      "Haken Sie „Erste Zeile oben lassen“ für eine Kopfzeile oder „Leere Zeilen entfernen“ an.",
+      "Klicken Sie erneut auf „Mischen“ für eine neue Reihenfolge und kopieren oder laden Sie dann das Ergebnis herunter."
+    ]
   },
   "markdown-toc": {
     "name": "Markdown-Inhaltsverzeichnis-Generator",
@@ -833,7 +1025,13 @@
       "insert": "In Dokument einfügen",
       "empty": "Keine Überschriften im gewählten Bereich",
       "note": "„Einfügen“ setzt das Verzeichnis nach der ersten H1 zwischen <!-- toc -->-Markierungen und aktualisiert es beim nächsten Mal dort."
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihr Markdown ein oder öffnen Sie eine .md-Datei. Nichts wird hochgeladen.",
+      "Wählen Sie die Überschriftenebenen, Aufzählung oder Nummerierung, das Aufzählungszeichen, die Einrückung und Links zu den Überschriften.",
+      "Klicken Sie auf „In Dokument einfügen“, um das Verzeichnis nach der ersten H1 zwischen TOC-Markierungen einzusetzen.",
+      "Kopieren Sie das Inhaltsverzeichnis oder laden Sie es als toc.md herunter."
+    ]
   },
   "markdown-formatter": {
     "name": "Markdown-Formatierer",
@@ -851,7 +1049,13 @@
       "tables": "Tabellen ausrichten",
       "tabs": "Tabs im Einzug in Leerzeichen umwandeln",
       "openFile": "Datei öffnen"
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihr Markdown ein oder öffnen Sie eine .md-Datei. Nichts wird hochgeladen.",
+      "Wählen Sie das Aufzählungszeichen und die Art der Nummerierung bei nummerierten Listen.",
+      "Wählen Sie die Korrekturen: Überschriftenstil, Hervorhebungen, Leerzeilen, Leerzeichen am Zeilenende, Tabellenausrichtung und Tabs.",
+      "Kopieren Sie das aufgeräumte Markdown oder laden Sie es als .md-Datei herunter."
+    ]
   },
   "markdown-link-extractor": {
     "name": "Markdown-Link-Extraktor",
@@ -880,7 +1084,13 @@
       "kAutolink": "Autolink",
       "undefined": "Nicht definierte Referenz",
       "unused": "Ungenutzte Definition"
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihr Markdown ein oder öffnen Sie eine .md-Datei. Nichts wird hochgeladen.",
+      "Wählen Sie unter „Anzeigen“ Alle, Links, Bilder oder Probleme und grenzen Sie die Auswahl über „Filter“ ein.",
+      "Haken Sie „Reine URLs einbeziehen“ oder „Nur eindeutige URLs“ an und prüfen Sie nicht definierte oder ungenutzte Referenzen.",
+      "Kopieren Sie die URLs oder laden Sie die vollständige Liste als CSV-Datei herunter."
+    ]
   },
   "markdown-diff": {
     "name": "Markdown-Vergleich",
@@ -905,7 +1115,13 @@
       "removed": "entfernt",
       "identical": "Keine Unterschiede",
       "openFile": "Datei öffnen"
-    }
+    },
+    "howto": [
+      "Fügen Sie das ursprüngliche und das geänderte Markdown ein oder öffnen Sie jeweils eine Datei. Nichts wird hochgeladen.",
+      "Wählen Sie den Vergleich nach Zeilen, Wörtern oder Zeichen sowie die Ansicht „Nebeneinander“ oder „Vereint“.",
+      "Haken Sie bei Bedarf „Nur Text vergleichen“, „Leerraum ignorieren“, „Groß-/Kleinschreibung ignorieren“ oder „Nur geänderte Zeilen“ an.",
+      "Prüfen Sie die markierten Änderungen und klicken Sie auf „.diff herunterladen“, um einen Patch zu speichern."
+    ]
   },
   "duplicate-word-finder": {
     "name": "Doppelte Wörter finden",
@@ -928,7 +1144,13 @@
       "times": "{n}-mal",
       "noOverused": "Kein Wort wiederholt sich so oft.",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihren Entwurf ein oder öffnen Sie eine Datei. Nichts wird hochgeladen.",
+      "Prüfen Sie versehentliche Doppelungen wie „die die“ und klicken Sie auf „Alle korrigieren“, um sie zu entfernen.",
+      "Legen Sie für die Liste überstrapazierter Wörter die Mindestlänge, die Mindestanzahl und das Überspringen häufiger Wörter fest.",
+      "Sehen Sie unter „Häufigste Wörter“, welche Wörter Sie in Ihrem Text variieren sollten."
+    ]
   },
   "repeated-phrase-finder": {
     "name": "Wiederholte Phrasen finden",
@@ -948,6 +1170,12 @@
       "words": "Wörter",
       "count": "Anzahl",
       "example": "Beispiel ausprobieren"
-    }
+    },
+    "howto": [
+      "Fügen Sie Ihren Text ein oder öffnen Sie eine Datei. Nichts wird hochgeladen.",
+      "Legen Sie die Länge der Wortgruppe in Wörtern und fest, wie oft sie mindestens vorkommen muss.",
+      "Wählen Sie „Groß-/Kleinschreibung ignorieren“, „Wortgruppen nur aus häufigen Wörtern überspringen“ und „Teile längerer Wortgruppen ausblenden“.",
+      "Prüfen Sie die Tabelle der wiederholten Wortgruppen und laden Sie sie als CSV-Datei herunter."
+    ]
   }
 }

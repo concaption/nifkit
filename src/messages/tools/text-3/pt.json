@@ -9,7 +9,13 @@
       "eachWord": "Cada palavra",
       "perLine": "Linha por linha",
       "placeholder": "Digite ou cole o texto a inverter"
-    }
+    },
+    "howto": [
+      "Digite ou cole o texto que você quer inverter.",
+      "Escolha Caracteres, Ordem das palavras ou Cada palavra.",
+      "A opção Linha por linha está ativada, então cada linha é invertida separadamente. Desative-a para inverter o texto inteiro.",
+      "Copie o texto invertido ou baixe-o como arquivo de texto."
+    ]
   },
   "remove-punctuation": {
     "name": "Remover Pontuação",
@@ -23,7 +29,13 @@
       "collapse": "Limpar espaços extras",
       "keep": "Manter sempre estes",
       "removed": "{n} caracteres removidos"
-    }
+    },
+    "howto": [
+      "Cole ou digite seu texto, ou abra um arquivo de texto.",
+      "Escolha manter apóstrofos e hífens dentro das palavras ou remover também os símbolos.",
+      "Adicione os caracteres que você sempre quer manter e ative Limpar espaços extras.",
+      "Copie o texto limpo ou baixe-o como arquivo de texto."
+    ]
   },
   "text-truncate": {
     "name": "Cortador de Texto",
@@ -44,7 +56,13 @@
       "wordBoundary": "Não cortar palavras",
       "countEllipsis": "Reticências contam no limite",
       "summary": "{cut} de {total} linhas encurtadas"
-    }
+    },
+    "howto": [
+      "Cole ou digite seu texto, ou abra um arquivo de texto.",
+      "Escolha Caracteres ou Palavras e defina o Máximo.",
+      "Escolha as Reticências, onde cortar e se cada linha deve ser cortada separadamente.",
+      "Copie o texto encurtado ou baixe-o como arquivo de texto."
+    ]
   },
   "letter-frequency": {
     "name": "Contador de Frequência de Letras",
@@ -72,7 +90,13 @@
       "icMixed": "O índice de coincidência está entre o do inglês e o de um texto aleatório. Mais texto dá uma leitura mais clara.",
       "shiftGuess": "Melhor deslocamento de César: {n}. Decodificado com esse deslocamento:",
       "noShift": "As letras já correspondem melhor ao inglês sem deslocamento, então não é uma cifra de César."
-    }
+    },
+    "howto": [
+      "Cole qualquer texto ou texto cifrado, ou abra um arquivo de texto.",
+      "Escolha Somente A a Z ou Separar maiúsculas e minúsculas, e como ordenar.",
+      "Compare suas letras com o inglês típico no gráfico e leia as dicas para decifrar.",
+      "Copie as contagens ou baixe-as como CSV."
+    ]
   },
   "palindrome-checker": {
     "name": "Verificador de Palíndromos",
@@ -100,7 +124,13 @@
       "longestHint": "Encontrado entre palavras, ignorando espaços e pontuação.",
       "wordsTitle": "Palavras palíndromas (3+ letras)",
       "none": "Nenhum encontrado"
-    }
+    },
+    "howto": [
+      "Digite palavras ou frases, uma por linha, ou cole qualquer texto.",
+      "Escolha Verificar: Cada linha ou Texto inteiro.",
+      "Defina Ignorar maiúsculas/minúsculas, Ignorar espaços e pontuação e Ignorar acentos.",
+      "Veja quais linhas são palíndromos e o maior palíndromo do texto."
+    ]
   },
   "word-unscrambler": {
     "name": "Decifrador de Palavras",
@@ -125,7 +155,13 @@
       "lettersGroup": "{n} letras ({count})",
       "more": "e mais {n}",
       "note": "Usa uma lista de cerca de 275.000 palavras em inglês, incluindo raras e arcaicas. A pontuação usa os valores de letras padrão do Scrabble; peças em branco valem 0."
-    }
+    },
+    "howto": [
+      "Digite suas letras, usando ? ou * para uma peça em branco.",
+      "Defina o Tamanho mínimo ou ative Usar todas as letras para anagramas exatos.",
+      "Refine os resultados com Padrão, Começa com, Termina com ou Contém.",
+      "Ordene por tamanho, pontuação ou de A a Z e copie as palavras que precisar."
+    ]
   },
   "text-similarity-checker": {
     "name": "Verificador de Similaridade de Texto",
@@ -150,7 +186,13 @@
       "dice": "Pares de caracteres (Dice)",
       "diceHint": "Sobreposição de sequências de duas letras. Tolera erros de digitação e terminações de palavras.",
       "wordEdits": "Distância de edição por palavra: {n} palavras adicionadas, removidas ou alteradas."
-    }
+    },
+    "howto": [
+      "Cole ou abra o primeiro texto como Texto A e o segundo como Texto B.",
+      "Defina Ignorar maiúsculas/minúsculas, Ignorar pontuação e Ignorar espaços extras.",
+      "Veja a porcentagem geral de similaridade.",
+      "Confira as quatro pontuações abaixo para ver o que é parecido e o que é diferente."
+    ]
   },
   "unicode-normalizer": {
     "name": "Normalizador Unicode",
@@ -176,7 +218,13 @@
       "noChanges": "Nada muda nesta forma.",
       "compareTitle": "Tamanho em cada forma",
       "codePoints": "pontos de código"
-    }
+    },
+    "howto": [
+      "Cole ou digite seu texto, ou abra um arquivo de texto.",
+      "Escolha o Formato: NFC, NFD, NFKC ou NFKD.",
+      "Veja quais caracteres mudaram, com seus code points antes e depois.",
+      "Copie o texto normalizado ou baixe-o como arquivo de texto."
+    ]
   },
   "json-array-to-text": {
     "name": "Array JSON para Texto",
@@ -200,7 +248,13 @@
       "badJson": "JSON inválido: {msg}",
       "notArray": "Nenhum array encontrado. Cole um array JSON ou um objeto que contenha um.",
       "count": "{n} itens"
-    }
+    },
+    "howto": [
+      "Cole um array JSON ou abra um arquivo JSON.",
+      "Escolha Unir com e selecione um Campo dos objetos se os itens forem objetos.",
+      "Se precisar, ative Achatar arrays aninhados, Ignorar itens vazios ou Remover duplicados.",
+      "Copie o texto simples ou baixe-o como arquivo de texto."
+    ]
   },
   "text-to-handwriting": {
     "name": "Texto para Letra de Mão",
@@ -237,7 +291,13 @@
       "preview": "Prévia da página manuscrita",
       "fontFail": "Não foi possível carregar a fonte manuscrita. Tente outra fonte ou a opção de cursiva do dispositivo.",
       "fontNote": "As fontes manuscritas são baixadas do Google Fonts na primeira vez; seu texto nunca sai do seu dispositivo. As páginas são A4 a 150 dpi."
-    }
+    },
+    "howto": [
+      "Digite ou cole o texto que você quer ver manuscrito, ou abra um arquivo de texto.",
+      "Escolha a Fonte manuscrita, a Cor da tinta e o Estilo do papel.",
+      "Ajuste o Tamanho da letra, o Espaçamento entre linhas e a Irregularidade, e pressione Reescrever para uma nova variação.",
+      "Baixe as páginas como PNG ou PDF."
+    ]
   },
   "leetspeak-converter": {
     "name": "Conversor de Leetspeak",
@@ -254,7 +314,13 @@
       "keepNumbers": "Manter números isolados (2026)",
       "placeholder": "Digite ou cole o texto",
       "table": "Substituições usadas"
-    }
+    },
+    "howto": [
+      "Digite ou cole seu texto.",
+      "Escolha Texto para leet ou Leet para texto.",
+      "Escolha o Alfabeto e quantas Letras substituídas, e pressione Embaralhar para uma nova combinação.",
+      "Copie o resultado ou baixe-o como arquivo de texto."
+    ]
   },
   "old-english-text-generator": {
     "name": "Gerador de Texto em Inglês Antigo",
@@ -268,6 +334,12 @@
       "changes": "{n} palavras alteradas",
       "blackletterHint": "Usa uma fonte blackletter se o seu dispositivo tiver uma. O texto copiado continua com letras simples.",
       "note": "Isto imita o inglês moderno primitivo por diversão, usando um dicionário de palavras e frases comuns. Não é uma tradução para o inglês antigo verdadeiro (anglo-saxão)."
-    }
+    },
+    "howto": [
+      "Digite ou cole um texto em inglês moderno, ou abra um arquivo de texto.",
+      "Se quiser, ative Usar thou no início das frases ou Grafias Ye Olde.",
+      "Ative a Prévia em letra gótica para ver o texto em uma fonte de estilo gótico.",
+      "Copie o texto em estilo antigo ou baixe-o como arquivo de texto."
+    ]
   }
 }

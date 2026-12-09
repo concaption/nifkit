@@ -9,7 +9,13 @@
       "eachWord": "Each word",
       "perLine": "Line by line",
       "placeholder": "Type or paste text to reverse"
-    }
+    },
+    "howto": [
+      "Type or paste the text you want to reverse.",
+      "Choose Characters, Word order or Each word.",
+      "Line by line is on, so each line is reversed separately. Turn it off to reverse the whole text.",
+      "Copy the reversed text or download it as a text file."
+    ]
   },
   "remove-punctuation": {
     "name": "Remove Punctuation",
@@ -23,7 +29,13 @@
       "collapse": "Tidy extra spaces",
       "keep": "Always keep these",
       "removed": "{n} characters removed"
-    }
+    },
+    "howto": [
+      "Paste or type your text, or open a text file.",
+      "Choose to keep apostrophes and hyphens inside words, or also remove symbols.",
+      "Add any characters you always want to keep, and turn on Tidy extra spaces.",
+      "Copy the clean text or download it as a text file."
+    ]
   },
   "text-truncate": {
     "name": "Text Truncator",
@@ -44,7 +56,13 @@
       "wordBoundary": "Don't cut words",
       "countEllipsis": "Ellipsis counts toward the limit",
       "summary": "{cut} of {total} lines shortened"
-    }
+    },
+    "howto": [
+      "Paste or type your text, or open a text file.",
+      "Choose Characters or Words and set the Maximum.",
+      "Pick the Ellipsis, where to cut, and whether to cut each line separately.",
+      "Copy the shortened text or download it as a text file."
+    ]
   },
   "letter-frequency": {
     "name": "Letter Frequency Counter",
@@ -72,7 +90,13 @@
       "icMixed": "The index of coincidence is between English and random text. More text gives a clearer reading.",
       "shiftGuess": "Best Caesar shift: {n}. Decoded with that shift:",
       "noShift": "The letters already match English best with no shift, so this is not a Caesar cipher."
-    }
+    },
+    "howto": [
+      "Paste any text or ciphertext, or open a text file.",
+      "Choose A to Z only or Separate upper and lower case, and how to sort.",
+      "Compare your letters with typical English in the chart and read the cipher hints.",
+      "Copy the counts or download them as CSV."
+    ]
   },
   "palindrome-checker": {
     "name": "Palindrome Checker",
@@ -100,7 +124,13 @@
       "longestHint": "Found across words, ignoring spaces and punctuation.",
       "wordsTitle": "Palindromic words (3+ letters)",
       "none": "None found"
-    }
+    },
+    "howto": [
+      "Type words or phrases, one per line, or paste any text.",
+      "Choose Check: Each line or Whole text.",
+      "Set Ignore case, Ignore spaces and punctuation and Ignore accents.",
+      "See which lines are palindromes and the longest palindrome in the text."
+    ]
   },
   "word-unscrambler": {
     "name": "Word Unscrambler",
@@ -125,7 +155,13 @@
       "lettersGroup": "{n} letters ({count})",
       "more": "and {n} more",
       "note": "Uses a list of about 275,000 English words, including rare and archaic ones. Scores use standard Scrabble letter values; blanks score 0."
-    }
+    },
+    "howto": [
+      "Type your letters, using ? or * for a blank tile.",
+      "Set Min length, or turn on Use all letters for exact anagrams.",
+      "Narrow the results with Pattern, Starts with, Ends with or Contains.",
+      "Sort by length, score or A to Z, then copy the words you need."
+    ]
   },
   "text-similarity-checker": {
     "name": "Text Similarity Checker",
@@ -150,7 +186,13 @@
       "dice": "Character pairs (Dice)",
       "diceHint": "Overlap of two-letter sequences. Tolerant of typos and word endings.",
       "wordEdits": "Word-level edit distance: {n} words added, removed or changed."
-    }
+    },
+    "howto": [
+      "Paste or open the first text as Text A and the second as Text B.",
+      "Set Ignore case, Ignore punctuation and Ignore extra spaces.",
+      "Read the overall similarity percentage.",
+      "Check the four scores below it to see what is alike and what differs."
+    ]
   },
   "unicode-normalizer": {
     "name": "Unicode Normalizer",
@@ -176,7 +218,13 @@
       "noChanges": "Nothing changes in this form.",
       "compareTitle": "Length in each form",
       "codePoints": "code points"
-    }
+    },
+    "howto": [
+      "Paste or type your text, or open a text file.",
+      "Pick the Form: NFC, NFD, NFKC or NFKD.",
+      "See which characters changed, with their code points before and after.",
+      "Copy the normalized text or download it as a text file."
+    ]
   },
   "json-array-to-text": {
     "name": "JSON Array to Text",
@@ -200,7 +248,13 @@
       "badJson": "Not valid JSON: {msg}",
       "notArray": "No array found. Paste a JSON array, or an object that contains one.",
       "count": "{n} items"
-    }
+    },
+    "howto": [
+      "Paste a JSON array, or open a JSON file.",
+      "Choose Join with, and pick a Field from objects if the items are objects.",
+      "Turn on Flatten nested arrays, Skip empty items or Remove duplicates if needed.",
+      "Copy the plain text or download it as a text file."
+    ]
   },
   "text-to-handwriting": {
     "name": "Text to Handwriting",
@@ -237,7 +291,13 @@
       "preview": "Handwritten page preview",
       "fontFail": "The handwriting font could not load. Try another font or the device cursive option.",
       "fontNote": "Handwriting fonts are downloaded from Google Fonts the first time; your text never leaves your device. Pages are A4 at 150 dpi."
-    }
+    },
+    "howto": [
+      "Type or paste the text you want written out, or open a text file.",
+      "Choose the Handwriting font, Ink colour and Paper style.",
+      "Adjust Letter size, Line spacing and Messiness, and press Rewrite for a new variation.",
+      "Download the pages as PNG or PDF."
+    ]
   },
   "leetspeak-converter": {
     "name": "Leetspeak Converter",
@@ -254,7 +314,13 @@
       "keepNumbers": "Keep standalone numbers (2026)",
       "placeholder": "Type or paste text",
       "table": "Substitutions used"
-    }
+    },
+    "howto": [
+      "Type or paste your text.",
+      "Choose Text to leet or Leet to text.",
+      "Pick the Alphabet and how many Letters replaced, and press Shuffle for a new mix.",
+      "Copy the result or download it as a text file."
+    ]
   },
   "old-english-text-generator": {
     "name": "Old English Text Generator",
@@ -268,6 +334,12 @@
       "changes": "{n} words changed",
       "blackletterHint": "Uses a blackletter font if your device has one. Copied text stays plain letters.",
       "note": "This imitates Early Modern English for fun, using a dictionary of common words and phrases. It is not a translation into true Old English (Anglo-Saxon)."
-    }
+    },
+    "howto": [
+      "Type or paste modern English, or open a text file.",
+      "Turn on Use thou at sentence starts or Ye Olde spellings if you like.",
+      "Turn on Blackletter preview to see it in a gothic style font.",
+      "Copy the old style text or download it as a text file."
+    ]
   }
 }

@@ -82,7 +82,13 @@
       "link": "Enlace",
       "linkPlaceholder": "Pega un enlace",
       "linkApply": "Aplicar enlace"
-    }
+    },
+    "howto": [
+      "Empieza a escribir. Tu nota se guarda en este navegador mientras escribes y nunca se sube.",
+      "Escribe / para añadir títulos, listas, tareas y otros bloques.",
+      "Elige la fuente, el tamaño del texto y el tema del papel en Apariencia, y usa Historial para restaurar una versión anterior.",
+      "Copia la nota o descárgala como Markdown, texto sin formato o página web."
+    ]
   },
   "word-counter": {
     "name": "Contador de palabras",
@@ -189,7 +195,13 @@
       "over": "{n} de más",
       "left": "Quedan {n}",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Escribe o pega tu texto, o abre un archivo de texto. No se sube nada.",
+      "Consulta los caracteres, caracteres sin espacios, bytes y líneas mientras escribes.",
+      "Revisa el desglose y los segmentos de SMS por letras, dígitos, emoji y codificación.",
+      "Mira cuánto espacio queda en cada límite de longitud o define un límite propio."
+    ]
   },
   "case-converter": {
     "name": "Convertidor de mayúsculas y minúsculas",
@@ -210,7 +222,13 @@
       "dot": "dot.case",
       "alternating": "aLtErNaDo",
       "inverse": "iNVERTIDO"
-    }
+    },
+    "howto": [
+      "Escribe o pega tu texto en el cuadro de entrada.",
+      "Velo convertido al instante a todos los formatos, de MAYÚSCULAS a camelCase y snake_case.",
+      "Pulsa Usar en un formato para devolver ese resultado a la entrada.",
+      "Pulsa Copiar en el formato que necesites."
+    ]
   },
   "text-diff": {
     "name": "Comparador de textos",
@@ -234,7 +252,13 @@
       "removed": "eliminado",
       "identical": "Sin diferencias",
       "openFile": "Abrir archivo"
-    }
+    },
+    "howto": [
+      "Pega el texto original en un lado y el modificado en el otro, o abre archivos.",
+      "Elige Comparar por líneas, palabras o caracteres, y la vista En paralelo o Unificada.",
+      "Activa Ignorar espacios, Ignorar mayúsculas o Solo líneas modificadas para centrarte en los cambios reales.",
+      "Consulta lo añadido y lo eliminado, o descarga los cambios como archivo .diff."
+    ]
   },
   "markdown-editor": {
     "name": "Editor de Markdown",
@@ -269,7 +293,13 @@
       "stats": "{words} palabras, {chars} caracteres",
       "saved": "Borrador guardado en este navegador",
       "openFile": "Abrir archivo"
-    }
+    },
+    "howto": [
+      "Escribe Markdown o abre un archivo .md. Tu borrador se guarda en este navegador.",
+      "Usa la barra de herramientas para títulos, negrita, enlaces, listas, tablas y bloques de código.",
+      "Cambia entre Escribir, Dividida y Vista previa para ver la página renderizada.",
+      "Descarga el resultado como .md o .html, o copia el Markdown."
+    ]
   },
   "markdown-preview": {
     "name": "Visor de Markdown",
@@ -286,7 +316,13 @@
       "fullWidth": "Ancho completo",
       "print": "Imprimir",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Suelta un archivo .md, .markdown o .txt, o pega Markdown. No se sube nada.",
+      "Léelo renderizado, con un índice de los títulos para saltar rápido.",
+      "Cambia a Código fuente, activa Ancho completo o trata los saltos de línea como <br>.",
+      "Imprímelo, copia el HTML o descárgalo como archivo .html."
+    ]
   },
   "markdown-to-html": {
     "name": "Markdown a HTML",
@@ -300,7 +336,13 @@
       "newTab": "Abrir enlaces en una pestaña nueva",
       "fullDoc": "Documento HTML completo",
       "sanitizedNote": "Los scripts, controladores de eventos, iframes y enlaces inseguros se eliminan del resultado."
-    }
+    },
+    "howto": [
+      "Pega o escribe tu Markdown.",
+      "Elige opciones como tablas de GitHub Flavored, anclas en los títulos o un documento HTML completo.",
+      "Revisa la vista previa en directo. Los scripts y los enlaces no seguros se eliminan del resultado.",
+      "Copia el HTML o descárgalo como archivo .html."
+    ]
   },
   "html-to-markdown": {
     "name": "HTML a Markdown",
@@ -319,7 +361,13 @@
       "inline": "En línea",
       "reference": "Referencia",
       "openFile": "Abrir archivo"
-    }
+    },
+    "howto": [
+      "Pega tu HTML o abre un archivo HTML. Primero se eliminan los scripts y el marcado no seguro.",
+      "Consulta el Markdown a medida que se convierte.",
+      "En más opciones, elige el estilo de títulos, viñetas, bloques de código, cursiva, negrita y enlaces.",
+      "Copia el Markdown o descárgalo como archivo."
+    ]
   },
   "find-replace": {
     "name": "Buscar y reemplazar",
@@ -337,7 +385,13 @@
       "regexHint": "Usa $1, $2 para los grupos, $& para la coincidencia completa y \\n para un salto de línea.",
       "openFile": "Abrir archivo",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega o escribe tu texto, o abre un archivo.",
+      "Introduce qué buscar y por qué reemplazarlo, y mira el número de coincidencias.",
+      "Activa Ignorar mayúsculas, Palabras completas o Expresión regular cuando los necesites.",
+      "Copia o descarga el resultado, o pulsa Aplicar a la entrada para seguir editando."
+    ]
   },
   "remove-duplicate-lines": {
     "name": "Eliminar líneas duplicadas",
@@ -353,7 +407,13 @@
       "openFile": "Abrir archivo",
       "example": "Probar un ejemplo",
       "summary": "{n} líneas eliminadas"
-    }
+    },
+    "howto": [
+      "Pega tus líneas o abre un archivo de texto.",
+      "En Conservar, elige Primera copia, Última copia o Solo líneas únicas.",
+      "Activa Ignorar mayúsculas, Recortar espacios o Quitar líneas vacías si hace falta, y mira cuántas líneas se eliminaron.",
+      "Copia el resultado o descárgalo como archivo de texto."
+    ]
   },
   "sort-lines": {
     "name": "Ordenar líneas",
@@ -375,7 +435,13 @@
       "openFile": "Abrir archivo",
       "example": "Probar un ejemplo",
       "summary": "{n} líneas"
-    }
+    },
+    "howto": [
+      "Pega tus líneas o abre un archivo de texto.",
+      "Elige el orden: de la A a la Z, de la Z a la A, natural, por longitud o por número en la línea.",
+      "Activa Ignorar mayúsculas, Recortar espacios, Quitar duplicados o Quitar líneas vacías si hace falta.",
+      "Copia las líneas ordenadas o descárgalas como archivo de texto."
+    ]
   },
   "text-cleaner": {
     "name": "Limpiador de texto",
@@ -398,7 +464,13 @@
       "openFile": "Abrir archivo",
       "summary": "{n} caracteres eliminados",
       "reset": "Restablecer"
-    }
+    },
+    "howto": [
+      "Pega el texto desordenado o abre un archivo de texto.",
+      "Marca las correcciones que quieras, como caracteres invisibles, espacios raros, comillas tipográficas y líneas en blanco.",
+      "Revisa el texto limpio y cuántos caracteres se eliminaron. Pulsa Restablecer para volver a los valores predeterminados.",
+      "Copia el texto limpio o descárgalo como archivo."
+    ]
   },
   "remove-extra-spaces": {
     "name": "Eliminar espacios extra",
@@ -412,7 +484,13 @@
       "join": "Unir las líneas de un párrafo",
       "openFile": "Abrir archivo",
       "summary": "{n} caracteres eliminados"
-    }
+    },
+    "howto": [
+      "Pega tu texto o abre un archivo de texto.",
+      "Los espacios seguidos se reducen a uno mientras escribes.",
+      "Elige si quieres conservar la sangría, recortar los finales de línea, corregir espacios antes de la puntuación o juntar líneas en blanco.",
+      "Copia el resultado o descárgalo como archivo de texto."
+    ]
   },
   "remove-empty-lines": {
     "name": "Eliminar líneas vacías",
@@ -425,7 +503,13 @@
       "trimEnds": "Recortar inicio y final",
       "openFile": "Abrir archivo",
       "summary": "{n} líneas eliminadas"
-    }
+    },
+    "howto": [
+      "Pega tu texto o abre un archivo de texto.",
+      "Elige Quitar todas o Dejar una entre bloques.",
+      "Decide si las líneas que solo tienen espacios cuentan como vacías y si quieres recortar el principio y el final.",
+      "Copia el resultado o descárgalo como archivo de texto."
+    ]
   },
   "trim-whitespace": {
     "name": "Recortar espacios en blanco",
@@ -440,7 +524,13 @@
       "removeBlank": "Quitar líneas vacías",
       "openFile": "Abrir archivo",
       "summary": "{n} caracteres eliminados"
-    }
+    },
+    "howto": [
+      "Pega tu texto o abre un archivo de texto.",
+      "Elige recortar ambos lados, solo el principio o solo el final de cada línea.",
+      "Incluye los espacios de no separación y otros espacios Unicode, y quita las líneas vacías si hace falta.",
+      "Copia el texto recortado o descárgalo como archivo."
+    ]
   },
   "lorem-ipsum": {
     "name": "Generador de Lorem Ipsum",
@@ -464,7 +554,13 @@
       "pList": "Lista",
       "pListHint": "Seis elementos con viñetas para una lista de características.",
       "pHtmlHint": "Cinco párrafos envueltos en etiquetas <p>, listos para pegar en el código."
-    }
+    },
+    "howto": [
+      "Elige un ajuste predefinido, o define la cantidad y el tipo: párrafos, frases, palabras o elementos de lista.",
+      "Elige si quieres empezar con \"Lorem ipsum\".",
+      "Activa Etiquetas HTML para obtener el texto envuelto en etiquetas <p> o <li>.",
+      "Copia el texto o descárgalo como archivo."
+    ]
   },
   "slug-generator": {
     "name": "Generador de slugs",
@@ -478,7 +574,13 @@
       "maxLength": "Longitud máxima",
       "noLimit": "Sin límite",
       "openFile": "Abrir archivo"
-    }
+    },
+    "howto": [
+      "Pega tus títulos, uno por línea, o abre un archivo de texto.",
+      "Elige el separador y deja activadas Minúsculas y Solo ASCII para obtener URL limpias.",
+      "Quita las palabras de relleno cortas o define una longitud máxima si quieres slugs más cortos.",
+      "Copia los slugs o descárgalos como archivo de texto."
+    ]
   },
   "text-analyzer": {
     "name": "Analizador de texto",
@@ -522,7 +624,13 @@
       "veryHard": "Muy difícil",
       "example": "Probar un ejemplo",
       "charsNoSpaces": "Sin espacios"
-    }
+    },
+    "howto": [
+      "Pega un artículo, ensayo o cualquier texto, o abre un archivo de texto. No se sube nada.",
+      "Consulta los recuentos, promedios, tiempo de lectura y tiempo de habla.",
+      "Revisa las puntuaciones de legibilidad. Las fórmulas están pensadas para textos en inglés.",
+      "Mira las palabras más frecuentes, omitiendo las comunes si quieres, y la palabra y la frase más largas."
+    ]
   },
   "reading-time": {
     "name": "Calculadora de tiempo de lectura",
@@ -548,7 +656,13 @@
       "min": "min",
       "s": "s",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega el texto que quieras cronometrar, o cambia Desde a Número de palabras e introduce una cifra.",
+      "Añade el número de imágenes si el texto las tiene.",
+      "Ajusta las velocidades de lectura y de habla si tú o tu público leéis más rápido o más despacio.",
+      "Consulta los tiempos de lectura, lectura rápida y habla."
+    ]
   },
   "sentence-counter": {
     "name": "Contador de oraciones",
@@ -577,7 +691,13 @@
       "hard": "Difícil",
       "veryHard": "Muy difícil",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega tu texto o abre un archivo de texto.",
+      "Consulta el número de frases, la longitud media y las más largas y más cortas.",
+      "Define la longitud de Larga a partir de para marcar las frases que se alargan demasiado.",
+      "Recorre la lista de todas las frases, o muestra solo las largas para corregirlas."
+    ]
   },
   "paragraph-counter": {
     "name": "Contador de párrafos",
@@ -600,7 +720,13 @@
       "eachLine": "Cada línea",
       "skipShort": "Ignorar títulos y líneas muy cortas",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega o escribe tu texto, o abre un archivo. No se sube nada.",
+      "Elige si los párrafos se separan por Líneas en blanco o por Cada línea.",
+      "Marca Ignorar títulos y líneas muy cortas para contar solo los párrafos reales.",
+      "Consulta los totales y promedios, y revisa en la tabla las palabras, frases y caracteres de cada párrafo."
+    ]
   },
   "line-counter": {
     "name": "Contador de líneas",
@@ -624,7 +750,13 @@
       "repeatedLines": "Líneas repetidas",
       "noRepeats": "Todas las líneas son únicas.",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega texto, código o una lista, o abre un archivo. No se sube nada.",
+      "Marca Contar línea vacía final si la última línea en blanco debe contar.",
+      "Marca Ignorar espacios al comparar para tratar como repetidas las líneas que solo difieren en espacios.",
+      "Consulta el recuento de líneas y revisa debajo las más largas y las repetidas."
+    ]
   },
   "extract-emails": {
     "name": "Extraer correos electrónicos",
@@ -649,7 +781,13 @@
       "uniqueCount": "Únicos",
       "placeholder": "Pega texto, HTML, CSV o un archivo de registro",
       "openFile": "Abrir archivo"
-    }
+    },
+    "howto": [
+      "Pega texto, HTML, CSV o un archivo de registro, o abre uno. No se sube nada.",
+      "Elige Quitar duplicados, Ordenar y un Separador para la lista.",
+      "Abre más opciones para detectar name [at] site [dot] com, pasar a minúsculas, añadir mailto: o conservar solo el dominio.",
+      "Copia la lista o descárgala como archivo de texto."
+    ]
   },
   "extract-urls": {
     "name": "Extraer URLs",
@@ -674,7 +812,13 @@
       "uniqueCount": "Únicas",
       "placeholder": "Pega texto, HTML, CSV o un archivo de registro",
       "openFile": "Abrir archivo"
-    }
+    },
+    "howto": [
+      "Pega texto, HTML, CSV o un archivo de registro, o abre uno. No se sube nada.",
+      "Elige Quitar duplicados, Ordenar y un Separador para la lista.",
+      "Abre más opciones para incluir enlaces sin http, añadir https://, quitar parámetros de seguimiento o conservar solo el dominio.",
+      "Copia la lista o descárgala como archivo de texto."
+    ]
   },
   "extract-phone-numbers": {
     "name": "Extraer números de teléfono",
@@ -698,7 +842,13 @@
       "uniqueCount": "Únicos",
       "placeholder": "Pega texto, HTML, CSV o un archivo de registro",
       "openFile": "Abrir archivo"
-    }
+    },
+    "howto": [
+      "Pega texto, HTML, CSV o un archivo de registro, o abre uno. No se sube nada.",
+      "Elige Quitar duplicados, Ordenar y un Separador para la lista.",
+      "Elige la Salida (Tal como está escrito o Solo dígitos), un Código de país predeterminado y los Dígitos mínimos.",
+      "Copia los números o descárgalos como archivo de texto."
+    ]
   },
   "extract-numbers": {
     "name": "Extraer números",
@@ -728,7 +878,13 @@
       "uniqueCount": "Únicos",
       "placeholder": "Pega texto, HTML, CSV o un archivo de registro",
       "openFile": "Abrir archivo"
-    }
+    },
+    "howto": [
+      "Pega texto, HTML, CSV o un archivo de registro, o abre uno. No se sube nada.",
+      "Elige el Formato numérico, con punto decimal o coma decimal, y si quieres conservar los negativos.",
+      "Elige Solo números enteros, Normalizar, Quitar duplicados, Ordenar y un Separador según necesites.",
+      "Consulta la suma, el promedio, el mínimo y el máximo, y copia o descarga la lista."
+    ]
   },
   "strip-html-tags": {
     "name": "Quitar etiquetas HTML",
@@ -740,7 +896,13 @@
       "images": "Conservar el texto alternativo de las imágenes",
       "collapse": "Contraer espacios",
       "openFile": "Abrir archivo"
-    }
+    },
+    "howto": [
+      "Pega HTML o abre un archivo HTML. No se sube nada.",
+      "Elige Conservar párrafos y saltos de línea y Conservar marcadores de lista para mantener el diseño.",
+      "Marca Mostrar URL de enlaces, Conservar texto alternativo de imágenes o Juntar espacios si los necesitas.",
+      "Copia el texto sin formato o descárgalo como archivo de texto."
+    ]
   },
   "smart-quotes": {
     "name": "Comillas tipográficas a rectas",
@@ -754,7 +916,13 @@
       "ellipsisStraight": "Puntos suspensivos a ...",
       "ellipsisCurly": "... a puntos suspensivos",
       "openFile": "Abrir archivo"
-    }
+    },
+    "howto": [
+      "Pega o escribe tu texto, o abre un archivo. No se sube nada.",
+      "En Convertir, elige Tipográficas a rectas o Rectas a tipográficas.",
+      "Elige si las rayas y los puntos suspensivos también cambian.",
+      "Copia el resultado o descárgalo como archivo de texto."
+    ]
   },
   "fancy-to-plain-text": {
     "name": "Texto decorado a texto normal",
@@ -764,7 +932,13 @@
       "keepAccents": "Conservar acentos (é, ñ)",
       "flip": "Corregir texto al revés",
       "openFile": "Abrir archivo"
-    }
+    },
+    "howto": [
+      "Pega el texto Unicode decorativo, como letras en negrita o cursiva manuscrita de publicaciones en redes.",
+      "Marca Quitar marcas de tachado y subrayado para eliminar esas líneas.",
+      "Elige Conservar acentos (é, ñ) y Corregir texto al revés según necesites.",
+      "Copia el texto sin formato o descárgalo como archivo de texto."
+    ]
   },
   "line-numbers": {
     "name": "Numerar líneas",
@@ -784,7 +958,13 @@
       "spaces": "Espacios",
       "skipBlank": "Omitir líneas vacías",
       "openFile": "Abrir archivo"
-    }
+    },
+    "howto": [
+      "Pega o escribe tu texto, o abre un archivo. No se sube nada.",
+      "Elige el Modo: añadir números o quitar los existentes.",
+      "Define Empezar en, Paso, Prefijo, qué va Después del número, Relleno y Omitir líneas vacías.",
+      "Copia el texto numerado o descárgalo como archivo de texto."
+    ]
   },
   "reverse-lines": {
     "name": "Invertir líneas",
@@ -798,7 +978,13 @@
       "keepHeader": "Mantener la primera línea arriba",
       "removeBlank": "Quitar líneas vacías",
       "openFile": "Abrir archivo"
-    }
+    },
+    "howto": [
+      "Pega o escribe tu texto, o abre un archivo. No se sube nada.",
+      "Elige qué Invertir: Orden de las líneas, Palabras de cada línea, Todas las palabras o Letras.",
+      "Marca Mantener la primera línea arriba para una fila de encabezado, o Quitar líneas vacías.",
+      "Copia el resultado o descárgalo como archivo de texto."
+    ]
   },
   "shuffle-lines": {
     "name": "Mezclar líneas",
@@ -814,7 +1000,13 @@
       "removeBlank": "Quitar líneas vacías",
       "reshuffle": "Volver a mezclar",
       "openFile": "Abrir archivo"
-    }
+    },
+    "howto": [
+      "Pega o escribe tu lista, o abre un archivo. No se sube nada.",
+      "Elige qué Mezclar: Líneas, Palabras o Párrafos, y cuántos Seleccionar.",
+      "Marca Mantener la primera línea arriba para una fila de encabezado, o Quitar líneas vacías.",
+      "Pulsa Mezclar otra vez para obtener un nuevo orden, y copia o descarga el resultado."
+    ]
   },
   "markdown-toc": {
     "name": "Generador de índice para Markdown",
@@ -833,7 +1025,13 @@
       "insert": "Insertar en el documento",
       "empty": "No hay títulos en el rango seleccionado",
       "note": "Insertar coloca la tabla después del primer H1 entre los marcadores <!-- toc --> y la actualiza ahí la próxima vez."
-    }
+    },
+    "howto": [
+      "Pega tu Markdown o abre un archivo .md. No se sube nada.",
+      "Elige los Niveles de título, Viñetas o Numerada, el marcador, la sangría y Enlazar a los títulos.",
+      "Pulsa Insertar en el documento para colocar el índice después del primer H1 entre marcadores toc.",
+      "Copia el índice o descárgalo como toc.md."
+    ]
   },
   "markdown-formatter": {
     "name": "Formateador de Markdown",
@@ -851,7 +1049,13 @@
       "tables": "Alinear tablas",
       "tabs": "Tabulaciones a espacios en la sangría",
       "openFile": "Abrir archivo"
-    }
+    },
+    "howto": [
+      "Pega tu Markdown o abre un archivo .md. No se sube nada.",
+      "Elige el carácter de Viñeta y cómo se numeran las Listas numeradas.",
+      "Elige las correcciones: estilo de títulos, énfasis, líneas en blanco, espacios finales, alineación de tablas y tabulaciones.",
+      "Copia el Markdown ordenado o descárgalo como archivo .md."
+    ]
   },
   "markdown-link-extractor": {
     "name": "Extractor de enlaces de Markdown",
@@ -880,7 +1084,13 @@
       "kAutolink": "Enlace automático",
       "undefined": "Referencia no definida",
       "unused": "Definición sin usar"
-    }
+    },
+    "howto": [
+      "Pega tu Markdown o abre un archivo .md. No se sube nada.",
+      "Elige qué Mostrar: Todo, Enlaces, Imágenes o Problemas, y escribe en Filtrar para acotar.",
+      "Marca Incluir URL sueltas o URL únicas, y revisa las referencias sin definir o sin usar.",
+      "Copia las URL o descarga la lista completa como archivo CSV."
+    ]
   },
   "markdown-diff": {
     "name": "Comparador de Markdown",
@@ -905,7 +1115,13 @@
       "removed": "eliminado",
       "identical": "Sin diferencias",
       "openFile": "Abrir archivo"
-    }
+    },
+    "howto": [
+      "Pega el Markdown Original y el Modificado, o abre un archivo para cada uno. No se sube nada.",
+      "Elige Comparar por Líneas, Palabras o Caracteres, y la vista En paralelo o Unificada.",
+      "Marca Comparar solo texto, Ignorar espacios, Ignorar mayúsculas o Solo líneas modificadas según necesites.",
+      "Revisa los cambios resaltados y pulsa Descargar .diff para guardar un parche."
+    ]
   },
   "duplicate-word-finder": {
     "name": "Buscador de palabras duplicadas",
@@ -928,7 +1144,13 @@
       "times": "{n} veces",
       "noOverused": "Ninguna palabra se repite tanto.",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega tu borrador o abre un archivo. No se sube nada.",
+      "Revisa las repeticiones accidentales como \"the the\" y pulsa Corregir todo para quitarlas.",
+      "Define Longitud mínima, Veces mínimas y Omitir palabras comunes para la lista de palabras sobreusadas.",
+      "Consulta Palabras más repetidas para encontrar las que conviene variar en tu texto."
+    ]
   },
   "repeated-phrase-finder": {
     "name": "Buscador de frases repetidas",
@@ -948,6 +1170,12 @@
       "words": "Palabras",
       "count": "Veces",
       "example": "Probar un ejemplo"
-    }
+    },
+    "howto": [
+      "Pega tu texto o abre un archivo. No se sube nada.",
+      "Define la Longitud de la frase en palabras y las Veces mínimas que debe aparecer.",
+      "Elige Ignorar mayúsculas, Omitir frases con solo palabras comunes y Ocultar partes de frases más largas.",
+      "Revisa la tabla de frases repetidas y descárgala como archivo CSV."
+    ]
   }
 }

@@ -29,7 +29,13 @@
       "ignoreCase": "Ignore case",
       "emptyPattern": "Enter a pattern to split on.",
       "info": "{n} items, {d} removed"
-    }
+    },
+    "howto": [
+      "Paste or type your text, or open a text file. Nothing is uploaded.",
+      "Choose what to split on under Split on, or leave it on Auto-detect.",
+      "Set Trim spaces, Remove duplicates and Sort to clean up the items.",
+      "Copy the list, one item per line, or download it as a text file."
+    ]
   },
   "list-to-comma-separated": {
     "name": "List to Comma Separated",
@@ -59,7 +65,13 @@
       "andLast": "Use \"and\" before the last item",
       "andWord": "and",
       "info": "{n} items joined"
-    }
+    },
+    "howto": [
+      "Paste your list with one item per line, or open a text file.",
+      "Pick a Separator, such as Comma and space, Semicolon or New line.",
+      "Add quotes, brackets, a prefix or suffix, or \"and\" before the last item if you need them.",
+      "Copy the joined text or download it as a text file."
+    ]
   },
   "wrap-lines-in-quotes": {
     "name": "Wrap Lines in Quotes",
@@ -86,7 +98,13 @@
       "dropEmpty": "Skip empty lines",
       "dedupe": "Remove duplicates",
       "info": "{n} values quoted"
-    }
+    },
+    "howto": [
+      "Paste your values with one per line, or open a text file.",
+      "Pick the Output, such as SQL IN (...), JSON array or PHP array.",
+      "Choose the Quote character and how quotes inside values are escaped.",
+      "Copy the quoted result or download it as a text file."
+    ]
   },
   "extract-ip-addresses": {
     "name": "Extract IP Addresses",
@@ -113,7 +131,13 @@
       "k_multicast": "Multicast",
       "k_reserved": "Reserved or documentation",
       "k_mapped": "IPv4-mapped"
-    }
+    },
+    "howto": [
+      "Paste logs or any text that contains IP addresses.",
+      "Choose IPv4, IPv6 or both, and set Unique only, Keep ports or Public addresses only.",
+      "Check the table for each address, its type, port and how often it was seen.",
+      "Copy the addresses or download them as a text file."
+    ]
   },
   "line-ending-converter": {
     "name": "Line Ending Converter",
@@ -134,7 +158,13 @@
       "lines": "Line breaks",
       "detected": "Detected",
       "outSize": "Output size"
-    }
+    },
+    "howto": [
+      "Drop one or more text files, or switch to Paste text. Nothing is uploaded.",
+      "See which line endings each file uses under Detected.",
+      "Pick LF, CRLF or CR under Convert to, and set End with a newline or Remove BOM.",
+      "Download each converted file, or all of them at once."
+    ]
   },
   "tabs-to-spaces": {
     "name": "Tabs to Spaces",
@@ -147,7 +177,13 @@
       "leadingOnly": "Only indentation",
       "tabStops": "Align to tab stops",
       "info": "{n} tabs replaced"
-    }
+    },
+    "howto": [
+      "Paste code or text with tabs, or open a file.",
+      "Set the Tab width in spaces.",
+      "Turn on Only indentation or Align to tab stops if you need them.",
+      "Copy the result or download it as a text file."
+    ]
   },
   "spaces-to-tabs": {
     "name": "Spaces to Tabs",
@@ -159,7 +195,13 @@
       "spaces": "spaces",
       "allRuns": "Also convert runs inside lines",
       "info": "{n} tabs inserted"
-    }
+    },
+    "howto": [
+      "Paste code indented with spaces, or open a file.",
+      "Set the Tab width your code uses.",
+      "Turn on Also convert runs inside lines to convert aligned spaces too.",
+      "Copy the result or download it as a text file."
+    ]
   },
   "merge-conflict-resolver": {
     "name": "Merge Conflict Resolver",
@@ -188,7 +230,13 @@
       "noConflicts": "No conflict markers found.",
       "output": "Resolved file",
       "outputOpen": "Resolved file ({n} conflicts still have markers)"
-    }
+    },
+    "howto": [
+      "Paste a file with git conflict markers, or open it.",
+      "For each conflict pick Ours, Theirs, Both, or Edit to write your own version.",
+      "Use Use ours for all or Use theirs for all to resolve every conflict at once.",
+      "Copy or download the resolved file when no conflicts are left."
+    ]
   },
   "diff-to-patch": {
     "name": "Diff to Patch",
@@ -218,7 +266,13 @@
       "hunks": "{n} hunks",
       "applyGit": "Apply it with: git apply changes.patch (run from the repository root).",
       "applyPatch": "Apply it with: patch -p0 < changes.patch"
-    }
+    },
+    "howto": [
+      "Paste or open the original file on the left and the changed file on the right.",
+      "Set the file paths, the number of Context lines and Git headers (a/ b/).",
+      "Review the changes side by side or inline.",
+      "Copy the patch or download it, then apply it with git apply or patch."
+    ]
   },
   "csv-diff": {
     "name": "CSV Diff",
@@ -256,7 +310,13 @@
       "colsRemoved": "Columns removed: {list}.",
       "dupKeys": "{n} key values appear more than once; only the last row with each key is compared.",
       "report": "Download report"
-    }
+    },
+    "howto": [
+      "Paste or open the original CSV on the left and the changed CSV on the right.",
+      "Choose Match rows by: row position, row content or a key column.",
+      "Review added, removed and changed rows, with each changed cell highlighted.",
+      "Download the report as CSV."
+    ]
   },
   "yaml-diff": {
     "name": "YAML Diff",
@@ -288,7 +348,13 @@
       "typeChange": "type",
       "semanticNote": "Comments, key order, quoting and indentation are ignored. Multi-document files are compared document by document.",
       "normalizedNote": "Both files re-written with sorted keys and the same formatting, then compared line by line."
-    }
+    },
+    "howto": [
+      "Paste or open the original YAML on the left and the changed YAML on the right.",
+      "Choose Compare: By value, or Normalized text for a line by line view.",
+      "Turn on List order matters if the order of list items counts.",
+      "Review each change by path, then copy or download the report."
+    ]
   },
   "xml-diff": {
     "name": "XML Diff",
@@ -323,7 +389,13 @@
       "compareComments": "Compare comments",
       "semanticNote": "Paths look like /root/item[2]/@attr. Attribute order, indentation and the XML declaration are ignored.",
       "normalizedNote": "Both documents re-written with sorted attributes and the same indentation, then compared line by line."
-    }
+    },
+    "howto": [
+      "Paste or open the original XML on the left and the changed XML on the right.",
+      "Choose Compare: By structure, or Normalized text for a line by line view.",
+      "Set options like Match elements by attribute or Ignore whitespace in text.",
+      "Review each change by path, then copy or download the report."
+    ]
   },
   "env-diff": {
     "name": ".env Diff",
@@ -355,7 +427,13 @@
       "allMatch": "Both files have the same keys and values.",
       "missingBlock": "Keys missing in B",
       "template": "Template with all keys (no values)"
-    }
+    },
+    "howto": [
+      "Paste or open the first .env file as File A and the second as File B.",
+      "Keep Mask values on to hide secrets, or turn on Compare keys only.",
+      "Check which keys are missing, extra or have different values.",
+      "Copy or download the block of keys missing in B, or a template with all keys."
+    ]
   },
   "log-diff": {
     "name": "Log Diff",
@@ -390,7 +468,13 @@
       "custom": "Also ignore (regex)",
       "customHint": "Matches are treated as equal on both sides",
       "preview": "First line as compared:"
-    }
+    },
+    "howto": [
+      "Paste or open the original log on the left and the changed log on the right.",
+      "Under Ignore when comparing, pick what changes every run, like timestamps or UUIDs.",
+      "Add your own pattern under Also ignore (regex) if needed.",
+      "Review the differences, then download them as a .patch file."
+    ]
   },
   "sql-schema-diff": {
     "name": "SQL Schema Diff",
@@ -440,7 +524,13 @@
       "reviewCol": "review {col}: {what} changed",
       "dropConstraint": "drop this constraint by name",
       "addConstraintSqlite": "SQLite needs a table rebuild to add"
-    }
+    },
+    "howto": [
+      "Paste or open the old CREATE TABLE statements on the left and the new ones on the right.",
+      "Pick the database under ALTER statements for.",
+      "Review the added, removed and changed tables, columns and indexes.",
+      "Copy or download the migration SQL, and review it before running."
+    ]
   },
   "zip-diff": {
     "name": "ZIP Diff",
@@ -475,6 +565,12 @@
       "sizeB": "Size after",
       "compare": "Compare",
       "hashNote": "Files are unpacked and hashed in your browser. Timestamps and compression level are ignored: only the file contents count."
-    }
+    },
+    "howto": [
+      "Drop the original archive and the changed archive. Nothing is uploaded.",
+      "Wait while every file is unpacked and hashed in your browser.",
+      "Review added, removed and changed files, and press Compare to see a changed text file line by line.",
+      "Download the list of differences."
+    ]
   }
 }

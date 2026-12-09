@@ -29,7 +29,13 @@
       "ignoreCase": "Bỏ qua chữ hoa/thường",
       "emptyPattern": "Nhập mẫu để tách.",
       "info": "{n} mục, đã xóa {d}"
-    }
+    },
+    "howto": [
+      "Dán hoặc nhập văn bản, hoặc mở tệp văn bản. Không có gì được tải lên.",
+      "Chọn ký tự để tách trong mục Split on, hoặc để Auto-detect.",
+      "Dùng Trim spaces, Remove duplicates và Sort để làm gọn các mục.",
+      "Sao chép danh sách, mỗi mục một dòng, hoặc tải xuống dưới dạng tệp văn bản."
+    ]
   },
   "list-to-comma-separated": {
     "name": "Danh sách thành chuỗi phân tách bằng dấu phẩy",
@@ -59,7 +65,13 @@
       "andLast": "Dùng \"và\" trước mục cuối cùng",
       "andWord": "và",
       "info": "Đã nối {n} mục"
-    }
+    },
+    "howto": [
+      "Dán danh sách với mỗi mục một dòng, hoặc mở tệp văn bản.",
+      "Chọn Separator, chẳng hạn Comma and space, Semicolon hoặc New line.",
+      "Thêm dấu ngoặc kép, dấu ngoặc, tiền tố hay hậu tố, hoặc \"and\" trước mục cuối nếu cần.",
+      "Sao chép văn bản đã ghép hoặc tải xuống dưới dạng tệp văn bản."
+    ]
   },
   "wrap-lines-in-quotes": {
     "name": "Đặt dòng trong dấu ngoặc kép",
@@ -86,7 +98,13 @@
       "dropEmpty": "Bỏ qua dòng trống",
       "dedupe": "Xóa mục trùng lặp",
       "info": "Đã đặt {n} giá trị trong dấu ngoặc kép"
-    }
+    },
+    "howto": [
+      "Dán các giá trị, mỗi giá trị một dòng, hoặc mở tệp văn bản.",
+      "Chọn Output, chẳng hạn SQL IN (...), mảng JSON hoặc mảng PHP.",
+      "Chọn Quote character và cách thoát dấu ngoặc kép nằm trong giá trị.",
+      "Sao chép kết quả đã bọc ngoặc hoặc tải xuống dưới dạng tệp văn bản."
+    ]
   },
   "extract-ip-addresses": {
     "name": "Trích xuất địa chỉ IP",
@@ -113,7 +131,13 @@
       "k_multicast": "Multicast",
       "k_reserved": "Dành riêng hoặc dùng cho tài liệu",
       "k_mapped": "IPv4-mapped"
-    }
+    },
+    "howto": [
+      "Dán log hoặc bất kỳ văn bản nào có chứa địa chỉ IP.",
+      "Chọn IPv4, IPv6 hoặc cả hai, rồi đặt Unique only, Keep ports hoặc Public addresses only.",
+      "Xem trong bảng từng địa chỉ, loại, cổng và số lần xuất hiện.",
+      "Sao chép các địa chỉ hoặc tải xuống dưới dạng tệp văn bản."
+    ]
   },
   "line-ending-converter": {
     "name": "Chuyển đổi ký tự kết thúc dòng",
@@ -134,7 +158,13 @@
       "lines": "Ngắt dòng",
       "detected": "Đã phát hiện",
       "outSize": "Kích thước đầu ra"
-    }
+    },
+    "howto": [
+      "Thả một hoặc nhiều tệp văn bản vào, hoặc chuyển sang Paste text. Không có gì được tải lên.",
+      "Xem kiểu xuống dòng của từng tệp trong mục Detected.",
+      "Chọn LF, CRLF hoặc CR trong mục Convert to, rồi đặt End with a newline hoặc Remove BOM.",
+      "Tải từng tệp đã chuyển đổi, hoặc tải tất cả cùng lúc."
+    ]
   },
   "tabs-to-spaces": {
     "name": "Tab thành dấu cách",
@@ -147,7 +177,13 @@
       "leadingOnly": "Chỉ phần thụt lề",
       "tabStops": "Căn theo tab stop",
       "info": "Đã thay {n} tab"
-    }
+    },
+    "howto": [
+      "Dán mã hoặc văn bản có ký tự tab, hoặc mở tệp.",
+      "Đặt Tab width theo số dấu cách.",
+      "Bật Only indentation hoặc Align to tab stops nếu cần.",
+      "Sao chép kết quả hoặc tải xuống dưới dạng tệp văn bản."
+    ]
   },
   "spaces-to-tabs": {
     "name": "Dấu cách thành tab",
@@ -159,7 +195,13 @@
       "spaces": "dấu cách",
       "allRuns": "Chuyển cả các chuỗi dấu cách trong dòng",
       "info": "Đã chèn {n} tab"
-    }
+    },
+    "howto": [
+      "Dán mã thụt lề bằng dấu cách, hoặc mở tệp.",
+      "Đặt Tab width theo mã của bạn.",
+      "Bật Also convert runs inside lines để chuyển cả các dấu cách dùng để căn chỉnh.",
+      "Sao chép kết quả hoặc tải xuống dưới dạng tệp văn bản."
+    ]
   },
   "merge-conflict-resolver": {
     "name": "Giải quyết xung đột merge",
@@ -188,7 +230,13 @@
       "noConflicts": "Không tìm thấy dấu xung đột.",
       "output": "Tệp đã giải quyết",
       "outputOpen": "Tệp đã giải quyết ({n} xung đột vẫn còn dấu)"
-    }
+    },
+    "howto": [
+      "Dán tệp có các dấu xung đột của git, hoặc mở tệp đó.",
+      "Với mỗi xung đột, chọn Ours, Theirs, Both, hoặc Edit để tự viết phiên bản của bạn.",
+      "Dùng Use ours for all hoặc Use theirs for all để giải quyết mọi xung đột cùng lúc.",
+      "Khi không còn xung đột nào, sao chép hoặc tải tệp đã xử lý."
+    ]
   },
   "diff-to-patch": {
     "name": "Diff thành Patch",
@@ -218,7 +266,13 @@
       "hunks": "{n} hunk",
       "applyGit": "Áp dụng bằng: git apply changes.patch (chạy từ thư mục gốc của repository).",
       "applyPatch": "Áp dụng bằng: patch -p0 < changes.patch"
-    }
+    },
+    "howto": [
+      "Dán hoặc mở tệp gốc ở bên trái và tệp đã sửa ở bên phải.",
+      "Đặt đường dẫn tệp, số Context lines và Git headers (a/ b/).",
+      "Xem các thay đổi song song hoặc nội dòng.",
+      "Sao chép hoặc tải bản vá, rồi áp dụng bằng git apply hoặc patch."
+    ]
   },
   "csv-diff": {
     "name": "So sánh CSV",
@@ -256,7 +310,13 @@
       "colsRemoved": "Cột đã xóa: {list}.",
       "dupKeys": "{n} giá trị khóa xuất hiện nhiều lần; chỉ dòng cuối cùng của mỗi khóa được so sánh.",
       "report": "Tải xuống báo cáo"
-    }
+    },
+    "howto": [
+      "Dán hoặc mở CSV gốc ở bên trái và CSV đã sửa ở bên phải.",
+      "Chọn Match rows by: vị trí hàng, nội dung hàng hoặc cột khóa.",
+      "Xem các hàng được thêm, bị xóa và thay đổi, mỗi ô thay đổi đều được tô sáng.",
+      "Tải báo cáo dưới dạng CSV."
+    ]
   },
   "yaml-diff": {
     "name": "So sánh YAML",
@@ -288,7 +348,13 @@
       "typeChange": "kiểu",
       "semanticNote": "Bỏ qua chú thích, thứ tự khóa, dấu ngoặc kép và thụt lề. Tệp nhiều tài liệu được so sánh từng tài liệu một.",
       "normalizedNote": "Cả hai tệp được viết lại với các khóa đã sắp xếp và cùng định dạng, rồi so sánh từng dòng."
-    }
+    },
+    "howto": [
+      "Dán hoặc mở YAML gốc ở bên trái và YAML đã sửa ở bên phải.",
+      "Chọn Compare: By value, hoặc Normalized text để xem theo từng dòng.",
+      "Bật List order matters nếu cần tính đến thứ tự các mục trong danh sách.",
+      "Xem từng thay đổi theo đường dẫn, rồi sao chép hoặc tải báo cáo."
+    ]
   },
   "xml-diff": {
     "name": "So sánh XML",
@@ -323,7 +389,13 @@
       "compareComments": "So sánh chú thích",
       "semanticNote": "Đường dẫn có dạng /root/item[2]/@attr. Bỏ qua thứ tự thuộc tính, thụt lề và khai báo XML.",
       "normalizedNote": "Cả hai tài liệu được viết lại với các thuộc tính đã sắp xếp và cùng kiểu thụt lề, rồi so sánh từng dòng."
-    }
+    },
+    "howto": [
+      "Dán hoặc mở XML gốc ở bên trái và XML đã sửa ở bên phải.",
+      "Chọn Compare: By structure, hoặc Normalized text để xem theo từng dòng.",
+      "Đặt các tùy chọn như Match elements by attribute hoặc Ignore whitespace in text.",
+      "Xem từng thay đổi theo đường dẫn, rồi sao chép hoặc tải báo cáo."
+    ]
   },
   "env-diff": {
     "name": "So sánh .env",
@@ -355,7 +427,13 @@
       "allMatch": "Cả hai tệp có cùng khóa và giá trị.",
       "missingBlock": "Các khóa thiếu trong B",
       "template": "Mẫu với tất cả khóa (không có giá trị)"
-    }
+    },
+    "howto": [
+      "Dán hoặc mở tệp .env thứ nhất làm File A và tệp thứ hai làm File B.",
+      "Giữ bật Mask values để ẩn thông tin bí mật, hoặc bật Compare keys only.",
+      "Kiểm tra khóa nào bị thiếu, bị thừa hoặc có giá trị khác.",
+      "Sao chép hoặc tải khối các khóa B còn thiếu, hoặc mẫu gồm tất cả khóa."
+    ]
   },
   "log-diff": {
     "name": "So sánh nhật ký",
@@ -390,7 +468,13 @@
       "custom": "Bỏ qua thêm (regex)",
       "customHint": "Các phần khớp được coi là giống nhau ở cả hai bên",
       "preview": "Dòng đầu tiên khi so sánh:"
-    }
+    },
+    "howto": [
+      "Dán hoặc mở log gốc ở bên trái và log đã thay đổi ở bên phải.",
+      "Trong mục Ignore when comparing, chọn những thứ thay đổi sau mỗi lần chạy, như dấu thời gian hoặc UUID.",
+      "Thêm mẫu riêng trong mục Also ignore (regex) nếu cần.",
+      "Xem các khác biệt, rồi tải xuống dưới dạng tệp .patch."
+    ]
   },
   "sql-schema-diff": {
     "name": "So sánh schema SQL",
@@ -440,7 +524,13 @@
       "reviewCol": "xem lại {col}: {what} đã thay đổi",
       "dropConstraint": "xóa ràng buộc này theo tên",
       "addConstraintSqlite": "SQLite cần xây dựng lại bảng để thêm"
-    }
+    },
+    "howto": [
+      "Dán hoặc mở các câu lệnh CREATE TABLE cũ ở bên trái và câu lệnh mới ở bên phải.",
+      "Chọn cơ sở dữ liệu trong mục ALTER statements for.",
+      "Xem các bảng, cột và chỉ mục được thêm, bị xóa và thay đổi.",
+      "Sao chép hoặc tải SQL migration, và kiểm tra kỹ trước khi chạy."
+    ]
   },
   "zip-diff": {
     "name": "So sánh ZIP",
@@ -475,6 +565,12 @@
       "sizeB": "Kích thước sau",
       "compare": "So sánh",
       "hashNote": "Các tệp được giải nén và băm ngay trong trình duyệt của bạn. Dấu thời gian và mức nén bị bỏ qua: chỉ nội dung tệp được tính."
-    }
+    },
+    "howto": [
+      "Thả tệp nén gốc và tệp nén đã thay đổi vào. Không có gì được tải lên.",
+      "Chờ trong khi từng tệp được giải nén và tính mã băm ngay trên trình duyệt.",
+      "Xem các tệp được thêm, bị xóa và thay đổi, rồi nhấn Compare để so sánh từng dòng của tệp văn bản đã thay đổi.",
+      "Tải xuống danh sách khác biệt."
+    ]
   }
 }

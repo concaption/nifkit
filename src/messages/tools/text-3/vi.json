@@ -9,7 +9,13 @@
       "eachWord": "Từng từ",
       "perLine": "Theo từng dòng",
       "placeholder": "Nhập hoặc dán văn bản cần đảo ngược"
-    }
+    },
+    "howto": [
+      "Nhập hoặc dán văn bản bạn muốn đảo ngược.",
+      "Chọn Ký tự, Thứ tự từ hoặc Từng từ.",
+      "Chế độ từng dòng đang bật nên mỗi dòng được đảo ngược riêng. Tắt đi để đảo ngược toàn bộ văn bản.",
+      "Sao chép văn bản đã đảo ngược hoặc tải xuống dưới dạng tệp văn bản."
+    ]
   },
   "remove-punctuation": {
     "name": "Xóa dấu câu",
@@ -23,7 +29,13 @@
       "collapse": "Dọn khoảng trắng thừa",
       "keep": "Luôn giữ các ký tự này",
       "removed": "Đã xóa {n} ký tự"
-    }
+    },
+    "howto": [
+      "Dán hoặc nhập văn bản, hoặc mở tệp văn bản.",
+      "Chọn giữ lại dấu nháy đơn và dấu gạch nối trong từ, hoặc xóa cả ký hiệu.",
+      "Thêm các ký tự bạn luôn muốn giữ lại và bật Dọn khoảng trắng thừa.",
+      "Sao chép văn bản đã làm sạch hoặc tải xuống dưới dạng tệp văn bản."
+    ]
   },
   "text-truncate": {
     "name": "Cắt ngắn văn bản",
@@ -44,7 +56,13 @@
       "wordBoundary": "Không cắt giữa từ",
       "countEllipsis": "Tính dấu ba chấm vào giới hạn",
       "summary": "Đã rút ngắn {cut}/{total} dòng"
-    }
+    },
+    "howto": [
+      "Dán hoặc nhập văn bản, hoặc mở tệp văn bản.",
+      "Chọn Ký tự hoặc Từ và đặt mức Tối đa.",
+      "Chọn Dấu ba chấm, vị trí cắt và có cắt riêng từng dòng hay không.",
+      "Sao chép văn bản đã rút ngắn hoặc tải xuống dưới dạng tệp văn bản."
+    ]
   },
   "letter-frequency": {
     "name": "Đếm tần suất chữ cái",
@@ -72,7 +90,13 @@
       "icMixed": "Chỉ số trùng khớp nằm giữa tiếng Anh và văn bản ngẫu nhiên. Văn bản càng dài thì kết quả càng rõ.",
       "shiftGuess": "Độ dịch Caesar tốt nhất: {n}. Giải mã với độ dịch đó:",
       "noShift": "Các chữ cái đã khớp tiếng Anh nhất khi không dịch, nên đây không phải mật mã Caesar."
-    }
+    },
+    "howto": [
+      "Dán văn bản hoặc bản mã bất kỳ, hoặc mở tệp văn bản.",
+      "Chọn Chỉ A đến Z hoặc Phân biệt chữ hoa và chữ thường, rồi chọn cách sắp xếp.",
+      "So sánh các chữ cái của bạn với tiếng Anh thông thường trên biểu đồ và đọc gợi ý giải mã.",
+      "Sao chép số đếm hoặc tải xuống dưới dạng CSV."
+    ]
   },
   "palindrome-checker": {
     "name": "Kiểm tra palindrome",
@@ -100,7 +124,13 @@
       "longestHint": "Tìm xuyên qua các từ, bỏ qua khoảng trắng và dấu câu.",
       "wordsTitle": "Từ palindrome (từ 3 chữ cái trở lên)",
       "none": "Không tìm thấy"
-    }
+    },
+    "howto": [
+      "Nhập từ hoặc cụm từ, mỗi dòng một mục, hoặc dán văn bản bất kỳ.",
+      "Chọn Kiểm tra: Từng dòng hoặc Toàn bộ văn bản.",
+      "Thiết lập Bỏ qua chữ hoa/thường, Bỏ qua khoảng trắng và dấu câu và Bỏ qua dấu phụ.",
+      "Xem dòng nào là palindrome và chuỗi palindrome dài nhất trong văn bản."
+    ]
   },
   "word-unscrambler": {
     "name": "Xếp lại chữ cái thành từ",
@@ -125,7 +155,13 @@
       "lettersGroup": "{n} chữ cái ({count})",
       "more": "và {n} từ nữa",
       "note": "Dùng danh sách khoảng 275.000 từ tiếng Anh, gồm cả từ hiếm và cổ. Điểm dùng giá trị chữ cái Scrabble chuẩn; ô trống tính 0 điểm."
-    }
+    },
+    "howto": [
+      "Nhập các chữ cái của bạn, dùng ? hoặc * cho ô trống.",
+      "Đặt Độ dài tối thiểu, hoặc bật Dùng tất cả chữ cái để tìm đúng các từ đảo chữ.",
+      "Thu hẹp kết quả bằng Mẫu, Bắt đầu bằng, Kết thúc bằng hoặc Có chứa.",
+      "Sắp xếp theo độ dài, điểm hoặc A đến Z, rồi sao chép các từ bạn cần."
+    ]
   },
   "text-similarity-checker": {
     "name": "Kiểm tra độ giống nhau của văn bản",
@@ -150,7 +186,13 @@
       "dice": "Cặp ký tự (Dice)",
       "diceHint": "Độ trùng của các chuỗi hai chữ cái. Chịu được lỗi chính tả và đuôi từ.",
       "wordEdits": "Khoảng cách chỉnh sửa theo từ: {n} từ được thêm, xóa hoặc thay đổi."
-    }
+    },
+    "howto": [
+      "Dán hoặc mở văn bản đầu tiên làm Văn bản A và văn bản thứ hai làm Văn bản B.",
+      "Thiết lập Bỏ qua chữ hoa/thường, Bỏ qua dấu câu và Bỏ qua khoảng trắng thừa.",
+      "Xem tỷ lệ phần trăm giống nhau tổng thể.",
+      "Xem bốn điểm số bên dưới để biết phần nào giống và phần nào khác."
+    ]
   },
   "unicode-normalizer": {
     "name": "Chuẩn hóa Unicode",
@@ -176,7 +218,13 @@
       "noChanges": "Không có gì thay đổi ở dạng này.",
       "compareTitle": "Độ dài ở mỗi dạng",
       "codePoints": "điểm mã"
-    }
+    },
+    "howto": [
+      "Dán hoặc nhập văn bản, hoặc mở tệp văn bản.",
+      "Chọn Dạng: NFC, NFD, NFKC hoặc NFKD.",
+      "Xem những ký tự nào đã thay đổi, kèm điểm mã trước và sau.",
+      "Sao chép văn bản đã chuẩn hóa hoặc tải xuống dưới dạng tệp văn bản."
+    ]
   },
   "json-array-to-text": {
     "name": "Mảng JSON sang văn bản",
@@ -200,7 +248,13 @@
       "badJson": "JSON không hợp lệ: {msg}",
       "notArray": "Không tìm thấy mảng. Hãy dán một mảng JSON, hoặc một đối tượng có chứa mảng.",
       "count": "{n} mục"
-    }
+    },
+    "howto": [
+      "Dán một mảng JSON hoặc mở tệp JSON.",
+      "Chọn Nối bằng, và chọn một Trường từ đối tượng nếu các phần tử là đối tượng.",
+      "Bật Làm phẳng mảng lồng nhau, Bỏ qua mục trống hoặc Xóa mục trùng lặp nếu cần.",
+      "Sao chép văn bản thuần hoặc tải xuống dưới dạng tệp văn bản."
+    ]
   },
   "text-to-handwriting": {
     "name": "Văn bản thành chữ viết tay",
@@ -237,7 +291,13 @@
       "preview": "Xem trước trang viết tay",
       "fontFail": "Không tải được phông chữ viết tay. Hãy thử phông khác hoặc tùy chọn chữ thảo của thiết bị.",
       "fontNote": "Phông chữ viết tay được tải từ Google Fonts ở lần đầu; văn bản của bạn không bao giờ rời khỏi thiết bị. Trang có khổ A4, 150 dpi."
-    }
+    },
+    "howto": [
+      "Nhập hoặc dán văn bản bạn muốn chuyển thành chữ viết tay, hoặc mở tệp văn bản.",
+      "Chọn Phông chữ viết tay, Màu mực và Kiểu giấy.",
+      "Chỉnh Cỡ chữ, Giãn dòng và Độ nguệch ngoạc, rồi nhấn Viết lại để có biến thể mới.",
+      "Tải các trang xuống dưới dạng PNG hoặc PDF."
+    ]
   },
   "leetspeak-converter": {
     "name": "Chuyển đổi Leetspeak",
@@ -254,7 +314,13 @@
       "keepNumbers": "Giữ số đứng riêng (2026)",
       "placeholder": "Nhập hoặc dán văn bản",
       "table": "Các phép thay thế đã dùng"
-    }
+    },
+    "howto": [
+      "Nhập hoặc dán văn bản.",
+      "Chọn Văn bản sang leet hoặc Leet sang văn bản.",
+      "Chọn Bảng chữ cái và số lượng Chữ cái được thay thế, rồi nhấn Xáo trộn để có cách phối mới.",
+      "Sao chép kết quả hoặc tải xuống dưới dạng tệp văn bản."
+    ]
   },
   "old-english-text-generator": {
     "name": "Tạo văn bản kiểu Anh cổ",
@@ -268,6 +334,12 @@
       "changes": "Đã đổi {n} từ",
       "blackletterHint": "Dùng phông blackletter nếu thiết bị của bạn có. Văn bản khi sao chép vẫn là chữ cái thường.",
       "note": "Công cụ này mô phỏng tiếng Anh thời kỳ đầu hiện đại cho vui, dựa trên từ điển các từ và cụm từ thông dụng. Đây không phải bản dịch sang tiếng Anh cổ thực sự (Anglo-Saxon)."
-    }
+    },
+    "howto": [
+      "Nhập hoặc dán tiếng Anh hiện đại, hoặc mở tệp văn bản.",
+      "Bật Dùng thou ở đầu câu hoặc Cách viết Ye Olde nếu bạn thích.",
+      "Bật Xem trước kiểu Blackletter để xem văn bản bằng phông chữ phong cách gothic.",
+      "Sao chép văn bản kiểu cổ hoặc tải xuống dưới dạng tệp văn bản."
+    ]
   }
 }

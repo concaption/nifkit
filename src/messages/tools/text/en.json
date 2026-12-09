@@ -82,7 +82,13 @@
       "link": "Link",
       "linkPlaceholder": "Paste a link",
       "linkApply": "Apply link"
-    }
+    },
+    "howto": [
+      "Start typing. Your note saves in this browser as you write and is never uploaded.",
+      "Type / to add headings, lists, to-dos and other blocks.",
+      "Pick a font, text size and paper theme under Look, and use History to restore an earlier version.",
+      "Copy the note or download it as Markdown, plain text or a web page."
+    ]
   },
   "word-counter": {
     "name": "Word Counter",
@@ -189,7 +195,13 @@
       "over": "{n} over",
       "left": "{n} left",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Type or paste your text, or open a text file. Nothing is uploaded.",
+      "Read the characters, characters without spaces, bytes and lines as you type.",
+      "Check the breakdown and the SMS segments for letters, digits, emoji and encoding.",
+      "See how much room is left under each length limit, or set a custom limit."
+    ]
   },
   "case-converter": {
     "name": "Case Converter",
@@ -210,7 +222,13 @@
       "dot": "dot.case",
       "alternating": "aLtErNaTiNg",
       "inverse": "iNVERSE cASE"
-    }
+    },
+    "howto": [
+      "Type or paste your text into the input box.",
+      "See it converted at once into every case, from UPPERCASE to camelCase and snake_case.",
+      "Press Use on a case to put that result back into the input.",
+      "Press Copy on the case you need."
+    ]
   },
   "text-diff": {
     "name": "Text Diff",
@@ -234,7 +252,13 @@
       "removed": "removed",
       "identical": "No differences",
       "openFile": "Open file"
-    }
+    },
+    "howto": [
+      "Paste the original text on one side and the changed text on the other, or open files.",
+      "Choose Compare by lines, words or characters, and Side by side or Unified view.",
+      "Turn on Ignore whitespace, Ignore case or Only changed lines to focus on real changes.",
+      "Read the added and removed parts, or download the changes as a .diff file."
+    ]
   },
   "markdown-editor": {
     "name": "Markdown Editor",
@@ -269,7 +293,13 @@
       "stats": "{words} words, {chars} characters",
       "saved": "Draft saved in this browser",
       "openFile": "Open file"
-    }
+    },
+    "howto": [
+      "Write Markdown or open a .md file. Your draft is saved in this browser.",
+      "Use the toolbar for headings, bold, links, lists, tables and code blocks.",
+      "Switch between Write, Split and Preview to see the rendered page.",
+      "Download the result as .md or .html, or copy the Markdown."
+    ]
   },
   "markdown-preview": {
     "name": "Markdown Preview",
@@ -286,7 +316,13 @@
       "fullWidth": "Full width",
       "print": "Print",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Drop a .md, .markdown or .txt file, or paste Markdown. Nothing is uploaded.",
+      "Read it rendered, with an outline of the headings for quick jumps.",
+      "Switch to Source, turn on Full width, or treat line breaks as <br>.",
+      "Print it, copy the HTML, or download it as an .html file."
+    ]
   },
   "markdown-to-html": {
     "name": "Markdown to HTML",
@@ -300,7 +336,13 @@
       "newTab": "Open links in new tab",
       "fullDoc": "Full HTML document",
       "sanitizedNote": "Scripts, event handlers, iframes and unsafe links are removed from the output."
-    }
+    },
+    "howto": [
+      "Paste or type your Markdown.",
+      "Choose options like GitHub Flavored tables, heading anchors or a full HTML document.",
+      "Check the live preview. Scripts and unsafe links are removed from the output.",
+      "Copy the HTML or download it as an .html file."
+    ]
   },
   "html-to-markdown": {
     "name": "HTML to Markdown",
@@ -319,7 +361,13 @@
       "inline": "Inline",
       "reference": "Reference",
       "openFile": "Open file"
-    }
+    },
+    "howto": [
+      "Paste your HTML or open an HTML file. Scripts and unsafe markup are removed first.",
+      "Read the Markdown as it converts.",
+      "Under more options, choose the heading, bullet, code block, italic, bold and link styles.",
+      "Copy the Markdown or download it as a file."
+    ]
   },
   "find-replace": {
     "name": "Find and Replace",
@@ -337,7 +385,13 @@
       "regexHint": "Use $1, $2 for groups, $& for the whole match, \\n for a new line.",
       "openFile": "Open file",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste or type your text, or open a file.",
+      "Enter what to find and what to replace it with, and see the number of matches.",
+      "Turn on Ignore case, Whole words or Regular expression when you need them.",
+      "Copy or download the result, or press Apply to input to keep editing."
+    ]
   },
   "remove-duplicate-lines": {
     "name": "Remove Duplicate Lines",
@@ -353,7 +407,13 @@
       "openFile": "Open file",
       "example": "Try an example",
       "summary": "{n} lines removed"
-    }
+    },
+    "howto": [
+      "Paste your lines, or open a text file.",
+      "Under Keep, choose First copy, Last copy or Only unique lines.",
+      "Turn on Ignore case, Trim spaces or Remove empty lines if needed, and see how many lines were removed.",
+      "Copy the result or download it as a text file."
+    ]
   },
   "sort-lines": {
     "name": "Sort Lines",
@@ -375,7 +435,13 @@
       "openFile": "Open file",
       "example": "Try an example",
       "summary": "{n} lines"
-    }
+    },
+    "howto": [
+      "Paste your lines, or open a text file.",
+      "Choose the order: A to Z, Z to A, natural, by length or by number in the line.",
+      "Turn on Ignore case, Trim spaces, Remove duplicates or Remove empty lines if needed.",
+      "Copy the sorted lines or download them as a text file."
+    ]
   },
   "text-cleaner": {
     "name": "Text Cleaner",
@@ -398,7 +464,13 @@
       "openFile": "Open file",
       "summary": "{n} characters removed",
       "reset": "Reset"
-    }
+    },
+    "howto": [
+      "Paste the messy text, or open a text file.",
+      "Tick the fixes you want, such as invisible characters, odd spaces, smart quotes and blank lines.",
+      "Check the cleaned text and how many characters were removed. Press Reset to go back to the defaults.",
+      "Copy the clean text or download it as a file."
+    ]
   },
   "remove-extra-spaces": {
     "name": "Remove Extra Spaces",
@@ -412,7 +484,13 @@
       "join": "Join lines in a paragraph",
       "openFile": "Open file",
       "summary": "{n} characters removed"
-    }
+    },
+    "howto": [
+      "Paste your text, or open a text file.",
+      "Runs of spaces collapse into one as you type.",
+      "Choose whether to keep indentation, trim line ends, fix spaces before punctuation or collapse blank lines.",
+      "Copy the result or download it as a text file."
+    ]
   },
   "remove-empty-lines": {
     "name": "Remove Empty Lines",
@@ -425,7 +503,13 @@
       "trimEnds": "Trim start and end",
       "openFile": "Open file",
       "summary": "{n} lines removed"
-    }
+    },
+    "howto": [
+      "Paste your text, or open a text file.",
+      "Choose Remove all, or Keep one between blocks.",
+      "Decide whether lines with only spaces count as empty, and whether to trim the start and end.",
+      "Copy the result or download it as a text file."
+    ]
   },
   "trim-whitespace": {
     "name": "Trim Whitespace",
@@ -440,7 +524,13 @@
       "removeBlank": "Remove empty lines",
       "openFile": "Open file",
       "summary": "{n} characters removed"
-    }
+    },
+    "howto": [
+      "Paste your text, or open a text file.",
+      "Choose to trim both sides, only the start or only the end of each line.",
+      "Include non-breaking and other Unicode spaces, and remove empty lines if needed.",
+      "Copy the trimmed text or download it as a file."
+    ]
   },
   "lorem-ipsum": {
     "name": "Lorem Ipsum Generator",
@@ -464,7 +554,13 @@
       "pList": "List",
       "pListHint": "Six bullet items for a feature list.",
       "pHtmlHint": "Five paragraphs wrapped in <p> tags, ready to paste into code."
-    }
+    },
+    "howto": [
+      "Pick a preset, or set the amount and the type: paragraphs, sentences, words or list items.",
+      "Choose whether to start with \"Lorem ipsum\".",
+      "Turn on HTML tags to get text wrapped in <p> or <li> tags.",
+      "Copy the text or download it as a file."
+    ]
   },
   "slug-generator": {
     "name": "Slug Generator",
@@ -478,7 +574,13 @@
       "maxLength": "Max length",
       "noLimit": "No limit",
       "openFile": "Open file"
-    }
+    },
+    "howto": [
+      "Paste your titles, one per line, or open a text file.",
+      "Choose the separator, and keep Lowercase and ASCII only on for clean URLs.",
+      "Drop short filler words or set a max length if you want shorter slugs.",
+      "Copy the slugs or download them as a text file."
+    ]
   },
   "text-analyzer": {
     "name": "Text Analyzer",
@@ -522,7 +624,13 @@
       "veryHard": "Very difficult",
       "example": "Try an example",
       "charsNoSpaces": "Without spaces"
-    }
+    },
+    "howto": [
+      "Paste an article, essay or any text, or open a text file. Nothing is uploaded.",
+      "Read the counts, averages, reading time and speaking time.",
+      "Check the readability scores. The formulas are designed for English text.",
+      "Look at the top words, with common words skipped if you like, and the longest word and sentence."
+    ]
   },
   "reading-time": {
     "name": "Reading Time Calculator",
@@ -548,7 +656,13 @@
       "min": "min",
       "s": "s",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste the text to time, or switch From to Word count and enter a number.",
+      "Add the number of images if the piece has them.",
+      "Adjust the reading and speaking speeds if you or your audience read faster or slower.",
+      "Read the reading, skimming and speaking times."
+    ]
   },
   "sentence-counter": {
     "name": "Sentence Counter",
@@ -577,7 +691,13 @@
       "hard": "Difficult",
       "veryHard": "Very difficult",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste your text, or open a text file.",
+      "Read the number of sentences, the average length and the longest and shortest ones.",
+      "Set the Long after length to flag sentences that run too long.",
+      "Scroll the list of all sentences, or show only the long ones to fix them."
+    ]
   },
   "paragraph-counter": {
     "name": "Paragraph Counter",
@@ -600,7 +720,13 @@
       "eachLine": "Each line",
       "skipShort": "Ignore headings and very short lines",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste or type your text, or open a file. Nothing is uploaded.",
+      "Choose whether paragraphs are separated by Blank lines or Each line.",
+      "Tick Ignore headings and very short lines to count only real paragraphs.",
+      "Read the totals and averages, then check each paragraph's words, sentences and characters in the table."
+    ]
   },
   "line-counter": {
     "name": "Line Counter",
@@ -624,7 +750,13 @@
       "repeatedLines": "Repeated lines",
       "noRepeats": "Every line is unique.",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste text, code or a list, or open a file. Nothing is uploaded.",
+      "Tick Count final empty line if the last blank line should count.",
+      "Tick Ignore spaces when comparing to treat lines that differ only by spaces as repeats.",
+      "Read the line counts, then check the longest lines and repeated lines below."
+    ]
   },
   "extract-emails": {
     "name": "Extract Emails",
@@ -649,7 +781,13 @@
       "uniqueCount": "Unique",
       "placeholder": "Paste text, HTML, CSV or a log file",
       "openFile": "Open file"
-    }
+    },
+    "howto": [
+      "Paste text, HTML, CSV or a log file, or open one. Nothing is uploaded.",
+      "Choose Remove duplicates, Sort and a Separator for the list.",
+      "Open more options to catch name [at] site [dot] com, lowercase, add mailto: or keep only the domain.",
+      "Copy the list or download it as a text file."
+    ]
   },
   "extract-urls": {
     "name": "Extract URLs",
@@ -674,7 +812,13 @@
       "uniqueCount": "Unique",
       "placeholder": "Paste text, HTML, CSV or a log file",
       "openFile": "Open file"
-    }
+    },
+    "howto": [
+      "Paste text, HTML, CSV or a log file, or open one. Nothing is uploaded.",
+      "Choose Remove duplicates, Sort and a Separator for the list.",
+      "Open more options to include links without http, add https://, remove tracking parameters or keep only the domain.",
+      "Copy the list or download it as a text file."
+    ]
   },
   "extract-phone-numbers": {
     "name": "Extract Phone Numbers",
@@ -698,7 +842,13 @@
       "uniqueCount": "Unique",
       "placeholder": "Paste text, HTML, CSV or a log file",
       "openFile": "Open file"
-    }
+    },
+    "howto": [
+      "Paste text, HTML, CSV or a log file, or open one. Nothing is uploaded.",
+      "Choose Remove duplicates, Sort and a Separator for the list.",
+      "Pick the Output (As written or Digits only), a Default country code and Min digits.",
+      "Copy the numbers or download them as a text file."
+    ]
   },
   "extract-numbers": {
     "name": "Extract Numbers",
@@ -728,7 +878,13 @@
       "uniqueCount": "Unique",
       "placeholder": "Paste text, HTML, CSV or a log file",
       "openFile": "Open file"
-    }
+    },
+    "howto": [
+      "Paste text, HTML, CSV or a log file, or open one. Nothing is uploaded.",
+      "Pick the Number format, dot decimal or comma decimal, and whether to keep negatives.",
+      "Choose Whole numbers only, Normalize, Remove duplicates, Sort and a Separator as needed.",
+      "Read the sum, average, min and max, then copy or download the list."
+    ]
   },
   "strip-html-tags": {
     "name": "Strip HTML Tags",
@@ -740,7 +896,13 @@
       "images": "Keep image alt text",
       "collapse": "Collapse spaces",
       "openFile": "Open file"
-    }
+    },
+    "howto": [
+      "Paste HTML or open an HTML file. Nothing is uploaded.",
+      "Choose Keep paragraphs and line breaks and Keep list markers to keep the layout.",
+      "Tick Show link URLs, Keep image alt text or Collapse spaces if you need them.",
+      "Copy the plain text or download it as a text file."
+    ]
   },
   "smart-quotes": {
     "name": "Smart Quotes to Straight",
@@ -754,7 +916,13 @@
       "ellipsisStraight": "Ellipsis to ...",
       "ellipsisCurly": "... to ellipsis",
       "openFile": "Open file"
-    }
+    },
+    "howto": [
+      "Paste or type your text, or open a file. Nothing is uploaded.",
+      "Under Convert, pick Curly to straight or Straight to curly.",
+      "Choose whether dashes and ellipses change too.",
+      "Copy the result or download it as a text file."
+    ]
   },
   "fancy-to-plain-text": {
     "name": "Fancy Text to Plain Text",
@@ -764,7 +932,13 @@
       "keepAccents": "Keep accents (é, ñ)",
       "flip": "Fix upside-down text",
       "openFile": "Open file"
-    }
+    },
+    "howto": [
+      "Paste the fancy Unicode text, such as bold or script letters from social posts.",
+      "Tick Remove strike-through and underline marks to drop those lines.",
+      "Choose Keep accents (é, ñ) and Fix upside-down text as needed.",
+      "Copy the plain text or download it as a text file."
+    ]
   },
   "line-numbers": {
     "name": "Line Numbers",
@@ -784,7 +958,13 @@
       "spaces": "Spaces",
       "skipBlank": "Skip empty lines",
       "openFile": "Open file"
-    }
+    },
+    "howto": [
+      "Paste or type your text, or open a file. Nothing is uploaded.",
+      "Pick the Mode: add numbers or remove existing ones.",
+      "Set Start at, Step, Prefix, what goes After number, Padding and Skip empty lines.",
+      "Copy the numbered text or download it as a text file."
+    ]
   },
   "reverse-lines": {
     "name": "Reverse Lines",
@@ -798,7 +978,13 @@
       "keepHeader": "Keep first line on top",
       "removeBlank": "Remove empty lines",
       "openFile": "Open file"
-    }
+    },
+    "howto": [
+      "Paste or type your text, or open a file. Nothing is uploaded.",
+      "Pick what to Reverse: Line order, Words in each line, All words or Letters.",
+      "Tick Keep first line on top for a header row, or Remove empty lines.",
+      "Copy the result or download it as a text file."
+    ]
   },
   "shuffle-lines": {
     "name": "Shuffle Lines",
@@ -814,7 +1000,13 @@
       "removeBlank": "Remove empty lines",
       "reshuffle": "Shuffle again",
       "openFile": "Open file"
-    }
+    },
+    "howto": [
+      "Paste or type your list, or open a file. Nothing is uploaded.",
+      "Pick what to Shuffle: Lines, Words or Paragraphs, and how many to Pick.",
+      "Tick Keep first line on top for a header row, or Remove empty lines.",
+      "Press Shuffle again for a new order, then copy or download the result."
+    ]
   },
   "markdown-toc": {
     "name": "Markdown TOC Generator",
@@ -833,7 +1025,13 @@
       "insert": "Insert into document",
       "empty": "No headings in the selected range",
       "note": "Insert places the table after the first H1 between <!-- toc --> markers, and updates it there next time."
-    }
+    },
+    "howto": [
+      "Paste your Markdown or open a .md file. Nothing is uploaded.",
+      "Choose the Heading levels, Bullets or Numbered, the marker, indent and Link to headings.",
+      "Press Insert into document to place the table after the first H1 between toc markers.",
+      "Copy the table of contents or download it as toc.md."
+    ]
   },
   "markdown-formatter": {
     "name": "Markdown Formatter",
@@ -851,7 +1049,13 @@
       "tables": "Align tables",
       "tabs": "Tabs to spaces in indentation",
       "openFile": "Open file"
-    }
+    },
+    "howto": [
+      "Paste your Markdown or open a .md file. Nothing is uploaded.",
+      "Pick the Bullet character and how Numbered lists are numbered.",
+      "Choose the fixes: heading style, emphasis, blank lines, trailing spaces, table alignment and tabs.",
+      "Copy the tidy Markdown or download it as a .md file."
+    ]
   },
   "markdown-link-extractor": {
     "name": "Markdown Link Extractor",
@@ -880,7 +1084,13 @@
       "kAutolink": "Autolink",
       "undefined": "Undefined reference",
       "unused": "Unused definition"
-    }
+    },
+    "howto": [
+      "Paste your Markdown or open a .md file. Nothing is uploaded.",
+      "Choose what to Show: All, Links, Images or Issues, and type in Filter to narrow it.",
+      "Tick Include bare URLs or Unique URLs, and check undefined or unused references.",
+      "Copy the URLs or download the full list as a CSV file."
+    ]
   },
   "markdown-diff": {
     "name": "Markdown Diff",
@@ -905,7 +1115,13 @@
       "removed": "removed",
       "identical": "No differences",
       "openFile": "Open file"
-    }
+    },
+    "howto": [
+      "Paste the Original and the Changed Markdown, or open a file for each. Nothing is uploaded.",
+      "Choose Compare by Lines, Words or Characters, and Side by side or Unified view.",
+      "Tick Compare text only, Ignore whitespace, Ignore case or Only changed lines as needed.",
+      "Review the highlighted changes, then press Download .diff to save a patch."
+    ]
   },
   "duplicate-word-finder": {
     "name": "Duplicate Word Finder",
@@ -928,7 +1144,13 @@
       "times": "{n} times",
       "noOverused": "No word repeats that often.",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste your draft or open a file. Nothing is uploaded.",
+      "Check Accidental doubles like \"the the\" and press Fix all to remove them.",
+      "Set Min length, Min times and Skip common words for the overused list.",
+      "Read Most repeated words to find words to vary in your writing."
+    ]
   },
   "repeated-phrase-finder": {
     "name": "Repeated Phrase Finder",
@@ -948,6 +1170,12 @@
       "words": "Words",
       "count": "Times",
       "example": "Try an example"
-    }
+    },
+    "howto": [
+      "Paste your text or open a file. Nothing is uploaded.",
+      "Set the Phrase length in words and Min times a phrase must appear.",
+      "Choose Ignore case, Skip phrases of only common words and Hide parts of longer phrases.",
+      "Review the repeated phrases table and download it as a CSV file."
+    ]
   }
 }

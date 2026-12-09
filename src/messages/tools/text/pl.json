@@ -82,7 +82,13 @@
       "link": "Link",
       "linkPlaceholder": "Wklej link",
       "linkApply": "Wstaw link"
-    }
+    },
+    "howto": [
+      "Zacznij pisać. Notatka zapisuje się w tej przeglądarce na bieżąco i nigdy nie jest wysyłana.",
+      "Wpisz /, aby dodać nagłówki, listy, zadania i inne bloki.",
+      "Wybierz czcionkę, rozmiar tekstu i motyw papieru w sekcji Wygląd, a w Historii przywrócisz wcześniejszą wersję.",
+      "Skopiuj notatkę lub pobierz ją jako Markdown, zwykły tekst albo stronę internetową."
+    ]
   },
   "word-counter": {
     "name": "Licznik słów",
@@ -189,7 +195,13 @@
       "over": "{n} za dużo",
       "left": "Zostało: {n}",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wpisz lub wklej tekst albo otwórz plik tekstowy. Nic nie jest wysyłane.",
+      "Podczas pisania sprawdzaj liczbę znaków, znaków bez spacji, bajtów i wierszy.",
+      "Zobacz podział na litery, cyfry i emoji oraz liczbę segmentów SMS i kodowanie.",
+      "Sprawdź, ile miejsca zostało do każdego limitu długości, lub ustaw własny limit."
+    ]
   },
   "case-converter": {
     "name": "Zmiana wielkości liter",
@@ -210,7 +222,13 @@
       "dot": "dot.case",
       "alternating": "nA pRzEmIaN",
       "inverse": "oDWRÓCONA wIELKOŚĆ"
-    }
+    },
+    "howto": [
+      "Wpisz lub wklej tekst w pole wejściowe.",
+      "Od razu zobaczysz go w każdym wariancie, od UPPERCASE po camelCase i snake_case.",
+      "Kliknij Użyj przy wybranym wariancie, aby przenieść wynik z powrotem do pola wejściowego.",
+      "Kliknij Kopiuj przy wariancie, którego potrzebujesz."
+    ]
   },
   "text-diff": {
     "name": "Porównywanie tekstów",
@@ -234,7 +252,13 @@
       "removed": "usunięte",
       "identical": "Brak różnic",
       "openFile": "Otwórz plik"
-    }
+    },
+    "howto": [
+      "Wklej oryginalny tekst po jednej stronie, a zmieniony po drugiej, albo otwórz pliki.",
+      "Wybierz porównywanie według wierszy, słów lub znaków oraz widok Obok siebie albo Ujednolicony.",
+      "Włącz Ignoruj białe znaki, Ignoruj wielkość liter lub Tylko zmienione wiersze, aby skupić się na rzeczywistych zmianach.",
+      "Przejrzyj dodane i usunięte fragmenty lub pobierz zmiany jako plik .diff."
+    ]
   },
   "markdown-editor": {
     "name": "Edytor Markdown",
@@ -269,7 +293,13 @@
       "stats": "Słowa: {words}, znaki: {chars}",
       "saved": "Szkic zapisany w tej przeglądarce",
       "openFile": "Otwórz plik"
-    }
+    },
+    "howto": [
+      "Pisz w Markdown lub otwórz plik .md. Wersja robocza zapisuje się w tej przeglądarce.",
+      "Z paska narzędzi dodawaj nagłówki, pogrubienia, linki, listy, tabele i bloki kodu.",
+      "Przełączaj między widokami Edycja, Podzielony i Podgląd, aby zobaczyć gotową stronę.",
+      "Pobierz wynik jako .md lub .html albo skopiuj Markdown."
+    ]
   },
   "markdown-preview": {
     "name": "Podgląd Markdown",
@@ -286,7 +316,13 @@
       "fullWidth": "Pełna szerokość",
       "print": "Drukuj",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Upuść plik .md, .markdown lub .txt albo wklej Markdown. Nic nie jest wysyłane.",
+      "Czytaj sformatowany tekst ze spisem nagłówków do szybkiego przechodzenia.",
+      "Przełącz na Źródło, włącz Pełną szerokość lub traktuj końce wierszy jako <br>.",
+      "Wydrukuj dokument, skopiuj HTML lub pobierz go jako plik .html."
+    ]
   },
   "markdown-to-html": {
     "name": "Markdown na HTML",
@@ -300,7 +336,13 @@
       "newTab": "Otwieraj linki w nowej karcie",
       "fullDoc": "Pełny dokument HTML",
       "sanitizedNote": "Skrypty, obsługa zdarzeń, ramki iframe i niebezpieczne linki są usuwane z wyniku."
-    }
+    },
+    "howto": [
+      "Wklej lub wpisz Markdown.",
+      "Wybierz opcje, takie jak tabele GitHub Flavored, kotwice nagłówków lub pełny dokument HTML.",
+      "Sprawdź podgląd na żywo. Skrypty i niebezpieczne linki są usuwane z wyniku.",
+      "Skopiuj HTML lub pobierz go jako plik .html."
+    ]
   },
   "html-to-markdown": {
     "name": "HTML na Markdown",
@@ -319,7 +361,13 @@
       "inline": "W tekście",
       "reference": "Referencyjne",
       "openFile": "Otwórz plik"
-    }
+    },
+    "howto": [
+      "Wklej HTML lub otwórz plik HTML. Najpierw usuwane są skrypty i niebezpieczny kod.",
+      "Od razu czytaj powstający Markdown.",
+      "W dodatkowych opcjach wybierz styl nagłówków, wypunktowania, bloków kodu, kursywy, pogrubienia i linków.",
+      "Skopiuj Markdown lub pobierz go jako plik."
+    ]
   },
   "find-replace": {
     "name": "Znajdź i zamień",
@@ -337,7 +385,13 @@
       "regexHint": "Użyj $1, $2 dla grup, $& dla całego dopasowania, \\n dla nowego wiersza.",
       "openFile": "Otwórz plik",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej lub wpisz tekst albo otwórz plik.",
+      "Wpisz, co znaleźć i czym to zastąpić, i sprawdź liczbę dopasowań.",
+      "W razie potrzeby włącz Ignoruj wielkość liter, Całe słowa lub Wyrażenie regularne.",
+      "Skopiuj lub pobierz wynik albo kliknij Przenieś do wejścia, aby edytować dalej."
+    ]
   },
   "remove-duplicate-lines": {
     "name": "Usuń zduplikowane wiersze",
@@ -353,7 +407,13 @@
       "openFile": "Otwórz plik",
       "example": "Wypróbuj przykład",
       "summary": "Usunięte wiersze: {n}"
-    }
+    },
+    "howto": [
+      "Wklej wiersze lub otwórz plik tekstowy.",
+      "W sekcji Zachowaj wybierz Pierwsze wystąpienie, Ostatnie wystąpienie lub Tylko unikalne wiersze.",
+      "W razie potrzeby włącz Ignoruj wielkość liter, Przytnij spacje lub Usuń puste wiersze i sprawdź, ile wierszy usunięto.",
+      "Skopiuj wynik lub pobierz go jako plik tekstowy."
+    ]
   },
   "sort-lines": {
     "name": "Sortowanie wierszy",
@@ -375,7 +435,13 @@
       "openFile": "Otwórz plik",
       "example": "Wypróbuj przykład",
       "summary": "Wiersze: {n}"
-    }
+    },
+    "howto": [
+      "Wklej wiersze lub otwórz plik tekstowy.",
+      "Wybierz kolejność: od A do Z, od Z do A, naturalną, według długości lub według liczby w wierszu.",
+      "W razie potrzeby włącz Ignoruj wielkość liter, Przytnij spacje, Usuń duplikaty lub Usuń puste wiersze.",
+      "Skopiuj posortowane wiersze lub pobierz je jako plik tekstowy."
+    ]
   },
   "text-cleaner": {
     "name": "Czyszczenie tekstu",
@@ -398,7 +464,13 @@
       "openFile": "Otwórz plik",
       "summary": "Usunięte znaki: {n}",
       "reset": "Resetuj"
-    }
+    },
+    "howto": [
+      "Wklej nieuporządkowany tekst lub otwórz plik tekstowy.",
+      "Zaznacz potrzebne poprawki, np. niewidoczne znaki, nietypowe spacje, cudzysłowy drukarskie i puste wiersze.",
+      "Sprawdź oczyszczony tekst i liczbę usuniętych znaków. Kliknij Resetuj, aby wrócić do ustawień domyślnych.",
+      "Skopiuj czysty tekst lub pobierz go jako plik."
+    ]
   },
   "remove-extra-spaces": {
     "name": "Usuń zbędne spacje",
@@ -412,7 +484,13 @@
       "join": "Połącz wiersze w akapicie",
       "openFile": "Otwórz plik",
       "summary": "Usunięte znaki: {n}"
-    }
+    },
+    "howto": [
+      "Wklej tekst lub otwórz plik tekstowy.",
+      "Ciągi spacji są na bieżąco zamieniane na jedną.",
+      "Wybierz, czy zachować wcięcia, przyciąć końce wierszy, poprawić spacje przed interpunkcją lub scalić puste wiersze.",
+      "Skopiuj wynik lub pobierz go jako plik tekstowy."
+    ]
   },
   "remove-empty-lines": {
     "name": "Usuń puste wiersze",
@@ -425,7 +503,13 @@
       "trimEnds": "Przytnij początek i koniec",
       "openFile": "Otwórz plik",
       "summary": "Usunięte wiersze: {n}"
-    }
+    },
+    "howto": [
+      "Wklej tekst lub otwórz plik tekstowy.",
+      "Wybierz Usuń wszystkie lub Zostaw jeden między blokami.",
+      "Zdecyduj, czy wiersze z samymi spacjami uznawać za puste i czy przyciąć początek i koniec.",
+      "Skopiuj wynik lub pobierz go jako plik tekstowy."
+    ]
   },
   "trim-whitespace": {
     "name": "Przycinanie białych znaków",
@@ -440,7 +524,13 @@
       "removeBlank": "Usuń puste wiersze",
       "openFile": "Otwórz plik",
       "summary": "Usunięte znaki: {n}"
-    }
+    },
+    "howto": [
+      "Wklej tekst lub otwórz plik tekstowy.",
+      "Wybierz przycinanie z obu stron, tylko na początku lub tylko na końcu każdego wiersza.",
+      "W razie potrzeby uwzględnij spacje nierozdzielające i inne spacje Unicode oraz usuń puste wiersze.",
+      "Skopiuj przycięty tekst lub pobierz go jako plik."
+    ]
   },
   "lorem-ipsum": {
     "name": "Generator Lorem Ipsum",
@@ -464,7 +554,13 @@
       "pList": "Lista",
       "pListHint": "Sześć punktów do listy funkcji.",
       "pHtmlHint": "Pięć akapitów w znacznikach <p>, gotowych do wklejenia w kod."
-    }
+    },
+    "howto": [
+      "Wybierz gotowy zestaw lub ustaw ilość i typ: akapity, zdania, słowa albo elementy listy.",
+      "Wybierz, czy tekst ma zaczynać się od „Lorem ipsum”.",
+      "Włącz znaczniki HTML, aby otrzymać tekst w znacznikach <p> lub <li>.",
+      "Skopiuj tekst lub pobierz go jako plik."
+    ]
   },
   "slug-generator": {
     "name": "Generator slugów",
@@ -478,7 +574,13 @@
       "maxLength": "Maks. długość",
       "noLimit": "Bez limitu",
       "openFile": "Otwórz plik"
-    }
+    },
+    "howto": [
+      "Wklej tytuły, po jednym w wierszu, lub otwórz plik tekstowy.",
+      "Wybierz separator i zostaw włączone opcje Małe litery i Tylko ASCII, aby uzyskać czyste adresy URL.",
+      "Jeśli chcesz krótsze slugi, usuń krótkie słowa bez znaczenia lub ustaw maksymalną długość.",
+      "Skopiuj slugi lub pobierz je jako plik tekstowy."
+    ]
   },
   "text-analyzer": {
     "name": "Analizator tekstu",
@@ -522,7 +624,13 @@
       "veryHard": "Bardzo trudny",
       "example": "Wypróbuj przykład",
       "charsNoSpaces": "Bez spacji"
-    }
+    },
+    "howto": [
+      "Wklej artykuł, esej lub dowolny tekst albo otwórz plik tekstowy. Nic nie jest wysyłane.",
+      "Sprawdź liczby, średnie oraz czas czytania i mówienia.",
+      "Zobacz wskaźniki czytelności. Wzory są przeznaczone dla tekstu po angielsku.",
+      "Przejrzyj najczęstsze słowa (opcjonalnie bez słów pospolitych) oraz najdłuższe słowo i zdanie."
+    ]
   },
   "reading-time": {
     "name": "Kalkulator czasu czytania",
@@ -548,7 +656,13 @@
       "min": "min",
       "s": "s",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej tekst do zmierzenia lub przełącz pole Źródło na Liczbę słów i wpisz wartość.",
+      "Dodaj liczbę obrazów, jeśli tekst je zawiera.",
+      "Dostosuj tempo czytania i mówienia, jeśli Ty lub Twoi odbiorcy czytacie szybciej lub wolniej.",
+      "Sprawdź czas czytania, przeglądania i mówienia."
+    ]
   },
   "sentence-counter": {
     "name": "Licznik zdań",
@@ -577,7 +691,13 @@
       "hard": "Trudny",
       "veryHard": "Bardzo trudny",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej tekst lub otwórz plik tekstowy.",
+      "Sprawdź liczbę zdań, ich średnią długość oraz najdłuższe i najkrótsze zdanie.",
+      "Ustaw próg Długie powyżej, aby oznaczać zbyt długie zdania.",
+      "Przewiń listę wszystkich zdań lub pokaż tylko długie, aby je poprawić."
+    ]
   },
   "paragraph-counter": {
     "name": "Licznik akapitów",
@@ -600,7 +720,13 @@
       "eachLine": "Każdy wiersz",
       "skipShort": "Pomiń nagłówki i bardzo krótkie wiersze",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej lub wpisz tekst albo otwórz plik. Nic nie jest wysyłane.",
+      "Wybierz, czy akapity oddzielają Puste wiersze, czy Każdy wiersz to akapit.",
+      "Zaznacz Ignoruj nagłówki i bardzo krótkie wiersze, aby liczyć tylko właściwe akapity.",
+      "Sprawdź sumy i średnie, a potem liczbę słów, zdań i znaków każdego akapitu w tabeli."
+    ]
   },
   "line-counter": {
     "name": "Licznik wierszy",
@@ -624,7 +750,13 @@
       "repeatedLines": "Powtórzone wiersze",
       "noRepeats": "Każdy wiersz jest unikalny.",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej tekst, kod lub listę albo otwórz plik. Nic nie jest wysyłane.",
+      "Zaznacz Licz końcowy pusty wiersz, jeśli ostatni pusty wiersz ma być liczony.",
+      "Zaznacz Ignoruj spacje przy porównywaniu, aby wiersze różniące się tylko spacjami uznawać za powtórzenia.",
+      "Sprawdź liczbę wierszy, a niżej najdłuższe i powtarzające się wiersze."
+    ]
   },
   "extract-emails": {
     "name": "Wyodrębnianie e-maili",
@@ -649,7 +781,13 @@
       "uniqueCount": "Unikalne",
       "placeholder": "Wklej tekst, HTML, CSV lub plik logu",
       "openFile": "Otwórz plik"
-    }
+    },
+    "howto": [
+      "Wklej tekst, HTML, CSV lub plik dziennika albo otwórz taki plik. Nic nie jest wysyłane.",
+      "Wybierz Usuń duplikaty, Sortuj oraz Separator listy.",
+      "Otwórz więcej opcji, aby wykrywać zapis name [at] site [dot] com, zamieniać na małe litery, dodawać mailto: lub zostawiać tylko domenę.",
+      "Skopiuj listę lub pobierz ją jako plik tekstowy."
+    ]
   },
   "extract-urls": {
     "name": "Wyodrębnianie adresów URL",
@@ -674,7 +812,13 @@
       "uniqueCount": "Unikalne",
       "placeholder": "Wklej tekst, HTML, CSV lub plik logu",
       "openFile": "Otwórz plik"
-    }
+    },
+    "howto": [
+      "Wklej tekst, HTML, CSV lub plik dziennika albo otwórz taki plik. Nic nie jest wysyłane.",
+      "Wybierz Usuń duplikaty, Sortuj oraz Separator listy.",
+      "Otwórz więcej opcji, aby uwzględniać linki bez http, dodawać https://, usuwać parametry śledzące lub zostawiać tylko domenę.",
+      "Skopiuj listę lub pobierz ją jako plik tekstowy."
+    ]
   },
   "extract-phone-numbers": {
     "name": "Wyodrębnianie numerów telefonów",
@@ -698,7 +842,13 @@
       "uniqueCount": "Unikalne",
       "placeholder": "Wklej tekst, HTML, CSV lub plik logu",
       "openFile": "Otwórz plik"
-    }
+    },
+    "howto": [
+      "Wklej tekst, HTML, CSV lub plik dziennika albo otwórz taki plik. Nic nie jest wysyłane.",
+      "Wybierz Usuń duplikaty, Sortuj oraz Separator listy.",
+      "Ustaw Format wyniku (Jak w tekście lub Tylko cyfry), Domyślny kod kraju i Minimalną liczbę cyfr.",
+      "Skopiuj numery lub pobierz je jako plik tekstowy."
+    ]
   },
   "extract-numbers": {
     "name": "Wyodrębnianie liczb",
@@ -728,7 +878,13 @@
       "uniqueCount": "Unikalne",
       "placeholder": "Wklej tekst, HTML, CSV lub plik logu",
       "openFile": "Otwórz plik"
-    }
+    },
+    "howto": [
+      "Wklej tekst, HTML, CSV lub plik dziennika albo otwórz taki plik. Nic nie jest wysyłane.",
+      "Wybierz Format liczb (z kropką lub przecinkiem dziesiętnym) i czy zachować liczby ujemne.",
+      "W razie potrzeby wybierz Tylko liczby całkowite, Normalizuj, Usuń duplikaty, Sortuj i Separator.",
+      "Sprawdź sumę, średnią, minimum i maksimum, a potem skopiuj lub pobierz listę."
+    ]
   },
   "strip-html-tags": {
     "name": "Usuwanie tagów HTML",
@@ -740,7 +896,13 @@
       "images": "Zachowaj teksty alternatywne obrazów",
       "collapse": "Scal spacje",
       "openFile": "Otwórz plik"
-    }
+    },
+    "howto": [
+      "Wklej HTML lub otwórz plik HTML. Nic nie jest wysyłane.",
+      "Wybierz Zachowaj akapity i podziały wierszy oraz Zachowaj znaczniki list, aby utrzymać układ.",
+      "W razie potrzeby zaznacz Pokaż adresy URL linków, Zachowaj tekst alternatywny obrazów lub Scal spacje.",
+      "Skopiuj zwykły tekst lub pobierz go jako plik tekstowy."
+    ]
   },
   "smart-quotes": {
     "name": "Cudzysłowy drukarskie na proste",
@@ -754,7 +916,13 @@
       "ellipsisStraight": "Wielokropek na ...",
       "ellipsisCurly": "... na wielokropek",
       "openFile": "Otwórz plik"
-    }
+    },
+    "howto": [
+      "Wklej lub wpisz tekst albo otwórz plik. Nic nie jest wysyłane.",
+      "W sekcji Konwersja wybierz Drukarskie na proste lub Proste na drukarskie.",
+      "Wybierz, czy zmieniać także myślniki i wielokropki.",
+      "Skopiuj wynik lub pobierz go jako plik tekstowy."
+    ]
   },
   "fancy-to-plain-text": {
     "name": "Ozdobny tekst na zwykły",
@@ -764,7 +932,13 @@
       "keepAccents": "Zachowaj znaki diakrytyczne (é, ñ)",
       "flip": "Napraw tekst do góry nogami",
       "openFile": "Otwórz plik"
-    }
+    },
+    "howto": [
+      "Wklej ozdobny tekst Unicode, np. pogrubione lub pisane litery z postów w mediach społecznościowych.",
+      "Zaznacz Usuń przekreślenia i podkreślenia, aby pozbyć się tych linii.",
+      "W razie potrzeby wybierz Zachowaj znaki diakrytyczne (é, ñ) i Popraw tekst do góry nogami.",
+      "Skopiuj zwykły tekst lub pobierz go jako plik tekstowy."
+    ]
   },
   "line-numbers": {
     "name": "Numerowanie wierszy",
@@ -784,7 +958,13 @@
       "spaces": "Spacje",
       "skipBlank": "Pomijaj puste wiersze",
       "openFile": "Otwórz plik"
-    }
+    },
+    "howto": [
+      "Wklej lub wpisz tekst albo otwórz plik. Nic nie jest wysyłane.",
+      "Wybierz Tryb: dodawanie numerów lub usuwanie istniejących.",
+      "Ustaw opcje Zacznij od, Krok, Prefiks, znak Po numerze, Wypełnienie i Pomijaj puste wiersze.",
+      "Skopiuj ponumerowany tekst lub pobierz go jako plik tekstowy."
+    ]
   },
   "reverse-lines": {
     "name": "Odwracanie wierszy",
@@ -798,7 +978,13 @@
       "keepHeader": "Zostaw pierwszy wiersz na górze",
       "removeBlank": "Usuń puste wiersze",
       "openFile": "Otwórz plik"
-    }
+    },
+    "howto": [
+      "Wklej lub wpisz tekst albo otwórz plik. Nic nie jest wysyłane.",
+      "Wybierz, co odwrócić: Kolejność wierszy, Słowa w każdym wierszu, Wszystkie słowa lub Litery.",
+      "Zaznacz Pierwszy wiersz zostaje na górze dla wiersza nagłówka lub Usuń puste wiersze.",
+      "Skopiuj wynik lub pobierz go jako plik tekstowy."
+    ]
   },
   "shuffle-lines": {
     "name": "Mieszanie wierszy",
@@ -814,7 +1000,13 @@
       "removeBlank": "Usuń puste wiersze",
       "reshuffle": "Wymieszaj ponownie",
       "openFile": "Otwórz plik"
-    }
+    },
+    "howto": [
+      "Wklej lub wpisz listę albo otwórz plik. Nic nie jest wysyłane.",
+      "Wybierz, co wymieszać: Wiersze, Słowa lub Akapity, oraz ile wylosować.",
+      "Zaznacz Pierwszy wiersz zostaje na górze dla wiersza nagłówka lub Usuń puste wiersze.",
+      "Kliknij Wymieszaj ponownie, aby uzyskać nową kolejność, a potem skopiuj lub pobierz wynik."
+    ]
   },
   "markdown-toc": {
     "name": "Generator spisu treści Markdown",
@@ -833,7 +1025,13 @@
       "insert": "Wstaw do dokumentu",
       "empty": "Brak nagłówków w wybranym zakresie",
       "note": "Wstawienie umieszcza spis po pierwszym H1 między znacznikami <!-- toc --> i następnym razem aktualizuje go w tym miejscu."
-    }
+    },
+    "howto": [
+      "Wklej Markdown lub otwórz plik .md. Nic nie jest wysyłane.",
+      "Wybierz Poziomy nagłówków, listę Punktowaną lub Numerowaną, znacznik, wcięcie i Linki do nagłówków.",
+      "Kliknij Wstaw do dokumentu, aby umieścić spis po pierwszym H1 między znacznikami toc.",
+      "Skopiuj spis treści lub pobierz go jako toc.md."
+    ]
   },
   "markdown-formatter": {
     "name": "Formatowanie Markdown",
@@ -851,7 +1049,13 @@
       "tables": "Wyrównaj tabele",
       "tabs": "Tabulatory na spacje we wcięciach",
       "openFile": "Otwórz plik"
-    }
+    },
+    "howto": [
+      "Wklej Markdown lub otwórz plik .md. Nic nie jest wysyłane.",
+      "Wybierz znak wypunktowania i sposób numerowania list numerowanych.",
+      "Wybierz poprawki: styl nagłówków, wyróżnienia, puste wiersze, spacje na końcach, wyrównanie tabel i tabulatory.",
+      "Skopiuj uporządkowany Markdown lub pobierz go jako plik .md."
+    ]
   },
   "markdown-link-extractor": {
     "name": "Wyodrębnianie linków z Markdown",
@@ -880,7 +1084,13 @@
       "kAutolink": "Autolink",
       "undefined": "Niezdefiniowane odwołanie",
       "unused": "Nieużywana definicja"
-    }
+    },
+    "howto": [
+      "Wklej Markdown lub otwórz plik .md. Nic nie jest wysyłane.",
+      "Wybierz, co pokazać: Wszystko, Linki, Obrazy lub Problemy, i zawęź listę w polu Filtr.",
+      "Zaznacz Uwzględnij same adresy URL lub Unikalne adresy URL i sprawdź niezdefiniowane lub nieużywane odnośniki.",
+      "Skopiuj adresy URL lub pobierz pełną listę jako plik CSV."
+    ]
   },
   "markdown-diff": {
     "name": "Porównywanie Markdown",
@@ -905,7 +1115,13 @@
       "removed": "usunięto",
       "identical": "Brak różnic",
       "openFile": "Otwórz plik"
-    }
+    },
+    "howto": [
+      "Wklej Oryginalny i Zmieniony Markdown lub otwórz plik dla każdego z nich. Nic nie jest wysyłane.",
+      "Wybierz porównywanie według Wierszy, Słów lub Znaków oraz widok Obok siebie albo Ujednolicony.",
+      "W razie potrzeby zaznacz Porównuj tylko tekst, Ignoruj białe znaki, Ignoruj wielkość liter lub Tylko zmienione wiersze.",
+      "Przejrzyj wyróżnione zmiany, a potem kliknij Pobierz .diff, aby zapisać łatkę."
+    ]
   },
   "duplicate-word-finder": {
     "name": "Wyszukiwarka powtórzonych słów",
@@ -928,7 +1144,13 @@
       "times": "{n} razy",
       "noOverused": "Żadne słowo nie powtarza się tak często.",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej szkic lub otwórz plik. Nic nie jest wysyłane.",
+      "Sprawdź przypadkowe powtórzenia, np. „to to”, i kliknij Popraw wszystkie, aby je usunąć.",
+      "Ustaw Minimalną długość, Minimalną liczbę wystąpień i Pomijaj częste słowa dla listy nadużywanych słów.",
+      "Przejrzyj Najczęściej powtarzane słowa, aby znaleźć te, które warto urozmaicić."
+    ]
   },
   "repeated-phrase-finder": {
     "name": "Wyszukiwarka powtórzonych fraz",
@@ -948,6 +1170,12 @@
       "words": "Słowa",
       "count": "Liczba",
       "example": "Wypróbuj przykład"
-    }
+    },
+    "howto": [
+      "Wklej tekst lub otwórz plik. Nic nie jest wysyłane.",
+      "Ustaw Długość frazy w słowach i Minimalną liczbę wystąpień.",
+      "Wybierz Ignoruj wielkość liter, Pomijaj frazy z samych częstych słów i Ukryj części dłuższych fraz.",
+      "Przejrzyj tabelę powtarzających się fraz i pobierz ją jako plik CSV."
+    ]
   }
 }

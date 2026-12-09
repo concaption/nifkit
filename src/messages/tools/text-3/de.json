@@ -9,7 +9,13 @@
       "eachWord": "Jedes Wort",
       "perLine": "Zeilenweise",
       "placeholder": "Text zum Umkehren eingeben oder einfügen"
-    }
+    },
+    "howto": [
+      "Gib den Text ein, den du umkehren möchtest, oder füge ihn ein.",
+      "Wähle Zeichen, Wortreihenfolge oder Jedes Wort.",
+      "Zeile für Zeile ist aktiviert, sodass jede Zeile einzeln umgekehrt wird. Deaktiviere die Option, um den ganzen Text umzukehren.",
+      "Kopiere den umgekehrten Text oder lade ihn als Textdatei herunter."
+    ]
   },
   "remove-punctuation": {
     "name": "Satzzeichen entfernen",
@@ -23,7 +29,13 @@
       "collapse": "Überflüssige Leerzeichen bereinigen",
       "keep": "Diese immer behalten",
       "removed": "{n} Zeichen entfernt"
-    }
+    },
+    "howto": [
+      "Füge deinen Text ein, gib ihn ein oder öffne eine Textdatei.",
+      "Wähle, ob Apostrophe und Bindestriche in Wörtern erhalten bleiben oder auch Symbole entfernt werden sollen.",
+      "Füge Zeichen hinzu, die immer erhalten bleiben sollen, und aktiviere Überflüssige Leerzeichen bereinigen.",
+      "Kopiere den bereinigten Text oder lade ihn als Textdatei herunter."
+    ]
   },
   "text-truncate": {
     "name": "Text kürzen",
@@ -44,7 +56,13 @@
       "wordBoundary": "Wörter nicht abschneiden",
       "countEllipsis": "Auslassungszeichen zählt zum Limit",
       "summary": "{cut} von {total} Zeilen gekürzt"
-    }
+    },
+    "howto": [
+      "Füge deinen Text ein, gib ihn ein oder öffne eine Textdatei.",
+      "Wähle Zeichen oder Wörter und lege das Maximum fest.",
+      "Wähle die Auslassungspunkte, die Schnittstelle und ob jede Zeile einzeln gekürzt werden soll.",
+      "Kopiere den gekürzten Text oder lade ihn als Textdatei herunter."
+    ]
   },
   "letter-frequency": {
     "name": "Buchstabenhäufigkeit zählen",
@@ -72,7 +90,13 @@
       "icMixed": "Der Koinzidenzindex liegt zwischen Englisch und Zufallstext. Mehr Text ergibt ein klareres Bild.",
       "shiftGuess": "Beste Cäsar-Verschiebung: {n}. Mit dieser Verschiebung entschlüsselt:",
       "noShift": "Die Buchstaben passen ohne Verschiebung bereits am besten zu Englisch, daher ist dies keine Cäsar-Chiffre."
-    }
+    },
+    "howto": [
+      "Füge einen beliebigen Text oder Geheimtext ein oder öffne eine Textdatei.",
+      "Wähle Nur A bis Z oder Groß- und Kleinschreibung trennen und lege die Sortierung fest.",
+      "Vergleiche deine Buchstaben im Diagramm mit typischem Englisch und lies die Hinweise zur Verschlüsselung.",
+      "Kopiere die Zählwerte oder lade sie als CSV herunter."
+    ]
   },
   "palindrome-checker": {
     "name": "Palindrom-Prüfer",
@@ -100,7 +124,13 @@
       "longestHint": "Über Wörter hinweg gefunden, Leerzeichen und Satzzeichen werden ignoriert.",
       "wordsTitle": "Palindrom-Wörter (3+ Buchstaben)",
       "none": "Keine gefunden"
-    }
+    },
+    "howto": [
+      "Gib Wörter oder Sätze ein, eines pro Zeile, oder füge einen beliebigen Text ein.",
+      "Wähle unter Prüfen: Jede Zeile oder Ganzer Text.",
+      "Lege Groß-/Kleinschreibung ignorieren, Leerzeichen und Satzzeichen ignorieren und Akzente ignorieren fest.",
+      "Sieh nach, welche Zeilen Palindrome sind und welches das längste Palindrom im Text ist."
+    ]
   },
   "word-unscrambler": {
     "name": "Wörter-Entwirrer",
@@ -125,7 +155,13 @@
       "lettersGroup": "{n} Buchstaben ({count})",
       "more": "und {n} weitere",
       "note": "Verwendet eine Liste mit etwa 275.000 englischen Wörtern, einschließlich seltener und veralteter. Die Punkte entsprechen den üblichen Scrabble-Buchstabenwerten; Joker zählen 0."
-    }
+    },
+    "howto": [
+      "Gib deine Buchstaben ein und verwende ? oder * für einen Blankostein.",
+      "Lege die Mindestlänge fest oder aktiviere Alle Buchstaben verwenden für exakte Anagramme.",
+      "Grenze die Ergebnisse mit Muster, Beginnt mit, Endet mit oder Enthält ein.",
+      "Sortiere nach Länge, Punktzahl oder A bis Z und kopiere die Wörter, die du brauchst."
+    ]
   },
   "text-similarity-checker": {
     "name": "Textähnlichkeits-Prüfer",
@@ -150,7 +186,13 @@
       "dice": "Zeichenpaare (Dice)",
       "diceHint": "Überschneidung von Zwei-Buchstaben-Folgen. Tolerant gegenüber Tippfehlern und Wortendungen.",
       "wordEdits": "Editierdistanz auf Wortebene: {n} Wörter hinzugefügt, entfernt oder geändert."
-    }
+    },
+    "howto": [
+      "Füge den ersten Text als Text A und den zweiten als Text B ein oder öffne sie als Datei.",
+      "Lege Groß-/Kleinschreibung ignorieren, Satzzeichen ignorieren und Überflüssige Leerzeichen ignorieren fest.",
+      "Lies die Gesamtähnlichkeit in Prozent ab.",
+      "Prüfe die vier Werte darunter, um zu sehen, was ähnlich ist und was sich unterscheidet."
+    ]
   },
   "unicode-normalizer": {
     "name": "Unicode-Normalisierer",
@@ -176,7 +218,13 @@
       "noChanges": "In dieser Form ändert sich nichts.",
       "compareTitle": "Länge in jeder Form",
       "codePoints": "Codepunkte"
-    }
+    },
+    "howto": [
+      "Füge deinen Text ein, gib ihn ein oder öffne eine Textdatei.",
+      "Wähle die Form: NFC, NFD, NFKC oder NFKD.",
+      "Sieh nach, welche Zeichen sich geändert haben, mit ihren Codepunkten vorher und nachher.",
+      "Kopiere den normalisierten Text oder lade ihn als Textdatei herunter."
+    ]
   },
   "json-array-to-text": {
     "name": "JSON-Array in Text",
@@ -200,7 +248,13 @@
       "badJson": "Kein gültiges JSON: {msg}",
       "notArray": "Kein Array gefunden. Füge ein JSON-Array oder ein Objekt ein, das eines enthält.",
       "count": "{n} Elemente"
-    }
+    },
+    "howto": [
+      "Füge ein JSON-Array ein oder öffne eine JSON-Datei.",
+      "Wähle Verbinden mit und, falls die Elemente Objekte sind, ein Feld aus den Objekten.",
+      "Aktiviere bei Bedarf Verschachtelte Arrays auflösen, Leere Elemente überspringen oder Duplikate entfernen.",
+      "Kopiere den reinen Text oder lade ihn als Textdatei herunter."
+    ]
   },
   "text-to-handwriting": {
     "name": "Text in Handschrift",
@@ -237,7 +291,13 @@
       "preview": "Vorschau der handgeschriebenen Seite",
       "fontFail": "Die Handschriftart konnte nicht geladen werden. Probiere eine andere Schrift oder die Schreibschrift des Geräts.",
       "fontNote": "Handschriftarten werden beim ersten Mal von Google Fonts heruntergeladen; dein Text verlässt nie dein Gerät. Die Seiten sind A4 mit 150 dpi."
-    }
+    },
+    "howto": [
+      "Gib den Text ein, der handschriftlich dargestellt werden soll, füge ihn ein oder öffne eine Textdatei.",
+      "Wähle die Handschrift, die Tintenfarbe und den Papierstil.",
+      "Passe Buchstabengröße, Zeilenabstand und Unordentlichkeit an und klicke auf Neu schreiben für eine neue Variante.",
+      "Lade die Seiten als PNG oder PDF herunter."
+    ]
   },
   "leetspeak-converter": {
     "name": "Leetspeak-Konverter",
@@ -254,7 +314,13 @@
       "keepNumbers": "Einzelne Zahlen behalten (2026)",
       "placeholder": "Text eingeben oder einfügen",
       "table": "Verwendete Ersetzungen"
-    }
+    },
+    "howto": [
+      "Gib deinen Text ein oder füge ihn ein.",
+      "Wähle Text zu Leet oder Leet zu Text.",
+      "Wähle das Alphabet und wie viele Buchstaben ersetzt werden, und klicke auf Mischen für eine neue Variante.",
+      "Kopiere das Ergebnis oder lade es als Textdatei herunter."
+    ]
   },
   "old-english-text-generator": {
     "name": "Altenglisch-Textgenerator",
@@ -268,6 +334,12 @@
       "changes": "{n} Wörter geändert",
       "blackletterHint": "Verwendet eine Frakturschrift, falls dein Gerät eine hat. Kopierter Text bleibt in normalen Buchstaben.",
       "note": "Dies ahmt zum Spaß Frühneuenglisch nach und nutzt ein Wörterbuch mit häufigen Wörtern und Wendungen. Es ist keine Übersetzung ins echte Altenglisch (Angelsächsisch)."
-    }
+    },
+    "howto": [
+      "Gib modernes Englisch ein, füge es ein oder öffne eine Textdatei.",
+      "Aktiviere auf Wunsch thou am Satzanfang verwenden oder Ye-Olde-Schreibweisen.",
+      "Aktiviere die Frakturvorschau, um den Text in einer gotischen Schrift zu sehen.",
+      "Kopiere den Text im alten Stil oder lade ihn als Textdatei herunter."
+    ]
   }
 }

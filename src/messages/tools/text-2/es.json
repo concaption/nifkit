@@ -29,7 +29,13 @@
       "ignoreCase": "Ignorar mayúsculas",
       "emptyPattern": "Escribe un patrón para separar.",
       "info": "{n} elementos, {d} eliminados"
-    }
+    },
+    "howto": [
+      "Pega o escribe tu texto, o abre un archivo de texto. No se sube nada.",
+      "Elige por dónde dividir en Split on, o déjalo en Auto-detect.",
+      "Activa Trim spaces, Remove duplicates y Sort para limpiar los elementos.",
+      "Copia la lista, con un elemento por línea, o descárgala como archivo de texto."
+    ]
   },
   "list-to-comma-separated": {
     "name": "Lista a texto separado por comas",
@@ -59,7 +65,13 @@
       "andLast": "Usar \"y\" antes del último elemento",
       "andWord": "y",
       "info": "{n} elementos unidos"
-    }
+    },
+    "howto": [
+      "Pega tu lista con un elemento por línea, o abre un archivo de texto.",
+      "Elige un Separator, como Comma and space, Semicolon o New line.",
+      "Añade comillas, corchetes, un prefijo o sufijo, o \"and\" antes del último elemento si lo necesitas.",
+      "Copia el texto unido o descárgalo como archivo de texto."
+    ]
   },
   "wrap-lines-in-quotes": {
     "name": "Entrecomillar líneas",
@@ -86,7 +98,13 @@
       "dropEmpty": "Omitir líneas vacías",
       "dedupe": "Quitar duplicados",
       "info": "{n} valores entrecomillados"
-    }
+    },
+    "howto": [
+      "Pega tus valores, uno por línea, o abre un archivo de texto.",
+      "Elige el Output, como SQL IN (...), JSON array o PHP array.",
+      "Elige el Quote character y cómo se escapan las comillas dentro de los valores.",
+      "Copia el resultado entre comillas o descárgalo como archivo de texto."
+    ]
   },
   "extract-ip-addresses": {
     "name": "Extraer direcciones IP",
@@ -113,7 +131,13 @@
       "k_multicast": "Multicast",
       "k_reserved": "Reservada o para documentación",
       "k_mapped": "IPv4 mapeada"
-    }
+    },
+    "howto": [
+      "Pega registros o cualquier texto que contenga direcciones IP.",
+      "Elige IPv4, IPv6 o ambos, y activa Unique only, Keep ports o Public addresses only.",
+      "Consulta en la tabla cada dirección, su tipo, puerto y cuántas veces aparece.",
+      "Copia las direcciones o descárgalas como archivo de texto."
+    ]
   },
   "line-ending-converter": {
     "name": "Conversor de finales de línea",
@@ -134,7 +158,13 @@
       "lines": "Saltos de línea",
       "detected": "Detectado",
       "outSize": "Tamaño de salida"
-    }
+    },
+    "howto": [
+      "Suelta uno o varios archivos de texto, o cambia a Paste text. No se sube nada.",
+      "Mira en Detected qué finales de línea usa cada archivo.",
+      "Elige LF, CRLF o CR en Convert to, y activa End with a newline o Remove BOM.",
+      "Descarga cada archivo convertido, o todos a la vez."
+    ]
   },
   "tabs-to-spaces": {
     "name": "Tabulaciones a espacios",
@@ -147,7 +177,13 @@
       "leadingOnly": "Solo la sangría",
       "tabStops": "Alinear a paradas de tabulación",
       "info": "{n} tabulaciones reemplazadas"
-    }
+    },
+    "howto": [
+      "Pega código o texto con tabulaciones, o abre un archivo.",
+      "Define el Tab width en espacios.",
+      "Activa Only indentation o Align to tab stops si los necesitas.",
+      "Copia el resultado o descárgalo como archivo de texto."
+    ]
   },
   "spaces-to-tabs": {
     "name": "Espacios a tabulaciones",
@@ -159,7 +195,13 @@
       "spaces": "espacios",
       "allRuns": "Convertir también las series dentro de las líneas",
       "info": "{n} tabulaciones insertadas"
-    }
+    },
+    "howto": [
+      "Pega código sangrado con espacios, o abre un archivo.",
+      "Define el Tab width que usa tu código.",
+      "Activa Also convert runs inside lines para convertir también los espacios de alineación.",
+      "Copia el resultado o descárgalo como archivo de texto."
+    ]
   },
   "merge-conflict-resolver": {
     "name": "Resolver conflictos de merge",
@@ -188,7 +230,13 @@
       "noConflicts": "No se encontraron marcadores de conflicto.",
       "output": "Archivo resuelto",
       "outputOpen": "Archivo resuelto ({n} conflictos aún tienen marcadores)"
-    }
+    },
+    "howto": [
+      "Pega un archivo con marcadores de conflicto de git, o ábrelo.",
+      "En cada conflicto elige Ours, Theirs, Both, o Edit para escribir tu propia versión.",
+      "Usa Use ours for all o Use theirs for all para resolver todos los conflictos de una vez.",
+      "Copia o descarga el archivo resuelto cuando no queden conflictos."
+    ]
   },
   "diff-to-patch": {
     "name": "Diff a parche",
@@ -218,7 +266,13 @@
       "hunks": "{n} bloques",
       "applyGit": "Aplícalo con: git apply changes.patch (ejecútalo desde la raíz del repositorio).",
       "applyPatch": "Aplícalo con: patch -p0 < changes.patch"
-    }
+    },
+    "howto": [
+      "Pega o abre el archivo original a la izquierda y el modificado a la derecha.",
+      "Define las rutas de archivo, el número de Context lines y Git headers (a/ b/).",
+      "Revisa los cambios en paralelo o en línea.",
+      "Copia el parche o descárgalo, y aplícalo con git apply o patch."
+    ]
   },
   "csv-diff": {
     "name": "Comparar CSV",
@@ -256,7 +310,13 @@
       "colsRemoved": "Columnas eliminadas: {list}.",
       "dupKeys": "{n} valores clave aparecen más de una vez; solo se compara la última fila de cada clave.",
       "report": "Descargar informe"
-    }
+    },
+    "howto": [
+      "Pega o abre el CSV original a la izquierda y el modificado a la derecha.",
+      "Elige en Match rows by: posición de la fila, contenido de la fila o una columna clave.",
+      "Revisa las filas añadidas, eliminadas y modificadas, con cada celda cambiada resaltada.",
+      "Descarga el informe como CSV."
+    ]
   },
   "yaml-diff": {
     "name": "Comparar YAML",
@@ -288,7 +348,13 @@
       "typeChange": "tipo",
       "semanticNote": "Se ignoran los comentarios, el orden de las claves, las comillas y la sangría. Los archivos con varios documentos se comparan documento por documento.",
       "normalizedNote": "Ambos archivos se reescriben con las claves ordenadas y el mismo formato, y luego se comparan línea por línea."
-    }
+    },
+    "howto": [
+      "Pega o abre el YAML original a la izquierda y el modificado a la derecha.",
+      "Elige en Compare: By value, o Normalized text para verlo línea por línea.",
+      "Activa List order matters si el orden de los elementos de las listas importa.",
+      "Revisa cada cambio por su ruta, y copia o descarga el informe."
+    ]
   },
   "xml-diff": {
     "name": "Comparar XML",
@@ -323,7 +389,13 @@
       "compareComments": "Comparar comentarios",
       "semanticNote": "Las rutas tienen la forma /root/item[2]/@attr. Se ignoran el orden de los atributos, la sangría y la declaración XML.",
       "normalizedNote": "Ambos documentos se reescriben con los atributos ordenados y la misma sangría, y luego se comparan línea por línea."
-    }
+    },
+    "howto": [
+      "Pega o abre el XML original a la izquierda y el modificado a la derecha.",
+      "Elige en Compare: By structure, o Normalized text para verlo línea por línea.",
+      "Ajusta opciones como Match elements by attribute o Ignore whitespace in text.",
+      "Revisa cada cambio por su ruta, y copia o descarga el informe."
+    ]
   },
   "env-diff": {
     "name": "Comparar .env",
@@ -355,7 +427,13 @@
       "allMatch": "Ambos archivos tienen las mismas claves y valores.",
       "missingBlock": "Claves que faltan en B",
       "template": "Plantilla con todas las claves (sin valores)"
-    }
+    },
+    "howto": [
+      "Pega o abre el primer archivo .env como File A y el segundo como File B.",
+      "Deja Mask values activado para ocultar los secretos, o activa Compare keys only.",
+      "Comprueba qué claves faltan, sobran o tienen valores distintos.",
+      "Copia o descarga el bloque de claves que faltan en B, o una plantilla con todas las claves."
+    ]
   },
   "log-diff": {
     "name": "Comparar logs",
@@ -390,7 +468,13 @@
       "custom": "Ignorar además (regex)",
       "customHint": "Las coincidencias se consideran iguales en ambos lados",
       "preview": "Primera línea tal como se compara:"
-    }
+    },
+    "howto": [
+      "Pega o abre el registro original a la izquierda y el modificado a la derecha.",
+      "En Ignore when comparing, elige lo que cambia en cada ejecución, como marcas de tiempo o UUIDs.",
+      "Añade tu propio patrón en Also ignore (regex) si hace falta.",
+      "Revisa las diferencias y descárgalas como archivo .patch."
+    ]
   },
   "sql-schema-diff": {
     "name": "Comparar esquemas SQL",
@@ -440,7 +524,13 @@
       "reviewCol": "revisa {col}: ha cambiado {what}",
       "dropConstraint": "elimina esta restricción por su nombre",
       "addConstraintSqlite": "SQLite necesita reconstruir la tabla para añadir"
-    }
+    },
+    "howto": [
+      "Pega o abre las sentencias CREATE TABLE antiguas a la izquierda y las nuevas a la derecha.",
+      "Elige la base de datos en ALTER statements for.",
+      "Revisa las tablas, columnas e índices añadidos, eliminados y modificados.",
+      "Copia o descarga el SQL de migración, y revísalo antes de ejecutarlo."
+    ]
   },
   "zip-diff": {
     "name": "Comparar ZIP",
@@ -475,6 +565,12 @@
       "sizeB": "Tamaño después",
       "compare": "Comparar",
       "hashNote": "Los archivos se descomprimen y se calcula su hash en tu navegador. Se ignoran las marcas de tiempo y el nivel de compresión: solo cuenta el contenido de los archivos."
-    }
+    },
+    "howto": [
+      "Suelta el archivo comprimido original y el modificado. No se sube nada.",
+      "Espera mientras cada archivo se descomprime y se calcula su hash en tu navegador.",
+      "Revisa los archivos añadidos, eliminados y modificados, y pulsa Compare para ver línea por línea un archivo de texto modificado.",
+      "Descarga la lista de diferencias."
+    ]
   }
 }

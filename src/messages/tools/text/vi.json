@@ -82,7 +82,13 @@
       "link": "Liên kết",
       "linkPlaceholder": "Dán liên kết",
       "linkApply": "Chèn liên kết"
-    }
+    },
+    "howto": [
+      "Bắt đầu gõ. Ghi chú được lưu trong trình duyệt này ngay khi bạn viết và không bao giờ bị tải lên.",
+      "Gõ / để thêm tiêu đề, danh sách, việc cần làm và các khối khác.",
+      "Chọn phông chữ, cỡ chữ và giao diện giấy trong mục Giao diện, và dùng Lịch sử để khôi phục phiên bản trước.",
+      "Sao chép ghi chú hoặc tải xuống dưới dạng Markdown, văn bản thuần hoặc trang web."
+    ]
   },
   "word-counter": {
     "name": "Đếm từ",
@@ -189,7 +195,13 @@
       "over": "Vượt {n}",
       "left": "Còn {n}",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Gõ hoặc dán văn bản, hoặc mở tệp văn bản. Không có gì bị tải lên.",
+      "Xem số ký tự, số ký tự không tính khoảng trắng, số byte và số dòng ngay khi gõ.",
+      "Xem phân tích chi tiết và số đoạn SMS theo chữ cái, chữ số, emoji và bảng mã.",
+      "Xem còn bao nhiêu chỗ cho từng giới hạn độ dài, hoặc đặt giới hạn riêng."
+    ]
   },
   "case-converter": {
     "name": "Chuyển đổi chữ hoa thường",
@@ -210,7 +222,13 @@
       "dot": "dot.case",
       "alternating": "hOa ThƯờNg XeN kẽ",
       "inverse": "đẢO NGƯỢC HOA THƯỜNG"
-    }
+    },
+    "howto": [
+      "Gõ hoặc dán văn bản vào ô nhập.",
+      "Xem ngay văn bản được chuyển sang mọi kiểu chữ, từ UPPERCASE đến camelCase và snake_case.",
+      "Nhấn Dùng ở một kiểu chữ để đưa kết quả đó trở lại ô nhập.",
+      "Nhấn Sao chép ở kiểu chữ bạn cần."
+    ]
   },
   "text-diff": {
     "name": "So sánh văn bản",
@@ -234,7 +252,13 @@
       "removed": "đã xóa",
       "identical": "Không có khác biệt",
       "openFile": "Mở tệp"
-    }
+    },
+    "howto": [
+      "Dán văn bản gốc ở một bên và văn bản đã sửa ở bên kia, hoặc mở tệp.",
+      "Chọn So sánh theo dòng, từ hoặc ký tự, và chế độ xem Song song hoặc Hợp nhất.",
+      "Bật Bỏ qua khoảng trắng, Bỏ qua chữ hoa/thường hoặc Chỉ dòng thay đổi để tập trung vào thay đổi thực sự.",
+      "Xem phần được thêm và bị xóa, hoặc tải các thay đổi thành tệp .diff."
+    ]
   },
   "markdown-editor": {
     "name": "Trình soạn Markdown",
@@ -269,7 +293,13 @@
       "stats": "{words} từ, {chars} ký tự",
       "saved": "Bản nháp đã lưu trong trình duyệt này",
       "openFile": "Mở tệp"
-    }
+    },
+    "howto": [
+      "Viết Markdown hoặc mở tệp .md. Bản nháp được lưu trong trình duyệt này.",
+      "Dùng thanh công cụ để chèn tiêu đề, chữ đậm, liên kết, danh sách, bảng và khối mã.",
+      "Chuyển giữa Viết, Chia đôi và Xem trước để xem trang đã hiển thị.",
+      "Tải kết quả dưới dạng .md hoặc .html, hoặc sao chép Markdown."
+    ]
   },
   "markdown-preview": {
     "name": "Xem trước Markdown",
@@ -286,7 +316,13 @@
       "fullWidth": "Toàn chiều rộng",
       "print": "In",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Thả tệp .md, .markdown hoặc .txt, hoặc dán Markdown. Không có gì bị tải lên.",
+      "Đọc bản đã hiển thị, kèm dàn ý các tiêu đề để chuyển nhanh.",
+      "Chuyển sang Mã nguồn, bật Toàn chiều rộng, hoặc coi ngắt dòng là <br>.",
+      "In ra, sao chép HTML hoặc tải xuống dưới dạng tệp .html."
+    ]
   },
   "markdown-to-html": {
     "name": "Markdown sang HTML",
@@ -300,7 +336,13 @@
       "newTab": "Mở liên kết trong thẻ mới",
       "fullDoc": "Tài liệu HTML đầy đủ",
       "sanitizedNote": "Script, trình xử lý sự kiện, iframe và liên kết không an toàn bị loại khỏi kết quả."
-    }
+    },
+    "howto": [
+      "Dán hoặc gõ Markdown của bạn.",
+      "Chọn các tùy chọn như bảng GitHub Flavored, neo tiêu đề hoặc tài liệu HTML đầy đủ.",
+      "Kiểm tra bản xem trước trực tiếp. Script và liên kết không an toàn được loại khỏi kết quả.",
+      "Sao chép HTML hoặc tải xuống dưới dạng tệp .html."
+    ]
   },
   "html-to-markdown": {
     "name": "HTML sang Markdown",
@@ -319,7 +361,13 @@
       "inline": "Trong dòng",
       "reference": "Tham chiếu",
       "openFile": "Mở tệp"
-    }
+    },
+    "howto": [
+      "Dán HTML hoặc mở tệp HTML. Script và mã đánh dấu không an toàn được loại bỏ trước.",
+      "Xem Markdown ngay khi chuyển đổi.",
+      "Trong phần tùy chọn khác, chọn kiểu tiêu đề, dấu đầu dòng, khối mã, chữ nghiêng, chữ đậm và liên kết.",
+      "Sao chép Markdown hoặc tải xuống thành tệp."
+    ]
   },
   "find-replace": {
     "name": "Tìm và thay thế",
@@ -337,7 +385,13 @@
       "regexHint": "Dùng $1, $2 cho các nhóm, $& cho toàn bộ phần khớp, \\n để xuống dòng.",
       "openFile": "Mở tệp",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán hoặc gõ văn bản, hoặc mở tệp.",
+      "Nhập nội dung cần tìm và nội dung thay thế, rồi xem số kết quả khớp.",
+      "Bật Bỏ qua chữ hoa/thường, Khớp cả từ hoặc Biểu thức chính quy khi cần.",
+      "Sao chép hoặc tải kết quả, hoặc nhấn Áp dụng vào ô nhập để sửa tiếp."
+    ]
   },
   "remove-duplicate-lines": {
     "name": "Xóa dòng trùng lặp",
@@ -353,7 +407,13 @@
       "openFile": "Mở tệp",
       "example": "Thử ví dụ",
       "summary": "Đã xóa {n} dòng"
-    }
+    },
+    "howto": [
+      "Dán các dòng, hoặc mở tệp văn bản.",
+      "Trong mục Giữ lại, chọn Bản đầu tiên, Bản cuối cùng hoặc Chỉ dòng không trùng.",
+      "Bật Bỏ qua chữ hoa/thường, Cắt khoảng trắng hoặc Xóa dòng trống nếu cần, và xem đã xóa bao nhiêu dòng.",
+      "Sao chép kết quả hoặc tải xuống thành tệp văn bản."
+    ]
   },
   "sort-lines": {
     "name": "Sắp xếp dòng",
@@ -375,7 +435,13 @@
       "openFile": "Mở tệp",
       "example": "Thử ví dụ",
       "summary": "{n} dòng"
-    }
+    },
+    "howto": [
+      "Dán các dòng, hoặc mở tệp văn bản.",
+      "Chọn thứ tự: A đến Z, Z đến A, tự nhiên, theo độ dài hoặc theo số trong dòng.",
+      "Bật Bỏ qua chữ hoa/thường, Cắt khoảng trắng, Xóa trùng lặp hoặc Xóa dòng trống nếu cần.",
+      "Sao chép các dòng đã sắp xếp hoặc tải xuống thành tệp văn bản."
+    ]
   },
   "text-cleaner": {
     "name": "Làm sạch văn bản",
@@ -398,7 +464,13 @@
       "openFile": "Mở tệp",
       "summary": "Đã xóa {n} ký tự",
       "reset": "Đặt lại"
-    }
+    },
+    "howto": [
+      "Dán văn bản lộn xộn, hoặc mở tệp văn bản.",
+      "Đánh dấu các lỗi cần sửa, như ký tự ẩn, khoảng trắng lạ, dấu ngoặc kép cong và dòng trống.",
+      "Kiểm tra văn bản đã làm sạch và số ký tự đã xóa. Nhấn Đặt lại để về mặc định.",
+      "Sao chép văn bản sạch hoặc tải xuống thành tệp."
+    ]
   },
   "remove-extra-spaces": {
     "name": "Xóa dấu cách thừa",
@@ -412,7 +484,13 @@
       "join": "Nối các dòng trong đoạn",
       "openFile": "Mở tệp",
       "summary": "Đã xóa {n} ký tự"
-    }
+    },
+    "howto": [
+      "Dán văn bản, hoặc mở tệp văn bản.",
+      "Nhiều khoảng trắng liền nhau được gộp thành một ngay khi bạn gõ.",
+      "Chọn có giữ thụt lề, cắt cuối dòng, sửa khoảng trắng trước dấu câu hoặc gộp dòng trống hay không.",
+      "Sao chép kết quả hoặc tải xuống thành tệp văn bản."
+    ]
   },
   "remove-empty-lines": {
     "name": "Xóa dòng trống",
@@ -425,7 +503,13 @@
       "trimEnds": "Cắt đầu và cuối",
       "openFile": "Mở tệp",
       "summary": "Đã xóa {n} dòng"
-    }
+    },
+    "howto": [
+      "Dán văn bản, hoặc mở tệp văn bản.",
+      "Chọn Xóa tất cả, hoặc Giữ một dòng giữa các khối.",
+      "Quyết định dòng chỉ có khoảng trắng có tính là trống không, và có cắt đầu và cuối văn bản không.",
+      "Sao chép kết quả hoặc tải xuống thành tệp văn bản."
+    ]
   },
   "trim-whitespace": {
     "name": "Cắt khoảng trắng",
@@ -440,7 +524,13 @@
       "removeBlank": "Xóa dòng trống",
       "openFile": "Mở tệp",
       "summary": "Đã xóa {n} ký tự"
-    }
+    },
+    "howto": [
+      "Dán văn bản, hoặc mở tệp văn bản.",
+      "Chọn cắt cả hai bên, chỉ đầu dòng hoặc chỉ cuối mỗi dòng.",
+      "Tính cả khoảng trắng không ngắt và các khoảng trắng Unicode khác, và xóa dòng trống nếu cần.",
+      "Sao chép văn bản đã cắt hoặc tải xuống thành tệp."
+    ]
   },
   "lorem-ipsum": {
     "name": "Tạo Lorem Ipsum",
@@ -464,7 +554,13 @@
       "pList": "Danh sách",
       "pListHint": "Sáu mục đầu dòng cho danh sách tính năng.",
       "pHtmlHint": "Năm đoạn văn được bọc trong thẻ <p>, sẵn sàng dán vào mã."
-    }
+    },
+    "howto": [
+      "Chọn mẫu có sẵn, hoặc đặt số lượng và loại: đoạn văn, câu, từ hoặc mục danh sách.",
+      "Chọn có bắt đầu bằng \"Lorem ipsum\" hay không.",
+      "Bật Thẻ HTML để văn bản được bọc trong thẻ <p> hoặc <li>.",
+      "Sao chép văn bản hoặc tải xuống thành tệp."
+    ]
   },
   "slug-generator": {
     "name": "Tạo slug",
@@ -478,7 +574,13 @@
       "maxLength": "Độ dài tối đa",
       "noLimit": "Không giới hạn",
       "openFile": "Mở tệp"
-    }
+    },
+    "howto": [
+      "Dán các tiêu đề, mỗi dòng một tiêu đề, hoặc mở tệp văn bản.",
+      "Chọn dấu phân cách, và giữ bật Chữ thường và Chỉ ASCII để có URL gọn gàng.",
+      "Bỏ các từ đệm ngắn hoặc đặt độ dài tối đa nếu muốn slug ngắn hơn.",
+      "Sao chép slug hoặc tải xuống thành tệp văn bản."
+    ]
   },
   "text-analyzer": {
     "name": "Phân tích văn bản",
@@ -522,7 +624,13 @@
       "veryHard": "Rất khó",
       "example": "Thử ví dụ",
       "charsNoSpaces": "Không tính dấu cách"
-    }
+    },
+    "howto": [
+      "Dán bài báo, bài luận hoặc văn bản bất kỳ, hoặc mở tệp văn bản. Không có gì bị tải lên.",
+      "Xem số lượng, số trung bình, thời gian đọc và thời gian nói.",
+      "Kiểm tra điểm dễ đọc. Các công thức được thiết kế cho văn bản tiếng Anh.",
+      "Xem các từ xuất hiện nhiều nhất, có thể bỏ qua từ phổ biến, cùng từ và câu dài nhất."
+    ]
   },
   "reading-time": {
     "name": "Tính thời gian đọc",
@@ -548,7 +656,13 @@
       "min": "phút",
       "s": "giây",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán văn bản cần tính giờ, hoặc chuyển mục Từ sang Số từ và nhập một con số.",
+      "Thêm số hình ảnh nếu bài viết có.",
+      "Điều chỉnh tốc độ đọc và nói nếu bạn hoặc người nghe đọc nhanh hay chậm hơn.",
+      "Xem thời gian đọc, đọc lướt và nói."
+    ]
   },
   "sentence-counter": {
     "name": "Đếm câu",
@@ -577,7 +691,13 @@
       "hard": "Khó",
       "veryHard": "Rất khó",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán văn bản, hoặc mở tệp văn bản.",
+      "Xem số câu, độ dài trung bình, câu dài nhất và ngắn nhất.",
+      "Đặt ngưỡng Câu dài từ để đánh dấu những câu quá dài.",
+      "Cuộn danh sách tất cả các câu, hoặc chỉ hiện câu dài để sửa."
+    ]
   },
   "paragraph-counter": {
     "name": "Đếm đoạn văn",
@@ -600,7 +720,13 @@
       "eachLine": "Mỗi dòng",
       "skipShort": "Bỏ qua tiêu đề và dòng quá ngắn",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán hoặc gõ văn bản, hoặc mở tệp. Không có gì bị tải lên.",
+      "Chọn các đoạn được ngăn cách bằng Dòng trống hay Mỗi dòng.",
+      "Đánh dấu Bỏ qua tiêu đề và dòng rất ngắn để chỉ đếm đoạn văn thực sự.",
+      "Xem tổng số và số trung bình, rồi kiểm tra số từ, câu và ký tự của từng đoạn trong bảng."
+    ]
   },
   "line-counter": {
     "name": "Đếm dòng",
@@ -624,7 +750,13 @@
       "repeatedLines": "Các dòng lặp lại",
       "noRepeats": "Không có dòng nào bị trùng.",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán văn bản, mã hoặc danh sách, hoặc mở tệp. Không có gì bị tải lên.",
+      "Đánh dấu Tính dòng trống cuối cùng nếu muốn đếm cả dòng trống cuối.",
+      "Đánh dấu Bỏ qua khoảng trắng khi so sánh để coi các dòng chỉ khác nhau về khoảng trắng là trùng nhau.",
+      "Xem số dòng, rồi kiểm tra các dòng dài nhất và dòng lặp lại bên dưới."
+    ]
   },
   "extract-emails": {
     "name": "Trích xuất email",
@@ -649,7 +781,13 @@
       "uniqueCount": "Không trùng",
       "placeholder": "Dán văn bản, HTML, CSV hoặc tệp nhật ký",
       "openFile": "Mở tệp"
-    }
+    },
+    "howto": [
+      "Dán văn bản, HTML, CSV hoặc tệp log, hoặc mở tệp. Không có gì bị tải lên.",
+      "Chọn Xóa trùng lặp, Sắp xếp và Dấu phân cách cho danh sách.",
+      "Mở tùy chọn khác để nhận cả dạng name [at] site [dot] com, chuyển chữ thường, thêm mailto: hoặc chỉ giữ tên miền.",
+      "Sao chép danh sách hoặc tải xuống thành tệp văn bản."
+    ]
   },
   "extract-urls": {
     "name": "Trích xuất URL",
@@ -674,7 +812,13 @@
       "uniqueCount": "Không trùng",
       "placeholder": "Dán văn bản, HTML, CSV hoặc tệp nhật ký",
       "openFile": "Mở tệp"
-    }
+    },
+    "howto": [
+      "Dán văn bản, HTML, CSV hoặc tệp log, hoặc mở tệp. Không có gì bị tải lên.",
+      "Chọn Xóa trùng lặp, Sắp xếp và Dấu phân cách cho danh sách.",
+      "Mở tùy chọn khác để tính cả liên kết không có http, thêm https://, xóa tham số theo dõi hoặc chỉ giữ tên miền.",
+      "Sao chép danh sách hoặc tải xuống thành tệp văn bản."
+    ]
   },
   "extract-phone-numbers": {
     "name": "Trích xuất số điện thoại",
@@ -698,7 +842,13 @@
       "uniqueCount": "Không trùng",
       "placeholder": "Dán văn bản, HTML, CSV hoặc tệp nhật ký",
       "openFile": "Mở tệp"
-    }
+    },
+    "howto": [
+      "Dán văn bản, HTML, CSV hoặc tệp log, hoặc mở tệp. Không có gì bị tải lên.",
+      "Chọn Xóa trùng lặp, Sắp xếp và Dấu phân cách cho danh sách.",
+      "Chọn Đầu ra (Như đã viết hoặc Chỉ chữ số), Mã quốc gia mặc định và Số chữ số tối thiểu.",
+      "Sao chép các số hoặc tải xuống thành tệp văn bản."
+    ]
   },
   "extract-numbers": {
     "name": "Trích xuất số",
@@ -728,7 +878,13 @@
       "uniqueCount": "Không trùng",
       "placeholder": "Dán văn bản, HTML, CSV hoặc tệp log",
       "openFile": "Mở tệp"
-    }
+    },
+    "howto": [
+      "Dán văn bản, HTML, CSV hoặc tệp log, hoặc mở tệp. Không có gì bị tải lên.",
+      "Chọn Định dạng số, thập phân dùng dấu chấm hoặc dấu phẩy, và có giữ số âm hay không.",
+      "Chọn Chỉ số nguyên, Chuẩn hóa, Xóa trùng lặp, Sắp xếp và Dấu phân cách tùy nhu cầu.",
+      "Xem tổng, trung bình, nhỏ nhất và lớn nhất, rồi sao chép hoặc tải danh sách."
+    ]
   },
   "strip-html-tags": {
     "name": "Xóa thẻ HTML",
@@ -740,7 +896,13 @@
       "images": "Giữ văn bản thay thế của ảnh",
       "collapse": "Gộp khoảng trắng",
       "openFile": "Mở tệp"
-    }
+    },
+    "howto": [
+      "Dán HTML hoặc mở tệp HTML. Không có gì bị tải lên.",
+      "Chọn Giữ đoạn văn và ngắt dòng và Giữ dấu danh sách để giữ bố cục.",
+      "Đánh dấu Hiện URL liên kết, Giữ văn bản thay thế của ảnh hoặc Gộp khoảng trắng nếu cần.",
+      "Sao chép văn bản thuần hoặc tải xuống thành tệp văn bản."
+    ]
   },
   "smart-quotes": {
     "name": "Đổi ngoặc kép cong sang thẳng",
@@ -754,7 +916,13 @@
       "ellipsisStraight": "Dấu ba chấm thành ...",
       "ellipsisCurly": "... thành dấu ba chấm",
       "openFile": "Mở tệp"
-    }
+    },
+    "howto": [
+      "Dán hoặc gõ văn bản, hoặc mở tệp. Không có gì bị tải lên.",
+      "Trong mục Chuyển đổi, chọn Cong sang thẳng hoặc Thẳng sang cong.",
+      "Chọn có đổi cả dấu gạch ngang và dấu ba chấm hay không.",
+      "Sao chép kết quả hoặc tải xuống thành tệp văn bản."
+    ]
   },
   "fancy-to-plain-text": {
     "name": "Chữ kiểu sang chữ thường",
@@ -764,7 +932,13 @@
       "keepAccents": "Giữ dấu (é, ñ)",
       "flip": "Sửa chữ bị lộn ngược",
       "openFile": "Mở tệp"
-    }
+    },
+    "howto": [
+      "Dán chữ Unicode kiểu cách, như chữ đậm hoặc chữ viết tay từ bài đăng mạng xã hội.",
+      "Đánh dấu Xóa nét gạch ngang và gạch chân để bỏ các nét đó.",
+      "Chọn Giữ dấu (é, ñ) và Sửa chữ lộn ngược nếu cần.",
+      "Sao chép văn bản thuần hoặc tải xuống thành tệp văn bản."
+    ]
   },
   "line-numbers": {
     "name": "Đánh số dòng",
@@ -784,7 +958,13 @@
       "spaces": "Dấu cách",
       "skipBlank": "Bỏ qua dòng trống",
       "openFile": "Mở tệp"
-    }
+    },
+    "howto": [
+      "Dán hoặc gõ văn bản, hoặc mở tệp. Không có gì bị tải lên.",
+      "Chọn Chế độ: thêm số hoặc xóa số có sẵn.",
+      "Đặt Bắt đầu từ, Bước nhảy, Tiền tố, ký tự Sau số, Đệm số và Bỏ qua dòng trống.",
+      "Sao chép văn bản đã đánh số hoặc tải xuống thành tệp văn bản."
+    ]
   },
   "reverse-lines": {
     "name": "Đảo ngược dòng",
@@ -798,7 +978,13 @@
       "keepHeader": "Giữ dòng đầu ở trên cùng",
       "removeBlank": "Xóa dòng trống",
       "openFile": "Mở tệp"
-    }
+    },
+    "howto": [
+      "Dán hoặc gõ văn bản, hoặc mở tệp. Không có gì bị tải lên.",
+      "Chọn thứ cần Đảo ngược: Thứ tự dòng, Từ trong mỗi dòng, Tất cả từ hoặc Chữ cái.",
+      "Đánh dấu Giữ dòng đầu ở trên cùng cho hàng tiêu đề, hoặc Xóa dòng trống.",
+      "Sao chép kết quả hoặc tải xuống thành tệp văn bản."
+    ]
   },
   "shuffle-lines": {
     "name": "Xáo trộn dòng",
@@ -814,7 +1000,13 @@
       "removeBlank": "Xóa dòng trống",
       "reshuffle": "Xáo lại",
       "openFile": "Mở tệp"
-    }
+    },
+    "howto": [
+      "Dán hoặc gõ danh sách, hoặc mở tệp. Không có gì bị tải lên.",
+      "Chọn thứ cần Xáo trộn: Dòng, Từ hoặc Đoạn văn, và số lượng cần Lấy.",
+      "Đánh dấu Giữ dòng đầu ở trên cùng cho hàng tiêu đề, hoặc Xóa dòng trống.",
+      "Nhấn Xáo trộn lại để có thứ tự mới, rồi sao chép hoặc tải kết quả."
+    ]
   },
   "markdown-toc": {
     "name": "Tạo mục lục Markdown",
@@ -833,7 +1025,13 @@
       "insert": "Chèn vào tài liệu",
       "empty": "Không có tiêu đề trong phạm vi đã chọn",
       "note": "Nút chèn sẽ đặt mục lục sau H1 đầu tiên, giữa các dấu <!-- toc -->, và lần sau sẽ cập nhật ngay tại đó."
-    }
+    },
+    "howto": [
+      "Dán Markdown hoặc mở tệp .md. Không có gì bị tải lên.",
+      "Chọn Cấp tiêu đề, Dấu đầu dòng hoặc Đánh số, ký hiệu, thụt lề và Liên kết đến tiêu đề.",
+      "Nhấn Chèn vào tài liệu để đặt mục lục sau H1 đầu tiên, giữa các dấu toc.",
+      "Sao chép mục lục hoặc tải xuống thành toc.md."
+    ]
   },
   "markdown-formatter": {
     "name": "Định dạng Markdown",
@@ -851,7 +1049,13 @@
       "tables": "Căn chỉnh bảng",
       "tabs": "Đổi tab thành dấu cách khi thụt lề",
       "openFile": "Mở tệp"
-    }
+    },
+    "howto": [
+      "Dán Markdown hoặc mở tệp .md. Không có gì bị tải lên.",
+      "Chọn Ký tự dấu đầu dòng và cách đánh số cho Danh sách đánh số.",
+      "Chọn các mục cần sửa: kiểu tiêu đề, nhấn mạnh, dòng trống, khoảng trắng cuối dòng, căn bảng và tab.",
+      "Sao chép Markdown đã gọn gàng hoặc tải xuống thành tệp .md."
+    ]
   },
   "markdown-link-extractor": {
     "name": "Trích xuất liên kết Markdown",
@@ -880,7 +1084,13 @@
       "kAutolink": "Liên kết tự động",
       "undefined": "Tham chiếu chưa định nghĩa",
       "unused": "Định nghĩa không dùng"
-    }
+    },
+    "howto": [
+      "Dán Markdown hoặc mở tệp .md. Không có gì bị tải lên.",
+      "Chọn mục cần Hiển thị: Tất cả, Liên kết, Hình ảnh hoặc Lỗi, và gõ vào ô Lọc để thu hẹp.",
+      "Đánh dấu Gồm cả URL trần hoặc URL không trùng, và kiểm tra tham chiếu chưa định nghĩa hoặc không dùng.",
+      "Sao chép URL hoặc tải toàn bộ danh sách thành tệp CSV."
+    ]
   },
   "markdown-diff": {
     "name": "So sánh Markdown",
@@ -905,7 +1115,13 @@
       "removed": "đã xóa",
       "identical": "Không có khác biệt",
       "openFile": "Mở tệp"
-    }
+    },
+    "howto": [
+      "Dán Markdown Gốc và Đã sửa, hoặc mở tệp cho mỗi bên. Không có gì bị tải lên.",
+      "Chọn So sánh theo Dòng, Từ hoặc Ký tự, và chế độ xem Song song hoặc Hợp nhất.",
+      "Đánh dấu Chỉ so sánh văn bản, Bỏ qua khoảng trắng, Bỏ qua chữ hoa/thường hoặc Chỉ dòng thay đổi nếu cần.",
+      "Xem các thay đổi được tô sáng, rồi nhấn Tải .diff để lưu bản vá."
+    ]
   },
   "duplicate-word-finder": {
     "name": "Tìm từ lặp",
@@ -928,7 +1144,13 @@
       "times": "{n} lần",
       "noOverused": "Không có từ nào lặp nhiều đến vậy.",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán bản nháp hoặc mở tệp. Không có gì bị tải lên.",
+      "Kiểm tra các từ lặp do gõ nhầm như \"the the\" và nhấn Sửa tất cả để xóa.",
+      "Đặt Độ dài tối thiểu, Số lần tối thiểu và Bỏ qua từ phổ biến cho danh sách từ dùng quá nhiều.",
+      "Xem Từ lặp nhiều nhất để tìm những từ nên thay đổi trong bài viết."
+    ]
   },
   "repeated-phrase-finder": {
     "name": "Tìm cụm từ lặp",
@@ -948,6 +1170,12 @@
       "words": "Số từ",
       "count": "Số lần",
       "example": "Thử ví dụ"
-    }
+    },
+    "howto": [
+      "Dán văn bản hoặc mở tệp. Không có gì bị tải lên.",
+      "Đặt Độ dài cụm từ tính theo số từ và Số lần tối thiểu cụm từ phải xuất hiện.",
+      "Chọn Bỏ qua chữ hoa/thường, Bỏ qua cụm chỉ gồm từ phổ biến và Ẩn phần nằm trong cụm dài hơn.",
+      "Xem bảng cụm từ lặp lại và tải xuống thành tệp CSV."
+    ]
   }
 }

@@ -29,7 +29,13 @@
       "ignoreCase": "Ignorer la casse",
       "emptyPattern": "Saisissez un motif de séparation.",
       "info": "{n} éléments, {d} supprimés"
-    }
+    },
+    "howto": [
+      "Collez ou saisissez votre texte, ou ouvrez un fichier texte. Rien n'est envoyé en ligne.",
+      "Choisissez le séparateur sous Split on, ou laissez Auto-detect.",
+      "Réglez Trim spaces, Remove duplicates et Sort pour nettoyer les éléments.",
+      "Copiez la liste, un élément par ligne, ou téléchargez-la en fichier texte."
+    ]
   },
   "list-to-comma-separated": {
     "name": "Liste en valeurs séparées par des virgules",
@@ -59,7 +65,13 @@
       "andLast": "Mettre « et » avant le dernier élément",
       "andWord": "et",
       "info": "{n} éléments réunis"
-    }
+    },
+    "howto": [
+      "Collez votre liste avec un élément par ligne, ou ouvrez un fichier texte.",
+      "Choisissez un Separator, comme Comma and space, Semicolon ou New line.",
+      "Ajoutez des guillemets, des crochets, un préfixe ou un suffixe, ou « and » avant le dernier élément, si besoin.",
+      "Copiez le texte assemblé ou téléchargez-le en fichier texte."
+    ]
   },
   "wrap-lines-in-quotes": {
     "name": "Mettre des lignes entre guillemets",
@@ -86,7 +98,13 @@
       "dropEmpty": "Ignorer les lignes vides",
       "dedupe": "Supprimer les doublons",
       "info": "{n} valeurs mises entre guillemets"
-    }
+    },
+    "howto": [
+      "Collez vos valeurs, une par ligne, ou ouvrez un fichier texte.",
+      "Choisissez l'Output, par exemple SQL IN (...), JSON array ou PHP array.",
+      "Choisissez le Quote character et la façon d'échapper les guillemets dans les valeurs.",
+      "Copiez le résultat entre guillemets ou téléchargez-le en fichier texte."
+    ]
   },
   "extract-ip-addresses": {
     "name": "Extraire les adresses IP",
@@ -113,7 +131,13 @@
       "k_multicast": "Multidiffusion",
       "k_reserved": "Réservée ou documentation",
       "k_mapped": "IPv4 mappée"
-    }
+    },
+    "howto": [
+      "Collez des logs ou tout texte contenant des adresses IP.",
+      "Choisissez IPv4, IPv6 ou les deux, et activez Unique only, Keep ports ou Public addresses only.",
+      "Consultez dans le tableau chaque adresse, son type, son port et son nombre d'occurrences.",
+      "Copiez les adresses ou téléchargez-les en fichier texte."
+    ]
   },
   "line-ending-converter": {
     "name": "Convertisseur de fins de ligne",
@@ -134,7 +158,13 @@
       "lines": "Sauts de ligne",
       "detected": "Détecté",
       "outSize": "Taille de sortie"
-    }
+    },
+    "howto": [
+      "Déposez un ou plusieurs fichiers texte, ou passez à Paste text. Rien n'est envoyé en ligne.",
+      "Consultez les fins de ligne de chaque fichier sous Detected.",
+      "Choisissez LF, CRLF ou CR sous Convert to, et réglez End with a newline ou Remove BOM.",
+      "Téléchargez les fichiers convertis un par un ou tous à la fois."
+    ]
   },
   "tabs-to-spaces": {
     "name": "Tabulations en espaces",
@@ -147,7 +177,13 @@
       "leadingOnly": "Indentation seulement",
       "tabStops": "Aligner sur les taquets",
       "info": "{n} tabulations remplacées"
-    }
+    },
+    "howto": [
+      "Collez du code ou du texte avec des tabulations, ou ouvrez un fichier.",
+      "Réglez la Tab width en espaces.",
+      "Activez Only indentation ou Align to tab stops si besoin.",
+      "Copiez le résultat ou téléchargez-le en fichier texte."
+    ]
   },
   "spaces-to-tabs": {
     "name": "Espaces en tabulations",
@@ -159,7 +195,13 @@
       "spaces": "espaces",
       "allRuns": "Convertir aussi les suites dans les lignes",
       "info": "{n} tabulations insérées"
-    }
+    },
+    "howto": [
+      "Collez du code indenté avec des espaces, ou ouvrez un fichier.",
+      "Réglez la Tab width utilisée par votre code.",
+      "Activez Also convert runs inside lines pour convertir aussi les espaces d'alignement.",
+      "Copiez le résultat ou téléchargez-le en fichier texte."
+    ]
   },
   "merge-conflict-resolver": {
     "name": "Résolveur de conflits de fusion",
@@ -188,7 +230,13 @@
       "noConflicts": "Aucun marqueur de conflit trouvé.",
       "output": "Fichier résolu",
       "outputOpen": "Fichier résolu ({n} conflits ont encore des marqueurs)"
-    }
+    },
+    "howto": [
+      "Collez un fichier contenant des marqueurs de conflit git, ou ouvrez-le.",
+      "Pour chaque conflit, choisissez Ours, Theirs, Both, ou Edit pour écrire votre propre version.",
+      "Utilisez Use ours for all ou Use theirs for all pour résoudre tous les conflits d'un coup.",
+      "Copiez ou téléchargez le fichier résolu quand il ne reste aucun conflit."
+    ]
   },
   "diff-to-patch": {
     "name": "Diff en patch",
@@ -218,7 +266,13 @@
       "hunks": "{n} hunks",
       "applyGit": "Appliquez-le avec : git apply changes.patch (à lancer depuis la racine du dépôt).",
       "applyPatch": "Appliquez-le avec : patch -p0 < changes.patch"
-    }
+    },
+    "howto": [
+      "Collez ou ouvrez le fichier d'origine à gauche et le fichier modifié à droite.",
+      "Réglez les chemins des fichiers, le nombre de Context lines et les Git headers (a/ b/).",
+      "Examinez les changements côte à côte ou en ligne.",
+      "Copiez le patch ou téléchargez-le, puis appliquez-le avec git apply ou patch."
+    ]
   },
   "csv-diff": {
     "name": "Comparateur CSV",
@@ -256,7 +310,13 @@
       "colsRemoved": "Colonnes supprimées : {list}.",
       "dupKeys": "{n} valeurs de clé apparaissent plusieurs fois ; seule la dernière ligne de chaque clé est comparée.",
       "report": "Télécharger le rapport"
-    }
+    },
+    "howto": [
+      "Collez ou ouvrez le CSV d'origine à gauche et le CSV modifié à droite.",
+      "Choisissez Match rows by : position de ligne, contenu de ligne ou colonne clé.",
+      "Examinez les lignes ajoutées, supprimées et modifiées, chaque cellule modifiée étant surlignée.",
+      "Téléchargez le rapport en CSV."
+    ]
   },
   "yaml-diff": {
     "name": "Comparateur YAML",
@@ -288,7 +348,13 @@
       "typeChange": "type",
       "semanticNote": "Les commentaires, l'ordre des clés, les guillemets et l'indentation sont ignorés. Les fichiers à plusieurs documents sont comparés document par document.",
       "normalizedNote": "Les deux fichiers sont réécrits avec des clés triées et la même mise en forme, puis comparés ligne par ligne."
-    }
+    },
+    "howto": [
+      "Collez ou ouvrez le YAML d'origine à gauche et le YAML modifié à droite.",
+      "Choisissez Compare : By value, ou Normalized text pour une vue ligne par ligne.",
+      "Activez List order matters si l'ordre des éléments de liste compte.",
+      "Examinez chaque changement par chemin, puis copiez ou téléchargez le rapport."
+    ]
   },
   "xml-diff": {
     "name": "Comparateur XML",
@@ -323,7 +389,13 @@
       "compareComments": "Comparer les commentaires",
       "semanticNote": "Les chemins ressemblent à /root/item[2]/@attr. L'ordre des attributs, l'indentation et la déclaration XML sont ignorés.",
       "normalizedNote": "Les deux documents sont réécrits avec des attributs triés et la même indentation, puis comparés ligne par ligne."
-    }
+    },
+    "howto": [
+      "Collez ou ouvrez le XML d'origine à gauche et le XML modifié à droite.",
+      "Choisissez Compare : By structure, ou Normalized text pour une vue ligne par ligne.",
+      "Réglez des options comme Match elements by attribute ou Ignore whitespace in text.",
+      "Examinez chaque changement par chemin, puis copiez ou téléchargez le rapport."
+    ]
   },
   "env-diff": {
     "name": "Comparateur .env",
@@ -355,7 +427,13 @@
       "allMatch": "Les deux fichiers ont les mêmes clés et valeurs.",
       "missingBlock": "Clés absentes de B",
       "template": "Modèle avec toutes les clés (sans valeurs)"
-    }
+    },
+    "howto": [
+      "Collez ou ouvrez le premier fichier .env comme File A et le second comme File B.",
+      "Laissez Mask values activé pour masquer les secrets, ou activez Compare keys only.",
+      "Vérifiez quelles clés sont manquantes, en trop ou ont des valeurs différentes.",
+      "Copiez ou téléchargez le bloc des clés absentes de B, ou un modèle avec toutes les clés."
+    ]
   },
   "log-diff": {
     "name": "Comparateur de logs",
@@ -390,7 +468,13 @@
       "custom": "Ignorer aussi (regex)",
       "customHint": "Les correspondances sont considérées comme égales des deux côtés",
       "preview": "Première ligne telle que comparée :"
-    }
+    },
+    "howto": [
+      "Collez ou ouvrez le log d'origine à gauche et le log modifié à droite.",
+      "Sous Ignore when comparing, choisissez ce qui change à chaque exécution, comme les horodatages ou les UUIDs.",
+      "Ajoutez votre propre motif sous Also ignore (regex) si besoin.",
+      "Examinez les différences, puis téléchargez-les en fichier .patch."
+    ]
   },
   "sql-schema-diff": {
     "name": "Comparateur de schémas SQL",
@@ -440,7 +524,13 @@
       "reviewCol": "vérifiez {col} : {what} a changé",
       "dropConstraint": "supprimez cette contrainte par son nom",
       "addConstraintSqlite": "SQLite doit reconstruire la table pour ajouter"
-    }
+    },
+    "howto": [
+      "Collez ou ouvrez les anciennes instructions CREATE TABLE à gauche et les nouvelles à droite.",
+      "Choisissez la base de données sous ALTER statements for.",
+      "Examinez les tables, colonnes et index ajoutés, supprimés et modifiés.",
+      "Copiez ou téléchargez le SQL de migration, et relisez-le avant de l'exécuter."
+    ]
   },
   "zip-diff": {
     "name": "Comparateur ZIP",
@@ -475,6 +565,12 @@
       "sizeB": "Taille après",
       "compare": "Comparer",
       "hashNote": "Les fichiers sont décompressés et leur empreinte calculée dans votre navigateur. Les horodatages et le niveau de compression sont ignorés : seul le contenu des fichiers compte."
-    }
+    },
+    "howto": [
+      "Déposez l'archive d'origine et l'archive modifiée. Rien n'est envoyé en ligne.",
+      "Patientez pendant que chaque fichier est décompressé et haché dans votre navigateur.",
+      "Examinez les fichiers ajoutés, supprimés et modifiés, et appuyez sur Compare pour voir un fichier texte modifié ligne par ligne.",
+      "Téléchargez la liste des différences."
+    ]
   }
 }
