@@ -191,7 +191,7 @@ export function InspectorSection({
     <section aria-labelledby={id} className={cn("min-w-0", className)}>
       <div className="mb-2 flex min-h-6 items-center justify-between gap-2">
         {folds ? (
-          <button type="button" id={id} aria-expanded={open} onClick={() => setOpen(!open)} className={cn(labelCls, "-ms-1 inline-flex items-center gap-1 rounded-md px-1 py-1 focus-visible:shadow-focus focus-visible:outline-none")}>
+          <button type="button" id={id} aria-expanded={open} onClick={() => setOpen(!open)} className={cn(labelCls, "-ms-1 flex min-h-11 flex-1 items-center gap-1 rounded-md px-1 py-1 focus-visible:shadow-focus focus-visible:outline-none")}>
             {label}
             <ChevronDown size={12} aria-hidden="true" className={cn("transition-transform", !open && "-rotate-90 rtl:rotate-90")} />
           </button>

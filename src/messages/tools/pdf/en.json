@@ -466,7 +466,7 @@
   },
   "rotate-pdf": {
     "name": "Rotate PDF",
-    "desc": "Rotate every page, or only the pages you pick, and save the PDF.",
+    "desc": "Turn every page, the pages you pick or one page at a time, or make every page portrait or landscape in one click.",
     "t": {
       "badPdf": "Could not open this PDF. It may be damaged or not a PDF.",
       "badRange": "Check the page numbers. Use numbers like 1-3, 5, 8-.",
@@ -490,8 +490,19 @@
       "selectNone": "Select none",
       "selectedCount": "{n} of {total} selected",
       "unlock": "Unlock",
-      "wrongPassword": "That password is not correct."
-    }
+      "wrongPassword": "That password is not correct.",
+      "allPortrait": "All portrait",
+      "allLandscape": "All landscape",
+      "allPortraitHint": "Turn every landscape page upright",
+      "allLandscapeHint": "Turn every portrait page sideways",
+      "turnedCount": "{n} pages turned"
+    },
+    "howto": [
+      "Drop a PDF here or choose one. Nothing is uploaded.",
+      "Tap a page's arrows to turn it, or select pages and rotate them together.",
+      "Pages scanned sideways? Press All portrait or All landscape to fix them in one go.",
+      "Press Save rotated PDF and download it. Rotation is lossless, so quality stays the same."
+    ]
   },
   "delete-pdf-pages": {
     "name": "Delete PDF Pages",

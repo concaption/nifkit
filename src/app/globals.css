@@ -716,3 +716,11 @@ body:has([data-workspace]) .zen-main {
 
 /* Server-drawn icons redrawn in a theme's icon style (components/IconStyleSync.tsx): hide the default drawing. */
 svg[data-styled] > :not([data-styled]) { display: none; }
+
+/* Touch screens: text fields never below 16px, so iOS Safari does not zoom the page when one is focused.
+   Unlayered, so it wins over text-sm / text-[13px] utilities on phones and tablets only. */
+@media (pointer: coarse) {
+  :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"]), textarea, select):is(.field, .text-xs, .text-sm, [class~="text-[10px]"], [class~="text-[11px]"], [class~="text-[12px]"], [class~="text-[13px]"], [class~="text-[14px]"], [class~="text-[15px]"]) {
+    font-size: 16px;
+  }
+}

@@ -46,7 +46,7 @@ export default function ContinueWith({ blob, filename, label }: { blob: Blob; fi
             setHandoff({ slug: s, files: [new File([blob], filename, { type: type || undefined })] });
             router.push(`/${locale}/${s}/`);
           }}
-          className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-card px-2.5 py-1 text-xs text-text-secondary shadow-xs transition hover:border-brand-primary hover:text-brand-primary"
+          className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-card px-2.5 py-1 text-xs text-text-secondary touch:min-h-10 touch:px-3.5 touch:text-sm shadow-xs transition hover:border-brand-primary hover:text-brand-primary"
         >
           {map![s]}
           <ArrowRight size={12} aria-hidden="true" className="rtl:-scale-x-100" />

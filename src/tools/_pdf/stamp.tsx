@@ -51,7 +51,7 @@ export function PositionPicker({ value, onChange, label, allowed, labels }: { va
   const all: Pos[] = ["tl", "tc", "tr", "ml", "mc", "mr", "bl", "bc", "br"];
   return (
     <Field label={label}>
-      <div role="radiogroup" aria-label={label} className="grid w-28 grid-cols-3 gap-1 rounded-xl border border-border bg-surface-section p-1">
+      <div role="radiogroup" aria-label={label} className="grid w-28 grid-cols-3 gap-1 rounded-xl touch:w-40 border border-border bg-surface-section p-1">
         {all.map((p) => {
           const ok = !allowed || allowed.includes(p);
           return (
@@ -64,7 +64,7 @@ export function PositionPicker({ value, onChange, label, allowed, labels }: { va
               title={labels[p]}
               disabled={!ok}
               onClick={() => onChange(p)}
-              className={cn("grid h-7 place-items-center rounded-md transition-colors", value === p ? "bg-brand-primary" : ok ? "bg-surface-card hover:bg-surface-elevated" : "opacity-30")}
+              className={cn("grid h-7 place-items-center rounded-md transition-colors touch:h-11", value === p ? "bg-brand-primary" : ok ? "bg-surface-card hover:bg-surface-elevated" : "opacity-30")}
             >
               <span className={cn("h-1.5 w-1.5 rounded-full", value === p ? "bg-brand-on-primary" : "bg-text-tertiary")} />
             </button>
@@ -118,7 +118,7 @@ export function Swatches({ label, value, onChange }: { label: string; value: str
       <span className="label" aria-hidden="true">
         {label}
       </span>
-      <div className="flex h-10 items-center gap-1.5">
+      <div className="flex h-10 flex-wrap items-center gap-1.5 touch:h-auto touch:gap-2">
         {SWATCHES.map((s) => (
           <button
             key={s}
@@ -127,7 +127,7 @@ export function Swatches({ label, value, onChange }: { label: string; value: str
             aria-checked={value.toLowerCase() === s}
             aria-label={s}
             onClick={() => onChange(s)}
-            className={cn("h-7 w-7 rounded-full border border-black/10 transition-shadow focus-visible:shadow-focus focus-visible:outline-none", value.toLowerCase() === s && "ring-2 ring-brand-primary ring-offset-2 ring-offset-surface-card")}
+            className={cn("h-7 w-7 rounded-full border border-black/10 transition-shadow touch:h-10 touch:w-10 focus-visible:shadow-focus focus-visible:outline-none", value.toLowerCase() === s && "ring-2 ring-brand-primary ring-offset-2 ring-offset-surface-card")}
             style={{ background: s }}
           />
         ))}

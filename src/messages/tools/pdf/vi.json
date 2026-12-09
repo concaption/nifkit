@@ -466,7 +466,6 @@
   },
   "rotate-pdf": {
     "name": "Xoay PDF",
-    "desc": "Xoay tất cả trang hoặc chỉ những trang bạn chọn, rồi lưu PDF.",
     "t": {
       "badPdf": "Không mở được PDF này. Tệp có thể bị hỏng hoặc không phải PDF.",
       "badRange": "Kiểm tra số trang. Nhập dạng như 1-3, 5, 8-.",
@@ -490,8 +489,20 @@
       "selectNone": "Bỏ chọn",
       "selectedCount": "Đã chọn {n}/{total}",
       "unlock": "Mở khóa",
-      "wrongPassword": "Mật khẩu không đúng."
-    }
+      "wrongPassword": "Mật khẩu không đúng.",
+      "allPortrait": "Tất cả khổ dọc",
+      "allLandscape": "Tất cả khổ ngang",
+      "allPortraitHint": "Xoay mọi trang ngang về thẳng đứng",
+      "allLandscapeHint": "Xoay mọi trang dọc thành nằm ngang",
+      "turnedCount": "Đã xoay {n} trang"
+    },
+    "desc": "Xoay tất cả các trang, những trang bạn chọn hoặc từng trang một, hoặc chuyển tất cả các trang sang khổ dọc hoặc khổ ngang chỉ với một cú nhấp.",
+    "howto": [
+      "Thả tệp PDF vào đây hoặc chọn một tệp. Không có gì được tải lên.",
+      "Nhấn vào mũi tên của trang để xoay, hoặc chọn nhiều trang rồi xoay cùng lúc.",
+      "Trang bị quét ngang? Nhấn Tất cả khổ dọc hoặc Tất cả khổ ngang để sửa cùng lúc.",
+      "Nhấn Lưu PDF đã xoay và tải xuống. Việc xoay không làm giảm chất lượng, nên chất lượng vẫn giữ nguyên."
+    ]
   },
   "delete-pdf-pages": {
     "name": "Xóa trang PDF",

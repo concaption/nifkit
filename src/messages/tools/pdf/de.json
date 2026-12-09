@@ -466,7 +466,6 @@
   },
   "rotate-pdf": {
     "name": "PDF drehen",
-    "desc": "Alle oder nur ausgewählte Seiten drehen und das PDF speichern.",
     "t": {
       "badPdf": "Dieses PDF konnte nicht geöffnet werden. Es ist möglicherweise beschädigt oder keine PDF-Datei.",
       "badRange": "Prüfe die Seitenzahlen. Verwende Angaben wie 1-3, 5, 8-.",
@@ -490,8 +489,20 @@
       "selectNone": "Auswahl aufheben",
       "selectedCount": "{n} von {total} ausgewählt",
       "unlock": "Entsperren",
-      "wrongPassword": "Das Passwort ist falsch."
-    }
+      "wrongPassword": "Das Passwort ist falsch.",
+      "allPortrait": "Alle hochkant",
+      "allLandscape": "Alle quer",
+      "allPortraitHint": "Alle Querformat-Seiten aufrecht stellen",
+      "allLandscapeHint": "Alle Hochformat-Seiten seitlich drehen",
+      "turnedCount": "{n} Seiten gedreht"
+    },
+    "desc": "Drehe alle Seiten, ausgewählte Seiten oder einzelne Seiten – oder stelle alle Seiten mit einem Klick auf Hoch- oder Querformat um.",
+    "howto": [
+      "Ziehe eine PDF hierher oder wähle eine aus. Es wird nichts hochgeladen.",
+      "Tippe auf die Pfeile einer Seite, um sie zu drehen, oder wähle mehrere Seiten aus und drehe sie gemeinsam.",
+      "Seiten seitlich gescannt? Klicke auf „Alle hochkant“ oder „Alle quer“, um sie auf einmal zu korrigieren.",
+      "Klicke auf „Gedrehte PDF speichern“ und lade sie herunter. Das Drehen erfolgt verlustfrei, die Qualität bleibt also gleich."
+    ]
   },
   "delete-pdf-pages": {
     "name": "PDF-Seiten löschen",

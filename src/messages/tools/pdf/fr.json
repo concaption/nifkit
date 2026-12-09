@@ -466,7 +466,6 @@
   },
   "rotate-pdf": {
     "name": "Faire pivoter PDF",
-    "desc": "Faites pivoter toutes les pages, ou seulement celles que vous choisissez, et enregistrez le PDF.",
     "t": {
       "badPdf": "Impossible d'ouvrir ce PDF. Il est peut-être endommagé ou ce n'est pas un PDF.",
       "badRange": "Vérifiez les numéros de page. Utilisez des numéros comme 1-3, 5, 8-.",
@@ -490,8 +489,20 @@
       "selectNone": "Tout désélectionner",
       "selectedCount": "{n} sur {total} sélectionnées",
       "unlock": "Déverrouiller",
-      "wrongPassword": "Ce mot de passe est incorrect."
-    }
+      "wrongPassword": "Ce mot de passe est incorrect.",
+      "allPortrait": "Tout en portrait",
+      "allLandscape": "Tout en paysage",
+      "allPortraitHint": "Redresser toutes les pages en paysage",
+      "allLandscapeHint": "Mettre toutes les pages en portrait à l'horizontale",
+      "turnedCount": "{n} pages pivotées"
+    },
+    "desc": "Faites pivoter toutes les pages, celles que vous choisissez ou une page à la fois, ou passez toutes les pages en portrait ou en paysage en un clic.",
+    "howto": [
+      "Déposez un PDF ici ou choisissez-en un. Rien n'est envoyé.",
+      "Touchez les flèches d'une page pour la faire pivoter, ou sélectionnez plusieurs pages et faites-les pivoter ensemble.",
+      "Des pages numérisées de travers ? Appuyez sur Tout en portrait ou Tout en paysage pour tout corriger d'un coup.",
+      "Appuyez sur Enregistrer le PDF pivoté et téléchargez-le. La rotation est sans perte, la qualité reste donc identique."
+    ]
   },
   "delete-pdf-pages": {
     "name": "Supprimer des pages PDF",

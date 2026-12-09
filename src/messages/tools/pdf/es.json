@@ -466,7 +466,6 @@
   },
   "rotate-pdf": {
     "name": "Girar PDF",
-    "desc": "Gira todas las páginas, o solo las que elijas, y guarda el PDF.",
     "t": {
       "badPdf": "No se pudo abrir este PDF. Puede estar dañado o no ser un PDF.",
       "badRange": "Revisa los números de página. Usa números como 1-3, 5, 8-.",
@@ -490,8 +489,20 @@
       "selectNone": "No seleccionar ninguna",
       "selectedCount": "{n} de {total} seleccionadas",
       "unlock": "Desbloquear",
-      "wrongPassword": "Esa contraseña no es correcta."
-    }
+      "wrongPassword": "Esa contraseña no es correcta.",
+      "allPortrait": "Todo en vertical",
+      "allLandscape": "Todo en horizontal",
+      "allPortraitHint": "Endereza todas las páginas horizontales",
+      "allLandscapeHint": "Pon de lado todas las páginas verticales",
+      "turnedCount": "{n} páginas giradas"
+    },
+    "desc": "Gira todas las páginas, solo las que elijas o una por una, o deja todas en vertical u horizontal con un clic.",
+    "howto": [
+      "Suelta un PDF aquí o elige uno. No se sube nada.",
+      "Toca las flechas de una página para girarla, o selecciona varias páginas y gíralas juntas.",
+      "¿Páginas escaneadas de lado? Pulsa Todo en vertical o Todo en horizontal para corregirlas de una vez.",
+      "Pulsa Guardar PDF girado y descárgalo. La rotación no pierde calidad, así que se mantiene igual."
+    ]
   },
   "delete-pdf-pages": {
     "name": "Eliminar páginas de PDF",

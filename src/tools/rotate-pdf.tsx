@@ -1,9 +1,11 @@
 "use client";
-import { useEffect, useState } from "react";
-import { Download, RotateCcw, RotateCw } from "@/components/icons";
+// Rotate PDF: turn every page, the selected pages or single pages by 90 degrees, or make every page portrait or
+// landscape in one go (for scans that came out sideways). Rotation is lossless (page /Rotate only).
+import { useEffect, useRef, useState } from "react";
+import { Download, Monitor, RotateCcw, RotateCw, Smartphone } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
-import { ErrorText, baseName, download, type ToolProps } from "./kit";
+import { ErrorText, FileResult, baseName, type ToolProps } from "./kit";
 import { loadPdfLib, normRot, openPdfLib, pdfBlob } from "./_pdf/core";
 import { PagePicker } from "./_pdf/PagePicker";
 import { usePdfjs, useThumbs } from "./_pdf/pages";
@@ -16,6 +18,41 @@ export default function RotatePdf({ t, c }: ToolProps) {
   const [rot, setRot] = useState<number[]>([]);
   const [sel, setSel] = useState<Set<number>>(new Set());
   const [busy, setBusy] = useState(false);
+  const [sizes, setSizes] = useState<{ w: number; h: number }[]>([]);
+  const [result, setResult] = useState<Blob | null>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+  // Page sizes as shown (with the PDF's own rotation), for "all portrait" / "all landscape".
+  useEffect(() => {
+    setSizes([]);
+    if (!doc) return;
+    let live = true;
+    (async () => {
+      const out: { w: number; h: number }[] = [];
+      for (let i = 1; i <= doc.numPages; i++) {
+        const vp = (await doc.getPage(i)).getViewport({ scale: 1 });
+        out.push({ w: vp.width, h: vp.height });
+      }
+      if (live) setSizes(out);
+    })().catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [doc]);
+  useEffect(() => setResult(null), [rot]);
+  useEffect(() => {
+    if (result) resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [result]);
+  /** Turn the pages whose shown orientation is wrong by 90 degrees (square pages stay). */
+  const orient = (want: "portrait" | "landscape") =>
+    setRot(
+      rot.map((r, i) => {
+        const z = sizes[i];
+        if (!z || z.w === z.h) return r;
+        const landscape = (z.w > z.h) !== (r % 180 !== 0);
+        return (want === "landscape") === landscape ? r : normRot(r + 90);
+      }),
+    );
+  const mixed = sizes.length > 1 && sizes.some((z) => z.w > z.h) && sizes.some((z) => z.w < z.h);
   const [err, setErr] = useState("");
   useEffect(() => {
     setRot(Array(pdf.pages).fill(0));
@@ -33,7 +70,7 @@ export default function RotatePdf({ t, c }: ToolProps) {
       const { degrees } = await loadPdfLib();
       const d = await openPdfLib(pdf.bytes);
       d.getPages().forEach((p, i) => rot[i] && p.setRotation(degrees(normRot(p.getRotation().angle + rot[i]))));
-      download(pdfBlob(await d.save({ useObjectStreams: true })), `${baseName(pdf.file.name)}-rotated.pdf`);
+      setResult(pdfBlob(await d.save({ useObjectStreams: true })));
     } catch {
       setErr(t.failed);
     }
@@ -54,6 +91,18 @@ export default function RotatePdf({ t, c }: ToolProps) {
             rotation={(i) => rot[i]}
             extra={
               <>
+                {sizes.length === pdf.pages && (
+                  <>
+                    <Button size="sm" variant={mixed ? "secondary" : "ghost"} className="gap-1.5" onClick={() => orient("portrait")} title={t.allPortraitHint}>
+                      <Smartphone size={15} aria-hidden="true" />
+                      {t.allPortrait}
+                    </Button>
+                    <Button size="sm" variant={mixed ? "secondary" : "ghost"} className="gap-1.5" onClick={() => orient("landscape")} title={t.allLandscapeHint}>
+                      <Monitor size={15} aria-hidden="true" />
+                      {t.allLandscape}
+                    </Button>
+                  </>
+                )}
                 <Button size="sm" variant="secondary" className="gap-1.5" onClick={() => turn(-90)}>
                   <RotateCcw size={15} aria-hidden="true" />
                   {sel.size ? t.rotateSelectedLeft : t.rotateAllLeft}
@@ -75,16 +124,18 @@ export default function RotatePdf({ t, c }: ToolProps) {
               </>
             )}
           />
-          <div className="flex justify-end gap-2">
+          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end">
+            {changed && <span className="text-sm text-text-secondary sm:me-auto tabular-nums" aria-live="polite">{t.turnedCount.replace("{n}", String(rot.filter(Boolean).length))}</span>}
             <Button variant="ghost" disabled={!changed} onClick={() => setRot(rot.map(() => 0))}>
               {t.resetRotation}
             </Button>
-            <Button size="lg" className="gap-1.5" isLoading={busy} disabled={!changed} onClick={run}>
+            <Button size="lg" className="w-full gap-1.5 sm:w-auto" isLoading={busy} disabled={!changed} onClick={run}>
               <Download size={16} aria-hidden="true" />
               {t.rotate}
             </Button>
           </div>
           <ErrorText msg={err} />
+          <div ref={resultRef}>{result && pdf.file && <FileResult c={c} blob={result} filename={`${baseName(pdf.file.name)}-rotated.pdf`} />}</div>
         </>
       )}
     </div>

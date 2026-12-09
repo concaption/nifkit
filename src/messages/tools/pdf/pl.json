@@ -466,7 +466,6 @@
   },
   "rotate-pdf": {
     "name": "Obróć PDF",
-    "desc": "Obróć wszystkie strony lub tylko wybrane i zapisz PDF.",
     "t": {
       "badPdf": "Nie udało się otworzyć tego PDF. Może być uszkodzony lub nie jest plikiem PDF.",
       "badRange": "Sprawdź numery stron. Użyj zapisu typu 1-3, 5, 8-.",
@@ -490,8 +489,20 @@
       "selectNone": "Odznacz wszystko",
       "selectedCount": "Zaznaczono {n} z {total}",
       "unlock": "Odblokuj",
-      "wrongPassword": "To hasło jest nieprawidłowe."
-    }
+      "wrongPassword": "To hasło jest nieprawidłowe.",
+      "allPortrait": "Wszystkie pionowo",
+      "allLandscape": "Wszystkie poziomo",
+      "allPortraitHint": "Obróć wszystkie strony poziome do pionu",
+      "allLandscapeHint": "Obróć wszystkie strony pionowe do poziomu",
+      "turnedCount": "Obrócone strony: {n}"
+    },
+    "desc": "Obróć wszystkie strony, wybrane strony lub pojedyncze strony albo ustaw wszystkie strony w orientacji pionowej lub poziomej jednym kliknięciem.",
+    "howto": [
+      "Upuść tutaj plik PDF lub go wybierz. Nic nie jest wysyłane.",
+      "Dotknij strzałek przy stronie, aby ją obrócić, albo zaznacz kilka stron i obróć je razem.",
+      "Strony zeskanowano bokiem? Kliknij Wszystkie pionowo lub Wszystkie poziomo, aby naprawić je za jednym razem.",
+      "Kliknij Zapisz obrócony PDF i pobierz plik. Obrót jest bezstratny, więc jakość pozostaje taka sama."
+    ]
   },
   "delete-pdf-pages": {
     "name": "Usuń strony z PDF",
