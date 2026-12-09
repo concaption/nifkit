@@ -1,10 +1,11 @@
 "use client";
 // Zen mode controls for a tool page: a small icon toggle next to the favourite star, and two small icon buttons
 // pinned to the top corner in zen mode (full screen, leave). Esc leaves zen mode unless a dialog or menu has it.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Fullscreen, FullscreenExit, Maximize2, Minimize2 } from "@/components/icons";
 import { useZen } from "@/lib/zen";
+import { cn } from "@/lib/utils";
 
 type Ui = { zenMode: string; zenModeTip: string; zenExit: string; zenFullscreen: string; zenExitFullscreen: string };
 
@@ -27,10 +28,39 @@ export function ZenToggle({ slug, ui }: { slug: string; ui: Ui }) {
   );
 }
 
-/** In zen mode: two small icon buttons floating at the top centre (full screen, leave zen), clear of the tool's corner controls. Quiet until hovered. */
+/**
+ * In zen mode: two small icon buttons in the top end corner (full screen, leave zen). The tool runs edge to edge,
+ * so the bar stays hidden (and click-through) until the pointer touches that corner or a key focuses it, so it never
+ * covers the tool's own corner controls. It shows for a moment on entering zen so people know where it is.
+ * On touch screens (no hover) it is always shown.
+ */
 export function ZenBar({ slug, ui }: { slug: string; name?: string; ui: Ui }) {
   const [on, setZen] = useZen(slug);
   const [full, setFull] = useState(false);
+  const [show, setShow] = useState(true);
+  const over = useRef(false);
+  useEffect(() => {
+    if (!on) return;
+    setShow(true);
+    let hide = setTimeout(() => !over.current && setShow(false), 2500);
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      const rtl = document.documentElement.dir === "rtl";
+      const near = e.clientY < 16 && (rtl ? e.clientX < 120 : e.clientX > window.innerWidth - 120);
+      if (near || over.current) {
+        clearTimeout(hide);
+        setShow(true);
+      } else {
+        clearTimeout(hide);
+        hide = setTimeout(() => !over.current && setShow(false), 400);
+      }
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      clearTimeout(hide);
+      document.removeEventListener("pointermove", onMove);
+    };
+  }, [on]);
   useEffect(() => {
     const onFs = () => setFull(!!document.fullscreenElement);
     const onKey = (e: KeyboardEvent) => {
@@ -48,7 +78,14 @@ export function ZenBar({ slug, ui }: { slug: string; name?: string; ui: Ui }) {
     "grid h-8 w-8 place-items-center rounded-lg text-text-secondary transition-colors hover:bg-surface-section hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none active:scale-90 touch:h-10 touch:w-10";
   // Portalled to <body>: an animated (transformed) ancestor would otherwise turn "fixed" into "inside the page".
   return createPortal(
-    <div className="zen-bar animate-fade-in fixed start-1/2 top-2 z-40 -translate-x-1/2 rtl:translate-x-1/2 flex items-center gap-0.5 rounded-xl border border-border bg-surface-page/80 p-0.5 opacity-60 shadow-sm backdrop-blur transition-opacity duration-200 hover:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100">
+    <div
+      onPointerEnter={() => ((over.current = true), setShow(true))}
+      onPointerLeave={() => ((over.current = false), setShow(false))}
+      className={cn(
+        "zen-bar fixed end-1.5 top-1.5 z-40 flex items-center gap-0.5 rounded-xl border border-border bg-surface-card/90 p-0.5 shadow-md backdrop-blur transition-[opacity,transform] duration-200 focus-within:pointer-events-auto focus-within:translate-y-0 focus-within:opacity-100 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100",
+        show ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0",
+      )}
+    >
       {"requestFullscreen" in document.documentElement && (
         <button
           type="button"

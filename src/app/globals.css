@@ -425,22 +425,40 @@ body {
 [data-zen] .zen-hide {
   display: none !important;
 }
-/* Edge to edge: no page padding, and the tool's own frames lose their borders, corners and shadows. App-style
-   tools (.tool-frame: AI chat, EditorLayout editors) fill the window; stacked panels keep only their gap. The ZenBar floats at the top centre, clear of the tools' corner controls. */
-[data-zen] .zen-main {
+/* Edge to edge in zen mode and in editor workspaces: no page padding, gaps or max width, and the tool's own frames
+   lose their borders, corners and shadows. Top-level blocks sit flush, split by hairlines (a 0.5px shadow on every
+   side, so stacked and side-by-side layouts both work), on the card colour. App-style tools (.tool-frame: AI chat,
+   EditorLayout editors) fill the window. The ZenBar sits in the top end corner, hidden until the pointer touches
+   that corner (Zen.tsx). */
+:is([data-zen], html:has([data-workspace])) body {
+  background-color: var(--color-surface-card);
+}
+:is([data-zen], html:has([data-workspace])) .zen-main {
   max-width: none;
   padding: 0 !important;
 }
-[data-zen] [data-tool-panel] .panel,
-[data-zen] [data-tool-panel] .tool-frame,
-[data-zen] [data-tool-panel] .file-drop {
+:is([data-zen], html:has([data-workspace])) [data-tool-panel] .panel,
+:is([data-zen], html:has([data-workspace])) [data-tool-panel] .tool-frame,
+:is([data-zen], html:has([data-workspace])) [data-tool-panel] .file-drop {
   border-width: 0;
   border-radius: 0;
   box-shadow: none;
 }
-[data-zen] [data-tool-panel] .file-drop {
+:is([data-zen], html:has([data-workspace])) [data-tool-panel] .file-drop {
   background-color: var(--color-surface-card);
   min-height: 50dvh;
+}
+:is([data-zen], html:has([data-workspace])) [data-tool-panel] > :first-child {
+  gap: 0;
+}
+:is([data-zen], html:has([data-workspace])) [data-tool-panel] > :first-child:not(.tool-frame) > * {
+  margin-block: 0;
+  box-shadow: 0 0 0 0.5px var(--color-border);
+}
+/* Top-level blocks without their own padding (preset rows, labelled sections, notes) get a panel's inset, so text
+   never touches the screen edge. */
+:is([data-zen], html:has([data-workspace])) [data-tool-panel] > :first-child:not(.tool-frame) > :not(.panel, .file-drop, .tool-frame) {
+  padding: 0.75rem 1rem;
 }
 /* EditorLayout reads --ed-h from md up (set inline, hence !important); single-box apps opt in with .tool-frame-fill. */
 [data-zen] [data-tool-panel] .tool-frame {
@@ -448,6 +466,9 @@ body {
 }
 [data-zen] [data-tool-panel] .tool-frame-fill {
   height: 100dvh;
+}
+html:has([data-workspace]) [data-workspace] {
+  padding-inline: 0.75rem;
 }
 [data-zen] .zen-main .code-field {
   min-height: max(16rem, calc(100dvh - 15rem));
@@ -470,8 +491,7 @@ body:has([data-workspace]) .zen-hide {
 }
 body:has([data-workspace]) .zen-main {
   max-width: none;
-  padding-top: 0;
-  padding-bottom: 1rem;
+  padding: 0 !important;
 }
 
 /* ---- Style themes ------------------------------------------------------------------------------------
