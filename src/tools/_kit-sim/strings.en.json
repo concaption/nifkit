@@ -1,0 +1,23 @@
+{
+  "simTools": "Tools",
+  "simTransport": "Simulation controls",
+  "simSettings": "Settings",
+  "simPlay": "Play",
+  "simPause": "Pause",
+  "simStep": "Step once",
+  "simReset": "Reset",
+  "simSpeed": "Speed {x}, click to change",
+  "simSnapshot": "Save PNG snapshot",
+  "simRecord": "Record video",
+  "simStopRec": "Stop and save video",
+  "simRecording": "REC {s} s",
+  "simShare": "Copy share link",
+  "simLinkCopied": "Link copied. Anyone who opens it sees this scene.",
+  "simLinkLong": "Link copied. It is long, so some chat apps may cut it.",
+  "simLinkFailed": "Could not make a link for this scene.",
+  "simFps": "{n} fps",
+  "simBackendAuto": "The fastest engine your browser supports",
+  "simBackendFallback": "Fallback engine: your browser has no WebGPU here, so it runs slower and with smaller limits",
+  "simBackendForced": "Engine chosen by the link (?backend=)",
+  "simReducedMotion": "Paused because your device asks for reduced motion. Press play to start."
+}
