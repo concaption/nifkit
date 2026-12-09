@@ -51,6 +51,27 @@ jobs:
       - name: Type check
         run: npx tsc --noEmit
 
+      # Next's compile cache. Saved after a successful run; a partial match still speeds the compile.
+      - name: Restore build cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .next/cache
+          key: next-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**', 'next.config.ts') }}
+          restore-keys: next-${{ hashFiles('pnpm-lock.yaml') }}-
+
+      # Share images. gen-og skips images newer than their inputs, but a fresh checkout makes every input
+      # look new. So reuse them only on an exact match of every input, then mark them current.
+      - name: Restore share images
+        id: og
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: public/og
+          key: og-${{ hashFiles('scripts/gen-og.mjs', 'src/lib/brand-mark.json', 'src/components/icons/tool-glyphs/index.ts', 'src/messages/en.json', 'src/lib/categories.ts', 'src/components/icons/icons.generated.ts', 'src/messages/tools/*/en.json', 'src/lib/tool-icons/*.ts', 'src/lib/registry/**') }}
+
+      - name: Mark share images current
+        if: steps.og.outputs.cache-hit == 'true'
+        run: find public/og -type f -exec touch {} +
+
       - name: Build
         env:
           NIFKIT_BUILD_CPUS: ${{ inputs.cpus }}
