@@ -3,61 +3,61 @@
   "max": {},
   "pages": {
     "en/index.html": {
-      "html": 93256,
-      "inline": 47181,
-      "js": 283007,
+      "html": 94106,
+      "inline": 47514,
+      "js": 290406,
       "jsFiles": 17,
-      "css": 45119
+      "css": 48845
     },
     "en/c/developer/index.html": {
-      "html": 115187,
-      "inline": 58344,
-      "js": 283007,
+      "html": 115917,
+      "inline": 58675,
+      "js": 290406,
       "jsFiles": 17,
-      "css": 45119
+      "css": 48845
     },
     "en/word-counter/index.html": {
-      "html": 34814,
-      "inline": 20932,
-      "js": 370785,
+      "html": 38298,
+      "inline": 23245,
+      "js": 387994,
       "jsFiles": 23,
-      "css": 45119
+      "css": 48845
     },
     "en/merge-pdf/index.html": {
-      "html": 34690,
-      "inline": 20797,
-      "js": 370785,
+      "html": 38195,
+      "inline": 23040,
+      "js": 387994,
       "jsFiles": 23,
-      "css": 45119
+      "css": 48845
     },
     "en/image-compressor/index.html": {
-      "html": 35591,
-      "inline": 21107,
-      "js": 370785,
+      "html": 38400,
+      "inline": 23040,
+      "js": 387994,
       "jsFiles": 23,
-      "css": 45119
+      "css": 48845
     },
     "en/start/index.html": {
-      "html": 44064,
-      "inline": 37036,
-      "js": 297440,
+      "html": 45978,
+      "inline": 38502,
+      "js": 304845,
       "jsFiles": 21,
-      "css": 46352
+      "css": 50074
     },
     "ar/json-formatter/index.html": {
-      "html": 38593,
-      "inline": 23709,
-      "js": 370785,
+      "html": 41882,
+      "inline": 26010,
+      "js": 387994,
       "jsFiles": 23,
-      "css": 45119
+      "css": 48845
     },
     "en/settings/index.html": {
-      "html": 45805,
-      "inline": 34086,
-      "js": 306001,
+      "html": 47411,
+      "inline": 34714,
+      "js": 314470,
       "jsFiles": 21,
-      "css": 45119
+      "css": 48845
     }
   },
-  "recorded": "2026-12-06"
+  "recorded": "2026-12-09"
 }
