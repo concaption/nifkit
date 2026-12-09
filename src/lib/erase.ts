@@ -7,7 +7,7 @@ const FALLBACK_DBS = [
   "nifkit", "nifkit-start", "nifkit-focus", "nifkit-habits", "nifkit-cards", "nifkit-vault", "nifkit-ai",
   "nifkit-latex-ws", "nifkit-latex", "nifkit-texlive", "nifkit-spreadsheet-editor", "nifkit-svg-editor",
   "nifkit-video-editor", "toolkit-editors", "nifkit-slides-editor", "nifkit-api-client", "nifkit-audio-editor",
-  "nifkit-word-editor", "nifkit-pdf-editor", "nifkit-byok", "nifkit-snippets", "keyval-store",
+  "nifkit-word-editor", "nifkit-pdf-editor", "nifkit-byok", "nifkit-snippets", "keyval-store", "nifkit-kit-canvas",
 ];
 
 export async function eraseAllLocalData() {

@@ -2,6 +2,7 @@
 import type { ToolIconMap } from "./types";
 
 const icons: ToolIconMap = {
+  "epub-to-pdf": "BookOpen",
 };
 
 export default icons;

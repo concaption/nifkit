@@ -2,6 +2,7 @@
 import type { ToolIconMap } from "./types";
 
 const icons: ToolIconMap = {
+  "object-remover": "Wand2",
 };
 
 export default icons;

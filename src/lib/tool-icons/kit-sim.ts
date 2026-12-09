@@ -2,6 +2,11 @@
 import type { ToolIconMap } from "./types";
 
 const icons: ToolIconMap = {
+  "gamepad-tester": "Target",
+  "game-of-life": "Grid3X3",
+  "boids-simulation": "Send",
+  "gravity-simulator": "Sun",
+  "falling-sand": "Hourglass",
 };
 
 export default icons;

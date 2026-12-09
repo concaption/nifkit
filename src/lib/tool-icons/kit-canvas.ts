@@ -2,6 +2,9 @@
 import type { ToolIconMap } from "./types";
 
 const icons: ToolIconMap = {
+  whiteboard: "Pencil",
+  "animation-maker": "ToolMediaFilmFrames",
+  "logo-maker": "Award",
 };
 
 export default icons;

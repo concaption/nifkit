@@ -2,6 +2,10 @@
 import type { ToolIconMap } from "./types";
 
 const icons: ToolIconMap = {
+  "stl-viewer": "Box",
+  "image-to-stl": "Layers",
+  "lithophane-maker": "Lightbulb",
+  "3d-print-cost-calculator": "Coins",
 };
 
 export default icons;

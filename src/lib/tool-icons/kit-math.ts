@@ -2,6 +2,8 @@
 import type { ToolIconMap } from "./types";
 
 const icons: ToolIconMap = {
+  "algebra-calculator": "Variable",
+  "star-chart": "Star",
 };
 
 export default icons;

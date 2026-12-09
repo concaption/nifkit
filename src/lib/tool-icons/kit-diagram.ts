@@ -2,6 +2,10 @@
 import type { ToolIconMap } from "./types";
 
 const icons: ToolIconMap = {
+  "chart-maker": "BarChart3",
+  "timeline-maker": "History",
+  "gantt-chart-maker": "CalendarClock",
+  "flowchart-maker": "Workflow",
 };
 
 export default icons;

@@ -2,6 +2,11 @@
 import type { ToolIconMap } from "./types";
 
 const icons: ToolIconMap = {
+  tuner: "Gauge",
+  "online-piano": "Keyboard",
+  "bpm-detector": "Stopwatch",
+  "beat-maker": "Grid3X3",
+  teleprompter: "Monitor",
 };
 
 export default icons;
