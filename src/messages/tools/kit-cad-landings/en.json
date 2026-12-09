@@ -1,0 +1,26 @@
+{
+  "step-viewer": {
+    "name": "STEP Viewer",
+    "desc": "Open STEP and STP CAD files in your browser: orbit, section, measure, browse the assembly tree and export parts to STL, GLB or 3MF. Nothing is uploaded.",
+    "howto": [
+      "Drop a .step or .stp file.",
+      "Orbit, zoom and pick parts in the assembly tree. Hide parts or show a section.",
+      "Measure distances and sizes, then export a part or the whole model to STL, GLB or 3MF."
+    ],
+    "t": {
+      "comingSoon": "The STEP viewer is being built. Check back soon."
+    }
+  },
+  "step-to-stl": {
+    "name": "STEP to STL Converter",
+    "desc": "Convert STEP and STP CAD files to STL for 3D printing, with a mesh quality slider and per-part export. Runs in your browser; nothing is uploaded.",
+    "howto": [
+      "Drop a .step or .stp file.",
+      "Choose the mesh quality: finer curves make bigger files.",
+      "Download one STL for the whole model, or one per part in a ZIP."
+    ],
+    "t": {
+      "comingSoon": "The STEP to STL converter is being built. Check back soon."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "online-cad": {
+    "name": "Online CAD",
+    "desc": "A free 3D parametric CAD modeller in your browser: sketch with constraints, extrude, revolve, fillet and shell, edit the feature history, and export STEP, STL, 3MF or GLB. Runs on your device; nothing is uploaded.",
+    "howto": [
+      "Start a new part, or open a .nifcad, STEP or STL file.",
+      "Pick a plane and sketch a profile. Add dimensions and constraints until the sketch turns fully defined.",
+      "Extrude or revolve the sketch, then add fillets, chamfers, shells, patterns and booleans.",
+      "Change any dimension or parameter: every later feature updates. Export STEP for other CAD apps, or STL and 3MF for 3D printing."
+    ],
+    "t": {
+      "comingSoon": "The 3D modeller is being built. Check back soon.",
+      "engineNote": "It runs the OpenCascade geometry engine on your device, so nothing is uploaded."
+    }
+  }
+}

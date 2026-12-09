@@ -102,6 +102,7 @@
     "qrcode": "1.5.4",
     "react": "19.1.1",
     "react-dom": "19.1.1",
+    "replicad": "1.2.2",
     "sass": "1.83.0",
     "server-only": "0.0.1",
     "smol-toml": "1.6.1",

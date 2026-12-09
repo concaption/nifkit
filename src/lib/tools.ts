@@ -96,6 +96,8 @@ import kit_canvas from "./registry/kit-canvas";
 import kit_math from "./registry/kit-math";
 import kit_docs from "./registry/kit-docs";
 import kit_ai_image from "./registry/kit-ai-image";
+import kit_cad from "./registry/kit-cad";
+import kit_cad_landings from "./registry/kit-cad-landings";
 import sky_calendar from "./registry/sky-calendar";
 import christian from "./registry/christian";
 import jewish from "./registry/jewish";
@@ -247,6 +249,8 @@ export const PACKS: { pack: string; category: Category; tools: string[] }[] = [
   { pack: "kit-math", category: "utilities", tools: kit_math },
   { pack: "kit-docs", category: "pdf", tools: kit_docs },
   { pack: "kit-ai-image", category: "image", tools: kit_ai_image },
+  { pack: "kit-cad", category: "editors", tools: kit_cad },
+  { pack: "kit-cad-landings", category: "design", tools: kit_cad_landings },
   { pack: "sky-calendar", category: "utilities", tools: sky_calendar },
   { pack: "christian", category: "faith", tools: christian },
   { pack: "jewish", category: "faith", tools: jewish },
