@@ -126,7 +126,7 @@ const RULES: Rule[] = [
   { id: "home", words: w("paint flooring tile concrete square-footage mulch gravel fence roof wallpaper carpet drywall") },
   { id: "cooking", words: w("cooking recipe kitchen baking oven grams cups tablespoons ingredient"), packs: ["tk-kitchen"] },
   { id: "pets", words: w("dog cat pet puppy kitten") },
-  { id: "party", words: w("party"), packs: ["party-sc", "occasions"] },
+  { id: "party", words: w("party"), packs: ["party-sc"] },
   { id: "astronomy", words: w("moon moonrise moonset sun sunrise sunset solstice equinox eclipse planet planets sky"), packs: ["sky-calendar"] },
   { id: "astrology", words: w("zodiac horoscope astrology numerology kundli rashi nakshatra bazi tarot kua omikuji i-ching") },
   // Faiths (pack first, then words so faith tools in other packs are found too)

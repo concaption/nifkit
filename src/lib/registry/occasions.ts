@@ -2,6 +2,7 @@
 // birthdays, weddings and holidays. One slug per line. After editing, run: node scripts/gen-loader.mjs
 const tools: string[] = [
   "vision-board-maker",
+  "year-planner",
 ];
 
 export default tools;
