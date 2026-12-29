@@ -12,6 +12,9 @@ const config: NextConfig = {
     ...(process.env.NIFKIT_BUILD_CPUS ? { cpus: Number(process.env.NIFKIT_BUILD_CPUS), webpackMemoryOptimizations: true } : {}),
   },
   webpack(cfg, { isServer, webpack }) {
+    // Part of every code file's name. Change it to give all files new names, when browsers may have stored bad answers
+    // for the old ones (2026-12-29: missing files were cached as "not found" for a year).
+    cfg.output.hashSalt = "nifkit-2";
     if (!isServer) {
       // Some browser libraries (e.g. pptxgenjs) carry Node-only branches that import "node:fs" and friends.
       // Strip the scheme so the fallbacks below apply, and stub those modules out of the browser bundle.

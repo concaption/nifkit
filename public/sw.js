@@ -58,7 +58,9 @@ const langOf = (url) => {
 async function cacheFirst(req) {
   const hit = await caches.match(req);
   if (hit) return hit;
-  const res = await fetch(req);
+  let res = await fetch(req);
+  // The browser may have stored a "not found" for a file that is back now (2026-12-29 outage): ask the server itself.
+  if (!res.ok && url(req).origin === location.origin) res = await fetch(req.url, { cache: "reload" });
   // Opaque responses count as several MB each against the storage quota and cannot be checked: only cross-origin
   // pinned packages get here, and those are capped by trimStatic().
   if (res.ok || res.type === "opaque") {
