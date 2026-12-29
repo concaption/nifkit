@@ -45,7 +45,27 @@
       "sampleName": "Maya Chen",
       "sampleHeadline": "资深工程师，开发者工具",
       "sampleTime": "上午10:24 · 2026年12月4日",
-      "sampleText": "今天我们的 CI 从 4分12秒 降到了 38 秒。\n\n没有换新的打包工具。只是不再对同一份代码做两次类型检查。\n\n迁移之前，先做测量。#buildinpublic"
+      "sampleText": "今天我们的 CI 从 4分12秒 降到了 38 秒。\n\n没有换新的打包工具。只是不再对同一份代码做两次类型检查。\n\n迁移之前，先做测量。#buildinpublic",
+      "liReply": "回复",
+      "threadTitle": "帖子下方的回复",
+      "threadHint": "在帖子下方显示一段对话。回复会包含在图片中。",
+      "addReply": "添加回复",
+      "replyN": "回复 {n}",
+      "replyText": "回复内容",
+      "replyNested": "回复上一条回复",
+      "replyMax": "最多可添加 {n} 条回复。",
+      "reply1Name": "Devon Park",
+      "reply1Headline": "前端负责人",
+      "reply1Text": "我们上个月也这么做了。现在构建总算比我喝杯咖啡的时间快了。",
+      "reply1Time": "2小时",
+      "reply2Name": "Priya Nair",
+      "reply2Headline": "平台工程师",
+      "reply2Text": "改动之前，哪一步最耗时？",
+      "reply2Time": "1小时",
+      "reply3Name": "Leo Martins",
+      "reply3Headline": "独立开发者",
+      "reply3Text": "先收藏，周一看。#buildinpublic",
+      "reply3Time": "35分钟"
     }
   },
   "terminal-mockup": {

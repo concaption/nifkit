@@ -45,7 +45,27 @@
       "sampleName": "Maya Chen",
       "sampleHeadline": "スタッフエンジニア、開発者ツール",
       "sampleTime": "午前10:24 · 2026年12月4日",
-      "sampleText": "今日、CI が 4分12秒から 38秒になりました。\n\n新しいバンドラーは使っていません。同じコードを 2 回型チェックするのをやめただけです。\n\n移行する前に、まず計測を。#buildinpublic"
+      "sampleText": "今日、CI が 4分12秒から 38秒になりました。\n\n新しいバンドラーは使っていません。同じコードを 2 回型チェックするのをやめただけです。\n\n移行する前に、まず計測を。#buildinpublic",
+      "liReply": "返信",
+      "threadTitle": "投稿の下の返信",
+      "threadHint": "投稿の下に会話を表示します。返信も画像に含まれます。",
+      "addReply": "返信を追加",
+      "replyN": "返信 {n}",
+      "replyText": "返信の本文",
+      "replyNested": "上の返信への返信",
+      "replyMax": "返信は最大{n}件まで追加できます。",
+      "reply1Name": "Devon Park",
+      "reply1Headline": "フロントエンドリード",
+      "reply1Text": "うちも先月同じことをしました。ついにビルドがコーヒー休憩より早く終わるようになりました。",
+      "reply1Time": "2時間",
+      "reply2Name": "Priya Nair",
+      "reply2Headline": "プラットフォームエンジニア",
+      "reply2Text": "変更前は、どのステップに一番時間がかかっていましたか？",
+      "reply2Time": "1時間",
+      "reply3Name": "Leo Martins",
+      "reply3Headline": "個人開発者",
+      "reply3Text": "月曜日用に保存しておきます。#buildinpublic",
+      "reply3Time": "35分"
     }
   },
   "terminal-mockup": {

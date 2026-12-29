@@ -171,8 +171,11 @@ export function PngActions({ make, filename, t, c, children, className }: { make
   );
 }
 
-/** Shows a canvas produced by `draw` (redrawn when deps change), scaled to fit. */
-export function CanvasView({ draw, deps, label, className, checker }: { draw: () => HTMLCanvasElement | null; deps: unknown[]; label: string; className?: string; checker?: boolean }) {
+/**
+ * Shows a canvas produced by `draw` (redrawn when deps change), scaled to fit. `tall` is for images that can grow very
+ * long: they never shrink below a readable width, and on wide screens the box scrolls instead.
+ */
+export function CanvasView({ draw, deps, label, className, checker, tall }: { draw: () => HTMLCanvasElement | null; deps: unknown[]; label: string; className?: string; checker?: boolean; tall?: boolean }) {
   const holder = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = holder.current;
@@ -180,7 +183,8 @@ export function CanvasView({ draw, deps, label, className, checker }: { draw: ()
     const cv = draw();
     if (!cv) return el.replaceChildren();
     cv.style.maxWidth = "100%";
-    cv.style.maxHeight = "75vh";
+    cv.style.maxHeight = tall ? `max(75vh, ${((cv.height / cv.width) * 26).toFixed(2)}rem)` : "75vh";
+    if (tall) cv.style.margin = "auto";
     cv.style.width = "auto";
     cv.style.height = "auto";
     cv.style.display = "block";
@@ -189,7 +193,7 @@ export function CanvasView({ draw, deps, label, className, checker }: { draw: ()
     el.replaceChildren(cv);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
-  return <div ref={holder} className={cn("flex min-h-48 min-w-0 items-center justify-center overflow-hidden rounded-2xl border border-border p-3", checker ? "" : "bg-surface-section", className)} style={checker ? CHECKER : undefined} />;
+  return <div ref={holder} className={cn("flex min-h-48 min-w-0 items-center justify-center overflow-hidden rounded-2xl border border-border p-3", checker ? "" : "bg-surface-section", tall && "items-start lg:max-h-[calc(75vh+26px)] lg:overflow-y-auto", className)} style={checker ? CHECKER : undefined} />;
 }
 
 export const CHECKER = {

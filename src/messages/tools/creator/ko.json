@@ -45,7 +45,27 @@
       "sampleName": "Maya Chen",
       "sampleHeadline": "스태프 엔지니어, 개발자 도구",
       "sampleTime": "오전 10:24 · 2026년 12월 4일",
-      "sampleText": "오늘 CI 시간이 4분 12초에서 38초로 줄었어요.\n\n새 번들러를 도입한 게 아닙니다. 같은 코드를 두 번 타입 체크하던 걸 멈췄을 뿐이에요.\n\n마이그레이션하기 전에 먼저 측정하세요. #buildinpublic"
+      "sampleText": "오늘 CI 시간이 4분 12초에서 38초로 줄었어요.\n\n새 번들러를 도입한 게 아닙니다. 같은 코드를 두 번 타입 체크하던 걸 멈췄을 뿐이에요.\n\n마이그레이션하기 전에 먼저 측정하세요. #buildinpublic",
+      "liReply": "답글",
+      "threadTitle": "게시물 아래 답글",
+      "threadHint": "게시물 아래에 대화를 표시합니다. 답글도 이미지에 포함됩니다.",
+      "addReply": "답글 추가",
+      "replyN": "답글 {n}",
+      "replyText": "답글 내용",
+      "replyNested": "위 답글에 대한 답글",
+      "replyMax": "답글은 최대 {n}개까지 추가할 수 있습니다.",
+      "reply1Name": "박도윤",
+      "reply1Headline": "프론트엔드 리드",
+      "reply1Text": "저희도 지난달에 똑같이 했어요. 이제야 빌드가 커피 타임보다 빨리 끝나네요.",
+      "reply1Time": "2시간",
+      "reply2Name": "정서연",
+      "reply2Headline": "플랫폼 엔지니어",
+      "reply2Text": "바꾸기 전에는 어느 단계가 가장 오래 걸렸나요?",
+      "reply2Time": "1시간",
+      "reply3Name": "이준호",
+      "reply3Headline": "인디 개발자",
+      "reply3Text": "월요일에 보려고 저장해요. #buildinpublic",
+      "reply3Time": "35분"
     }
   },
   "terminal-mockup": {

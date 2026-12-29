@@ -45,7 +45,27 @@
       "sampleName": "Maya Chen",
       "sampleHeadline": "स्टाफ़ इंजीनियर, डेवलपर टूल्स",
       "sampleTime": "सबेरे 10:24 · 4 दिसंबर 2026",
-      "sampleText": "आज हमनी के CI 4m 12s से घट के 38s पर आ गइल।\n\nकवनो नया bundler ना। हमनी बस एके कोड के दू बेर टाइप-चेक कइल बंद कर देनी।\n\nमाइग्रेट करे से पहिले नाप लीं। #buildinpublic"
+      "sampleText": "आज हमनी के CI 4m 12s से घट के 38s पर आ गइल।\n\nकवनो नया bundler ना। हमनी बस एके कोड के दू बेर टाइप-चेक कइल बंद कर देनी।\n\nमाइग्रेट करे से पहिले नाप लीं। #buildinpublic",
+      "liReply": "जवाब दीं",
+      "threadTitle": "पोस्ट के नीचे के जवाब",
+      "threadHint": "पोस्ट के नीचे बातचीत देखाईं। जवाब इमेजे के हिस्सा होला।",
+      "addReply": "जवाब जोड़ीं",
+      "replyN": "जवाब {n}",
+      "replyText": "जवाब के टेक्स्ट",
+      "replyNested": "ऊपर वाला जवाब के जवाब ह",
+      "replyMax": "रउआ {n} गो तक जवाब जोड़ सकत बानी।",
+      "reply1Name": "Devon Park",
+      "reply1Headline": "फ्रंटएंड लीड",
+      "reply1Text": "हमनियो के पिछला महीना इहे कइनी जा। अब बिल्ड हमार चाय-कॉफी के ब्रेक से भी जल्दी हो जाला।",
+      "reply1Time": "2 घंटा",
+      "reply2Name": "Priya Nair",
+      "reply2Headline": "प्लेटफॉर्म इंजीनियर",
+      "reply2Text": "बदलाव से पहिले सबसे बेसी समय कवना स्टेप में लागत रहे?",
+      "reply2Time": "1 घंटा",
+      "reply3Name": "Leo Martins",
+      "reply3Headline": "इंडी डेवलपर",
+      "reply3Text": "एकरा के सोमार खातिर सेव कर लेत बानी। #buildinpublic",
+      "reply3Time": "35 मिनट"
     }
   },
   "terminal-mockup": {

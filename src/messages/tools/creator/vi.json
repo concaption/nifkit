@@ -45,7 +45,27 @@
       "sampleName": "Maya Chen",
       "sampleHeadline": "Kỹ sư cấp cao, công cụ cho lập trình viên",
       "sampleTime": "10:24 · 4 thg 12, 2026",
-      "sampleText": "Hôm nay CI của bọn mình giảm từ 4 phút 12 giây xuống 38 giây.\n\nKhông đổi bundler mới. Chỉ là thôi kiểm tra kiểu hai lần cho cùng một đoạn code.\n\nHãy đo trước khi chuyển đổi. #buildinpublic"
+      "sampleText": "Hôm nay CI của bọn mình giảm từ 4 phút 12 giây xuống 38 giây.\n\nKhông đổi bundler mới. Chỉ là thôi kiểm tra kiểu hai lần cho cùng một đoạn code.\n\nHãy đo trước khi chuyển đổi. #buildinpublic",
+      "liReply": "Trả lời",
+      "threadTitle": "Phản hồi bên dưới bài đăng",
+      "threadHint": "Hiển thị cuộc trò chuyện bên dưới bài đăng. Các phản hồi là một phần của hình ảnh.",
+      "addReply": "Thêm phản hồi",
+      "replyN": "Phản hồi {n}",
+      "replyText": "Nội dung phản hồi",
+      "replyNested": "Trả lời phản hồi phía trên",
+      "replyMax": "Bạn có thể thêm tối đa {n} phản hồi.",
+      "reply1Name": "Devon Park",
+      "reply1Headline": "Trưởng nhóm frontend",
+      "reply1Text": "Tháng trước chúng tôi cũng làm y vậy. Cuối cùng thì build cũng nhanh hơn giờ nghỉ cà phê của tôi.",
+      "reply1Time": "2 giờ",
+      "reply2Name": "Priya Nair",
+      "reply2Headline": "Kỹ sư nền tảng",
+      "reply2Text": "Trước khi thay đổi thì bước nào tốn nhiều thời gian nhất?",
+      "reply2Time": "1 giờ",
+      "reply3Name": "Leo Martins",
+      "reply3Headline": "Lập trình viên độc lập",
+      "reply3Text": "Lưu lại để thứ Hai xem. #buildinpublic",
+      "reply3Time": "35 phút"
     }
   },
   "terminal-mockup": {

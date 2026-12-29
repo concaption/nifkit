@@ -45,7 +45,27 @@
       "sampleName": "Maya Chen",
       "sampleHeadline": "Ingénieure principale, outils de développement",
       "sampleTime": "10:24 · 4 déc. 2026",
-      "sampleText": "Notre CI est passée de 4 min 12 s à 38 s aujourd'hui.\n\nSans nouveau bundler. Nous avons juste arrêté de vérifier les types du même code deux fois.\n\nMesurez avant de migrer. #buildinpublic"
+      "sampleText": "Notre CI est passée de 4 min 12 s à 38 s aujourd'hui.\n\nSans nouveau bundler. Nous avons juste arrêté de vérifier les types du même code deux fois.\n\nMesurez avant de migrer. #buildinpublic",
+      "liReply": "Répondre",
+      "threadTitle": "Réponses sous le post",
+      "threadHint": "Affichez une conversation sous le post. Les réponses font partie de l'image.",
+      "addReply": "Ajouter une réponse",
+      "replyN": "Réponse {n}",
+      "replyText": "Texte de la réponse",
+      "replyNested": "Répond à la réponse ci-dessus",
+      "replyMax": "Vous pouvez ajouter jusqu'à {n} réponses.",
+      "reply1Name": "Devon Park",
+      "reply1Headline": "Lead front-end",
+      "reply1Text": "On a fait pareil le mois dernier. Les builds sont enfin plus rapides que ma pause café.",
+      "reply1Time": "2 h",
+      "reply2Name": "Priya Nair",
+      "reply2Headline": "Ingénieure plateforme",
+      "reply2Text": "Quelle étape prenait le plus de temps avant le changement ?",
+      "reply2Time": "1 h",
+      "reply3Name": "Leo Martins",
+      "reply3Headline": "Développeur indépendant",
+      "reply3Text": "Je garde ça pour lundi. #buildinpublic",
+      "reply3Time": "35 min"
     }
   },
   "terminal-mockup": {

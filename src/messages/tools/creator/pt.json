@@ -45,7 +45,27 @@
       "sampleName": "Maya Chen",
       "sampleHeadline": "Staff engineer, ferramentas para desenvolvedores",
       "sampleTime": "10:24 · 4 de dez. de 2026",
-      "sampleText": "Nosso CI caiu de 4min 12s para 38s hoje.\n\nSem bundler novo. Só paramos de checar os tipos do mesmo código duas vezes.\n\nMeça antes de migrar. #buildinpublic"
+      "sampleText": "Nosso CI caiu de 4min 12s para 38s hoje.\n\nSem bundler novo. Só paramos de checar os tipos do mesmo código duas vezes.\n\nMeça antes de migrar. #buildinpublic",
+      "liReply": "Responder",
+      "threadTitle": "Respostas abaixo da publicação",
+      "threadHint": "Mostre uma conversa abaixo da publicação. As respostas fazem parte da imagem.",
+      "addReply": "Adicionar resposta",
+      "replyN": "Resposta {n}",
+      "replyText": "Texto da resposta",
+      "replyNested": "Responde à resposta acima",
+      "replyMax": "Você pode adicionar até {n} respostas.",
+      "reply1Name": "Devon Park",
+      "reply1Headline": "Líder de front-end",
+      "reply1Text": "Fizemos o mesmo no mês passado. Os builds finalmente estão mais rápidos que a minha pausa para o café.",
+      "reply1Time": "2 h",
+      "reply2Name": "Priya Nair",
+      "reply2Headline": "Engenheira de plataforma",
+      "reply2Text": "Qual etapa demorava mais antes da mudança?",
+      "reply2Time": "1 h",
+      "reply3Name": "Leo Martins",
+      "reply3Headline": "Desenvolvedor indie",
+      "reply3Text": "Salvando para segunda-feira. #buildinpublic",
+      "reply3Time": "35 min"
     }
   },
   "terminal-mockup": {

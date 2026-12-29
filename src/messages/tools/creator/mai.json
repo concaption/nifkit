@@ -45,7 +45,27 @@
       "sampleName": "Maya Chen",
       "sampleHeadline": "स्टाफ़ इंजीनियर, डेवलपर टूल्स",
       "sampleTime": "भोर 10:24 · 4 दिसंबर 2026",
-      "sampleText": "आइ हमर CI 4m 12s सँ घटि कऽ 38s पर आबि गेल।\n\nकोनो नव bundler नहि। हम सभ बस एकहि कोडकेँ दू बेर टाइप-चेक करब बंद कऽ देलहुँ।\n\nमाइग्रेट करबासँ पहिने मापू। #buildinpublic"
+      "sampleText": "आइ हमर CI 4m 12s सँ घटि कऽ 38s पर आबि गेल।\n\nकोनो नव bundler नहि। हम सभ बस एकहि कोडकेँ दू बेर टाइप-चेक करब बंद कऽ देलहुँ।\n\nमाइग्रेट करबासँ पहिने मापू। #buildinpublic",
+      "liReply": "जवाब दिअ",
+      "threadTitle": "पोस्टक नीचाँ जवाब",
+      "threadHint": "पोस्टक नीचाँ बातचीत देखाउ। जवाब सभ इमेजक हिस्सा रहैत अछि।",
+      "addReply": "जवाब जोड़ू",
+      "replyN": "जवाब {n}",
+      "replyText": "जवाबक टेक्स्ट",
+      "replyNested": "ऊपरका जवाबक उत्तर अछि",
+      "replyMax": "अहाँ बेसीसँ बेसी {n} टा जवाब जोड़ि सकैत छी।",
+      "reply1Name": "Devon Park",
+      "reply1Headline": "फ्रंटएंड लीड",
+      "reply1Text": "हमहूँ सभ पिछला मास यैह केलहुँ। आब जा कऽ बिल्ड हमर कॉफी ब्रेकसँ तेज भेल अछि।",
+      "reply1Time": "2 घं",
+      "reply2Name": "Priya Nair",
+      "reply2Headline": "प्लेटफॉर्म इंजीनियर",
+      "reply2Text": "बदलावसँ पहिने कोन स्टेपमे सभसँ बेसी समय लगैत छल?",
+      "reply2Time": "1 घं",
+      "reply3Name": "Leo Martins",
+      "reply3Headline": "इंडी डेवलपर",
+      "reply3Text": "एकरा सोम दिन लेल सेव कऽ रहल छी। #buildinpublic",
+      "reply3Time": "35 मि"
     }
   },
   "terminal-mockup": {
