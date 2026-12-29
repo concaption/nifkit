@@ -84,6 +84,7 @@ import eng_reference from "./registry/eng-reference";
 import eng_control_signals from "./registry/eng-control-signals";
 import life_sc from "./registry/life-sc";
 import vision_sc from "./registry/vision-sc";
+import occasions from "./registry/occasions";
 import party_sc from "./registry/party-sc";
 import games_sc from "./registry/games-sc";
 import arcade_sc from "./registry/arcade-sc";
@@ -235,6 +236,7 @@ export const PACKS: { pack: string; category: Category; tools: string[] }[] = [
   { pack: "network-2", category: "developer", tools: network_2 },
   { pack: "life-sc", category: "utilities", tools: life_sc },
   { pack: "vision-sc", category: "image", tools: vision_sc },
+  { pack: "occasions", category: "utilities", tools: occasions },
   { pack: "party-sc", category: "utilities", tools: party_sc },
   { pack: "games-sc", category: "utilities", tools: games_sc },
   { pack: "arcade-sc", category: "utilities", tools: arcade_sc },

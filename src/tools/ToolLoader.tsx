@@ -1185,6 +1185,7 @@ const TOOLS: Record<string, ComponentType<P>> = {
   "websocket-tester": dynamic(() => import("./websocket-tester"), { ssr: false, loading: Loading }),
   "sse-tester": dynamic(() => import("./sse-tester"), { ssr: false, loading: Loading }),
   "mac-address-generator": dynamic(() => import("./mac-address-generator"), { ssr: false, loading: Loading }),
+  "vision-board-maker": dynamic(() => import("./vision-board-maker"), { ssr: false, loading: Loading }),
   "image-to-text": dynamic(() => import("./image-to-text"), { ssr: false, loading: Loading }),
   "email-permutator": dynamic(() => import("./email-permutator"), { ssr: false, loading: Loading }),
   "email-list-cleaner": dynamic(() => import("./email-list-cleaner"), { ssr: false, loading: Loading }),
