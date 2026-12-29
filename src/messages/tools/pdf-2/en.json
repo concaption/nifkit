@@ -581,8 +581,6 @@
       "preview": "Folded booklet",
       "coverFlat": "Cover, opened flat",
       "spreadN": "Inside spread {n} of {total}",
-      "prevSpread": "Previous spread",
-      "nextSpread": "Next spread",
       "pageN": "Page {n}",
       "coverTitle": "Cover and blank pages",
       "blankPlace": "Where the blank pages go",
@@ -602,11 +600,25 @@
       "insideBlank": "Leave the inside of the cover blank",
       "splitCover": "Save the cover sheet as its own PDF (for thicker paper)",
       "coverSheet": "Cover sheet, both sides",
-      "summaryAll": "{pages} pages print on {sheets} sheets (double-sided). Blank pages added: {blanks}."
+      "summaryAll": "{pages} pages print on {sheets} sheets (double-sided). Blank pages added: {blanks}.",
+      "previewTitle": "Preview",
+      "viewSheets": "Printed sheets",
+      "sheetFront": "Sheet {n} of {total}, front",
+      "sheetBack": "Sheet {n} of {total}, back",
+      "stackN": "Booklet {n} of {total}",
+      "inCoverPdf": "in the cover PDF",
+      "inInsidePdf": "in the inside PDF",
+      "goPrev": "Go back",
+      "goNext": "Go forward",
+      "sizeInfo": "Sheet {sw} × {sh} mm, folds to {pw} × {ph} mm",
+      "settingsTitle": "Booklet settings",
+      "paperTitle": "Paper and binding",
+      "spacingTitle": "Spacing and sheets",
+      "orderTitle": "Page order, sheet by sheet"
     },
     "howto": [
       "Drop a PDF here or choose one. Nothing is uploaded.",
-      "Pick the sheet size, binding side and how many sheets go in each booklet.",
+      "Pick the paper, cover and spacing. The preview shows the folded booklet and every printed sheet.",
       "Press Create booklet, then download the file.",
       "Print double-sided, flip on the short edge, fold the stack in half and staple it."
     ]

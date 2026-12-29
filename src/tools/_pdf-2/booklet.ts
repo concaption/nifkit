@@ -78,3 +78,22 @@ export function bookletSpreads(order: number[], rtl: boolean): [number, number][
   for (let i = 1; i < order.length - 1; i += 2) out.push([order[i], order[i + 1]]);
   return rtl ? out.map(([a, b]) => [b, a]) : out;
 }
+
+export type Rect = { x: number; y: number; w: number; h: number };
+export type SheetLayout = { W: number; H: number; boxes: [Rect, Rect] };
+/** Length of a printed fold mark, in points, from the top and bottom edge. */
+export const FOLD_MARK = 12;
+
+/**
+ * One landscape sheet with a page on each half. The PDF and the preview both use this, so they cannot disagree.
+ * All in points. `paper` null = exactly two of the first page side by side. `margin` is the outer edge, `gutter` the
+ * whole gap at the fold.
+ */
+export function sheetLayout(paper: { w: number; h: number } | null, first: { w: number; h: number }, margin: number, gutter: number): SheetLayout {
+  const p = paper ?? { w: first.h, h: first.w * 2 };
+  const W = Math.max(p.w, p.h);
+  const H = Math.min(p.w, p.h);
+  const w = W / 2 - margin - gutter / 2;
+  const h = H - 2 * margin;
+  return { W, H, boxes: [{ x: margin, y: margin, w, h }, { x: W / 2 + gutter / 2, y: margin, w, h }] };
+}

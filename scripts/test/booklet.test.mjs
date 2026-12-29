@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const ts = createRequire(import.meta.url)("typescript");
 const src = readFileSync(fileURLToPath(new URL("../../src/tools/_pdf-2/booklet.ts", import.meta.url)), "utf8");
 const js = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
-const { bookletPlan, bookletOrder, bookletSides, bookletSpreads } = await import(`data:text/javascript,${encodeURIComponent(js)}`);
+const { bookletPlan, bookletOrder, bookletSides, bookletSpreads, sheetLayout } = await import(`data:text/javascript,${encodeURIComponent(js)}`);
 
 test("10 pages: blanks at the end, or before the last page", () => {
   assert.deepEqual(bookletOrder(10), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, -1, -1]);
@@ -72,4 +72,16 @@ test("every option: multiple of four, each page once and in order, inside covers
             assert.equal(o[0], front ? -2 : 0);
             if (insideBlank && n + front + back > 1) assert.deepEqual([o[1], o.at(-2)], [-1, -1]);
           }
+});
+
+test("sheet layout: paper is landscape, margins outside, the gap is centred on the fold", () => {
+  const a4 = { w: 595, h: 842 };
+  assert.deepEqual(sheetLayout(null, a4, 0, 0), { W: 1190, H: 842, boxes: [{ x: 0, y: 0, w: 595, h: 842 }, { x: 595, y: 0, w: 595, h: 842 }] });
+  const s = sheetLayout({ w: 612, h: 792 }, a4, 20, 30);
+  assert.deepEqual([s.W, s.H], [792, 612]);
+  const [l, r] = s.boxes;
+  assert.equal(l.x, 20);
+  assert.equal(r.x - (l.x + l.w), 30);
+  assert.equal(s.W - (r.x + r.w), 20);
+  assert.equal(l.h, 612 - 40);
 });
