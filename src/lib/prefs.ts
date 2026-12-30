@@ -25,6 +25,7 @@ export const KEYS = {
   theme: "theme",
   palette: "palette",
   recentTools: "toolkit:recent",
+  visits: "nifkit:visits",
   recentQueries: "toolkit:recent-queries",
   favourites: "toolkit:favs",
   recentFiles: "nifkit:recent-files",

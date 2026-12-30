@@ -50,7 +50,7 @@ export function track(event: string, props?: Props) {
 /** The tool slug of the current page, or undefined. Lets shared buttons tag events without props. */
 export function currentTool(): string | undefined {
   const seg = location.pathname.split("/")[2];
-  return seg && !["c", "t", "settings", "privacy", "contact", "sponsor", "start", "bookmarks", "offline"].includes(seg) ? seg : undefined;
+  return seg && !["c", "t", "settings", "privacy", "contact", "sponsor", "start", "bookmarks", "offline", "sitemap"].includes(seg) ? seg : undefined;
 }
 
 export function startAnalytics(locale: string) {

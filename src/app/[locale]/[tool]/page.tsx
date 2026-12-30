@@ -10,6 +10,7 @@ import ToolIcon from "@/components/ToolIcon";
 import ShareBar, { ShareButton } from "@/components/ShareBar";
 import { howtoSteps } from "@/lib/howto";
 import RememberVisit from "@/components/RememberVisit";
+import VisitCount from "@/components/VisitCount";
 import { SITE, toolSourceUrl } from "@/lib/site";
 import { BROAD_TAGS, tagName, tagsOf } from "@/lib/tags";
 import { needsNetwork, pricingOf, runtimeOf, webNoteOf } from "@/lib/tool-meta";
@@ -256,6 +257,7 @@ export default async function ToolPage({ params }: P) {
           <Github size={14} aria-hidden="true" />
           {m.ui.toolSourceLink}
         </a>
+        <VisitCount slug={tool} locale={locale} ui={{ mine: m.ui.visitsMine, all: m.ui.visitsAll }} />
         </div>
         <Feedback variant="tool" locale={locale} tool={{ slug: tool, name: tm.name }} ui={feedbackUi(m.ui as unknown as Record<string, string>)} />
       </div>

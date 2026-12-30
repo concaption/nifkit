@@ -1,6 +1,6 @@
 "use client";
-// The feedback dialog (loaded on first open by Feedback.tsx, which draws the trigger button). Sends { kind, message, email?, path, locale, tool } to /api/feedback,
-// a small service on the server that posts it to a Slack channel (server/feedback/server.mjs). No token in the browser.
+// The feedback dialog (loaded on first open by Feedback.tsx, which draws the trigger button). Sends { kind, message, path, locale, tool } to /api/feedback,
+// a small service on the server that saves it and posts it to a Slack channel (server/feedback/server.mjs). No token in the browser.
 // When the build sets NEXT_PUBLIC_TURNSTILE_SITE_KEY, the dialog also runs a Cloudflare Turnstile check (loaded on open)
 // and sends its token as `turnstile`. Without the key the form works exactly as before.
 import { useEffect, useRef, useState } from "react";
@@ -8,9 +8,9 @@ import { createPortal } from "react-dom";
 import { Close, CheckCircle } from "@/components/icons";
 import { Segmented } from "@/components/ui/Segmented";
 import { Textarea } from "@/components/ui/Textarea";
-import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { TURNSTILE_SITE_KEY, loadTurnstile, turnstileLanguage, turnstileTheme, type TurnstileApi } from "@/lib/turnstile";
+import { currentTool } from "@/lib/analytics";
 import type { FeedbackUi, Kind } from "./Feedback";
 
 // "check": the spam check gave no token or the server rejected it. "checkLoad": the Turnstile script did not load.
@@ -25,7 +25,6 @@ const ENDPOINT = process.env.NODE_ENV === "production" ? "/api/feedback" : "http
 export default function FeedbackDialog({ ui, locale, tool, open, startKind, onClose }: { ui: FeedbackUi; locale: string; tool?: { slug: string; name: string }; open: boolean; startKind: Kind; onClose: () => void }) {
   const [kind, setKind] = useState<Kind>(startKind);
   const [message, setMessage] = useState("");
-  const [email, setEmail] = useState("");
   const [state, setState] = useState<State>("idle");
   const trap = useRef<HTMLInputElement>(null);
   const area = useRef<HTMLTextAreaElement>(null);
@@ -143,8 +142,8 @@ export default function FeedbackDialog({ ui, locale, tool, open, startKind, onCl
       }
       if (!turnstile) return setState("check");
     }
-    // On a tool page the footer button is about that tool too: /<locale>/<slug>/.
-    const onTool = /^\/[a-z]{2,3}\/([a-z0-9-]+)\/$/.exec(location.pathname);
+    // On a tool page the footer button is about that tool too.
+    const slug = tool?.slug ?? currentTool() ?? "";
     try {
       const r = await fetch(ENDPOINT, {
         method: "POST",
@@ -152,11 +151,10 @@ export default function FeedbackDialog({ ui, locale, tool, open, startKind, onCl
         body: JSON.stringify({
           kind,
           message: message.trim(),
-          email: email.trim(),
           path: location.pathname,
           locale,
-          tool: tool?.name ?? (onTool ? document.title.split(" | ")[0] : ""),
-          slug: tool?.slug ?? onTool?.[1] ?? "",
+          tool: tool?.name ?? (slug ? document.title.split(" | ")[0] : ""),
+          slug,
           website: trap.current?.value ?? "",
           ...(turnstile ? { turnstile } : {}),
         }),
@@ -232,21 +230,6 @@ export default function FeedbackDialog({ ui, locale, tool, open, startKind, onCl
                     required
                     minLength={3}
                   />
-                  <div>
-                    <Input
-                      label={ui.feedbackEmail}
-                      type="email"
-                      dir="ltr"
-                      autoComplete="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      maxLength={200}
-                      aria-describedby="fb-email-hint"
-                    />
-                    <p id="fb-email-hint" className="mt-1 text-[12px] text-text-muted">
-                      {ui.feedbackEmailHint}
-                    </p>
-                  </div>
                   {/* Honeypot for bots: hidden from people and screen readers. */}
                   <input ref={trap} name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -start-[9999px] h-px w-px opacity-0" />
                   {/* Turnstile renders here; with "interaction-only" it stays invisible unless a click is needed. */}

@@ -6,7 +6,6 @@ import Feedback from "@/components/Feedback";
 import { CATEGORY_STYLE } from "@/lib/categories";
 import { feedbackUi } from "@/lib/feedback-ui";
 import type { Locale } from "@/lib/i18n";
-import { mailLink } from "@/lib/mail";
 import { toolMsg, type Messages } from "@/lib/messages";
 import { SITE } from "@/lib/site";
 import { CATEGORIES, TOOLS, toolsIn, type Category } from "@/lib/tools";
@@ -159,9 +158,6 @@ export default function SiteFooter({ locale, m }: { locale: Locale; m: Messages 
                 </a>
               );
             })}
-            <a {...mailLink(locale)} aria-label={ui.emailMe} title={ui.emailMe} className={iconBtn}>
-              <Icons.Mail size={16} aria-hidden="true" />
-            </a>
           </nav>
         </div>
       </div>

@@ -2,7 +2,7 @@ import type { FeedbackUi } from "@/components/Feedback";
 
 const KEYS = [
   "feedback", "feedbackTitle", "feedbackIntro", "feedbackKind", "feedbackIdea", "feedbackBug", "feedbackPraise", "feedbackOther",
-  "feedbackMessage", "feedbackPlaceholder", "feedbackEmail", "feedbackEmailHint", "feedbackSend", "feedbackThanks",
+  "feedbackMessage", "feedbackPlaceholder", "feedbackSend", "feedbackThanks",
   "feedbackThanksBody", "feedbackError", "feedbackRate", "feedbackTool", "feedbackToolTitle", "feedbackCheck", "feedbackCheckLoad", "close",
 ] as const;
 

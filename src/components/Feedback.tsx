@@ -1,5 +1,5 @@
 "use client";
-// Footer "Feedback" button and dialog. Sends { kind, message, email?, path, locale, tool } to /api/feedback,
+// Footer "Feedback" button and dialog. Sends { kind, message, path, locale, tool } to /api/feedback,
 // a small service on the server that posts it to a Slack channel (server/feedback/server.mjs). No token in the browser.
 // When the build sets NEXT_PUBLIC_TURNSTILE_SITE_KEY, the dialog also runs a Cloudflare Turnstile check (loaded on open)
 // and sends its token as `turnstile`. Without the key the form works exactly as before.
@@ -19,8 +19,6 @@ export type FeedbackUi = {
   feedbackOther: string;
   feedbackMessage: string;
   feedbackPlaceholder: string;
-  feedbackEmail: string;
-  feedbackEmailHint: string;
   feedbackSend: string;
   feedbackThanks: string;
   feedbackThanksBody: string;
@@ -56,6 +54,7 @@ export default function Feedback({
   kind: startKind = "idea",
   label,
   className,
+  children,
 }: {
   ui: FeedbackUi;
   locale: string;
@@ -64,6 +63,8 @@ export default function Feedback({
   kind?: Kind;
   label?: string;
   className?: string;
+  /** variant "link" only: richer content than a text label (the Contact page cards). */
+  children?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const [Dialog, setDialog] = useState<ComponentType<DialogProps> | null>(null);
@@ -95,7 +96,7 @@ export default function Feedback({
         }
       >
         {variant !== "link" && <MessageSquareText size={14} aria-hidden="true" />}
-        {label ?? (variant === "tool" ? ui.feedbackTool : ui.feedback)}
+        {children ?? label ?? (variant === "tool" ? ui.feedbackTool : ui.feedback)}
       </button>
       {Dialog && (
         <Dialog
