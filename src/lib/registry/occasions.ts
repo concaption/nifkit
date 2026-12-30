@@ -4,6 +4,7 @@ const tools: string[] = [
   "vision-board-maker",
   "year-planner",
   "party-planner",
+  "greeting-card-maker",
 ];
 
 export default tools;

@@ -312,7 +312,7 @@ export function EditorLayout({
         style={dots ? DOTS : undefined}
       >
         {hint != null && <p className="shrink-0 px-4 pt-3 text-center text-xs text-text-tertiary">{hint}</p>}
-        <div className={cn("relative flex min-h-0 flex-1 items-center justify-center p-4 sm:p-6", toolbar != null && "pb-16")}>{canvas}</div>
+        <div className={cn("relative flex min-h-0 flex-1 items-center justify-center p-4 sm:p-6", toolbar != null && "pb-16 sm:pb-[4.5rem]")}>{canvas}</div>
         {footHint != null && <p className={cn("shrink-0 px-4 pb-3 text-center text-xs text-text-tertiary", toolbar != null && "hidden")}>{footHint}</p>}
         {toolbar != null && <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center px-3 [&>*]:pointer-events-auto">{toolbar}</div>}
       </div>

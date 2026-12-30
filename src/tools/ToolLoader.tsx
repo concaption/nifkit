@@ -1188,6 +1188,7 @@ const TOOLS: Record<string, ComponentType<P>> = {
   "vision-board-maker": dynamic(() => import("./vision-board-maker"), { ssr: false, loading: Loading }),
   "year-planner": dynamic(() => import("./year-planner"), { ssr: false, loading: Loading }),
   "party-planner": dynamic(() => import("./party-planner"), { ssr: false, loading: Loading }),
+  "greeting-card-maker": dynamic(() => import("./greeting-card-maker"), { ssr: false, loading: Loading }),
   "image-to-text": dynamic(() => import("./image-to-text"), { ssr: false, loading: Loading }),
   "email-permutator": dynamic(() => import("./email-permutator"), { ssr: false, loading: Loading }),
   "email-list-cleaner": dynamic(() => import("./email-list-cleaner"), { ssr: false, loading: Loading }),
