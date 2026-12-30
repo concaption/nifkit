@@ -1,0 +1,20 @@
+{
+  "json-to-excel": {
+    "title": "Converter JSON para Excel (XLSX) online",
+    "desc": "Cole ou abra um arquivo JSON e baixe uma planilha do Excel. Campos aninhados viram colunas e cada lista vira uma aba. Nada é enviado.",
+    "faq": [
+      {
+        "q": "Como importar JSON para o Excel?",
+        "a": "Cole o JSON aqui ou abra o arquivo, confira a prévia e baixe a planilha. Depois é só abrir no Excel."
+      },
+      {
+        "q": "Como o JSON precisa estar?",
+        "a": "Uma lista de objetos, em que cada objeto vira uma linha, ou um objeto que contém listas. Nesse caso, cada lista vira uma aba."
+      },
+      {
+        "q": "O que acontece com os campos aninhados?",
+        "a": "Você escolhe: separar em colunas com ponto no nome, como cliente.cidade, ou manter como texto JSON em uma célula."
+      }
+    ]
+  }
+}

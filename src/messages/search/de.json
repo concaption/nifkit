@@ -1,0 +1,38 @@
+{
+  "video-compress": {
+    "title": "Video verkleinern und komprimieren (MP4, MOV, MKV)",
+    "desc": "Videodateien kleiner machen: Zielgröße oder Stärke wählen, Auflösung und Bildrate senken und das Ergebnis vergleichen. Das Video bleibt auf deinem Gerät.",
+    "faq": [
+      {
+        "q": "Wie kann ich eine Videodatei verkleinern?",
+        "a": "Öffne das Video, wähle eine Zielgröße oder eine Stufe wie Ausgewogen und starte. Danach siehst du Größe und Auflösung vorher und nachher."
+      },
+      {
+        "q": "Was macht ein Video am stärksten kleiner?",
+        "a": "Eine niedrigere Bitrate und eine kleinere Auflösung, zum Beispiel 720p statt 1080p. Auch eine niedrigere Bildrate oder das Entfernen des Tons spart Platz."
+      },
+      {
+        "q": "Wie groß darf das Video sein?",
+        "a": "Bis etwa 1,5 GB klappt es meistens. Größere Dateien passen oft nicht in den Speicher des Browsers."
+      }
+    ]
+  },
+  "quran": {
+    "title": "Koran online lesen: arabisch, alle Seiten",
+    "desc": "Den ganzen Koran auf Arabisch online lesen: 604 Seiten wie im Mushaf oder fortlaufend, nach Sure, Dschuz oder Hizb, mit Lesezeichen.",
+    "faq": [
+      {
+        "q": "Wie viele Seiten hat der Koran?",
+        "a": "Die verbreitete Medina-Ausgabe hat 604 Seiten. Genau diese Seiten kannst du hier einzeln aufschlagen."
+      },
+      {
+        "q": "Wie viele Suren hat der Koran?",
+        "a": "Der Koran hat 114 Suren. Zum Lesen über einen Monat ist er außerdem in 30 Teile (Dschuz) gegliedert."
+      },
+      {
+        "q": "Gibt es eine deutsche Übersetzung?",
+        "a": "Hier noch nicht. Zum arabischen Text kannst du eine englische oder eine Urdu-Übersetzung einblenden."
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "days-from-today": {
+    "title": "¿Qué fecha será en 30, 60 o 90 días desde hoy?",
+    "desc": "Calcula la fecha dentro de 10, 20, 30, 45, 90 o los días que quieras desde hoy, o hace cuántos días fue. Días naturales o laborables.",
+    "faq": [
+      {
+        "q": "¿Cuántos días faltan para una fecha?",
+        "a": "Elige la fecha en la parte de abajo y verás los días que faltan, también en semanas y en días laborables."
+      },
+      {
+        "q": "¿Qué día será dentro de 30 días?",
+        "a": "Escribe 30 y verás la fecha y el día de la semana. No siempre es el mismo día del mes siguiente, porque los meses tienen entre 28 y 31 días."
+      },
+      {
+        "q": "¿Se pueden contar solo los días laborables?",
+        "a": "Sí. Activa los días laborables y solo se cuentan de lunes a viernes. Los festivos no se descuentan."
+      }
+    ]
+  },
+  "circle-crop": {
+    "title": "Recortar una foto en círculo (foto redonda)",
+    "desc": "Haz una foto redonda para tu perfil: mueve la imagen, ajusta el zoom, añade un borde de color y descárgala en PNG con el fondo transparente.",
+    "faq": [
+      {
+        "q": "¿Cómo hago una foto redonda?",
+        "a": "Abre la foto, arrástrala hasta que quede centrada en el círculo, ajusta el zoom y descárgala."
+      },
+      {
+        "q": "¿Cómo guardo el círculo sin fondo blanco?",
+        "a": "Descárgalo en PNG o WebP y no actives el relleno. El formato JPG no admite transparencia, así que siempre lleva un fondo."
+      },
+      {
+        "q": "¿Puedo ponerle un borde?",
+        "a": "Sí. Sube el valor del anillo y elige su color."
+      }
+    ]
+  }
+}

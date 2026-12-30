@@ -1,0 +1,56 @@
+{
+  "favicon-generator": {
+    "title": "Créer un favicon à partir d'un logo (ICO et PNG)",
+    "desc": "Créez un favicon à partir de votre logo : favicon.ico, icônes PNG, icône Apple et icônes d'application, avec le code HTML à coller dans votre site.",
+    "faq": [
+      {
+        "q": "Comment créer un favicon ?",
+        "a": "Ouvrez votre logo en PNG, JPG, WebP ou SVG, choisissez la forme et la marge, puis téléchargez les fichiers. Une image carrée d'au moins 512 pixels donne le meilleur résultat."
+      },
+      {
+        "q": "Comment ajouter le favicon à mon site ?",
+        "a": "Envoyez les fichiers à la racine du site, puis collez les balises HTML fournies dans la partie head de vos pages."
+      },
+      {
+        "q": "Pourquoi mon nouveau favicon ne s'affiche-t-il pas ?",
+        "a": "Les navigateurs gardent l'ancienne icône en mémoire. Ouvrez votre site dans une fenêtre privée ou videz le cache pour voir la nouvelle."
+      }
+    ]
+  },
+  "pdf-images": {
+    "title": "Extraire les images d'un PDF (PNG, JPG, WebP)",
+    "desc": "Récupérez toutes les images contenues dans un PDF et enregistrez-les en PNG, JPG ou WebP. Le fichier reste sur votre appareil.",
+    "faq": [
+      {
+        "q": "Comment extraire une image d'un PDF ?",
+        "a": "Ouvrez le PDF. Les images trouvées s'affichent page par page : téléchargez celles que vous voulez."
+      },
+      {
+        "q": "Pourquoi certaines images n'apparaissent-elles pas ?",
+        "a": "Les dessins vectoriels et le texte ne sont pas des images. Pour les récupérer, convertissez plutôt la page entière avec l'outil PDF en JPG."
+      },
+      {
+        "q": "Peut-on extraire les images d'un PDF protégé ?",
+        "a": "Pas directement. S'il est protégé par un mot de passe, déverrouillez-le d'abord avec ce mot de passe."
+      }
+    ]
+  },
+  "ean-barcode": {
+    "title": "Générateur de code-barres EAN-13 et EAN-8",
+    "desc": "Créez un code-barres EAN-13 ou EAN-8 en SVG ou PNG. La clé de contrôle est calculée pour vous et vous pouvez créer plusieurs codes à la fois.",
+    "faq": [
+      {
+        "q": "Comment obtenir un code EAN pour mon produit ?",
+        "a": "Les numéros officiels sont attribués par GS1, l'organisme qui gère le système. Cet outil dessine le code-barres d'un numéro que vous avez déjà, il n'attribue pas de numéro."
+      },
+      {
+        "q": "Comment calculer la clé de contrôle ?",
+        "a": "Saisissez les 12 premiers chiffres (7 pour un EAN-8) : la clé est ajoutée automatiquement. Si vous saisissez le code complet, elle est vérifiée."
+      },
+      {
+        "q": "Quelle est la différence entre EAN-13 et EAN-8 ?",
+        "a": "L'EAN-13 compte 13 chiffres et figure sur la plupart des produits. L'EAN-8 compte 8 chiffres et sert aux petits emballages."
+      }
+    ]
+  }
+}

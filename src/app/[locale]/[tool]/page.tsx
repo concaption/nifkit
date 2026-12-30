@@ -36,6 +36,7 @@ import MARK from "@/lib/brand-mark.json";
 import { UNIT_PAIRS, pairBySlug } from "@/lib/unit-pairs";
 import { pairText } from "@/lib/unit-pair-text";
 import UnitPairPage from "@/components/UnitPairPage";
+import { searchText } from "@/lib/search-text";
 import TOOL_HEIGHTS from "@/lib/tool-heights.json";
 
 type P = { params: Promise<{ locale: string; tool: string }> };
@@ -61,7 +62,8 @@ export async function generateMetadata({ params }: P) {
   const local = runtimeOf(tool) === "local";
   const free = pricingOf(tool) === "free";
   const desc = metaDescription(tm.desc, [local && free ? m.ui.metaPrivate : free ? m.ui.perkFree : "", m.ui.perkNoSignup]);
-  return seo(locale as Locale, `${tool}/`, tm.name, desc);
+  const st = await searchText(locale as Locale, tool);
+  return seo(locale as Locale, `${tool}/`, st?.title ?? tm.name, st?.desc ?? desc);
 }
 
 export default async function ToolPage({ params }: P) {
@@ -103,6 +105,8 @@ export default async function ToolPage({ params }: P) {
     close: m.ui.close,
   };
   const faq = [
+    // Questions people really search for come first.
+    ...((await searchText(locale as Locale, tool))?.faq ?? []),
     { q: f(m.ui.faqFreeQ), a: f(pricing === "free" ? m.ui.faqFreeA : m.ui.faqPaidA) },
     { q: f(m.ui.faqPrivacyQ), a: f(runtime === "local" ? m.ui.faqPrivacyA : runtime === "web" ? faqWebA : m.ui.faqCloudA) },
     { q: f(m.ui.faqOfflineQ), a: f(runtime === "local" ? m.ui.faqOfflineA : runtime === "web" ? m.ui.faqOfflineWebA : m.ui.faqOfflineCloudA) },

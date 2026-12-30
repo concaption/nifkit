@@ -1,0 +1,150 @@
+{
+  "prime-checker": {
+    "title": "Prime Number Checker: Is This Number Prime?",
+    "desc": "Type a number of up to 60 digits to see if it is prime. Get its prime factors, the next and previous prime, and a list of primes in any range.",
+    "faq": [
+      {
+        "q": "How do I check if a number is prime?",
+        "a": "Type it in the box. The answer appears at once, with the prime factors if it is not prime. By hand, divide it by every prime up to its square root: if none divides evenly, it is prime."
+      },
+      {
+        "q": "Is 1 a prime number?",
+        "a": "No. A prime has exactly two divisors, 1 and itself. The number 1 has only one divisor, so it is neither prime nor composite."
+      },
+      {
+        "q": "Is 2 a prime number?",
+        "a": "Yes. 2 is the smallest prime and the only even one, because every other even number can be divided by 2."
+      },
+      {
+        "q": "What are the prime numbers from 1 to 100?",
+        "a": "There are 25: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89 and 97. Use \"Primes in a range\" for any other range."
+      }
+    ]
+  },
+  "number-to-words": {
+    "title": "Number to Words Converter (Any Number in English)",
+    "desc": "Convert a number to English words: plain words, ordinals, currency and cheque wording. Choose British or American style and copy the result.",
+    "faq": [
+      {
+        "q": "How do you write a number in words?",
+        "a": "Type the number and copy the line you need. For example, 1,234,567.8 is \"one million two hundred thirty-four thousand five hundred sixty-seven point eight\"."
+      },
+      {
+        "q": "Do you write \"and\" in numbers, like one hundred and five?",
+        "a": "British English does: one hundred and five. American English usually leaves it out: one hundred five. Turn the British style option on or off to match."
+      },
+      {
+        "q": "How do I write an amount of money in words?",
+        "a": "Pick the currency and use the Currency or Cheque line, for example \"one hundred twenty dollars and fifty cents\"."
+      }
+    ]
+  },
+  "amount-in-words": {
+    "title": "Amount in Words Converter for Cheques and Invoices",
+    "desc": "Write any money amount in words for a cheque, invoice or contract. Eight languages, many currencies, lakh and crore, and cents as a fraction.",
+    "faq": [
+      {
+        "q": "How do I write an amount in words on a cheque?",
+        "a": "Write the whole amount first, then the cents as words or as a fraction such as 45/100, and end with \"only\" so nothing can be added. Type your amount here and copy the finished line."
+      },
+      {
+        "q": "How do I write lakh and crore in words?",
+        "a": "Turn on \"Lakh and crore\". 1,00,000 becomes one lakh and 1,00,00,000 becomes one crore."
+      },
+      {
+        "q": "Can I write the amount in another language?",
+        "a": "Yes. Choose English, Hindi, Urdu, Bangla, Arabic, Spanish, Portuguese or Indonesian, and add a second line in English if you need both."
+      }
+    ]
+  },
+  "strikethrough-text": {
+    "title": "Strikethrough Text Generator: Cross Out Letters",
+    "desc": "Cross out letters or words, then copy and paste them anywhere. Strikethrough, slashed, crossed, underlined and wavy styles for bios, posts and chats.",
+    "faq": [
+      {
+        "q": "How do I type a crossed out letter?",
+        "a": "Type the letter here and copy the style you like. Each letter gets a small extra mark that draws the line, so the text stays crossed out when you paste it."
+      },
+      {
+        "q": "Where can I paste strikethrough text?",
+        "a": "In most places that accept Unicode text, such as bios, posts, comments and chats. A few apps remove the marks or draw them slightly off."
+      },
+      {
+        "q": "Is this the same as strikethrough in Word?",
+        "a": "No. Word adds formatting to normal letters. Here the line is part of the text itself, so it also works where there is no formatting button."
+      }
+    ]
+  },
+  "ean-barcode": {
+    "title": "EAN Barcode Generator: EAN-13 and EAN-8 Codes",
+    "desc": "Make EAN-13 and EAN-8 barcodes as SVG or PNG. The check digit is worked out for you, and you can make many codes at once.",
+    "faq": [
+      {
+        "q": "How do I get an EAN number for my product?",
+        "a": "Official EAN numbers come from GS1, the organisation that runs the system: you join in your country and get your own number range. This tool draws the barcode for a number you have. It does not issue numbers."
+      },
+      {
+        "q": "How is the EAN check digit worked out?",
+        "a": "For EAN-13, add the 1st, 3rd, 5th and other odd digits, then add 3 times the even ones. The check digit is what brings the total up to the next multiple of 10. Enter 12 digits and it is added for you."
+      },
+      {
+        "q": "What is the difference between EAN-13 and EAN-8?",
+        "a": "EAN-13 has 13 digits and is on most retail products. EAN-8 has 8 digits and is meant for small packs where the longer code does not fit."
+      }
+    ]
+  },
+  "sentence-counter": {
+    "title": "Sentence Counter: How Many Sentences Is This?",
+    "desc": "Paste your text to count its sentences. See the average, longest and shortest sentence, the number of questions, and a reading ease score.",
+    "faq": [
+      {
+        "q": "How many sentences are in my text?",
+        "a": "Paste it in the box and the count appears at once, with a list of every sentence so you can check it."
+      },
+      {
+        "q": "How long should a sentence be?",
+        "a": "A common guide is 15 to 20 words on average, with a mix of short and long ones. Set your own limit and the tool shows the sentences that go over it."
+      },
+      {
+        "q": "Why can the count be off by one or two?",
+        "a": "Abbreviations with a full stop, such as \"e.g.\", can look like the end of a sentence. The list of sentences shows where that happened."
+      }
+    ]
+  },
+  "timestamp-converter": {
+    "title": "Timestamp to Date Converter (Unix Time)",
+    "desc": "Convert a Unix timestamp to a date, or a date to a timestamp, in any time zone. Seconds, milliseconds, microseconds and nanoseconds are detected.",
+    "faq": [
+      {
+        "q": "How do I convert a timestamp to a date?",
+        "a": "Paste the timestamp. The date shows in the time zone you choose, and the unit is detected for you."
+      },
+      {
+        "q": "Is my timestamp in seconds or milliseconds?",
+        "a": "For dates around today, 10 digits means seconds and 13 digits means milliseconds."
+      },
+      {
+        "q": "What is a Unix timestamp?",
+        "a": "The number of seconds since 1 January 1970 at 00:00 UTC. It is the same everywhere in the world: only the way it is shown depends on the time zone."
+      }
+    ]
+  },
+  "jewish-holidays": {
+    "title": "Jewish Holidays: Dates for Any Year",
+    "desc": "Every Jewish holiday and fast with its date and the evening it begins, for any Hebrew or Gregorian year. Israel or Diaspora schedule.",
+    "faq": [
+      {
+        "q": "Is today a Jewish holiday?",
+        "a": "Look for today's date in the list. Remember that a Jewish day starts at sunset, so a holiday begins on the evening before the date shown."
+      },
+      {
+        "q": "Why do the dates change every year?",
+        "a": "The Hebrew calendar follows the moon and adds a leap month in 7 of every 19 years, so its dates move against the Gregorian calendar."
+      },
+      {
+        "q": "Why do some holidays last a day longer outside Israel?",
+        "a": "Many communities outside Israel keep a second day for some festivals. Switch the schedule between Israel and Diaspora to see the right dates."
+      }
+    ]
+  }
+}
