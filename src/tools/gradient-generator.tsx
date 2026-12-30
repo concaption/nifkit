@@ -592,15 +592,15 @@ export default function GradientGenerator({ t, c }: ToolProps) {
         </InspectorSection>
       )}
 
-      <InspectorSection label={t.grain}>
+      <InspectorSection label={t.grain} defaultOpen={false}>
         <ValueSlider label={t.grain} value={Math.round(g.grain * 100)} onChange={(v) => patch({ grain: v / 100 }, "grain")} onChangeEnd={u.commit} min={0} max={60} unit="%" defaultValue={0} />
       </InspectorSection>
 
-      <InspectorSection label={c.colorsFromPhoto ?? t.fromPhoto}>
+      <InspectorSection label={c.colorsFromPhoto ?? t.fromPhoto} defaultOpen={false}>
         <ColoursFromPhoto c={c} onColors={fromPhoto} count={mesh ? Math.min(6, g.mesh.length + 1) : 4} />
       </InspectorSection>
 
-      <InspectorSection label={t.canvas}>
+      <InspectorSection label={t.canvas} defaultOpen={false}>
         <ChipGrid label={t.ratio} value={ratioId} onChange={setRatio} options={RATIOS.map((r) => ({ value: r[0], label: r[0], dir: "ltr" as const }))} />
         <PairedNumber value={size} onChange={setSize} labels={[c.width ?? "W", c.height ?? "H"]} min={16} max={8192} locked={locked} onLockedChange={setLocked} lockLabel={c.lockRatio} />
       </InspectorSection>

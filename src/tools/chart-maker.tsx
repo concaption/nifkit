@@ -230,7 +230,7 @@ export default function ChartMaker({ t, c }: ToolProps) {
         {(spec.type === "bar" || spec.type === "histogram") && <ValueSlider label={t.corners} value={spec.radius} onChange={(v) => set({ radius: v }, "radius")} onChangeEnd={u.commit} min={0} max={12} unit=" px" />}
       </InspectorSection>
 
-      <InspectorSection label={t.numbers}>
+      <InspectorSection label={t.numbers} defaultOpen={false}>
         <div className="grid grid-cols-2 gap-2">
           <Select
             size="sm"
@@ -286,7 +286,7 @@ export default function ChartMaker({ t, c }: ToolProps) {
       </InspectorSection>
 
       {spec.type !== "radar" && (
-        <InspectorSection label={t.annotations}>
+        <InspectorSection label={t.annotations} defaultOpen={false}>
           {spec.annotations.map((a, i) => (
             <div key={i} className="flex items-end gap-1.5">
               {a.kind === "line" ? (

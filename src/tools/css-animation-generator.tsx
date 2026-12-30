@@ -103,7 +103,7 @@ export default function CssAnimationGenerator({ t, c }: ToolProps) {
         <Chips label={t.presets} items={Object.keys(PRESETS).map((p) => ({ v: p, name: t[p] ?? p }))} onPick={load} active={preset} />
       </Panel>
       <div className="grid gap-4 lg:grid-cols-[1fr_360px]">
-        <div className="min-w-0 space-y-4">
+        <div className="min-w-0 space-y-4 lg:sticky lg:top-20 lg:self-start">
           <div className="relative flex min-h-72 items-center justify-center overflow-hidden rounded-2xl border border-border bg-surface-section p-10">
             <div
               key={run}
@@ -153,7 +153,7 @@ export default function CssAnimationGenerator({ t, c }: ToolProps) {
             </div>
           </Panel>
         </div>
-        <Panel className="space-y-4 lg:sticky lg:top-20 lg:self-start">
+        <Panel className="space-y-4">
           <div className="flex items-end gap-2">
             <NumberField label={t.offset} value={cur.at} min={0} max={100} suffix="%" onChange={(v) => v !== null && upd({ at: Math.min(100, Math.max(0, Math.round(v))) })} className="flex-1" />
             <Button variant="danger" size="md" className="gap-1.5" disabled={frames.length <= 2} onClick={() => (setFrames(frames.filter((_, i) => i !== sel)), setSel(0))}>

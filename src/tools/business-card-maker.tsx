@@ -238,7 +238,7 @@ export default function BusinessCardMaker({ t, c }: ToolProps) {
         </Field>
       </Controls>
 
-      <div className="min-w-0 space-y-4">
+      <div className="min-w-0 space-y-4 lg:sticky lg:top-20 lg:self-start">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-semibold text-text-primary">{t.preview}</h2>
           <Check label={t.guides} v={guides} set={setGuides} />

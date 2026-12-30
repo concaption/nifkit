@@ -110,7 +110,7 @@ export default function CssFilterGenerator({ t, c }: ToolProps) {
 
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
-      <div className="min-w-0 space-y-4">
+      <div className="min-w-0 space-y-4 lg:sticky lg:top-20 lg:self-start">
         <div className="flex min-h-72 items-center justify-center overflow-hidden rounded-2xl border border-border bg-surface-section p-6">
           {view === "split" ? (
             <div className="grid w-full grid-cols-2 gap-2">
@@ -161,7 +161,7 @@ export default function CssFilterGenerator({ t, c }: ToolProps) {
         <CodeOut code={css} c={c} label="CSS" />
         {tw && <CodeOut code={tw} c={c} label={t.tailwind} />}
       </div>
-      <Panel className="space-y-4 lg:sticky lg:top-20 lg:self-start">
+      <Panel className="space-y-4">
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-sm font-semibold text-text-primary">{t.adjust}</h3>
           <Button size="sm" variant="ghost" className="gap-1.5" onClick={() => setF(DEF)}>

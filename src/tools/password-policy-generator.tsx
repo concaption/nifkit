@@ -214,7 +214,7 @@ export default function PasswordPolicyGenerator({ t, c }: ToolProps) {
           </Panel>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-4 lg:sticky lg:top-20 lg:self-start">
           <Segmented
             value={view}
             onChange={setView}

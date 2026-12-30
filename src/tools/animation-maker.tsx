@@ -1052,7 +1052,7 @@ export default function AnimationMaker({ t, c }: ToolProps) {
         )}
       </InspectorSection>
 
-      <InspectorSection label={t.secOnion}>
+      <InspectorSection label={t.secOnion} defaultOpen={false}>
         <Check label={t.onionSkin} v={onion} set={setOnion} />
         {onion && (
           <>

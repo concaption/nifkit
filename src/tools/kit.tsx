@@ -602,7 +602,7 @@ export function Controls({ children, className }: { children: ReactNode; classNa
 /** Labelled checkbox (FoxReach Checkbox + text). */
 export function Check({ label, v, set, disabled }: { label: ReactNode; v: boolean; set: (b: boolean) => void; disabled?: boolean }) {
   return (
-    <label className={cn("inline-flex min-h-[42px] cursor-pointer select-none items-center gap-2 text-sm text-text-primary", disabled && "cursor-not-allowed opacity-50")}>
+    <label className={cn("check-row inline-flex cursor-pointer select-none items-center gap-2 text-sm text-text-primary", disabled && "cursor-not-allowed opacity-50")}>
       <Checkbox wrapper="span" checked={v} onChange={set} disabled={disabled} />
       {label}
     </label>
@@ -907,10 +907,10 @@ export function MoreToggle({ open, onToggle, c, more, fewer, icon, className }: 
 export function MoreOptions({ c, children, defaultOpen = false, className, more, fewer }: { c?: Common; children: ReactNode; defaultOpen?: boolean; className?: string; more?: ReactNode; fewer?: ReactNode }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className={cn("min-w-0", className)}>
+    <div className={cn("more-options min-w-0", className)}>
       <MoreToggle open={open} onToggle={setOpen} c={c} more={more} fewer={fewer} />
       {/* Phones: one control per row at full width, so selects and sliders are not squeezed side by side. */}
-      {open && <div className={cn("animate-dropdown-in mt-3 flex flex-wrap gap-4 max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:[&>*]:max-w-none max-sm:[&>*]:self-stretch!", ROW_ALIGN)}>{children}</div>}
+      {open && <div className={cn("more-options-body animate-dropdown-in mt-3 flex flex-wrap gap-4 max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:[&>*]:max-w-none max-sm:[&>*]:self-stretch!", ROW_ALIGN)}>{children}</div>}
     </div>
   );
 }

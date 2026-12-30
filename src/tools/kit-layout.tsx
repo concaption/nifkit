@@ -86,7 +86,7 @@ export function SettingsCard({
 }) {
   const id = useId();
   return (
-    <aside aria-labelledby={id} className={cn("panel min-w-0 space-y-4", sticky && "lg:sticky lg:top-20", className)}>
+    <aside aria-labelledby={id} className={cn("panel settings-col min-w-0 space-y-4", sticky && "scroll-edges lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto lg:overscroll-contain", className)}>
       <div className="flex min-h-8 items-center justify-between gap-2">
         <h2 id={id} className="text-sm font-semibold text-text-primary">
           {title}
@@ -106,14 +106,14 @@ export function SettingsCard({
 }
 
 /**
- * A group of settings inside a SettingsCard (or any panel): the uppercase section label, then its controls stacked
+ * A group of settings inside a SettingsCard (or any panel): its heading, then its controls stacked
  * with 12 px gaps. Groups after the first get a divider. It is a fieldset, so the label names the group.
  */
 export function SettingsGroup({ label, children, className }: { label: ReactNode; children: ReactNode; className?: string }) {
   return (
     <fieldset className={cn("min-w-0 space-y-3 border-t border-border pt-4 first-of-type:border-t-0 first-of-type:pt-0", className)}>
       <legend className="sr-only">{label}</legend>
-      <div className="text-xs font-semibold uppercase tracking-wide text-text-tertiary" aria-hidden="true">
+      <div className="text-[13px] font-semibold text-text-primary" aria-hidden="true">
         {label}
       </div>
       {children}

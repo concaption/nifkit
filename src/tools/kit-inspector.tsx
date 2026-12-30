@@ -152,11 +152,22 @@ export function ChipGrid<V extends string | number>({
 
 /* ------------------------------------------------------------ InspectorSection */
 
+/** Which sections of this tool the person folded or opened, kept per tool: { "Label": open }. */
+const foldKey = () => `nifkit:folds:${location.pathname.split("/").filter(Boolean).pop() ?? ""}`;
+function readFolds(): Record<string, boolean> {
+  try {
+    const v: unknown = JSON.parse(localStorage.getItem(foldKey()) ?? "{}");
+    return v && typeof v === "object" ? (v as Record<string, boolean>) : {};
+  } catch {
+    return {};
+  }
+}
+
 /**
- * One inspector group: a tiny uppercase tracked label, an optional end-side text action (Reset, Copy CSS) in the same
- * row, then the controls (`space-y-2`). No box: spacing does the grouping (put sections in a `space-y-6` column, as
- * EditorLayout's inspector does). On phones the label becomes a toggle (`collapsible`, default true;
- * `defaultOpen` default true).
+ * One inspector group: a heading that folds the group, an optional end-side text action (Reset, Copy CSS) in the same
+ * row, then the controls (`space-y-2`). Groups after the first get a divider. The tool remembers what was folded
+ * (string labels only). `defaultOpen={false}` for groups most people skip in a long inspector;
+ * `collapsible={false}` for a plain heading.
  */
 export function InspectorSection({
   label,
@@ -175,10 +186,23 @@ export function InspectorSection({
   className?: string;
 }) {
   const id = useId();
-  const phone = useIsPhone();
   const [open, setOpen] = useState(defaultOpen);
-  const folds = collapsible && phone;
-  const shown = !folds || open;
+  const name = typeof label === "string" ? label : "";
+  useEffect(() => {
+    const kept = collapsible && name ? readFolds()[name] : undefined;
+    if (typeof kept === "boolean") setOpen(kept);
+  }, [collapsible, name]);
+  const toggle = () => {
+    setOpen(!open);
+    if (!name) return;
+    const all = readFolds();
+    if (!open === defaultOpen) delete all[name];
+    else all[name] = !open;
+    try {
+      localStorage.setItem(foldKey(), JSON.stringify(all));
+    } catch {}
+  };
+  const shown = !collapsible || open;
   const act =
     action && typeof action === "object" && "onClick" in action ? (
       <InspectorAction onClick={action.onClick} disabled={action.disabled}>
@@ -187,23 +211,25 @@ export function InspectorSection({
     ) : (
       (action as ReactNode)
     );
-  const labelCls = "text-[11px] font-semibold uppercase tracking-[0.08em] text-text-tertiary";
   return (
-    <section aria-labelledby={id} className={cn("min-w-0", className)}>
-      <div className="mb-2 flex min-h-6 items-center justify-between gap-2">
-        {folds ? (
-          <button type="button" id={id} aria-expanded={open} onClick={() => setOpen(!open)} className={cn(labelCls, "-ms-1 flex min-h-11 flex-1 items-center gap-1 rounded-md px-1 py-1 focus-visible:shadow-focus focus-visible:outline-none")}>
-            {label}
-            <ChevronDown size={12} aria-hidden="true" className={cn("transition-transform", !open && "-rotate-90 rtl:rotate-90")} />
-          </button>
-        ) : (
-          <h3 id={id} className={labelCls}>
-            {label}
-          </h3>
-        )}
+    <section aria-labelledby={id} className={cn("inspector-section min-w-0", className)}>
+      <div className="flex min-h-8 items-center justify-between gap-2">
+        <h3 id={id} className="min-w-0 flex-1 text-[13px] font-semibold text-text-primary">
+          {collapsible ? (
+            <button type="button" aria-expanded={open} onClick={toggle} className="group/fold -ms-1.5 flex min-h-8 w-full items-center gap-1.5 rounded-lg px-1.5 text-start focus-visible:shadow-focus focus-visible:outline-none touch:min-h-11">
+              <ChevronDown size={14} aria-hidden="true" className={cn("shrink-0 text-text-tertiary transition-transform duration-200 group-hover/fold:text-text-primary", !open && "-rotate-90 rtl:rotate-90")} />
+              <span className="min-w-0">{label}</span>
+            </button>
+          ) : (
+            label
+          )}
+        </h3>
         {shown && act}
       </div>
-      {shown && <div className="space-y-2">{children}</div>}
+      {/* Folded groups stay mounted, so nothing typed or chosen inside is lost. */}
+      <div hidden={!shown} className="space-y-2 pt-2">
+        {children}
+      </div>
     </section>
   );
 }
@@ -241,7 +267,7 @@ const DOTS: CSSProperties = {
  * - `hint` / `footHint`: one quiet line at the top / bottom of the canvas ("Drag a dot to move it").
  * - `toolbar`: floats at the bottom centre of the canvas (a CanvasToolbar).
  * - `dots`: a dotted-grid canvas background (the empty and drop state look).
- * - `height`: desktop height of the frame (default `min(720px, 100dvh - 8rem)`); the canvas content is centred and
+ * - `height`: desktop height of the frame (default `min(820px, 100dvh - 8rem)`); the canvas content is centred and
  *   should size itself to fit (`max-h-full max-w-full`).
  */
 export function EditorLayout({
@@ -275,7 +301,7 @@ export function EditorLayout({
   return (
     <div
       className={cn("tool-frame overflow-clip rounded-2xl border border-border bg-surface-card shadow-card md:grid md:h-[var(--ed-h)] md:grid-cols-[minmax(0,1fr)_320px] lg:grid-cols-[minmax(0,1fr)_336px]", className)}
-      style={{ "--ed-h": height ?? "min(720px, calc(100dvh - 8rem))" } as CSSProperties}
+      style={{ "--ed-h": height ?? "min(820px, calc(100dvh - 8rem))" } as CSSProperties}
     >
       <div
         className={cn(
@@ -290,7 +316,7 @@ export function EditorLayout({
         {footHint != null && <p className={cn("shrink-0 px-4 pb-3 text-center text-xs text-text-tertiary", toolbar != null && "hidden")}>{footHint}</p>}
         {toolbar != null && <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center px-3 [&>*]:pointer-events-auto">{toolbar}</div>}
       </div>
-      <div role="region" aria-label={inspectorLabel} className={cn("min-h-0 min-w-0 space-y-6 p-4 md:overflow-y-auto md:overscroll-contain md:border-s md:border-border md:p-5", inspectorClassName)}>
+      <div role="region" aria-label={inspectorLabel} className={cn("settings-col scroll-edges min-h-0 min-w-0 space-y-4 p-4 md:overflow-y-auto md:overscroll-contain md:border-s md:border-border md:p-5", inspectorClassName)}>
         {inspector}
       </div>
     </div>

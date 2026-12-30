@@ -121,7 +121,7 @@ export default function ImageWatermark({ t, c }: ToolProps) {
 
   return (
     <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem]">
-      <div className="order-2 space-y-4 lg:order-1">
+      <div className="order-2 space-y-4 lg:order-1 lg:sticky lg:top-20 lg:self-start">
       {sampleImg && (
         <Stage>
           <canvas ref={view} role="img" aria-label={t.preview} className="block h-auto max-h-[60vh] max-w-full" />

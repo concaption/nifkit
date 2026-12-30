@@ -150,7 +150,7 @@ export default function WordSearch({ t, c }: ToolProps) {
       </Controls>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_16rem]">
-        <div className="min-w-0 space-y-3">
+        <div className="min-w-0 space-y-3 lg:sticky lg:top-20 lg:self-start">
           {done && <Banner tone="win">{fmt(t.won, { n: total, time: clock(secs) })}</Banner>}
           <div className="overflow-auto rounded-xl border border-border bg-surface-card p-2">
             <div

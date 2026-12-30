@@ -202,7 +202,7 @@ export default function CssBlobGenerator({ t, c }: ToolProps) {
         {s.grad && <HexField label={t.color2} value={s.c2} onChange={(v) => set({ c2: v }, "c2")} eyedropperLabel={c.pickScreenColor} />}
         <ColoursFromPhoto c={c} count={2} onColors={(cols) => set({ c1: cols[0] ?? s.c1, c2: cols[1] ?? cols[0] ?? s.c2, grad: cols.length > 1 })} />
       </InspectorSection>
-      <InspectorSection label={t.animate}>
+      <InspectorSection label={t.animate} defaultOpen={false}>
         <Check label={t.animate} v={s.animate} set={(v) => set({ animate: v })} />
         {s.animate && <ValueSlider label={t.duration} value={s.duration} onChange={(v) => set({ duration: v }, "duration")} onChangeEnd={u.commit} min={2} max={30} unit="s" defaultValue={INIT.duration} />}
       </InspectorSection>

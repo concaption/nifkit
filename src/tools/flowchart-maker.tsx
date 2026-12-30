@@ -345,7 +345,7 @@ function Editor({ t, c }: ToolProps) {
         <InspectorHint>{t.saved}</InspectorHint>
       </InspectorSection>
 
-      <InspectorSection label={t.import}>
+      <InspectorSection label={t.import} defaultOpen={false}>
         <Textarea label={t.importLabel} dir="ltr" rows={5} className="font-mono text-xs" placeholder={"flowchart TD\n  A[Start] --> B{Ok?}\n  B -->|Yes| C[Done]"} value={importText} onChange={(e) => setImportText(e.target.value)} />
         <div className="flex flex-wrap gap-1.5">
           <Button variant="primary" size="sm" disabled={!importText.trim()} onClick={() => runImport(importText)}>

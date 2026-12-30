@@ -67,7 +67,8 @@ export function BoardBar({
           value={current}
           onChange={onSelect}
           options={items.map((b) => ({ value: b.id, label: b.name || t.untitled }))}
-          containerClassName="min-w-0 flex-1 sm:max-w-xs"
+          className="w-full"
+          containerClassName="min-w-40 flex-1 sm:max-w-xs"
         />
       )}
       {!editing && (

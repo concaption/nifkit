@@ -422,7 +422,7 @@ export default function StarChart({ t, c }: ToolProps) {
       {loadErr && <ErrorText variant="panel" msg={loadErr} />}
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="min-w-0 space-y-2">
+        <div className="min-w-0 space-y-2 lg:sticky lg:top-20 lg:self-start">
           <div ref={wrapRef} className="relative w-full overflow-hidden rounded-2xl border border-border bg-[#050812]" style={{ aspectRatio: "1 / 1" }}>
             {(!sky || !scene) && !loadErr && <div className="absolute inset-0 grid place-items-center text-sm text-white/70">{t.loading}</div>}
             <canvas
