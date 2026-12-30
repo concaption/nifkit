@@ -33,6 +33,8 @@ export function analyticsAllowed(): boolean {
   const n = navigator as Navigator & { globalPrivacyControl?: boolean };
   if (n.globalPrivacyControl || n.doNotTrack === "1") return false;
   if (isKeyPage(location.pathname)) return false;
+  // A private Secret Santa link carries a name after the #, and analytics tools record whole addresses.
+  if (location.hash.startsWith("#draw=")) return false;
   return location.hostname === "nifkit.com" || location.hostname.endsWith(".nifkit.com");
 }
 

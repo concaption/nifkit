@@ -51,7 +51,7 @@ export const FONT: Record<FontId, [number, string]> = {
   "bebas-neue": [400, 'Impact, system-ui, "Noto Sans", sans-serif'],
 };
 /** Line height: the tall loops of the script font need more room. */
-const lead = (f: FontId) => (f === "pacifico" ? 1.6 : f === "bebas-neue" ? 1.1 : 1.22);
+export const lead = (f: FontId) => (f === "pacifico" ? 1.6 : f === "bebas-neue" ? 1.1 : 1.22);
 /** Fonts without Vietnamese letters, and the closest one that has them. */
 const VIET: Partial<Record<FontId, FaceName>> = { caveat: "patrick-hand", righteous: "comfortaa", "bebas-neue": "montserrat" };
 export type FaceName = FontId | "patrick-hand";
@@ -132,10 +132,10 @@ export function switchOccasion(d: CardDoc, o: Occasion, t: Str): CardDoc {
   return { ...d, occasion: o, art, palette, font, bg: "", ink: "", title: own("title") ? d.title : next.title, sub: own("sub") ? d.sub : next.sub, message: ownMsg ? d.message : next.message };
 }
 
-const pick = <T extends string>(list: readonly T[], v: unknown, d: T): T => (list.includes(v as T) ? (v as T) : d);
-const text = (v: unknown, n: number) => (typeof v === "string" ? v.slice(0, n) : "");
-const hex = (v: unknown) => (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? v : "");
-const clamp = (v: unknown, lo: number, hi: number, d: number) => (typeof v === "number" && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d);
+export const pick = <T extends string>(list: readonly T[], v: unknown, d: T): T => (list.includes(v as T) ? (v as T) : d);
+export const text = (v: unknown, n: number) => (typeof v === "string" ? v.slice(0, n) : "");
+export const hex = (v: unknown) => (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? v : "");
+export const clamp = (v: unknown, lo: number, hi: number, d: number) => (typeof v === "number" && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d);
 
 export function parseCard(v: unknown): CardDoc | null {
   const o = v as Partial<CardDoc> | null;
@@ -235,7 +235,7 @@ export function sheets(size: SizeId, paper: PaperId): Sheet[] {
 export type Pic = { src: CanvasImageSource; w: number; h: number } | null;
 type G = CanvasRenderingContext2D;
 
-export function inkOf(d: CardDoc): Ink {
+export function inkOf(d: Pick<CardDoc, "palette" | "bg" | "ink">): Ink {
   const p = PALETTES.find((x) => x.id === d.palette) ?? PALETTES[0];
   return { bg: d.bg || p.bg, ink: d.ink || p.ink, a: [...p.a] };
 }
@@ -244,7 +244,8 @@ export function luma(h: string) {
   return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
 }
 
-function photo(g: G, pic: NonNullable<Pic>, d: CardDoc, x: number, y: number, w: number, h: number, shape: PhotoShape) {
+export type Look = Pick<CardDoc, "art" | "seed" | "shape" | "zoom" | "px" | "py">;
+export function drawPhoto(g: G, pic: NonNullable<Pic>, d: Look, x: number, y: number, w: number, h: number, shape: PhotoShape) {
   g.save();
   g.beginPath();
   if (shape === "circle") g.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
@@ -256,6 +257,27 @@ function photo(g: G, pic: NonNullable<Pic>, d: CardDoc, x: number, y: number, w:
   const ih = pic.h * k;
   g.drawImage(pic.src, x - (iw - w) * d.px, y - (ih - h) * d.py, iw, ih);
   g.restore();
+}
+
+/** The art, or the framed photo with confetti around it, in a box. `u` is the short side of the whole card. */
+export function drawPicture(g: G, d: Look, p: Ink, u: number, pic: Pic, x: number, y: number, bw: number, bh: number) {
+  if (!pic) return drawScene(g, d.art, { x, y, w: bw, h: bh }, p, d.seed);
+  const q = d.shape === "circle" ? Math.min(bw, bh) * 0.86 : 0;
+  const pw = q || Math.min(bw * 0.84, bh * (d.shape === "arch" ? 0.72 : 1.25) * 0.88);
+  const ph = q || bh * 0.88;
+  drawScene(g, "confetti", { x, y, w: bw, h: bh }, p, d.seed);
+  const rx = x + (bw - pw) / 2;
+  const ry = y + (bh - ph) / 2;
+  const b = u * 0.018;
+  g.fillStyle = p.bg;
+  g.strokeStyle = p.a[0];
+  g.lineWidth = u * 0.008;
+  g.beginPath();
+  if (q) g.ellipse(rx + pw / 2, ry + ph / 2, pw / 2 + b, ph / 2 + b, 0, 0, Math.PI * 2);
+  else g.roundRect(rx - b, ry - b, pw + 2 * b, ph + 2 * b, d.shape === "arch" ? [pw / 2 + b, pw / 2 + b, pw * 0.05, pw * 0.05] : u * 0.05);
+  g.fill();
+  g.stroke();
+  drawPhoto(g, pic, d, rx, ry, pw, ph, d.shape);
 }
 
 function front(g: G, d: CardDoc, w: number, h: number, pic: Pic) {
@@ -286,7 +308,7 @@ function front(g: G, d: CardDoc, w: number, h: number, pic: Pic) {
   g.fillRect(0, 0, w, h);
 
   if (pic && d.shape === "full") {
-    photo(g, pic, d, 0, 0, w, h, "full");
+    drawPhoto(g, pic, d, 0, 0, w, h, "full");
     if (!d.title.trim() && !d.sub.trim()) return;
     const up = d.layout === "bottom";
     const bh = h * 0.42;
@@ -300,26 +322,7 @@ function front(g: G, d: CardDoc, w: number, h: number, pic: Pic) {
     return words(m, up ? m * 0.6 : h - bh + m * 0.9, w - 2 * m, bh - m * 1.5, p.ink);
   }
   const wide = w > h * 1.15;
-  /** Art or the framed photo in a box. */
-  const picture = (x: number, y: number, bw: number, bh: number, s = d.seed) => {
-    if (!pic) return drawScene(g, d.art, { x, y, w: bw, h: bh }, p, s);
-    const q = d.shape === "circle" ? Math.min(bw, bh) * 0.86 : 0;
-    const pw = q || Math.min(bw * 0.84, bh * (d.shape === "arch" ? 0.72 : 1.25) * 0.88);
-    const ph = q || bh * 0.88;
-    drawScene(g, "confetti", { x, y, w: bw, h: bh }, p, s);
-    const rx = x + (bw - pw) / 2;
-    const ry = y + (bh - ph) / 2;
-    const b = u * 0.018;
-    g.fillStyle = p.bg;
-    g.strokeStyle = p.a[0];
-    g.lineWidth = u * 0.008;
-    g.beginPath();
-    if (q) g.ellipse(rx + pw / 2, ry + ph / 2, pw / 2 + b, ph / 2 + b, 0, 0, Math.PI * 2);
-    else g.roundRect(rx - b, ry - b, pw + 2 * b, ph + 2 * b, d.shape === "arch" ? [pw / 2 + b, pw / 2 + b, pw * 0.05, pw * 0.05] : u * 0.05);
-    g.fill();
-    g.stroke();
-    photo(g, pic, d, rx, ry, pw, ph, d.shape);
-  };
+  const picture = (x: number, y: number, bw: number, bh: number) => drawPicture(g, d, p, u, pic, x, y, bw, bh);
   const hasArt = !!pic || d.art !== "none";
   if (!hasArt && d.layout !== "frame" && d.layout !== "plate") return words(m, m, w - 2 * m, h - 2 * m, p.ink);
 

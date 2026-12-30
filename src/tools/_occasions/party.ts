@@ -230,9 +230,9 @@ export const cell = (v: string | number) => {
 };
 export const csv = (rows: (string | number)[][]) => "\ufeff" + rows.map((r) => r.map(cell).join(",")).join("\r\n") + "\r\n";
 
-const icsText = (s: string) => s.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/[,;]/g, "\\$&");
+export const icsText = (s: string) => s.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/[,;]/g, "\\$&");
 /** Lines longer than 75 bytes must be folded. */
-function fold(line: string) {
+export function fold(line: string) {
   const enc = new TextEncoder();
   const out: string[] = [];
   let cur = "";

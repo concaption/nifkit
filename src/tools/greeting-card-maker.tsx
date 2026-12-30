@@ -1,8 +1,8 @@
 "use client";
 // Greeting card maker: front, inside and back of a card for any occasion, drawn live, with print sheets that fold into
 // a real card. Texts, colours and the photo stay in this browser.
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FileText, Image as ImageIcon, ImagePlus, Print, Redo, Shuffle, Trash2, Undo } from "@/components/icons";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { FileText, Image as ImageIcon, ImagePlus, Print, Redo, Shuffle, Undo } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
@@ -10,87 +10,39 @@ import { Slider } from "@/components/ui/Slider";
 import { Textarea } from "@/components/ui/Textarea";
 import { Check, ColorField, EditorLayout, ErrorText, InspectorSection, MoreOptions, Segmented, download, fmt, fmtCount, type ToolProps } from "./kit";
 import { CanvasToolbar, InspectorHint, PresetGallery, SwatchRow, ToolbarButton, ToolbarDivider } from "./kit-inspector";
-import { canvasToBlob, dims, drawFit, isImageFile, openBitmap } from "./_image-3/img";
+import { canvasToBlob } from "./_image-3/img";
 import { DataBar } from "./_tk-productivity/BoardBar";
 import { printHtml, useLocalDoc } from "./_tk-productivity/store";
-import { getPhoto, prunePhotos, putPhoto } from "./_occasions/blobs";
 import { ARTS, type ArtId } from "./_occasions/cardart";
-import { FONT, FONTS, LAYOUTS, MAX_NAMES, NAME, OCCASIONS, PALETTES, PHOTO_SHAPES, SIZES, cardSize, drawPanel, drawSheet, faceFor, foldOf, inkOf, messagesFor, nameList, newCard, parseCard, sheets, switchOccasion, withName, type CardDoc, type FaceName, type FontId, type Layout, type Occasion, type PaletteId, type Panel, type PaperId, type PhotoShape, type Pic, type SizeId } from "./_occasions/card";
+import { FONTS, LAYOUTS, MAX_NAMES, NAME, OCCASIONS, PALETTES, SIZES, cardSize, drawPanel, drawSheet, foldOf, inkOf, messagesFor, nameList, newCard, parseCard, sheets, switchOccasion, withName, type CardDoc, type FontId, type Layout, type Occasion, type PaletteId, type Panel, type PaperId, type Pic, type SizeId } from "./_occasions/card";
 import { MM } from "./_occasions/export";
+import { FONT_NAMES, loadFace } from "./_occasions/faces";
+import { Paper, paint, type Draw } from "./_occasions/paper";
+import { PhotoFields, usePhoto } from "./_occasions/photo";
 
 type View = "front" | "inside" | "back" | "print";
 const VIEWS: View[] = ["front", "inside", "back", "print"];
-const FONT_NAMES: Record<FontId, string> = { pacifico: "Pacifico", caveat: "Caveat", "playfair-display": "Playfair Display", montserrat: "Montserrat", comfortaa: "Comfortaa", righteous: "Righteous", "bebas-neue": "Bebas Neue" };
 
-const LATIN = "/data/fonts/logo/";
-const MORE = "/data/fonts/card/";
-const RANGE = {
-  "latin-ext": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0",
-  vietnamese: "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
-};
-const added = new Set<FaceName>();
-/** Tell the browser where a card font's files are. Each file is fetched only once its letters are used. */
-function addFace(f: FaceName) {
-  if (added.has(f)) return;
-  added.add(f);
-  const w = f === "patrick-hand" ? 400 : FONT[f][0];
-  const one = (url: string, unicodeRange?: string) => document.fonts.add(new FontFace(`nk-card-${f}`, `url(${url}) format("woff")`, { weight: "400 900", ...(unicodeRange && { unicodeRange }) }));
-  one(f === "patrick-hand" ? `${MORE}patrick-hand-latin-400.woff` : `${LATIN}${f}-${w}.woff`, "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215");
-  one(`${MORE}${f}-latin-ext-${w}.woff`, RANGE["latin-ext"]);
-  if (f !== "caveat" && f !== "righteous" && f !== "bebas-neue") one(`${MORE}${f}-vietnamese-${w}.woff`, RANGE.vietnamese);
-}
-/** Load what a text needs in a font. Resolves to true if something was still missing; a failed load leaves the fallback. */
-async function loadFace(f: FontId, s: string): Promise<boolean> {
-  const face = faceFor(f, s);
-  if (!face || !s.trim()) return false;
-  addFace(face);
-  const css = `400 40px "nk-card-${face}"`;
-  if (document.fonts.check(css, s)) return false;
-  await document.fonts.load(css, s).catch(() => {});
-  return true;
-}
 const loadCard = (d: CardDoc) =>
   Promise.all([loadFace(d.font, d.title), loadFace(d.body, d.sub), loadFace(d.body, d.left), loadFace(d.body, d.back), loadFace(d.body, `${d.dear} ${d.message} ${d.sign} ${d.names}`)]).then((x) => x.some(Boolean));
 
 /** Space between the two sides of the paper in the preview, in mm. */
 const GAP = 8;
 
-type Draw = (g: CanvasRenderingContext2D, k: number) => void;
-/** Software canvas: the pictures are still, and are read back for saving. */
-const soft = (cv: HTMLCanvasElement) => cv.getContext("2d", { willReadFrequently: true })!;
-function paint(w: number, h: number, k: number, draw: Draw) {
-  const cv = document.createElement("canvas");
-  cv.width = Math.round(w * k);
-  cv.height = Math.round(h * k);
-  draw(soft(cv), k);
-  return cv;
-}
-
-/** A canvas of `w` x `h` mm that redraws when `draw` changes. */
-function Paper({ w, h, draw, label, className, style }: { w: number; h: number; draw: Draw; label: string; className?: string; style?: React.CSSProperties }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const cv = ref.current;
-    if (!cv) return;
-    const k = 1300 / Math.max(w, h);
-    cv.width = Math.round(w * k);
-    cv.height = Math.round(h * k);
-    draw(soft(cv), k);
-  }, [w, h, draw]);
-  return <canvas ref={ref} role="img" aria-label={label} className={className} style={style} />;
-}
-
 export default function GreetingCardMaker({ t, c }: ToolProps) {
   const { doc, setDoc, status, ready, undo, redo, canUndo, canRedo, checkpoint } = useLocalDoc<CardDoc>("nifkit:greeting-card", () => newCard(t), parseCard);
   const [view, setView] = useState<View>("front");
-  const [pic, setPic] = useState<{ id: string; p: NonNullable<Pic> } | null>(null);
   const [fonts, setFonts] = useState(0);
   const [thumbs, setThumbs] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState("");
   const [err, setErr] = useState("");
-  const picker = useRef<HTMLInputElement>(null);
 
   const set = useCallback((p: Partial<CardDoc>, history = true) => setDoc((d) => ({ ...d, ...p }), history), [setDoc]);
+
+  const { photo, bad, input, pick } = usePhoto("gc-", doc.photo, ready, (id) => {
+    set({ photo: id, zoom: 1, px: 0.5, py: 0.5 });
+    setView("front");
+  });
 
   useEffect(() => {
     let live = true;
@@ -100,28 +52,6 @@ export default function GreetingCardMaker({ t, c }: ToolProps) {
     };
   }, [doc]);
 
-  // Bring the stored photo back.
-  useEffect(() => {
-    const id = doc.photo;
-    if (!id || pic?.id === id) return;
-    let live = true;
-    getPhoto(id)
-      .then(async (b) => {
-        if (!b) return;
-        const src = await openBitmap(b);
-        if (live) setPic({ id, p: { src, ...dims(src) } });
-      })
-      .catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, [doc.photo, pic]);
-  // A replaced photo is removed on the next visit (undo still works during this one).
-  useEffect(() => {
-    if (ready) prunePhotos("gc-", new Set(doc.photo ? [doc.photo] : []));
-  }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const photo: Pic = doc.photo && pic?.id === doc.photo ? pic.p : null;
   const names = useMemo(() => nameList(doc.names), [doc.names]);
   const card = useMemo(() => withName(doc, names[0] ?? ""), [doc, names]);
   const [w, h] = cardSize(doc.size, doc.paper);
@@ -189,26 +119,6 @@ export default function GreetingCardMaker({ t, c }: ToolProps) {
     checkpoint();
     setView(v);
   };
-
-  async function takePhoto(f: File | undefined) {
-    setErr("");
-    if (!f) return;
-    try {
-      if (!isImageFile(f)) throw new Error("type");
-      const src = await openBitmap(f);
-      const { w: iw, h: ih } = dims(src);
-      const s = Math.min(1, 2600 / Math.max(iw, ih));
-      const small = drawFit(src, iw, ih, Math.round(iw * s), Math.round(ih * s), "contain");
-      if ("close" in src) src.close();
-      const id = `gc-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
-      setPic({ id, p: { src: small, w: small.width, h: small.height } });
-      set({ photo: id, zoom: 1, px: 0.5, py: 0.5 });
-      setView("front");
-      await putPhoto(id, await canvasToBlob(small, "image/jpeg", 0.92));
-    } catch {
-      setErr(t.photoErr);
-    }
-  }
 
   const base = `card-${doc.occasion}`;
   const run = async (kind: "sheets" | "shop" | "png" | "print") => {
@@ -297,7 +207,7 @@ export default function GreetingCardMaker({ t, c }: ToolProps) {
 
   const toolbar = (
     <CanvasToolbar label={t.tools}>
-      <ToolbarButton label={doc.photo ? t.replacePhoto : t.addPhoto} onClick={() => picker.current?.click()}>
+      <ToolbarButton label={doc.photo ? t.replacePhoto : t.addPhoto} onClick={pick}>
         <ImagePlus />
       </ToolbarButton>
       <ToolbarButton label={t.shuffle} disabled={doc.art === "none" && !doc.photo} onClick={() => (set({ seed: doc.seed + 1 }), setView("front"))}>
@@ -378,33 +288,12 @@ export default function GreetingCardMaker({ t, c }: ToolProps) {
         </div>
       </InspectorSection>
       <InspectorSection label={t.photo}>
-        <div className="space-y-3">
-          <div className="flex gap-2">
-            <Button size="sm" variant="secondary" className="gap-1.5" onClick={() => picker.current?.click()}>
-              <ImagePlus size={15} aria-hidden="true" />
-              {doc.photo ? t.replacePhoto : t.addPhoto}
-            </Button>
-            {doc.photo && (
-              <Button size="sm" variant="ghost" className="gap-1.5" onClick={() => set({ photo: "" })}>
-                <Trash2 size={15} aria-hidden="true" />
-                {c.remove}
-              </Button>
-            )}
-          </div>
-          {doc.photo && (
-            <>
-              <Segmented<PhotoShape> size="sm" label={t.shape} value={doc.shape} onChange={(shape) => (set({ shape }), setView("front"))} options={PHOTO_SHAPES.map((s) => ({ value: s, label: t[`shape_${s}`] }))} />
-              <Slider label={t.zoom} thumbLabel={t.zoom} min={1} max={4} step={0.05} value={doc.zoom} formatValue={(v) => `${Math.round(v * 100)}%`} onChange={(zoom) => set({ zoom }, false)} />
-              <Slider label={t.moveX} thumbLabel={t.moveX} value={Math.round(doc.px * 100)} formatValue={(v) => `${v}%`} onChange={(v) => set({ px: v / 100 }, false)} />
-              <Slider label={t.moveY} thumbLabel={t.moveY} value={Math.round(doc.py * 100)} formatValue={(v) => `${v}%`} onChange={(v) => set({ py: v / 100 }, false)} />
-            </>
-          )}
-        </div>
+        <PhotoFields t={t} c={c} v={doc} set={(p, history) => (set(p, history), setView("front"))} pick={pick} />
       </InspectorSection>
       <InspectorSection label={t.design}>
         <div className="space-y-4">
           <PresetGallery<Layout> label={t.layout} columns={3} captions value={doc.layout} items={LAYOUTS.map((l) => ({ value: l, label: t[`layout_${l}`], src: thumbs[`l_${l}`] }))} onPick={(layout) => (set({ layout }), setView("front"))} />
-          <Select className="w-full" label={t.art} size="sm" value={doc.art} onChange={(v) => (set({ art: v as ArtId }), setView("front"))} options={ARTS.map((a) => ({ value: a, label: t[`art_${a}`] }))} />
+          <Select containerClassName="w-full" className="w-full" label={t.art} size="sm" value={doc.art} onChange={(v) => (set({ art: v as ArtId }), setView("front"))} options={ARTS.map((a) => ({ value: a, label: t[`art_${a}`] }))} />
           <div>
             <span className="label">{t.colors}</span>
             <SwatchRow<PaletteId> label={t.colors} value={doc.palette} onChange={(palette) => set({ palette, bg: "", ink: "" })} options={PALETTES.map((p) => ({ value: p.id, label: t[`pal_${p.id}`], color: `linear-gradient(135deg, ${p.bg} 50%, ${p.a[0]} 50%)` }))} />
@@ -413,15 +302,15 @@ export default function GreetingCardMaker({ t, c }: ToolProps) {
             <ColorField size="compact" label={t.bgColor} value={colors.bg} onChange={(bg) => set({ bg }, false)} />
             <ColorField size="compact" label={t.textColor} value={colors.ink} onChange={(ink) => set({ ink }, false)} />
           </div>
-          <Select className="w-full" label={t.fontFront} size="sm" value={doc.font} onChange={(v) => set({ font: v as FontId })} options={fontOptions} />
-          <Select className="w-full" label={t.fontInside} size="sm" value={doc.body} onChange={(v) => (set({ body: v as FontId }), setView("inside"))} options={fontOptions} />
+          <Select containerClassName="w-full" className="w-full" label={t.fontFront} size="sm" value={doc.font} onChange={(v) => set({ font: v as FontId })} options={fontOptions} />
+          <Select containerClassName="w-full" className="w-full" label={t.fontInside} size="sm" value={doc.body} onChange={(v) => (set({ body: v as FontId }), setView("inside"))} options={fontOptions} />
           <Slider label={t.textSize} thumbLabel={t.textSize} min={50} max={150} step={5} value={doc.scale} formatValue={(v) => `${v}%`} onChange={(scale) => set({ scale }, false)} />
         </div>
       </InspectorSection>
       <InspectorSection label={t.sizeTitle}>
         <div className="space-y-4">
           <Segmented<PaperId> size="sm" label={t.paper} showLabel value={doc.paper} onChange={(paper) => set({ paper })} options={[{ value: "a4", label: "A4" }, { value: "letter", label: "US Letter" }]} />
-          <Select className="w-full" label={t.cardSize} size="sm" value={doc.size} onChange={(v) => set({ size: v as SizeId })} options={SIZES.map((s) => ({ value: s, label: `${t[`size_${s}`]} (${dim(s)})` }))} />
+          <Select containerClassName="w-full" className="w-full" label={t.cardSize} size="sm" value={doc.size} onChange={(v) => set({ size: v as SizeId })} options={SIZES.map((s) => ({ value: s, label: `${t[`size_${s}`]} (${dim(s)})` }))} />
           <InspectorHint>{doc.size === "quarter" ? t.hint_quarter : cut ? t.hint_cut : t.hint_half}</InspectorHint>
         </div>
       </InspectorSection>
@@ -449,20 +338,9 @@ export default function GreetingCardMaker({ t, c }: ToolProps) {
 
   return (
     <div className="space-y-4">
-      <input
-        ref={picker}
-        type="file"
-        accept="image/*"
-        hidden
-        aria-label={t.addPhoto}
-        onChange={(e) => {
-          const f = e.target.files?.[0];
-          e.target.value = "";
-          takePhoto(f);
-        }}
-      />
+      {input(t.addPhoto)}
       <EditorLayout canvas={canvas} toolbar={toolbar} inspector={inspector} inspectorLabel={t.settings} />
-      <ErrorText msg={err} />
+      <ErrorText msg={err || (bad && t.photoErr)} />
       <DataBar
         t={t}
         c={c}
