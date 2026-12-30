@@ -27,6 +27,23 @@ test("worker exposes its helpers and registers its fetch handler", () => {
   assert.equal(typeof listeners.fetch, "function");
 });
 
+test("a build file is asked for again when the request fails, but not while offline and not forever", async () => {
+  const run = async (failures, onLine = true) => {
+    let calls = 0;
+    ctx.self.navigator = { onLine };
+    ctx.fetch = async () => {
+      if (++calls <= failures) throw new TypeError("Failed to fetch");
+      return "ok";
+    };
+    const r = await ctx.fetchAgain("x", [1, 1, 1]).catch((e) => e.message);
+    return [r, calls];
+  };
+  assert.deepEqual(await run(0), ["ok", 1]);
+  assert.deepEqual(await run(3), ["ok", 4]);
+  assert.deepEqual(await run(9), ["Failed to fetch", 4]);
+  assert.deepEqual(await run(9, false), ["Failed to fetch", 1]);
+});
+
 test("pagesToDrop drops the oldest unkept pages past the cap", () => {
   const paths = ["/en/a/", "/en/", "/en/b/", "/en/c/", "/en/d/"];
   assert.deepEqual(pagesToDrop(paths, new Set(["/en/"]), 2), ["/en/a/", "/en/b/"]);

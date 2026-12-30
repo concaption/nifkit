@@ -1791,7 +1791,10 @@
     "omAbout": "{name}, Open Source (Lizenz: {licence}), von Hugging Face.",
     "omEngineShort": "Kostenlos, läuft in diesem Browser, ohne Schlüssel",
     "continueWith": "Weiter mit",
-    "hideTip": "Diesen Tipp ausblenden"
+    "hideTip": "Diesen Tipp ausblenden",
+    "toolLoadFailed": "Dieses Tool konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
+    "omDesktop": "Dieses Modell benötigt einen Computer mit WebGPU und etwa 16 GB Arbeitsspeicher und wird daher hier nicht angeboten. Wähle ein kleineres.",
+    "omBig": "Großes Modell: ein Download von {size}, der einen Computer mit etwa 16 GB Arbeitsspeicher erfordert. Schließe andere Tabs, bevor es geladen wird."
   },
   "categories": {
     "pdf": {

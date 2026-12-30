@@ -1625,6 +1625,7 @@
     "fmtImages": "Images",
     "fmtVideo": "Video",
     "fmtAudio": "Audio",
+    "toolLoadFailed": "This tool could not load. Check your connection, then try again.",
     "toolNotDownloaded": "This tool isn't saved on this device yet. Connect to the internet once, or turn on offline mode in Settings.",
     "tryAgain": "Try again",
     "fixJson": "Fix it for me",

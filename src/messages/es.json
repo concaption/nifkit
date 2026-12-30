@@ -1791,7 +1791,10 @@
     "omAbout": "{name}, de código abierto (licencia {licence}), de Hugging Face.",
     "omEngineShort": "Gratis, se ejecuta en este navegador, sin clave",
     "continueWith": "Continuar con",
-    "hideTip": "Ocultar este consejo"
+    "hideTip": "Ocultar este consejo",
+    "toolLoadFailed": "No se pudo cargar esta herramienta. Comprueba tu conexión e inténtalo de nuevo.",
+    "omDesktop": "Este modelo necesita un ordenador con WebGPU y unos 16 GB de memoria, por lo que no está disponible aquí. Elige uno más pequeño.",
+    "omBig": "Modelo grande: una descarga de {size} que requiere un ordenador con unos 16 GB de memoria. Cierra otras pestañas antes de que se cargue."
   },
   "categories": {
     "pdf": {

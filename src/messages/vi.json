@@ -1790,7 +1790,10 @@
     "omAbout": "{name}, mã nguồn mở (giấy phép {licence}), từ Hugging Face.",
     "omEngineShort": "Miễn phí, chạy trong trình duyệt này, không cần khóa",
     "continueWith": "Tiếp tục với",
-    "hideTip": "Ẩn mẹo này"
+    "hideTip": "Ẩn mẹo này",
+    "toolLoadFailed": "Không tải được công cụ này. Hãy kiểm tra kết nối rồi thử lại.",
+    "omDesktop": "Mô hình này cần máy tính có WebGPU và khoảng 16 GB bộ nhớ nên không khả dụng ở đây. Hãy chọn mô hình nhỏ hơn.",
+    "omBig": "Mô hình lớn: cần tải xuống {size} và máy tính có khoảng 16 GB bộ nhớ. Hãy đóng các tab khác trước khi nạp mô hình."
   },
   "categories": {
     "pdf": {

@@ -1790,7 +1790,10 @@
     "omAbout": "{name}，开源（{licence} 许可证），来自 Hugging Face。",
     "omEngineShort": "免费，在此浏览器中运行，无需密钥",
     "continueWith": "继续使用",
-    "hideTip": "隐藏此提示"
+    "hideTip": "隐藏此提示",
+    "toolLoadFailed": "此工具无法加载。请检查网络连接后重试。",
+    "omDesktop": "此模型需要支持 WebGPU 且内存约 16 GB 的电脑，因此这里无法使用。请选择较小的模型。",
+    "omBig": "大型模型：需下载 {size}，并需要内存约 16 GB 的电脑。加载前请关闭其他标签页。"
   },
   "categories": {
     "pdf": {

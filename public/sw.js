@@ -55,10 +55,25 @@ const langOf = (url) => {
   return LOCALES.includes(seg) ? seg : "en";
 };
 
+/**
+ * Fetch a build file, trying again when the request itself fails (a network switch, a dropped connection). Without
+ * this, one lost request left the page without a script: a dead page, or "this tool isn't saved on this device".
+ */
+async function fetchAgain(req, waits = [150, 600, 1500]) {
+  for (let i = 0; ; i++) {
+    try {
+      return await fetch(req);
+    } catch (err) {
+      if (i >= waits.length || !self.navigator.onLine) throw err;
+      await new Promise((r) => setTimeout(r, waits[i]));
+    }
+  }
+}
+
 async function cacheFirst(req) {
   const hit = await caches.match(req);
   if (hit) return hit;
-  let res = await fetch(req);
+  let res = await fetchAgain(req);
   // The browser may have stored a "not found" for a file that is back now (2026-12-29 outage): ask the server itself.
   if (!res.ok && url(req).origin === location.origin) res = await fetch(req.url, { cache: "reload" });
   // Opaque responses count as several MB each against the storage quota and cannot be checked: only cross-origin
