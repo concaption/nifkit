@@ -121,6 +121,25 @@ export function factorize(n: bigint, budgetMs = 1500): { f: [bigint, number][]; 
   return { f: [...out].sort((a, b) => (a[0] < b[0] ? -1 : 1)), rest };
 }
 
+/** All primes from a to b (segmented sieve). */
+export function primesBetween(a: number, b: number) {
+  const out: number[] = [];
+  const lo = Math.max(2, a);
+  if (b < lo) return out;
+  const root = Math.floor(Math.sqrt(b));
+  const base = new Uint8Array(root + 1);
+  const small: number[] = [];
+  for (let i = 2; i <= root; i++)
+    if (!base[i]) {
+      small.push(i);
+      for (let j = i * i; j <= root; j += i) base[j] = 1;
+    }
+  const seg = new Uint8Array(b - lo + 1);
+  for (const p of small) for (let j = Math.max(p * p, Math.ceil(lo / p) * p); j <= b; j += p) seg[j - lo] = 1;
+  for (let i = 0; i < seg.length; i++) if (!seg[i]) out.push(lo + i);
+  return out;
+}
+
 export function nextPrime(n: bigint): bigint {
   if (n < 2n) return 2n;
   let k = n + 1n;

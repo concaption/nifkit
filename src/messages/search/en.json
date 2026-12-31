@@ -1,11 +1,15 @@
 {
   "prime-checker": {
-    "title": "Prime Number Checker: Is This Number Prime?",
-    "desc": "Type a number of up to 60 digits to see if it is prime. Get its prime factors, the next and previous prime, and a list of primes in any range.",
+    "title": "Prime Number Checker: Check One Number or a List",
+    "desc": "Type a number and see at once if it is prime, with its factors and the next prime. Paste a list to check many numbers together. Up to 60 digits each.",
     "faq": [
       {
         "q": "How do I check if a number is prime?",
-        "a": "Type it in the box. The answer appears at once, with the prime factors if it is not prime. By hand, divide it by every prime up to its square root: if none divides evenly, it is prime."
+        "a": "Type it in the box and the answer appears at once, with a number that divides it if it is not prime and one is found. By hand, divide it by every prime up to its square root: if none divides evenly, it is prime."
+      },
+      {
+        "q": "Can I check a list of prime numbers online?",
+        "a": "Yes, paste up to 10,000 numbers separated by spaces, commas, semicolons or new lines. A table shows which are prime and the smallest factor found for the others, and one button copies only the primes."
       },
       {
         "q": "Is 1 a prime number?",
