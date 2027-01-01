@@ -379,9 +379,17 @@
   },
   "number-to-words": {
     "name": "Number to Words Converter",
-    "desc": "Write any number out in English words, including ordinals, currency and cheque wording.",
+    "desc": "Turn a number into English words, or number words back into digits, with ordinals, currency and cheque wording.",
     "t": {
       "number": "Number",
+      "numberOrWords": "Number, in digits or in English words",
+      "placeholder": "1234567.8 or one million two hundred thousand",
+      "examples": "Examples",
+      "inWords": "In words",
+      "inDigits": "In digits",
+      "swap": "Convert back",
+      "plain": "Without commas",
+      "unread": "Could not read \"{w}\" here. Check the spelling and the order of the words.",
       "case": "Letter case",
       "lower": "lowercase",
       "sentence": "Sentence case",

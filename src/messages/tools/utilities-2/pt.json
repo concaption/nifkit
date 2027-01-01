@@ -379,7 +379,6 @@
   },
   "number-to-words": {
     "name": "Conversor de Números por Extenso",
-    "desc": "Escreva qualquer número por extenso em inglês, incluindo ordinais, moeda e formato de cheque.",
     "t": {
       "number": "Número",
       "case": "Maiúsculas e minúsculas",
@@ -402,8 +401,17 @@
       "cur_eur": "Euros e cêntimos",
       "cur_gbp": "Libras e pence",
       "cur_inr": "Rúpias e paise",
-      "cur_aed": "Dirhams e fils"
-    }
+      "cur_aed": "Dirhams e fils",
+      "numberOrWords": "Número, em algarismos ou por extenso em inglês",
+      "placeholder": "1234567.8 ou one million two hundred thousand",
+      "examples": "Exemplos",
+      "inWords": "Por extenso",
+      "inDigits": "Em algarismos",
+      "swap": "Converter de volta",
+      "plain": "Sem vírgulas",
+      "unread": "Não foi possível ler \"{w}\" aqui. Confira a ortografia e a ordem das palavras."
+    },
+    "desc": "Escreva um número por extenso em inglês ou converta palavras em algarismos, com ordinais, moeda e texto para cheque."
   },
   "random-name": {
     "name": "Gerador de Nomes Aleatórios",

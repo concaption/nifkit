@@ -379,7 +379,6 @@
   },
   "number-to-words": {
     "name": "Zahlen in Worte umwandeln",
-    "desc": "Schreibe jede Zahl in englischen Worten aus, auch als Ordnungszahl, Geldbetrag oder Scheckformulierung.",
     "t": {
       "number": "Zahl",
       "case": "Groß-/Kleinschreibung",
@@ -402,8 +401,17 @@
       "cur_eur": "Euro und Cent",
       "cur_gbp": "Pfund und Pence",
       "cur_inr": "Rupien und Paise",
-      "cur_aed": "Dirham und Fils"
-    }
+      "cur_aed": "Dirham und Fils",
+      "numberOrWords": "Zahl, als Ziffern oder in englischen Wörtern",
+      "placeholder": "1234567.8 oder one million two hundred thousand",
+      "examples": "Beispiele",
+      "inWords": "In Worten",
+      "inDigits": "In Ziffern",
+      "swap": "Zurück umwandeln",
+      "plain": "Ohne Kommas",
+      "unread": "„{w}“ konnte hier nicht gelesen werden. Prüfe die Schreibweise und die Reihenfolge der Wörter."
+    },
+    "desc": "Wandle eine Zahl in englische Zahlwörter um oder Zahlwörter zurück in Ziffern – mit Ordnungszahlen, Währung und Scheckschreibweise."
   },
   "random-name": {
     "name": "Zufallsnamen-Generator",

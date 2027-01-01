@@ -26,20 +26,24 @@
     ]
   },
   "number-to-words": {
-    "title": "Number to Words Converter (Any Number in English)",
-    "desc": "Convert a number to English words: plain words, ordinals, currency and cheque wording. Choose British or American style and copy the result.",
+    "title": "Number to Words Converter: Type Digits or Words",
+    "desc": "Type a number to see it in English words, or type the words to get the digits. With ordinals, currency and cheque wording, British or American style.",
     "faq": [
       {
-        "q": "How do you write a number in words?",
-        "a": "Type the number and copy the line you need. For example, 1,234,567.8 is \"one million two hundred thirty-four thousand five hundred sixty-seven point eight\"."
+        "q": "How do I convert a number to words?",
+        "a": "Type the number in the box and it appears in English words right below, ready to copy. For example, 5,300,000 is \"five million three hundred thousand\". Whole numbers can have up to 66 digits, and decimals are never rounded in the words."
+      },
+      {
+        "q": "What is \"one million two hundred thirty-four thousand five hundred sixty-seven point eight\" in digits?",
+        "a": "It is 1,234,567.8. Type or paste any English number in words into the same box and the digits appear below. If a word cannot be read, the tool tells you which one."
+      },
+      {
+        "q": "How do I write an amount in words?",
+        "a": "Write the whole amount, then the cents: 120.50 is \"one hundred twenty dollars and fifty cents\", or \"one hundred twenty and 50/100\" on a cheque. Type the amount, pick the currency and copy the Currency or Cheque line."
       },
       {
         "q": "Do you write \"and\" in numbers, like one hundred and five?",
         "a": "British English does: one hundred and five. American English usually leaves it out: one hundred five. Turn the British style option on or off to match."
-      },
-      {
-        "q": "How do I write an amount of money in words?",
-        "a": "Pick the currency and use the Currency or Cheque line, for example \"one hundred twenty dollars and fifty cents\"."
       }
     ]
   },

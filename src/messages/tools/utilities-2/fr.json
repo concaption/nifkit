@@ -379,7 +379,6 @@
   },
   "number-to-words": {
     "name": "Convertisseur de nombres en lettres",
-    "desc": "Écrivez n'importe quel nombre en toutes lettres en anglais, y compris les ordinaux, les montants et la formulation des chèques.",
     "t": {
       "number": "Numéro",
       "case": "Casse",
@@ -402,8 +401,17 @@
       "cur_eur": "Euros et centimes",
       "cur_gbp": "Livres et pence",
       "cur_inr": "Roupies et paise",
-      "cur_aed": "Dirhams et fils"
-    }
+      "cur_aed": "Dirhams et fils",
+      "numberOrWords": "Nombre, en chiffres ou en toutes lettres en anglais",
+      "placeholder": "1234567.8 or one million two hundred thousand",
+      "examples": "Exemples",
+      "inWords": "En lettres",
+      "inDigits": "En chiffres",
+      "swap": "Reconvertir",
+      "plain": "Sans virgules",
+      "unread": "Impossible de lire « {w} » ici. Vérifiez l'orthographe et l'ordre des mots."
+    },
+    "desc": "Convertissez un nombre en toutes lettres en anglais, ou des nombres écrits en chiffres, avec ordinaux, devises et formulation pour chèques."
   },
   "random-name": {
     "name": "Générateur de noms aléatoires",

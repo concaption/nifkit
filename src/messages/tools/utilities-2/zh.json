@@ -379,7 +379,6 @@
   },
   "number-to-words": {
     "name": "数字转英文单词",
-    "desc": "将任意数字写成英文单词，包括序数词、货币金额和支票写法。",
     "t": {
       "number": "数字",
       "case": "大小写",
@@ -402,8 +401,17 @@
       "cur_eur": "欧元和欧分",
       "cur_gbp": "英镑和便士",
       "cur_inr": "卢比和派萨",
-      "cur_aed": "迪拉姆和费尔"
-    }
+      "cur_aed": "迪拉姆和费尔",
+      "numberOrWords": "数字（阿拉伯数字或英文单词）",
+      "placeholder": "1234567.8 或 one million two hundred thousand",
+      "examples": "示例",
+      "inWords": "英文写法",
+      "inDigits": "数字写法",
+      "swap": "反向转换",
+      "plain": "不带逗号",
+      "unread": "无法识别此处的“{w}”。请检查拼写和单词顺序。"
+    },
+    "desc": "将数字转换为英文单词，或将英文数字单词转回数字，支持序数词、货币和支票写法。"
   },
   "random-name": {
     "name": "随机姓名生成器",

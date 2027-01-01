@@ -379,7 +379,6 @@
   },
   "number-to-words": {
     "name": "Convertir números a letras (inglés)",
-    "desc": "Escribe cualquier número en palabras en inglés, incluidos ordinales, importes en moneda y el formato de cheque.",
     "t": {
       "number": "Número",
       "case": "Mayúsculas y minúsculas",
@@ -402,8 +401,17 @@
       "cur_eur": "Euros y céntimos",
       "cur_gbp": "Libras y peniques",
       "cur_inr": "Rupias y paise",
-      "cur_aed": "Dírhams y fils"
-    }
+      "cur_aed": "Dírhams y fils",
+      "numberOrWords": "Número, en cifras o en palabras en inglés",
+      "placeholder": "1234567.8 o one million two hundred thousand",
+      "examples": "Ejemplos",
+      "inWords": "En palabras",
+      "inDigits": "En cifras",
+      "swap": "Convertir a la inversa",
+      "plain": "Sin comas",
+      "unread": "No se pudo leer \"{w}\" aquí. Revisa la ortografía y el orden de las palabras."
+    },
+    "desc": "Convierte un número en palabras en inglés, o palabras numéricas de nuevo en cifras, con ordinales, moneda y redacción para cheques."
   },
   "random-name": {
     "name": "Generador de nombres aleatorios",

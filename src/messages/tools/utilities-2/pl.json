@@ -379,7 +379,6 @@
   },
   "number-to-words": {
     "name": "Zamiana liczb na słowa",
-    "desc": "Zapisz dowolną liczbę słownie po angielsku, w tym jako liczebnik porządkowy, kwotę lub zapis na czek.",
     "t": {
       "number": "Liczba",
       "case": "Wielkość liter",
@@ -402,8 +401,17 @@
       "cur_eur": "Euro i centy",
       "cur_gbp": "Funty i pensy",
       "cur_inr": "Rupie i pajsy",
-      "cur_aed": "Dirhamy i filsy"
-    }
+      "cur_aed": "Dirhamy i filsy",
+      "numberOrWords": "Liczba cyframi lub słownie po angielsku",
+      "placeholder": "1234567.8 lub one million two hundred thousand",
+      "examples": "Przykłady",
+      "inWords": "Słownie",
+      "inDigits": "Cyframi",
+      "swap": "Zamień z powrotem",
+      "plain": "Bez przecinków",
+      "unread": "Nie udało się odczytać „{w}” w tym miejscu. Sprawdź pisownię i kolejność słów."
+    },
+    "desc": "Zamień liczbę na słowa po angielsku lub słowa z powrotem na cyfry – także liczebniki porządkowe, waluty i zapis na czeki."
   },
   "random-name": {
     "name": "Generator losowych imion i nazwisk",

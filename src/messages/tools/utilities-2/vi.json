@@ -379,7 +379,6 @@
   },
   "number-to-words": {
     "name": "Đổi số thành chữ",
-    "desc": "Viết số bất kỳ thành chữ tiếng Anh, gồm số thứ tự, tiền tệ và cách ghi trên séc.",
     "t": {
       "number": "Số",
       "case": "Kiểu chữ",
@@ -402,8 +401,17 @@
       "cur_eur": "Euro và cent",
       "cur_gbp": "Bảng Anh và penny",
       "cur_inr": "Rupee và paise",
-      "cur_aed": "Dirham và fils"
-    }
+      "cur_aed": "Dirham và fils",
+      "numberOrWords": "Số, viết bằng chữ số hoặc bằng chữ tiếng Anh",
+      "placeholder": "1234567.8 hoặc one million two hundred thousand",
+      "examples": "Ví dụ",
+      "inWords": "Bằng chữ",
+      "inDigits": "Bằng số",
+      "swap": "Đổi ngược lại",
+      "plain": "Không có dấu phẩy",
+      "unread": "Không đọc được \"{w}\" ở đây. Hãy kiểm tra chính tả và thứ tự các từ."
+    },
+    "desc": "Đổi số thành chữ tiếng Anh, hoặc đổi chữ tiếng Anh về lại chữ số, hỗ trợ số thứ tự, tiền tệ và cách ghi trên séc."
   },
   "random-name": {
     "name": "Tạo tên ngẫu nhiên",

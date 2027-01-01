@@ -379,7 +379,6 @@
   },
   "number-to-words": {
     "name": "숫자 영어 단어 변환기",
-    "desc": "숫자를 영어 단어로 바꿔 줍니다. 서수, 통화, 수표 표기도 지원합니다.",
     "t": {
       "number": "숫자",
       "case": "대소문자",
@@ -402,8 +401,17 @@
       "cur_eur": "유로와 센트",
       "cur_gbp": "파운드와 펜스",
       "cur_inr": "루피와 파이사",
-      "cur_aed": "디르함과 필스"
-    }
+      "cur_aed": "디르함과 필스",
+      "numberOrWords": "숫자 또는 영어 단어",
+      "placeholder": "1234567.8 또는 one million two hundred thousand",
+      "examples": "예시",
+      "inWords": "단어로",
+      "inDigits": "숫자로",
+      "swap": "반대로 변환",
+      "plain": "쉼표 없이",
+      "unread": "여기서 \"{w}\"을(를) 읽을 수 없습니다. 철자와 단어 순서를 확인하세요."
+    },
+    "desc": "숫자를 영어 단어로, 또는 영어 숫자 표현을 다시 숫자로 바꾸세요. 서수, 통화, 수표 표기도 지원합니다."
   },
   "random-name": {
     "name": "랜덤 이름 생성기",
