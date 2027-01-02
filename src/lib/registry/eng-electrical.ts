@@ -2,6 +2,7 @@
 // After editing, run: node scripts/gen-loader.mjs
 const tools: string[] = [
   "ohms-law-calculator",
+  "battery-calculator",
   "resistor-color-code",
   "voltage-divider-calculator",
   "led-resistor-calculator",

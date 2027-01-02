@@ -3,6 +3,7 @@ import type { ToolIconMap } from "./types";
 
 const icons: ToolIconMap = {
   "ohms-law-calculator": "Zap",
+  "battery-calculator": "Plug",
   "resistor-color-code": "Palette",
   "voltage-divider-calculator": "Split",
   "led-resistor-calculator": "Lightbulb",

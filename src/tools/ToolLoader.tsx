@@ -613,6 +613,7 @@ const TOOLS: Record<string, ComponentType<P>> = {
   "convolution-visualizer": dynamic(() => import("./convolution-visualizer"), { ssr: false, loading: Loading }),
   "sampling-aliasing-demo": dynamic(() => import("./sampling-aliasing-demo"), { ssr: false, loading: Loading }),
   "ohms-law-calculator": dynamic(() => import("./ohms-law-calculator"), { ssr: false, loading: Loading }),
+  "battery-calculator": dynamic(() => import("./battery-calculator"), { ssr: false, loading: Loading }),
   "resistor-color-code": dynamic(() => import("./resistor-color-code"), { ssr: false, loading: Loading }),
   "voltage-divider-calculator": dynamic(() => import("./voltage-divider-calculator"), { ssr: false, loading: Loading }),
   "led-resistor-calculator": dynamic(() => import("./led-resistor-calculator"), { ssr: false, loading: Loading }),

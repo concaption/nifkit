@@ -1,4 +1,30 @@
 {
+  "battery-calculator": {
+    "title": "Battery Calculator: mAh to Wh, Runtime and Charge Time",
+    "desc": "Convert mAh to Wh and amp hours, then work out battery life, charge time and UPS runtime. Build a series or parallel pack and check the airline limit.",
+    "faq": [
+      {
+        "q": "How do I convert mAh to Wh?",
+        "a": "Divide the mAh by 1,000 and multiply by the battery's voltage. A 20,000 mAh power bank at 3.7 V holds 20 x 3.7 = 74 Wh. To go back from Wh to mAh, divide by the voltage and multiply by 1,000."
+      },
+      {
+        "q": "What is the difference between amp hours and watt hours?",
+        "a": "Amp hours (Ah) count charge and watt hours (Wh) count energy. Watt hours include the voltage, so they let you compare different batteries: 100 Ah is 1,200 Wh at 12 V but 2,400 Wh at 24 V."
+      },
+      {
+        "q": "How do I calculate battery life?",
+        "a": "Multiply the battery's watt hours by the share you can use and by the inverter efficiency, then divide by the load in watts. A 12 V 100 Ah battery at 50% depth of discharge and 90% efficiency runs a 60 W load for 9 hours."
+      },
+      {
+        "q": "How long does it take to charge a battery?",
+        "a": "Divide the watt hours you need to add by the charger's watts times the charging efficiency. A 74 Wh power bank on an 18 W charger at 85% efficiency takes about 4 hours 50 minutes, and a little longer because charging slows down near full."
+      },
+      {
+        "q": "How do I work out UPS runtime?",
+        "a": "Multiply the volts, amp hours and number of batteries, then the depth of discharge and efficiency, and divide by the load in watts. If the load is in VA, multiply it by the power factor first. Lead-acid batteries give less at high loads, so expect a shorter time."
+      }
+    ]
+  },
   "prime-checker": {
     "title": "Prime Number Checker: Check One Number or a List",
     "desc": "Type a number and see at once if it is prime, with its factors and the next prime. Paste a list to check many numbers together. Up to 60 digits each.",

@@ -159,6 +159,8 @@ const OVERRIDES: Record<string, { add?: string[]; remove?: string[] }> = {
   "ocr-pdf": { add: ["ocr"] },
   "public-holidays": { add: ["calendar"] },
   "hebrew-calendar": { add: ["calendar"] },
+  // "lead acid" is a battery type, not a sales lead
+  "battery-calculator": { remove: ["marketing"] },
 };
 
 /**
@@ -214,6 +216,7 @@ export const KEYWORDS: Record<string, string> = {
   "qr-code-generator": "qr code maker",
   "invoice-generator": "bill receipt",
   "emi-calculator": "loan installment",
+  "battery-calculator": "mah to wh, wh to mah, ah to wh, milliamp hours, watt hours, amp hours, battery life, battery runtime, ups runtime, charging, power bank, airline limit, lithium, lifepo4, lead acid, 18650, series parallel pack, inverter",
   "remove-duplicate-lines": "dedupe unique remove duplicates",
   "hash-generator": "md5 sha1 sha256 sha512 checksum",
   "typing-test": "typing speed wpm",
