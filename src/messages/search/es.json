@@ -1,15 +1,19 @@
 {
   "days-from-today": {
-    "title": "¿Qué fecha será en 30, 60 o 90 días desde hoy?",
-    "desc": "Calcula la fecha dentro de 10, 20, 30, 45, 90 o los días que quieras desde hoy, o hace cuántos días fue. Días naturales o laborables.",
+    "title": "30 días desde hoy: qué fecha es y cuántos días faltan",
+    "desc": "Calcula qué fecha será dentro de 10, 20, 30, 45 o 90 días a partir de hoy, o cuántos días faltan para una fecha. En días naturales o laborables.",
     "faq": [
       {
-        "q": "¿Cuántos días faltan para una fecha?",
-        "a": "Elige la fecha en la parte de abajo y verás los días que faltan, también en semanas y en días laborables."
+        "q": "¿Qué fecha es 30 días desde hoy?",
+        "a": "Es el día que cae 4 semanas y 2 días después de hoy. Al abrir la página ya ves esa fecha con su día de la semana. No siempre es el mismo día del mes siguiente, porque los meses tienen entre 28 y 31 días."
       },
       {
-        "q": "¿Qué día será dentro de 30 días?",
-        "a": "Escribe 30 y verás la fecha y el día de la semana. No siempre es el mismo día del mes siguiente, porque los meses tienen entre 28 y 31 días."
+        "q": "¿Cuántos días faltan para una fecha?",
+        "a": "Faltan los días que van desde mañana hasta esa fecha, porque hoy no se cuenta. Escribe la fecha o elígela en el calendario y verás los días que faltan, también en semanas y en días laborables."
+      },
+      {
+        "q": "¿Qué fecha será 45 días a partir de hoy?",
+        "a": "Será el día que cae 6 semanas y 3 días después de hoy. Pulsa 45, o escribe cualquier otro número, y verás la fecha exacta. Para contar hacia atrás, pon un signo menos: -45."
       },
       {
         "q": "¿Se pueden contar solo los días laborables?",

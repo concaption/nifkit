@@ -240,7 +240,17 @@
       "pickDate": "Ngày",
       "isToday": "Đó là hôm nay.",
       "untilDate": "{n} ngày kể từ hôm nay ({w} tuần và {d} ngày), {b} ngày làm việc.",
-      "sinceDate": "{n} ngày trước ({w} tuần và {d} ngày), {b} ngày làm việc."
+      "sinceDate": "{n} ngày trước ({w} tuần và {d} ngày), {b} ngày làm việc.",
+      "entry": "Số ngày hoặc một ngày cụ thể",
+      "entryWeeks": "Số tuần hoặc một ngày cụ thể",
+      "note": "Hôm nay là {date}. Không tính hôm nay, nên 1 ngày kể từ hôm nay là ngày mai.",
+      "empty": "Nhập số ngày để tìm ra ngày, hoặc nhập một ngày để tính còn bao nhiêu ngày.",
+      "badText": "Nhập số nguyên, ví dụ 90 hoặc -17, hoặc ngày đầy đủ, ví dụ {date}.",
+      "noDate": "Ngày đó không tồn tại. Hãy kiểm tra lại ngày và tháng.",
+      "daysLeft_one": "Còn {n} ngày",
+      "daysLeft_other": "Còn {n} ngày",
+      "daysAgo_one": "{n} ngày trước",
+      "daysAgo_other": "{n} ngày trước"
     }
   }
 }

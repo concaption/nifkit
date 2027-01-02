@@ -240,7 +240,17 @@
       "pickDate": "Data",
       "isToday": "To jest dzisiaj.",
       "untilDate": "Za {n} dni od dziś ({w} tygodni i {d} dni), dni roboczych: {b}.",
-      "sinceDate": "{n} dni temu ({w} tygodni i {d} dni), dni roboczych: {b}."
+      "sinceDate": "{n} dni temu ({w} tygodni i {d} dni), dni roboczych: {b}.",
+      "entry": "Liczba dni lub data",
+      "entryWeeks": "Liczba tygodni lub data",
+      "note": "Dziś jest {date}. Dzisiejszego dnia nie liczymy, więc 1 dzień od dziś to jutro.",
+      "empty": "Wpisz liczbę dni, aby poznać datę, lub datę, aby sprawdzić, ile dni do niej zostało.",
+      "badText": "Wpisz liczbę całkowitą, np. 90 lub -17, albo pełną datę, np. {date}.",
+      "noDate": "Taka data nie istnieje. Sprawdź dzień i miesiąc.",
+      "daysLeft_one": "Został {n} dzień",
+      "daysLeft_other": "Pozostało dni: {n}",
+      "daysAgo_one": "{n} dzień temu",
+      "daysAgo_other": "{n} dni temu"
     }
   }
 }

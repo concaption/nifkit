@@ -240,7 +240,17 @@
       "pickDate": "日期",
       "isToday": "就是今天。",
       "untilDate": "距今天还有 {n} 天（{w} 周 {d} 天），共 {b} 个工作日。",
-      "sinceDate": "{n} 天前（{w} 周 {d} 天），共 {b} 个工作日。"
+      "sinceDate": "{n} 天前（{w} 周 {d} 天），共 {b} 个工作日。",
+      "entry": "天数或日期",
+      "entryWeeks": "周数或日期",
+      "note": "今天是 {date}。今天不计入，因此从今天起 1 天后就是明天。",
+      "empty": "输入天数可算出日期，输入日期可算出距今天数。",
+      "badText": "请输入整数（如 90 或 -17），或完整日期（如 {date}）。",
+      "noDate": "该日期不存在，请检查日和月。",
+      "daysLeft_one": "还剩 {n} 天",
+      "daysLeft_other": "还剩 {n} 天",
+      "daysAgo_one": "{n} 天前",
+      "daysAgo_other": "{n} 天前"
     }
   }
 }

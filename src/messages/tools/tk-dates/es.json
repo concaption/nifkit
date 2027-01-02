@@ -240,7 +240,17 @@
       "pickDate": "Fecha",
       "isToday": "Es hoy.",
       "untilDate": "Dentro de {n} días ({w} semanas y {d} días), {b} días laborables.",
-      "sinceDate": "Hace {n} días ({w} semanas y {d} días), {b} días laborables."
+      "sinceDate": "Hace {n} días ({w} semanas y {d} días), {b} días laborables.",
+      "entry": "Número de días o una fecha",
+      "entryWeeks": "Número de semanas o una fecha",
+      "note": "Hoy es {date}. El día de hoy no se cuenta, así que 1 día a partir de hoy es mañana.",
+      "empty": "Escribe un número de días para obtener la fecha, o una fecha para saber cuántos días faltan.",
+      "badText": "Escribe un número entero, como 90 o -17, o una fecha completa, como {date}.",
+      "noDate": "Esa fecha no existe. Revisa el día y el mes.",
+      "daysLeft_one": "Falta {n} día",
+      "daysLeft_other": "Faltan {n} días",
+      "daysAgo_one": "Hace {n} día",
+      "daysAgo_other": "Hace {n} días"
     }
   }
 }

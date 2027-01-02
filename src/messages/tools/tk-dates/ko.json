@@ -240,7 +240,17 @@
       "pickDate": "날짜",
       "isToday": "오늘입니다.",
       "untilDate": "오늘로부터 {n}일 후({w}주 {d}일), 영업일 {b}일.",
-      "sinceDate": "{n}일 전({w}주 {d}일), 영업일 {b}일."
+      "sinceDate": "{n}일 전({w}주 {d}일), 영업일 {b}일.",
+      "entry": "일수 또는 날짜",
+      "entryWeeks": "주 수 또는 날짜",
+      "note": "오늘은 {date}입니다. 오늘은 세지 않으므로 오늘부터 1일 후는 내일입니다.",
+      "empty": "일수를 입력하면 해당 날짜를, 날짜를 입력하면 그날까지 남은 일수를 알려드립니다.",
+      "badText": "90이나 -17 같은 정수 또는 {date} 같은 전체 날짜를 입력하세요.",
+      "noDate": "존재하지 않는 날짜입니다. 일과 월을 확인하세요.",
+      "daysLeft_one": "{n}일 남음",
+      "daysLeft_other": "{n}일 남음",
+      "daysAgo_one": "{n}일 전",
+      "daysAgo_other": "{n}일 전"
     }
   }
 }

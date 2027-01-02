@@ -22,20 +22,24 @@
     ]
   },
   "days-from-today": {
-    "title": "आज से कितने दिन? Aaj Se Kitne Din Calculator",
-    "desc": "आज से 30, 60, 90 या कितने भी दिन बाद कौन सी तारीख होगी, या किसी तारीख में कितने दिन बचे हैं, तुरंत देखें। Aaj se kitne din baad, seedha jawab.",
+    "title": "Aaj Se Kitne Din? आज से कितने दिन बाकी, तारीख देखें",
+    "desc": "Aaj se kisi tarikh tak kitne din baki hain, ya 30, 60, 90 din baad kaun si tarikh hogi, turant dekhein. तारीख या दिन लिखें, जवाब ऊपर दिखेगा।",
     "faq": [
       {
-        "q": "आज से किसी तारीख तक कितने दिन हैं? (Aaj se kitne din hai?)",
-        "a": "\"किसी तारीख तक कितने दिन\" वाले हिस्से में तारीख चुनें। कुल दिन, हफ्ते और कामकाजी दिन दिख जाएंगे।"
+        "q": "Aaj se kitne din hai? (आज से कितने दिन है?)",
+        "a": "Utne din, jitne kal se us tarikh tak aate hain, kyunki aaj ka din nahi gina jata. Box mein tarikh likhein ya calendar se chunein: baki din, hafte aur kaamkaji din turant dikh jaenge."
       },
       {
-        "q": "आज से 90 दिन बाद कौन सी तारीख होगी?",
-        "a": "दिनों की जगह 90 लिखें। तारीख और वार तुरंत दिख जाएंगे। पीछे की तारीख के लिए दिशा बदल दें।"
+        "q": "Kisi tarikh mein kitne din baki hai?",
+        "a": "Baki din us tarikh aur aaj ke beech ka antar hain. Jaise 1 tarikh ko usi mahine ki 25 tarikh mein 24 din baki hote hain. Beeti hui tarikh likhein to dikhega ki woh kitne din pehle thi."
+      },
+      {
+        "q": "आज से 90 दिन बाद कौन सी तारीख होगी? (Aaj se 90 din baad kaun si tarikh hogi?)",
+        "a": "वह तारीख आज से 12 हफ्ते और 6 दिन बाद आती है, यानी करीब तीन महीने बाद। बॉक्स में 90 लिखें, तारीख और वार तुरंत दिख जाएंगे। 90 दिन पहले की तारीख के लिए -90 लिखें।"
       },
       {
         "q": "क्या शनिवार और रविवार छोड़कर गिन सकते हैं?",
-        "a": "हां। सिर्फ कामकाजी दिन गिनने का विकल्प चुनें, तब सोमवार से शुक्रवार तक के दिन ही गिने जाएंगे।"
+        "a": "हां। सिर्फ कामकाजी दिन गिनने का विकल्प चुनें, तब सोमवार से शुक्रवार तक के दिन ही गिने जाएंगे। त्योहार की छुट्टियां नहीं घटाई जातीं।"
       }
     ]
   }

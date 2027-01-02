@@ -240,7 +240,17 @@
       "pickDate": "Datum",
       "isToday": "Das ist heute.",
       "untilDate": "In {n} Tagen ab heute ({w} Wochen und {d} Tage), {b} Werktage.",
-      "sinceDate": "Vor {n} Tagen ({w} Wochen und {d} Tage), {b} Werktage."
+      "sinceDate": "Vor {n} Tagen ({w} Wochen und {d} Tage), {b} Werktage.",
+      "entry": "Anzahl Tage oder ein Datum",
+      "entryWeeks": "Anzahl Wochen oder ein Datum",
+      "note": "Heute ist {date}. Heute wird nicht mitgezählt, 1 Tag ab heute ist also morgen.",
+      "empty": "Gib eine Anzahl Tage ein, um das Datum zu erhalten, oder ein Datum, um die Tage bis dahin zu sehen.",
+      "badText": "Gib eine ganze Zahl wie 90 oder -17 ein oder ein vollständiges Datum wie {date}.",
+      "noDate": "Dieses Datum gibt es nicht. Prüfe Tag und Monat.",
+      "daysLeft_one": "Noch {n} Tag",
+      "daysLeft_other": "Noch {n} Tage",
+      "daysAgo_one": "Vor {n} Tag",
+      "daysAgo_other": "Vor {n} Tagen"
     }
   }
 }

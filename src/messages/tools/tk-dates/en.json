@@ -231,16 +231,22 @@
       "resultBefore": "{n} {unit} ago",
       "calendarDays": "Calendar days",
       "weeksDays": "Weeks and days",
-      "wd": "{w} weeks, {d} days",
       "businessCount": "Business days",
       "tableAfter": "From today",
       "tableBefore": "Before today",
       "date": "Date",
       "reverse": "Days until a date",
-      "pickDate": "Date",
       "isToday": "That is today.",
-      "untilDate": "{n} days from today ({w} weeks and {d} days), {b} business days.",
-      "sinceDate": "{n} days ago ({w} weeks and {d} days), {b} business days."
+      "entry": "Number of days, or a date",
+      "entryWeeks": "Number of weeks, or a date",
+      "note": "Today is {date}. Today is not counted, so 1 day from today is tomorrow.",
+      "empty": "Type a number of days to get the date, or a date to get the days until it.",
+      "badText": "Type a whole number, like 90 or -17, or a full date, like {date}.",
+      "noDate": "That date does not exist. Check the day and the month.",
+      "daysLeft_one": "{n} day left",
+      "daysLeft_other": "{n} days left",
+      "daysAgo_one": "{n} day ago",
+      "daysAgo_other": "{n} days ago"
     }
   }
 }
